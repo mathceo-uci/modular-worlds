@@ -205,3 +205,7 @@ details.sched li{margin:4px 0}
 .pg-size .step button{width:38px;min-height:38px;padding:0;font-size:20px}
 .pg-count{font-family:"Roboto Mono",monospace;font-size:16px;margin:8px 0}
 .pg-msg{white-space:pre-line;min-height:3em}
+/* story episodes (watercolor videos, Dec 2026) */
+.epvideo{margin:14px 0 10px}
+.epvideo video{display:block;width:100%;max-width:760px;aspect-ratio:16/9;border-radius:10px;background:#1c1f3a;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.epvideo figcaption{font-size:.9rem;opacity:.8;margin-top:6px}
