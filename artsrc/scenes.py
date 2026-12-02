@@ -86,12 +86,18 @@ def fill_strokes(p, region, colors, y0, y1, thick=40, overlap=0.25, strength=0.7
         y += th * (1 - overlap)
 
 
+TILT = 13   # px: the bead alone pulls the left pan down (the puzzle, unsolved)
+PILE = [(628, 'O', 4), (676, 'N', -6), (720, 'O', 8), (790, 'N', -2), (836, 'O', 6), (880, 'N', -5)]   # spare weights waiting on the sand
+
+
 def balance_reserve(p):
     r = p.stroke_mask([(560, 700), (560, 325)], 24) + p.stroke_mask([(900, 700), (900, 325)], 24) + p.stroke_mask([(530, 328), (930, 328)], 24)
-    r += p.stroke_mask([(608, 385), (852, 385)], 16)
-    for cx in (620, 840):
-        r += p.poly_mask([(cx - 66, 518), (cx + 66, 518), (cx + 48, 549), (cx - 48, 549)])
-    r += p.rect_mask(565, 483, 675, 521) + p.rect_mask(790, 476, 895, 521)
+    r += p.stroke_mask([(608, 385 + TILT), (852, 385 - TILT)], 16)
+    for cx, dy in ((620, TILT), (840, -TILT)):
+        r += p.poly_mask([(cx - 66, 518 + dy), (cx + 66, 518 + dy), (cx + 48, 549 + dy), (cx - 48, 549 + dy)])
+    r += p.ellipse_mask(620, 509 + TILT, 12, 12)
+    for x, _, dy in PILE:
+        r += p.rect_mask(x - 19, 708 + dy, x + 19, 750 + dy)
     return np.clip(r, 0, 1)
 
 
@@ -157,24 +163,24 @@ def ch3():
     p.wash(p.stroke_mask([(540, 328), (920, 328)], 16), wood, 0.85, wobble=1.5, edge=0.6)
     p.ink([(538, 320), (922, 320)], 1.9, '#2a1a10', 0.85); p.ink([(538, 337), (922, 337)], 1.6, '#2a1a10', 0.7)
     p.ink([(730, 338), (730, 380)], 2.2, '#4a4a4a', 0.9, 0.3)
-    p.wash(p.stroke_mask([(612, 385), (848, 385)], 10), '#d9a54a', 0.9, wobble=1, edge=0.6)
-    p.ink([(612, 380), (848, 380)], 1.4, '#3a2510', 0.8)
+    p.wash(p.stroke_mask([(612, 385 + TILT), (848, 385 - TILT)], 10), '#d9a54a', 0.9, wobble=1, edge=0.6)
+    p.ink([(612, 380 + TILT), (848, 380 - TILT)], 1.4, '#3a2510', 0.8)
     p.wash(p.ellipse_mask(730, 385, 12, 12), '#e2b23a', 0.9, wobble=1); p.ink([(730 + 12 * math.cos(t), 385 + 12 * math.sin(t)) for t in np.linspace(0, 6.3, 20)], 1.3, '#3a2510', 0.8)
-    for cx in (620, 840):
+    for cx, dy in ((620, TILT), (840, -TILT)):
         for dx in (-44, 0, 44):
-            p.ink([(cx, 390), (cx + dx * 1.2, 520)], 1.3, '#5a5040', 0.85, 0.5)
-        pan = [(cx - 64, 520), (cx + 64, 520), (cx + 46, 547), (cx - 46, 547)]
+            p.ink([(cx, 390 + dy), (cx + dx * 1.2, 520 + dy)], 1.3, '#5a5040', 0.85, 0.5)
+        pan = [(cx - 64, 520 + dy), (cx + 64, 520 + dy), (cx + 46, 547 + dy), (cx - 46, 547 + dy)]
         p.wash(p.poly_mask(pan), '#d48a2a', 0.9, wobble=1.2, edge=0.8)
         p.ink(pan, 2.0, '#3a2510', 0.85, closed=True)
-    for x in (583, 620, 657):
-        r = [(x - 16, 485), (x + 16, 485), (x + 16, 519), (x - 16, 519)]
-        p.wash(p.poly_mask(r), '#e8452a', 0.88, wobble=1.2, edge=0.8); p.ink(r, 1.4, '#5a1a10', 0.8, closed=True)
-        p.text((x, 503), 'O', 22, ROBOTO + 'Roboto-Bold.ttf', '#fff6e8', 0.95)
-    for x in (810, 850):
-        r = [(x - 18, 478), (x + 18, 478), (x + 18, 519), (x - 18, 519)]
-        p.wash(p.poly_mask(r), '#2a6fd0', 0.88, wobble=1.2, edge=0.8); p.ink(r, 1.4, '#0f2a5a', 0.8, closed=True)
-        p.text((x, 499), 'N', 22, ROBOTO + 'Roboto-Bold.ttf', '#f0f6ff', 0.95)
-    p.wash(p.ellipse_mask(883, 509, 10, 10), '#f2c230', 0.95, wobble=1, edge=0.8)
+    # the iron bead, alone on the left pan
+    p.wash(p.ellipse_mask(620, 509 + TILT, 11, 11), '#f2c230', 0.95, wobble=1, edge=0.8)
+    p.ink([(620 + 11 * math.cos(t), 509 + TILT + 11 * math.sin(t)) for t in np.linspace(0, 6.3, 20)], 1.2, '#5a3a10', 0.8)
+    # spare weights on the sand: which ones go where is the reader's puzzle
+    for x, el, dy in PILE:
+        r = [(x - 17, 710 + dy), (x + 17, 710 + dy), (x + 17, 748 + dy), (x - 17, 748 + dy)]
+        col, ink, txt = ('#e8452a', '#5a1a10', '#fff6e8') if el == 'O' else ('#2a6fd0', '#0f2a5a', '#f0f6ff')
+        p.wash(p.poly_mask(r), col, 0.88, wobble=1.2, edge=0.8); p.ink(r, 1.4, ink, 0.8, closed=True)
+        p.text((x, 729 + dy), el, 22, ROBOTO + 'Roboto-Bold.ttf', txt, 0.95)
     palm(p, 120, 640, 300, -0.15, seed=4); palm(p, 232, 650, 220, 0.12, seed=7)
     p.border(16)
     return p.save(OUT + 'ch3.jpg')
