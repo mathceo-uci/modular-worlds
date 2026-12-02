@@ -62,12 +62,13 @@ def town(p, x0, x1, base, top_mid, top_edge, seed=0):
 def ch1b(out='/home/claude/modular-worlds/art/ch1_v2.jpg'):
     p = Painting(W, H, seed=11)
     sign = p.rect_mask(90, 540, 470, 650)
-    sun = p.ellipse_mask(1180, 120, 52, 52)
+    from patch import wobbly
+    sun = p.poly_mask(wobbly(1180, 120, 46, 31))
     soft_sky(p, 0, 470, ['#b9a3d6', '#f2b8c6', '#a9c4e8', '#c7b2dd'], reserve=np.clip(sun, 0, 1), seed=5, blooms=2)
-    disc(p, 1180, 120, 50, '#f08a24')
+    disc(p, 1180, 120, 50, '#f08a24', seed=31, deep='#e24a2e')
     # a few small things floating, like toys in the sky
     for (bx, by, c) in [(300, 110, '#f4c430'), (420, 170, '#3fb0a8')]:
-        disc(p, bx, by, 18, c, 0.9)
+        disc(p, bx, by, 18, c, 0.9, seed=bx)
         p.ink([(bx, by + 18), (bx + 3, by + 40)], 1.2, '#3a2418', 0.7, 0.3)
     # green hill strip behind the town
     town(p, 70, 1240, 520, 215, 400, seed=7)

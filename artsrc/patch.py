@@ -72,9 +72,36 @@ def soft_sky(p, y0, y1, colors, reserve=None, seed=0, strength=0.42, blooms=3):
                reserve=reserve, halo=4, bloom=blooms if i % 2 == 0 else 0)
 
 
-def disc(p, cx, cy, r, color, strength=1.0):
-    """Crisp flat sun or moon on top of the sky."""
-    p.wash(p.ellipse_mask(cx, cy, r, r), color, strength, wobble=1.0, edge=0.8, rough=0.2, var=0.25, pool=0.5)
+def wobbly(cx, cy, r, seed=0, squash=0.06, n=48):
+    """A hand-drawn circle: lumpy radius, slightly squashed and tilted."""
+    rnd = random.Random(seed)
+    ph = [rnd.uniform(0, 6.3) for _ in range(4)]
+    amp = [rnd.uniform(0.02, 0.045), rnd.uniform(0.015, 0.03), rnd.uniform(0.008, 0.018), rnd.uniform(0.004, 0.01)]
+    tilt = rnd.uniform(0, math.pi); sq = 1 + rnd.uniform(-squash, squash)
+    pts = []
+    for t in np.linspace(0, 2 * math.pi, n, endpoint=False):
+        rr = r * (1 + sum(a * math.sin(k * t + p) for k, (a, p) in enumerate(zip(amp, ph), start=2)))
+        x, y = rr * math.cos(t), rr * math.sin(t) * sq
+        pts.append((cx + x * math.cos(tilt) - y * math.sin(tilt) + rnd.uniform(-0.8, 0.8),
+                    cy + x * math.sin(tilt) + y * math.cos(tilt) + rnd.uniform(-0.8, 0.8)))
+    return pts
+
+
+def disc(p, cx, cy, r, color, strength=1.0, seed=0, deep=None):
+    """A painted sun or moon: one flat bold disc, but by hand.
+    Lumpy outline, uneven pigment, a darker pool where the wash dried, a paler spot where it was thin."""
+    rnd = random.Random(seed)
+    m = p.poly_mask(wobbly(cx, cy, r, seed))
+    p.wash(m, color, strength * 0.85, wobble=1.4, edge=0.8, rough=0.3, var=0.8, pool=0.9, gran=0.45, tooth=0.4,
+           streak=(r * 1.3, r * 0.9), bloom=1 if r > 30 else 0)
+    # second, partial pass: deeper pigment pooled on one side
+    a = rnd.uniform(0, 2 * math.pi)
+    side = gaussian_filter(p.ellipse_mask(cx + math.cos(a) * r * 0.55, cy + math.sin(a) * r * 0.55, r * 0.75, r * 0.6), r * 0.35)
+    side = side / (side.max() + 1e-6)
+    p.wash(m * side, deep or color, strength * 0.45, wobble=0, edge=0, rough=0.4, var=0.7, pool=0, tooth=0.3)
+    # a thin spot where less paint landed
+    b = a + math.pi + rnd.uniform(-0.6, 0.6)
+    p.lift(gaussian_filter(p.ellipse_mask(cx + math.cos(b) * r * 0.4, cy + math.sin(b) * r * 0.4, r * 0.28, r * 0.2), r * 0.12) * m, 0.25)
 
 
 def stipple(p, region, colors, n=400, rmin=2, rmax=5, seed=0, strength=0.8):
