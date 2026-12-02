@@ -30,3 +30,27 @@ The rules below are general observations, written in our own words.
 - `scenes2.py`: repainted scenes (ch1b = Chapter 1 pilot). Old versions stay in scenes.py.
 
 Credit line for the book: "Watercolor style developed with reference to the work of Roberto Forero, with his permission."
+
+## Second study pass (full-size views, Dec 2026)
+Techniques seen up close, to add to the toolkit over time:
+1. **Negative painting.** Light shapes (leaves, fish, butterflies) go down first; the dark background is painted
+   AROUND them afterwards, so the subject is the paper/first wash and the background defines its edge.
+2. **Overlaps show.** Where two transparent shapes cross (butterfly wings, fish), the overlap is visibly darker.
+   Our Beer-Lambert wash already does this: let shapes overlap on purpose instead of avoiding it.
+3. **Hard back-run edges in landscapes.** Field and hill bands are painted wet; where a wet band meets a damp one
+   it leaves a ragged "cauliflower" line. Bands step down from pale violet mountains to saturated fields.
+4. **Ringed trunks.** Palm trunks are reserved paper with short dark bands across them.
+5. **Dark drips and vines** pulled down through a wet hot background (orange/red jungle).
+6. **Soft ground, crisp subject.** Wet-in-wet blurry background, then a hard-edged bird or figure on top;
+   dry-brush white flecks on feathers.
+7. **Eyes**: one dark dot, sometimes with a paler ring around it.
+
+## Figures (from the rabbit and town paintings): rules for our cast in book art
+- Flat and frontal, or strict profile. Little foreshortening; a slightly stiff, charming stance.
+- A thin dark pen contour over flat washes (unlike the outline-free buildings).
+- White paper does the light: a white figure is shaded with grey on ONE side only.
+- Faces: dot eyes, a small nose mark, a short mouth line. Hands are simple mitten shapes.
+- Clothes are flat color with one pattern at most (stripes, dots).
+- One prop tells the story (a sign with "2+1", a "?", a pocket watch, a worksheet with √3).
+- Background: a soft vertical wet-in-wet bleed behind the figure.
+- People in landscapes are tiny silhouettes (a boatman with a pole).
