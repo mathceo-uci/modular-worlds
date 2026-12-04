@@ -78,6 +78,58 @@ def legs(p, x, y, n, span, length, side=1, w=2.0):
         p.ink([(x + dx, y), (x + dx + side * 6, y + length * 0.6), (x + dx + side * 2, y + length)], w, INK, 0.85, 0.6)
 
 
+def ridgeline(x0, x1, base, px, h, seed=0, n=48, rough=0.09):
+    """An organic mountain outline: uneven shoulders, a few knobs, a slightly off-center summit."""
+    rnd = random.Random(seed)
+    lw, rw = px - x0, x1 - px
+    pts = []
+    for i in range(n + 1):
+        u = i / n
+        x = x0 + (x1 - x0) * u
+        d = (px - x) / lw if x <= px else (x - px) / rw          # 0 at the summit, 1 at the foot
+        prof = (1 - d) ** rnd.choice([1.15, 1.3]) if i else 0.0
+        knob = sum(a * math.sin(f * u * math.pi + ph) for a, f, ph in
+                   ((0.05, 3.1, seed), (0.035, 7.3, seed * 2.1), (0.02, 13.7, seed * 0.7)))
+        y = base - h * max(0.0, prof + knob * (1 - d) + rnd.uniform(-rough, rough) * 0.25 * (1 - d))
+        pts.append((x + rnd.uniform(-3, 3), min(base, y)))
+    pts[0], pts[-1] = (x0, base), (x1, base)
+    return pts
+
+
+def mountain(p, x0, x1, base, px, h, col, shade, seed=0):
+    top = ridgeline(x0, x1, base, px, h, seed)
+    m = p.poly_mask(top + [(x1, base + 6), (x0, base + 6)])
+    p.wash(m, col, 0.55, wobble=3, edge=0.7, mix=shade, rough=0.6, bloom=0.3)
+    rnd = random.Random(seed + 9)
+    # shadow side: the right flank from the summit down, bounded by a wandering valley line
+    k0 = top.index(max(top, key=lambda q: base - q[1])); sx, sy = top[k0]
+    right = top[k0:]
+    valley = []
+    for t in np.linspace(1, 0, 14):
+        vx = sx + (x1 - sx) * t * 0.55 + rnd.uniform(-8, 8)
+        vy = sy + (base - sy) * t + rnd.uniform(-6, 6)
+        valley.append((vx, vy))
+    sh = p.poly_mask(right + valley, blur=2) * m
+    p.wash(sh, shade, 0.4, wobble=3, edge=0.5, rough=0.7, gran=0.5)
+    for k in range(3):   # a few dry-brush gullies
+        gx = sx + rnd.uniform(-0.25, 0.35) * (x1 - x0) * 0.3
+        g = [(gx + j * rnd.uniform(2, 9), sy + 20 + j * (base - sy) * 0.11) for j in range(7)]
+        p.ink(g, rnd.uniform(1.0, 2.2), shade, 0.35, 2.5)
+    # snow: an irregular cap that drips down the gullies
+    cap = [q for q in top if q[1] < sy + h * 0.2]
+    if len(cap) > 2:
+        drips = []
+        for i, (x, y) in enumerate(cap[::-1]):
+            drips.append((x, y + h * rnd.uniform(0.07, 0.2) if i % 2 else y + h * rnd.uniform(0.03, 0.09)))
+        p.lift(p.poly_mask(cap + drips, blur=1.5), 0.75)
+    # broken, wobbly ink only along the ridge, with gaps
+    i = 1
+    while i < len(top) - 2:
+        j = min(len(top) - 1, i + rnd.randint(5, 11))
+        p.ink(top[i:j], rnd.uniform(1.0, 1.8), INK, rnd.uniform(0.45, 0.8), 1.6)
+        i = j + rnd.randint(1, 3)
+
+
 # ------------------------------------------------------------------ 0 parejitos
 def c0():
     p = Painting(W, H, seed=100)
@@ -86,7 +138,9 @@ def c0():
     # rooftops and papel picado line
     for i, x in enumerate(range(-20, 1220, 170)):
         h = 120 + 40 * ((i * 37) % 3)
-        quad(p, [(x, 640), (x + 150, 640), (x + 150, 640 - h), (x + 75, 600 - h), (x, 640 - h)],
+        rj = random.Random(i)
+        quad(p, [(x + rj.uniform(-4, 4), 640), (x + 150 + rj.uniform(-4, 4), 640), (x + 146 + rj.uniform(-5, 5), 640 - h + rj.uniform(-6, 6)),
+                 (x + 75 + rj.uniform(-12, 12), 600 - h + rj.uniform(-10, 8)), (x + 4 + rj.uniform(-5, 5), 640 - h + rj.uniform(-6, 6))],
              ['#3a2a5a', '#2a3a5a', '#45305a'][i % 3], 0.7, lw=1.2)
     fill_strokes(p, p.rect_mask(0, 640, W, 800), ['#5a4a3a', '#6a5a46', '#4a3c30'], 640, 800, thick=30, strength=0.6, seed=103)
     # seven pairs (glow, joined by a thread of light) and one dark single
@@ -292,9 +346,9 @@ def goat(p, x, y, s=1.0):
 def c5():
     p = Painting(W, H, seed=150)
     sky_bands(p, 0, 420, ['#a8c8e8', '#c8d8f0', '#98b8e0', '#d0dcf0'], n=8, gap=8, strength=0.5, seed=151)
-    for (x, h, col) in ((200, 240, '#6a7a9a'), (520, 300, '#5a6a8a'), (880, 260, '#6a7a9a'), (1120, 200, '#7a8aa8')):
-        quad(p, [(x - 230, 430), (x, 430 - h), (x + 230, 430)], col, 0.6, lw=1.2)
-        quad(p, [(x - 40, 430 - h * 0.83), (x, 430 - h), (x + 40, 430 - h * 0.83)], '#ffffff', 0.15, outline=False)
+    for i, (x0, x1, px, h, col, sh) in enumerate(((-60, 470, 190, 230, '#7a8aaa', '#4a5a7a'), (240, 820, 545, 300, '#6a7a9a', '#3e4c6c'),
+                                                   (640, 1110, 900, 250, '#7a8aaa', '#4a5a7a'), (930, 1270, 1125, 190, '#8a9ab4', '#5a6a8a'))):
+        mountain(p, x0, x1, 440, px, h, col, sh, seed=150 + 7 * i)
     fill_strokes(p, p.rect_mask(0, 430, W, 800), ['#7a9a4a', '#6a8a3a', '#8aa85a'], 430, 800, thick=30, strength=0.55, seed=153)
     # cracked boulder 64
     bx, by = 330, 520
