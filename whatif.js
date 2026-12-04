@@ -59,7 +59,7 @@
     const rules = cfg.rules, byId = Object.fromEntries(rules.map(r => [r.id, r]));
     const setOf = r => { const s = new Set(); for (const x of r.make(max)) if (x.w >= 1 && x.w <= max) s.add(x.w); return [...s].sort((a, b) => a - b); };
     const sets = Object.fromEntries(rules.map(r => [r.id, setOf(r)]));
-    const L = o => (o && typeof o === 'object' && !Array.isArray(o)) ? (o[lang] ?? o.en) : o;
+    const L = o => typeof o === 'function' ? o(lang) : (o && typeof o === 'object' && !Array.isArray(o)) ? (o[lang] ?? o.en) : o;
     const t = (k, v = {}) => {
       const setName = L(cfg.setName) || (lang === 'es' ? 'el nuevo conjunto' : 'set');
       let s = T[lang][k];
@@ -79,7 +79,7 @@
 
     function render() {
       const one = rules.filter(r => r.group === 'one'), two = rules.filter(r => r.group === 'two');
-      const card = r => `<label class="wi-rule"><input type="radio" name="${P}-rule" value="${r.id}" ${ruleId === r.id ? 'checked' : ''}><span><b>${L(r.title)}</b><span class="wi-d">${L(r.desc)}</span></span></label>`;
+      const card = r => `<label class="wi-rule"><input type="radio" name="${P}-rule" value="${r.id}" ${ruleId === r.id ? 'checked' : ''}><span><b>${L(r.title)}</b><span class="wi-d">${L(r.desc)}</span>${r.pic ? `<span class="wi-pic" aria-hidden="true">${L(r.pic)}</span>` : ''}</span></label>`;
       root.setAttribute('lang', lang);
       root.innerHTML = `
 <div class="wi-head"><div class="wi-modes" role="group" aria-label="${esc(t('modes'))}">
@@ -125,7 +125,7 @@ ${cfg.intro ? `<p class="wi-intro">${L(cfg.intro)}</p>` : ''}
 </div>
 <div class="wi-panel" ${mode === 'r' ? '' : 'hidden'}>
   <p>${t('rPage')}</p><div class="strip wi-page" id="${P}-page"></div>
-  <fieldset class="wi-step"><legend>${t('rPick')}</legend><div class="wi-rules">${rOpts.map(id => byId[id]).map(r => `<label class="wi-rule"><input type="radio" name="${P}-ropt" value="${r.id}"><span><b>${L(r.title)}</b><span class="wi-d">${L(r.desc)}</span></span></label>`).join('')}</div></fieldset>
+  <fieldset class="wi-step"><legend>${t('rPick')}</legend><div class="wi-rules">${rOpts.map(id => byId[id]).map(r => `<label class="wi-rule"><input type="radio" name="${P}-ropt" value="${r.id}"><span><b>${L(r.title)}</b><span class="wi-d">${L(r.desc)}</span>${r.pic ? `<span class="wi-pic" aria-hidden="true">${L(r.pic)}</span>` : ''}</span></label>`).join('')}</div></fieldset>
   <div class="row"><button type="button" class="primary" id="${P}-rcheck">${t('rCheck')}</button><button type="button" id="${P}-rnext">${t('rNext')}</button></div>
   <p class="wi-msg" id="${P}-rfb" aria-live="polite"></p>
 </div>`;

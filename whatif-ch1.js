@@ -7,6 +7,45 @@
   const pair = hs => max => { const H = hs(max), out = []; for (const a of H) for (const b of H) if (a <= b) out.push({ w: a + 5 + b, show: `${a} + 5 + ${b}` }); return out; };
   const even = max => range(2, max, 2), pos = max => range(1, max), odd = max => range(1, max, 2);
 
+
+  /* Diagrams: atoms as labeled circles (letter inside, weight below); a changed part gets a dashed ring and ✱. */
+  const HC = '#f6b8d6', OC = '#e5484d';
+  function mol(spec, note, noteChanged) {
+    const n = spec.length, Y = 56, gap = n === 4 ? 52 : 60, x0 = 110 - gap * (n - 1) / 2;
+    const at = spec.map((a, i) => ({ ...a, x: x0 + gap * i, y: Y }));
+    if (spec.top) at.push({ ...spec.top, x: 110, y: 18, side: true });
+    let g = '';
+    for (let i = 0; i + 1 < n; i++) g += `<line x1="${at[i].x}" y1="${Y}" x2="${at[i + 1].x}" y2="${Y}" stroke="currentColor" stroke-width="3" opacity=".45"/>`;
+    if (spec.top) g += `<line x1="110" y1="18" x2="110" y2="${Y}" stroke="currentColor" stroke-width="3" opacity=".45"/>`;
+    for (const a of at) {
+      const fill = a.el === 'H' ? HC : OC, ink = a.el === 'H' ? '#3b1028' : '#fff';
+      if (a.ch) g += `<circle cx="${a.x}" cy="${a.y}" r="22" fill="none" stroke="var(--ember)" stroke-width="2.5" stroke-dasharray="4 3"/>`;
+      g += `<circle cx="${a.x}" cy="${a.y}" r="16" fill="${fill}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>`;
+      g += `<text x="${a.x}" y="${a.y + 6}" text-anchor="middle" font-family="Roboto,sans-serif" font-weight="700" font-size="17" fill="${ink}">${a.el}</text>`;
+      const lx = a.side ? a.x + 26 : a.x, ly = a.side ? a.y + 5 : a.y + 38, anchor = a.side ? 'start' : 'middle';
+      g += `<text x="${lx}" y="${ly}" text-anchor="${anchor}" font-family="Roboto,sans-serif" font-size="15" font-style="${/^[a-z]$/.test(a.w) ? 'italic' : 'normal'}" font-weight="${a.ch ? 700 : 400}" fill="${a.ch ? 'var(--ember)' : 'currentColor'}">${a.ch ? '✱' : ''}${a.w}</text>`;
+    }
+    const nt = lang => typeof note === 'object' ? note[lang] : note;
+    return lang => `<svg viewBox="0 0 220 124" role="presentation">${g}<text x="110" y="118" text-anchor="middle" font-family="Roboto,sans-serif" font-size="14" font-weight="${noteChanged ? 700 : 400}" fill="${noteChanged ? 'var(--ember)' : 'currentColor'}">${noteChanged ? '✱ ' : ''}${nt(lang)}</text></svg>`;
+  };
+  const H = (w, ch) => ({ el: 'H', w, ch }), O = (w, ch) => ({ el: 'O', w: String(w), ch });
+  const withTop = (arr, top) => Object.assign(arr, { top });
+  const PICS = {
+    base: mol([H('h'), O(5), H('h')], 'h = 2, 4, 6, …'),
+    unequal: mol([H('a', 1), O(5), H('b', 1)], { en: 'a, b = 2, 4, 6, … (may differ)', es: 'a, b = 2, 4, 6, … (pueden diferir)' }),
+    anyh: mol([H('h'), O(5), H('h')], 'h = 1, 2, 3, …', true),
+    oddh: mol([H('h'), O(5), H('h')], 'h = 1, 3, 5, …', true),
+    o7: mol([H('h'), O(7, 1), H('h')], 'h = 2, 4, 6, …'),
+    h3: mol(withTop([H('h'), O(5), H('h')], H('h', 1)), 'h = 2, 4, 6, …'),
+    h2o2: mol([H('h'), O(5), O(5, 1), H('h')], 'h = 2, 4, 6, …'),
+    h3k: mol([H('h'), O(5), H('h')], 'h = 3, 6, 9, …', true),
+    h0: mol([H('h'), O(5), H('h')], 'h = 0, 2, 4, …', true),
+    free: mol([H('a', 1), O(5), H('b', 1)], { en: 'a, b = 1, 2, 3, … (may differ)', es: 'a, b = 1, 2, 3, … (pueden diferir)' }, true),
+    unodd: mol([H('a', 1), O(5), H('b', 1)], { en: 'a, b = 1, 3, 5, … (may differ)', es: 'a, b = 1, 3, 5, … (pueden diferir)' }, true),
+    o7odd: mol([H('h'), O(7, 1), H('h')], 'h = 1, 3, 5, …', true),
+    h3odd: mol(withTop([H('h'), O(5), H('h')], H('h', 1)), 'h = 1, 3, 5, …', true)
+  };
+
   const rules = [
     { id: 'base', group: 'base', make: equal(even, 2, [5]),
       title: { en: 'The original Book', es: 'El Libro original' },
@@ -154,6 +193,7 @@
              `Tres impares suman un impar, e impar + 5 es par.`] } }
   ];
 
+  rules.forEach(r => { r.pic = PICS[r.id]; });
   const el = document.getElementById('whatif-water');
   if (!el || !window.MW || !window.MW.whatIf) return;
   window.MW.whatIf(el, {
@@ -161,8 +201,8 @@
     setName: { en: 'Book', es: 'el nuevo Libro' },
     intro: { en: 'The Book of Water holds 9, 13, 17, …, every 4' + v('m') + ' + 1 from 9 on (Theorem 1.2). El Gran Pesado lets you rewrite one law of Mojadito. What happens to the Book?',
              es: 'El Libro del Agua tiene 9, 13, 17, …, todo 4' + v('m') + ' + 1 desde 9 (Teorema 1.2). El Gran Pesado te deja reescribir una ley de Mojadito. ¿Qué le pasa al Libro?' },
-    base: { en: 'H–O–H. Oxygen weighs 5. The two hydrogens match, and each weighs a positive even number. Molecules are shown as hydrogen + oxygen + hydrogen.',
-            es: 'H–O–H. El oxígeno pesa 5. Los dos hidrógenos son iguales, y cada uno pesa un número par positivo. Las moléculas se muestran como hidrógeno + oxígeno + hidrógeno.' },
+    base: { en: 'H–O–H. Oxygen weighs 5. The two hydrogens match, and each weighs a positive even number. Molecules are shown as hydrogen + oxygen + hydrogen. In the pictures, ✱ and a dashed ring mark what each rule changes.',
+            es: 'H–O–H. El oxígeno pesa 5. Los dos hidrógenos son iguales, y cada uno pesa un número par positivo. Las moléculas se muestran como hidrógeno + oxígeno + hidrógeno. En los dibujos, ✱ y un anillo punteado marcan lo que cambia cada regla.' },
     rules,
     reverse: { options: ['base', 'unequal', 'anyh', 'oddh', 'o7', 'h3', 'h2o2', 'h3k', 'h0'],
                pages: ['oddh', 'h3', 'o7', 'h0', 'unequal', 'h2o2', 'anyh', 'base'] }
