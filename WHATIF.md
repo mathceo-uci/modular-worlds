@@ -8,6 +8,8 @@
 
 **Which rule wrote this page?** mode: see the first members of a set and pick the rule that made it. When two rules make the same set, students are told and asked to find the second rule.
 
+Each rule can carry an optional `pic` (an SVG string, an {en, es} pair, or a function of the language) shown under its card; whatif-ch1.js draws molecules this way.
+
 Labels are EN/ES (button in the top right; the choice is remembered in the browser). There are no timers, scores or ability labels. Filled cells show a ★ and screen-reader text as well as color, and the animation is skipped when the reader prefers reduced motion.
 
 ## Adding a lab
