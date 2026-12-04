@@ -43,3 +43,4 @@
 .wi-pic{display:block;margin-top:auto;padding-top:8px}
 .wi-pic svg{display:block;width:100%;max-width:220px;height:auto;color:var(--ink)}
 .wi-legend{font-size:14px;color:var(--mute);margin:0 0 8px}
+.wi-page .wi-empty{min-width:auto;padding:0 12px;font-style:italic}

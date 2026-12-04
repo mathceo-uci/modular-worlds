@@ -14,7 +14,7 @@
       fOther: 'Something else (describe it in words)', fMin: 'Starting from (smallest number)', words: 'In words (optional)',
       open: 'Open the new {set}', s3: '3. The new {set} fills in', cols: 'Columns', skip: 'Show all now',
       colsNote: 'Each column holds the numbers with the same remainder when divided by {c}.', rem: 'rem', inBook: 'in the new {set}',
-      summary: 'Up to {max}, the new {set} has {n} numbers: {list}.', made: 'Examples being made',
+      summary: 'Up to {max}, the new {set} has {n} numbers: {list}.', summary1: 'Up to {max}, the new {set} has 1 number: {list}.', summary0: 'Up to {max}, the new {set} has no numbers at all.', fNone: 'No numbers at all', none: 'no numbers at all', made: 'Examples being made',
       s4: '4. Compare and revise', recheck: 'Check my revised conjecture', your: 'Your conjecture: {c}.',
       fit: 'Your conjecture matches every number in the grid, 1 to {max}. A grid cannot show that it goes on forever, so look at why.',
       extra: 'Your conjecture includes {list}, but {they} not in the new {set}.', miss: 'The new {set} has {list}, which your conjecture leaves out.',
@@ -23,7 +23,7 @@
       rPage: 'Here is a page from a rewritten {set}:', rPick: 'Which rule wrote it?', rCheck: 'Check', rNext: 'Another page',
       rYes: 'Yes. “{r}” writes exactly this page.', rMore: 'Another rule writes exactly the same page. Can you find it?',
       rSame: 'Different rules, same page: {list}. A set does not always tell you which rule made it.',
-      rNo: '“{r}” writes {list}, … Compare it with this page: where does it start, and how big is each step?', rChoose: 'Choose a rule first.',
+      rNo: '“{r}” writes {list}. Compare it with this page: where does it start, and how big is each step?', rChoose: 'Choose a rule first.',
       and: 'and', ruleWord: 'Rule'
     },
     es: {
@@ -34,7 +34,7 @@
       fOther: 'Otra cosa (descríbela con palabras)', fMin: 'A partir de (el número más pequeño)', words: 'Con palabras (opcional)',
       open: 'Abrir {set}', s3: '3. {Set} se llena', cols: 'Columnas', skip: 'Mostrar todo ya',
       colsNote: 'Cada columna tiene los números con el mismo residuo al dividir entre {c}.', rem: 'res', inBook: 'en {set}',
-      summary: 'Hasta {max}, {set} tiene {n} números: {list}.', made: 'Ejemplos que se van formando',
+      summary: 'Hasta {max}, {set} tiene {n} números: {list}.', summary1: 'Hasta {max}, {set} tiene 1 número: {list}.', summary0: 'Hasta {max}, {set} no tiene ningún número.', fNone: 'Ningún número', none: 'ningún número', made: 'Ejemplos que se van formando',
       s4: '4. Compara y revisa', recheck: 'Revisar mi nueva conjetura', your: 'Tu conjetura: {c}.',
       fit: 'Tu conjetura coincide con todos los números de la cuadrícula, del 1 al {max}. Una cuadrícula no puede mostrar que sigue para siempre: mira por qué.',
       extra: 'Tu conjetura incluye {list}, pero {they} en {set}.', miss: '{Set} tiene {list}, y tu conjetura no {lo}.',
@@ -43,7 +43,7 @@
       rPage: 'Esta es una página reescrita:', rPick: '¿Qué regla la escribió?', rCheck: 'Revisar', rNext: 'Otra página',
       rYes: 'Sí. «{r}» escribe exactamente esta página.', rMore: 'Otra regla escribe exactamente la misma página. ¿Puedes encontrarla?',
       rSame: 'Reglas distintas, la misma página: {list}. Un conjunto no siempre dice qué regla lo hizo.',
-      rNo: '«{r}» escribe {list}, … Compárala con esta página: ¿dónde empieza y de cuánto en cuánto avanza?', rChoose: 'Primero elige una regla.',
+      rNo: '«{r}» escribe {list}. Compárala con esta página: ¿dónde empieza y de cuánto en cuánto avanza?', rChoose: 'Primero elige una regla.',
       and: 'y', ruleWord: 'Regla'
     }
   };
@@ -65,7 +65,7 @@
       let s = T[lang][k];
       s = s.replace('{Set}', cap(setName)).replace(/\{set\}/g, setName);
       for (const [a, b] of Object.entries(v)) s = s.split('{' + a + '}').join(b);
-      return s;
+      return s.replace(/…\./g, '…');
     };
     const listText = (a, n = 12) => a.slice(0, n).join(', ') + (a.length > n ? ', …' : '');
     const joinAnd = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' ' + t('and') + ' ' + a[a.length - 1];
@@ -95,7 +95,7 @@ ${cfg.intro ? `<p class="wi-intro">${L(cfg.intro)}</p>` : ''}
   <fieldset class="wi-step" id="${P}-s2" ${ruleId ? '' : 'disabled'}><legend>${t('s2')}</legend>
    <p class="small">${t('s2hint')}</p>
    <div class="wi-forms">
-    ${['all', 'odd', 'even'].map(f => `<label><input type="radio" name="${P}-form" value="${f}"> ${t('f' + cap(f))}</label>`).join('')}
+    ${['all', 'odd', 'even', 'none'].map(f => `<label><input type="radio" name="${P}-form" value="${f}"> ${t('f' + cap(f))}</label>`).join('')}
     <label class="wi-remrow"><input type="radio" name="${P}-form" value="rem"> ${t('fRem')}
       <input type="number" id="${P}-r" min="0" max="20" aria-label="${esc(t('fRem'))}"> ${t('fRemB')}
       <input type="number" id="${P}-d" min="2" max="20" aria-label="${esc(t('fRemB'))}"></label>
@@ -143,7 +143,7 @@ ${cfg.intro ? `<p class="wi-intro">${L(cfg.intro)}</p>` : ''}
       if (keep.form) { const el = root.querySelector(`input[name="${P}-form"][value="${keep.form}"]`); if (el) el.checked = true; }
       if (keep.r != null) { id('r').value = keep.r; id('d').value = keep.d; id('min').value = keep.min; id('words').value = keep.words; }
       if (mode === 'r') showPage();
-      if (ruleId && lit.size && stage >= 3) { showGrid(true); if (stage >= 4) feedback(); if (stage >= 5) showWhy(stepShown); }
+      if (ruleId && stage >= 3) { showGrid(true); if (stage >= 4) feedback(); if (stage >= 5) showWhy(stepShown); }
     }
     let stage = 0;
 
@@ -176,10 +176,10 @@ ${cfg.intro ? `<p class="wi-intro">${L(cfg.intro)}</p>` : ''}
       const mn = id('min').value === '' ? -Infinity : +id('min').value;
       const r = +id('r').value, d = +id('d').value;
       if (f === 'rem' && !(d >= 2 && Number.isInteger(r))) return null;
-      const test = { all: n => true, odd: n => n % 2 !== 0, even: n => n % 2 === 0, rem: n => ((n % d) + d) % d === ((r % d) + d) % d, other: null }[f];
+      const test = { all: n => true, odd: n => n % 2 !== 0, even: n => n % 2 === 0, rem: n => ((n % d) + d) % d === ((r % d) + d) % d, none: n => false, other: null }[f];
       let text = f === 'rem' ? `${t('fRem').toLowerCase()} ${r} ${t('fRemB')} ${d}` : t('f' + cap(f)).toLowerCase();
       if (f === 'other') text = id('words').value.trim() || t('fOther').toLowerCase();
-      if (mn > -Infinity && f !== 'other') text += `, ${t('fMin').split('(')[0].trim().toLowerCase()} ${mn}`;
+      if (mn > -Infinity && f !== 'other' && f !== 'none') text += `, ${t('fMin').split('(')[0].trim().toLowerCase()} ${mn}`;
       return { f, text, pred: test && (n => n >= mn && test(n)) };
     }
 
@@ -227,7 +227,7 @@ ${cfg.intro ? `<p class="wi-intro">${L(cfg.intro)}</p>` : ''}
       for (const n of sets[ruleId]) light(n, false);
       summary(); stage = Math.max(stage, 4); feedback();
     }
-    function summary() { const s = sets[ruleId]; id('sum').textContent = t('summary', { max, n: s.length, list: listText(s, 10) }).replace('….', '…'); }
+    function summary() { const s = sets[ruleId]; id('sum').textContent = t(s.length === 0 ? 'summary0' : s.length === 1 ? 'summary1' : 'summary', { max, n: s.length, list: listText(s, 10) }).replace('….', '…'); }
 
     /* compare + revise */
     function feedback() {
@@ -260,7 +260,7 @@ ${cfg.intro ? `<p class="wi-intro">${L(cfg.intro)}</p>` : ''}
     function showPage() {
       if (!rPages.length) return;
       const s = sets[rPages[rPage]];
-      id('page').innerHTML = s.slice(0, 10).map(n => `<span>${n}</span>`).join('') + (s.length > 10 ? '<span aria-label="and so on">…</span>' : '');
+      id('page').innerHTML = !s.length ? `<span class="wi-empty">${esc(t('none'))}</span>` : s.slice(0, 10).map(n => `<span>${n}</span>`).join('') + (s.length > 10 ? '<span aria-label="and so on">…</span>' : '');
     }
     function checkPage() {
       const pick = (root.querySelector(`input[name="${P}-ropt"]:checked`) || {}).value, fb = id('rfb');
@@ -273,7 +273,7 @@ ${cfg.intro ? `<p class="wi-intro">${L(cfg.intro)}</p>` : ''}
         if (ok.length > 1) s += ' ' + (rFound.size < ok.length ? t('rMore') : t('rSame', { list: joinAnd(ok.map(name)) }));
         fb.innerHTML = `<span aria-hidden="true">✓ </span>${esc(s)}`; fb.className = 'wi-msg ok';
       } else {
-        fb.textContent = t('rNo', { r: name(pick), list: sets[pick].slice(0, 6).join(', ') }); fb.className = 'wi-msg';
+        fb.textContent = t('rNo', { r: name(pick), list: sets[pick].length ? listText(sets[pick], 6) : t('none') }); fb.className = 'wi-msg';
       }
     }
 
