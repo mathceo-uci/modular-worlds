@@ -1,0 +1,520 @@
+/* Game Room · Puzzles tab (EN/ES). Lamp Moduku, torus tic-tac-toe, Factor Fog,
+   Progression Four, peg solitaire, the every-remainder grid, the gota dice table.
+   Puzzle data verified unique by two solvers (backtracking + Z3), Dec 2026. */
+(function () {
+  const root = document.getElementById('tab-puzzles');
+  if (!root) return;
+  const $ = s => root.querySelector(s);
+  let lang = (() => { try { return localStorage.getItem('mw-lang') === 'es' ? 'es' : 'en'; } catch (e) { return 'en'; } })();
+  const T = (en, es) => (lang === 'es' ? es : en);
+  const hooks = [];
+  const onLang = f => { hooks.push(f); f(); };
+  function setLang(l) {
+    lang = l; root.dataset.lang = l;
+    try { localStorage.setItem('mw-lang', l); } catch (e) {}
+    root.querySelectorAll('.pz-lang .lg').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+    hooks.forEach(f => f());
+  }
+  root.querySelectorAll('.pz-lang .lg').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  root.dataset.lang = lang;
+  root.querySelectorAll('.pz-lang .lg').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const bi = (en, es) => `<span lang="en">${en}</span><span lang="es">${es ?? en}</span>`;
+  /* a status line that re-renders itself when the language changes */
+  function say(el, fn) { el._say = fn; el.innerHTML = fn ? fn() : ''; }
+  onLang(() => root.querySelectorAll('.status').forEach(el => { if (el._say) el.innerHTML = el._say(); }));
+  function seg(id, items, init, fn, label) {
+    const box = $('#' + id);
+    box.innerHTML = items.map(([v, en, es]) => `<button type="button" data-v="${v}" aria-pressed="${String(v) === String(init)}">${bi(en, es)}</button>`).join('');
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      fn(b.dataset.v);
+    });
+    if (label) onLang(() => box.setAttribute('aria-label', T(label[0], label[1])));
+  }
+  /* arrow keys move focus inside a grid of cells (data-i = index, cols = n) */
+  function gridNav(box, nn, sel) {
+    box.addEventListener('keydown', e => {
+      const n = typeof nn === 'function' ? nn() : nn;
+      const k = e.key, d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -n, ArrowDown: n }[k];
+      if (d === undefined) return;
+      const cur = e.target.closest(sel); if (!cur) return;
+      const cells = [...box.querySelectorAll(sel)];
+      let i = +cur.dataset.i + d;
+      while (i >= 0 && i < n * n) { const c = cells.find(x => +x.dataset.i === i); if (c) { e.preventDefault(); c.focus(); if (c.select) c.select(); return; } i += d; }
+    });
+  }
+  const rnd = k => Math.floor(Math.random() * k);
+  const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+
+  /* =================== LAMP MODUKU =================== */
+  {
+    const P = [
+      { id: 'dock', en: 'Dock: 4 × 4, mod 5', es: 'Muelle: 4 × 4, mód 5', n: 4, p: 5, g: 2, bh: 2, bw: 2,
+        map: ['ABBB', 'ACDD', 'ECDF', 'EGGF'], t: { A: 3, B: 1, C: 4, D: 2, E: 3, F: 3, G: 1 } },
+      { id: 'sea', en: 'Open sea: 6 × 6, mod 7', es: 'Mar abierto: 6 × 6, mód 7', n: 6, p: 7, g: 3, bh: 2, bw: 3,
+        map: ['ABBCCD', 'ABEEED', 'FFEGGH', 'FIIIJH', 'KKLLJH', 'MMLLNN'],
+        t: { A: 2, B: 1, C: 3, D: 5, E: 4, F: 2, G: 1, H: 5, I: 5, J: 3, K: 6, L: 4, M: 4, N: 1 } }
+    ];
+    const state = {}; let cur = P[0], glass = false;
+    const grid = $('#lm-grid'), stat = $('#lm-stat');
+    const logOf = pz => { const L = {}; let x = 1; for (let e = 0; e < pz.p - 1; e++) { L[x] = e; x = x * pz.g % pz.p; } return L; };
+    function render() {
+      const pz = cur, n = pz.n, v = state[pz.id] || (state[pz.id] = Array(n * n).fill(0)), L = logOf(pz);
+      const cage = (r, c) => pz.map[r][c];
+      const first = {};
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (!(cage(r, c) in first)) first[cage(r, c)] = r * n + c;
+      grid.style.setProperty('--n', n);
+      grid.setAttribute('aria-label', T(`Lamp Moduku, ${pz.en}`, `Moduku de faroles, ${pz.es}`));
+      let h = '';
+      for (let r = 0; r < n; r++) {
+        h += '<div role="row" class="mk-row">';
+        for (let c = 0; c < n; c++) {
+          const i = r * n + c, k = cage(r, c), t = pz.t[k];
+          const cls = ['mk-c'];
+          if (r === 0 || cage(r - 1, c) !== k) cls.push('bt');
+          if (r === n - 1 || cage(r + 1, c) !== k) cls.push('bb');
+          if (c === 0 || cage(r, c - 1) !== k) cls.push('bl');
+          if (c === n - 1 || cage(r, c + 1) !== k) cls.push('br');
+          if ((Math.floor(r / pz.bh) + Math.floor(c / pz.bw)) % 2) cls.push('shade');
+          const lab = first[k] === i ? `<span class="mk-k" aria-hidden="true">${k} ×≡${t}${glass ? `<br>Σ≡${L[t]}` : ''}</span>` : '';
+          const aria = T(`Row ${r + 1}, column ${c + 1}. Cage ${k}: product ≡ ${t} mod ${pz.p}.`, `Fila ${r + 1}, columna ${c + 1}. Jaula ${k}: producto ≡ ${t} mód ${pz.p}.`);
+          const pw = glass && v[i] ? `<span class="mk-pw" aria-hidden="true">${pz.g}<sup>${L[v[i]]}</sup></span>` : '';
+          h += `<div role="gridcell" class="${cls.join(' ')}">${lab}<input data-i="${i}" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="${esc(aria)}" value="${v[i] || ''}">${pw}</div>`;
+        }
+        h += '</div>';
+      }
+      grid.innerHTML = h;
+      const tb = $('#lm-table');
+      if (glass) {
+        let row1 = '', row2 = '';
+        for (let e = 0, x = 1; e < pz.p - 1; e++, x = x * pz.g % pz.p) { row1 += `<td>${pz.g}<sup>${e}</sup></td>`; row2 += `<td>${x}</td>`; }
+        tb.innerHTML = `<table class="pz-tbl"><caption>${T(`Powers of ${pz.g} mod ${pz.p}`, `Potencias de ${pz.g} mód ${pz.p}`)}</caption><tr><th scope="row">${T('power', 'potencia')}</th>${row1}</tr><tr><th scope="row">${T('digit', 'dígito')}</th>${row2}</tr></table><p class="note">${T(`Cage labels now also show Σ: what the exponents must add up to, mod ${pz.p - 1}.`, `Las etiquetas de las jaulas ahora muestran también Σ: cuánto deben sumar los exponentes, módulo ${pz.p - 1}.`)}</p>`;
+      } else tb.innerHTML = '';
+    }
+    grid.addEventListener('input', e => {
+      const inp = e.target.closest('input'); if (!inp) return;
+      const pz = cur, ch = inp.value.slice(-1), d = +ch;
+      const v = state[pz.id];
+      v[+inp.dataset.i] = (d >= 1 && d <= pz.n) ? d : 0;
+      inp.value = v[+inp.dataset.i] || '';
+      if (glass) { const keep = +inp.dataset.i; render(); const x = grid.querySelector(`input[data-i="${keep}"]`); x && x.focus(); }
+      say(stat, null);
+      if (v.every(x => x)) check();
+    });
+    gridNav(grid, () => cur.n, 'input');
+    function check() {
+      const pz = cur, n = pz.n, v = state[pz.id], issues = [], bad = new Set();
+      const groups = [];
+      for (let r = 0; r < n; r++) groups.push([T(`Row ${r + 1}`, `La fila ${r + 1}`), [...Array(n)].map((_, c) => r * n + c)]);
+      for (let c = 0; c < n; c++) groups.push([T(`Column ${c + 1}`, `La columna ${c + 1}`), [...Array(n)].map((_, r) => r * n + c)]);
+      for (let R = 0; R < n; R += pz.bh) for (let C = 0; C < n; C += pz.bw) {
+        const cells = []; for (let r = 0; r < pz.bh; r++) for (let c = 0; c < pz.bw; c++) cells.push((R + r) * n + C + c);
+        groups.push([T(`The box at row ${R + 1}, column ${C + 1}`, `La caja de la fila ${R + 1}, columna ${C + 1}`), cells]);
+      }
+      for (const [name, cells] of groups) {
+        const seen = {};
+        for (const i of cells) if (v[i]) { if (seen[v[i]] !== undefined) { issues.push(T(`${name} has two ${v[i]}s.`, `${name} tiene dos ${v[i]}.`)); bad.add(i); bad.add(seen[v[i]]); } else seen[v[i]] = i; }
+      }
+      const cages = {};
+      for (let i = 0; i < n * n; i++) (cages[pz.map[Math.floor(i / n)][i % n]] ||= []).push(i);
+      for (const [k, cells] of Object.entries(cages)) {
+        if (cells.every(i => v[i])) {
+          const pr = cells.reduce((a, i) => a * v[i] % pz.p, 1);
+          if (pr !== pz.t[k]) { issues.push(T(`Cage ${k} multiplies to ${pr}, not ${pz.t[k]}, mod ${pz.p}.`, `La jaula ${k} da producto ${pr}, no ${pz.t[k]}, mód ${pz.p}.`)); cells.forEach(i => bad.add(i)); }
+        }
+      }
+      grid.querySelectorAll('input').forEach(x => { const b = bad.has(+x.dataset.i); x.classList.toggle('bad', b); x.setAttribute('aria-invalid', String(b)); });
+      const empty = v.filter(x => !x).length;
+      say(stat, () => issues.length ? (issues.length > 4 ? issues.slice(0, 4).concat(T(`…and ${issues.length - 4} more.`, `…y ${issues.length - 4} más.`)) : issues).join('\n')
+        : empty ? T(`No conflicts so far. ${empty} cells to go.`, `Sin conflictos por ahora. Faltan ${empty} casillas.`)
+          : T('Solved! Every row, column, box and cage checks out.', '¡Resuelto! Todas las filas, columnas, cajas y jaulas cumplen.'));
+      stat.classList.toggle('ok', !issues.length && !empty);
+    }
+    seg('lm-pick', P.map(p => [p.id, p.en, p.es]), 'dock', id => { cur = P.find(p => p.id === id); say(stat, null); render(); }, ['Puzzle', 'Acertijo']);
+    $('#lm-glass').addEventListener('click', e => { glass = !glass; e.currentTarget.setAttribute('aria-pressed', String(glass)); render(); });
+    $('#lm-check').addEventListener('click', check);
+    $('#lm-clear').addEventListener('click', () => { state[cur.id] = Array(cur.n * cur.n).fill(0); say(stat, null); render(); });
+    onLang(render);
+  }
+
+  /* =================== TORUS TIC-TAC-TOE =================== */
+  {
+    const LINES = {
+      torus: (() => { const L = []; const cells = [...Array(9).keys()];
+        for (let a = 0; a < 9; a++) for (let b = a + 1; b < 9; b++) for (let c = b + 1; c < 9; c++) {
+          const rs = (Math.floor(a / 3) + Math.floor(b / 3) + Math.floor(c / 3)) % 3, cs = (a % 3 + b % 3 + c % 3) % 3;
+          if (!rs && !cs) L.push([a, b, c]); }
+        return L; })(),
+      flat: [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]]
+    };
+    let shape = 'torus', first = 'you', B, you, cpu, over, win, turn, lastI = null;
+    const score = { torus: [0, 0, 0], flat: [0, 0, 0] };
+    const board = $('#tt-board'), stat = $('#tt-stat'), wall = $('#tt-wall');
+    const winner = b => { for (const l of LINES[shape]) if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[1]] === b[l[2]]) return l; return null; };
+    const memo = new Map();
+    function mm(b, me, op) { // score for player 'me' to move
+      const key = shape + b.join('') + me; if (memo.has(key)) return memo.get(key);
+      let best = -Infinity;
+      const free = b.map((x, i) => x ? -1 : i).filter(i => i >= 0);
+      if (!free.length) { memo.set(key, 0); return 0; }
+      for (const i of free) {
+        b[i] = me; let s;
+        if (winner(b)) s = 10 + free.length; else s = -mm(b, op, me);
+        b[i] = ''; if (s > best) best = s;
+      }
+      memo.set(key, best); return best;
+    }
+    const cellName = i => `(${Math.floor(i / 3) + 1}, ${i % 3 + 1})`;
+    function render() {
+      board.setAttribute('aria-label', T(shape === 'torus' ? 'Torus board' : 'Flat board', shape === 'torus' ? 'Tablero en dona' : 'Tablero plano'));
+      board.innerHTML = [0, 1, 2].map(r => `<div role="row" class="tt-row">${[0, 1, 2].map(c => { const i = r * 3 + c;
+        const lab = T(`Row ${r + 1}, column ${c + 1}: ${B[i] || 'empty'}`, `Fila ${r + 1}, columna ${c + 1}: ${B[i] || 'vacía'}`);
+        return `<div role="gridcell"><button type="button" data-i="${i}" class="tt-c${win && win.includes(i) ? ' win' : ''}" aria-label="${lab}"${B[i] || over || turn !== you ? ' aria-disabled="true"' : ''}>${B[i]}</button></div>`; }).join('')}</div>`).join('');
+      let w = '';
+      for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) {
+        const i = (r % 3) * 3 + c % 3, mid = r >= 3 && r < 6 && c >= 3 && c < 6;
+        w += `<span class="${mid ? 'mid' : ''}${win && win.includes(i) ? ' win' : ''}">${B[i]}</span>`;
+      }
+      wall.innerHTML = shape === 'torus' ? w : '';
+      wall.hidden = shape !== 'torus';
+      const s = score[shape];
+      $('#tt-score').textContent = T(`${shape === 'torus' ? 'Torus' : 'Flat'} games: you ${s[0]}, computer ${s[1]}, draws ${s[2]}.`, `Partidas ${shape === 'torus' ? 'en dona' : 'planas'}: tú ${s[0]}, computadora ${s[1]}, empates ${s[2]}.`);
+    }
+    function after() {
+      const l = winner(B);
+      if (l) { over = true; win = l; const who = B[l[0]]; score[shape][who === you ? 0 : 1]++;
+        say(stat, () => (who === you ? T('You win', 'Ganas tú') : T('The computer wins', 'Gana la computadora')) + T(' with the line ', ' con la línea ') + l.map(cellName).join(', ') + '.'); }
+      else if (B.every(x => x)) { over = true; score[shape][2]++; say(stat, () => T('A draw.', 'Empate.')); }
+      else say(stat, () => turn === you ? T(`Your turn (you are ${you}).`, `Tu turno (eres ${you}).`) : T('The computer is thinking…', 'La computadora piensa…'));
+      render();
+    }
+    function cpuMove() {
+      if (over) return;
+      const free = B.map((x, i) => x ? -1 : i).filter(i => i >= 0);
+      let best = -Infinity, opts = [];
+      for (const i of free) { B[i] = cpu; const s = winner(B) ? 10 + free.length : -mm(B, you, cpu); B[i] = '';
+        if (s > best) { best = s; opts = [i]; } else if (s === best) opts.push(i); }
+      B[opts[rnd(opts.length)]] = cpu; turn = you; after();
+      if (lastI != null && root.contains(document.activeElement) === false) { const f = board.querySelector(`[data-i="${lastI}"]`); f && f.focus(); }
+    }
+    function start() {
+      B = Array(9).fill(''); over = false; win = null;
+      you = first === 'you' ? 'X' : 'O'; cpu = you === 'X' ? 'O' : 'X'; turn = 'X';
+      after(); if (turn === cpu) setTimeout(cpuMove, 350);
+    }
+    board.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b || over || turn !== you) return;
+      const i = +b.dataset.i; if (B[i]) return;
+      B[i] = you; turn = cpu; lastI = i; after(); board.querySelector(`[data-i="${i}"]`).focus();
+      if (!over) setTimeout(cpuMove, 350);
+    });
+    gridNav(board, 3, 'button');
+    seg('tt-shape', [['torus', 'Torus (12 lines)', 'Dona (12 líneas)'], ['flat', 'Flat (8 lines)', 'Plano (8 líneas)']], 'torus', v => { shape = v; start(); }, ['Board', 'Tablero']);
+    seg('tt-first', [['you', 'You start', 'Empiezas tú'], ['cpu', 'Computer starts', 'Empieza la computadora']], 'you', v => { first = v; start(); }, ['Who starts', 'Quién empieza']);
+    $('#tt-new').addEventListener('click', start);
+    start(); onLang(render);
+  }
+
+  /* =================== FACTOR FOG =================== */
+  {
+    const KEYS = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37];
+    const isPrime = n => { if (n < 2 || n % 1) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+    const factor = n => { const f = []; for (let d = 2; d * d <= n; d++) while (n % d === 0) { f.push(d); n /= d; } if (n > 1) f.push(n); return f; };
+    let mode = 'fog', N, F, guessed, misses, over;
+    const stat = $('#fg-stat'), MAXM = 7;
+    function pick() {
+      for (;;) {
+        const n = 24 + rnd(1977), f = factor(n);
+        if (f.length < 3 || f.length > 7) continue;
+        const big = f[f.length - 1];
+        if (big > 37 && (Math.random() < 0.8 || big > 97)) continue;
+        return n;
+      }
+    }
+    function islands() {
+      const svg = $('#fg-map'); let h = `<title id="fg-maplbl">${T(`Seven islands: ${MAXM - misses} clear, ${misses} in fog.`, `Siete islas: ${MAXM - misses} despejadas, ${misses} en la niebla.`)}</title>`;
+      for (let k = 0; k < MAXM; k++) {
+        const x = 50 + k * 100, fog = k < misses;
+        h += `<g class="isl${fog ? ' fog' : ''}"><ellipse cx="${x}" cy="85" rx="38" ry="${22 + (k * 7) % 12}"/><path d="M${x - 14} 70 q14 -${26 + (k * 5) % 14} 28 0" class="hill"/>${fog ? `<rect x="${x - 46}" y="40" width="92" height="80" rx="30" class="mist"/><text x="${x}" y="88" text-anchor="middle">${T('fog', 'niebla')}</text>` : ''}</g>`;
+      }
+      svg.innerHTML = h;
+    }
+    function render() {
+      const known = F.map(p => guessed.has(p));
+      $('#fg-blanks').innerHTML = F.map((p, i) => `<span class="fb${known[i] ? ' on' : ''}">${known[i] ? p : '_'}</span>`).join(' × ')
+        + `<span class="sr-only">${T(`${F.length} blanks, ${known.filter(x => x).length} filled.`, `${F.length} espacios, ${known.filter(x => x).length} llenos.`)}</span>`;
+      $('#fg-num').textContent = mode === 'sky' || over ? T(`Number: ${N}`, `Número: ${N}`) : T(`Number: hidden, ${F.length} prime factors, blanks in increasing order`, `Número: oculto, ${F.length} factores primos, espacios en orden creciente`);
+      $('#fg-keys').innerHTML = KEYS.map(p => { const g = guessed.has(p), hit = g && N % p === 0;
+        return `<button type="button" data-p="${p}" ${g || over ? 'disabled' : ''} aria-label="${p}${g ? (hit ? T(', a factor', ', es factor') : T(', not a factor', ', no es factor')) : ''}">${p}${g ? `<small>${hit ? '✓' : '✗'}</small>` : ''}</button>`; }).join('');
+      islands();
+    }
+    function guess(p) {
+      if (over) return;
+      if (!isPrime(p)) { say(stat, () => T(`${p} is not prime. That guess does not count.`, `${p} no es primo. Ese intento no cuenta.`)); return; }
+      if (guessed.has(p)) { say(stat, () => T(`You already tried ${p}.`, `Ya probaste ${p}.`)); return; }
+      guessed.add(p);
+      if (N % p === 0) {
+        const k = F.filter(x => x === p).length;
+        if (F.every(x => guessed.has(x))) { over = true; say(stat, () => T(`Clear skies! ${N} = ${F.join(' × ')}.`, `¡Cielo despejado! ${N} = ${F.join(' × ')}.`)); }
+        else say(stat, () => T(`${p} divides it: ${k} blank${k > 1 ? 's' : ''} filled.`, `${p} lo divide: ${k} espacio${k > 1 ? 's' : ''} lleno${k > 1 ? 's' : ''}.`));
+      } else {
+        misses++;
+        if (misses >= MAXM) { over = true; say(stat, () => T(`The fog covers every island. The number was ${N} = ${F.join(' × ')}.`, `La niebla cubre todas las islas. El número era ${N} = ${F.join(' × ')}.`)); }
+        else say(stat, () => T(`${p} does not divide it. Fog on ${misses} of ${MAXM} islands.`, `${p} no lo divide. Niebla en ${misses} de ${MAXM} islas.`));
+      }
+      render();
+    }
+    function start(n) { N = n || pick(); F = factor(N); guessed = new Set(); misses = 0; over = false;
+      say(stat, () => T('Guess a prime.', 'Adivina un primo.')); render(); }
+    $('#fg-keys').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { guess(+b.dataset.p); const nb = $('#fg-keys button:not([disabled])'); if (b.disabled && nb) nb.focus(); } });
+    $('#fg-try').addEventListener('click', () => { const p = +$('#fg-other').value; if (p) guess(p); });
+    $('#fg-other').addEventListener('keydown', e => { if (e.key === 'Enter') $('#fg-try').click(); });
+    $('#fg-new').addEventListener('click', () => start());
+    $('#fg-use').addEventListener('click', () => { const n = Math.round(+$('#fg-own').value);
+      if (n >= 2 && n <= 9999) { $('#fg-own').value = ''; start(n); } else say(stat, () => T('Type a whole number from 2 to 9999.', 'Escribe un número entero del 2 al 9999.')); });
+    seg('fg-mode', [['fog', 'Fog', 'Niebla'], ['sky', 'Clear sky', 'Cielo despejado']], 'fog', v => { mode = v; render(); }, ['Mode', 'Modo']);
+    start(); onLang(render);
+  }
+
+  /* =================== PROGRESSION FOUR =================== */
+  {
+    let N = 35, K = 4, opp = 'cpu', own, turn, over, APs, winAP;
+    const line = $('#pg-line'), stat = $('#pg-stat');
+    const mk = p => p === 1 ? 'X' : 'O';
+    function aps() { const L = []; for (let d = 1; (K - 1) * d < N; d++) for (let a = 1; a + (K - 1) * d <= N; a++) L.push([...Array(K)].map((_, i) => a + i * d)); return L; }
+    function open() { return APs.filter(ap => { const s = new Set(ap.map(x => own[x])); s.delete(0); return s.size < 2; }).length; }
+    function render() {
+      line.innerHTML = [...Array(N)].map((_, i) => { const x = i + 1, o = own[x];
+        const lab = `${x}${o ? T(`, taken by ${mk(o)}`, `, de ${mk(o)}`) : ''}`;
+        return `<button type="button" data-x="${x}" class="pg-n${o ? ' p' + o : ''}${winAP && winAP.includes(x) ? ' win' : ''}" aria-label="${lab}"${o || over ? ' aria-disabled="true"' : ''}>${x}<small aria-hidden="true">${o ? mk(o) : ''}</small></button>`; }).join('');
+    }
+    function status() {
+      say(stat, () => {
+        if (winAP) return T(`${mk(own[winAP[0]])} wins with ${winAP.join(', ')} (step ${winAP[1] - winAP[0]}).`, `Gana ${mk(own[winAP[0]])} con ${winAP.join(', ')} (paso ${winAP[1] - winAP[0]}).`);
+        if (over) return T(`A draw! Every number is taken and nobody has ${K} in progression.`, `¡Empate! Todos los números están tomados y nadie tiene ${K} en progresión.`);
+        const who = opp === 'cpu' ? (turn === 1 ? T('Your turn (X).', 'Tu turno (X).') : T('The computer (O) is choosing…', 'La computadora (O) elige…')) : T(`${mk(turn)} to move.`, `Juega ${mk(turn)}.`);
+        return `${who} ${T(`Progressions still open to someone: ${open()}.`, `Progresiones todavía abiertas para alguien: ${open()}.`)}`;
+      });
+    }
+    function play(x) {
+      own[x] = turn;
+      const w = APs.find(ap => ap.includes(x) && ap.every(y => own[y] === turn));
+      if (w) { winAP = w; over = true; }
+      else if (Object.keys(own).filter(k => own[k]).length === N) over = true;
+      turn = 3 - turn; render(); status();
+    }
+    function cpu() {
+      if (over) return;
+      const me = 2, them = 1, free = [];
+      for (let x = 1; x <= N; x++) if (!own[x]) free.push(x);
+      let best = -1, opts = [];
+      for (const x of free) {
+        let s = 0;
+        for (const ap of APs) if (ap.includes(x)) {
+          const m = ap.filter(y => own[y] === me).length, t = ap.filter(y => own[y] === them).length;
+          if (t === 0) s += m === K - 1 ? 1e6 : Math.pow(8, m);
+          if (m === 0) s += t === K - 1 ? 1e5 : 0.9 * Math.pow(8, t);
+        }
+        if (s > best) { best = s; opts = [x]; } else if (s === best) opts.push(x);
+      }
+      play(opts[rnd(opts.length)]);
+    }
+    function start() { own = {}; for (let x = 1; x <= N; x++) own[x] = 0; turn = 1; over = false; winAP = null; APs = aps(); render(); status(); }
+    line.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b || over) return;
+      const x = +b.dataset.x; if (own[x]) return;
+      if (opp === 'cpu' && turn !== 1) return;
+      play(x); const fx = () => { const f = line.querySelector(`[data-x="${x}"]`); f && f.focus(); }; fx();
+      if (opp === 'cpu' && !over) setTimeout(() => { cpu(); if (!root.contains(document.activeElement)) fx(); }, 300);
+    });
+    seg('pg-size', [['8:3', '1–8 · three', '1–8 · tres'], ['9:3', '1–9 · three', '1–9 · tres'], ['34:4', '1–34 · four', '1–34 · cuatro'], ['35:4', '1–35 · four', '1–35 · cuatro']], '35:4', v => { [N, K] = v.split(':').map(Number); start(); }, ['Table', 'Mesa']);
+    seg('pg-opp', [['cpu', 'vs computer', 'contra la computadora'], ['friend', 'two players', 'dos personas']], 'cpu', v => { opp = v; start(); }, ['Opponent', 'Rival']);
+    $('#pg-new').addEventListener('click', start);
+    start(); onLang(() => { render(); });
+  }
+
+  /* =================== PEG SOLITAIRE =================== */
+  {
+    const valid = (r, c) => r >= 0 && r < 7 && c >= 0 && c < 7 && (r >= 2 && r <= 4 || c >= 2 && c <= 4);
+    let pegs, sel, hist, labels = false;
+    const board = $('#pe-board'), stat = $('#pe-stat');
+    const ABC = 'abc', m3 = x => ((x % 3) + 3) % 3;
+    const dests = i => { const r = Math.floor(i / 7), c = i % 7, out = [];
+      for (const [dr, dc] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) { const r1 = r + dr, c1 = c + dc, r2 = r + 2 * dr, c2 = c + 2 * dc;
+        if (valid(r2, c2) && pegs.has(r1 * 7 + c1) && !pegs.has(r2 * 7 + c2)) out.push([r2 * 7 + c2, r1 * 7 + c1]); }
+      return out; };
+    const anyMove = () => [...pegs].some(i => dests(i).length);
+    function counts() { const a = [0, 0, 0], b = [0, 0, 0]; for (const i of pegs) { const r = Math.floor(i / 7), c = i % 7; a[m3(r + c)]++; b[m3(r - c)]++; } return [a, b]; }
+    function render() {
+      const ds = sel != null ? dests(sel).map(x => x[0]) : [];
+      board.setAttribute('aria-label', T('Peg solitaire board', 'Tablero del solitario'));
+      let h = '';
+      for (let r = 0; r < 7; r++) { h += '<div role="row" class="pe-row">';
+        for (let c = 0; c < 7; c++) { const i = r * 7 + c;
+          if (!valid(r, c)) { h += '<div role="presentation" class="pe-x"></div>'; continue; }
+          const p = pegs.has(i), l = `${ABC[m3(r + c)]}${ABC[m3(r - c)]}`;
+          const lab = T(`Row ${r + 1}, column ${c + 1}: ${p ? 'peg' : 'empty hole'}${i === sel ? ', chosen' : ''}${ds.includes(i) ? ', can land here' : ''}${labels ? `, labels ${l[0]} and ${l[1]}` : ''}`,
+            `Fila ${r + 1}, columna ${c + 1}: ${p ? 'ficha' : 'hueco vacío'}${i === sel ? ', elegida' : ''}${ds.includes(i) ? ', puede llegar aquí' : ''}${labels ? `, etiquetas ${l[0]} y ${l[1]}` : ''}`);
+          h += `<div role="gridcell"><button type="button" data-i="${i}" class="pe-h${p ? ' peg' : ''}${i === sel ? ' sel' : ''}${ds.includes(i) ? ' dst' : ''}" aria-label="${lab}">${labels ? `<small aria-hidden="true">${l}</small>` : ''}</button></div>`; }
+        h += '</div>'; }
+      board.innerHTML = h;
+      const [a, b] = counts(), par = x => x % 2 ? T('odd', 'impar') : T('even', 'par');
+      $('#pe-count').innerHTML = `${T('Pegs', 'Fichas')}: ${pegs.size}` + (labels ? `\n${T('Each hole: first letter (row + column), second (row − column).', 'Cada hueco: primera letra (fila + columna), segunda (fila − columna).')}\n${T('(row + column)', '(fila + columna)')}: a ${a[0]}, b ${a[1]}, c ${a[2]} (${a.map(par).join(', ')})\n${T('(row − column)', '(fila − columna)')}: a ${b[0]}, b ${b[1]}, c ${b[2]} (${b.map(par).join(', ')})` : '');
+    }
+    function status() {
+      say(stat, () => {
+        if (pegs.size === 1) { const i = [...pegs][0], r = Math.floor(i / 7) + 1, c = i % 7 + 1;
+          return T(`One peg left, at row ${r}, column ${c}${i === 24 ? ': the center!' : '.'}`, `Queda una ficha, en la fila ${r}, columna ${c}${i === 24 ? ': ¡el centro!' : '.'}`); }
+        if (!anyMove()) return T(`No jumps left. ${pegs.size} pegs remain.`, `No quedan saltos. Quedan ${pegs.size} fichas.`);
+        if (sel != null) return T('Now choose the hole to land in (or the same peg to cancel).', 'Ahora elige el hueco de llegada (o la misma ficha para cancelar).');
+        return T('Choose a peg that can jump.', 'Elige una ficha que pueda saltar.');
+      });
+    }
+    function start() { pegs = new Set(); for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) if (valid(r, c) && !(r === 3 && c === 3)) pegs.add(r * 7 + c); sel = null; hist = []; render(); status(); }
+    board.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i;
+      if (sel != null) {
+        const d = dests(sel).find(x => x[0] === i);
+        if (d) { hist.push(new Set(pegs)); pegs.delete(sel); pegs.delete(d[1]); pegs.add(i); sel = null; render(); status(); board.querySelector(`[data-i="${i}"]`).focus(); return; }
+        if (i === sel) { sel = null; render(); status(); board.querySelector(`[data-i="${i}"]`).focus(); return; }
+      }
+      if (pegs.has(i) && dests(i).length) sel = i;
+      else if (pegs.has(i)) say(stat, () => T('That peg has no jump right now.', 'Esa ficha no puede saltar ahora.'));
+      render(); if (sel === i) status(); board.querySelector(`[data-i="${i}"]`).focus();
+    });
+    gridNav(board, 7, 'button');
+    $('#pe-undo').addEventListener('click', () => { if (hist.length) { pegs = hist.pop(); sel = null; render(); status(); } });
+    $('#pe-new').addEventListener('click', start);
+    $('#pe-lab').addEventListener('click', e => { labels = !labels; e.currentTarget.setAttribute('aria-pressed', String(labels)); render(); });
+    start(); onLang(() => { render(); });
+  }
+
+  /* =================== EVERY-REMAINDER GRID =================== */
+  {
+    let n = 3; const st = {};
+    const grid = $('#sm-grid'), stat = $('#sm-stat');
+    function render(focusI) {
+      const v = st[n] || (st[n] = Array(n * n).fill(null));
+      const rs = [...Array(n)].map((_, r) => v.slice(r * n, r * n + n)), full = a => a.every(x => x !== null);
+      const sum = a => a.reduce((s, x) => s + x, 0) % n;
+      const rowR = rs.map(a => full(a) ? sum(a) : null);
+      const colR = [...Array(n)].map((_, c) => { const a = rs.map(r => r[c]); return full(a) ? sum(a) : null; });
+      const rep = arr => arr.map((x, i) => x !== null && arr.some((y, j) => j !== i && y === x));
+      const rr = rep(rowR), cr = rep(colR);
+      grid.style.setProperty('--n', n + 1);
+      grid.setAttribute('aria-label', T(`${n} by ${n} grid with row and column remainders`, `Cuadrícula de ${n} por ${n} con residuos de filas y columnas`));
+      let h = '';
+      for (let r = 0; r < n; r++) {
+        h += '<div role="row" class="sm-row">';
+        for (let c = 0; c < n; c++) { const i = r * n + c;
+          h += `<div role="gridcell"><input data-i="${i}" inputmode="numeric" maxlength="1" autocomplete="off" value="${v[i] ?? ''}" aria-label="${T(`Row ${r + 1}, column ${c + 1}`, `Fila ${r + 1}, columna ${c + 1}`)}"></div>`; }
+        h += `<div role="rowheader" class="sm-sum${rr[r] ? ' dup' : ''}">${rowR[r] === null ? '' : `≡ ${rowR[r]}${rr[r] ? ' ✱' : ''}`}<span class="sr-only">${rowR[r] === null ? '' : T(`row ${r + 1} sum remainder ${rowR[r]}${rr[r] ? ', repeated' : ''}`, `resto de la fila ${r + 1}: ${rowR[r]}${rr[r] ? ', repetido' : ''}`)}</span></div></div>`;
+      }
+      h += '<div role="row" class="sm-row">' + colR.map((x, c) => `<div role="columnheader" class="sm-sum${cr[c] ? ' dup' : ''}">${x === null ? '' : `≡ ${x}${cr[c] ? ' ✱' : ''}`}<span class="sr-only">${x === null ? '' : T(`column ${c + 1} sum remainder ${x}${cr[c] ? ', repeated' : ''}`, `resto de la columna ${c + 1}: ${x}${cr[c] ? ', repetido' : ''}`)}</span></div>`).join('') + '<div></div></div>';
+      grid.innerHTML = h;
+      if (focusI != null) { const x = grid.querySelector(`input[data-i="${focusI}"]`); x && x.focus(); }
+      const cnt = [...Array(n)].map((_, d) => v.filter(x => x === d).length);
+      const allFull = v.every(x => x !== null);
+      say(stat, () => {
+        const counts = T('Digits used: ', 'Dígitos usados: ') + cnt.map((k, d) => `${d}: ${k}/${n}`).join(', ') + '.';
+        if (!allFull) return counts + '\n' + T('✱ marks a remainder that repeats.', '✱ marca un residuo que se repite.');
+        const okCount = cnt.every(k => k === n), okR = !rr.some(x => x), okC = !cr.some(x => x);
+        if (okCount && okR && okC) return counts + '\n' + T('It works! All row remainders differ, and all column remainders differ.', '¡Funciona! Todos los residuos de las filas son distintos, y los de las columnas también.');
+        const why = [];
+        if (!okCount) why.push(T(`each digit must appear exactly ${n} times`, `cada dígito debe aparecer exactamente ${n} veces`));
+        if (!okR) why.push(T('two rows share a remainder', 'dos filas comparten residuo'));
+        if (!okC) why.push(T('two columns share a remainder', 'dos columnas comparten residuo'));
+        return counts + '\n' + T('Not yet: ', 'Todavía no: ') + why.join('; ') + '.' + (n % 2 === 0 ? T(' (Stuck? Maybe it is impossible. Can you prove it?)', ' (¿Atascado? Quizá sea imposible. ¿Puedes demostrarlo?)') : '');
+      });
+      stat.classList.toggle('ok', false);
+    }
+    grid.addEventListener('input', e => { const inp = e.target.closest('input'); if (!inp) return;
+      const ch = inp.value.slice(-1), d = ch === '' ? null : +ch, i = +inp.dataset.i;
+      st[n][i] = d !== null && d >= 0 && d < n && ch.trim() !== '' ? d : null; render(i); });
+    grid.addEventListener('keydown', e => {
+      const d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -n, ArrowDown: n }[e.key]; if (d === undefined) return;
+      const cur = e.target.closest('input'); if (!cur) return; const j = +cur.dataset.i + d;
+      if ((d === 1 && j % n === 0) || (d === -1 && j % n === n - 1) || j < 0 || j >= n * n) return;
+      e.preventDefault(); const x = grid.querySelector(`input[data-i="${j}"]`); x.focus(); x.select(); });
+    seg('sm-n', [['3', '3 × 3'], ['4', '4 × 4'], ['5', '5 × 5']], '3', v => { n = +v; render(); }, ['Size', 'Tamaño']);
+    $('#sm-clear').addEventListener('click', () => { st[n] = Array(n * n).fill(null); render(); });
+    onLang(() => render());
+  }
+
+  /* =================== GOTA DICE TABLE =================== */
+  {
+    let nd = 2, op = 'mul', m = 2, pickV = 0, purse = 20, rounds = 0;
+    const tally = {}, pay = {};
+    const stat = $('#dc-stat');
+    const key = () => `${nd}${op}${m}`;
+    const outcome = ds => (op === 'mul' ? ds.reduce((a, b) => a * b, 1) : ds.reduce((a, b) => a + b, 0));
+    const name = r => m === 2 ? (r ? T('odd', 'impar') : T('even', 'par')) : T(`remainder ${r}`, `residuo ${r}`);
+    function exact() { const c = Array(m).fill(0); const tot = 6 ** nd;
+      const rec = (k, acc) => { if (k === nd) { c[acc % m]++; return; } for (let f = 1; f <= 6; f++) rec(k + 1, op === 'mul' ? acc * f : acc + f); };
+      rec(0, op === 'mul' ? 1 : 0); return c.map(x => [x, tot]); }
+    const frac = (a, b) => { const g = gcd(a, b) || 1; return b / g === 1 ? `${a / g}` : `${a / g}/${b / g}`; };
+    const face = f => { const P = { 1: [[2, 2]], 2: [[1, 1], [3, 3]], 3: [[1, 1], [2, 2], [3, 3]], 4: [[1, 1], [1, 3], [3, 1], [3, 3]], 5: [[1, 1], [1, 3], [2, 2], [3, 1], [3, 3]], 6: [[1, 1], [1, 2], [1, 3], [3, 1], [3, 2], [3, 3]] }[f];
+      return `<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="12" class="die"/>${P.map(([y, x]) => `<circle cx="${x * 16}" cy="${y * 16}" r="5.5" class="pip"/>`).join('')}</svg>`; };
+    function picks() {
+      const items = m === 2 ? [['0', 'Even', 'Par'], ['1', 'Odd', 'Impar']] : [['0', 'Remainder 0', 'Residuo 0'], ['1', 'Remainder 1', 'Residuo 1'], ['2', 'Remainder 2', 'Residuo 2']];
+      const box = $('#dc-pick'); const old = box.cloneNode(false); box.replaceWith(old);
+      pickV = Math.min(pickV, m - 1);
+      seg('dc-pick', items, String(pickV), v => { pickV = +v; }, ['Your guess', 'Tu apuesta']);
+    }
+    function renderTally() {
+      const t = tally[key()] || (tally[key()] = Array(m).fill(0)), tot = t.reduce((a, b) => a + b, 0), ex = exact();
+      const opN = op === 'mul' ? T('product', 'producto') : T('sum', 'suma');
+      let h = `<table class="pz-tbl dc-t"><caption>${T(`Tally for ${nd} dice, ${opN}, ${m === 2 ? 'even or odd' : 'mod 3'}: ${tot} round${tot === 1 ? '' : 's'}`, `Conteo con ${nd} dados, ${opN}, ${m === 2 ? 'par o impar' : 'mód 3'}: ${tot} ronda${tot === 1 ? '' : 's'}`)}</caption><tr><th scope="col">${T('Outcome', 'Resultado')}</th><th scope="col">${T('Rounds', 'Rondas')}</th><th scope="col">${T('Share', 'Parte')}</th><th scope="col">${T('Exact chance', 'Probabilidad exacta')}</th></tr>`;
+      for (let r = 0; r < m; r++) { const pc = tot ? Math.round(100 * t[r] / tot) : 0;
+        h += `<tr><th scope="row">${name(r)}</th><td>${t[r]}</td><td><span class="bar" style="width:${pc}%"></span> ${pc}%</td><td>${tot >= 10 ? frac(...ex[r]) : `<i>${T('play 10 rounds', 'juega 10 rondas')}</i>`}</td></tr>`; }
+      $('#dc-tally').innerHTML = h + '</table>';
+      $('#dc-purse').textContent = T(`Purse: ${purse} gotas`, `Bolsa: ${purse} gotas`);
+    }
+    function renderFair() {
+      const ex = exact(), k = key(); pay[k] ||= Array(m).fill(1);
+      let h = `<table class="pz-tbl"><tr><th scope="col">${T('Bet on', 'Apuesta a')}</th><th scope="col">${T('Exact chance', 'Probabilidad exacta')}</th><th scope="col">${T('Pays per gota', 'Paga por gota')}</th><th scope="col">${T('Average gain per gota bet', 'Ganancia promedio por gota apostada')}</th></tr>`;
+      for (let r = 0; r < m; r++) { const [a, b] = ex[r], p = pay[k][r];
+        h += `<tr><th scope="row">${name(r)}</th><td>${frac(a, b)}</td><td><input type="number" min="0" step="0.5" value="${p}" data-r="${r}" style="width:5em" aria-label="${T(`Payout for ${name(r)}`, `Pago para ${name(r)}`)}"></td><td id="dc-g${r}" aria-live="polite">${gainText(r)}</td></tr>`; }
+      $('#dc-fair').innerHTML = h + '</table>';
+    }
+    function gainText(r) {
+      const [a, b] = exact()[r], p = pay[key()][r];
+      const num = Math.round((a * p - (b - a)) * 100), den = b * 100, g = gcd(num, den) || 1;
+      const val = num === 0 ? '0' : `${num < 0 ? '−' : '+'}${frac(Math.abs(num) / g, den / g)}`;
+      const verdict = num === 0 ? T('fair', 'justa') : num > 0 ? T('favors you', 'te favorece') : T('favors the table', 'favorece a la mesa');
+      return `${val} (${verdict})`;
+    }
+    $('#dc-fair').addEventListener('input', e => { const x = e.target.closest('input'); if (!x) return; const r = +x.dataset.r; pay[key()][r] = Math.max(0, +x.value || 0); $('#dc-g' + r).textContent = gainText(r); });
+    function all() { renderTally(); renderFair(); say($('#dc-simout'), null); }
+    $('#dc-roll').addEventListener('click', () => {
+      const bet = Math.round(+$('#dc-bet').value);
+      if (purse <= 0) { say(stat, () => T('Out of gotas. Press New purse.', 'Sin gotas. Pulsa Bolsa nueva.')); return; }
+      if (!(bet >= 1 && bet <= purse)) { say(stat, () => T(`Bet between 1 and ${purse} gotas.`, `Apuesta entre 1 y ${purse} gotas.`)); return; }
+      const ds = [...Array(nd)].map(() => 1 + rnd(6)), v = outcome(ds), r = v % m, won = r === pickV;
+      const gain = won ? Math.round(bet * pay[key()][pickV] * 2) / 2 : -bet;
+      purse += gain; rounds++; tally[key()][r]++;
+      $('#dc-dice').innerHTML = ds.map(face).join('') + `<span class="sr-only">${T('Dice', 'Dados')}: ${ds.join(', ')}.</span>`;
+      const opS = op === 'mul' ? ' × ' : ' + ', bet0 = pickV;
+      say(stat, () => `${ds.join(opS)} = ${v}: ${name(r)}. ` + (won ? T(`You bet on ${name(bet0)} and win ${gain} gotas.`, `Apostaste a ${name(bet0)} y ganas ${gain} gotas.`) : T(`You bet on ${name(bet0)} and lose ${bet}.`, `Apostaste a ${name(bet0)} y pierdes ${bet}.`)));
+      renderTally();
+    });
+    $('#dc-reset').addEventListener('click', () => { purse = 20; say(stat, () => T('A new purse of 20 gotas.', 'Una bolsa nueva de 20 gotas.')); renderTally(); });
+    $('#dc-sim').addEventListener('click', () => {
+      const k = key(), lines = [];
+      for (let r = 0; r < m; r++) { let g = 0;
+        for (let t = 0; t < 1000; t++) { const ds = [...Array(nd)].map(() => 1 + rnd(6)); g += outcome(ds) % m === r ? pay[k][r] : -1; }
+        lines.push([r, g]); }
+      say($('#dc-simout'), () => lines.map(([r, g]) => T(`Betting 1 gota on ${name(r)} 1,000 times: ${g >= 0 ? '+' : ''}${g} gotas (${(g / 1000).toFixed(3)} per gota).`, `Apostar 1 gota a ${name(r)} 1000 veces: ${g >= 0 ? '+' : ''}${g} gotas (${(g / 1000).toFixed(3)} por gota).`)).join('\n'));
+    });
+    seg('dc-n', [['2', '2 dice', '2 dados'], ['3', '3 dice', '3 dados']], '2', v => { nd = +v; all(); }, ['Dice', 'Dados']);
+    seg('dc-op', [['mul', 'Product', 'Producto'], ['add', 'Sum', 'Suma']], 'mul', v => { op = v; all(); }, ['Operation', 'Operación']);
+    seg('dc-m', [['2', 'Even or odd', 'Par o impar'], ['3', 'Mod 3', 'Mód 3']], '2', v => { m = +v; picks(); all(); }, ['Bet on', 'Apostar a']);
+    picks();
+    $('#dc-dice').innerHTML = face(3) + face(4);
+    say(stat, () => T('Choose your guess and your bet, then roll.', 'Elige tu apuesta y cuánto apostar, y luego lanza.'));
+    onLang(all);
+  }
+})();
