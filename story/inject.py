@@ -1,0 +1,95 @@
+# -*- coding: utf-8 -*-
+"""Insert the story slots from content.py into ch0.html ... ch8.html.
+
+Idempotent: every inserted block sits between <!-- story:NAME --> and <!-- /story:NAME -->
+markers, and old blocks are removed before new ones go in. Run from the repo root:
+    python3 story/inject.py
+"""
+import os, re, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from content import CH
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def wrap(name, html):
+    return f'<!-- story:{name} -->\n{html}\n<!-- /story:{name} -->'
+
+
+def strip(t):
+    t = re.sub(r'<!-- story:nav -->.*?<!-- /story:nav -->', '', t, flags=re.S)
+    return re.sub(r'\n<!-- story:(\w+) -->.*?<!-- /story:\1 -->', '', t, flags=re.S)
+
+
+def qlist(qs, es=False, label='Answer'):
+    items = []
+    for q in qs:
+        qq, aa = (q[2], q[3]) if es else (q[0], q[1])
+        items.append(f'<li>{qq}<details><summary>{label}</summary>{aa}</details></li>')
+    return '<ol>' + ''.join(items) + '</ol>'
+
+
+def recap(c):
+    en, es = c['recap']
+    return f'<p class="recap">{en}<br><span lang="es">{es}</span></p>'
+
+
+def story_section(n, c):
+    L, G = c['log'], c['guide']
+    en = ''.join(f'<p>{p}</p>' for p in L['en'])
+    es = ''.join(f'<p>{p}</p>' for p in L['es'])
+    log = (f'<div class="shiplog">\n<h2 id="shiplog-h">Ship\'s log <span class="path story">Story</span></h2>\n'
+           f'<p class="logby">{L["by"]} · {L["where"]}</p>\n{en}\n'
+           f'<details class="es" lang="es"><summary>En español: Bitácora del barco</summary>'
+           f'<p class="logby">{L["by"]} · {L["es_where"]}</p>{es}</details>\n</div>')
+    guide = (f'<aside class="fguide" aria-labelledby="fg-h">\n'
+             f'<h3 id="fg-h">Field guide: {G["name"]} <span class="small">({G["latin"]})</span></h3>\n'
+             f'<img src="{G["img"]}" width="1200" height="800" loading="lazy" alt="{G["alt"]}">\n'
+             f'<p>{G["en"]}</p>\n{qlist(G["qs"])}\n'
+             f'<details class="es" lang="es"><summary>En español: Guía de campo</summary>'
+             f'<h4>Guía de campo: {G["es_name"]} <span class="small">({G["es_latin"]})</span></h4>'
+             f'<p>{G["es"]}</p>{qlist(G["qs"], True, "Respuesta")}</details>\n</aside>')
+    return (f'<section class="band story" id="shiplog" aria-labelledby="shiplog-h"><div class="wrap two">\n'
+            f'{log}\n{guide}\n</div></section>')
+
+
+def problem_box(c):
+    P = c['problem']
+    return (f'<div class="box storyp">\n<h3>{P["title"]} <span class="small">({P["tier"]})</span></h3>\n'
+            f'<p>{P["en"]}</p>\n{qlist(P["qs"])}\n'
+            f'<details class="es" lang="es"><summary>En español</summary>'
+            f'<h4>{P["es_title"]} <span class="small">({P["es_tier"]})</span></h4><p>{P["es"]}</p>'
+            f'{qlist(P["qs"], True, "Respuesta")}</details>\n'
+            f'<p class="small">Optional. The answer is part of the story in the next chapter, so skipping it costs nothing.</p>\n</div>')
+
+
+def section_end(t, sec_id):
+    i = t.index(f'id="{sec_id}"')
+    j = t.index('</section>', i)
+    return j + len('</section>')
+
+
+def inject(n, c):
+    path = os.path.join(ROOT, f'ch{n}.html')
+    t = strip(open(path, encoding='utf-8').read())
+    # nav link
+    t = t.replace('<a href="#logbook">Logbook</a>', '<a href="#logbook">Logbook</a>' + wrap('nav', '<a href="#shiplog">Ship\'s log</a>').replace('\n', ''), 1)
+    # recap after the lede
+    if c['recap']:
+        i = t.index('<p class="lede">'); j = t.index('</p>', i) + 4
+        t = t[:j] + '\n' + wrap('recap', recap(c)) + t[j:]
+    # story problem at the end of Problems
+    if c['problem']:
+        j = section_end(t, 'problems') - len('</div></section>')
+        assert t[j:j + 16] == '</div></section>', (n, t[j - 40:j + 20])
+        t = t[:j] + '\n' + wrap('problem', problem_box(c)) + t[j:]
+    # ship's log + field guide after the Logbook section
+    j = section_end(t, 'logbook')
+    t = t[:j] + '\n' + wrap('log', story_section(n, c)) + t[j:]
+    open(path, 'w', encoding='utf-8').write(t)
+    print('ch%d ok' % n)
+
+
+if __name__ == '__main__':
+    for n, c in sorted(CH.items()):
+        inject(n, c)
