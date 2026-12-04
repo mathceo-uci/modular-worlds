@@ -70,3 +70,8 @@ Six first-year students who have never met step into the same rain puddle on cam
 | 9 | Tide jellies (to write) | carry sealed messages only the key-holder can open | — |
 
 Art: `artsrc/creatures.py` (watercolor toolkit), output `art/creature0.jpg` … `creature8.jpg`.
+
+## Ship's log videos (Dec 4, 2026)
+
+Each chapter's ship's log is also a narrated video, in English and Spanish (`video/log<n>-en.mp4`, `video/log<n>-es.mp4`, 720p; posters `.jpg`). They are made from `story/content.py` by `mwlog.py` in the video engine (mathceo-uci/mathceo-video-engine): the narrator's voice over the chapter's watercolors, captions on screen, El Gran Pesado's quotes in his own voice, math cards for Chapters 5–7. `story/inject.py` embeds a video only when its file exists, so Chapters 9–10 get theirs when the logs are written and rendered (`python3 mwlog.py all 9 10` after updating the engine's `mwart/logs/story.json`).
+
