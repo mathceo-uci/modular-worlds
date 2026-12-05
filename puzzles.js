@@ -220,64 +220,62 @@
     start(); onLang(render);
   }
 
-  /* =================== FACTOR FOG =================== */
+  /* =================== FACTOR FOG (gcd lens) =================== */
   {
-    const KEYS = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37];
-    const isPrime = n => { if (n < 2 || n % 1) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
-    const factor = n => { const f = []; for (let d = 2; d * d <= n; d++) while (n % d === 0) { f.push(d); n /= d; } if (n > 1) f.push(n); return f; };
-    let mode = 'fog', N, F, guessed, misses, over;
-    const stat = $('#fg-stat'), MAXM = 7;
-    function pick() {
-      for (;;) {
-        const n = 24 + rnd(1977), f = factor(n);
-        if (f.length < 3 || f.length > 7) continue;
-        const big = f[f.length - 1];
-        if (big > 37 && (Math.random() < 0.8 || big > 97)) continue;
-        return n;
+    const LV = { dock: { max: 100, P: 7, lamps: 6 }, sea: { max: 200, P: 13, lamps: 7 } };
+    const big = n => { let m = 1; for (let d = 2; n > 1; d++) while (n % d === 0) { n /= d; m = d; } return m; };
+    let lvl = 'dock', pool, N, cand, log, over;
+    const stat = $('#fg-stat');
+    const lamps = () => LV[lvl].lamps - log.length;
+    function setPool() { pool = []; for (let n = 2; n <= LV[lvl].max; n++) if (big(n) <= LV[lvl].P) pool.push(n); }
+    function best() {
+      let bg = 0, bm = Infinity;
+      for (let g = 2; g <= LV[lvl].max; g++) {
+        const cnt = {}; let m = 0;
+        for (const n of cand) { const d = n === g ? -1 : gcd(n, g); cnt[d] = (cnt[d] || 0) + 1; if (d !== -1 && cnt[d] > m) m = cnt[d]; }
+        if (m < bm || (m === bm && cand.includes(g) && !cand.includes(bg))) { bm = m; bg = g; }
       }
-    }
-    function islands() {
-      const svg = $('#fg-map'); let h = `<title id="fg-maplbl">${T(`Seven islands: ${MAXM - misses} clear, ${misses} in fog.`, `Siete islas: ${MAXM - misses} despejadas, ${misses} en la niebla.`)}</title>`;
-      for (let k = 0; k < MAXM; k++) {
-        const x = 50 + k * 100, fog = k < misses;
-        h += `<g class="isl${fog ? ' fog' : ''}"><ellipse cx="${x}" cy="85" rx="38" ry="${22 + (k * 7) % 12}"/><path d="M${x - 14} 70 q14 -${26 + (k * 5) % 14} 28 0" class="hill"/>${fog ? `<rect x="${x - 46}" y="40" width="92" height="80" rx="30" class="mist"/><text x="${x}" y="88" text-anchor="middle">${T('fog', 'niebla')}</text>` : ''}</g>`;
-      }
-      svg.innerHTML = h;
+      return [bg, bm];
     }
     function render() {
-      const known = F.map(p => guessed.has(p));
-      $('#fg-blanks').innerHTML = F.map((p, i) => `<span class="fb${known[i] ? ' on' : ''}">${known[i] ? p : '_'}</span>`).join(' × ')
-        + `<span class="sr-only">${T(`${F.length} blanks, ${known.filter(x => x).length} filled.`, `${F.length} espacios, ${known.filter(x => x).length} llenos.`)}</span>`;
-      $('#fg-num').textContent = mode === 'sky' || over ? T(`Number: ${N}`, `Número: ${N}`) : T(`Number: hidden, ${F.length} prime factors, blanks in increasing order`, `Número: oculto, ${F.length} factores primos, espacios en orden creciente`);
-      $('#fg-keys').innerHTML = KEYS.map(p => { const g = guessed.has(p), hit = g && N % p === 0;
-        return `<button type="button" data-p="${p}" ${g || over ? 'disabled' : ''} aria-label="${p}${g ? (hit ? T(', a factor', ', es factor') : T(', not a factor', ', no es factor')) : ''}">${p}${g ? `<small>${hit ? '✓' : '✗'}</small>` : ''}</button>`; }).join('');
-      islands();
+      const L = LV[lvl], left = lamps();
+      $('#fg-lamps').innerHTML = [...Array(L.lamps)].map((_, k) => `<svg viewBox="0 0 30 44" width="30" height="44" aria-hidden="true" class="${k < left ? 'lit' : 'out'}"><path d="M9 6h12l3 6v18a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V12z" class="glass"/><path d="M12 2h6v4h-6zM10 33h10v6H10z" class="frame"/>${k < left ? '<ellipse cx="15" cy="21" rx="4" ry="6" class="flame"/>' : ''}</svg>`).join('');
+      $('#fg-lamps').setAttribute('aria-label', T(`Lamps left: ${left} of ${L.lamps}`, `Faroles restantes: ${left} de ${L.lamps}`));
+      $('#fg-log').innerHTML = log.length ? `<table class="pz-tbl"><caption>${T('Your lamps', 'Tus faroles')}</caption><tr><th scope="col">${T('Guess', 'Intento')}</th><th scope="col">${T('gcd with the secret', 'mcd con el secreto')}</th><th scope="col">${T('Still possible', 'Todavía posibles')}</th></tr>${log.map(([g, d, k]) => `<tr><td>${g}</td><td>${d === 'hit' ? T('that is it!', '¡es ese!') : d}</td><td>${k}</td></tr>`).join('')}</table>` : '';
+      $('#fg-ch').textContent = T(`Possible secrets: ${cand.length} of ${pool.length}`, `Secretos posibles: ${cand.length} de ${pool.length}`);
+      const C = new Set(cand);
+      $('#fg-board').innerHTML = pool.map(n => { const on = C.has(n) && !over, sec = over && n === N;
+        return `<button type="button" data-n="${n}" class="fg-n${C.has(n) ? '' : ' gone'}${sec ? ' sec' : ''}"${!C.has(n) || over ? ' aria-disabled="true"' : ''} aria-label="${n}${C.has(n) ? '' : T(', ruled out', ', descartado')}${sec ? T(', the secret', ', el secreto') : ''}">${n}</button>`; }).join('');
+      $('#fg-g').max = L.max;
     }
-    function guess(p) {
+    function guess(g) {
       if (over) return;
-      if (!isPrime(p)) { say(stat, () => T(`${p} is not prime. That guess does not count.`, `${p} no es primo. Ese intento no cuenta.`)); return; }
-      if (guessed.has(p)) { say(stat, () => T(`You already tried ${p}.`, `Ya probaste ${p}.`)); return; }
-      guessed.add(p);
-      if (N % p === 0) {
-        const k = F.filter(x => x === p).length;
-        if (F.every(x => guessed.has(x))) { over = true; say(stat, () => T(`Clear skies! ${N} = ${F.join(' × ')}.`, `¡Cielo despejado! ${N} = ${F.join(' × ')}.`)); }
-        else say(stat, () => T(`${p} divides it: ${k} blank${k > 1 ? 's' : ''} filled.`, `${p} lo divide: ${k} espacio${k > 1 ? 's' : ''} lleno${k > 1 ? 's' : ''}.`));
-      } else {
-        misses++;
-        if (misses >= MAXM) { over = true; say(stat, () => T(`The fog covers every island. The number was ${N} = ${F.join(' × ')}.`, `La niebla cubre todas las islas. El número era ${N} = ${F.join(' × ')}.`)); }
-        else say(stat, () => T(`${p} does not divide it. Fog on ${misses} of ${MAXM} islands.`, `${p} no lo divide. Niebla en ${misses} de ${MAXM} islas.`));
-      }
+      const L = LV[lvl];
+      if (!(Number.isInteger(g) && g >= 2 && g <= L.max)) { say(stat, () => T(`Guess a whole number from 2 to ${L.max}.`, `Intenta con un número entero del 2 al ${L.max}.`)); return; }
+      if (g === N) { log.push([g, 'hit', 1]); cand = [N]; over = true;
+        const k = log.length; say(stat, () => T(`Found it: the secret is ${N}, with ${k} lamp${k > 1 ? 's' : ''}.`, `¡Lo encontraste! El secreto es ${N}, con ${k} farol${k > 1 ? 'es' : ''}.`)); stat.classList.add('ok'); render(); return; }
+      const d = gcd(N, g);
+      cand = cand.filter(n => n !== g && gcd(n, g) === d);
+      log.push([g, d, cand.length]);
+      if (lamps() <= 0) { over = true; say(stat, () => T(`Out of lamps. The secret was ${N} = ${factorStr(N)}.`, `Se acabaron los faroles. El secreto era ${N} = ${factorStr(N)}.`)); }
+      else say(stat, () => T(`gcd(secret, ${g}) = ${d}. ${cand.length} possible secret${cand.length > 1 ? 's' : ''} left.`, `mcd(secreto, ${g}) = ${d}. Queda${cand.length > 1 ? 'n' : ''} ${cand.length} secreto${cand.length > 1 ? 's' : ''} posible${cand.length > 1 ? 's' : ''}.`));
       render();
     }
-    function start(n) { N = n || pick(); F = factor(N); guessed = new Set(); misses = 0; over = false;
-      say(stat, () => T('Guess a prime.', 'Adivina un primo.')); render(); }
-    $('#fg-keys').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { guess(+b.dataset.p); const nb = $('#fg-keys button:not([disabled])'); if (b.disabled && nb) nb.focus(); } });
-    $('#fg-try').addEventListener('click', () => { const p = +$('#fg-other').value; if (p) guess(p); });
-    $('#fg-other').addEventListener('keydown', e => { if (e.key === 'Enter') $('#fg-try').click(); });
+    const factorStr = n => { const f = []; for (let d = 2; n > 1; d++) while (n % d === 0) { f.push(d); n /= d; } return f.join(' × '); };
+    function start(n) { setPool(); N = n || pool[rnd(pool.length)]; cand = pool.slice(); log = []; over = false; stat.classList.remove('ok');
+      say(stat, () => T(`The secret is one of these ${pool.length} numbers. Light a lamp.`, `El secreto es uno de estos ${pool.length} números. Enciende un farol.`)); render(); }
+    $('#fg-go').addEventListener('click', () => { guess(Math.round(+$('#fg-g').value)); $('#fg-g').select(); });
+    $('#fg-g').addEventListener('keydown', e => { if (e.key === 'Enter') $('#fg-go').click(); });
+    $('#fg-board').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled')) return; const n = +b.dataset.n; guess(n);
+      const f = $(`#fg-board [data-n="${n}"]`); if (f && !f.getAttribute('aria-disabled')) f.focus(); else { const nx = $('#fg-board button:not([aria-disabled])'); (nx || $('#fg-g')).focus(); } });
+    $('#fg-hint').addEventListener('click', () => { if (over) return; const [g, m] = best();
+      say(stat, () => T(`Lucía's lens: try ${g}. Whatever the lamp says, at most ${m} secret${m > 1 ? 's' : ''} will be left${cand.includes(g) ? ', and it might be the secret itself' : ''}.`, `La lupa de Lucía: prueba con ${g}. Diga lo que diga el farol, quedarán a lo sumo ${m} secreto${m > 1 ? 's' : ''}${cand.includes(g) ? ', y podría ser el secreto mismo' : ''}.`));
+      $('#fg-g').value = g; });
     $('#fg-new').addEventListener('click', () => start());
-    $('#fg-use').addEventListener('click', () => { const n = Math.round(+$('#fg-own').value);
-      if (n >= 2 && n <= 9999) { $('#fg-own').value = ''; start(n); } else say(stat, () => T('Type a whole number from 2 to 9999.', 'Escribe un número entero del 2 al 9999.')); });
-    seg('fg-mode', [['fog', 'Fog', 'Niebla'], ['sky', 'Clear sky', 'Cielo despejado']], 'fog', v => { mode = v; render(); }, ['Mode', 'Modo']);
+    $('#fg-use').addEventListener('click', () => { const n = Math.round(+$('#fg-own').value); setPool();
+      if (pool.includes(n)) { $('#fg-own').value = ''; start(n); }
+      else say(stat, () => T(`The secret must be from 2 to ${LV[lvl].max} and use only primes up to ${LV[lvl].P}.`, `El secreto debe estar entre 2 y ${LV[lvl].max} y usar solo primos hasta el ${LV[lvl].P}.`)); });
+    seg('fg-lvl', [['dock', 'Dock: 2–100', 'Muelle: 2–100'], ['sea', 'Open sea: 2–200', 'Mar abierto: 2–200']], 'dock', v => { lvl = v; start(); }, ['Table', 'Mesa']);
     start(); onLang(render);
   }
 
