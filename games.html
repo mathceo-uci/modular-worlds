@@ -115,6 +115,36 @@
 .sm-sum.dup{color:var(--ember);font-weight:700}
 /* dice */
 .pz-dice{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+/* map coloring: two-color map, strip tiler, hex doughnut, rainbow triangles */
+.pc-wrap{max-width:720px}
+.pc-cv{width:100%;aspect-ratio:3/2;display:block;border:3px solid var(--ink);touch-action:none;cursor:crosshair}
+.st{display:grid;gap:0;width:min(100%,464px);border:3px solid var(--ink)}
+.st [role=gridcell]{display:flex}
+.st-row{display:grid;grid-template-columns:repeat(var(--n),1fr)}
+.st-c{width:100%;aspect-ratio:1;border-radius:0;border:1px solid var(--line);padding:0;min-height:0;font:700 18px "Roboto Mono",monospace;background:var(--bg);color:var(--ink)}
+.st-c.dk{background:var(--panel)}
+.st-c.g1{background-image:repeating-linear-gradient(45deg,transparent 0 7px,var(--brass-soft) 7px 11px)}
+.st-c.g2{background-image:radial-gradient(var(--sea-soft) 2.5px,transparent 3px);background-size:9px 9px}
+.st-c.cov{background-color:var(--sea-soft)}
+.st-c.hole{background:var(--ink);color:var(--bg);font-size:20px}
+.st-c.sel{outline:4px solid var(--brass);outline-offset:-6px}
+.pz-brush{display:flex;flex-wrap:wrap;gap:6px}
+.pz-brush button{min-width:46px;font-size:20px;font-weight:700}
+.pz-brush button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.hx{width:100%;max-width:720px;display:block;margin:8px 0}
+.hx .hx-h{cursor:pointer}
+.hx .hx-n{font:700 13px "Roboto Mono",monospace}
+.hx .hx-s{font:700 20px Roboto,sans-serif}
+.rb{width:100%;max-width:560px;display:block;margin:8px 0}
+.rb .rb-t{fill:none;stroke:var(--mute);stroke-width:1.5}
+.rb .rb-t.rain{fill:var(--brass-soft);stroke:var(--brass);stroke-width:3}
+.rb .rb-star{font:700 20px Roboto,sans-serif;fill:var(--brass)}
+.rb .rb-v circle{stroke:var(--ink);stroke-width:2}
+.rb .rb-v circle.edge{stroke-dasharray:4 3}
+.rb .rb-v[role=button]{cursor:pointer}
+.rb .rb-v:focus{outline:none}.rb .rb-v:focus circle{stroke-width:5;stroke:var(--sea)}
+.rb .rb-v.last circle{stroke-width:4}
+.rb .rb-s{font:700 17px Roboto,sans-serif;pointer-events:none}
 .dc-dice{display:flex;gap:10px}
 .dc-dice .die{fill:var(--bg);stroke:var(--ink);stroke-width:3}.dc-dice .pip{fill:var(--ink)}
 .dc-t td:nth-child(3){text-align:left;min-width:8em}
@@ -137,7 +167,7 @@
 <p class="lede">Below deck: a carved mancala board, a crew that never tires of hot potato, and Mateo juggling whatever is lying around. Win the games, land the throws, then explain why.</p>
 <div class="tabbar" role="tablist" aria-label="The Game Room"><button role="tab" id="tb-board" data-key="board" aria-controls="tab-board" aria-selected="false">Board games</button><button role="tab" id="tb-juggling" data-key="juggling" aria-controls="tab-juggling" aria-selected="false">Juggling</button><button role="tab" id="tb-puzzles" data-key="puzzles" aria-controls="tab-puzzles" aria-selected="false">Puzzles · Acertijos</button></div>
 </div>
-<aside class="box thm"><h3>Three corners</h3><p style="margin:0"><b>Board games</b>: mancala against the computer, and the hot potato circle. <b>Juggling</b>: read and test siteswaps, where odd throws cross and no two balls land together. <b>Puzzles</b> (English and Spanish): four kinds of Moduku, torus tic-tac-toe, queens and leapers on a doughnut, Factor Fog, Progression Four, peg solitaire, the every-remainder grid and the gota dice table.</p></aside>
+<aside class="box thm"><h3>Three corners</h3><p style="margin:0"><b>Board games</b>: mancala against the computer, and the hot potato circle. <b>Juggling</b>: read and test siteswaps, where odd throws cross and no two balls land together. <b>Puzzles</b> (English and Spanish): four kinds of Moduku, torus tic-tac-toe, queens and leapers on a doughnut, Factor Fog, Progression Four, peg solitaire, the every-remainder grid, the gota dice table, and four map-coloring games (two-color maps, strip tilings, seven countries on a doughnut, rainbow triangles).</p></aside>
 </div></header>
 
 <div class="tabpanel" role="tabpanel" id="tab-board" aria-labelledby="tb-board">
@@ -289,10 +319,10 @@
 <div>
 <div class="kicker"><span lang="en">The Game Room · Puzzles</span><span lang="es">La Sala de Juegos · Acertijos</span></div>
 <h2 class="ph"><span lang="en">Puzzles and casual games</span><span lang="es">Acertijos y juegos de mesa</span></h2>
-<p class="lede"><span lang="en">Old games with a modular twist: sudokus whose clues are remainders, dots and shadows, chess pieces on a doughnut, tic-tac-toe on a doughnut, hangman with primes, Connect Four on the number line, peg solitaire with a hidden code, a grid whose sums must all disagree, and a dice table that pays in gotas. Play first. Each game hides a theorem; the boxes say which chapter cracks it.</span><span lang="es">Juegos viejos con un giro modular: sudokus cuyas pistas son residuos, puntos y sombras, piezas de ajedrez en una dona, tres en raya sobre una dona, el ahorcado con primos, Conecta Cuatro en la recta numérica, el solitario con un código escondido, una cuadrícula cuyas sumas deben ser todas distintas y una mesa de dados que paga en gotas. Primero juega. Cada juego esconde un teorema; los recuadros dicen qué capítulo lo resuelve.</span></p>
+<p class="lede"><span lang="en">Old games with a modular twist: sudokus whose clues are remainders, dots and shadows, chess pieces on a doughnut, tic-tac-toe on a doughnut, hangman with primes, Connect Four on the number line, peg solitaire with a hidden code, a grid whose sums must all disagree, a dice table that pays in gotas, and four map-coloring games where parity and remainders decide the colors. Play first. Each game hides a theorem; the boxes say which chapter cracks it.</span><span lang="es">Juegos viejos con un giro modular: sudokus cuyas pistas son residuos, puntos y sombras, piezas de ajedrez en una dona, tres en raya sobre una dona, el ahorcado con primos, Conecta Cuatro en la recta numérica, el solitario con un código escondido, una cuadrícula cuyas sumas deben ser todas distintas, una mesa de dados que paga en gotas y cuatro juegos de colorear mapas donde la paridad y los residuos deciden los colores. Primero juega. Cada juego esconde un teorema; los recuadros dicen qué capítulo lo resuelve.</span></p>
 <div class="pz-lang" role="group" aria-label="Language / Idioma"><button type="button" class="lg" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" class="lg" data-lang="es" lang="es" aria-pressed="false">Español</button></div>
 </div>
-<aside class="box thm"><h3><span lang="en">Ten tables</span><span lang="es">Diez mesas</span></h3>
+<aside class="box thm"><h3><span lang="en">Fourteen tables</span><span lang="es">Catorce mesas</span></h3>
 <ul class="pz-list">
 <li><a href="#lamp"><span lang="en">Lamp Moduku</span><span lang="es">Moduku de faroles</span></a> <span class="pz-tag">Ch 8</span></li>
 <li><a href="#moduku"><span lang="en">Clock, Shadow and Torus Moduku</span><span lang="es">Moduku del reloj, de sombras y de la dona</span></a> <span class="pz-tag">Ch 6, 7</span></li>
@@ -304,6 +334,10 @@
 <li><a href="#peg"><span lang="en">Peg solitaire's secret</span><span lang="es">El secreto del solitario</span></a> <span class="pz-tag">Ch 6</span></li>
 <li><a href="#sums"><span lang="en">The every-remainder grid</span><span lang="es">La cuadrícula de todos los residuos</span></a> <span class="pz-tag">Ch 0</span></li>
 <li><a href="#dice"><span lang="en">The gota dice table</span><span lang="es">La mesa de dados de gotas</span></a> <span class="pz-tag">Ch 0, 6, 7</span></li>
+<li><a href="#parity"><span lang="en">The two-color map</span><span lang="es">El mapa de dos colores</span></a> <span class="pz-tag">Ch 0</span></li>
+<li><a href="#strips"><span lang="en">The strip tiler</span><span lang="es">El embaldosador de tiras</span></a> <span class="pz-tag">Ch 1</span></li>
+<li><a href="#hexmap"><span lang="en">Seven countries on a doughnut</span><span lang="es">Siete países en una dona</span></a> <span class="pz-tag">Ch 6</span></li>
+<li><a href="#rainbow"><span lang="en">Rainbow triangles</span><span lang="es">Triángulos arcoíris</span></a> <span class="pz-tag">Ch 0</span></li>
 </ul></aside>
 </div></section>
 
@@ -601,6 +635,124 @@
 <li><span lang="en">Mod 3, the product is 0 with chance 1 − (2/3)<sup><i class="v">k</i></sup> (5/9 with two dice). Why are remainders 1 and 2 always exactly tied, for any number of dice? (Think of 2 as −1.)</span><span lang="es">Módulo 3, el producto es 0 con probabilidad 1 − (2/3)<sup><i class="v">k</i></sup> (5/9 con dos dados). ¿Por qué los residuos 1 y 2 siempre empatan exactamente, con cualquier cantidad de dados? (Piensa en 2 como −1.)</span></li>
 <li><span lang="en">Switch to sums. Why is a bet on the sum's parity, or on its remainder mod 3, always fair, however many dice you roll?</span><span lang="es">Cambia a sumas. ¿Por qué una apuesta a la paridad de la suma, o a su residuo módulo 3, siempre es justa, sin importar cuántos dados lances?</span></li>
 <li><span lang="en">Bet on the product being a multiple of 6. With two dice the chance is 3/4 × 5/9 = 5/12. Why may you multiply the mod 2 and mod 3 chances? (A die's remainders mod 2 and mod 3 are independent: Chapter 7.)</span><span lang="es">Apuesta a que el producto sea múltiplo de 6. Con dos dados la probabilidad es 3/4 × 5/9 = 5/12. ¿Por qué se pueden multiplicar las probabilidades módulo 2 y módulo 3? (Los residuos de un dado módulo 2 y módulo 3 son independientes: capítulo 7.)</span></li>
+</ol>
+</details>
+</div></section>
+
+<!-- ============ MAP COLORING: LINES AND CIRCLES ============ -->
+<section class="band alt" id="parity"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="en">The two-color map</span><span lang="es">El mapa de dos colores</span> <span class="pz-tag">Ch 0</span></h2>
+<p class="note"><span lang="en">Draw a map with straight lines and circles. Lines go on forever; circles close up. Then try to color the countries with just two colors so that countries sharing a border never match. The painter colors each spot by counting: how many circles is it inside, and how many lines is it on the ticked side of? Even or odd decides the color. Can you draw a map that beats the rule?</span><span lang="es">Dibuja un mapa con rectas y círculos. Las rectas siguen para siempre; los círculos se cierran. Luego intenta colorear los países con solo dos colores, de modo que dos países con frontera común nunca coincidan. El pintor colorea cada punto contando: ¿dentro de cuántos círculos está, y del lado marcado de cuántas rectas? Par o impar decide el color. ¿Puedes dibujar un mapa que le gane a la regla?</span></p>
+</div>
+<aside class="box tool"><h3><span lang="en">How to draw</span><span lang="es">Cómo dibujar</span></h3>
+<p style="margin:0"><span lang="en">Pick a tool and drag on the map: a line goes through the two points, a circle goes from its center out to the edge. The <b>Count</b> tool tells you the count at any spot. The buttons add random shapes if you prefer not to drag. Odd countries are striped, so you never need color to tell them apart.</span><span lang="es">Elige una herramienta y arrastra sobre el mapa: una recta pasa por los dos puntos, un círculo va del centro hasta el borde. La herramienta <b>Contar</b> te dice la cuenta en cualquier punto. Los botones agregan figuras al azar si prefieres no arrastrar. Los países impares están rayados, así que nunca necesitas el color para distinguirlos.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div class="seg" id="pc-tool" role="group" aria-label="Tool"></div>
+<button type="button" id="pc-rl"><span lang="en">Random line</span><span lang="es">Recta al azar</span></button>
+<button type="button" id="pc-rc"><span lang="en">Random circle</span><span lang="es">Círculo al azar</span></button>
+<button type="button" id="pc-rs"><span lang="en">What if: a segment</span><span lang="es">¿Y si…? Un segmento</span></button>
+<button type="button" id="pc-paint" aria-pressed="true"><span lang="en">Paint by parity</span><span lang="es">Pintar por paridad</span></button>
+<button type="button" id="pc-undo"><span lang="en">Undo</span><span lang="es">Deshacer</span></button>
+<button type="button" id="pc-clear"><span lang="en">Clear</span><span lang="es">Borrar</span></button>
+</div>
+<div class="pc-wrap"><canvas id="pc-cv" class="pc-cv" role="img"></canvas></div>
+<p class="status" id="pc-stat" aria-live="polite"></p>
+<details class="box lab"><summary><span lang="en">Explain it</span><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="en">Walk from one country into a neighbor. You cross exactly one line or one circle. What happens to your count? To its parity? Explain why the parity rule never gives two neighbors the same color.</span><span lang="es">Camina de un país a su vecino. Cruzas exactamente una recta o un círculo. ¿Qué le pasa a tu cuenta? ¿Y a su paridad? Explica por qué la regla de paridad nunca les da el mismo color a dos vecinos.</span></li>
+<li><span lang="en">What if: add a segment whose two ends sit on circles or lines (the button draws one across a circle). At each end, three borders meet, like a T. Walk once around such a point: you cross 3 borders and the color flips 3 times. Why can you not end up back at the color you started with? So two colors are not enough.</span><span lang="es">¿Y si…? Agrega un segmento cuyos dos extremos estén sobre círculos o rectas (el botón dibuja uno que atraviesa un círculo). En cada extremo se juntan tres fronteras, como en una T. Da una vuelta alrededor de ese punto: cruzas 3 fronteras y el color cambia 3 veces. ¿Por qué no puedes volver al color con el que empezaste? Entonces dos colores no alcanzan.</span></li>
+<li><span lang="en">The general theorem: a map can be colored with two colors exactly when an even number of borders meets at every corner. Check that lines and circles only ever make corners where 4 borders meet (or 2 × the number of curves through the point).</span><span lang="es">El teorema general: un mapa se puede colorear con dos colores exactamente cuando en cada esquina se junta un número par de fronteras. Comprueba que las rectas y los círculos solo forman esquinas donde se juntan 4 fronteras (o 2 × el número de curvas que pasan por el punto).</span></li>
+<li><span lang="en">One step up: a map made of triangles, where every corner touches an even number of triangles, can always be colored at its corners with 3 colors so each triangle gets all three (Heawood, 1898). Draw a hexagon cut into 6 triangles from its center and try it. Then cut a square into 4 triangles and see the even rule fail.</span><span lang="es">Un paso más: un mapa hecho de triángulos, en el que cada esquina toca un número par de triángulos, siempre se puede colorear en sus esquinas con 3 colores de modo que cada triángulo tenga los tres (Heawood, 1898). Dibuja un hexágono cortado en 6 triángulos desde su centro y pruébalo. Luego corta un cuadrado en 4 triángulos y mira cómo falla la regla par.</span></li>
+</ol>
+</details>
+</div></section>
+
+<!-- ============ STRIP TILER ============ -->
+<section class="band" id="strips"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="en">The strip tiler</span><span lang="es">El embaldosador de tiras</span> <span class="pz-tag">Ch 1</span></h2>
+<p class="note" id="st-rules"></p>
+</div>
+<aside class="box tool"><h3><span lang="en">Remainder glasses</span><span lang="es">Gafas de residuos</span></h3>
+<p style="margin:0"><span lang="en">Put on the glasses to label square (row <i class="v">i</i>, column <i class="v">j</i>) by <i class="v">i</i> + <i class="v">j</i> or <i class="v">i</i> − <i class="v">j</i>, mod the strip length. Each label also has its own pattern. The counter below the board says how many open squares carry each label. Watch it before you give up on a board.</span><span lang="es">Ponte las gafas para marcar la casilla (fila <i class="v">i</i>, columna <i class="v">j</i>) con <i class="v">i</i> + <i class="v">j</i> o <i class="v">i</i> − <i class="v">j</i>, módulo el largo de la tira. Cada marca tiene además su propio diseño. El contador bajo el tablero dice cuántas casillas libres llevan cada marca. Míralo antes de rendirte con un tablero.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div class="seg" id="st-mode" role="group" aria-label="Board"></div>
+<div class="seg" id="st-glass" role="group" aria-label="Glasses"></div>
+<button type="button" id="st-clear"><span lang="en">Lift all strips</span><span lang="es">Quitar todas las tiras</span></button>
+<button type="button" id="st-reset"><span lang="en">New board</span><span lang="es">Tablero nuevo</span></button>
+</div>
+<div id="st-board" class="st" role="grid"></div>
+<p class="note" id="st-count" aria-live="polite"></p>
+<p class="status" id="st-stat" aria-live="polite"></p>
+<details class="box lab"><summary><span lang="en">Explain it</span><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="en">Chessboard: a domino always covers one square with <i class="v">i</i> + <i class="v">j</i> even and one with it odd. The two missing corners have the same parity. Count, and explain why 31 dominoes can never fit.</span><span lang="es">Tablero de ajedrez: un dominó siempre cubre una casilla con <i class="v">i</i> + <i class="v">j</i> par y otra con <i class="v">i</i> + <i class="v">j</i> impar. Las dos esquinas que faltan tienen la misma paridad. Cuenta y explica por qué 31 dominós nunca caben.</span></li>
+<li><span lang="en">Your two holes: if the two missing squares have different parity, the board can always be tiled (Gomory's theorem). Try several pairs. Can you see a long loop through all 64 squares that explains it?</span><span lang="es">Tus dos huecos: si las dos casillas que faltan tienen distinta paridad, el tablero siempre se puede embaldosar (teorema de Gomory). Prueba varios pares. ¿Ves un camino largo y cerrado por las 64 casillas que lo explique?</span></li>
+<li><span lang="en">Strips of 3: a 1 × 3 strip covers one square of each label 0, 1, 2, with either glasses. On the full 8 × 8 board, the label counts are 21, 22, 21 for <i class="v">i</i> + <i class="v">j</i>. Which label must the missing square have? Do the same for <i class="v">i</i> − <i class="v">j</i>. Where do the two answers overlap?</span><span lang="es">Tiras de 3: una tira de 1 × 3 cubre una casilla de cada marca 0, 1, 2, con cualquiera de las gafas. En el tablero completo de 8 × 8, las marcas aparecen 21, 22 y 21 veces con <i class="v">i</i> + <i class="v">j</i>. ¿Qué marca debe tener la casilla que falta? Haz lo mismo con <i class="v">i</i> − <i class="v">j</i>. ¿Dónde coinciden las dos respuestas?</span></li>
+<li><span lang="en">The two glasses leave exactly 4 candidate squares, and a computer search confirms that all 4 really work and no other square does. Find a tiling for one of them, then use the board's symmetry to get the other three.</span><span lang="es">Las dos gafas dejan exactamente 4 casillas candidatas, y una búsqueda por computadora confirma que las 4 sí funcionan y ninguna otra. Encuentra un embaldosado para una de ellas y luego usa la simetría del tablero para obtener las otras tres.</span></li>
+<li><span lang="en">What if the strips have length <i class="v">n</i>? Show that a board can be tiled by 1 × <i class="v">n</i> strips only if every label <i class="v">i</i> + <i class="v">j</i> mod <i class="v">n</i> appears equally often. Use it to show a 6 × 6 board cannot be tiled by 1 × 4 strips, even though 36 = 9 × 4.</span><span lang="es">¿Y si las tiras tienen largo <i class="v">n</i>? Muestra que un tablero solo se puede embaldosar con tiras de 1 × <i class="v">n</i> si cada marca <i class="v">i</i> + <i class="v">j</i> mód <i class="v">n</i> aparece la misma cantidad de veces. Úsalo para mostrar que un tablero de 6 × 6 no se puede cubrir con tiras de 1 × 4, aunque 36 = 9 × 4.</span></li>
+</ol>
+</details>
+</div></section>
+
+<!-- ============ SEVEN COUNTRIES ON A DOUGHNUT ============ -->
+<section class="band alt" id="hexmap"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="en">Seven countries on a doughnut</span><span lang="es">Siete países en una dona</span> <span class="pz-tag">Ch 6</span></h2>
+<p class="note"><span lang="en">This honeycomb is wallpaper for a doughnut-shaped planet: the same few countries repeat forever. The hexagon in row <i class="v">j</i>, slot <i class="v">i</i> belongs to country <i class="v">i</i> + <i class="v">k</i> · <i class="v">j</i> mod <i class="v">m</i>, and every copy of a country is the same country. Paint the countries so that no two neighbors match, using as few colors as you can.</span><span lang="es">Este panal es el papel tapiz de un planeta con forma de dona: los mismos pocos países se repiten sin fin. El hexágono de la fila <i class="v">j</i>, lugar <i class="v">i</i> pertenece al país <i class="v">i</i> + <i class="v">k</i> · <i class="v">j</i> mód <i class="v">m</i>, y todas las copias de un país son el mismo país. Pinta los países de modo que dos vecinos nunca coincidan, con la menor cantidad de colores que puedas.</span></p>
+</div>
+<aside class="box tool"><h3><span lang="en">Four colors are not enough here</span><span lang="es">Aquí no bastan cuatro colores</span></h3>
+<p style="margin:0"><span lang="en">Any map on a flat sheet can be colored with 4 colors. A doughnut is different. Start with <i class="v">m</i> = 7 and <i class="v">k</i> = 3. Then change <i class="v">m</i> and <i class="v">k</i>: which choices make every country touch every other one?</span><span lang="es">Cualquier mapa sobre una hoja plana se puede colorear con 4 colores. Una dona es distinta. Empieza con <i class="v">m</i> = 7 y <i class="v">k</i> = 3. Luego cambia <i class="v">m</i> y <i class="v">k</i>: ¿qué elecciones hacen que cada país toque a todos los demás?</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div class="field"><label class="lbl" for="hx-m"><span lang="en">Countries</span><span lang="es">Países</span> <i class="v">m</i> <output id="hx-m-o"></output></label><input type="range" id="hx-m" min="3" max="9" value="7"></div>
+<div class="field"><label class="lbl" for="hx-k"><span lang="en">Twist</span><span lang="es">Giro</span> <i class="v">k</i> <output id="hx-k-o"></output></label><input type="range" id="hx-k" min="0" max="8" value="3"></div>
+<button type="button" id="hx-clear"><span lang="en">Clear paint</span><span lang="es">Borrar pintura</span></button>
+</div>
+<div class="field"><span class="lbl"><span lang="en">Brush</span><span lang="es">Pincel</span></span><div class="seg pz-brush" id="hx-brush" role="group" aria-label="Brush"></div></div>
+<div class="field"><span class="lbl"><span lang="en">Paint a country (or click a hexagon)</span><span lang="es">Pinta un país (o haz clic en un hexágono)</span></span><div class="pz-keys" id="hx-countries" role="group" aria-label="Countries"></div></div>
+<svg id="hx-svg" class="hx" viewBox="0 0 640 380" role="img"></svg>
+<p class="status" id="hx-stat" aria-live="polite"></p>
+<details class="box lab"><summary><span lang="en">Explain it</span><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="en">Moving to a neighboring hexagon changes (<i class="v">i</i>, <i class="v">j</i>) by (±1, 0), (0, ±1) or ±(1, −1). Show that the country number changes by ±1, ±<i class="v">k</i> or ±(<i class="v">k</i> − 1) mod <i class="v">m</i>.</span><span lang="es">Pasar a un hexágono vecino cambia (<i class="v">i</i>, <i class="v">j</i>) en (±1, 0), (0, ±1) o ±(1, −1). Muestra que el número de país cambia en ±1, ±<i class="v">k</i> o ±(<i class="v">k</i> − 1) mód <i class="v">m</i>.</span></li>
+<li><span lang="en">For <i class="v">m</i> = 7 and <i class="v">k</i> = 3 those six steps are 1, 6, 3, 4, 2, 5: every nonzero remainder mod 7. So each country touches all six others, and 7 colors are needed. Which other <i class="v">k</i> does this for <i class="v">m</i> = 7?</span><span lang="es">Para <i class="v">m</i> = 7 y <i class="v">k</i> = 3 esos seis pasos son 1, 6, 3, 4, 2, 5: todos los residuos no nulos módulo 7. Así que cada país toca a los otros seis, y hacen falta 7 colores. ¿Qué otro <i class="v">k</i> logra esto con <i class="v">m</i> = 7?</span></li>
+<li><span lang="en">Why can no choice of <i class="v">m</i> ≥ 8 make every country touch every other one? (Each hexagon has only 6 neighbors.) A computer check of every <i class="v">m</i> from 3 to 12 agrees: 7 is the record. Heawood proved in 1890 that 7 colors are always enough on a doughnut.</span><span lang="es">¿Por qué ninguna elección con <i class="v">m</i> ≥ 8 hace que cada país toque a todos los demás? (Cada hexágono tiene solo 6 vecinos.) Una computadora revisó cada <i class="v">m</i> del 3 al 12 y está de acuerdo: 7 es el récord. Heawood demostró en 1890 que en una dona 7 colores siempre alcanzan.</span></li>
+<li><span lang="en">What goes wrong with <i class="v">k</i> = 0 or <i class="v">k</i> = 1? Find every (<i class="v">m</i>, <i class="v">k</i>) where 3 colors are enough. (Hint: a flat honeycomb can be colored by <i class="v">i</i> − <i class="v">j</i> mod 3.)</span><span lang="es">¿Qué falla con <i class="v">k</i> = 0 o <i class="v">k</i> = 1? Encuentra todos los (<i class="v">m</i>, <i class="v">k</i>) donde bastan 3 colores. (Pista: un panal plano se puede colorear con <i class="v">i</i> − <i class="v">j</i> mód 3.)</span></li>
+</ol>
+</details>
+</div></section>
+
+<!-- ============ RAINBOW TRIANGLES (SPERNER) ============ -->
+<section class="band" id="rainbow"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="en">Rainbow triangles</span><span lang="es">Triángulos arcoíris</span> <span class="pz-tag">Ch 0</span></h2>
+<p class="note"><span lang="en">Two players take turns coloring the dots of a triangle grid. The three corners already have colors ●, ▲ and ■. A dot on a side may only use the colors of that side's two corners; inside dots may use any color. A small triangle with all three colors is a <b>rainbow</b>. Whoever makes the first rainbow loses. Can the game ever end without one?</span><span lang="es">Dos jugadores colorean por turnos los puntos de una cuadrícula triangular. Las tres esquinas ya tienen los colores ●, ▲ y ■. Un punto sobre un lado solo puede usar los colores de las dos esquinas de ese lado; los puntos interiores pueden usar cualquier color. Un triangulito con los tres colores es un <b>arcoíris</b>. Quien haga el primer arcoíris pierde. ¿Puede terminar el juego sin ninguno?</span></p>
+</div>
+<aside class="box tool"><h3><span lang="en">Keep going after the game</span><span lang="es">Sigue después del juego</span></h3>
+<p style="margin:0"><span lang="en">When someone loses, keep filling the board and watch the rainbow counter. Fill it many different ways. What is always true about the number of rainbows?</span><span lang="es">Cuando alguien pierda, sigue llenando el tablero y mira el contador de arcoíris. Llénalo de muchas maneras distintas. ¿Qué es siempre cierto del número de arcoíris?</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div class="seg" id="rb-size" role="group" aria-label="Size"></div>
+<div class="seg" id="rb-who" role="group" aria-label="Opponent"></div>
+<button type="button" id="rb-new" class="primary"><span lang="en">New game</span><span lang="es">Nuevo juego</span></button>
+</div>
+<div class="field"><span class="lbl"><span lang="en">Your color</span><span lang="es">Tu color</span></span><div class="seg pz-brush" id="rb-brush" role="group" aria-label="Color"></div></div>
+<svg id="rb-svg" class="rb" viewBox="0 0 520 470" role="group"></svg>
+<p class="status" id="rb-stat" aria-live="polite"></p>
+<details class="box lab"><summary><span lang="en">Explain it</span><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="en">Call a short edge a <b>door</b> if its ends are ● and ▲. Walk along the bottom side from the ● corner to the ▲ corner. Why do you pass an odd number of doors? (Each door switches you between ● and ▲, and you end on the other one.)</span><span lang="es">Llama <b>puerta</b> a una arista corta cuyos extremos sean ● y ▲. Recorre el lado de abajo desde la esquina ● hasta la esquina ▲. ¿Por qué pasas por un número impar de puertas? (Cada puerta te cambia entre ● y ▲, y terminas en el otro.)</span></li>
+<li><span lang="en">Count doors on each small triangle. A rainbow has exactly 1. Any other small triangle has 0 or 2. Add up over all small triangles: inside doors are counted twice, side doors once. Conclude, mod 2, that the number of rainbows is odd. That is Sperner's lemma (1928).</span><span lang="es">Cuenta las puertas de cada triangulito. Un arcoíris tiene exactamente 1. Cualquier otro triangulito tiene 0 o 2. Suma sobre todos los triangulitos: las puertas interiores se cuentan dos veces, las del borde una vez. Concluye, módulo 2, que el número de arcoíris es impar. Es el lema de Sperner (1928).</span></li>
+<li><span lang="en">So the game can never end in a draw. What if the side rule is dropped, and side dots may use any color? Find a full board with no rainbow at all.</span><span lang="es">Así que el juego nunca termina en empate. ¿Y si se quita la regla de los lados y los puntos del borde pueden usar cualquier color? Encuentra un tablero lleno sin ningún arcoíris.</span></li>
+<li><span lang="en">Follow the doors: start outside at a side door and walk through doors from triangle to triangle. Why must the walk end inside a rainbow? (This walk is how computers find fixed points, and it proves the Brouwer fixed point theorem.)</span><span lang="es">Sigue las puertas: empieza afuera, en una puerta del borde, y camina de triángulo en triángulo cruzando puertas. ¿Por qué el camino debe terminar dentro de un arcoíris? (Este camino es como las computadoras encuentran puntos fijos, y demuestra el teorema del punto fijo de Brouwer.)</span></li>
 </ol>
 </details>
 </div></section>
