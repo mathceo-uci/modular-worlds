@@ -108,6 +108,11 @@
 .pg-n.p1{background:var(--sea);color:var(--bg);border-color:var(--sea)}
 .pg-n.p2{background:var(--bg);border:3px double var(--ember);color:var(--ember)}
 .pg-n.win{outline:4px solid var(--brass);outline-offset:2px}
+.seg button[hidden],.pg-line[hidden],.pg-ring[hidden]{display:none}
+.pg-ring{position:relative;aspect-ratio:1;margin:10px auto}
+.pg-ring .pg-n{position:absolute;transform:translate(-50%,-50%);height:auto;aspect-ratio:1;font-size:clamp(11px,2.2vw,15px)}
+.pg-ring svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pg-ring .mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:var(--mute);font-size:14px;max-width:50%}
 /* peg solitaire */
 .pz-peg-wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
 .peg{display:grid;gap:4px;width:min(100%,380px)}
@@ -550,24 +555,28 @@
 <section class="band alt" id="prog"><div class="wrap">
 <div class="two" style="align-items:start">
 <div>
-<h2><span lang="en">Progression Four</span><span lang="es">Cuatro en progresión</span> <span class="pz-tag">Ch 1</span></h2>
-<p class="note"><span lang="en">Connect Four on the number line. Take turns claiming numbers. The first to own four numbers in arithmetic progression (equal steps, like 3, 10, 17, 24) wins. In the junior table you need only three, from 1 to 9.</span><span lang="es">Conecta Cuatro en la recta numérica. Por turnos, cada quien reclama números. Gana quien primero tenga cuatro números en progresión aritmética (pasos iguales, como 3, 10, 17, 24). En la mesa pequeña bastan tres, del 1 al 9.</span></p>
+<h2><span lang="en">Progression Four: the Tile Road</span><span lang="es">Cuatro en progresión: el Camino de Baldosas</span> <span class="pz-tag">Ch 1</span> <span class="pz-tag">Ch 6</span></h2>
+<p class="note"><span lang="en">On Mojadito the road up from the dock is being paved, one numbered slot at a time. Two crews take turns laying tiles, one ✕ and one ◯. Clock crabs cross a road only in equal hops, and only on tiles of one kind. The first crew whose tiles give a crab four equal hops (like 3, 10, 17, 24: hops of 7) wins the road. On the junior road you need only three, from 1 to 9.</span><span lang="es">En Mojadito están pavimentando el camino que sube desde el muelle, una casilla numerada a la vez. Dos cuadrillas ponen baldosas por turnos, una ✕ y otra ◯. Los cangrejos reloj cruzan un camino solo con saltos iguales, y solo sobre baldosas de un mismo tipo. Gana el camino la primera cuadrilla cuyas baldosas le den a un cangrejo cuatro saltos iguales (como 3, 10, 17, 24: saltos de 7). En el camino pequeño bastan tres, del 1 al 9.</span></p>
+<p class="note"><span lang="en"><b>Ring Road.</b> On the Clockwork Isles the road circles the island, with slots 0 to <i class="v">n</i> − 1 like a clock. A crab's hops wrap around: on a ring of 12, the slots 7, 10, 1, 4 are four equal hops of 3. That is a progression mod <i class="v">n</i>.</span><span lang="es"><b>Camino circular.</b> En las Islas Reloj el camino rodea la isla, con casillas de 0 a <i class="v">n</i> − 1 como un reloj. Los saltos del cangrejo dan la vuelta: en un anillo de 12, las casillas 7, 10, 1, 4 son cuatro saltos iguales de 3. Es una progresión módulo <i class="v">n</i>.</span></p>
 </div>
 <aside class="box tool"><h3><span lang="en">Can it end in a draw?</span><span lang="es">¿Puede terminar en empate?</span></h3>
-<p style="margin:0"><span lang="en">Try the tables 1–8 and 1–9 (three in progression), and 1–34 and 1–35 (four). In one of each pair a draw is possible; in the other it never is.</span><span lang="es">Prueba las mesas 1–8 y 1–9 (tres en progresión), y 1–34 y 1–35 (cuatro). En una de cada par es posible empatar; en la otra, nunca.</span></p></aside>
+<p style="margin:0"><span lang="en">Straight road: try 1–8 and 1–9 (three), then 1–34 and 1–35 (four). In one of each pair a draw is possible; in the other it never is. Ring Road: try rings of 7 and 8 (three), then 13 and 14 (four), then 34. Make a prophecy first: does a bigger ring always make a draw harder?</span><span lang="es">Camino recto: prueba 1–8 y 1–9 (tres), luego 1–34 y 1–35 (cuatro). En uno de cada par es posible empatar; en el otro, nunca. Camino circular: prueba anillos de 7 y 8 (tres), luego 13 y 14 (cuatro), luego 34. Primero haz una profecía: ¿un anillo más grande siempre hace más difícil empatar?</span></p></aside>
 </div>
 <div class="row pz-ctl">
+<div class="seg" id="pg-road" role="group" aria-label="Road"></div>
 <div class="seg" id="pg-size" role="group" aria-label="Table"></div>
 <div class="seg" id="pg-opp" role="group" aria-label="Opponent"></div>
 <button type="button" id="pg-new" class="primary"><span lang="en">New game</span><span lang="es">Nuevo juego</span></button>
 </div>
 <div id="pg-line" class="pg-line" role="group" aria-label="Numbers"></div>
+<div id="pg-ring" class="pg-ring" role="group" aria-label="Ring Road" hidden></div>
 <p class="status" id="pg-stat" aria-live="polite"></p>
 <details class="box lab"><summary><span lang="en">Explain it</span><span lang="es">Explícalo</span></summary>
 <ol>
 <li><span lang="en">Color 1–8 with two colors so that no color has three numbers in progression (play a two-player game that ends in a draw). Then prove that 1–9 is impossible. Hint: look at where 4, 5 and 6 go.</span><span lang="es">Colorea 1–8 con dos colores sin que un color tenga tres números en progresión (juega una partida de dos personas que termine en empate). Luego demuestra que 1–9 es imposible. Pista: mira dónde van 4, 5 y 6.</span></li>
 <li><span lang="en">Van der Waerden's theorem (1927) says that for any length, a long enough line of numbers always has a one-color progression. For four in progression and two colors the exact length is 35: on 1–34 a draw is possible, on 1–35 it is not (found by computer in 1979; checked again for this book).</span><span lang="es">El teorema de Van der Waerden (1927) dice que, para cualquier largo, una fila de números suficientemente larga siempre tiene una progresión de un solo color. Para cuatro en progresión y dos colores el largo exacto es 35: en 1–34 se puede empatar, en 1–35 no (lo encontró una computadora en 1979; lo volvimos a comprobar para este libro).</span></li>
-<li><span lang="en">What if the numbers sit on a clock, so that progressions wrap mod <i class="v">n</i>? Show that on a clock of 8 a draw (three in progression) is possible, but on a clock of 7 it is not.</span><span lang="es">¿Y si los números están en un reloj, de modo que las progresiones dan la vuelta módulo <i class="v">n</i>? Muestra que en un reloj de 8 es posible empatar (tres en progresión), pero en un reloj de 7 no.</span></li>
+<li><span lang="en">Ring Road, three in progression: show that a draw is possible on a ring of 8 (try ✕✕◯◯✕✕◯◯ around the ring), but not on a ring of 7. Hint for 7: any two slots <i class="v">x</i>, <i class="v">y</i> are the ends of a progression <i class="v">x</i>, <i class="v">m</i>, <i class="v">y</i>; which slot is <i class="v">m</i> mod 7?</span><span lang="es">Camino circular, tres en progresión: muestra que en un anillo de 8 es posible empatar (prueba ✕✕◯◯✕✕◯◯ alrededor del anillo), pero en uno de 7 no. Pista para 7: dos casillas cualesquiera <i class="v">x</i>, <i class="v">y</i> son los extremos de una progresión <i class="v">x</i>, <i class="v">m</i>, <i class="v">y</i>; ¿qué casilla es <i class="v">m</i> módulo 7?</span></li>
+<li><span lang="en">Ring Road, four in progression. A computer search for this book (two different solvers agree) found that a draw is possible on rings of 4 to 12, 14, 15, 18, 21, 22 and 33, and on no other ring. So 13 has no draw but 14 does: a bigger ring is not always harder. Why can no ring of 35 or more have a draw? (Hint: the slots 0 to 34 contain a straight road.) The ring of 34 has no draw either, even though the straight road 1–34 does: the wrap-around adds progressions. Nobody we know of has a short reason for the full list; it is a good place to explore.</span><span lang="es">Camino circular, cuatro en progresión. Una búsqueda por computadora para este libro (dos programas distintos coinciden) encontró que se puede empatar en anillos de 4 a 12, 14, 15, 18, 21, 22 y 33, y en ningún otro. Así que 13 no tiene empate pero 14 sí: un anillo más grande no siempre es más difícil. ¿Por qué ningún anillo de 35 o más puede tener empate? (Pista: las casillas 0 a 34 contienen un camino recto.) El anillo de 34 tampoco tiene empate, aunque el camino recto 1–34 sí: la vuelta agrega progresiones. No conocemos una razón corta para la lista completa; es un buen lugar para explorar.</span></li>
 </ol>
 </details>
 </div></section>
@@ -789,7 +798,7 @@
 <script src="book.js?v=47bd7f69f8"></script>
 <script src="rooms.js?v=dfbc8760ac"></script>
 <script src="tower-mancala.js?v=81a92069ba"></script>
-<script src="puzzles.js?v=2db240f251"></script>
+<script src="puzzles.js?v=23068c3482"></script>
 <script>
 {
 const R=MWR,{$}=R;
