@@ -133,5 +133,5 @@ if __name__ == '__main__':
             scenes.W, scenes.H = 1600, 800
         else:
             scenes.W, scenes.H = 1200, 800
-        getattr(mod, fn)()
+        getattr(mod, fn)(**({'unlocked': 9} if job == 'map' else {}))
         print('done', job)
