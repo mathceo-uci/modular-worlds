@@ -6,11 +6,11 @@ mix-blend-mode: multiply over a paper card, which is exactly how transparent wat
 glazes combine (Beer-Lambert), so any combination looks painted, not pasted.
 
 Features (the journal shows the product as a counting-principle moment):
-  color    4  teal, coral, gold, violet          body-<color>.jpg
-  top      4  round ears, pointy ears, atom antennae (red O, blue N), leaf sprout
-  marks    3  none, 5 spots (oxygen weighs 5), 7 freckles (nitrogen weighs 7)
+  color    5  teal, coral, gold, violet, moss    body-<color>.jpg
+  top      5  round ears, pointy ears, atom antennae (red O, blue N), leaf sprout, sailor cap
+  marks    5  none, 2 stars (H is even), 3 stripes, 5 spots (oxygen weighs 5), 7 freckles (nitrogen weighs 7)
   carries  5  nothing, copper flask, umbrella (it rains in Mojadito), star (H), Book of Water
-  4 x 4 x 3 x 5 = 240 companions.
+  5 x 5 x 5 x 5 = 625 companions.
 
     python3 pets.py            (writes ../art/pets/*.jpg; about a minute)
 """
@@ -26,7 +26,8 @@ S = 480
 OUT = os.environ.get('MW_OUT', os.path.join(os.path.dirname(HERE), 'art', 'pets')) + '/'
 INK = '#1d2433'
 COLORS = {'teal': ('#2f9bb0', '#7fd0dc'), 'coral': ('#e8735a', '#f6b39c'),
-          'gold': ('#e2a72e', '#f5d77a'), 'violet': ('#8a63c9', '#c3a8ec')}
+          'gold': ('#e2a72e', '#f5d77a'), 'violet': ('#8a63c9', '#c3a8ec'),
+          'moss': ('#5f9e45', '#b4dc8c')}
 BX, BY, RX, RY = 220, 300, 118, 108   # body centre and radii (head top near y = 192)
 
 
@@ -135,6 +136,42 @@ def sprout():
     L.save('top-sprout.jpg')
 
 
+def cap():
+    """A little sailor cap: the crew travels by boat."""
+    L = Layer(121); p = L.p
+    crown = oval(BX, 176, 58, 24, seed=12)
+    p.wash(p.poly_mask(crown), '#dfe6ee', 0.5, wobble=1.5, edge=0.9)
+    p.ink(crown, 2.0, INK, 0.85, 1.0, closed=True)
+    band = [(BX - 60, 186), (BX - 30, 200), (BX + 30, 200), (BX + 60, 186), (BX + 58, 202), (BX + 30, 214), (BX - 30, 214), (BX - 58, 202)]
+    blob(p, band, '#2b3f6b', 0.9, lw=1.8)
+    p.wash(p.stroke_mask([(BX - 6, 168), (BX + 30, 160)], 3, 2), '#2b3f6b', 0.5, wobble=0.6)
+    blob(p, oval(BX, 152, 11, 10, seed=4), '#d9483b', 0.85, lw=1.6)   # red pompom
+    L.save('top-cap.jpg')
+
+
+def stars2():
+    """Two little stars: hydrogen is even."""
+    L = Layer(131); p = L.p
+    for k, (x, y, R) in enumerate([(-34, 338, 18), (36, 352, 15)]):
+        pts = []
+        for j in range(10):
+            r = R if j % 2 == 0 else R * 0.45
+            t = -math.pi / 2 + j * math.pi / 5 + 0.2 * k
+            pts.append((BX + x + r * math.cos(t), y + r * math.sin(t)))
+        blob(p, pts, '#f2b81f', 0.9, mix='#ffd95a', lw=1.5)
+    L.save('marks-stars2.jpg')
+
+
+def stripes3():
+    """Three tabby stripes on top of the head."""
+    L = Layer(141); p = L.p
+    m = p.poly_mask(body_pts())
+    for k, dx in enumerate((-36, 0, 36)):
+        pts = [(BX + dx * 0.8, 192), (BX + dx * 0.95 + 3, 206), (BX + dx * 1.05, 220), (BX + dx * 1.12 - 2, 232)]
+        p.wash(p.stroke_mask(pts, 9, 2) * m, '#3a2b55', 0.4, wobble=1.2, edge=0.7)
+    L.save('marks-stripes3.jpg')
+
+
 def face():
     L = Layer(51); p = L.p
     ey = 262
@@ -237,8 +274,8 @@ if __name__ == '__main__':
         for n, (c, l) in COLORS.items(): body(n, c, l)
     if 'tops' in jobs:
         for n, (c, l) in COLORS.items(): ears('round', n, c, l); ears('pointy', n, c, l)
-        antennae(); sprout()
+        antennae(); sprout(); cap()
     if 'face' in jobs: face()
-    if 'marks' in jobs: spots(); freckles()
+    if 'marks' in jobs: spots(); freckles(); stars2(); stripes3()
     if 'items' in jobs: flask(); umbrella(); star(); book()
     if 'paper' in jobs: paper()

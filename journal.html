@@ -249,9 +249,9 @@ const meter = (a, b) => `<span class="meter" aria-hidden="true"><i style="width:
 
 /* ---------- companion pet: layers painted in watercolor (artsrc/pets.py), stacked with multiply ---------- */
 const PET = {
-  color: [['teal', 'Sea teal', 'Verde mar', '#2f9bb0'], ['coral', 'Coral', 'Coral', '#e8735a'], ['gold', 'Gold', 'Dorado', '#e2a72e'], ['violet', 'Violet', 'Violeta', '#8a63c9']],
-  top: [['round', 'Round ears', 'Orejas redondas'], ['pointy', 'Pointy ears', 'Orejas puntiagudas'], ['atoms', 'Atom antennae (O and N)', 'Antenas de átomos (O y N)'], ['sprout', 'Leaf sprout', 'Brote de hoja']],
-  marks: [['none', 'None', 'Ninguna'], ['spots5', 'Five spots', 'Cinco manchas'], ['freckles7', 'Seven freckles', 'Siete pecas']],
+  color: [['teal', 'Sea teal', 'Verde mar', '#2f9bb0'], ['coral', 'Coral', 'Coral', '#e8735a'], ['gold', 'Gold', 'Dorado', '#e2a72e'], ['violet', 'Violet', 'Violeta', '#8a63c9'], ['moss', 'Moss green', 'Verde musgo', '#5f9e45']],
+  top: [['round', 'Round ears', 'Orejas redondas'], ['pointy', 'Pointy ears', 'Orejas puntiagudas'], ['atoms', 'Atom antennae (O and N)', 'Antenas de átomos (O y N)'], ['sprout', 'Leaf sprout', 'Brote de hoja'], ['cap', 'Sailor cap', 'Gorra de marinero']],
+  marks: [['none', 'None', 'Ninguna'], ['stars2', 'Two stars', 'Dos estrellas'], ['stripes3', 'Three stripes', 'Tres rayas'], ['spots5', 'Five spots', 'Cinco manchas'], ['freckles7', 'Seven freckles', 'Siete pecas']],
   item: [['none', 'Nothing', 'Nada'], ['flask', 'Copper flask', 'Frasco de cobre'], ['umbrella', 'Umbrella', 'Paraguas'], ['star', 'Star', 'Estrella'], ['book', 'Book of Water', 'Libro del Agua']]
 };
 const PETKEYS = [['color', 'Color', 'Color'], ['top', 'On its head', 'En la cabeza'], ['marks', 'Markings', 'Marcas'], ['item', 'Carries', 'Lleva']];
@@ -268,7 +268,7 @@ function petLayers(P) {
 function petAlt(P) {
   const c = optOf('color', P.color), t = optOf('top', P.top), m = optOf('marks', P.marks), i = optOf('item', P.item);
   const nm = P.name ? (P.name + ': ') : '';
-  return nm + T(`a round ${c[1].toLowerCase()} watercolor companion with ${t[1].toLowerCase()}${P.marks === 'none' ? '' : ', ' + m[1].toLowerCase()}${P.item === 'none' ? '' : ', holding ' + (P.item === 'umbrella' ? 'an umbrella in the rain' : 'a ' + i[1].replace('Book', 'book').toLowerCase())}.`,
+  return nm + T(`a round ${c[1].toLowerCase()} watercolor companion with ${P.top === 'cap' ? 'a sailor cap' : t[1].toLowerCase()}${P.marks === 'none' ? '' : ', ' + m[1].toLowerCase()}${P.item === 'none' ? '' : ', holding ' + (P.item === 'umbrella' ? 'an umbrella in the rain' : 'a ' + i[1].replace('Book', 'book').toLowerCase())}.`,
     `un compañero redondo en acuarela, color ${c[2].toLowerCase()}, con ${t[2].toLowerCase()}${P.marks === 'none' ? '' : ', ' + m[2].toLowerCase()}${P.item === 'none' ? '' : ', que lleva ' + (P.item === 'umbrella' ? 'un paraguas bajo la lluvia' : (P.item === 'book' ? 'el Libro del Agua' : 'un ' + i[2].toLowerCase()))}.`);
 }
 const petNum = P => PETKEYS.reduce((n, [k]) => n * PET[k].length + PET[k].findIndex(o => o[0] === P[k]), 0) + 1;
@@ -288,10 +288,10 @@ function renderPet() {
       + PET[k].map(o => `<button type="button" data-k="${k}" data-v="${o[0]}" aria-pressed="${on && P[k] === o[0]}"${on ? '' : ' disabled'}>${o[3] ? `<span class="sw" style="background:${o[3]}" aria-hidden="true"></span>` : ''}${esc(T(o[1], o[2]))}</button>`).join('') + '</div></fieldset>').join('');
   const f = PETKEYS.map(([k]) => PET[k].length);
   $('#jl-count').innerHTML = `<h3>${esc(T('How many companions are possible?', '¿Cuántos compañeros son posibles?'))}</h3>
-    <p class="eq">${f.join(' × ')} = ${total}</p>
+    <p class="eq">${f.join(' × ')}${f.every(x => x === f[0]) ? ` = ${f[0]}<sup>${f.length}</sup>` : ''} = ${total}</p>
     <p>${esc(T(`Each choice multiplies the others: ${f[0]} colors, each with ${f[1]} things on its head, each with ${f[2]} markings, each carrying one of ${f[3]} things. “None” and “nothing” count as choices too. Add the choice of no companion at all, and there are ${total} + 1 = ${total + 1} ways to set out.`,
       `Cada elección multiplica a las demás: ${f[0]} colores, cada uno con ${f[1]} cosas en la cabeza, cada una con ${f[2]} marcas, y cada una llevando una de ${f[3]} cosas. «Ninguna» y «nada» también cuentan como opciones. Si agregas la opción de no llevar compañero, hay ${total} + 1 = ${total + 1} maneras de zarpar.`))}</p>
-    ${on ? `<p><b>${esc(T(`${P.name || 'Your companion'} is companion number ${petNum(P)} of ${total}.`, `${P.name || 'Tu compañero'} es el compañero número ${petNum(P)} de ${total}.`))}</b> <span class="small">${esc(T('(Numbered like an odometer whose wheels have 4, 4, 3 and 5 positions.)', '(Numerados como un odómetro cuyas ruedas tienen 4, 4, 3 y 5 posiciones.)'))}</span></p>` : ''}`;
+    ${on ? `<p><b>${esc(T(`${P.name || 'Your companion'} is companion number ${petNum(P)} of ${total}.`, `${P.name || 'Tu compañero'} es el compañero número ${petNum(P)} de ${total}.`))}</b> <span class="small">${esc(T(`(Numbered like an odometer whose wheels have ${f.join(', ')} positions: its choices ${PETKEYS.map(([k]) => PET[k].findIndex(o => o[0] === P[k])).join('')} read in base ${f[0]}, plus 1.)`, `(Numerados como un odómetro cuyas ruedas tienen ${f.join(', ')} posiciones: sus elecciones ${PETKEYS.map(([k]) => PET[k].findIndex(o => o[0] === P[k])).join('')} leídas en base ${f[0]}, más 1.)`))}</span></p>` : ''}`;
   const mini = $('#jl-petmini'), saved = Jn.get().pet;
   mini.hidden = !(saved && saved.on !== false);
   if (!mini.hidden) { mini.innerHTML = petLayers(P); mini.setAttribute('aria-label', T('My companion: ', 'Mi compañero: ') + petAlt(P)); }
