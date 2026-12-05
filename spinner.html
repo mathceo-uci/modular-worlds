@@ -26,6 +26,26 @@
 .wheel .w2{fill:none;stroke:var(--ember);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:9 6}
 .wheel .w0{opacity:.35}
 .wheel .hop{fill:none;stroke:var(--brass);stroke-width:3.5;stroke-linecap:round}
+.wheel .hop.old{stroke-width:2.2;opacity:.45}
+.wheel .hop.now{stroke-width:6}
+.wheel .hb circle{fill:var(--bg);stroke:var(--brass);stroke-width:2}
+.wheel .hb text{font:700 13px "Roboto Mono",monospace;fill:var(--mute)}
+.wheel .hb.now circle{fill:var(--brass);stroke:var(--ink);stroke-width:2.5}
+.wheel .hb.now text{fill:var(--bg);font-size:14px}
+.hops{overflow-x:auto;margin:10px 0 0;padding-bottom:4px}
+.hops h3{font-size:16px;margin:0 0 6px}
+.hops ol{list-style:none;display:flex;gap:4px;margin:0;padding:0;width:max-content}
+.hops li{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:3px 4px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font-family:"Roboto Mono",monospace}
+.hops li small{font-size:11px;color:var(--mute)}
+.hops li b{font-size:20px}
+.hops li.done{border-color:var(--brass);background:var(--brass-soft)}
+.hops li.cur{border:3.5px solid var(--ember);background:var(--ember-soft)}
+.hops li.home{outline:2px dashed var(--ink);outline-offset:2px}
+.hops li.home .sub,.hops li.cur.home .sub{color:var(--ink);font-weight:700}
+.hops li.todo,.hops li.next{border-style:dashed;color:var(--mute)}
+.hops li.next{border-color:var(--ember)}
+.hops li.start{border-style:dotted}
+.hops li.more{justify-content:center;border:0;color:var(--mute)}
 .wheel .map{fill:none;stroke:var(--mute);stroke-width:1.6}
 .wheel .pin{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
 .wheel .pinhead{fill:var(--ink)}
@@ -78,8 +98,9 @@
 
 <section class="band calc" id="calc"><div class="wrap">
 <div>
-<svg class="wheel" id="wheel" viewBox="0 0 440 440" role="img" aria-labelledby="wheel-t"><title id="wheel-t">Spinner</title><defs><marker id="arr-hop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--brass)"/></marker><marker id="arr-map" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mute)"/></marker></defs><g id="g-static"></g><g id="g-dyn"></g></svg>
+<svg class="wheel" id="wheel" viewBox="0 0 440 440" role="img" aria-labelledby="wheel-t"><title id="wheel-t">Spinner</title><defs><marker id="arr-hop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--brass)"/></marker><marker id="arr-old" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--brass);opacity:.45"/></marker><marker id="arr-map" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mute)"/></marker></defs><g id="g-static"></g><g id="g-dyn"></g></svg>
 <div class="legend" id="legend"></div>
+<div class="hops" id="hops" hidden></div>
 </div>
 <div class="panel">
 <div class="row2">
