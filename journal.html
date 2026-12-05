@@ -19,6 +19,28 @@
 .tally b{display:block;font:900 30px/1.1 "Roboto Flex",sans-serif;color:var(--sea)}
 .tally span{font-size:14px;color:var(--mute)}
 .private{font-size:15px;color:var(--mute);margin-top:12px}
+/* companion */
+.petwrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:760px){.petwrap{grid-template-columns:minmax(0,1fr)}}
+.petcol{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.petstage,.petmini{position:relative;margin:0;width:100%;max-width:340px;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#fbf7ef url(art/pets/paper.jpg) center/cover;border:1px solid var(--line);isolation:isolate}
+.petstage img,.petmini img{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
+.petstage .none,.petmini .none{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#4d5a60;font-size:16px;border:2.5px dashed #c9c2b4;border-radius:18px}
+.petmini{display:block;width:140px;max-width:none;margin:0 0 14px}
+.petname{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.petname label{font-weight:500}
+.petname input{min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font:500 17px Roboto,sans-serif;width:12em}
+.petctl{display:flex;flex-direction:column;gap:14px}
+.petctl fieldset{border:0;margin:0;padding:0}
+.petctl legend{font-weight:700;margin-bottom:6px}
+.petctl legend .k{font-weight:400;color:var(--mute);font-size:14px;margin-left:6px}
+.petopts{display:flex;flex-wrap:wrap;gap:8px}
+.petopts button{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.petopts button[aria-pressed=true]{background:var(--sea);color:var(--bg);border-color:var(--sea);font-weight:700}
+.petopts .sw{width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(0,0,0,.35);flex:none}
+.petctl.off fieldset:not(.whole){opacity:.45}
+.count{background:var(--bg);border:1px solid var(--line);margin-top:20px}
+.count .eq{font:900 clamp(22px,3vw,30px)/1.2 "Roboto Flex",sans-serif;color:var(--sea);margin:4px 0}
+.count p{margin:.3em 0}
 /* passport */
 .isles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
 .isle{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);display:flex;flex-direction:column;gap:10px;break-inside:avoid}
@@ -88,6 +110,7 @@
  nav.toc,.jl-lang,.carry-band,.noprint,footer .credit{display:none!important}
  .band{padding:12px 0}.hero{background:none}
  .isle textarea,.notes textarea{display:none}.pnote{display:block}
+ #pet .petctl,#jl-petrand,.count{display:none}
  .owner input{border:0;border-bottom:1px solid #999;border-radius:0;padding:0}
  a{color:inherit;text-decoration:none}
 }
@@ -96,7 +119,7 @@
 <body>
 
 <nav class="toc" aria-label="Journal sections"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#islands" data-t="Islands|Islas"></a><a href="#vault" data-t="The Vault|La Bóveda"></a><a href="#rooms" data-t="Labs and rooms|Laboratorios y salas"></a><a href="#guide" data-t="Field guide|Guía de campo"></a><a href="#notes" data-t="Notes|Notas"></a><a href="#carry" data-t="Carry or hand in|Llevar o entregar"></a>
+<a class="brand" href="index.html">Modular Worlds</a><a href="#pet" data-t="Companion|Compañero"></a><a href="#islands" data-t="Islands|Islas"></a><a href="#vault" data-t="The Vault|La Bóveda"></a><a href="#rooms" data-t="Labs and rooms|Laboratorios y salas"></a><a href="#guide" data-t="Field guide|Guía de campo"></a><a href="#notes" data-t="Notes|Notas"></a><a href="#carry" data-t="Carry or hand in|Llevar o entregar"></a>
 </div></nav>
 
 <header class="band hero" id="top"><div class="wrap two">
@@ -105,16 +128,32 @@
 <h1 data-t="My travel journal|Mi diario de viaje"></h1>
 <p class="lede" data-t="Every island you land on, every creature you meet and every puzzle you crack leaves a stamp here. Add your own notes as you go: what surprised you, what you still wonder about, which proof finally clicked.|Cada isla donde desembarcas, cada criatura que conoces y cada acertijo que resuelves deja un sello aquí. Agrega tus propias notas en el camino: qué te sorprendió, qué te sigue intrigando, qué prueba por fin te hizo clic."></p>
 <div class="owner"><label for="jl-name" data-t="This journal belongs to|Este diario pertenece a"></label><input id="jl-name" autocomplete="off" maxlength="60"></div>
+<p class="small" style="margin:0" data-t="Your first name also appears on the Journal button at the top of every page.|Tu nombre también aparece en el botón del Diario arriba en cada página."></p>
 <p class="small" id="jl-started"></p>
 <div class="jl-lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="es" lang="es" aria-pressed="false">Español</button></div>
 </div>
 <div>
 <h2 class="vh" data-t="Your voyage so far|Tu viaje hasta ahora"></h2>
+<a class="petmini" id="jl-petmini" href="#pet" hidden></a>
 <div class="tally" id="jl-tally" data-nosearch></div>
 <p class="private" data-t="Your journal is saved only in this browser, on this device. No account, and nothing is sent anywhere. To move it to another device or hand it in, use “Carry or hand in” at the bottom.|Tu diario se guarda solo en este navegador, en este dispositivo. Sin cuenta, y nada se envía a ningún lado. Para pasarlo a otro dispositivo o entregarlo, usa «Llevar o entregar» al final."></p>
 </div>
 </div></header>
 <noscript><p class="band">The travel journal needs JavaScript. · El diario de viaje necesita JavaScript.</p></noscript>
+
+<section class="band alt" id="pet"><div class="wrap">
+<h2 data-t="My travel companion|Mi compañero de viaje"></h2>
+<p data-t="Every traveler in the archipelago may bring a companion. Build yours, one feature at a time, or travel alone.|Cada viajero del archipiélago puede llevar un compañero. Arma el tuyo, una característica a la vez, o viaja solo."></p>
+<div class="petwrap">
+<div class="petcol">
+<figure class="petstage" id="jl-pet" role="img"></figure>
+<div class="petname"><label for="jl-petname" data-t="Its name|Su nombre"></label><input id="jl-petname" autocomplete="off" maxlength="24"></div>
+<button type="button" id="jl-petrand" data-t="Surprise me|Sorpréndeme"></button>
+</div>
+<div class="petctl" id="jl-petctl" data-nosearch></div>
+</div>
+<div class="box count" id="jl-count" aria-live="polite" data-nosearch></div>
+</div></section>
 
 <section class="band" id="islands"><div class="wrap">
 <h2 data-t="Islands|Islas"></h2>
@@ -208,6 +247,65 @@ function stampSvg(id, num, arc, on, ink, rot, size) {
 }
 const meter = (a, b) => `<span class="meter" aria-hidden="true"><i style="width:${b ? Math.round(100 * a / b) : 0}%"></i></span>`;
 
+/* ---------- companion pet: layers painted in watercolor (artsrc/pets.py), stacked with multiply ---------- */
+const PET = {
+  color: [['teal', 'Sea teal', 'Verde mar', '#2f9bb0'], ['coral', 'Coral', 'Coral', '#e8735a'], ['gold', 'Gold', 'Dorado', '#e2a72e'], ['violet', 'Violet', 'Violeta', '#8a63c9']],
+  top: [['round', 'Round ears', 'Orejas redondas'], ['pointy', 'Pointy ears', 'Orejas puntiagudas'], ['atoms', 'Atom antennae (O and N)', 'Antenas de átomos (O y N)'], ['sprout', 'Leaf sprout', 'Brote de hoja']],
+  marks: [['none', 'None', 'Ninguna'], ['spots5', 'Five spots', 'Cinco manchas'], ['freckles7', 'Seven freckles', 'Siete pecas']],
+  item: [['none', 'Nothing', 'Nada'], ['flask', 'Copper flask', 'Frasco de cobre'], ['umbrella', 'Umbrella', 'Paraguas'], ['star', 'Star', 'Estrella'], ['book', 'Book of Water', 'Libro del Agua']]
+};
+const PETKEYS = [['color', 'Color', 'Color'], ['top', 'On its head', 'En la cabeza'], ['marks', 'Markings', 'Marcas'], ['item', 'Carries', 'Lleva']];
+const DEFPET = { on: true, color: 'teal', top: 'round', marks: 'none', item: 'none', name: '' };
+const pet = () => Object.assign({}, DEFPET, Jn.get().pet || {});
+const optOf = (k, id) => PET[k].find(o => o[0] === id) || PET[k][0];
+function petLayers(P) {
+  const L = ['body-' + P.color, ['round', 'pointy'].includes(P.top) ? `top-${P.top}-${P.color}` : 'top-' + P.top];
+  if (P.marks !== 'none') L.push('marks-' + P.marks);
+  L.push('face');
+  if (P.item !== 'none') L.push('item-' + P.item);
+  return L.map(n => `<img src="art/pets/${n}.jpg" alt="" aria-hidden="true">`).join('');
+}
+function petAlt(P) {
+  const c = optOf('color', P.color), t = optOf('top', P.top), m = optOf('marks', P.marks), i = optOf('item', P.item);
+  const nm = P.name ? (P.name + ': ') : '';
+  return nm + T(`a round ${c[1].toLowerCase()} watercolor companion with ${t[1].toLowerCase()}${P.marks === 'none' ? '' : ', ' + m[1].toLowerCase()}${P.item === 'none' ? '' : ', holding ' + (P.item === 'umbrella' ? 'an umbrella in the rain' : 'a ' + i[1].replace('Book', 'book').toLowerCase())}.`,
+    `un compañero redondo en acuarela, color ${c[2].toLowerCase()}, con ${t[2].toLowerCase()}${P.marks === 'none' ? '' : ', ' + m[2].toLowerCase()}${P.item === 'none' ? '' : ', que lleva ' + (P.item === 'umbrella' ? 'un paraguas bajo la lluvia' : (P.item === 'book' ? 'el Libro del Agua' : 'un ' + i[2].toLowerCase()))}.`);
+}
+const petNum = P => PETKEYS.reduce((n, [k]) => n * PET[k].length + PET[k].findIndex(o => o[0] === P[k]), 0) + 1;
+function renderPet() {
+  const P = pet(), on = P.on !== false, total = PETKEYS.reduce((n, [k]) => n * PET[k].length, 1);
+  const st = $('#jl-pet');
+  st.innerHTML = on ? petLayers(P) : `<span class="none">${esc(T('No companion. Some travelers sail alone.', 'Sin compañero. Algunos viajeros navegan solos.'))}</span>`;
+  st.setAttribute('aria-label', on ? petAlt(P) : T('No companion chosen.', 'Sin compañero.'));
+  if (document.activeElement !== $('#jl-petname')) $('#jl-petname').value = P.name || '';
+  $('#jl-petname').disabled = !on; $('#jl-petrand').disabled = !on;
+  const ctl = $('#jl-petctl');
+  ctl.classList.toggle('off', !on);
+  ctl.innerHTML = `<fieldset class="whole"><legend>${esc(T('Companion', 'Compañero'))}</legend><div class="petopts">
+      <button type="button" data-k="on" data-v="1" aria-pressed="${on}">${esc(T('Yes, bring one', 'Sí, traer uno'))}</button>
+      <button type="button" data-k="on" data-v="0" aria-pressed="${!on}">${esc(T('No companion', 'Sin compañero'))}</button></div></fieldset>`
+    + PETKEYS.map(([k, en, es]) => `<fieldset><legend>${esc(T(en, es))}<span class="k">${esc(T(`${PET[k].length} choices`, `${PET[k].length} opciones`))}</span></legend><div class="petopts">`
+      + PET[k].map(o => `<button type="button" data-k="${k}" data-v="${o[0]}" aria-pressed="${on && P[k] === o[0]}"${on ? '' : ' disabled'}>${o[3] ? `<span class="sw" style="background:${o[3]}" aria-hidden="true"></span>` : ''}${esc(T(o[1], o[2]))}</button>`).join('') + '</div></fieldset>').join('');
+  const f = PETKEYS.map(([k]) => PET[k].length);
+  $('#jl-count').innerHTML = `<h3>${esc(T('How many companions are possible?', '¿Cuántos compañeros son posibles?'))}</h3>
+    <p class="eq">${f.join(' × ')} = ${total}</p>
+    <p>${esc(T(`Each choice multiplies the others: ${f[0]} colors, each with ${f[1]} things on its head, each with ${f[2]} markings, each carrying one of ${f[3]} things. “None” and “nothing” count as choices too. Add the choice of no companion at all, and there are ${total} + 1 = ${total + 1} ways to set out.`,
+      `Cada elección multiplica a las demás: ${f[0]} colores, cada uno con ${f[1]} cosas en la cabeza, cada una con ${f[2]} marcas, y cada una llevando una de ${f[3]} cosas. «Ninguna» y «nada» también cuentan como opciones. Si agregas la opción de no llevar compañero, hay ${total} + 1 = ${total + 1} maneras de zarpar.`))}</p>
+    ${on ? `<p><b>${esc(T(`${P.name || 'Your companion'} is companion number ${petNum(P)} of ${total}.`, `${P.name || 'Tu compañero'} es el compañero número ${petNum(P)} de ${total}.`))}</b> <span class="small">${esc(T('(Numbered like an odometer whose wheels have 4, 4, 3 and 5 positions.)', '(Numerados como un odómetro cuyas ruedas tienen 4, 4, 3 y 5 posiciones.)'))}</span></p>` : ''}`;
+  const mini = $('#jl-petmini'), saved = Jn.get().pet;
+  mini.hidden = !(saved && saved.on !== false);
+  if (!mini.hidden) { mini.innerHTML = petLayers(P); mini.setAttribute('aria-label', T('My companion: ', 'Mi compañero: ') + petAlt(P)); }
+}
+const setPet = fn => { Jn.set(J => { J.pet = Object.assign({}, DEFPET, J.pet || {}); fn(J.pet); }); renderPet(); };
+$('#jl-petctl').addEventListener('click', e => {
+  const b = e.target.closest('button[data-k]'); if (!b || b.disabled) return;
+  const k = b.dataset.k, v = b.dataset.v;
+  setPet(P => { if (k === 'on') P.on = v === '1'; else P[k] = v; });
+  const again = $(`#jl-petctl button[data-k="${k}"][data-v="${v}"]`); if (again) again.focus();
+});
+$('#jl-petrand').addEventListener('click', () => setPet(P => { PETKEYS.forEach(([k]) => { P[k] = PET[k][Math.floor(Math.random() * PET[k].length)][0]; }); P.on = true; }));
+$('#jl-petname').addEventListener('input', e => setPet(P => { P.name = e.target.value.trim(); }));
+
 function render() {
   const J = Jn.get(), S = J.stamps;
   document.documentElement.lang = L();
@@ -286,6 +384,7 @@ function render() {
     return c ? `<figure><img src="${esc(c.img)}" alt="${esc(c.alt || '')}" loading="lazy"><figcaption>${esc(pick(c))}<span>${esc(T('Chapter ', 'Capítulo ') + i.n + ' · ' + fmt(c.d))}</span></figcaption></figure>`
       : `<figure><div class="unmet" aria-hidden="true">?</div><figcaption>${esc(T('Not met yet', 'Aún no la conoces'))}<span>${esc(T('Chapter ', 'Capítulo ') + i.n + ' · ' + pick(i))}</span></figcaption></figure>`; }).join('');
 
+  renderPet();
   const g = $('#jl-general'); if (document.activeElement !== g) g.value = J.notes.general || '';
   document.querySelector('.pnote[data-for=general]').textContent = J.notes.general || '';
 }
