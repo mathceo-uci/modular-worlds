@@ -290,23 +290,48 @@
     start(); onLang(render);
   } catch (e) { broke('FACTOR FOG (gcd lens)', e); }
 
-  /* =================== PROGRESSION FOUR =================== */
+  /* =================== PROGRESSION FOUR: the Tile Road (straight 1..N, or a Ring Road 0..N-1 mod N) =================== */
   try {
-    let N = 35, K = 4, opp = 'cpu', own, turn, over, APs, winAP;
-    const line = $('#pg-line'), stat = $('#pg-stat');
-    const mk = p => p === 1 ? 'X' : 'O';
-    function aps() { const L = []; for (let d = 1; (K - 1) * d < N; d++) for (let a = 1; a + (K - 1) * d <= N; a++) L.push([...Array(K)].map((_, i) => a + i * d)); return L; }
-    function open() { return APs.filter(ap => { const s = new Set(ap.map(x => own[x])); s.delete(0); return s.size < 2; }).length; }
-    function render() {
-      line.innerHTML = [...Array(N)].map((_, i) => { const x = i + 1, o = own[x];
-        const lab = `${x}${o ? T(`, taken by ${mk(o)}`, `, de ${mk(o)}`) : ''}`;
-        return `<button type="button" data-x="${x}" class="pg-n${o ? ' p' + o : ''}${winAP && winAP.includes(x) ? ' win' : ''}" aria-label="${lab}"${o || over ? ' aria-disabled="true"' : ''}>${x}<small aria-hidden="true">${o ? mk(o) : ''}</small></button>`; }).join('');
+    let N = 35, K = 4, ring = false, opp = 'cpu', own, turn, over, APs, winAP;
+    const line = $('#pg-line'), rbox = $('#pg-ring'), stat = $('#pg-stat');
+    const mk = p => p === 1 ? '✕' : '◯';
+    const nm = p => p === 1 ? T('✕ (cross)', '✕ (cruz)') : T('◯ (ring)', '◯ (círculo)');
+    const lo = () => ring ? 0 : 1, slots = () => [...Array(N)].map((_, i) => i + lo());
+    /* progressions as listed in order of hops; on the ring they wrap mod N and must hit K different slots */
+    function aps() {
+      const L = [];
+      if (!ring) { for (let d = 1; (K - 1) * d < N; d++) for (let a = 1; a + (K - 1) * d <= N; a++) L.push([...Array(K)].map((_, i) => a + i * d)); return L; }
+      const seen = new Set();
+      for (let d = 1; d < N; d++) for (let a = 0; a < N; a++) {
+        const ap = [...Array(K)].map((_, i) => (a + i * d) % N);
+        if (new Set(ap).size < K) continue;
+        const key = [...ap].sort((x, y) => x - y).join(','); if (seen.has(key)) continue;
+        seen.add(key); L.push(ap);
+      }
+      return L;
     }
+    function open() { return APs.filter(ap => { const s = new Set(ap.map(x => own[x])); s.delete(0); return s.size < 2; }).length; }
+    const btn = (x, style = '') => { const o = own[x];
+      const lab = `${x}${o ? T(`, tile ${nm(o)}`, `, baldosa ${nm(o)}`) : ''}`;
+      return `<button type="button" data-x="${x}" class="pg-n${o ? ' p' + o : ''}${winAP && winAP.includes(x) ? ' win' : ''}" aria-label="${lab}"${o || over ? ' aria-disabled="true"' : ''}${style}>${x}<small aria-hidden="true">${o ? mk(o) : ''}</small></button>`; };
+    function render() {
+      line.hidden = ring; rbox.hidden = !ring;
+      if (!ring) { line.innerHTML = slots().map(x => btn(x)).join(''); return; }
+      const D = Math.max(360, Math.min(600, N * 60 / Math.PI + 70)), bw = Math.min(52, 0.8 * Math.PI * (D - 60) / N);
+      rbox.style.width = `min(100%, ${D}px)`;
+      const pos = x => { const t = 2 * Math.PI * x / N - Math.PI / 2, r = 50 - 100 * (bw / 2 + 4) / D; return [50 + r * Math.cos(t), 50 + r * Math.sin(t)]; };
+      const poly = winAP ? `<svg viewBox="0 0 100 100" aria-hidden="true"><polyline points="${winAP.map(x => pos(x).join(',')).join(' ')}" fill="none" stroke="var(--brass)" stroke-width="1.2" stroke-linejoin="round"/></svg>` : '';
+      rbox.innerHTML = poly + `<p class="mid" aria-hidden="true">${T(`Ring of ${N}`, `Anillo de ${N}`)}</p>` +
+        slots().map(x => { const [l, t] = pos(x); return btn(x, ` style="left:${l}%;top:${t}%;width:${(100 * bw / D).toFixed(2)}%"`); }).join('');
+      rbox.setAttribute('aria-label', T(`Ring Road of ${N} slots, 0 to ${N - 1}`, `Camino circular de ${N} casillas, 0 a ${N - 1}`));
+    }
+    function hops(ap) { const d = ring ? (ap[1] - ap[0] + N) % N : ap[1] - ap[0]; return d; }
     function status() {
       say(stat, () => {
-        if (winAP) return T(`${mk(own[winAP[0]])} wins with ${winAP.join(', ')} (step ${winAP[1] - winAP[0]}).`, `Gana ${mk(own[winAP[0]])} con ${winAP.join(', ')} (paso ${winAP[1] - winAP[0]}).`);
-        if (over) return T(`A draw! Every number is taken and nobody has ${K} in progression.`, `¡Empate! Todos los números están tomados y nadie tiene ${K} en progresión.`);
-        const who = opp === 'cpu' ? (turn === 1 ? T('Your turn (X).', 'Tu turno (X).') : T('The computer (O) is choosing…', 'La computadora (O) elige…')) : T(`${mk(turn)} to move.`, `Juega ${mk(turn)}.`);
+        if (winAP) return T(`${nm(own[winAP[0]])} wins the road: a clock crab hops ${winAP.join(', ')} (hops of ${hops(winAP)}${ring ? `, mod ${N}` : ''}).`,
+          `Gana ${nm(own[winAP[0]])}: un cangrejo reloj salta ${winAP.join(', ')} (saltos de ${hops(winAP)}${ring ? `, módulo ${N}` : ''}).`);
+        if (over) return T(`A draw! The road is paved and no crab can make ${K} equal hops.`, `¡Empate! El camino está pavimentado y ningún cangrejo puede dar ${K} saltos iguales.`);
+        const who = opp === 'cpu' ? (turn === 1 ? T('Your turn (✕).', 'Tu turno (✕).') : T('The computer (◯) is choosing…', 'La computadora (◯) elige…')) : T(`${nm(turn)} to move.`, `Juega ${nm(turn)}.`);
         return `${who} ${T(`Progressions still open to someone: ${open()}.`, `Progresiones todavía abiertas para alguien: ${open()}.`)}`;
       });
     }
@@ -314,13 +339,12 @@
       own[x] = turn;
       const w = APs.find(ap => ap.includes(x) && ap.every(y => own[y] === turn));
       if (w) { winAP = w; over = true; }
-      else if (Object.keys(own).filter(k => own[k]).length === N) over = true;
+      else if (slots().every(y => own[y])) over = true;
       turn = 3 - turn; render(); status();
     }
     function cpu() {
       if (over) return;
-      const me = 2, them = 1, free = [];
-      for (let x = 1; x <= N; x++) if (!own[x]) free.push(x);
+      const me = 2, them = 1, free = slots().filter(x => !own[x]);
       let best = -1, opts = [];
       for (const x of free) {
         let s = 0;
@@ -333,15 +357,27 @@
       }
       play(opts[rnd(opts.length)]);
     }
-    function start() { own = {}; for (let x = 1; x <= N; x++) own[x] = 0; turn = 1; over = false; winAP = null; APs = aps(); render(); status(); }
-    line.addEventListener('click', e => {
+    function start() { own = {}; slots().forEach(x => { own[x] = 0; }); turn = 1; over = false; winAP = null; APs = aps(); render(); status(); }
+    const click = e => {
       const b = e.target.closest('button'); if (!b || over) return;
       const x = +b.dataset.x; if (own[x]) return;
       if (opp === 'cpu' && turn !== 1) return;
-      play(x); const fx = () => { const f = line.querySelector(`[data-x="${x}"]`); f && f.focus(); }; fx();
+      const box = ring ? rbox : line;
+      play(x); const fx = () => { const f = box.querySelector(`[data-x="${x}"]`); f && f.focus(); }; fx();
       if (opp === 'cpu' && !over) setTimeout(() => { cpu(); if (!root.contains(document.activeElement)) fx(); }, 300);
-    });
-    seg('pg-size', [['8:3', '1–8 · three', '1–8 · tres'], ['9:3', '1–9 · three', '1–9 · tres'], ['34:4', '1–34 · four', '1–34 · cuatro'], ['35:4', '1–35 · four', '1–35 · cuatro']], '35:4', v => { [N, K] = v.split(':').map(Number); start(); }, ['Table', 'Mesa']);
+    };
+    line.addEventListener('click', click); rbox.addEventListener('click', click);
+    const SIZES = { line: [['8:3', '1–8 · three', '1–8 · tres'], ['9:3', '1–9 · three', '1–9 · tres'], ['34:4', '1–34 · four', '1–34 · cuatro'], ['35:4', '1–35 · four', '1–35 · cuatro']],
+      ring: [['7:3', 'ring 7 · three', 'anillo 7 · tres'], ['8:3', 'ring 8 · three', 'anillo 8 · tres'], ['13:4', 'ring 13 · four', 'anillo 13 · cuatro'], ['14:4', 'ring 14 · four', 'anillo 14 · cuatro'], ['34:4', 'ring 34 · four', 'anillo 34 · cuatro']] };
+    const DEF = { line: '35:4', ring: '13:4' };
+    const sizeBox = $('#pg-size');
+    seg('pg-size', [...SIZES.line.map(([v, en, es]) => ['line:' + v, en, es]), ...SIZES.ring.map(([v, en, es]) => ['ring:' + v, en, es])], 'line:35:4',
+      v => { const [r, n, k] = v.split(':'); ring = r === 'ring'; N = +n; K = +k; start(); }, ['Road', 'Camino']);
+    const showSizes = road => sizeBox.querySelectorAll('button').forEach(b => { b.hidden = !b.dataset.v.startsWith(road + ':'); });
+    showSizes('line');
+    seg('pg-road', [['line', 'Straight road', 'Camino recto'], ['ring', 'Ring Road (mod n)', 'Camino circular (módulo n)']], 'line', v => {
+      showSizes(v); sizeBox.querySelector(`[data-v="${v}:${DEF[v]}"]`).click();
+    }, ['Road shape', 'Forma del camino']);
     seg('pg-opp', [['cpu', 'vs computer', 'contra la computadora'], ['friend', 'two players', 'dos personas']], 'cpu', v => { opp = v; start(); }, ['Opponent', 'Rival']);
     $('#pg-new').addEventListener('click', start);
     start(); onLang(() => { render(); });
