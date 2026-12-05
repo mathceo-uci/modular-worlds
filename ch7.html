@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Calendar Isles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="whatif.css">
+<style>
+.tower{border-collapse:collapse;font-family:"Roboto Mono",monospace;font-size:13px;width:auto;margin:8px auto 0}
+.tower th,.tower td{border:1px solid var(--line);padding:0;width:2.5em;height:2.1em;text-align:center;white-space:nowrap}
+.tower th{background:var(--panel);color:var(--mute);font-weight:500}
+.tower td.seen{background:var(--brass-soft);font-weight:700}
+.tower td.here{background:var(--ember-soft);outline:3px solid var(--ember);outline-offset:-3px;font-weight:900}
+.tower td.never{color:var(--mute)}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:6px 0 0;justify-content:center}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:18px;height:16px;border:1px solid var(--line);background:var(--bg);font-style:normal;font-size:11px;text-align:center;line-height:16px}
+.legend2 i.seen{background:var(--brass-soft);font-weight:700}
+.legend2 i.here{background:var(--ember-soft);outline:3px solid var(--ember);outline-offset:-3px}
+.status.st2{white-space:pre-line;text-align:left;font-family:"Roboto Mono",monospace;font-size:15px;font-weight:400;background:var(--code);border-radius:10px;padding:10px 12px}
+.lock{font-family:"Roboto Flex",sans-serif;font-size:clamp(22px,3.4vw,30px);font-weight:900;text-align:center;margin:8px 0;padding:12px;border-radius:12px;background:var(--panel)}
+.score{display:flex;justify-content:center;gap:24px;font-size:17px;margin:6px 0}
+.score b{font-family:"Roboto Flex",sans-serif;font-size:26px}
+.crow{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:6px 0}
+.crow span{font-family:"Roboto Mono",monospace}
+.crow input{width:6.5em}
+.setbox{font-family:"Roboto Mono",monospace;font-size:16px;background:var(--panel);border-radius:10px;padding:10px 12px;margin:8px 0;word-break:break-word}
+</style>
+</head>
+<body>
+
+<nav class="toc" aria-label="Chapter sections"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Landing</a><a href="#explore">Explore</a><a href="#prophecies">Prophecies</a><a href="#theory">Two clocks at once</a><a href="#whatif">What if?</a><a href="#ledger">The ledger</a><a href="#general">When clocks disagree</a><a href="#cicadas">Cicada forest</a><a href="#round">The Calendar Round</a><a href="#arena">Hidden number</a><a href="#roots">Splitting a clock</a><a href="#culture">Culture</a><a href="#problems">Problems</a><a href="#code">Code quest</a><a href="#logbook">Logbook</a><!-- story:nav --><a href="#shiplog">Ship's log</a><!-- /story:nav -->
+</div></nav>
+
+<figure class="opener"><img src="art/ch7.jpg" width="1600" height="800" alt="Watercolor of the Calendar Isles in the morning: a harbor town of flat colored blocks under a pink and lavender sky, with a stepped stone tower in the middle. The tower carries two round dials side by side, a smaller one with 260 marks and a larger one with 365 marks, joined by a band of interlocking gear teeth. Two smaller towers on the shore show dials of 4 and 6 marks. Small bowl boats sit on a blue sea in the foreground, and a yellow sun disc hangs over the tower. A sign on the jetty reads: CALENDAR ISLES, TWO CLOCKS, ONE DAY."></figure>
+<header class="band hero" id="landing"><div class="wrap">
+<div>
+<div class="kicker">Modular Worlds · Chapter 7</div>
+<h1>The Calendar Isles</h1>
+<p class="lede">Islands where every tower reads two clocks at once. A day is a pair of marks, and the harbor master only lets you land if you can say which day a pair belongs to, or prove that the pair never happens.</p>
+<!-- story:recap -->
+<p class="recap">Last time: Diego opened the last clock gate alone, and waited for the crew instead of walking through.<br><span lang="es">La vez pasada: Diego abrió solo la última puerta del reloj, y esperó a la tripulación en vez de cruzar.</span></p>
+<!-- /story:recap -->
+<div class="episode" aria-label="Episode 7 opening scene">
+<p class="stage">Dawn. The ship slides into a harbor of stepped towers. Each tower has two dials that click forward together, one mark each per day.</p>
+<p><span class="who">Kevin</span> <span class="stage">(still counting from last night)</span>: Thirteen times twenty is two hundred sixty. Three hundred sixty-five is five times seventy-three. They share a five.</p>
+<p><span class="who">Sofía:</span> That small tower has a 4-dial and a 6-dial. Right now they read 0 and 0.</p>
+<p><span class="who">El Gran Pesado</span> <span class="stage">(holding up a harbor ledger)</span>: A ship came in on a day when the 4-dial read 3 and the 6-dial read 2. Which day was it? Answer, or you don't land.</p>
+<p><span class="who">Mateo:</span> We just count days until both dials agree with the ledger.</p>
+<p><span class="who">Lucía:</span> Wait. 3 on the 4-dial means the day number is odd. 2 on the 6-dial means it's even. That ship never came in.</p>
+<p><span class="who">El Gran Pesado</span> <span class="stage">(snapping the ledger shut)</span>: Lucky guess. Now the big tower: 260 and 365. Your Vault says every pair of those dials meets someday. Card V6. Shall we wait and see? Bring a lot of food.</p>
+<p><span class="who">Ana:</span> Or we find out which pairs can happen without waiting fifty years.</p>
+</div>
+</div>
+
+<section class="forge" aria-labelledby="tw-h">
+<h3 id="tw-h" style="margin:0 0 4px">The two-dial tower</h3>
+<p class="small" style="margin:0">Day 0 reads (0, 0). Each day both dials move one mark. The grid has a row for each mark of the first dial and a column for each mark of the second; each day writes its number into the cell of the pair it shows. Which cells ever get a number?</p>
+<div class="ctrl" style="margin-top:8px">
+<div><label for="tm1">First dial (m)</label><input id="tm1" type="number" min="2" max="16" value="3"></div>
+<div><label for="tm2">Second dial (n)</label><input id="tm2" type="number" min="2" max="16" value="5"></div>
+</div>
+<div class="ctrl">
+<button class="primary" id="tday">Next day</button>
+<button id="tall">Run until (0, 0) again</button>
+<button id="treset">Reset</button>
+</div>
+<div class="scroll"><table class="tower" id="tower"></table></div>
+<div class="legend2"><span><i class="here">7</i>today (thick outline)</span><span><i class="seen">4</i>a day has shown this pair (its number is written in)</span><span><i></i>not yet</span></div>
+<div class="status st2" id="tstat" aria-live="polite" style="margin-top:10px"></div>
+</section>
+</div></header>
+
+<section class="band"><div class="wrap"><details class="box sched"><summary>Two schedules: quarter (3 sessions) or semester (3 sessions)</summary>
+<p class="small" style="margin:8px 0 0">Sections marked <span class="path core">Core</span> are taught on both schedules. <span class="path ext">Semester</span> sections are taught in class on the semester schedule and are reading on the quarter schedule. <span class="path opt">Optional</span> code quests can replace Navigator problems on either schedule. On the quarter schedule, Lab notes, Studio corners, the Cicada Forest lab, Tower Mancala, strategy questions and Navigator or Cartographer problems are extensions students choose.</p>
+<div class="two"><div><h3 style="margin:0">Quarter (10 weeks)</h3><ol><li>The two-dial tower, Explore 1–4, prophecies, Lemma 7.1 and Theorem 7.2 (CRT) with the tide-table solver</li><li>The "what if" lab (20 min), Theorem 7.3, the Calendar Round and Vault card V6</li><li>Arena: the hidden number (20 min), culture (10 min), logbook</li></ol></div>
+<div><h3 style="margin:0">Semester (15–16 weeks)</h3><ol><li>Tower, Explore and prophecies, Lemma 7.1, Theorem 7.2 with both proofs, worked examples</li><li>The "what if" lab with its reverse mode, Theorem 7.3 and Corollary 7.4, the Cicada Forest lab (20 min), the Calendar Round and the Venus table</li><li>Arena and its strategy question, splitting a clock (7.5, 7.6), culture discussion</li></ol></div></div>
+<p class="small" style="margin:10px 0 0">Each session is 50 minutes. <a href="index.html#instructors">Both full schedules</a></p>
+</details></div></section>
+
+<section class="band" id="explore"><div class="wrap two">
+<div>
+<h2>Explore: read two clocks at once <span class="path core">Core</span></h2>
+<p>A day <i class="v">x</i> shows the pair (<i class="v">x</i> mod <i class="v">m</i>, <i class="v">x</i> mod <i class="v">n</i>) on a tower with an <i class="v">m</i>-dial and an <i class="v">n</i>-dial. Day 0 shows (0, 0).</p>
+<ol>
+<li>Run the tower with dials 3 and 5. Does every one of the 15 cells get a number before the tower reads (0, 0) again? On which day does it come back?</li>
+<li>Now try 4 and 6. How many of the 24 cells fill? Which cells stay empty, and what do the empty cells have in common? (Look at the two marks of each empty cell.)</li>
+<li>Try 2 and 7, 6 and 9, 5 and 10, 8 and 12. Make a table: <i class="v">m</i>, <i class="v">n</i>, cells filled, day of return to (0, 0). Which earlier chapter knows these numbers?</li>
+<li>A tower with dials 3, 5 and 7 (imagine a 3-dimensional grid). Find a day showing (2, 3, 2). This is a puzzle from a Chinese book written about 1,600 years ago (see Culture).</li>
+<li>The Book of Water lives at 1 on the 4-clock and the Book of Ammonia at 1 on the 6-clock. On which single clock do the weights in both Books live? (Chapter 2 found the answer by listing; find it here on the tower.)</li>
+</ol>
+</div>
+<aside class="box tool">
+<h3>Proof toolkit: build an answer from pieces</h3>
+<p>To hit two targets at once, build one piece that does the first job and is invisible to the second clock, and another piece that does the opposite. Then add them.</p>
+<p style="margin:0"><b>Example.</b> Find a day that reads 2 on the 5-dial and 3 on the 7-dial. The piece 21 reads 1 on the 5-dial and 0 on the 7-dial. The piece 15 reads 0 on the 5-dial and 1 on the 7-dial. So 2 · 21 + 3 · 15 = 87 reads (2, 3), and so does 87 − 70 = 17. Where do pieces like 21 and 15 come from? From Bézout (Theorem 3.2): 3 · 5 − 2 · 7 = 1.</p>
+</aside>
+</div></section>
+
+<section class="band alt" id="prophecies"><div class="wrap">
+<h2>Prophecies to seal <span class="path core">Core</span></h2>
+<p>Pick a confidence for each card before you read on. Your choices stay in this browser only. Each card names the section that settles it. Vault card V6 from Chapter 1 is opened in this chapter too, in "The Calendar Round".</p>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" id="theory"><div class="wrap two">
+<div>
+<h2>Two clocks at once <span class="path core">Core</span></h2>
+<p>A <b>system of congruences</b> asks for one integer <i class="v">x</i> that lands on a given mark of each clock:</p>
+<div class="math">x ≡ a (mod m)    and    x ≡ b (mod n).</div>
+<p>We start with clocks that share no factor, like 3 and 5. The first fact says that two such clocks together act like one big clock: if two days look the same on both dials, they look the same on the <i class="v">mn</i>-clock.</p>
+<div class="box thm"><h3>Lemma 7.1 (two clocks agree)</h3>
+<p style="margin:0">If gcd(<i class="v">m</i>, <i class="v">n</i>) = 1, <i class="v">m</i> | <i class="v">d</i> and <i class="v">n</i> | <i class="v">d</i>, then <i class="v">mn</i> | <i class="v">d</i>.</p></div>
+<div class="pf"><p><b>Proof.</b> Write <i class="v">d</i> = <i class="v">mk</i>. Then <i class="v">n</i> | <i class="v">mk</i> and gcd(<i class="v">n</i>, <i class="v">m</i>) = 1, so <i class="v">n</i> | <i class="v">k</i> by Euclid's lemma (Lemma 4.1). Write <i class="v">k</i> = <i class="v">nj</i>: then <i class="v">d</i> = <i class="v">mnj</i>.</p></div>
+<p>Without gcd 1 the lemma fails: 4 | 12 and 6 | 12, but 24 ∤ 12. That is why the 4-and-6 tower returns to (0, 0) after only 12 days.</p>
+<div class="box thm"><h3>Theorem 7.2 (Chinese Remainder Theorem)</h3>
+<p style="margin:0">If gcd(<i class="v">m</i>, <i class="v">n</i>) = 1, then for every <i class="v">a</i> and <i class="v">b</i> the system <i class="v">x</i> ≡ <i class="v">a</i> (mod <i class="v">m</i>), <i class="v">x</i> ≡ <i class="v">b</i> (mod <i class="v">n</i>) has a solution, and any two solutions are congruent mod <i class="v">mn</i>. So exactly one solution lies in 0, 1, …, <i class="v">mn</i> − 1.</p></div>
+<div class="pf"><p><b>Proof 1 (build it).</b> By Bézout, <i class="v">mu</i> + <i class="v">nv</i> = 1 for some integers <i class="v">u</i>, <i class="v">v</i>. The piece <i class="v">nv</i> = 1 − <i class="v">mu</i> is ≡ 1 (mod <i class="v">m</i>) and ≡ 0 (mod <i class="v">n</i>); the piece <i class="v">mu</i> is ≡ 0 (mod <i class="v">m</i>) and ≡ 1 (mod <i class="v">n</i>). So</p>
+<div class="math">x = a · nv + b · mu</div>
+<p>is ≡ <i class="v">a</i> · 1 + <i class="v">b</i> · 0 = <i class="v">a</i> (mod <i class="v">m</i>) and ≡ <i class="v">b</i> (mod <i class="v">n</i>), by the clock rules (Theorem 6.2). If <i class="v">x</i> and <i class="v">x'</i> both solve the system, then <i class="v">m</i> and <i class="v">n</i> both divide <i class="v">x</i> − <i class="v">x'</i>, so <i class="v">mn</i> does (Lemma 7.1).</p></div>
+<div class="pf"><p><b>Proof 2 (count it).</b> Send each day <i class="v">x</i> = 0, 1, …, <i class="v">mn</i> − 1 to the cell it shows on the tower. Two different days can't land in the same cell, because their difference would be divisible by <i class="v">m</i> and <i class="v">n</i>, so by <i class="v">mn</i> (Lemma 7.1), and it is smaller than <i class="v">mn</i> and not 0. So <i class="v">mn</i> days fill <i class="v">mn</i> different cells: that is every cell. Proof 2 shows that a solution exists without saying how to find it; Proof 1 gives a recipe.</p></div>
+</div>
+<div>
+<div class="box thm" id="book"><h3>The Books on two clocks</h3>
+<ul class="log2" style="margin:0;padding-left:20px">
+<li><b>Water and Ammonia</b> (Chapter 2): weights ≡ 1 (mod 4) and ≡ 1 (mod 6). The clocks 4 and 6 share a 2, so Theorem 7.2 does not apply directly, but 1 itself solves both, and Theorem 7.3 below says all solutions are ≡ 1 (mod 12): 13, 25, 37, …</li>
+<li><b>Water and its rival Book</b> 4<i class="v">n</i> + 3 (Vault card V2): one clock, two different marks, no solution. Theorem 7.3 explains every "never" this way.</li>
+<li><b>Kevin's 13 × 20.</b> The Tzolk'in names a day with a number from 1 to 13 and one of 20 day names. Since gcd(13, 20) = 1, Theorem 7.2 says all 260 pairs happen, each once per 260 days.</li>
+</ul>
+</div>
+<h3>Try it: the tide-table solver</h3>
+<p class="small" style="margin-top:0">Up to three congruences. The solver combines them two at a time with Bézout, and says "never" when a pair disagrees. Leave the third row empty to use two.</p>
+<div class="crow"><span>x ≡</span><div><label for="sa1">a</label><input id="sa1" type="number" value="2"></div><span>(mod</span><div><label for="sm1">m</label><input id="sm1" type="number" value="3" min="1"></div><span>)</span></div>
+<div class="crow"><span>x ≡</span><div><label for="sa2">b</label><input id="sa2" type="number" value="3"></div><span>(mod</span><div><label for="sm2">n</label><input id="sm2" type="number" value="5" min="1"></div><span>)</span></div>
+<div class="crow"><span>x ≡</span><div><label for="sa3">c</label><input id="sa3" type="number" value="2"></div><span>(mod</span><div><label for="sm3">k</label><input id="sm3" type="number" value="7" min="1"></div><span>)</span></div>
+<div class="ctrl"><button class="primary" id="srun">Solve</button></div>
+<div class="status st2" id="sres" aria-live="polite"></div>
+</div>
+</div></section>
+
+<section class="band alt"><div class="wrap"><h2>Worked examples and check yourself</h2><div class="exgrid">
+<div class="ex"><h3>Example 7.1: build a day</h3><p><b>Question.</b> Solve <i class="v">x</i> ≡ 2 (mod 5), <i class="v">x</i> ≡ 3 (mod 7).</p><p><b>Solution.</b> Bézout: 3 · 5 − 2 · 7 = 1, so <i class="v">u</i> = 3, <i class="v">v</i> = −2. Then <i class="v">x</i> = 2 · 7 · (−2) + 3 · 5 · 3 = −28 + 45 = 17. Check: 17 = 3 · 5 + 2 = 2 · 7 + 3. All solutions: <b><i class="v">x</i> ≡ 17 (mod 35)</b>.</p></div>
+<div class="ex"><h3>Example 7.2: climb one clock at a time</h3><p><b>Question.</b> Solve <i class="v">x</i> ≡ 1 (mod 4), <i class="v">x</i> ≡ 2 (mod 9).</p><p><b>Solution.</b> The first says <i class="v">x</i> = 1 + 4<i class="v">t</i>. Put it in the second: 4<i class="v">t</i> ≡ 1 (mod 9). The inverse of 4 mod 9 is 7 (28 ≡ 1), so <i class="v">t</i> ≡ 7 and <i class="v">x</i> = 1 + 28 = 29. All solutions: <b><i class="v">x</i> ≡ 29 (mod 36)</b>. This route uses the gate theorem of Chapter 6 instead of the pieces.</p></div>
+<div class="ex"><h3>Example 7.3: a ship that never came</h3><p><b>Question.</b> Solve <i class="v">x</i> ≡ 3 (mod 4), <i class="v">x</i> ≡ 2 (mod 6).</p><p><b>Solution.</b> Any solution would be ≡ 3 (mod 2) and ≡ 2 (mod 2), since 2 divides both moduli: odd and even at once. <b>No solution.</b> In general the test is whether gcd(4, 6) = 2 divides 3 − 2 (Theorem 7.3).</p></div>
+</div>
+<div class="box cy"><h3>Check yourself</h3><p class="small" style="margin:0 0 4px">Type an answer and press Check. A hint appears if it is not right yet.</p>
+<div class="cyq" data-kind="num" data-a="4" data-hint="List the numbers ≡ 4 (mod 5): 4, 9, 14. Which is ≡ 1 (mod 3)?" data-show="4 (4 = 3 + 1 and 4 = 0 · 5 + 4)"><label for="cy71">Smallest <i class="v">x</i> ≥ 0 with <i class="v">x</i> ≡ 1 (mod 3) and <i class="v">x</i> ≡ 4 (mod 5)?</label><div class="row2"><input id="cy71" autocomplete="off"><button class="ck">Check</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="cyq" data-kind="num" data-a="21" data-hint="gcd(8, 6) = 2 divides 5 − 3, so there is one answer below lcm = 24. Try 5, 13, 21." data-show="21 (21 = 2 · 8 + 5 = 3 · 6 + 3)"><label for="cy72">Smallest <i class="v">x</i> ≥ 0 with <i class="v">x</i> ≡ 5 (mod 8) and <i class="v">x</i> ≡ 3 (mod 6)?</label><div class="row2"><input id="cy72" autocomplete="off"><button class="ck">Check</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="cyq" data-kind="word" data-a="never|no|none" data-hint="Look at both congruences on the 2-clock." data-show="never: x ≡ 2 (mod 4) makes x even, x ≡ 5 (mod 6) makes x odd"><label for="cy73">Smallest <i class="v">x</i> with <i class="v">x</i> ≡ 2 (mod 4) and <i class="v">x</i> ≡ 5 (mod 6)? (a number, or never)</label><div class="row2"><input id="cy73" autocomplete="off"><button class="ck">Check</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="cyq" data-kind="num" data-a="4" data-hint="Count the solutions mod 5 and mod 7 separately, then use Proposition 7.5." data-show="4: 1, 6, 29 and 34"><label for="cy74">How many <i class="v">x</i> from 0 to 34 have <i class="v">x</i>² ≡ 1 (mod 35)?</label><div class="row2"><input id="cy74" autocomplete="off"><button class="ck">Check</button></div><div class="fb" aria-live="polite"></div></div>
+</div></div></section>
+
+<section class="band" id="whatif"><div class="wrap two">
+<div class="whatif" aria-labelledby="wi-h">
+<span class="wk">What if? · change one condition</span>
+<h2 id="wi-h" style="margin-top:0">What if the two dials share a factor? <span class="path core">Core</span></h2>
+<p class="small" style="margin:0">Theorem 7.2 needs gcd(<i class="v">m</i>, <i class="v">n</i>) = 1. Drop that one condition and see what survives. Your answers stay in this browser only.</p>
+<ol class="wsteps">
+<li><h4>Before the change</h4><p style="margin:0">Dials 3 and 5 share no factor. Every one of the 3 · 5 = 15 pairs happens, and the tower returns to (0, 0) after 15 days.</p></li>
+<li><h4>Change one condition: dials 4 and 6</h4>
+<p style="margin:0 0 6px">They share the factor 2. Of the 4 · 6 = 24 pairs, how many will ever happen? Write a conjecture before you look.</p>
+<div class="ctrl" style="margin:0"><div><label for="wq1">My conjecture: pairs that happen</label><input id="wq1" type="number" min="0" max="24"></div><button class="primary" id="wlock">Lock it in</button></div>
+<div class="nout" id="wout1" aria-live="polite" hidden></div></li>
+<li hidden id="ws3"><h4>A flood of examples</h4>
+<p style="margin:0 0 6px">Each row is a different tower. The computer runs every day until the tower reads (0, 0) again and counts the cells that filled.</p>
+<div class="ctrl" style="margin:0"><button id="wmore">Show 8 more towers</button><label style="display:flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" id="wgcd"> show gcd(<i class="v">m</i>, <i class="v">n</i>)</label></div>
+<div class="scroll"><table class="tbl" id="wtab"></table></div></li>
+<li hidden id="ws4"><h4>Revise your conjecture</h4>
+<p style="margin:0">Which rule matches every row? (A rule must work for all of them.)</p>
+<div class="wchoice" role="radiogroup" aria-label="Rule for the number of pairs">
+<label><input type="radio" name="wrule" value="a"> <span><i class="v">m</i> · <i class="v">n</i></span></label>
+<label><input type="radio" name="wrule" value="b"> <span><i class="v">m</i> · <i class="v">n</i> / gcd(<i class="v">m</i>, <i class="v">n</i>), which is lcm(<i class="v">m</i>, <i class="v">n</i>)</span></label>
+<label><input type="radio" name="wrule" value="c"> <span><i class="v">m</i> · <i class="v">n</i> / 2 whenever the dials share a factor</span></label>
+<label><input type="radio" name="wrule" value="d"> <span><i class="v">m</i> + <i class="v">n</i></span></label>
+</div>
+<button class="primary" id="wcheck">Test my rule on the table</button>
+<div class="nout" id="wout4" aria-live="polite" hidden></div></li>
+<li hidden id="ws5"><h4>Why</h4>
+<p style="margin:0">Every day moves both dials by 1, so the two marks of a day, read on the gcd-clock, always agree: <i class="v">x</i> mod <i class="v">m</i> and <i class="v">x</i> mod <i class="v">n</i> both land where <i class="v">x</i> lands mod <i class="v">g</i> = gcd(<i class="v">m</i>, <i class="v">n</i>). Only pairs whose marks agree mod <i class="v">g</i> can happen: one pair in <i class="v">g</i>. And every such pair does happen (Theorem 7.3). So the count is <i class="v">mn</i>/<i class="v">g</i> = lcm(<i class="v">m</i>, <i class="v">n</i>), and the tower returns to (0, 0) on day lcm(<i class="v">m</i>, <i class="v">n</i>), as in Chapter 2.</p></li>
+</ol>
+</div>
+<div>
+<div class="box tool"><h3>For instructors</h3><p style="margin:0">This lab follows the book's "what if" pattern: change one condition of a theorem, conjecture, flood the table with examples, revise, then explain. Let crews defend their first conjecture before the table appears; a wrong first guess (24, or 12 "because half") is the point. The ledger lab below has a reverse mode ("Which rule wrote this page?") that works well as a warm-up at the start of session 2.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="ledger"><div class="wrap">
+<h2>What if? Rewrite the harbor ledger <span class="path core">Core</span></h2>
+<p>Change one entry of the ledger (a mark or a dial), predict which days the new page lists, then watch it fill in. Arrange the grid in 12 columns and every page stands in columns. Revise your conjecture, then see why. In the second mode, read a page and find the rule that wrote it; some pages have more than one answer, and one page is empty.</p>
+<div class="wi" id="whatif-ledger"><p class="small">This lab needs JavaScript.</p></div>
+</div></section>
+
+<section class="band" id="general"><div class="wrap two">
+<div>
+<h2>When the clocks disagree <span class="path core">Core</span></h2>
+<div class="box thm"><h3>Theorem 7.3 (reading two clocks)</h3>
+<p style="margin:0">Let <i class="v">g</i> = gcd(<i class="v">m</i>, <i class="v">n</i>) and <i class="v">L</i> = lcm(<i class="v">m</i>, <i class="v">n</i>). The system <i class="v">x</i> ≡ <i class="v">a</i> (mod <i class="v">m</i>), <i class="v">x</i> ≡ <i class="v">b</i> (mod <i class="v">n</i>) has a solution if and only if <i class="v">g</i> | <i class="v">a</i> − <i class="v">b</i>. In that case its solutions are exactly one class mod <i class="v">L</i>.</p></div>
+<div class="pf"><p><b>Proof.</b> If <i class="v">x</i> is a solution, <i class="v">g</i> divides both <i class="v">x</i> − <i class="v">a</i> and <i class="v">x</i> − <i class="v">b</i>, so it divides their difference <i class="v">a</i> − <i class="v">b</i>. Conversely, suppose <i class="v">a</i> − <i class="v">b</i> = <i class="v">gk</i>. Bézout gives <i class="v">mu</i> + <i class="v">nv</i> = <i class="v">g</i>. Put <i class="v">x</i> = <i class="v">a</i> − <i class="v">muk</i>. Then <i class="v">x</i> ≡ <i class="v">a</i> (mod <i class="v">m</i>), and <i class="v">x</i> − <i class="v">b</i> = <i class="v">gk</i> − <i class="v">muk</i> = <i class="v">nvk</i>, so <i class="v">x</i> ≡ <i class="v">b</i> (mod <i class="v">n</i>).</p>
+<p>Two solutions differ by a common multiple of <i class="v">m</i> and <i class="v">n</i>, which is a multiple of <i class="v">L</i> (Theorem 2.1); and adding a multiple of <i class="v">L</i> keeps a solution a solution.</p></div>
+<p>This is Chapter 2's test for "never" (Theorem 2.3), now with a guarantee in the other direction and a formula. When <i class="v">g</i> = 1 it is Theorem 7.2.</p>
+<div class="box thm"><h3>Corollary 7.4 (many clocks)</h3>
+<p style="margin:0">If the moduli <i class="v">m</i><sub>1</sub>, …, <i class="v">m</i><sub>r</sub> are <b>pairwise coprime</b> (every two of them have gcd 1), the system <i class="v">x</i> ≡ <i class="v">a</i><sub>i</sub> (mod <i class="v">m</i><sub>i</sub>), <i class="v">i</i> = 1, …, <i class="v">r</i>, has exactly one solution mod <i class="v">m</i><sub>1</sub><i class="v">m</i><sub>2</sub>⋯<i class="v">m</i><sub>r</sub>.</p></div>
+<div class="pf"><p><b>Proof.</b> Induction on <i class="v">r</i>. Solve the first <i class="v">r</i> − 1 congruences: by induction they are equivalent to one congruence <i class="v">x</i> ≡ <i class="v">c</i> (mod <i class="v">M</i>) with <i class="v">M</i> = <i class="v">m</i><sub>1</sub>⋯<i class="v">m</i><sub>r−1</sub>. A prime dividing both <i class="v">M</i> and <i class="v">m</i><sub>r</sub> would divide some <i class="v">m</i><sub>i</sub> (Lemma 5.4) and <i class="v">m</i><sub>r</sub>, which is impossible; so gcd(<i class="v">M</i>, <i class="v">m</i><sub>r</sub>) = 1. Now apply Theorem 7.2 to <i class="v">x</i> ≡ <i class="v">c</i> (mod <i class="v">M</i>) and <i class="v">x</i> ≡ <i class="v">a</i><sub>r</sub> (mod <i class="v">m</i><sub>r</sub>).</p></div>
+<p><b>"Pairwise" matters.</b> The moduli 4, 6 and 9 have no factor common to all three, yet <i class="v">x</i> ≡ 1 (mod 4), <i class="v">x</i> ≡ 0 (mod 6) has no solution at all: Prophecy 7.3 is <b>broken</b>.</p>
+</div>
+<div>
+<div class="box lab"><h3>Lab note: two Books, one flask</h3>
+<p style="margin:0">In Mojadito, a flask of water weighs 2★ + 5 with ★ even, so its weight is ≡ 1 (mod 4); a flask of ammonia weighs 3★ + 7, so ≡ 1 (mod 6). Hydrogen peroxide, H<sub>2</sub>O<sub>2</sub>, weighs 2★ + 10, so ≡ 2 (mod 4). Can one weight read as water and as peroxide? Both statements live on the 4-clock, on different marks: never. Can it read as ammonia and as peroxide? gcd(6, 4) = 2 and 1 − 2 is odd: never again. Every "never" in the lab is a gcd that does not divide a difference.</p></div>
+<div class="box tool"><h3>Studio corner</h3><p style="margin:0">Hear two clocks at once: drum tracks of 3 and 4 beats line up every 12 in the <a href="sound.html#drums">rhythm rings</a>. Roll a wheel of 30 teeth inside a ring of 105 in the <a href="workshop.html#bench">spirograph bench</a> and count the points of the star: 105/gcd(105, 30) = 7. The <a href="observatory.html">Observatory</a> turns the Maya calendar wheels day by day.</p></div>
+<div class="box tool"><h3>Field Station</h3><p style="margin:0">Splitting a huge calculation into small clocks, sharing a secret so that any two of three keepers can open it, and the 60-year cycle of the Chinese calendar. <a class="btn" href="field.html#ch7">Open the Field Station</a></p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="cicadas"><div class="wrap">
+<div>
+<h2>What if? The Cicada Forest <span class="path ext">Semester</span></h2>
+<p>Common multiples decide who meets whom. Here the clocks are alive: a brood of cicadas that sleeps <i class="v">c</i> years, and predators that boom every 2 to 9 years. Change the sleep length, conjecture which one is safest, watch every length in a table, then explain the winner. In the second mode, read a ranger's log and find the brood that wrote it; four different brood lengths write the same log.</p>
+<div class="wi" id="cicada-lab"><p class="small">This lab needs JavaScript.</p></div>
+</div>
+<div class="two" style="margin-top:18px">
+<div class="box tool"><h3>For instructors</h3><p style="margin:0">About 20 minutes. Crews usually guess "longest is safest" (20) or a round number; 18 doing almost as badly as 12 is the surprise. Step 6 is for Navigators: once predators start in any year, every length ties, so the prime advantage needs predators that line up with the brood. Say clearly that why real cicadas have 13- and 17-year cycles is still debated. The field guide at the end of the chapter has the real 2024 double emergence.</p></div>
+<div class="box tool"><h3>Game Room: Tower Mancala</h3><p>Sow chips diagonally across a 3 × 4 muffin tin and the 12 cups turn out to be one mancala ring: Theorem 7.2 in your hands. On a 4 × 6 tin the board falls apart into two rings that never touch (Theorem 7.3). Play the computer or a friend, or print the rules (EN/ES) and play with chips.</p><p style="margin:0"><a class="btn" href="games.html#tower">Play Tower Mancala</a> <a class="btn" href="tower-mancala-print.html">Printable rules</a></p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="round"><div class="wrap two">
+<div>
+<h2>The Calendar Round and Vault card V6 <span class="path core">Core</span></h2>
+<p>The Maya calendars ran several cycles at once, and they are still kept today: K'iche' daykeepers in highland Guatemala count the 260-day cycle without a break.</p>
+<ul class="log2">
+<li>The <b>Tzolk'in</b> (260 days) pairs a number 1–13 with one of 20 day names, both advancing every day: 1 Imix, 2 Ik', 3 Ak'bal, … Since gcd(13, 20) = 1, every pair happens once per 13 · 20 = 260 days (Theorem 7.2).</li>
+<li>The <b>Haab'</b> (365 days) has 18 months of 20 days and a short period of 5 days, Wayeb'.</li>
+<li>A date in the <b>Calendar Round</b> gives both: for example 4 Ajaw 8 Kumk'u.</li>
+</ul>
+<p><b>Vault card V6</b> claimed: "Every date of the Tzolk'in eventually meets every date of the Haab'." There are 260 · 365 = 94,900 pairs. But gcd(260, 365) = 5, so by Theorem 7.3 only the pairs whose positions agree mod 5 ever happen: one pair in five. Vault card V6 is <b>broken</b>. The pairs that do happen repeat every</p>
+<div class="math">lcm(260, 365) = 260 · 365 / 5 = 18,980 days = 52 Haab' years = 73 Tzolk'in cycles.</div>
+<p>Fifty-two years was the Calendar Round: a long human life, and a cycle many Mesoamerican peoples marked with ceremonies of renewal.</p>
+<div class="box thm"><h3>Proposition 7.5 (pairs of positions)</h3>
+<p style="margin:0">Number the days of the Tzolk'in 0 to 259 and of the Haab' 0 to 364, both starting on the same day. A Tzolk'in position <i class="v">t</i> and a Haab' position <i class="v">h</i> ever fall on the same day if and only if <i class="v">t</i> ≡ <i class="v">h</i> (mod 5).</p></div>
+<div class="pf"><p><b>Proof.</b> A day <i class="v">x</i> shows the pair (<i class="v">x</i> mod 260, <i class="v">x</i> mod 365), so the question is the system <i class="v">x</i> ≡ <i class="v">t</i> (mod 260), <i class="v">x</i> ≡ <i class="v">h</i> (mod 365). Apply Theorem 7.3 with <i class="v">g</i> = 5.</p></div>
+</div>
+<div>
+<div class="box thm"><h3>A third wheel: Venus</h3>
+<p>The Dresden Codex, one of only four Maya books that survived the Spanish conquest, holds a table that follows the planet Venus, which returns to the same place relative to the Sun about every 584 days. Five Venus cycles are 2,920 days, exactly 8 Haab' years. The full table runs</p>
+<div class="math">37,960 = 65 · 584 = 104 · 365 = 146 · 260 days,</div>
+<p style="margin:0">which is lcm(260, 365, 584): the first day when all three wheels are back where they started (Navigator problem 4). Turn the wheels yourself in the <a href="observatory.html#wheels">Observatory</a>, and look up your birthday there.</p></div>
+<aside class="box note" aria-labelledby="n-yb"><span class="nk">Paradox note</span><h3 id="n-yb">Twenty day names, but only four can start a year</h3><p>The Haab' year begins on day 0 of the month Pop. With 20 day names turning, you would expect every name to start a year sooner or later.</p>
+<div class="guess" data-for="rv-yb" data-right="b"><span class="q">Does every one of the 20 day names start some Haab' year?</span><button data-g="a" aria-pressed="false">Yes, eventually</button><button data-g="b" aria-pressed="false">No</button></div>
+<div class="reveal" id="rv-yb" hidden><p class="verdict" data-msg="Each new year starts 365 days after the last one, and 365 ≡ 5 (mod 20). So the starting day name moves 5 names each year, and a step of 5 on the 20-clock visits only 20/gcd(5, 20) = 4 marks."></p>
+<p style="margin-top:10px"><b>Why.</b> This is the clock wheel of Chapter 6 again: hop by 5 on a clock of 20 marks. These four names were called the <b>year bearers</b>. Which other calendar on this page has a similar pattern? (Try the weekday of your birthday: 365 ≡ 1 mod 7.)</p></div></aside>
+</div>
+</div></section>
+
+<section class="band" id="arena"><div class="wrap game">
+<div>
+<h2>Arena: El Gran Pesado's hidden number <span class="path core">Core</span></h2>
+<p>El Gran Pesado writes a secret number <i class="v">x</i> from 0 to <i class="v">N</i> − 1 in his ledger. The room may ask "what is <i class="v">x</i> mod <i class="v">k</i>?" for any clock <i class="v">k</i> allowed at this gate. The whole room plays together, against him:</p>
+<ul class="log2">
+<li>Every question gives El Gran Pesado 1 point. He answers truthfully.</li>
+<li>When you are sure, name <i class="v">x</i>. Right: the room scores 5. Wrong: El Gran Pesado scores 3, and you may keep going.</li>
+</ul>
+<p>Asking about the 4-clock and then the 8-clock wastes a question. Theorem 7.3 tells you how much each new question can teach you.</p>
+<div class="ctrl" style="margin-top:6px">
+<div><label for="hround">Gate</label><select id="hround"></select></div>
+<button id="hnew">New secret at this gate</button>
+<button id="hhint">Ask Diego</button>
+</div>
+<div class="box tool" style="margin-top:18px">
+<h3>Strategy questions (Cartographer)</h3>
+<p style="margin:0">For each gate, what is the fewest questions that always pins down <i class="v">x</i>? Prove that at the gate "below 1000, clocks up to 12" three questions can never be enough, even if you choose each question after hearing the last answer. (What do three answers tell you, on which single clock? Which three numbers up to 12 have the largest lcm?)</p>
+</div>
+</div>
+<div>
+<div class="score" aria-live="polite"><span>Room <b id="hroom">0</b></span><span>El Gran Pesado <b id="hegp">0</b></span></div>
+<div class="lock" id="hgate" aria-live="polite"></div>
+<div class="ctrl" style="margin-top:0">
+<div><label for="hk">Clock k</label><input id="hk" type="number" value="" min="2" max="30"></div>
+<button class="primary" id="hask">Ask: x mod k?</button>
+</div>
+<div class="ctrl" style="margin-top:0">
+<div><label for="hg">My answer x</label><input id="hg" type="number" value="" min="0" max="9999"></div>
+<button class="n" id="hname">Name the number</button>
+</div>
+<div class="status" id="hstat" aria-live="polite"></div>
+<ol class="log" id="hlog" aria-label="Questions and answers at this gate"></ol>
+</div>
+</div></section>
+
+<section class="band alt" id="roots"><div class="wrap two">
+<div>
+<h2>Side quest: splitting a clock <span class="path ext">Semester</span></h2>
+<p>The Chinese Remainder Theorem says more than "there is a solution". When gcd(<i class="v">m</i>, <i class="v">n</i>) = 1, the <i class="v">mn</i>-clock <i>is</i> the pair of clocks: each mark <i class="v">x</i> corresponds to exactly one pair (<i class="v">x</i> mod <i class="v">m</i>, <i class="v">x</i> mod <i class="v">n</i>), and adding or multiplying marks is the same as adding or multiplying the pairs one dial at a time (Theorem 6.2 on each dial). So a question about the big clock splits into two questions about small ones.</p>
+<div class="box thm"><h3>Proposition 7.6 (solutions multiply)</h3>
+<p style="margin:0">Let gcd(<i class="v">m</i>, <i class="v">n</i>) = 1 and let <i class="v">f</i>(<i class="v">x</i>) be a polynomial with integer coefficients. If <i class="v">f</i>(<i class="v">x</i>) ≡ 0 has <i class="v">s</i> solutions on the <i class="v">m</i>-clock and <i class="v">t</i> solutions on the <i class="v">n</i>-clock, then it has exactly <i class="v">st</i> solutions on the <i class="v">mn</i>-clock.</p></div>
+<div class="pf"><p><b>Proof.</b> <i class="v">mn</i> | <i class="v">f</i>(<i class="v">x</i>) exactly when <i class="v">m</i> | <i class="v">f</i>(<i class="v">x</i>) and <i class="v">n</i> | <i class="v">f</i>(<i class="v">x</i>) (Lemma 7.1). Whether <i class="v">m</i> | <i class="v">f</i>(<i class="v">x</i>) depends only on <i class="v">x</i> mod <i class="v">m</i> (Theorem 6.2), and similarly for <i class="v">n</i>. So <i class="v">x</i> is a solution on the <i class="v">mn</i>-clock exactly when its pair of marks is (a solution mod <i class="v">m</i>, a solution mod <i class="v">n</i>). There are <i class="v">st</i> such pairs, and each pair is exactly one mark of the <i class="v">mn</i>-clock (Theorem 7.2).</p></div>
+<div class="box thm"><h3>Corollary 7.7 (four square roots of 1)</h3>
+<p style="margin:0">If <i class="v">p</i> and <i class="v">q</i> are different odd primes, then <i class="v">x</i>² ≡ 1 has exactly four solutions mod <i class="v">pq</i>: the pairs (±1, ±1).</p></div>
+<div class="pf"><p><b>Proof.</b> On a prime clock, <i class="v">x</i>² ≡ 1 has exactly the two solutions 1 and −1 (Chapter 6, Navigator problem 3), and they are different marks because <i class="v">p</i> is odd. Proposition 7.6 gives 2 · 2.</p></div>
+<p>So Prophecy 7.4 is <b>broken</b>: mod 12 = 4 · 3 there are four roots of 1 (1, 5, 7, 11), and mod 15 they are 1, 4, 11, 14. The two "extra" roots are not just curiosities. If you know 4² ≡ 1 (mod 15) with 4 ≢ ±1, then 15 divides (4 − 1)(4 + 1) but neither factor, and gcd(4 − 1, 15) = 3 is a factor of 15. A strange square root of 1 cracks a number open. Chapter 8 uses this to catch liars, and Chapter 9 explains why it matters for secrets.</p>
+</div>
+<div>
+<h3>Try it: roots of 1 on a split clock</h3>
+<div class="ctrl" style="margin-top:0"><div><label for="rm">Clock</label><input id="rm" type="number" value="105" min="2" max="5000"></div><button class="primary" id="rrun">Find the roots of 1</button></div>
+<div class="status st2" id="rres" aria-live="polite"></div>
+<div class="box tool"><h3>Proof toolkit: split, solve, glue</h3><p style="margin:0">Factor the modulus into pairwise coprime pieces, answer the question on each small clock, then glue the answers with the Chinese Remainder Theorem. You will use this in Chapter 8 (counting units), Chapter 9 (fast decryption) and Chapter 10 (sums of two squares).</p></div>
+</div>
+</div></section>
+
+<section class="band" id="culture"><div class="wrap two">
+<div>
+<h2>Culture: the keepers of many cycles <span class="path core">Core</span></h2>
+<p><b>China, 3rd to 5th century.</b> The <i>Sunzi Suanjing</i> (Master Sun's Mathematical Manual) asks: "There are certain things whose number is unknown. Counted by threes, two are left over; by fives, three are left over; by sevens, two are left over. How many things are there?" Its answer is 23, with a method that works for these three clocks.</p>
+<p><b>India, 5th to 7th century.</b> Āryabhaṭa's <i>Āryabhaṭīya</i> (499) gives the <i>kuṭṭaka</i>, "the pulverizer", a method based on Euclid's algorithm for solving <i class="v">ax</i> + <i class="v">by</i> = <i class="v">c</i>; Brahmagupta (628) used it to solve remainder problems from astronomy, where planetary cycles had to be brought into step.</p>
+<p><b>China, 1247.</b> Qin Jiushao's <i>Mathematical Treatise in Nine Sections</i> gave a general method, the <i>dayan</i> rule, including the step of finding an inverse (he called it "finding one"), and applied it to calendars, construction and grain.</p>
+<p><b>Mesoamerica, before 1000 to today.</b> Maya astronomers kept the Tzolk'in, the Haab', the Long Count and the cycle of Venus side by side, and wrote numbers in base 20 with a symbol for zero. In 1562 the Spanish friar Diego de Landa burned Maya books at Maní; only four Maya codices survive. The 260-day count did not disappear: daykeepers in highland Guatemala still keep it.</p>
+<p><b>Europe, 1801 and 1852.</b> Gauss stated the theorem in modern form in the <i>Disquisitiones</i>. The Sunzi problem became widely known in Europe after Alexander Wylie's 1852 article on Chinese arithmetic, and the result came to be called the "Chinese Remainder Theorem".</p>
+</div>
+<aside class="box thm">
+<h3>Discuss with your crew</h3>
+<p>The theorem is named after a whole country rather than a person, by people outside that country, centuries later, while Indian and Maya astronomers solved the same kind of problems. Most of what the Maya wrote was destroyed, so we know only part of what they knew.</p>
+<p style="margin:0">Who gets to name a result? Does a name like "Chinese Remainder Theorem" honor a tradition, or hide the people in it? If you could rename Theorem 7.2, what name would you choose and why? And for the 260-day count still kept today: what changes when mathematics is part of a living practice rather than a museum?</p>
+</aside>
+</div></section>
+
+<section class="band alt" id="problems"><div class="wrap">
+<h2>Problems <span class="path core">Core</span></h2>
+<p>Deckhand problems are for everyone. Navigator and Cartographer problems are where you stretch.</p>
+<div class="tiers">
+<div class="tier"><h3>Deckhand</h3><ol>
+<li>Solve <i class="v">x</i> ≡ 3 (mod 5), <i class="v">x</i> ≡ 4 (mod 7).
+<details><summary>Answer</summary>x ≡ 18 (mod 35). Check: 18 = 3 · 5 + 3 = 2 · 7 + 4.</details></li>
+<li>A basket of eggs leaves 1 when counted by 2s, 2 by 3s, 3 by 4s, 4 by 5s and 5 by 6s. What is the smallest possible number of eggs?
+<details><summary>Answer</summary>Each count is one short of a full group, so x + 1 is a common multiple of 2, 3, 4, 5, 6. The smallest is lcm = 60, so x = 59.</details></li>
+<li>Do <i class="v">x</i> ≡ 1 (mod 6) and <i class="v">x</i> ≡ 4 (mod 9) have a common solution? If so, find all of them.
+<details><summary>Answer</summary>gcd(6, 9) = 3 divides 4 − 1 = 3, so yes. Try 1, 7, 13: 13 ≡ 4 (mod 9). All solutions: x ≡ 13 (mod 18).</details></li>
+<li>Which Tzolk'in date comes 100 days after 1 Imix?
+<details><summary>Answer</summary>The number moves 100 ≡ 9 (mod 13), from 1 to 10. The name moves 100 ≡ 0 (mod 20): still Imix. So 10 Imix.</details></li>
+<li>The Chinese calendar names years with 10 "stems" and 12 "branches" that both advance each year. Why does the cycle last 60 years and not 120? How many of the 120 pairs never happen?
+<details><summary>Answer</summary>gcd(10, 12) = 2, so the cycle is lcm(10, 12) = 60, and only pairs whose positions agree mod 2 happen (Theorem 7.3): 60 pairs never happen.</details></li>
+<li>At the Arena's first gate, El Gran Pesado answers: <i class="v">x</i> ≡ 2 (mod 12) and <i class="v">x</i> ≡ 4 (mod 5). What is <i class="v">x</i>, if 0 ≤ <i class="v">x</i> &lt; 60?
+<details><summary>Answer</summary>Numbers ≡ 2 mod 12 below 60: 2, 14, 26, 38, 50. Only 14 ≡ 4 (mod 5).</details></li>
+</ol></div>
+<div class="tier"><h3>Navigator</h3><ol>
+<li>Prove Lemma 7.1 again without Euclid's lemma, using prime factorizations (Theorem 5.5).</li>
+<li>Show that if 2<sup><i class="v">k</i></sup> with <i class="v">k</i> ≥ 3 is the clock, then <i class="v">x</i>² ≡ 1 has exactly four solutions: ±1 and 2<sup><i class="v">k</i>−1</sup> ± 1.
+<details><summary>Hint</summary>x is odd and 2ᵏ | (x − 1)(x + 1). The two factors are even and differ by 2, so one of them is divisible by 2 only once. The other must carry 2ᵏ⁻¹.</details></li>
+<li>How many solutions does <i class="v">x</i>² ≡ 1 have mod 1001 = 7 · 11 · 13? Find the one that is ≡ 1 (mod 7), ≡ −1 (mod 11) and ≡ 1 (mod 13).
+<details><summary>Answer</summary>2 · 2 · 2 = 8 solutions (Proposition 7.6 twice). The one asked for is 274.</details></li>
+<li>Show that lcm(260, 365, 584) = 37,960, and that it is 146 Tzolk'in cycles, 104 Haab' years and 65 Venus cycles.
+<details><summary>Hint</summary>260 = 2² · 5 · 13, 365 = 5 · 73, 584 = 2³ · 73. Take the highest power of each prime (Chapter 5).</details></li>
+<li>Prove: three congruences <i class="v">x</i> ≡ <i class="v">a</i><sub>i</sub> (mod <i class="v">m</i><sub>i</sub>) have a common solution if and only if every two of them do. (Solve two first with Theorem 7.3, then add the third.)</li>
+<li>Prove that only 4 of the 20 Tzolk'in day names can fall on the first day of a Haab' year (the paradox note above).</li>
+</ol></div>
+<div class="tier"><h3>Cartographer</h3><ol>
+<li><b>The Arena's hardest gate.</b> Prove that three questions with clocks up to 12 can never pin down a number below 1000, but four always can. (First show that, whatever the questions, the answers only reveal <i class="v">x</i> modulo the lcm of the clocks asked.)</li>
+<li><b>Counting roots of 1.</b> Use the code quest (cell 5) to count the solutions of <i class="v">x</i>² ≡ 1 mod <i class="v">m</i> for every odd <i class="v">m</i> below 200. Conjecture a formula in terms of the number of different primes dividing <i class="v">m</i>, and prove it with Proposition 7.6. (You need: on the <i class="v">p</i><sup><i class="v">e</i></sup>-clock with <i class="v">p</i> odd there are exactly two roots. Why can <i class="v">p</i> not divide both <i class="v">x</i> − 1 and <i class="v">x</i> + 1?)</li>
+<li><b>A clock that is two clocks.</b> Find 2<sup>1000</sup> mod 77 by working on the 7-clock and the 11-clock separately (look for when the powers of 2 return to 1 on each) and gluing the answers. Then explain why the gluing is allowed.
+<details><summary>Answer</summary>2³ ≡ 1 (mod 7) and 1000 ≡ 1 (mod 3), so 2¹⁰⁰⁰ ≡ 2 (mod 7). 2¹⁰ ≡ 1 (mod 11), so 2¹⁰⁰⁰ ≡ 1 (mod 11). The CRT glues (2, 1) into 23.</details></li>
+</ol></div>
+</div>
+
+<!-- story:problem -->
+<div class="box storyp">
+<h3>Story problem: twenty-one days <span class="small">(Navigator)</span></h3>
+<p>Count each dial's days from 0, so the 260-dial reads 0 to 259 and the 365-dial reads 0 to 364. Tonight the tower reads (100, 350). The Keepers' 1974 logbook says the Vault door opens when it reads (121, 6). The Market's chart says (121, 7).</p>
+<ol><li>In how many days does the tower read (121, 6)? Why is no other day in the next 18,980 days correct?<details><summary>Answer</summary>We need <i class="v">d</i> ≡ 21 (mod 260) and <i class="v">d</i> ≡ 6 − 350 ≡ 21 (mod 365), so <i class="v">d</i> = 21 works. Two solutions differ by a common multiple of 260 and 365, so by lcm(260, 365) = 18,980 (Theorem 7.3).</details></li><li>Show that the Market's (121, 7) never happens.<details><summary>Answer</summary>It needs <i class="v">d</i> ≡ 21 (mod 260) and <i class="v">d</i> ≡ 22 (mod 365). Since 5 divides both 260 and 365, the first gives <i class="v">d</i> ≡ 1 (mod 5) and the second <i class="v">d</i> ≡ 2 (mod 5).</details></li></ol>
+<details class="es" lang="es"><summary>En español</summary><h4>Problema de la historia: veintiún días <span class="small">(Navegante)</span></h4><p>Cuenta los días de cada esfera desde 0, así que la esfera de 260 marca de 0 a 259 y la de 365 de 0 a 364. Esta noche la torre marca (100, 350). La bitácora de 1974 de los Guardianes dice que la puerta de la Bóveda se abre cuando marque (121, 6). La carta del Mercado dice (121, 7).</p><ol><li>¿En cuántos días marcará la torre (121, 6)? ¿Por qué ningún otro día de los próximos 18,980 sirve?<details><summary>Respuesta</summary>Necesitamos <i class="v">d</i> ≡ 21 (mod 260) y <i class="v">d</i> ≡ 6 − 350 ≡ 21 (mod 365), así que <i class="v">d</i> = 21 sirve. Dos soluciones difieren en un múltiplo común de 260 y 365, es decir, en mcm(260, 365) = 18,980 (Teorema 7.3).</details></li><li>Muestra que el (121, 7) del Mercado nunca ocurre.<details><summary>Respuesta</summary>Exige <i class="v">d</i> ≡ 21 (mod 260) y <i class="v">d</i> ≡ 22 (mod 365). Como 5 divide a 260 y a 365, la primera da <i class="v">d</i> ≡ 1 (mod 5) y la segunda <i class="v">d</i> ≡ 2 (mod 5).</details></li></ol></details>
+<p class="small">Optional. The answer is part of the story in the next chapter, so skipping it costs nothing.</p>
+</div>
+<!-- /story:problem --></div></section>
+
+<section class="band" id="code"><div class="wrap">
+<h2>Code quest: the calendar in Python <span class="path opt">Optional</span></h2>
+<p>These cells run real Python in your browser. The first run loads Python (about 10 MB, once). Edit anything and run again. <code>pow(a, -1, m)</code> computes an inverse mod <i class="v">m</i> in Python 3.8 and later.</p>
+<div id="cells"></div>
+<p class="small" id="pystat" aria-live="polite"></p>
+</div></section>
+
+<section class="band alt"><div class="wrap"><div class="box thm"><h3>Proof Lab</h3><p style="margin:0">Produce Lemma 7.1 step by step: when gcd(<i class="v">m</i>, <i class="v">n</i>) = 1, Bézout splits <i class="v">x</i> − <i class="v">y</i> into two parts, and each part is made of whole crates of size <i class="v">mn</i>. <a class="btn" href="lab.html#recipes">Open the Proof Lab</a></p></div></div></section>
+
+<section class="band" id="logbook"><div class="wrap two">
+<div>
+<h2>Logbook <span class="path core">Core</span></h2>
+<ul class="log2">
+<li><b>Two clocks agree (7.1):</b> if gcd(<i class="v">m</i>, <i class="v">n</i>) = 1 and both divide <i class="v">d</i>, then <i class="v">mn</i> | <i class="v">d</i>.</li>
+<li><b>Chinese Remainder Theorem (7.2):</b> coprime clocks can always be read together, with exactly one solution mod <i class="v">mn</i>; build it as <i class="v">a</i> · <i class="v">nv</i> + <i class="v">b</i> · <i class="v">mu</i> from Bézout.</li>
+<li><b>Reading two clocks (7.3):</b> solvable exactly when gcd(<i class="v">m</i>, <i class="v">n</i>) | <i class="v">a</i> − <i class="v">b</i>; then one class mod lcm(<i class="v">m</i>, <i class="v">n</i>). Only lcm(<i class="v">m</i>, <i class="v">n</i>) of the <i class="v">mn</i> pairs ever happen.</li>
+<li><b>Many clocks (7.4):</b> pairwise coprime moduli give one solution mod the product.</li>
+<li><b>Calendar Round (7.5):</b> 18,980 days = 52 years; only one Tzolk'in–Haab' pair in five happens.</li>
+<li><b>Splitting a clock (7.6, 7.7):</b> solution counts multiply over coprime factors; mod <i class="v">pq</i> there are four square roots of 1.</li>
+</ul>
+</div>
+<div>
+<h3>Prophecies opened in this chapter</h3>
+<ul class="log2">
+<li>"Any two clocks can be read together: every pair of marks happens on some day": <b>broken</b> (4 and 6). Repaired: true when the clocks are coprime (Theorem 7.2), and exactly the pairs that agree mod the gcd happen (Theorem 7.3).</li>
+<li>"If a system of two congruences has a solution, it has exactly one below <i class="v">mn</i>": <b>broken</b> when gcd(<i class="v">m</i>, <i class="v">n</i>) = <i class="v">g</i> &gt; 1, where there are <i class="v">g</i> of them. Repaired: one below lcm(<i class="v">m</i>, <i class="v">n</i>).</li>
+<li>"If no factor is shared by all of the moduli, the clocks can be read together": <b>broken</b> (4, 6, 9). Repaired: pairwise coprime (Corollary 7.4).</li>
+<li>"Like a prime clock, the 12-clock has only two square roots of 1": <b>broken</b> (1, 5, 7, 11), explained by Proposition 7.6.</li>
+<li>Vault card V6, "every Tzolk'in date meets every Haab' date": <b>broken</b>. Only 18,980 of the 94,900 pairs happen (Proposition 7.5).</li>
+</ul>
+<p class="stage" style="margin-top:16px">The harbor master stamps their papers. That night, from the deck, Sofía watches a lighthouse on the next island. Its lamp hops around a ring of 13 lamps, doubling each time: lamp 1, 2, 4, 8, then 3, 6, 12, 11, 9, 5, 10, 7, and home to 1. "Twelve flashes and it's back," she says. El Gran Pesado, half asleep: "On that island, every lamp comes home. The question is when."</p>
+</div>
+</div></section>
+<!-- story:log -->
+<section class="band story" id="shiplog" aria-labelledby="shiplog-h"><div class="wrap two">
+<div class="shiplog">
+<h2 id="shiplog-h">Ship's log <span class="path story">Story</span></h2>
+<p class="logby">Mateo · the Calendar Isles</p>
+<figure class="epvideo logvideo"><video controls preload="none" playsinline poster="video/log7-en.jpg" aria-label="Ship's log, Chapter 7, read by Mateo. Narrated over the chapter's watercolors; captions are on screen and the full text is right below."><source src="video/log7-en.mp4" type="video/mp4"></video><figcaption>▶ Watch the ship's log (93 s, read by Mateo, captions on screen). Spanish version in the box below.</figcaption></figure>
+<p>First, the ledger El Gran Pesado held up this morning was the Market's, not the harbor's. A ship on 3 and 2 can't happen, and the harbor master says the Market forges entries to sell “missing days.”</p><p>The real ledger is older. It's the Keepers' logbook from 1974, and on its last page it says the Vault door at the end of the archipelago opens when the tower's dials read 121 and 6. Tonight they read 100 and 350.</p><p>I did it twice. 21 days on the 260-dial. And 6 − 350 is −344, which is 21 on the 365-dial. Twenty-one days. The Chinese Remainder Theorem says it is the only day that works for the next 18,980 days. After that, the next one is 18,980 days away. Fifty-two years.</p><p>I said it out loud. Nobody said anything for a while.</p><p>Then El Gran Pesado laughed, the first time I've heard him laugh. It was not a happy sound. “Fifty-two years,” he said. “I know exactly how long that is.”</p><p>Ana didn't ask him what he meant. She asked how fast the boat goes.</p>
+<details class="es" lang="es"><summary>En español: Bitácora del barco</summary><p class="logby">Mateo · las Islas del Calendario</p><figure class="epvideo logvideo"><video controls preload="none" playsinline poster="video/log7-es.jpg" aria-label="Bitácora del barco, Capítulo 7, narrada por Mateo. Narración sobre las acuarelas del capítulo; subtítulos en pantalla y el texto completo aquí abajo."><source src="video/log7-es.mp4" type="video/mp4"></video><figcaption>▶ Mira la bitácora (100 s, narra Mateo, subtítulos en pantalla).</figcaption></figure><p>Primero, el libro de registro que El Gran Pesado levantó esta mañana era del Mercado, no del puerto. Un barco en 3 y 2 no puede ocurrir, y el capitán del puerto dice que el Mercado falsifica entradas para vender “días perdidos”.</p><p>El registro verdadero es más viejo. Es la bitácora de los Guardianes de 1974, y en su última página dice que la puerta de la Bóveda, al final del archipiélago, se abre cuando las esferas de la torre marcan 121 y 6. Esta noche marcan 100 y 350.</p><p>Lo hice dos veces. 21 días en la esfera de 260. Y 6 − 350 es −344, que es 21 en la esfera de 365. Veintiún días. El Teorema Chino del Resto dice que es el único día que sirve en los próximos 18,980 días. Después, el siguiente está a 18,980 días. Cincuenta y dos años.</p><p>Lo dije en voz alta. Nadie dijo nada por un rato.</p><p>Entonces El Gran Pesado se rio, la primera vez que lo oigo reír. No fue un sonido alegre. “Cincuenta y dos años”, dijo. “Sé exactamente cuánto es eso.”</p><p>Ana no le preguntó qué quería decir. Preguntó qué tan rápido va el barco.</p></details>
+</div>
+<aside class="fguide" aria-labelledby="fg-h">
+<h3 id="fg-h">Field guide: Calendar cicadas <span class="small">(periodical cicadas)</span></h3>
+<img src="art/creature7.jpg" width="1200" height="800" loading="lazy" alt="Watercolor of two cicadas on a tree branch, one with wings marked 13 and one marked 17, under a banner reading 221.">
+<p>On the Calendar Isles two broods of cicadas sleep underground for 13 and 17 years, then climb out together by the millions. They are real: periodical cicadas of eastern North America keep exactly these cycles. In 2024 a 13-year brood and a 17-year brood came out together in Illinois, for the first time since 1803.</p>
+<ol><li>When will those two broods next come out together?<details><summary>Answer</summary>Every lcm(13, 17) = 221 years: 1803 + 221 = 2024, and next in 2245.</details></li><li>A predator booms every 4 years. How often does it meet a 12-year brood? A 13-year brood? Why might prime cycles help cicadas?<details><summary>Answer</summary>12-year: every lcm(12, 4) = 12 years, at every emergence. 13-year: every lcm(13, 4) = 52 years. A prime cycle shares no factor with short predator cycles, so the lcm is as large as possible. (This is one hypothesis biologists study, not a settled fact.)</details></li></ol>
+<details class="es" lang="es"><summary>En español: Guía de campo</summary><h4>Guía de campo: Cigarras del calendario <span class="small">(cigarras periódicas)</span></h4><p>En las Islas del Calendario dos camadas de cigarras duermen bajo tierra 13 y 17 años y luego salen juntas por millones. Son reales: las cigarras periódicas del este de América del Norte tienen exactamente estos ciclos. En 2024 una camada de 13 años y una de 17 salieron juntas en Illinois, por primera vez desde 1803.</p><ol><li>¿Cuándo volverán a salir juntas esas dos camadas?<details><summary>Respuesta</summary>Cada mcm(13, 17) = 221 años: 1803 + 221 = 2024, y la próxima vez en 2245.</details></li><li>Un depredador abunda cada 4 años. ¿Cada cuánto se encuentra con una camada de 12 años? ¿Y con una de 13? ¿Por qué podrían ayudar los ciclos primos?<details><summary>Respuesta</summary>La de 12 años: cada mcm(12, 4) = 12 años, en cada salida. La de 13: cada mcm(13, 4) = 52 años. Un ciclo primo no comparte factores con los ciclos cortos de los depredadores, así que el mcm es lo más grande posible. (Es una hipótesis que estudian los biólogos, no un hecho establecido.)</details></li></ol></details>
+</aside>
+</div></section>
+<!-- /story:log -->
+
+<section class="band"><div class="wrap pager"><a href="ch6.html">← Chapter 6: Clockwork Isles</a><a href="index.html">Contents</a><a href="ch8.html">Chapter 8: Fermat's Lighthouse →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds, Chapter 7 · draft · UCI Math CEO<br><span class="credit">Watercolor style after Roberto Forero's illustrations for Math CEO.</span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
+<script src="book.js"></script>
+<script>
+{
+const {$,esc,gcd,lcm,egcd,mod}=MW;
+const int=(id,lo,hi,def)=>{let v=parseInt($(id).value,10);if(!Number.isFinite(v))v=def;v=Math.max(lo,Math.min(hi,v));$(id).value=v;return v};
+const store=MW.store('mw-ch7-whatif');
+
+/* ---------- two-dial tower ---------- */
+const T={m:3,n:5,day:0,seen:new Map()};
+function tReset(){T.m=int('#tm1',2,16,3);T.n=int('#tm2',2,16,5);T.day=0;T.seen=new Map([['0,0',0]]);tDraw();
+  $('#tstat').textContent=`Day 0 reads (0, 0). There are ${T.m} · ${T.n} = ${T.m*T.n} cells.\nPress "Next day".`}
+function tStep(){T.day++;const k=`${T.day%T.m},${T.day%T.n}`;const back=T.day%T.m===0&&T.day%T.n===0;if(!T.seen.has(k))T.seen.set(k,T.day);tDraw();return back}
+function tReport(back){const x=T.day,a=x%T.m,b=x%T.n,f=T.seen.size,g=gcd(T.m,T.n);
+  let t=`Day ${x} reads (${a}, ${b}). Cells filled: ${f} of ${T.m*T.n}.`;
+  if(back){t+=`\nBack at (0, 0) on day ${x} = lcm(${T.m}, ${T.n}). From now on the days repeat.`+(g===1?`\nEvery cell filled: ${T.m} and ${T.n} share no factor (Theorem 7.2).`:`\nOnly ${f} cells filled. ${T.m} and ${T.n} share the factor ${g}: in every filled cell the two marks agree mod ${g}.`)}
+  $('#tstat').textContent=t}
+function tDraw(){const cur=`${T.day%T.m},${T.day%T.n}`;
+  let h=`<caption class="small" style="caption-side:top;text-align:left">Rows: first dial (mod ${T.m}). Columns: second dial (mod ${T.n}). A number in a cell is the first day showing that pair.</caption><thead><tr><th scope="col"><span class="small">mod ${T.m} \\ ${T.n}</span></th>`;
+  for(let b=0;b<T.n;b++)h+=`<th scope="col">${b}</th>`;h+='</tr></thead><tbody>';
+  for(let a=0;a<T.m;a++){h+=`<tr><th scope="row">${a}</th>`;for(let b=0;b<T.n;b++){const k=`${a},${b}`,s=T.seen.has(k);
+    h+=`<td class="${k===cur?'here':s?'seen':''}">${s?T.seen.get(k):''}${k===cur?'<span class="small" style="position:absolute;left:-9999px"> (today)</span>':''}</td>`}h+='</tr>'}
+  $('#tower').innerHTML=h+'</tbody>'}
+$('#tday').addEventListener('click',()=>tReport(tStep()));
+$('#tall').addEventListener('click',()=>{let back=false,g=0;while(!back&&g++<400)back=tStep();tReport(back)});
+$('#treset').addEventListener('click',tReset);['#tm1','#tm2'].forEach(id=>$(id).addEventListener('change',tReset));tReset();
+
+/* ---------- prophecies ---------- */
+MW.cards($('#cards'),[
+ {id:'p71',t:'Any two clocks can be read together: every pair of marks shows up on some day.',s:'Settled by the two-dial tower and Theorem 7.3'},
+ {id:'p72',t:'If x ≡ a (mod m) and x ≡ b (mod n) has a solution, it has exactly one solution from 0 to mn − 1.',s:'Settled by Theorem 7.3'},
+ {id:'p73',t:'If no single factor is shared by all of m₁, m₂, m₃, then the three clocks can always be read together.',s:'Settled after Corollary 7.4'},
+ {id:'p74',t:'Like a prime clock, the 12-clock has only two square roots of 1.',s:'Settled by Proposition 7.6'}],'mw-ch7',i=>'Prophecy 7.'+(i+1));
+
+/* ---------- tide-table solver (BigInt) ---------- */
+const B=x=>BigInt(x),bmod=(a,m)=>((a%m)+m)%m,babs=x=>x<0n?-x:x;
+function begcd(a,b){if(b===0n)return[a,1n,0n];const[g,x,y]=begcd(b,a%b);let q=a/b;if((a%b!==0n)&&((a<0n)!==(b<0n)))q-=1n;return[g,y,x-q*y]}
+function combine(a,m,b,n,lines){const[g,u,v]=begcd(m,n);// m*u+n*v=g
+  lines.push(`gcd(${m}, ${n}) = ${g}; Bézout: ${m}·(${u}) + ${n}·(${v}) = ${g}`);
+  if(bmod(a-b,g)!==0n){lines.push(`${g} does not divide ${a} − ${b} = ${a-b}: NEVER (Theorem 7.3).`);return null}
+  const L=m/g*n,k=(a-b)/g,x=bmod(a-m*u*k,L);
+  lines.push(`x = ${a} − ${m}·(${u})·(${k}) ≡ ${x} (mod ${L})`);return[x,L]}
+function solve(){const rows=[[$('#sa1').value,$('#sm1').value],[$('#sa2').value,$('#sm2').value],[$('#sa3').value,$('#sm3').value]].filter(([a,m])=>a.trim()!==''&&m.trim()!=='');
+  const ok=rows.every(([a,m])=>/^-?\d{1,12}$/.test(a.trim())&&/^\d{1,12}$/.test(m.trim())&&+m>=1);
+  if(rows.length<2||!ok){$('#sres').textContent='Fill at least two rows with whole numbers (moduli from 1 up, at most 12 digits).';return}
+  const lines=[];let [a,m]=[B(rows[0][0]),B(rows[0][1])];a=bmod(a,m);
+  for(let i=1;i<rows.length;i++){const b=B(rows[i][0]),n=B(rows[i][1]);lines.push(`Combine x ≡ ${a} (mod ${m}) with x ≡ ${bmod(b,n)} (mod ${n}):`);
+    const r=combine(a,m,bmod(b,n),n,lines);if(!r){$('#sres').textContent=lines.join('\n');return}[a,m]=r}
+  lines.push(`\nAll solutions: x ≡ ${a} (mod ${m}). Smallest x ≥ 0: ${a}.`);
+  lines.push('Check: '+rows.map(([r,k])=>`${a} mod ${k} = ${bmod(a,B(k))}`).join(', '));
+  $('#sres').textContent=lines.join('\n')}
+$('#srun').addEventListener('click',solve);solve();
+
+/* ---------- what if: shared factors ---------- */
+const pairsSeen=(m,n)=>{const s=new Set();let x=0;do{s.add(`${x%m},${x%n}`);x++}while(x%m||x%n);return s.size};
+const ROWS=[[3,5],[4,6],[2,7],[6,9],[5,10],[8,12],[7,11],[10,15]];
+function wTable(){const sg=$('#wgcd').checked;
+  let h=`<caption class="small" style="caption-side:top;text-align:left">Towers and the number of pairs that ever happen</caption><thead><tr><th scope="col">m</th><th scope="col">n</th><th scope="col">m · n</th><th scope="col">pairs that happen</th>${sg?'<th scope="col">gcd</th>':''}</tr></thead><tbody>`;
+  ROWS.forEach(([m,n])=>{h+=`<tr><td>${m}</td><td>${n}</td><td>${m*n}</td><td class="mark">${pairsSeen(m,n)}</td>${sg?`<td>${gcd(m,n)}</td>`:''}</tr>`});
+  $('#wtab').innerHTML=h+'</tbody>'}
+function reveal(id){$(id).hidden=false}
+$('#wlock').addEventListener('click',()=>{const v=parseInt($('#wq1').value,10);if(!Number.isFinite(v)){$('#wout1').hidden=false;$('#wout1').textContent='Type a number first: your honest guess.';return}
+  store.data.q1=v;store.save();const real=pairsSeen(4,6);$('#wout1').hidden=false;
+  $('#wout1').textContent=`Your conjecture: ${v}. The tower fills ${real} of 24 cells.`+(v===real?' Right! Is that luck, or do you have a rule? The table will tell.':' Surprised? One tower is not enough to see a rule: here come more.');
+  reveal('#ws3');reveal('#ws4');wTable()});
+$('#wgcd').addEventListener('change',wTable);
+$('#wmore').addEventListener('click',()=>{for(let i=0;i<8;i++){const g=[1,2,2,3,4,5,6][Math.floor(Math.random()*7)];let m=g*(2+Math.floor(Math.random()*6)),n=g*(2+Math.floor(Math.random()*6));if(m>40)m=g*2;if(n>40)n=g*3;ROWS.push([m,n])}wTable()});
+const RULES={a:(m,n)=>m*n,b:(m,n)=>m*n/gcd(m,n),c:(m,n)=>gcd(m,n)>1?m*n/2:m*n,d:(m,n)=>m+n};
+$('#wcheck').addEventListener('click',()=>{const r=document.querySelector('input[name="wrule"]:checked');$('#wout4').hidden=false;
+  if(!r){$('#wout4').textContent='Pick a rule first.';return}
+  const bad=ROWS.find(([m,n])=>RULES[r.value](m,n)!==pairsSeen(m,n));
+  if(bad){const[m,n]=bad;$('#wout4').textContent=`The tower ${m} and ${n} breaks that rule: it predicts ${RULES[r.value](m,n)}, but ${pairsSeen(m,n)} pairs happen. Revise and test again.`}
+  else{$('#wout4').textContent=`Your rule fits all ${ROWS.length} towers. Press "Show 8 more towers" to try to break it, then read why it can't break.`;reveal('#ws5')}});
+if(store.data.q1!==undefined){$('#wq1').value=store.data.q1}
+
+/* ---------- arena: hidden number ---------- */
+const GATES=[{N:60,max:12,t:'Below 60, clocks up to 12'},{N:105,max:12,t:'Below 105, clocks up to 12'},{N:360,max:12,t:'Below 360, clocks up to 12'},{N:1000,max:12,t:'Below 1000, clocks up to 12'},{N:1000,max:30,t:'Below 1000, clocks up to 30'}];
+$('#hround').innerHTML=GATES.map((g,i)=>`<option value="${i}">${i+1}. ${g.t}</option>`).join('');
+const H={room:0,egp:0};let G;
+function hScore(r,e){H.room+=r;H.egp+=e;$('#hroom').textContent=H.room;$('#hegp').textContent=H.egp}
+function hLog(t){const li=document.createElement('li');li.textContent=t;$('#hlog').prepend(li)}
+function hNew(){const g=GATES[+$('#hround').value];G={...g,x:Math.floor(Math.random()*g.N),asked:[],done:false};$('#hk').max=g.max;
+  $('#hgate').textContent=`0 ≤ x < ${g.N} · clocks 2 to ${g.max}`;$('#hlog').innerHTML='';$('#hstat').textContent='Ask about a clock, or reason first.';$('#hstat').className='status'}
+const cands=()=>{const L=[];for(let x=0;x<G.N;x++)if(G.asked.every(([k,r])=>x%k===r))L.push(x);return L};
+$('#hask').addEventListener('click',()=>{if(G.done){$('#hstat').textContent='This secret is found. Press New secret.';return}
+  const k=parseInt($('#hk').value,10);if(!(k>=2&&k<=G.max)){$('#hstat').textContent=`Pick a clock from 2 to ${G.max}.`;return}
+  const r=G.x%k;G.asked.push([k,r]);hScore(0,1);hLog(`x mod ${k} = ${r}. El Gran Pesado +1.`);
+  const L=G.asked.reduce((a,[q])=>lcm(a,q),1);$('#hstat').textContent=`x ≡ ${r} (mod ${k}). Together your answers fix x mod ${L}.`;$('#hstat').className='status'});
+$('#hname').addEventListener('click',()=>{if(G.done){$('#hstat').textContent='This secret is found. Press New secret.';return}
+  const v=parseInt($('#hg').value,10);if(!Number.isFinite(v)){$('#hstat').textContent='Type your answer for x.';return}
+  if(v===G.x){G.done=true;hScore(5,0);hLog(`Named ${v}: right! Room +5.`);$('#hstat').textContent=`Right: x = ${v}, found with ${G.asked.length} question${G.asked.length===1?'':'s'}.`;$('#hstat').className='status ok'}
+  else{hScore(0,3);const bad=G.asked.find(([k,r])=>v%k!==r);hLog(`Named ${v}: wrong. El Gran Pesado +3.`);
+    $('#hstat').textContent=bad?`Wrong: ${v} mod ${bad[0]} = ${v%bad[0]}, but he said ${bad[1]}.`:`Wrong: ${v} fits every answer so far, but so do other numbers.`;$('#hstat').className='status'}});
+$('#hhint').addEventListener('click',()=>{if(!G.asked.length){$('#hstat').textContent=`Diego: "One answer mod k fixes x mod k. For x below ${G.N} I want a clock, or clocks, whose lcm is at least ${G.N}."`;return}
+  const L=cands(),M=G.asked.reduce((a,[q])=>lcm(a,q),1);
+  $('#hstat').textContent=`Diego: "We know x mod ${M}. Below ${G.N} that leaves ${L.length} number${L.length===1?'':'s'}`+(L.length<=12?`: ${L.join(', ')}.`:'.')+(L.length>1?` Pick a clock that shares little with ${M}."`:'"');$('#hstat').className='status'});
+$('#hnew').addEventListener('click',hNew);$('#hround').addEventListener('change',hNew);hNew();
+
+/* ---------- roots of 1 ---------- */
+function fac(n){const f=[];for(let p=2;p*p<=n;p++){let e=0;while(n%p===0){n/=p;e++}if(e)f.push([p,e])}if(n>1)f.push([n,1]);return f}
+$('#rrun').addEventListener('click',()=>{const m=int('#rm',2,5000,105);const R=[];for(let x=0;x<m;x++)if(x*x%m===1%m)R.push(x);
+  const F=fac(m),parts=F.map(([p,e])=>{const q=p**e;let c=0;for(let x=0;x<q;x++)if(x*x%q===1%q)c++;return[q,c]});
+  $('#rres').textContent=`${m} = ${F.map(([p,e])=>e>1?p+'^'+e:p).join(' · ')}\n`+parts.map(([q,c])=>`mod ${q}: ${c} root${c===1?'':'s'} of 1`).join('\n')+`\nProduct: ${parts.reduce((a,[,c])=>a*c,1)} (Proposition 7.6)\nRoots mod ${m}: ${R.length>40?R.slice(0,40).join(', ')+', …':R.join(', ')}`+
+  (R.length>2?`\nA strange root r = ${R[1]}: gcd(r − 1, ${m}) = ${gcd(R[1]-1,m)} is a factor of ${m}.`:'')});
+$('#rrun').click();
+
+/* ---------- code quest ---------- */
+const CELLS=[
+{t:'Cell 1 · A remainder solver',c:`from math import gcd
+
+def ext_gcd(a, b):
+    if b == 0:
+        return (a, 1, 0)
+    g, x, y = ext_gcd(b, a % b)
+    return (g, y, x - (a // b) * y)
+
+def crt(a, m, b, n):
+    """Solve x = a (mod m), x = b (mod n). Return (x, lcm) or None."""
+    g, u, v = ext_gcd(m, n)          # m*u + n*v = g
+    if (a - b) % g != 0:
+        return None
+    L = m // g * n
+    return ((a - m * u * ((a - b) // g)) % L, L)
+
+print(crt(2, 5, 3, 7))     # Example 7.1
+print(crt(1, 4, 1, 6))     # Water and Ammonia
+print(crt(3, 4, 2, 6))     # the ship that never came`},
+{t:'Cell 2 · Towers: pairs that happen versus lcm',c:`from math import gcd
+
+def pairs_seen(m, n):
+    seen, x = set(), 0
+    while True:
+        seen.add((x % m, x % n))
+        x += 1
+        if x % m == 0 and x % n == 0:
+            return len(seen)
+
+for m in range(2, 9):
+    for n in range(m, 13):
+        p = pairs_seen(m, n)
+        print(m, n, "pairs:", p, " lcm:", m * n // gcd(m, n), " ok" if p == m * n // gcd(m, n) else " ???")`},
+{t:'Cell 3 · The Calendar Round and the Venus table',c:`from math import lcm   # Python 3.9+
+
+print("Calendar Round:", lcm(260, 365), "days =", lcm(260, 365) // 365, "Haab' years")
+print("With Venus:", lcm(260, 365, 584))
+
+# Which (Tzolk'in position, Haab' position) pairs happen?
+pairs = {(x % 260, x % 365) for x in range(lcm(260, 365))}
+print(len(pairs), "of", 260 * 365, "pairs happen")
+print(all((t - h) % 5 == 0 for t, h in pairs))   # Proposition 7.5`},
+{t:'Cell 4 · Master Sun’s problem',c:`# Counted by 3s, 2 left; by 5s, 3 left; by 7s, 2 left.
+print([x for x in range(200) if x % 3 == 2 and x % 5 == 3 and x % 7 == 2])
+
+# The pieces method: build a number that is 1 on one clock and 0 on the others
+M = 3 * 5 * 7
+total = 0
+for a, m in [(2, 3), (3, 5), (2, 7)]:
+    piece = (M // m) * pow(M // m, -1, m)   # 1 mod m, 0 mod the others
+    print("piece for mod", m, ":", piece)
+    total += a * piece
+print(total % M)`},
+{t:'Cell 5 · Counting square roots of 1',c:`def roots_of_one(m):
+    return [x for x in range(m) if (x * x) % m == 1 % m]
+
+def distinct_primes(m):
+    count, p = 0, 2
+    while p * p <= m:
+        if m % p == 0:
+            count += 1
+            while m % p == 0:
+                m //= p
+        p += 1
+    return count + (m > 1)
+
+for m in range(3, 200, 2):
+    r = len(roots_of_one(m))
+    print(m, "roots:", r, " distinct primes:", distinct_primes(m))`}];
+MW.cells($('#cells'),CELLS,{status:$('#pystat')});
+}
+</script>
+<script src="whatif.js"></script>
+<script src="whatif-ch7.js"></script>
+<script src="cicada-lab.js"></script>
+<script src="notes.js"></script>
+<script src="practice.js"></script>
+</body>
+</html>

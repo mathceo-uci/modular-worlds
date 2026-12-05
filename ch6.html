@@ -46,7 +46,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <body>
 
 <nav class="toc" aria-label="Chapter sections"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Landing</a><a href="#explore">Explore</a><a href="#prophecies">Prophecies</a><a href="#theory">Clock arithmetic</a><a href="#remember">What the clock remembers</a><a href="#inverse">Undoing the clock</a><a href="#arena">The Clockmaker's Lock</a><a href="#digits">Check digits</a><a href="#luhn">Luhn</a><a href="#culture">Culture</a><a href="#problems">Problems</a><a href="#code">Code quest</a><a href="#logbook">Logbook</a>
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Landing</a><a href="#explore">Explore</a><a href="#prophecies">Prophecies</a><a href="#theory">Clock arithmetic</a><a href="#remember">What the clock remembers</a><a href="#inverse">Undoing the clock</a><a href="#arena">The Clockmaker's Lock</a><a href="#digits">Check digits</a><a href="#luhn">Luhn</a><a href="#culture">Culture</a><a href="#problems">Problems</a><a href="#code">Code quest</a><a href="#logbook">Logbook</a><!-- story:nav --><a href="#shiplog">Ship's log</a><!-- /story:nav -->
 </div></nav>
 
 <figure class="opener"><img src="art/ch6.jpg" width="1600" height="800" alt="Watercolor of the Clockwork Isles at dusk: a chain of small round islands in a teal sea, each crowned by a clock tower whose face has a different number of marks, 4, 7, 9, 10, 11 and 12. Brass gears half-sunk in the shallows turn the tide. In the foreground a stone gate with a round dial lock is carved: 3x ≡ 4 (mod 7). A sign on the jetty reads: CLOCKWORK ISLES, EVERY NUMBER COMES BACK AROUND."></figure>
@@ -55,6 +55,9 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <div class="kicker">Modular Worlds · Chapter 6</div>
 <h1>Clockwork Isles</h1>
 <p class="lede">An archipelago where every island keeps its own clock, numbers never get bigger than the dial, and the gates only open for those who can run time backwards.</p>
+<!-- story:recap -->
+<p class="recap">Last time: the wax seals pointed to Diego, who had traded the crew's proofs for a Market ticket home. El Gran Pesado didn't throw him off the mountain.<br><span lang="es">La vez pasada: los sellos de cera señalaron a Diego, que había cambiado las demostraciones de la tripulación por un boleto a casa del Mercado. El Gran Pesado no lo lanzó de la montaña.</span></p>
+<!-- /story:recap -->
 <div class="episode" aria-label="Episode 6 opening scene">
 <p class="stage">Night crossing. The sea below Prime Peaks is full of ticking. Islands rise out of the dark, each with a tower and a lit clock face, and no two faces have the same number of marks.</p>
 <p><span class="who">Ana</span> <span class="stage">(counting through binoculars)</span>: That one has seven marks. That one has twelve. The small one has four.</p>
@@ -134,7 +137,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <div class="pf"><p><b>Proof.</b> We know <i class="v">m</i> | <i class="v">a</i> − <i class="v">b</i> and <i class="v">m</i> | <i class="v">c</i> − <i class="v">d</i>. Sums: (<i class="v">a</i> + <i class="v">c</i>) − (<i class="v">b</i> + <i class="v">d</i>) = (<i class="v">a</i> − <i class="v">b</i>) + (<i class="v">c</i> − <i class="v">d</i>), a sum of multiples of <i class="v">m</i> (Chapter 1: crates add up). Differences are the same. Products, with a trick: add and subtract <i class="v">ad</i>,</p>
 <div class="math">ac − bd = a(c − d) + d(a − b),</div>
 <p>and both terms are multiples of <i class="v">m</i>. Powers follow by induction on <i class="v">k</i>, using the product rule with <i class="v">c</i> = <i class="v">a</i><sup><i class="v">k</i>−1</sup> and <i class="v">d</i> = <i class="v">b</i><sup><i class="v">k</i>−1</sup>.</p></div>
-<p><b>Careful:</b> the rules say nothing about division or about exponents. 2 ≡ 7 (mod 5), but 2<sup>2</sup> = 4 and 2<sup>7</sup> = 128 ≡ 3. Exponents live on a different clock, and Fermat's Lighthouse (Chapter 8) finds which one.</p>
+<p><b>Careful:</b> the rules say nothing about division or about exponents. 2 ≡ 7 (mod 5), but 2<sup>2</sup> = 4 and 2<sup>7</sup> = 128 ≡ 3. Exponents live on a different clock, and <a href="ch8.html#theory">Fermat's Lighthouse</a> (Chapter 8) finds which one.</p>
 </div>
 <div>
 <div class="box thm" id="book"><h3>The Book in clock language</h3>
@@ -369,7 +372,16 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <li><b>Square roots of −1.</b> For which primes <i class="v">p</i> below 100 does <i class="v">x</i>² ≡ −1 (mod <i class="v">p</i>) have a solution? Compare your list with the Book of Water, and with Vault card V7. Make a conjecture; Chapter 10 proves it.</li>
 </ol></div>
 </div>
-</div></section>
+
+<!-- story:problem -->
+<div class="box storyp">
+<h3>Story problem: Diego's gate <span class="small">(Deckhand)</span></h3>
+<p>The last gate of the Clockwork Isles has a 12-mark dial and the carving 7x ≡ 3 (mod 12). The Market's map shows a second gate marked 4x ≡ 3 (mod 12) that “opens for the brave.”</p>
+<ol><li>Solve 7x ≡ 3 (mod 12).<details><summary>Answer</summary>7·7 = 49 ≡ 1, so 7 is its own inverse and x ≡ 7·3 = 21 ≡ 9.</details></li><li>Show that the Market's gate never opens. For which b does 4x ≡ b (mod 12) have a solution?<details><summary>Answer</summary>4x is always 0, 4 or 8 on the 12-clock, never 3. It has a solution exactly when gcd(4, 12) = 4 divides b: b = 0, 4, 8 (the gate theorem, 6.7).</details></li></ol>
+<details class="es" lang="es"><summary>En español</summary><h4>Problema de la historia: la puerta de Diego <span class="small">(Grumete)</span></h4><p>La última puerta de las Islas del Reloj tiene una esfera de 12 marcas y la inscripción 7x ≡ 3 (mod 12). El mapa del Mercado muestra una segunda puerta marcada 4x ≡ 3 (mod 12) que “se abre para los valientes”.</p><ol><li>Resuelve 7x ≡ 3 (mod 12).<details><summary>Respuesta</summary>7·7 = 49 ≡ 1, así que 7 es su propio inverso y x ≡ 7·3 = 21 ≡ 9.</details></li><li>Muestra que la puerta del Mercado nunca se abre. ¿Para qué b tiene solución 4x ≡ b (mod 12)?<details><summary>Respuesta</summary>4x siempre es 0, 4 u 8 en el reloj de 12, nunca 3. Tiene solución exactamente cuando mcd(4, 12) = 4 divide a b: b = 0, 4, 8 (el teorema de las puertas, 6.7).</details></li></ol></details>
+<p class="small">Optional. The answer is part of the story in the next chapter, so skipping it costs nothing.</p>
+</div>
+<!-- /story:problem --></div></section>
 
 <section class="band" id="code"><div class="wrap">
 <h2>Code quest: the clockworks in Python <span class="path opt">Optional</span></h2>
@@ -406,8 +418,26 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <p class="stage" style="margin-top:16px">The last gate falls with a sound like a dropped wrench. El Gran Pesado climbs down, unimpressed, and taps the biggest tower. Its face has two dials, one with 260 marks and one with 365. "Out there," he says, pointing east, "they read two clocks at once. Let's see you do that." Kevin is already counting: "Thirteen times twenty… and three hundred sixty-five is five times seventy-three…"</p>
 </div>
 </div></section>
+<!-- story:log -->
+<section class="band story" id="shiplog" aria-labelledby="shiplog-h"><div class="wrap two">
+<div class="shiplog">
+<h2 id="shiplog-h">Ship's log <span class="path story">Story</span></h2>
+<p class="logby">Diego · Clockwork Isles, the last gate</p>
+<figure class="epvideo logvideo"><video controls preload="none" playsinline poster="video/log6-en.jpg" aria-label="Ship's log, Chapter 6, read by Diego. Narrated over the chapter's watercolors; captions are on screen and the full text is right below."><source src="video/log6-en.mp4" type="video/mp4"></video><figcaption>▶ Watch the ship's log (67 s, read by Diego, captions on screen). Spanish version in the box below.</figcaption></figure>
+<p>Nobody asked me to write this one. I'm writing it anyway.</p><p>For three days nobody let me hold a pencil, which is fair. Then the last gate: 7x ≡ 3 on a twelve-dial. Everyone was arguing about a second gate on the Market's map, 4x ≡ 3, the one that “opens for the brave.” I did the inverse in my head. Seven times seven is forty-nine, which is one on this clock, so x is nine. I turned the dial, the gate fell, and the road was right there.</p><p>I didn't walk through. I sat down on the stone and waited for them. Nobody passes alone.</p><p>The second gate can't open, by the way. Four times anything lands on 0, 4 or 8 on a twelve-clock. The Market sold that map to somebody brave.</p><p>El Gran Pesado sat down next to me. After a while he said, “Good. Somebody once didn't wait.”</p>
+<details class="es" lang="es"><summary>En español: Bitácora del barco</summary><p class="logby">Diego · las Islas del Reloj, la última puerta</p><figure class="epvideo logvideo"><video controls preload="none" playsinline poster="video/log6-es.jpg" aria-label="Bitácora del barco, Capítulo 6, narrada por Diego. Narración sobre las acuarelas del capítulo; subtítulos en pantalla y el texto completo aquí abajo."><source src="video/log6-es.mp4" type="video/mp4"></video><figcaption>▶ Mira la bitácora (71 s, narra Diego, subtítulos en pantalla).</figcaption></figure><p>Nadie me pidió escribir esta. La escribo de todos modos.</p><p>Durante tres días nadie me dejó tocar un lápiz, y es justo. Luego vino la última puerta: 7x ≡ 3 en un reloj de doce. Todos discutían sobre una segunda puerta del mapa del Mercado, 4x ≡ 3, la que “se abre para los valientes”. Hice el inverso de cabeza. Siete por siete es cuarenta y nueve, que es uno en este reloj, así que x es nueve. Giré el disco, la puerta cayó y el camino estaba ahí.</p><p>No crucé. Me senté en la piedra y los esperé. Nadie pasa solo.</p><p>La segunda puerta no puede abrirse, por cierto. Cuatro por cualquier cosa cae en 0, 4 u 8 en un reloj de doce. El Mercado le vendió ese mapa a algún valiente.</p><p>El Gran Pesado se sentó a mi lado. Después de un rato dijo: “Bien. Alguien una vez no esperó.”</p></details>
+</div>
+<aside class="fguide" aria-labelledby="fg-h">
+<h3 id="fg-h">Field guide: Clock crabs <span class="small">(dial walkers)</span></h3>
+<img src="art/creature6.jpg" width="1200" height="800" loading="lazy" alt="Watercolor of a small crab on a clock face with 12 marks. Its footprints sit only on marks 0, 4 and 8, joined by a dotted triangle.">
+<p>Crabs that live on the dials of the Clockwork Isles. A crab on a dial of <i class="v">m</i> marks walks <i class="v">s</i> marks per step, forever, and clicks each time it passes 0. The crew borrows them as timers.</p>
+<ol><li>A crab on a 12-dial with step 8 starts at 0. Which marks does it ever stand on? After how many steps is it back at 0?<details><summary>Answer</summary>0, 4, 8, the multiples of gcd(12, 8) = 4. It is back after 12/4 = 3 steps.</details></li><li>Which steps let a crab visit every mark of the 12-dial?<details><summary>Answer</summary>1, 5, 7 and 11: exactly the steps with gcd(s, 12) = 1, the units of the 12-clock.</details></li><li>Ana wants a 60-tick alarm: two crabs with step 1 on dials of different sizes, both 12 marks or fewer, start at 0 together; the alarm rings the first time both are at 0 again. Which pairs of dials work?<details><summary>Answer</summary>A 5-dial with a 12-dial, or a 10-dial with a 12-dial. The alarm rings after lcm(m, n) ticks, and these are the only pairs up to 12 with lcm 60.</details></li></ol>
+<details class="es" lang="es"><summary>En español: Guía de campo</summary><h4>Guía de campo: Cangrejos reloj <span class="small">(caminantes de esfera)</span></h4><p>Cangrejos que viven en las esferas de las Islas del Reloj. Un cangrejo en una esfera de <i class="v">m</i> marcas camina <i class="v">s</i> marcas por paso, para siempre, y hace clic cada vez que pasa por 0. La tripulación los pide prestados como temporizadores.</p><ol><li>Un cangrejo en una esfera de 12 con paso 8 empieza en 0. ¿En qué marcas se para alguna vez? ¿Después de cuántos pasos vuelve a 0?<details><summary>Respuesta</summary>0, 4, 8, los múltiplos de mcd(12, 8) = 4. Vuelve después de 12/4 = 3 pasos.</details></li><li>¿Qué pasos le permiten a un cangrejo visitar todas las marcas de la esfera de 12?<details><summary>Respuesta</summary>1, 5, 7 y 11: exactamente los pasos con mcd(s, 12) = 1, las unidades del reloj de 12.</details></li><li>Ana quiere una alarma de 60 tics: dos cangrejos con paso 1 en esferas de tamaños distintos, ambas de 12 marcas o menos, empiezan juntos en 0; la alarma suena la primera vez que ambos vuelven a estar en 0. ¿Qué pares de esferas sirven?<details><summary>Respuesta</summary>Una esfera de 5 con una de 12, o una de 10 con una de 12. La alarma suena después de mcm(m, n) tics, y estos son los únicos pares hasta 12 con mcm 60.</details></li></ol></details>
+</aside>
+</div></section>
+<!-- /story:log -->
 
-<section class="band"><div class="wrap pager"><a href="ch5.html">← Chapter 5: Prime Peaks</a><a href="index.html">Contents</a><a href="index.html#map">Chapter 7: The Calendar Isles (coming) →</a></div></section>
+<section class="band"><div class="wrap pager"><a href="ch5.html">← Chapter 5: Prime Peaks</a><a href="index.html">Contents</a><a href="ch7.html">Chapter 7: The Calendar Isles →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Chapter 6 · draft · UCI Math CEO<br><span class="credit">Watercolor style after Roberto Forero's illustrations for Math CEO.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>

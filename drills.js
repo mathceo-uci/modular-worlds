@@ -51,7 +51,22 @@ const SK=[
 {ch:'ch5',t:'Factor it',gen(){let n=1;const ps=[2,2,2,3,3,5,7,11,13];const k=R(3,5);for(let i=0;i<k;i++)n*=pick(ps);if(n<20)n*=pick([3,5,7]);const f=fac(n);
   return {q:`Factor ${n} into primes. Type it like 2^3 * 3 * 5 (or 2 2 2 3 5).`,f:[['factorization','',1]],ok:v=>{const t=norm(v[0]).replace(/[·×x]/g,'*');let prod=1;const parts=t.split(/[*\s]+/).filter(Boolean);if(!parts.length)return false;
     for(const p of parts){const m=p.match(/^(\d+)(?:\^(\d+))?$/);if(!m)return false;const b=+m[1],e=m[2]?+m[2]:1;if(!isP(b))return false;prod*=Math.pow(b,e)}return prod===n},
-  sol:`${n} = ${fstr(f)}\nIt has ${f.reduce((a,[,e])=>a*(e+1),1)} divisors (Corollary 5.6).`}}}];
+  sol:`${n} = ${fstr(f)}\nIt has ${f.reduce((a,[,e])=>a*(e+1),1)} divisors (Corollary 5.6).`}}},
+{ch:'ch7',t:'Read two clocks',gen(){const ps=[[3,5],[4,7],[5,6],[3,8],[7,9],[4,9],[5,8],[4,6],[6,10],[6,9],[8,12]];const [m,n]=pick(ps);const a=R(0,m-1),b=R(0,n-1);const g=gcd(m,n),L=m*n/g;let x=null;for(let t=0;t<L;t++)if(t%m===a&&t%n===b){x=t;break}
+  return {q:`Find the smallest x ≥ 0 with x ≡ ${a} (mod ${m}) and x ≡ ${b} (mod ${n}), or type never.`,f:[['x or never','',1]],ok:v=>x===null?norm(v[0])==='never':N(v[0])===x,
+  sol:`gcd(${m}, ${n}) = ${g}`+(x===null?`, and ${g} does not divide ${a} − ${b}: never (Theorem 7.3).`:`, which divides ${a} − ${b}.\nList x ≡ ${b} (mod ${n}): ${Array.from({length:Math.min(8,L/n)},(_,i)=>b+i*n).join(', ')}, …\nThe first one ≡ ${a} (mod ${m}) is ${x}. All solutions: x ≡ ${x} (mod ${L}).`)}}},
+{ch:'ch7',t:'How many pairs happen?',gen(){const m=pick([4,6,8,9,10,12,14,15]),n=pick([6,9,10,12,15,20,21]);const g=gcd(m,n);
+  return {q:`A tower has a ${m}-dial and a ${n}-dial, both starting at 0 and moving one mark a day. How many of the ${m*n} pairs of marks ever show?`,f:[['pairs','']],ok:v=>N(v[0])===m*n/g,
+  sol:`Only pairs that agree mod gcd(${m}, ${n}) = ${g} can happen, and all of them do (Theorem 7.3).\n${m} · ${n} / ${g} = ${m*n/g} = lcm(${m}, ${n}).`}}},
+{ch:'ch8',t:'Shrink the exponent',gen(){const p=pick([5,7,11,13,17,19,23]);let a=R(2,p-1);const k=R(100,9999);const r=k%(p-1);let v=1;for(let i=0;i<r;i++)v=v*a%p;
+  return {q:`Find ${a}^${k} mod ${p}.`,f:[['answer','']],ok:x=>N(x[0])===v,
+  sol:`${p} is prime and does not divide ${a}, so exponents live on the ${p-1}-clock (Corollary 8.4).\n${k} = ${Math.floor(k/(p-1))} · ${p-1} + ${r}, so ${a}^${k} ≡ ${a}^${r} ≡ ${v} (mod ${p}).`}}},
+{ch:'ch8',t:'Find the order',gen(){const p=pick([7,11,13,17,19]);const a=R(2,p-1);let k=1,v=a%p;const L=[v];while(v!==1){v=v*a%p;k++;L.push(v)}
+  return {q:`Find ord_${p}(${a}): the smallest k ≥ 1 with ${a}^k ≡ 1 (mod ${p}).`,f:[['order','']],ok:x=>N(x[0])===k,
+  sol:`Powers of ${a} mod ${p}: ${L.join(', ')}\nSo the order is ${k}, a divisor of ${p} − 1 = ${p-1}.`}}},
+{ch:'ch8',t:'Count the units',gen(){const m=pick([R(10,99),pick([36,45,60,72,84,96,100,120,144])]);const f=fac(m);const ph=f.reduce((t,[p,e])=>t*(p-1)*Math.pow(p,e-1),1);
+  return {q:`Compute φ(${m}).`,f:[['φ','']],ok:x=>N(x[0])===ph,
+  sol:`${m} = ${fstr(f)}\nφ(${m}) = ${f.map(([p,e])=>e>1?`(${p}${sup(e)} − ${p}${sup(e-1)})`:`(${p} − 1)`).join(' · ')} = ${ph} (Theorem 8.6)`}}}];
 
 document.querySelectorAll('.skills').forEach(box=>{
   SK.filter(s=>s.ch===box.dataset.ch).forEach((s,si)=>{

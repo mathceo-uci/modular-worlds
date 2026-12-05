@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fermat's Lighthouse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="whatif.css">
+<style>
+.dial{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:6px auto 0}
+.dial .rim{fill:var(--panel);stroke:var(--line);stroke-width:2}
+.dial .tick{fill:var(--bg);stroke:var(--mute);stroke-width:1.5}
+.dial .tick.seen{fill:var(--brass-soft);stroke:var(--brass);stroke-width:3}
+.dial .tick.here{fill:var(--ember-soft);stroke:var(--ember);stroke-width:4}
+.dial text{font-family:"Roboto Mono",monospace;font-size:14px;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.dial text.seen{font-weight:700}
+.dial .hop{fill:none;stroke:var(--sea);stroke-width:2;opacity:.8}
+.dial .beam{fill:var(--brass-soft);opacity:.55}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:4px 0 0;justify-content:center}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--mute);background:var(--bg)}
+.legend2 i.seen{background:var(--brass-soft);border:3px solid var(--brass)}
+.legend2 i.here{background:var(--ember-soft);border:4px solid var(--ember)}
+.status.st2{white-space:pre-line;text-align:left;font-family:"Roboto Mono",monospace;font-size:15px;font-weight:400;background:var(--code);border-radius:10px;padding:10px 12px}
+.lock{font-family:"Roboto Flex",sans-serif;font-size:clamp(22px,3.4vw,30px);font-weight:900;text-align:center;margin:8px 0;padding:12px;border-radius:12px;background:var(--panel)}
+.score{display:flex;justify-content:center;gap:24px;font-size:17px;margin:6px 0}
+.score b{font-family:"Roboto Flex",sans-serif;font-size:26px}
+input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.ladder{border-collapse:collapse;font-family:"Roboto Mono",monospace;font-size:14px;width:auto;margin:8px 0}
+.ladder th,.ladder td{border:1px solid var(--line);padding:4px 8px;text-align:right}
+.ladder th{background:var(--panel);color:var(--mute);font-weight:500}
+.ladder td.use{background:var(--sea-soft);font-weight:700}
+</style>
+</head>
+<body>
+
+<nav class="toc" aria-label="Chapter sections"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Landing</a><a href="#explore">Explore</a><a href="#prophecies">Prophecies</a><a href="#theory">The lamp comes home</a><a href="#whatif">What if?</a><a href="#lamplab">Change the lamp</a><a href="#euler">Euler</a><a href="#fast">Fast powers</a><a href="#arena">Liars</a><a href="#liars">Catching liars</a><a href="#proofs">More proofs</a><a href="#culture">Culture</a><a href="#problems">Problems</a><a href="#code">Code quest</a><a href="#logbook">Logbook</a><!-- story:nav --><a href="#shiplog">Ship's log</a><!-- /story:nav -->
+</div></nav>
+
+<figure class="opener"><img src="art/ch8.jpg" width="1600" height="800" alt="Watercolor of Fermat's Lighthouse at night: a tall striped lighthouse on a rocky island, its lantern room ringed by thirteen small lamps, one of them lit and throwing a wide yellow beam across a deep blue sea. A dotted path of light hops from lamp to lamp around the ring. A crescent moon disc hangs in the violet sky, and the crew's small boat waits at a jetty below. A sign on the rocks reads: FERMAT'S LIGHTHOUSE, EVERY LAMP COMES HOME."></figure>
+<header class="band hero" id="landing"><div class="wrap">
+<div>
+<div class="kicker">Modular Worlds · Chapter 8</div>
+<h1>Fermat's Lighthouse</h1>
+<p class="lede">A lighthouse whose beam multiplies instead of turning. Every lamp it lights comes home to the first one, and the time it takes is written into the size of the clock. A keeper uses that rhythm to tell prime ships from the rest, and some ships have learned to lie.</p>
+<!-- story:recap -->
+<p class="recap">Last time: the crew worked out that the door home opens in 21 days, or else in 52 years, and El Gran Pesado said he knows exactly how long that is.<br><span lang="es">La vez pasada: la tripulación calculó que la puerta a casa se abre en 21 días, o si no en 52 años, y El Gran Pesado dijo que sabe exactamente cuánto es eso.</span></p>
+<!-- /story:recap -->
+<div class="episode" aria-label="Episode 8 opening scene">
+<p class="stage">Night. The lantern room has 13 lamps in a ring, numbered 0 to 12. Lamp 0 is dark and dusty. The beam jumps: 1, 2, 4, 8, 3, 6, 12, 11, 9, 5, 10, 7, 1.</p>
+<p><span class="who">Sofía:</span> It doubles. Eight doubled is sixteen, which is lamp 3 on this ring.</p>
+<p><span class="who">El Gran Pesado</span> <span class="stage">(reading from the keeper's logbook)</span>: The keeper wants to know which lamp is lit at step 2026. She is not going to wait 2026 flashes. Neither am I.</p>
+<p><span class="who">Mateo:</span> Twelve flashes and the beam is home. So only 2026 mod 12 matters. That's 10.</p>
+<p><span class="who">Kevin:</span> Two to the tenth is 1024… lamp 10.</p>
+<p><span class="who">Diego:</span> Fine, but would it be twelve with any number of lamps? Or any multiplier?</p>
+<p><span class="who">El Gran Pesado</span> <span class="stage">(pointing at the ships in the bay)</span>: The keeper uses the lamp to test passing ships. A ship with a prime number on its sail always passes. Some ships that are not prime pass too. They lie. Find out how they do it, and how to catch them.</p>
+</div>
+</div>
+
+<section class="forge" aria-labelledby="lh-h">
+<h3 id="lh-h" style="margin:0 0 4px">The lighthouse lamp</h3>
+<p class="small" style="margin:0">A ring of <i class="v">m</i> lamps. The beam starts at lamp 1 and multiplies by <i class="v">a</i> at each flash, landing on the <i class="v">m</i>-clock. Does it come home to 1? After how many flashes?</p>
+<div class="ctrl" style="margin-top:8px">
+<div><label for="la">Multiplier (a)</label><input id="la" type="number" min="-99" max="999" value="2"></div>
+<div><label for="lm">Lamps (m)</label><input id="lm" type="number" min="2" max="40" value="13"></div>
+</div>
+<div class="ctrl">
+<button class="primary" id="lflash">Flash once</button>
+<button id="lall">Flash until it repeats</button>
+<button id="lreset">Reset</button>
+</div>
+<svg class="dial" id="ring" viewBox="0 0 400 400" role="img" aria-label="Ring of lamps"></svg>
+<div class="legend2"><span><i class="here"></i>lit now</span><span><i class="seen"></i>lit before (bold number)</span><span><i></i>never lit so far</span></div>
+<div class="status st2" id="lstat" aria-live="polite" style="margin-top:10px"></div>
+</section>
+</div></header>
+
+<section class="band"><div class="wrap"><details class="box sched"><summary>Two schedules: quarter (3 sessions) or semester (5 sessions)</summary>
+<p class="small" style="margin:8px 0 0">Sections marked <span class="path core">Core</span> are taught on both schedules. <span class="path ext">Semester</span> sections are taught in class on the semester schedule and are reading on the quarter schedule. <span class="path opt">Optional</span> code quests can replace Navigator problems on either schedule. On the quarter schedule, Lab notes, Paradox notes, Studio corners, strategy questions and Navigator or Cartographer problems are extensions students choose.</p>
+<div class="two"><div><h3 style="margin:0">Quarter (10 weeks)</h3><ol><li>The lighthouse lamp, Explore 1–4, prophecies, orders (8.1, 8.2), Fermat's little theorem (8.3, 8.4)</li><li>The "what if" lab: is the clock prime? (20 min), Euler's φ and theorem (8.6, 8.7), fast powers (8.8)</li><li>Arena: the Liar's Lighthouse (20 min), culture (10 min), logbook</li></ol></div>
+<div><h3 style="margin:0">Semester (15–16 weeks)</h3><ol><li>Lamp, Explore and prophecies, orders (8.1, 8.2)</li><li>Fermat (8.3, 8.4), square roots of −1 (8.5), worked examples</li><li>The two "what if" labs, Euler (8.6, 8.7), fast powers</li><li>Arena, catching liars: Carmichael numbers and the square-root test (8.9, 8.10)</li><li>Two more proofs of Fermat (necklaces and the binomial theorem), culture discussion</li></ol></div></div>
+<p class="small" style="margin:10px 0 0">Each session is 50 minutes. <a href="index.html#instructors">Both full schedules</a></p>
+</details></div></section>
+
+<section class="band" id="explore"><div class="wrap two">
+<div>
+<h2>Explore: when does the lamp come home? <span class="path core">Core</span></h2>
+<ol>
+<li>On the 13-ring, try every multiplier from 2 to 12. How many flashes until the beam is home at 1? Make a list. Which numbers appear, and what do they have in common with 12?</li>
+<li>Do the same on the 7-ring and the 11-ring. Make a conjecture about the number of flashes on a ring with a prime number <i class="v">p</i> of lamps.</li>
+<li>Now try the 15-ring with multiplier 2, then 3, then 4. What goes wrong with multiplier 3? Which multipliers come home at all? (Chapter 6 knows.)</li>
+<li>On the 15-ring, every multiplier that comes home does so within 1, 2 or 4 flashes. Why not 14 = 15 − 1? Count how many lamps can ever be lit by some multiplier.</li>
+<li>The keeper's question: compute 2<sup>2026</sup> on the 13-ring without 2026 flashes. Then compute 3<sup>100</sup> on the 7-ring.</li>
+</ol>
+</div>
+<aside class="box tool">
+<h3>Proof toolkit: multiply everything at once</h3>
+<p>To learn something about <i class="v">a</i>, multiply a whole list of numbers by <i class="v">a</i>, and compare the product of the new list with the product of the old one.</p>
+<p style="margin:0"><b>Example.</b> On the 7-clock, multiply 1, 2, 3, 4, 5, 6 by 3: you get 3, 6, 2, 5, 1, 4, the same marks in a new order. So 3⁶ · (1 · 2 · 3 · 4 · 5 · 6) ≡ 1 · 2 · 3 · 4 · 5 · 6, and cancelling 720 (allowed: it shares no factor with 7) gives 3⁶ ≡ 1. That is the whole proof of Fermat's little theorem, in one example.</p>
+</aside>
+</div></section>
+
+<section class="band alt" id="prophecies"><div class="wrap">
+<h2>Prophecies to seal <span class="path core">Core</span></h2>
+<p>Pick a confidence for each card before you read on. Your choices stay in this browser only. Each card names the section that settles it.</p>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" id="theory"><div class="wrap two">
+<div>
+<h2>The lamp comes home: orders and Fermat <span class="path core">Core</span></h2>
+<div class="box thm"><h3>Lemma 8.1 (every lamp comes home)</h3>
+<p style="margin:0">If gcd(<i class="v">a</i>, <i class="v">m</i>) = 1, there is a <i class="v">k</i> ≥ 1 with <i class="v">a</i><sup><i class="v">k</i></sup> ≡ 1 (mod <i class="v">m</i>).</p></div>
+<div class="pf"><p><b>Proof.</b> The powers <i class="v">a</i>, <i class="v">a</i>², …, <i class="v">a</i><sup><i class="v">m</i>+1</sup> are <i class="v">m</i> + 1 numbers on a clock of <i class="v">m</i> marks, so two land on the same mark (pigeonhole): <i class="v">a</i><sup><i class="v">i</i></sup> ≡ <i class="v">a</i><sup><i class="v">j</i></sup> with <i class="v">i</i> &lt; <i class="v">j</i>. Since <i class="v">a</i> has an inverse (Theorem 6.5), cancel <i class="v">a</i><sup><i class="v">i</i></sup> (Corollary 6.6): <i class="v">a</i><sup><i class="v">j</i>−<i class="v">i</i></sup> ≡ 1.</p></div>
+<p>The smallest such <i class="v">k</i> is the <b>order</b> of <i class="v">a</i> modulo <i class="v">m</i>, written ord<sub><i class="v">m</i></sub>(<i class="v">a</i>): the number of flashes before the lamp is home. If gcd(<i class="v">a</i>, <i class="v">m</i>) &gt; 1, no power of <i class="v">a</i> is ≡ 1 (it would be an inverse), and the lamp never comes home.</p>
+<div class="box thm"><h3>Theorem 8.2 (home exactly at multiples of the order)</h3>
+<p style="margin:0">Let <i class="v">d</i> = ord<sub><i class="v">m</i></sub>(<i class="v">a</i>). Then <i class="v">a</i><sup><i class="v">k</i></sup> ≡ 1 (mod <i class="v">m</i>) if and only if <i class="v">d</i> | <i class="v">k</i>. More generally, <i class="v">a</i><sup><i class="v">k</i></sup> ≡ <i class="v">a</i><sup><i class="v">l</i></sup> exactly when <i class="v">k</i> ≡ <i class="v">l</i> (mod <i class="v">d</i>).</p></div>
+<div class="pf"><p><b>Proof.</b> If <i class="v">k</i> = <i class="v">dq</i>, then <i class="v">a</i><sup><i class="v">k</i></sup> = (<i class="v">a</i><sup><i class="v">d</i></sup>)<sup><i class="v">q</i></sup> ≡ 1<sup><i class="v">q</i></sup> = 1 (Theorem 6.2). Conversely, divide: <i class="v">k</i> = <i class="v">dq</i> + <i class="v">r</i> with 0 ≤ <i class="v">r</i> &lt; <i class="v">d</i> (Theorem 1.1). Then 1 ≡ <i class="v">a</i><sup><i class="v">k</i></sup> = (<i class="v">a</i><sup><i class="v">d</i></sup>)<sup><i class="v">q</i></sup><i class="v">a</i><sup><i class="v">r</i></sup> ≡ <i class="v">a</i><sup><i class="v">r</i></sup>, and <i class="v">r</i> &lt; <i class="v">d</i>, so <i class="v">r</i> = 0 by the choice of <i class="v">d</i> as the smallest. For the second statement, cancel the smaller power.</p></div>
+<div class="box thm"><h3>Theorem 8.3 (Fermat's little theorem)</h3>
+<p style="margin:0">If <i class="v">p</i> is prime and <i class="v">p</i> ∤ <i class="v">a</i>, then <i class="v">a</i><sup><i class="v">p</i>−1</sup> ≡ 1 (mod <i class="v">p</i>). For every integer <i class="v">a</i>, <i class="v">a</i><sup><i class="v">p</i></sup> ≡ <i class="v">a</i> (mod <i class="v">p</i>).</p></div>
+<div class="pf"><p><b>Proof.</b> Multiply each of 1, 2, …, <i class="v">p</i> − 1 by <i class="v">a</i>. None of the products is ≡ 0 (Lemma 5.4), and no two are congruent: if <i class="v">ia</i> ≡ <i class="v">ja</i>, cancel <i class="v">a</i> (Corollary 6.6) to get <i class="v">i</i> ≡ <i class="v">j</i>. So <i class="v">a</i>, 2<i class="v">a</i>, …, (<i class="v">p</i> − 1)<i class="v">a</i> land on the marks 1, 2, …, <i class="v">p</i> − 1 in some order. Multiply each list together:</p>
+<div class="math">a^(p−1) · (p − 1)!  ≡  (p − 1)!   (mod p).</div>
+<p>(<i class="v">p</i> − 1)! is a product of numbers not divisible by <i class="v">p</i>, so it is not divisible by <i class="v">p</i> (Lemma 5.4) and can be cancelled. For the second form, multiply by <i class="v">a</i>; if <i class="v">p</i> | <i class="v">a</i>, both sides are ≡ 0.</p></div>
+<div class="box thm"><h3>Corollary 8.4 (the exponent clock)</h3>
+<p style="margin:0">If <i class="v">p</i> ∤ <i class="v">a</i>, then ord<sub><i class="v">p</i></sub>(<i class="v">a</i>) divides <i class="v">p</i> − 1, and <i class="v">a</i><sup><i class="v">k</i></sup> ≡ <i class="v">a</i><sup><i class="v">r</i></sup> (mod <i class="v">p</i>) whenever <i class="v">k</i> ≡ <i class="v">r</i> (mod <i class="v">p</i> − 1).</p></div>
+<div class="pf"><p><b>Proof.</b> Theorem 8.3 says <i class="v">a</i><sup><i class="v">p</i>−1</sup> ≡ 1; apply Theorem 8.2.</p></div>
+<p>Chapter 6 warned that "exponents live on a different clock". Now we know which one: on a prime clock <i class="v">p</i>, exponents live on the (<i class="v">p</i> − 1)-clock. The keeper's question: 2026 ≡ 10 (mod 12), so 2<sup>2026</sup> ≡ 2<sup>10</sup> = 1024 ≡ 10 (mod 13).</p>
+</div>
+<div>
+<div class="box thm"><h3>Proposition 8.5 (−1 has a square root only in the Book)</h3>
+<p style="margin:0">If <i class="v">p</i> is an odd prime and <i class="v">x</i>² ≡ −1 (mod <i class="v">p</i>) has a solution, then <i class="v">p</i> ≡ 1 (mod 4): <i class="v">p</i> is a weight in the Book of Water.</p></div>
+<div class="pf"><p><b>Proof.</b> <i class="v">x</i>⁴ = (<i class="v">x</i>²)² ≡ 1, so ord(<i class="v">x</i>) divides 4 (Theorem 8.2). It is not 1 or 2, since <i class="v">x</i>² ≡ −1 ≢ 1 (here we use <i class="v">p</i> ≠ 2). So ord(<i class="v">x</i>) = 4, and 4 | <i class="v">p</i> − 1 by Corollary 8.4.</p></div>
+<p>This answers half of Chapter 6's Cartographer problem 3: the primes 3, 7, 11, 19, 23, … have no square root of −1. The other half (every prime in the Book has one) uses Wilson's theorem, and Chapter 10 needs both to open Vault card V7.</p>
+<h3>Try it: the order table</h3>
+<p class="small" style="margin-top:0">The order of every unit on a clock. On a prime clock, every order divides <i class="v">p</i> − 1; a ★ marks the units of the largest possible order, <b>primitive roots</b>, whose lamp lights every nonzero mark.</p>
+<div class="ctrl" style="margin-top:0"><div><label for="om">Clock (m)</label><input id="om" type="number" value="13" min="2" max="200"></div><button class="primary" id="orun">Show orders</button></div>
+<div class="status st2" id="ores" aria-live="polite"></div>
+<div class="box lab"><h3>Lab note: the order of a rotation</h3>
+<p style="margin:0">Benzene, C<sub>6</sub>H<sub>6</sub>, is a flat hexagon of carbons, and turning it by 60° leaves it looking the same. Chemists call that axis C<sub>6</sub>. Turning by 120° (two steps of 60°) brings it home after 3 turns, and by 180° after 2. A turn of <i class="v">k</i> steps on a 6-step clock comes home after 6/gcd(<i class="v">k</i>, 6) turns: the clock wheel of Chapter 6. Orders under adding and orders under multiplying are the same idea, and symmetry groups in chemistry are built on it.</p></div>
+</div>
+</div></section>
+
+<section class="band alt"><div class="wrap"><h2>Worked examples and check yourself</h2><div class="exgrid">
+<div class="ex"><h3>Example 8.1: shrink the exponent</h3><p><b>Question.</b> Find 3<sup>100</sup> mod 7.</p><p><b>Solution.</b> 7 is prime and 7 ∤ 3, so exponents live on the 6-clock (Corollary 8.4). 100 = 16 · 6 + 4, so 3<sup>100</sup> ≡ 3⁴ = 81 = 11 · 7 + 4. <b>Answer: 4.</b></p></div>
+<div class="ex"><h3>Example 8.2: find an order fast</h3><p><b>Question.</b> Find ord<sub>11</sub>(2).</p><p><b>Solution.</b> The order divides 10, so it is 1, 2, 5 or 10. 2² = 4 and 2⁵ = 32 ≡ 10 ≢ 1. Only 10 is left. <b>ord<sub>11</sub>(2) = 10</b>, so 2 is a primitive root mod 11. Only the divisors of <i class="v">p</i> − 1 needed checking.</p></div>
+<div class="ex"><h3>Example 8.3: a liar</h3><p><b>Question.</b> Is 341 prime? It passes 2<sup>340</sup> ≡ 1 (mod 341).</p><p><b>Solution.</b> 341 = 11 · 31. Since 2¹⁰ = 1024 = 3 · 341 + 1, 2¹⁰ ≡ 1 and so 2<sup>340</sup> = (2¹⁰)<sup>34</sup> ≡ 1. Fermat's test with base 2 is fooled. Base 3 is not: 3<sup>340</sup> ≡ 56 (mod 341), which proves 341 is composite without finding a factor.</p></div>
+</div>
+<div class="box cy"><h3>Check yourself</h3><p class="small" style="margin:0 0 4px">Type an answer and press Check. A hint appears if it is not right yet.</p>
+<div class="cyq" data-kind="num" data-a="10" data-hint="The exponent lives on the 12-clock: 2026 = 168 · 12 + 10." data-show="10, since 2^2026 ≡ 2^10 = 1024 ≡ 10 (mod 13)"><label for="cy81">2<sup>2026</sup> mod 13 = ?</label><div class="row2"><input id="cy81" autocomplete="off"><button class="ck">Check</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="cyq" data-kind="num" data-a="3" data-hint="The order divides 12. Try 3³." data-show="3, since 3³ = 27 = 2 · 13 + 1"><label for="cy82">ord<sub>13</sub>(3) = ?</label><div class="row2"><input id="cy82" autocomplete="off"><button class="ck">Check</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="cyq" data-kind="num" data-a="12" data-hint="36 = 2² · 3². Use Theorem 8.6." data-show="12 = (4 − 2)(9 − 3)"><label for="cy83">φ(36) = ?</label><div class="row2"><input id="cy83" autocomplete="off"><button class="ck">Check</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="cyq" data-kind="num" data-a="9" data-hint="φ(10) = 4, so exponents of 7 live on the 4-clock." data-show="9: 7^2026 ≡ 7^2 = 49 (mod 10)"><label for="cy84">What is the last digit of 7<sup>2026</sup>?</label><div class="row2"><input id="cy84" autocomplete="off"><button class="ck">Check</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="cyq" data-kind="num" data-a="8" data-hint="100 in base 2 is 1100100: count squarings and extra multiplications." data-show="8: six squarings and two multiplications"><label for="cy85">How many multiplications does square-and-multiply need for <i class="v">a</i><sup>100</sup>?</label><div class="row2"><input id="cy85" autocomplete="off"><button class="ck">Check</button></div><div class="fb" aria-live="polite"></div></div>
+</div></div></section>
+
+<section class="band" id="whatif"><div class="wrap two">
+<div class="whatif" aria-labelledby="wi-h">
+<span class="wk">What if? · change one condition</span>
+<h2 id="wi-h" style="margin-top:0">What if the clock is not prime? <span class="path core">Core</span></h2>
+<p class="small" style="margin:0">Fermat's theorem needs a prime clock. Drop that one condition and see what survives. Your answers stay in this browser only.</p>
+<ol class="wsteps">
+<li><h4>Before the change</h4><p style="margin:0">On the 7-clock, every <i class="v">a</i> from 1 to 6 has <i class="v">a</i>⁶ ≡ 1. All six pass.</p></li>
+<li><h4>Change one condition: the 15-clock</h4>
+<p style="margin:0 0 6px">Only 8 marks on the 15-clock have inverses: 1, 2, 4, 7, 8, 11, 13, 14 (the <b>units</b>). How many of these 8 have <i class="v">a</i><sup>14</sup> ≡ 1 (mod 15)? Conjecture before you look.</p>
+<div class="ctrl" style="margin:0"><div><label for="wq1">My conjecture (0 to 8)</label><input id="wq1" type="number" min="0" max="8"></div><button class="primary" id="wlock">Lock it in</button></div>
+<div class="nout" id="wout1" aria-live="polite" hidden></div></li>
+<li hidden id="ws3"><h4>A flood of examples</h4>
+<p style="margin:0 0 6px">Each row is a different clock that is not prime. "Units" counts the marks with an inverse.</p>
+<div class="ctrl" style="margin:0"><button id="wmore">Show 8 more clocks</button><button id="w561">Try the clock 561</button></div>
+<div class="scroll"><table class="tbl" id="wtab"></table></div></li>
+<li hidden id="ws4"><h4>Revise: which exponent works?</h4>
+<p style="margin:0">Fermat's exponent was <i class="v">p</i> − 1. On a clock <i class="v">m</i> that is not prime, which exponent <i class="v">e</i> makes <i class="v">a</i><sup><i class="v">e</i></sup> ≡ 1 for <b>every</b> unit <i class="v">a</i>, on every row?</p>
+<div class="wchoice" role="radiogroup" aria-label="Exponent rule">
+<label><input type="radio" name="wrule" value="a"> <span><i class="v">e</i> = <i class="v">m</i> − 1, as for primes</span></label>
+<label><input type="radio" name="wrule" value="b"> <span><i class="v">e</i> = the number of units, φ(<i class="v">m</i>)</span></label>
+<label><input type="radio" name="wrule" value="c"> <span><i class="v">e</i> = <i class="v">m</i></span></label>
+<label><input type="radio" name="wrule" value="d"> <span><i class="v">e</i> = (<i class="v">m</i> − 1)/2, rounded down</span></label>
+</div>
+<button class="primary" id="wcheck">Test my exponent on the table</button>
+<div class="nout" id="wout4" aria-live="polite" hidden></div></li>
+<li hidden id="ws5"><h4>Why</h4>
+<p style="margin:0">Fermat's proof multiplied the list 1, 2, …, <i class="v">p</i> − 1 by <i class="v">a</i>. On a clock that is not prime, that list contains numbers without inverses, and the proof breaks. Repair it by using only the units: multiplying the φ(<i class="v">m</i>) units by a unit <i class="v">a</i> shuffles them, so <i class="v">a</i><sup>φ(<i class="v">m</i>)</sup> times their product is their product, and the product can be cancelled. That is Euler's theorem (8.7). The exponent <i class="v">m</i> − 1 usually fails; the rare clocks where it works for every unit, like 561, are the liars of the Arena.</p></li>
+</ol>
+</div>
+<div>
+<div class="box tool"><h3>For instructors</h3><p style="margin:0">This lab follows the book's "what if" pattern: change one condition, conjecture, flood the table, revise, explain. Most crews guess 8 ("Fermat always works") or 0. The 561 button is the explosion inside the explosion: save it for after crews have revised, and ask what such a clock would do to a prime test.</p></div>
+<aside class="box note" aria-labelledby="n-dec"><span class="nk">Paradox note</span><h3 id="n-dec">1/7 knows Fermat's theorem</h3><p>1/7 = 0.142857 142857 … repeats every 6 digits, and 1/13 every 6 as well. 1/17 has a block of 16 digits, and 1/41 only 5.</p>
+<div class="guess" data-for="rv-dec" data-right="a"><span class="q">Is the length of the repeating block of 1/<i class="v">p</i> always a divisor of <i class="v">p</i> − 1 (for primes other than 2 and 5)?</span><button data-g="a" aria-pressed="false">Yes</button><button data-g="b" aria-pressed="false">No, it's random</button></div>
+<div class="reveal" id="rv-dec" hidden><p class="verdict" data-msg="Long division of 1 by p multiplies the remainder by 10 at every step. The digits repeat when the remainder is 1 again, after ord_p(10) steps, and that order divides p − 1 (Corollary 8.4)."></p>
+<div class="ctrl"><div><label for="decp">Try a prime</label><input id="decp" type="number" value="17" min="3" max="9999"></div><button id="decgo">Divide 1 by it</button></div><div class="nout" id="decout" aria-live="polite"></div></div></aside>
+</div>
+</div></section>
+
+<section class="band alt" id="lamplab"><div class="wrap">
+<h2>What if? Change the lamp <span class="path core">Core</span></h2>
+<p>Change one thing about the lighthouse lamp (the clock, the multiplier, or the mark the keeper waits for), predict which steps the logbook lists, then watch it fill. Revise, then see why. In the second mode, read a logbook page and find the lamp that wrote it; several lamps write the same page, and that is the point of Theorem 8.2.</p>
+<div class="wi" id="whatif-lamp"><p class="small">This lab needs JavaScript.</p></div>
+</div></section>
+
+<section class="band" id="euler"><div class="wrap two">
+<div>
+<h2>Euler's theorem: any clock <span class="path core">Core</span></h2>
+<p>For <i class="v">m</i> ≥ 2, <b>Euler's φ function</b> φ(<i class="v">m</i>) counts the units on the <i class="v">m</i>-clock: the marks 1 ≤ <i class="v">a</i> ≤ <i class="v">m</i> with gcd(<i class="v">a</i>, <i class="v">m</i>) = 1 (Theorem 6.5). For a prime, φ(<i class="v">p</i>) = <i class="v">p</i> − 1.</p>
+<div class="box thm"><h3>Theorem 8.6 (counting units)</h3>
+<p style="margin:0">(a) φ(<i class="v">p</i><sup><i class="v">e</i></sup>) = <i class="v">p</i><sup><i class="v">e</i></sup> − <i class="v">p</i><sup><i class="v">e</i>−1</sup> for a prime <i class="v">p</i>. (b) If gcd(<i class="v">m</i>, <i class="v">n</i>) = 1, then φ(<i class="v">mn</i>) = φ(<i class="v">m</i>)φ(<i class="v">n</i>). So for <i class="v">m</i> = <i class="v">p</i><sub>1</sub><sup><i class="v">e</i><sub>1</sub></sup>⋯<i class="v">p</i><sub>r</sub><sup><i class="v">e</i><sub>r</sub></sup>, φ(<i class="v">m</i>) = <i class="v">m</i>(1 − 1/<i class="v">p</i><sub>1</sub>)⋯(1 − 1/<i class="v">p</i><sub>r</sub>).</p></div>
+<div class="pf"><p><b>Proof.</b> (a) The only prime that can divide both <i class="v">a</i> and <i class="v">p</i><sup><i class="v">e</i></sup> is <i class="v">p</i>, so the non-units among 1, …, <i class="v">p</i><sup><i class="v">e</i></sup> are the multiples of <i class="v">p</i>: there are <i class="v">p</i><sup><i class="v">e</i>−1</sup> of them.</p>
+<p>(b) Split the clock (Chapter 7): each mark <i class="v">x</i> of the <i class="v">mn</i>-clock is exactly one pair (<i class="v">x</i> mod <i class="v">m</i>, <i class="v">x</i> mod <i class="v">n</i>). A prime divides <i class="v">mn</i> exactly when it divides <i class="v">m</i> or <i class="v">n</i> (Lemma 5.4), so gcd(<i class="v">x</i>, <i class="v">mn</i>) = 1 exactly when gcd(<i class="v">x</i>, <i class="v">m</i>) = 1 and gcd(<i class="v">x</i>, <i class="v">n</i>) = 1; and gcd(<i class="v">x</i>, <i class="v">m</i>) depends only on <i class="v">x</i> mod <i class="v">m</i> (Chapter 6, Navigator problem 4). So the units of the <i class="v">mn</i>-clock are the pairs (unit, unit): φ(<i class="v">m</i>)φ(<i class="v">n</i>) of them.</p></div>
+<div class="box thm"><h3>Theorem 8.7 (Euler's theorem)</h3>
+<p style="margin:0">If gcd(<i class="v">a</i>, <i class="v">m</i>) = 1, then <i class="v">a</i><sup>φ(<i class="v">m</i>)</sup> ≡ 1 (mod <i class="v">m</i>). In particular ord<sub><i class="v">m</i></sub>(<i class="v">a</i>) divides φ(<i class="v">m</i>).</p></div>
+<div class="pf"><p><b>Proof.</b> Let <i class="v">u</i><sub>1</sub>, …, <i class="v">u</i><sub>φ</sub> be the units. Each <i class="v">au</i><sub>i</sub> is a unit (its inverse is <i class="v">u</i><sub>i</sub><sup>−1</sup><i class="v">a</i><sup>−1</sup>), and they are all different (cancel <i class="v">a</i>). So <i class="v">au</i><sub>1</sub>, …, <i class="v">au</i><sub>φ</sub> is the list of units in a new order, and multiplying everything gives <i class="v">a</i><sup>φ</sup> <i class="v">U</i> ≡ <i class="v">U</i>, where <i class="v">U</i> = <i class="v">u</i><sub>1</sub>⋯<i class="v">u</i><sub>φ</sub> is a unit. Cancel <i class="v">U</i>. The last statement is Theorem 8.2.</p></div>
+<p>When <i class="v">m</i> = <i class="v">p</i> is prime this is Fermat's theorem. Prophecy 8.3 is <b>broken</b> (2<sup>14</sup> ≡ 4 mod 15), and Euler's φ(<i class="v">m</i>) is its repair.</p>
+</div>
+<div>
+<h3>Try it: count the units</h3>
+<div class="ctrl" style="margin-top:0"><div><label for="pm">m</label><input id="pm" type="number" value="36" min="2" max="10000000"></div><button class="primary" id="prun">Compute φ(m)</button></div>
+<div class="status st2" id="pres" aria-live="polite"></div>
+<div class="box tool"><h3>Proof toolkit: two proofs, one idea</h3><p style="margin:0">Fermat's proof and Euler's proof are the same proof with a different list. When a proof breaks after you change a condition, ask which line used it, and whether a smaller list, a different exponent, or a weaker conclusion survives. That is how the "what if" labs end: not with "false", but with the right theorem.</p></div>
+<div class="box tool"><h3>Studio corner</h3><p style="margin:0">Paint a whole clock's powers at once in the <a href="studio.html#power">power tables</a>: on a prime clock the last column is all one colour (Fermat). Scramble a picture by multiplying pixel positions in the <a href="studio.html#scramble">Pixel Room</a>: it unscrambles itself after exactly the order of the multiplier. The <a href="poets.html#sestina">sestina machine</a> asks which numbers of words a spiral shuffle cycles through completely; the answer is an order.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="fast"><div class="wrap two">
+<div>
+<h2>Fast powers: square and multiply <span class="path core">Core</span></h2>
+<p>Corollary 8.4 shrinks exponents when the clock is prime and we know it. But secure websites compute <i class="v">a</i><sup><i class="v">k</i></sup> mod <i class="v">m</i> with numbers of hundreds of digits, where <i class="v">k</i> cannot be shrunk. Multiplying by <i class="v">a</i> one step at a time would take longer than the age of the universe. Squaring is the shortcut: <i class="v">a</i>, <i class="v">a</i>², <i class="v">a</i>⁴, <i class="v">a</i>⁸, … each from the last by one multiplication, landing on the clock every time.</p>
+<div class="box thm"><h3>Proposition 8.8 (square and multiply)</h3>
+<p style="margin:0">If 2<sup><i class="v">L</i></sup> ≤ <i class="v">k</i> &lt; 2<sup><i class="v">L</i>+1</sup>, then <i class="v">a</i><sup><i class="v">k</i></sup> mod <i class="v">m</i> can be computed with at most 2<i class="v">L</i> multiplications of numbers less than <i class="v">m</i>, each followed by landing on the <i class="v">m</i>-clock.</p></div>
+<div class="pf"><p><b>Proof.</b> Write <i class="v">k</i> in base 2: <i class="v">k</i> = 2<sup><i class="v">i</i><sub>1</sub></sup> + ⋯ + 2<sup><i class="v">i</i><sub>s</sub></sup> with <i class="v">i</i><sub>1</sub> = <i class="v">L</i> &gt; ⋯ &gt; <i class="v">i</i><sub>s</sub>, so <i class="v">s</i> ≤ <i class="v">L</i> + 1. Computing <i class="v">a</i><sup>2</sup>, <i class="v">a</i><sup>4</sup>, …, <i class="v">a</i><sup>2<sup><i class="v">L</i></sup></sup> takes <i class="v">L</i> squarings, and <i class="v">a</i><sup><i class="v">k</i></sup> is the product of the <i class="v">s</i> chosen ones: <i class="v">s</i> − 1 ≤ <i class="v">L</i> more multiplications. By Theorem 6.2, landing on the clock after each multiplication does not change the result.</p></div>
+<p>For <i class="v">k</i> with 300 digits, <i class="v">L</i> is about 1,000: about 2,000 multiplications instead of 10<sup>300</sup>. This is what makes Chapter 9 possible.</p>
+</div>
+<div>
+<h3>Try it: the squaring ladder</h3>
+<p class="small" style="margin-top:0">Numbers up to 60 digits. Rows with a 1 in the binary digit are used in the product.</p>
+<div class="ctrl" style="margin-top:0">
+<div><label for="fa">a</label><input id="fa" class="code" type="text" inputmode="numeric" value="7" style="width:7em" autocomplete="off" spellcheck="false"></div>
+<div><label for="fk">k</label><input id="fk" class="code" type="text" inputmode="numeric" value="2026" style="width:9em" autocomplete="off" spellcheck="false"></div>
+<div><label for="fm">m</label><input id="fm" class="code" type="text" inputmode="numeric" value="1000" style="width:9em" autocomplete="off" spellcheck="false"></div>
+<button class="primary" id="frun">Climb</button>
+</div>
+<div class="scroll"><table class="ladder" id="flad"></table></div>
+<div class="status st2" id="fres" aria-live="polite"></div>
+</div>
+</div></section>
+
+<section class="band" id="arena"><div class="wrap game">
+<div>
+<h2>Arena: the Liar's Lighthouse <span class="path core">Core</span></h2>
+<p>A ship sails in with a number <i class="v">n</i> on its sail. The keeper's test: pick a base <i class="v">a</i> and compute <i class="v">a</i><sup><i class="v">n</i>−1</sup> mod <i class="v">n</i>. If <i class="v">n</i> is prime, the answer is 1 (Fermat). If the answer is not 1, <i class="v">a</i> is a <b>witness</b>: <i class="v">n</i> is certainly composite. The whole room plays together, against El Gran Pesado:</p>
+<ul class="log2">
+<li>Every base you test gives El Gran Pesado 1 point.</li>
+<li>Declare <b>prime</b>: right, the room scores 3; wrong (a liar fooled you), El Gran Pesado scores 5.</li>
+<li>Declare <b>composite</b>: with a witness or a factor already on the board, the room scores 3. Without one, right or wrong, the room scores only 1 if right, and El Gran Pesado 3 if wrong.</li>
+</ul>
+<p>A base <i class="v">a</i> with <i class="v">a</i><sup><i class="v">n</i>−1</sup> ≡ 1 for a composite <i class="v">n</i> is a <b>liar</b>. Some ships have many liars. One kind of ship is all liars.</p>
+<div class="ctrl" style="margin-top:6px">
+<div><label for="aship">Ship</label><select id="aship"></select></div>
+<button id="anew">Reset this ship</button>
+<button id="ahint">Ask Lucía</button>
+</div>
+<label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:8px"><input type="checkbox" id="asq"> Use the square-root check too (side quest below)</label>
+<div class="box tool" style="margin-top:18px">
+<h3>Strategy questions (Cartographer)</h3>
+<p style="margin:0">For the ship 341, what fraction of the bases from 1 to 340 are liars? For 561? Prove that for a composite <i class="v">n</i> that is not a Carmichael number, at least half of the bases coprime to <i class="v">n</i> are witnesses. (If <i class="v">w</i> is a witness and <i class="v">b</i><sub>1</sub>, …, <i class="v">b</i><sub>t</sub> are liars, what are <i class="v">wb</i><sub>1</sub>, …, <i class="v">wb</i><sub>t</sub>?)</p>
+</div>
+</div>
+<div>
+<div class="score" aria-live="polite"><span>Room <b id="aroom">0</b></span><span>El Gran Pesado <b id="aegp">0</b></span></div>
+<div class="lock" id="asail" aria-live="polite"></div>
+<div class="ctrl" style="margin-top:0">
+<div><label for="abase">Base a</label><input id="abase" type="number" value="2" min="2" max="99999"></div>
+<button class="primary" id="atest">Test base a</button>
+</div>
+<div class="ctrl" style="margin-top:0">
+<button class="n" id="aprime">Declare prime</button>
+<button class="o" id="acomp">Declare composite</button>
+</div>
+<div class="status st2" id="astat" aria-live="polite"></div>
+<ol class="log" id="alog" aria-label="Tests on this ship"></ol>
+</div>
+</div></section>
+
+<section class="band alt" id="liars"><div class="wrap two">
+<div>
+<h2>Side quest: catching liars <span class="path ext">Semester</span></h2>
+<p>A composite <i class="v">n</i> with 2<sup><i class="v">n</i>−1</sup> ≡ 1 (mod <i class="v">n</i>) is a <b>pseudoprime</b> to base 2; the smallest is 341 = 11 · 31, so Prophecy 8.2 is <b>broken</b>. A composite <i class="v">n</i> with <i class="v">a</i><sup><i class="v">n</i>−1</sup> ≡ 1 for <i class="v">every</i> <i class="v">a</i> coprime to <i class="v">n</i> is a <b>Carmichael number</b>; the smallest is 561 = 3 · 11 · 17, so Prophecy 8.4 is <b>broken</b> too.</p>
+<div class="box thm"><h3>Proposition 8.9 (how 561 lies)</h3>
+<p style="margin:0">Let <i class="v">n</i> = <i class="v">p</i><sub>1</sub><i class="v">p</i><sub>2</sub>⋯<i class="v">p</i><sub>r</sub> be a product of different primes, with <i class="v">p</i><sub>i</sub> − 1 | <i class="v">n</i> − 1 for every <i class="v">i</i>. Then <i class="v">a</i><sup><i class="v">n</i>−1</sup> ≡ 1 (mod <i class="v">n</i>) for every <i class="v">a</i> coprime to <i class="v">n</i>.</p></div>
+<div class="pf"><p><b>Proof.</b> Fix <i class="v">i</i>. Since <i class="v">p</i><sub>i</sub> ∤ <i class="v">a</i>, Fermat gives <i class="v">a</i><sup><i class="v">p</i><sub>i</sub>−1</sup> ≡ 1 (mod <i class="v">p</i><sub>i</sub>), and since <i class="v">p</i><sub>i</sub> − 1 | <i class="v">n</i> − 1, also <i class="v">a</i><sup><i class="v">n</i>−1</sup> ≡ 1 (mod <i class="v">p</i><sub>i</sub>) (Theorem 8.2). So every <i class="v">p</i><sub>i</sub> divides <i class="v">a</i><sup><i class="v">n</i>−1</sup> − 1, and the <i class="v">p</i><sub>i</sub> are pairwise coprime, so their product does (Lemma 7.1, used <i class="v">r</i> − 1 times).</p></div>
+<p>For 561: 2, 10 and 16 all divide 560. (Korselt proved in 1899 that the converse holds too: these are exactly the Carmichael numbers.)</p>
+<div class="box thm"><h3>Proposition 8.10 (the square-root check)</h3>
+<p style="margin:0">Let <i class="v">p</i> be an odd prime, <i class="v">p</i> − 1 = 2<sup><i class="v">s</i></sup><i class="v">d</i> with <i class="v">d</i> odd, and <i class="v">p</i> ∤ <i class="v">a</i>. In the list <i class="v">a</i><sup><i class="v">d</i></sup>, <i class="v">a</i><sup>2<i class="v">d</i></sup>, <i class="v">a</i><sup>4<i class="v">d</i></sup>, …, <i class="v">a</i><sup>2<sup><i class="v">s</i></sup><i class="v">d</i></sup> (each the square of the one before) mod <i class="v">p</i>, either the first entry is 1, or a −1 appears somewhere before the first 1.</p></div>
+<div class="pf"><p><b>Proof.</b> The last entry is <i class="v">a</i><sup><i class="v">p</i>−1</sup> ≡ 1 (Fermat). If the first entry is not 1, look at the first 1 in the list: the entry just before it is a square root of 1 that is not 1. On a prime clock the only square roots of 1 are ±1 (Chapter 6, Navigator problem 3), so that entry is −1.</p></div>
+<p><b>Catching 561.</b> 560 = 16 · 35. With <i class="v">a</i> = 2 the list is 2<sup>35</sup> ≡ 263, then 166, then 67, then 1. The entry before the first 1 is 67, not ±1: a strange square root of 1 (Corollary 7.7), so 561 is composite. Better still, gcd(67 − 1, 561) = 33 and gcd(67 + 1, 561) = 17 are factors. Repeating this check with several random bases is the <b>Miller–Rabin test</b>, used to find the primes in internet keys; for a composite <i class="v">n</i>, at least three quarters of the bases catch it (proved in more advanced courses).</p>
+</div>
+<div>
+<div class="box tool"><h3>Field Station</h3><p style="margin:0">Random numbers from a lamp (the generator behind this book's own map), eight perfect shuffles that put a deck back in order, and how a computer finds a 300-digit prime for a key. <a class="btn" href="field.html#ch8">Open the Field Station</a></p></div>
+<div class="box thm"><h3>The lamp in the Book</h3>
+<ul class="log2" style="margin:0;padding-left:20px">
+<li>Every Book of Water weight <i class="v">W</i> ≡ 1 (mod 4) has every power <i class="v">W</i><sup><i class="v">k</i></sup> ≡ 1 too: on the 4-clock, the Book is a lamp that never leaves home. That is Vault card V1 for powers.</li>
+<li>Proposition 8.5 says a prime clock has a square root of −1 only if the prime is in the Book. Chapter 10 proves the converse and uses it to open Vault card V7.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band" id="proofs"><div class="wrap two">
+<div>
+<h2>Side quest: two more proofs of Fermat <span class="path ext">Semester</span></h2>
+<h3>Proof by necklaces</h3>
+<p>Make necklaces of <i class="v">p</i> beads (<i class="v">p</i> prime) using <i class="v">a</i> colours. There are <i class="v">a</i><sup><i class="v">p</i></sup> ways to colour the beads in a row. Of these, <i class="v">a</i> are a single colour. Take any other row and turn it into a necklace: its <i class="v">p</i> rotations are all different rows (if turning by <i class="v">k</i> steps, with 0 &lt; <i class="v">k</i> &lt; <i class="v">p</i>, gave the same row, then since gcd(<i class="v">k</i>, <i class="v">p</i>) = 1 the hops by <i class="v">k</i> visit every bead, and all beads would share one colour). So the non-constant rows fall into groups of exactly <i class="v">p</i>, and <i class="v">p</i> | <i class="v">a</i><sup><i class="v">p</i></sup> − <i class="v">a</i>.</p>
+<h3>Proof by the binomial theorem</h3>
+<p>For 0 &lt; <i class="v">k</i> &lt; <i class="v">p</i>, the binomial coefficient C(<i class="v">p</i>, <i class="v">k</i>) = <i class="v">p</i>!/(<i class="v">k</i>!(<i class="v">p</i> − <i class="v">k</i>)!) is divisible by <i class="v">p</i>: the <i class="v">p</i> on top is not cancelled by anything below. So (<i class="v">a</i> + 1)<sup><i class="v">p</i></sup> ≡ <i class="v">a</i><sup><i class="v">p</i></sup> + 1 (mod <i class="v">p</i>), and by induction on <i class="v">a</i>, if <i class="v">a</i><sup><i class="v">p</i></sup> ≡ <i class="v">a</i> then (<i class="v">a</i> + 1)<sup><i class="v">p</i></sup> ≡ <i class="v">a</i> + 1.</p>
+</div>
+<div>
+<div class="box tool"><h3>Studio corner: make the necklaces</h3><p style="margin:0">Build bracelets bead by bead in the <a href="workshop.html#beads">Workshop</a>. With 5 spots and 2 colours, find the 2⁵ − 2 = 30 non-constant rows and sort them into 6 bracelets of 5 rotations each. Then try 6 spots: why does the count stop being a multiple of 6?</p></div>
+<div class="box tool"><h3>Proof toolkit: three routes to one theorem</h3><p style="margin:0">Counting (necklaces), algebra (binomial coefficients) and rearranging (multiply the whole list) all prove Fermat's theorem. Each proof generalizes differently: the rearrangement proof gives Euler's theorem, the necklace proof counts patterns with symmetry, and the binomial proof leads to the "freshman's dream" (<i class="v">a</i> + <i class="v">b</i>)<sup><i class="v">p</i></sup> ≡ <i class="v">a</i><sup><i class="v">p</i></sup> + <i class="v">b</i><sup><i class="v">p</i></sup>, which is true on a prime clock.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="culture"><div class="wrap two">
+<div>
+<h2>Culture: who tested the lamp <span class="path core">Core</span></h2>
+<p><b>Toulouse, 1640.</b> Pierre de Fermat, a lawyer and judge who did mathematics in his spare time, stated the theorem in a letter to Bernard Frénicle de Bessy dated 18 October 1640, adding that he would send the proof "if I did not fear it being too long". He never published one.</p>
+<p><b>Hanover and St Petersburg, 1680s to 1763.</b> Gottfried Leibniz wrote a proof in unpublished notes around 1683. Leonhard Euler published the first proof in 1736, and in 1763 the general theorem with the function now written φ.</p>
+<p><b>1819 to 1910: the liars.</b> A story says that mathematicians in ancient China knew a prime test based on 2<sup><i class="v">n</i></sup>; historians have traced the story to a 19th-century misunderstanding. The test itself fails: Pierre Sarrus found the liar 341 in 1819. In 1885 the Czech priest and mathematician Václav Šimerka listed the first seven numbers that fool every base: 561, 1105, 1729, 2465, 2821, 6601 and 8911. His work was overlooked, and they are named after Robert Carmichael, who found 561 in 1910. Alford, Granville and Pomerance proved in 1994 that there are infinitely many.</p>
+<p><b>Kanpur, 2002.</b> Manindra Agrawal and his undergraduate students Neeraj Kayal and Nitin Saxena, at the Indian Institute of Technology Kanpur, found the first test that decides primality, with no liars and no luck, in a number of steps that grows only like a power of the number of digits. Their paper was called "PRIMES is in P".</p>
+</div>
+<aside class="box thm">
+<h3>Discuss with your crew</h3>
+<p>Your browser trusts a prime found by the Miller–Rabin test, which can in principle be fooled, rather than the AKS test, which cannot but is slower. A test that is wrong once in a billion billion times: is that a proof? When is "almost certainly" good enough, and who decides?</p>
+<p style="margin:0">Šimerka found the Carmichael numbers 25 years before Carmichael, in a Czech journal few people read. Two undergraduates helped settle a question that had been open for centuries. What makes work visible, and what can you do so that good work by people around you is seen?</p>
+</aside>
+</div></section>
+
+<section class="band" id="problems"><div class="wrap">
+<h2>Problems <span class="path core">Core</span></h2>
+<p>Deckhand problems are for everyone. Navigator and Cartographer problems are where you stretch.</p>
+<div class="tiers">
+<div class="tier"><h3>Deckhand</h3><ol>
+<li>Find ord<sub>13</sub>(2), ord<sub>13</sub>(3) and ord<sub>13</sub>(12).
+<details><summary>Answer</summary>12, 3 and 2. (3³ = 27 ≡ 1, and 12 ≡ −1.)</details></li>
+<li>Find 2<sup>2026</sup> mod 13 and 7<sup>222</sup> mod 11 using Fermat's little theorem.
+<details><summary>Answer</summary>2026 ≡ 10 (mod 12): 2¹⁰ ≡ 10. 222 ≡ 2 (mod 10): 7² = 49 ≡ 5.</details></li>
+<li>Compute φ(100), φ(561) and φ(1000).
+<details><summary>Answer</summary>φ(100) = 100 · (1/2)(4/5) = 40. φ(561) = 2 · 10 · 16 = 320. φ(1000) = 400.</details></li>
+<li>Find the last two digits of 3<sup>2026</sup>.
+<details><summary>Answer</summary>φ(100) = 40 and 2026 ≡ 26 (mod 40), so 3²⁰²⁶ ≡ 3²⁶ (mod 100). Square and multiply gives 29.</details></li>
+<li>How many multiplications does square-and-multiply use for <i class="v">a</i><sup>100</sup>? For <i class="v">a</i><sup>1023</sup>?
+<details><summary>Answer</summary>100 = 1100100₂: 6 squarings and 2 multiplications, 8 in all. 1023 = 1111111111₂: 9 squarings and 9 multiplications, 18.</details></li>
+<li>How long is the repeating block of 1/41? Of 1/7?
+<details><summary>Answer</summary>ord₄₁(10) = 5 (1/41 = 0.02439 02439 …) and ord₇(10) = 6.</details></li>
+</ol></div>
+<div class="tier"><h3>Navigator</h3><ol>
+<li>Prove: if gcd(<i class="v">a</i>, <i class="v">m</i>) = 1, <i class="v">a</i><sup><i class="v">k</i></sup> ≡ 1 and <i class="v">a</i><sup><i class="v">l</i></sup> ≡ 1, then <i class="v">a</i><sup>gcd(<i class="v">k</i>, <i class="v">l</i>)</sup> ≡ 1.
+<details><summary>Hint</summary>Use Theorem 8.2, or Bézout on the exponents.</details></li>
+<li>Prove that 2730 divides <i class="v">n</i><sup>13</sup> − <i class="v">n</i> for every integer <i class="v">n</i>.
+<details><summary>Hint</summary>2730 = 2 · 3 · 5 · 7 · 13, and p − 1 divides 12 for each of these primes. Then use Corollary 7.4 or Lemma 7.1.</details></li>
+<li>Show that 1105 = 5 · 13 · 17 is a Carmichael number.
+<details><summary>Answer</summary>4, 12 and 16 all divide 1104 = 2⁴ · 3 · 23: Proposition 8.9.</details></li>
+<li>Prove: if <i class="v">q</i> and <i class="v">p</i> are primes and <i class="v">p</i> | 2<sup><i class="v">q</i></sup> − 1, then <i class="v">p</i> ≡ 1 (mod <i class="v">q</i>). Check it on 2<sup>11</sup> − 1 = 2047 = 23 · 89.
+<details><summary>Hint</summary>ord_p(2) divides the prime q and is not 1, so it is q; and it divides p − 1. Indeed 22 and 88 are multiples of 11.</details></li>
+<li>A perfect out-shuffle of 52 cards sends the card in position <i class="v">i</i> (counting from 0) to position 2<i class="v">i</i> mod 51, and keeps the last card in place. Prove that 8 out-shuffles restore the deck. How many does a deck of 54 cards need?
+<details><summary>Answer</summary>ord₅₁(2) = 8, since 2⁸ = 256 = 5 · 51 + 1. For 54 cards, ord₅₃(2) = 52.</details></li>
+<li>Prove that if ord<sub><i class="v">m</i></sub>(<i class="v">a</i>) = <i class="v">d</i>, then ord<sub><i class="v">m</i></sub>(<i class="v">a</i><sup><i class="v">j</i></sup>) = <i class="v">d</i>/gcd(<i class="v">d</i>, <i class="v">j</i>). (Compare with the clock wheel of Chapter 6.)</li>
+</ol></div>
+<div class="tier"><h3>Cartographer</h3><ol>
+<li><b>Primitive roots.</b> For every prime <i class="v">p</i> below 60, count the primitive roots (code quest, cell 2) and compare with φ(<i class="v">p</i> − 1). Conjecture. Gauss proved that every prime clock has a primitive root; the proof belongs to a later course, but you can prove that if one exists, there are exactly φ(<i class="v">p</i> − 1) of them (use Navigator 6).</li>
+<li><b>Carmichael numbers.</b> Prove that every Carmichael number is odd (try <i class="v">a</i> = <i class="v">n</i> − 1) and is not of the form <i class="v">pq</i> with primes <i class="v">p</i> &lt; <i class="v">q</i> (if <i class="v">q</i> − 1 | <i class="v">pq</i> − 1, what is <i class="v">pq</i> − 1 mod <i class="v">q</i> − 1?). Then find Šimerka's seven with the code quest.</li>
+<li><b>Liars come in groups.</b> Prove that the liars for a composite <i class="v">n</i> are closed under multiplication, and finish the Arena's strategy question: if there is at least one witness coprime to <i class="v">n</i>, at most half of the bases coprime to <i class="v">n</i> lie.</li>
+</ol></div>
+</div>
+
+<!-- story:problem -->
+<div class="box storyp">
+<h3>Story problem: Neto's ticket <span class="small">(Navigator)</span></h3>
+<p>In 1974 the Market's “proof” was stamped with the number 341, which the Market swore was prime because 2³⁴⁰ ≡ 1 (mod 341).</p>
+<ol><li>Factor 341.<details><summary>Answer</summary>341 = 11·31.</details></li><li>Check that 2¹⁰ ≡ 1 (mod 341), and use it to show 2³⁴⁰ ≡ 1 (mod 341).<details><summary>Answer</summary>2¹⁰ = 1024 = 3·341 + 1. Then 2³⁴⁰ = (2¹⁰)³⁴ ≡ 1.</details></li><li>Show that 3³⁴⁰ is not ≡ 1 (mod 341), so a second test would have caught the lie.<details><summary>Answer</summary>Mod 31: 3³⁴⁰ = (3³⁰)¹¹·3¹⁰ ≡ 3¹⁰ by Fermat. 3⁵ = 243 ≡ 26 ≡ −5, so 3¹⁰ ≡ 25, not 1. (In fact 3³⁴⁰ ≡ 56 mod 341.)</details></li></ol>
+<details class="es" lang="es"><summary>En español</summary><h4>Problema de la historia: el boleto de Neto <span class="small">(Navegante)</span></h4><p>En 1974 la “demostración” del Mercado venía sellada con el número 341, que el Mercado juraba que era primo porque 2³⁴⁰ ≡ 1 (mod 341).</p><ol><li>Factoriza 341.<details><summary>Respuesta</summary>341 = 11·31.</details></li><li>Comprueba que 2¹⁰ ≡ 1 (mod 341) y úsalo para mostrar que 2³⁴⁰ ≡ 1 (mod 341).<details><summary>Respuesta</summary>2¹⁰ = 1024 = 3·341 + 1. Entonces 2³⁴⁰ = (2¹⁰)³⁴ ≡ 1.</details></li><li>Muestra que 3³⁴⁰ no es ≡ 1 (mod 341), así que una segunda prueba habría descubierto la mentira.<details><summary>Respuesta</summary>Mod 31: 3³⁴⁰ = (3³⁰)¹¹·3¹⁰ ≡ 3¹⁰ por Fermat. 3⁵ = 243 ≡ 26 ≡ −5, así que 3¹⁰ ≡ 25, no 1. (De hecho 3³⁴⁰ ≡ 56 mod 341.)</details></li></ol></details>
+<p class="small">Optional. The answer is part of the story in the next chapter, so skipping it costs nothing.</p>
+</div>
+<!-- /story:problem --></div></section>
+
+<section class="band alt" id="code"><div class="wrap">
+<h2>Code quest: the lighthouse in Python <span class="path opt">Optional</span></h2>
+<p>These cells run real Python in your browser. The first run loads Python (about 10 MB, once). Edit anything and run again. <code>pow(a, k, m)</code> uses square and multiply.</p>
+<div id="cells"></div>
+<p class="small" id="pystat" aria-live="polite"></p>
+</div></section>
+
+<section class="band"><div class="wrap"><div class="box thm"><h3>Proof Lab</h3><p style="margin:0">Produce the step behind Theorem 8.2: if <i class="v">m</i> divides <i class="v">a</i> − 1, then <i class="v">m</i> divides <i class="v">a</i><sup><i class="v">k</i></sup> − 1, because <i class="v">a</i><sup><i class="v">k</i></sup> − 1 = (<i class="v">a</i> − 1)(<i class="v">a</i><sup><i class="v">k</i>−1</sup> + ⋯ + <i class="v">a</i> + 1). In clock language: a lamp at home stays home. <a class="btn" href="lab.html#recipes">Open the Proof Lab</a></p></div></div></section>
+
+<section class="band alt" id="logbook"><div class="wrap two">
+<div>
+<h2>Logbook <span class="path core">Core</span></h2>
+<ul class="log2">
+<li><b>Order (8.1, 8.2):</b> a unit's powers return to 1; ord<sub><i class="v">m</i></sub>(<i class="v">a</i>) is the first time, and <i class="v">a</i><sup><i class="v">k</i></sup> ≡ 1 exactly when the order divides <i class="v">k</i>.</li>
+<li><b>Fermat (8.3, 8.4):</b> <i class="v">a</i><sup><i class="v">p</i>−1</sup> ≡ 1 (mod <i class="v">p</i>) when <i class="v">p</i> ∤ <i class="v">a</i>; orders divide <i class="v">p</i> − 1; exponents live on the (<i class="v">p</i> − 1)-clock.</li>
+<li><b>Square roots of −1 (8.5):</b> only on prime clocks ≡ 1 (mod 4).</li>
+<li><b>Euler (8.6, 8.7):</b> φ(<i class="v">m</i>) counts units, is multiplicative by the CRT, and <i class="v">a</i><sup>φ(<i class="v">m</i>)</sup> ≡ 1 for every unit.</li>
+<li><b>Fast powers (8.8):</b> about 2 log<sub>2</sub> <i class="v">k</i> multiplications by repeated squaring.</li>
+<li><b>Liars (8.9, 8.10):</b> pseudoprimes and Carmichael numbers fool Fermat's test; the square-root check catches them by finding a square root of 1 that is not ±1.</li>
+</ul>
+</div>
+<div>
+<h3>Prophecies opened in this chapter</h3>
+<ul class="log2">
+<li>"On a prime clock, <i class="v">a</i><sup><i class="v">p</i>−1</sup> ≡ 1 for every <i class="v">a</i> not divisible by <i class="v">p</i>": <b>fulfilled</b> (Theorem 8.3).</li>
+<li>"If 2<sup><i class="v">n</i>−1</sup> ≡ 1 (mod <i class="v">n</i>), then <i class="v">n</i> is prime": <b>broken</b> (341 = 11 · 31).</li>
+<li>"On every clock <i class="v">m</i>, every unit has <i class="v">a</i><sup><i class="v">m</i>−1</sup> ≡ 1": <b>broken</b> (2<sup>14</sup> ≡ 4 mod 15). Repaired: <i class="v">a</i><sup>φ(<i class="v">m</i>)</sup> ≡ 1 (Theorem 8.7).</li>
+<li>"If <i class="v">a</i><sup><i class="v">n</i>−1</sup> ≡ 1 for every <i class="v">a</i> coprime to <i class="v">n</i>, then <i class="v">n</i> is prime": <b>broken</b> (561). Repaired in practice by the square-root check (Proposition 8.10).</li>
+</ul>
+<p class="stage" style="margin-top:16px">Before dawn the keeper climbs down and hands Ana the logbook. On its last page, two numbers: a huge one, and 65537. "Ships use the lamp to send messages now," she says. "Anyone can light a lamp. Only one person in the world can run it backwards." El Gran Pesado is already untying the boat. "Next stop, the Secret Tides. Bring your fast powers."</p>
+</div>
+</div></section>
+<!-- story:log -->
+<section class="band story" id="shiplog" aria-labelledby="shiplog-h"><div class="wrap two">
+<div class="shiplog">
+<h2 id="shiplog-h">Ship's log <span class="path story">Story</span></h2>
+<p class="logby">Sofía · Fermat's Lighthouse</p>
+<figure class="epvideo logvideo"><video controls preload="none" playsinline poster="video/log8-en.jpg" aria-label="Ship's log, Chapter 8, read by Sofía. Narrated over the chapter's watercolors; captions are on screen and the full text is right below."><source src="video/log8-en.mp4" type="video/mp4"></video><figcaption>▶ Watch the ship's log (79 s, read by Sofía, captions on screen). Spanish version in the box below.</figcaption></figure>
+<p>The keeper is old and quick and doesn't waste words. She looked at El Gran Pesado for a long time and said, “Take it off, Neto.”</p><p>He did. Under the mask is an old man with a tired face. Ernesto Peña. First-year student, fall 1974. The boy on the paper ID.</p><p>He told us everything. A crew of six, like us. Six Vault cards opened, one left. He was scared, the Market sold him a proof of the last card, and he paid with his crew's notes. The proof was a liar, like the ships tonight that pass the lamp's test and aren't prime. The lock jammed. Fifty-two years.</p><p>The keeper was his crewmate. So are the two Keepers. The torn signature in their logbook is his.</p><p>Diego was crying. Neto put a hand on his shoulder. “You stayed,” he said. “I ran.”</p><p>I wrote it all down. Some things you write so nobody ever has to tell you twice.</p>
+<details class="es" lang="es"><summary>En español: Bitácora del barco</summary><p class="logby">Sofía · el Faro de Fermat</p><figure class="epvideo logvideo"><video controls preload="none" playsinline poster="video/log8-es.jpg" aria-label="Bitácora del barco, Capítulo 8, narrada por Sofía. Narración sobre las acuarelas del capítulo; subtítulos en pantalla y el texto completo aquí abajo."><source src="video/log8-es.mp4" type="video/mp4"></video><figcaption>▶ Mira la bitácora (85 s, narra Sofía, subtítulos en pantalla).</figcaption></figure><p>La guardiana es vieja y rápida y no desperdicia palabras. Miró a El Gran Pesado un largo rato y dijo: “Quítatela, Neto.”</p><p>Se la quitó. Debajo de la máscara hay un hombre mayor con la cara cansada. Ernesto Peña. Estudiante de primer año, otoño de 1974. El muchacho del carné de papel.</p><p>Nos lo contó todo. Una tripulación de seis, como nosotros. Seis cartas de la Bóveda abiertas, una pendiente. Tenía miedo, el Mercado le vendió una demostración de la última carta y él pagó con las notas de su tripulación. La demostración era mentirosa, como los barcos de esta noche que pasan la prueba del faro y no son primos. La cerradura se trabó. Cincuenta y dos años.</p><p>La guardiana era de su tripulación. También los dos Guardianes. La firma arrancada de su bitácora es la de él.</p><p>Diego lloraba. Neto le puso una mano en el hombro. “Tú te quedaste”, le dijo. “Yo huí.”</p><p>Lo anoté todo. Hay cosas que uno escribe para que nadie tenga que contárselas dos veces.</p></details>
+</div>
+<aside class="fguide" aria-labelledby="fg-h">
+<h3 id="fg-h">Field guide: Lamp moths <span class="small">(beam followers)</span></h3>
+<img src="art/creature8.jpg" width="1200" height="800" loading="lazy" alt="Watercolor of a ring of 13 lamps numbered 0 to 12 around a lighthouse lantern. Three moths circle lamps 1, 3 and 9, joined by a dotted triangle.">
+<p>Moths that follow the lighthouse beam. A moth with multiplier <i class="v">a</i> flies from lamp 1 to lamp <i class="v">a</i>, then <i class="v">a</i>², <i class="v">a</i>³, …, always landing on the 13-clock, until it is home at lamp 1. Lamp 0 is never visited.</p>
+<ol><li>Which lamps does a moth with multiplier 3 visit?<details><summary>Answer</summary>1, 3, 9, and then 27 ≡ 1, home. Its order is 3.</details></li><li>Which multipliers send a moth to all twelve lamps from 1 to 12?<details><summary>Answer</summary>2, 6, 7 and 11, the elements of order 12 (primitive roots mod 13).</details></li><li>Why is every moth's cycle length a divisor of 12?<details><summary>Answer</summary><i class="v">a</i>¹² ≡ 1 (mod 13) by Fermat (Theorem 8.3), and the moth is home exactly at multiples of its order (Theorem 8.2), so the order divides 12.</details></li></ol>
+<details class="es" lang="es"><summary>En español: Guía de campo</summary><h4>Guía de campo: Polillas del faro <span class="small">(seguidoras del haz)</span></h4><p>Polillas que siguen el haz del faro. Una polilla con multiplicador <i class="v">a</i> vuela de la lámpara 1 a la lámpara <i class="v">a</i>, luego <i class="v">a</i>², <i class="v">a</i>³, …, siempre en el reloj de 13, hasta volver a la lámpara 1. La lámpara 0 nunca recibe visitas.</p><ol><li>¿Qué lámparas visita una polilla con multiplicador 3?<details><summary>Respuesta</summary>1, 3, 9, y luego 27 ≡ 1, de vuelta en casa. Su orden es 3.</details></li><li>¿Qué multiplicadores llevan a una polilla por las doce lámparas del 1 al 12?<details><summary>Respuesta</summary>2, 6, 7 y 11, los elementos de orden 12 (raíces primitivas módulo 13).</details></li><li>¿Por qué la longitud del ciclo de toda polilla divide a 12?<details><summary>Respuesta</summary><i class="v">a</i>¹² ≡ 1 (mod 13) por Fermat (Teorema 8.3), y la polilla está en casa exactamente en los múltiplos de su orden (Teorema 8.2), así que el orden divide a 12.</details></li></ol></details>
+</aside>
+</div></section>
+<!-- /story:log -->
+
+<section class="band"><div class="wrap pager"><a href="ch7.html">← Chapter 7: The Calendar Isles</a><a href="index.html">Contents</a><a href="index.html#map">Chapter 9: Secret Tides (coming) →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds, Chapter 8 · draft · UCI Math CEO<br><span class="credit">Watercolor style after Roberto Forero's illustrations for Math CEO.</span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
+<script src="book.js"></script>
+<script>
+{
+const {$,esc,gcd,mod}=MW;
+const int=(id,lo,hi,def)=>{let v=parseInt($(id).value,10);if(!Number.isFinite(v))v=def;v=Math.max(lo,Math.min(hi,v));$(id).value=v;return v};
+const ord=(a,m)=>{a=mod(a,m);if(gcd(a,m)!==1)return 0;let k=1,p=a%m;while(p!==1%m){p=p*a%m;k++}return k};
+const phi=m=>{let r=m,n=m;for(let p=2;p*p<=n;p++)if(n%p===0){while(n%p===0)n/=p;r-=r/p}if(n>1)r-=r/n;return r};
+function fac(n){const f=[];for(let p=2;p*p<=n;p++){let e=0;while(n%p===0){n/=p;e++}if(e)f.push([p,e])}if(n>1)f.push([n,1]);return f}
+const fstr=f=>f.map(([p,e])=>e>1?`${p}^${e}`:String(p)).join(' · ');
+
+/* ---------- lighthouse lamp ---------- */
+const LH={a:2,m:13,x:1,seen:[1],hops:[],k:0};
+function lhReset(){LH.m=int('#lm',2,40,13);LH.a=int('#la',-99,999,2);LH.x=1%LH.m;LH.seen=[LH.x];LH.hops=[];LH.k=0;lhDraw();
+  const b=mod(LH.a,LH.m);$('#lstat').textContent=`Lamp ${LH.x} is lit. The multiplier ${LH.a} lands on ${b} on the ${LH.m}-clock.\nPress "Flash once".`}
+function lhFlash(){const nx=mod(LH.x*LH.a,LH.m);LH.hops.push([LH.x,nx]);LH.k++;const rep=LH.seen.includes(nx);LH.x=nx;if(!rep)LH.seen.push(nx);lhDraw();return rep}
+function lhReport(rep){const g=gcd(mod(LH.a,LH.m),LH.m),n=LH.seen.length;let t=`Flash ${LH.k}: lamp ${LH.x}. Lamps lit: ${LH.seen.join(' → ')}.`;
+  if(rep){if(LH.x===1%LH.m&&g===1){const d=ord(LH.a,LH.m);t+=`\nHome at lamp 1 after ${d} flash${d===1?'':'es'}: ord = ${d}.\nThe clock has φ(${LH.m}) = ${phi(LH.m)} units, and ${d} divides ${phi(LH.m)}.`+(phi(LH.m)===LH.m-1?` (${LH.m} is prime: ${d} divides ${LH.m} − 1.)`:'')+(d===phi(LH.m)?`\nEvery unit is lit: ${mod(LH.a,LH.m)} is a primitive root.`:'')}
+    else t+=`\nThe beam repeats without coming back to 1: ${LH.a} shares the factor ${g} with ${LH.m}, so it has no inverse, and no power of it is 1.`}
+  $('#lstat').textContent=t}
+function lhDraw(){const m=LH.m,cx=200,cy=200,R=150;const P=k=>{const a=-Math.PI/2+2*Math.PI*k/m;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]};
+  let s=`<circle class="rim" cx="${cx}" cy="${cy}" r="${R+26}"/>`;const [hx,hy]=P(LH.x);
+  s+=`<path class="beam" d="M${cx} ${cy} L${hx+(hy-cy)*0.12} ${hy-(hx-cx)*0.12} L${hx-(hy-cy)*0.12} ${hy+(hx-cx)*0.12} Z"/>`;
+  LH.hops.forEach(([a,b])=>{const [x1,y1]=P(a),[x2,y2]=P(b);s+=`<line class="hop" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`});
+  const r=m>20?12:16;
+  for(let k=0;k<m;k++){const [x,y]=P(k),c=k===LH.x?'tick here':LH.seen.includes(k)?'tick seen':'tick';s+=`<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/><text x="${x}" y="${y}" class="${LH.seen.includes(k)?'seen':''}">${k}</text>`}
+  $('#ring').innerHTML=s;$('#ring').setAttribute('aria-label',`Ring of ${m} lamps, multiplier ${LH.a}. Lit now: lamp ${LH.x}. Lit so far, in order: ${LH.seen.join(', ')}.`)}
+$('#lflash').addEventListener('click',()=>lhReport(lhFlash()));
+$('#lall').addEventListener('click',()=>{let rep=false,g=0;while(!rep&&g++<60)rep=lhFlash();lhReport(rep)});
+$('#lreset').addEventListener('click',lhReset);['#la','#lm'].forEach(id=>$(id).addEventListener('change',lhReset));lhReset();
+
+/* ---------- prophecies ---------- */
+MW.cards($('#cards'),[
+ {id:'p81',t:'On a prime clock p, a^(p−1) ≡ 1 for every a that p does not divide.',s:'Settled by Theorem 8.3'},
+ {id:'p82',t:'If 2^(n−1) ≡ 1 (mod n), then n is prime.',s:'Settled by Example 8.3 and the Arena'},
+ {id:'p83',t:'On every clock m, every unit a has a^(m−1) ≡ 1 (mod m).',s:'Settled by the "what if" lab and Theorem 8.7'},
+ {id:'p84',t:'If a^(n−1) ≡ 1 (mod n) for every a that shares no factor with n, then n is prime.',s:'Settled in "Catching liars"'}],'mw-ch8',i=>'Prophecy 8.'+(i+1));
+
+/* ---------- order table ---------- */
+$('#orun').addEventListener('click',()=>{const m=int('#om',2,200,13),ph=phi(m);const rows=[];let best=0;
+  for(let a=1;a<m;a++)if(gcd(a,m)===1){const d=ord(a,m);rows.push([a,d]);best=Math.max(best,d)}
+  const byD=new Map();rows.forEach(([a,d])=>{if(!byD.has(d))byD.set(d,[]);byD.get(d).push(a)});
+  const t=[...byD.keys()].sort((x,y)=>x-y).map(d=>`order ${d}${d===ph?' ★':''}: ${byD.get(d).join(', ')}`).join('\n');
+  $('#ores').textContent=`${m}-clock: φ(${m}) = ${ph} units.\n${t}\n`+(best===ph?`★ = primitive roots (order φ(${m}) = ${ph}).`:`No unit has order ${ph}: this clock has no primitive root. Largest order: ${best}.`)+`\nEvery order divides ${ph}.`});
+$('#orun').click();
+
+/* ---------- what if: not prime ---------- */
+const store=MW.store('mw-ch8-whatif');
+const units=m=>{const u=[];for(let a=1;a<m;a++)if(gcd(a,m)===1)u.push(a);return u};
+const powm=(a,k,m)=>{let r=1n,b=BigInt(a)%BigInt(m),e=BigInt(k);const M=BigInt(m);while(e>0n){if(e&1n)r=r*b%M;b=b*b%M;e>>=1n}return Number(r)};
+const passCount=(m,e)=>units(m).filter(a=>powm(a,e,m)===1%m).length;
+const W=[4,6,8,9,10,12,15,21];
+function wTable(){let h='<caption class="small" style="caption-side:top;text-align:left">Clocks that are not prime</caption><thead><tr><th scope="col">m</th><th scope="col">units φ(m)</th><th scope="col">units with a^(m−1) ≡ 1</th><th scope="col">units with a^φ(m) ≡ 1</th></tr></thead><tbody>';
+  W.forEach(m=>{const u=phi(m),p1=passCount(m,m-1),p2=passCount(m,u);h+=`<tr><td>${m}</td><td>${u}</td><td class="mark">${p1} of ${u}${p1===u?' (all!)':''}</td><td class="mark">${p2} of ${u}${p2===u?' (all)':''}</td></tr>`});
+  $('#wtab').innerHTML=h+'</tbody>'}
+$('#wlock').addEventListener('click',()=>{const v=parseInt($('#wq1').value,10);$('#wout1').hidden=false;if(!Number.isFinite(v)){$('#wout1').textContent='Type a number from 0 to 8 first: your honest guess.';return}
+  store.data.q1=v;store.save();const real=passCount(15,14);
+  $('#wout1').textContent=`Your conjecture: ${v}. Only ${real} of the 8 units pass: ${units(15).filter(a=>powm(a,14,15)===1).join(', ')}. For example 2^14 ≡ ${powm(2,14,15)} (mod 15).`+(v===real?' You called it.':' Fermat\'s exponent breaks on this clock.');
+  $('#ws3').hidden=false;$('#ws4').hidden=false;wTable()});
+$('#wmore').addEventListener('click',()=>{let added=0,g=0;while(added<8&&g++<200){const m=4+Math.floor(Math.random()*120);if(phi(m)===m-1||W.includes(m))continue;W.push(m);added++}wTable()});
+$('#w561').addEventListener('click',()=>{if(!W.includes(561))W.push(561);wTable()});
+const RU={a:m=>m-1,b:m=>phi(m),c:m=>m,d:m=>Math.floor((m-1)/2)};
+$('#wcheck').addEventListener('click',()=>{const r=document.querySelector('input[name="wrule"]:checked');$('#wout4').hidden=false;if(!r){$('#wout4').textContent='Pick an exponent first.';return}
+  const bad=W.find(m=>passCount(m,RU[r.value](m))!==phi(m));
+  if(bad){const e=RU[r.value](bad),u=units(bad).find(a=>powm(a,e,bad)!==1);$('#wout4').textContent=`The clock ${bad} breaks it: the unit ${u} has ${u}^${e} ≡ ${powm(u,e,bad)}, not 1. Revise and test again.`}
+  else{$('#wout4').textContent=`Your exponent works for every unit on all ${W.length} clocks. Add more clocks to try to break it, then read why it never breaks.`;$('#ws5').hidden=false}});
+if(store.data.q1!==undefined)$('#wq1').value=store.data.q1;
+
+/* decimals paradox */
+if($('#decgo'))$('#decgo').addEventListener('click',()=>{const p=int('#decp',3,9999,17);const f=fac(p);
+  if(f.length!==1||f[0][1]!==1){$('#decout').textContent=`${p} = ${fstr(f)} is not prime. Try a prime.`;return}
+  if(p===5){$('#decout').textContent='1/5 = 0.2 ends: 10 is a multiple of 5.';return}
+  let r=1,dig='';const d=ord(10,p);for(let i=0;i<Math.min(d,60);i++){r*=10;dig+=Math.floor(r/p);r%=p}
+  $('#decout').textContent=`1/${p} = 0.${dig}${d>60?'…':''} (repeats)\nBlock length ${d} = ord_${p}(10), and ${p} − 1 = ${p-1} = ${d} · ${(p-1)/d}.`});
+
+/* ---------- phi ---------- */
+$('#prun').addEventListener('click',()=>{const m=int('#pm',2,10000000,36),f=fac(m),ph=phi(m);
+  let t=`${m} = ${fstr(f)}\nφ(${m}) = `+f.map(([p,e])=>e>1?`(${p}^${e} − ${p}^${e-1})`:`(${p} − 1)`).join(' · ')+` = ${ph}`;
+  if(m<=60)t+=`\nUnits: ${units(m).join(', ')}`;
+  t+=`\nSo a^${ph} ≡ 1 (mod ${m}) for every unit a. For example 2^${ph} ≡ ${gcd(2,m)===1?powm(2,ph,m):'— (2 is not a unit)'}.`;$('#pres').textContent=t});
+$('#prun').click();
+
+/* ---------- squaring ladder ---------- */
+$('#frun').addEventListener('click',()=>{const rd=id=>$(id).value.replace(/[\s,]/g,'');const A=rd('#fa'),K=rd('#fk'),M=rd('#fm');
+  if(![A,K,M].every(x=>/^\d{1,60}$/.test(x))||BigInt(M)<2n||BigInt(K)<1n){$('#fres').textContent='Type whole numbers (up to 60 digits), with m ≥ 2 and k ≥ 1.';$('#flad').innerHTML='';return}
+  const m=BigInt(M),k=BigInt(K);let b=BigInt(A)%m;const bits=k.toString(2).split('').reverse();let res=1n,muls=0,sq=0,used=0;
+  let h='<caption class="small" style="caption-side:top;text-align:left">Binary digits of k from the right; a^(2^i) mod m on each row</caption><thead><tr><th scope="col">i</th><th scope="col">digit</th><th scope="col">a^(2^i) mod m</th></tr></thead><tbody>';
+  bits.forEach((d,i)=>{if(i>0){b=b*b%m;sq++}if(d==='1'){if(used>0)muls++;res=res*b%m;used++}
+    if(i<40||i===bits.length-1)h+=`<tr><td>${i}</td><td>${d}</td><td class="${d==='1'?'use':''}">${b}${d==='1'?' (used)':''}</td></tr>`;else if(i===40)h+='<tr><td colspan="3">…</td></tr>'});
+  $('#flad').innerHTML=h+'</tbody>';
+  $('#fres').textContent=`k = ${K} = ${k.toString(2)} in base 2\n${sq} squarings + ${muls} multiplications = ${sq+muls}\n${A}^${K} ≡ ${res} (mod ${M})`+(k<1000000n?`\nOne step at a time would take ${(k-1n).toString()} multiplications.`:`\nOne step at a time would take about ${K.length} digits' worth of multiplications.`)});
+$('#frun').click();
+
+/* ---------- arena: liar's lighthouse ---------- */
+const SHIPS=[91,97,341,561,2047,1105,7919];
+$('#aship').innerHTML=SHIPS.map((n,i)=>`<option value="${i}">Ship ${i+1}</option>`).join('');
+const isPrime=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
+const AS={room:0,egp:0};let S;
+function aScore(r,e){AS.room+=r;AS.egp+=e;$('#aroom').textContent=AS.room;$('#aegp').textContent=AS.egp}
+function aLog(t){const li=document.createElement('li');li.textContent=t;$('#alog').prepend(li)}
+function aNew(){const n=SHIPS[+$('#aship').value];S={n,proof:false,done:false,tested:new Set()};$('#asail').textContent=`n = ${n}`;$('#alog').innerHTML='';$('#astat').textContent='Test a base, or reason first.';$('#abase').max=n-2}
+function chain(a,n){let d=n-1,s=0;while(d%2===0){d/=2;s++}const L=[powm(a,d,n)];for(let i=0;i<s;i++)L.push(powm(L[L.length-1],2,n));return {d,s,L}}
+$('#atest').addEventListener('click',()=>{if(S.done){$('#astat').textContent='This ship is settled. Pick another ship or reset it.';return}
+  const a=parseInt($('#abase').value,10),n=S.n;if(!(a>=2&&a<=n-2)){$('#astat').textContent=`Pick a base from 2 to ${n-2}.`;return}
+  aScore(0,1);const r=powm(a,n-1,n),g=gcd(a,n);let t=`${a}^${n-1} ≡ ${r} (mod ${n}).`;
+  if(g>1){S.proof=true;t+=`\n${a} shares the factor ${g} with ${n}: a factor is on the board.`}
+  else if(r!==1){S.proof=true;t+=`\nNot 1: ${a} is a witness. ${n} is composite (Theorem 8.3).`}
+  else t+=`\nThe lamp says 1. Prime, or a liar?`;
+  if($('#asq').checked&&g===1){const {d,s,L}=chain(a,n);t+=`\nSquare-root check: ${n-1} = 2^${s}·${d}; list ${L.join(', ')}`;
+    const i1=L.indexOf(1);if(i1>0&&L[i1-1]!==n-1){S.proof=true;const x=L[i1-1];t+=`\n${x}² ≡ 1 but ${x} ≢ ±1: composite! gcd(${x} − 1, ${n}) = ${gcd(x-1,n)}, gcd(${x} + 1, ${n}) = ${gcd(x+1,n)}.`}
+    else if(i1===-1){/* Fermat already failed */}else t+=`\nThe list passes the check (${L[0]===1?'it starts with 1':'−1 appears before the first 1'}).`}
+  aLog(`Base ${a}: ${r}. El Gran Pesado +1.`);$('#astat').textContent=t});
+$('#aprime').addEventListener('click',()=>{if(S.done)return;S.done=true;if(isPrime(S.n)){aScore(3,0);aLog('Declared prime: right. Room +3.');$('#astat').textContent=`Right: ${S.n} is prime. Every base gives 1, as Fermat promised.`}
+  else{aScore(0,5);const f=fac(S.n);aLog('Declared prime: fooled! El Gran Pesado +5.');$('#astat').textContent=`Fooled! ${S.n} = ${fstr(f)}. Its liars said 1.`}});
+$('#acomp').addEventListener('click',()=>{if(S.done)return;S.done=true;const pr=isPrime(S.n);
+  if(pr){aScore(0,3);aLog('Declared composite: wrong. El Gran Pesado +3.');$('#astat').textContent=`Wrong: ${S.n} is prime.`}
+  else if(S.proof){aScore(3,0);aLog('Declared composite with proof. Room +3.');$('#astat').textContent=`Right, and proved: ${S.n} = ${fstr(fac(S.n))}.`}
+  else{aScore(1,0);aLog('Declared composite without proof. Room +1.');$('#astat').textContent=`Right (${S.n} = ${fstr(fac(S.n))}), but nothing on the board proved it: 1 point.`}});
+$('#ahint').addEventListener('click',()=>{const n=S.n,{s,d}=chain(2,n);
+  $('#astat').textContent=`Lucía: "${n} − 1 = 2^${s} · ${d}. If 2 says 1, try 3 before you believe it. And try a base that might share a factor: small primes are cheap."`});
+$('#anew').addEventListener('click',aNew);$('#aship').addEventListener('change',aNew);aNew();
+
+/* ---------- code quest ---------- */
+const CELLS=[
+{t:'Cell 1 · Orders on a clock',c:`from math import gcd
+
+def order(a, m):
+    if gcd(a, m) != 1:
+        return None          # the lamp never comes home
+    k, p = 1, a % m
+    while p != 1:
+        p = p * a % m
+        k += 1
+    return k
+
+m = 13
+for a in range(1, m):
+    print(a, order(a, m))`},
+{t:'Cell 2 · Primitive roots and φ(p − 1)',c:`from math import gcd
+
+def order(a, m):
+    k, p = 1, a % m
+    while p != 1:
+        p = p * a % m
+        k += 1
+    return k
+
+def phi(n):
+    return sum(1 for a in range(1, n + 1) if gcd(a, n) == 1)
+
+primes = [p for p in range(3, 60) if all(p % d for d in range(2, p))]
+for p in primes:
+    roots = [a for a in range(1, p) if order(a, p) == p - 1]
+    print(p, "primitive roots:", len(roots), " phi(p-1):", phi(p - 1), " smallest:", roots[0])`},
+{t:'Cell 3 · Fermat’s liars',c:`from math import gcd
+
+def liars(n):
+    return [a for a in range(1, n) if gcd(a, n) == 1 and pow(a, n - 1, n) == 1]
+
+for n in [91, 341, 561, 2047]:
+    L = liars(n)
+    units = sum(1 for a in range(1, n) if gcd(a, n) == 1)
+    print(n, ":", len(L), "liars out of", units, "units")
+
+# Carmichael numbers below 10000 (Simerka's list, 1885)
+def is_prime(n):
+    return n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1))
+print([n for n in range(3, 10000) if not is_prime(n) and len(liars(n)) == sum(1 for a in range(1, n) if gcd(a, n) == 1)])`},
+{t:'Cell 4 · The square-root check (Miller–Rabin)',c:`import random
+
+def strong_check(n, a):
+    d, s = n - 1, 0
+    while d % 2 == 0:
+        d //= 2
+        s += 1
+    x = pow(a, d, n)
+    if x == 1 or x == n - 1:
+        return True                    # passes
+    for _ in range(s - 1):
+        x = x * x % n
+        if x == n - 1:
+            return True
+    return False                       # caught: n is composite
+
+def probably_prime(n, rounds=20):
+    if n < 4:
+        return n in (2, 3)
+    return all(strong_check(n, random.randrange(2, n - 1)) for _ in range(rounds))
+
+print([n for n in [341, 561, 1105, 2047, 7919, 2**61 - 1, 2**67 - 1] if probably_prime(n)])`},
+{t:'Cell 5 · Square and multiply, by hand',c:`def power_mod(a, k, m):
+    result, base, mults = 1, a % m, 0
+    while k > 0:
+        if k & 1:
+            result = result * base % m
+            mults += 1
+        base = base * base % m
+        mults += 1
+        k >>= 1
+    return result, mults
+
+print(power_mod(7, 2026, 1000), pow(7, 2026, 1000))
+print(power_mod(3, 10**100, 10**9 + 7))   # a googol as exponent, instantly`}];
+MW.cells($('#cells'),CELLS,{status:$('#pystat')});
+}
+</script>
+<script src="whatif.js"></script>
+<script src="whatif-ch8.js"></script>
+<script src="notes.js"></script>
+<script src="practice.js"></script>
+</body>
+</html>

@@ -209,3 +209,30 @@ details.sched li{margin:4px 0}
 .epvideo{margin:14px 0 10px}
 .epvideo video{display:block;width:100%;max-width:760px;aspect-ratio:16/9;border-radius:10px;background:#1c1f3a;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .epvideo figcaption{font-size:.9rem;opacity:.8;margin-top:6px}
+/* "What if" labs: change one condition, conjecture, explode, revise, explain; reverse mode */
+.whatif{border:2px solid var(--sea);border-radius:14px;padding:16px 18px;background:var(--bg)}
+.whatif .wk{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--sea);margin-bottom:4px}
+.wsteps{list-style:none;counter-reset:ws;padding:0;margin:10px 0 0}
+.wsteps>li{counter-increment:ws;position:relative;padding:10px 0 10px 42px;border-top:1px solid var(--line)}
+.wsteps>li::before{content:counter(ws);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;border:2px solid var(--sea);display:flex;align-items:center;justify-content:center;font-weight:700}
+.wsteps>li[hidden]{display:none}
+.wsteps h4{margin:2px 0 6px;font-size:17px}
+.wsteps .tbl td,.wsteps .tbl th{text-align:center;padding:4px 8px;font-size:14px}
+.wsteps .mark{font-weight:700}
+.wchoice{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.wchoice label{display:flex;gap:8px;align-items:center;font-weight:400}
+/* story slots: last-time recap, ship's log, field guide, story problem (story/inject.py, Dec 2026) */
+.recap{font-size:15px;color:var(--mute);border-left:3px solid var(--brass);padding:2px 0 2px 12px;margin:10px 0 0}
+.recap span[lang=es]{font-style:italic}
+.path.story{background:var(--ember-soft);color:var(--ember);border:1px solid var(--ember)}
+.band.story{background:var(--brass-soft)}
+.shiplog{font-size:17.5px}
+.shiplog h2{font-family:"Roboto Flex",Roboto,sans-serif}
+.shiplog .logby{font-family:Roboto,sans-serif;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--brass)}
+.shiplog details.es,.fguide details.es,.storyp details.es{margin-top:14px;border-top:1px dashed var(--line);padding-top:8px}
+.fguide{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.fguide img{display:block;width:100%;height:auto;border-radius:10px;margin:6px 0 12px}
+.fguide ol,.storyp ol{padding-left:22px}
+.fguide li,.storyp li{margin:8px 0}
+.storyp{background:var(--ember-soft);border:1px solid var(--ember)}
+.storyp h3{color:var(--ember)}
