@@ -64,6 +64,19 @@
 .report img{display:block;max-width:100%;border:1px solid var(--line);border-radius:10px;margin-top:10px}
 .report textarea{width:100%;min-height:110px;font-family:"Roboto Serif",Georgia,serif;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 @media(max-width:560px){.report th:first-child,.report td.n{width:22px}}
+.chf{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.chf button{min-height:40px}
+.chf button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.claimbtn .k{font-size:12px;color:var(--brass);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.nbtab{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0;table-layout:fixed}
+.nbtab th{text-align:left;font-weight:500;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding:4px 6px}
+.nbtab td{vertical-align:top;padding:6px;border-bottom:1px solid var(--line);white-space:normal;text-align:left}
+.nbtab td.n{width:32px;color:var(--mute)}
+.nbtab td.s{font-family:"Roboto Mono",monospace;font-size:14px;overflow-wrap:anywhere}
+.nbtab tr.next td{color:var(--mute);font-style:italic}
+#nb-ask{flex-direction:column;align-items:stretch}
+#nb-ask button{font-size:15px;line-height:1.45;padding:8px 12px}
+.nbprog{font-size:13px;color:var(--mute);margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -74,7 +87,7 @@
 
 <header class="band hero"><div class="wrap two">
 <div>
-<div class="kicker">Modular Worlds · companion to Chapters 0–8</div>
+<div class="kicker">Modular Worlds · companion to Chapters 0–8 · every theorem has a recipe</div>
 <h1>The Proof Lab</h1>
 <p class="lede">Behind the harbor in Mojadito, Lucía found an old laboratory. Every flask holds a number, and the shelves are labelled with recipes: <i>produce an even from two odds</i>, <i>produce a full trio from one extra and one short</i>, and later in the voyage, <i>pack crates of d into crates of d</i>. The rules of the lab are the rules of arithmetic. Follow them, and you produce a proof.</p>
 <p>Each recipe can be produced in more than one way. Find a route, pass Kevin's safety inspection, and the lab writes up your report.</p>
@@ -89,12 +102,13 @@
 
 <section class="band" id="recipes"><div class="wrap">
 <h2>Recipes</h2>
-<p>Pick a recipe. Proving one adds it to your lab rules, so later recipes can use it. Your progress stays in this browser only.</p>
+<p>Every theorem in Chapters 0–8 has a recipe. <b>Bench</b> recipes are produced with flasks and moves; proving one adds it to your lab rules, so later bench recipes can use it. <b>Notebook</b> recipes are produced line by line: pick the next line of the proof, then the reason that makes it true. Your progress stays in this browser only. <span id="tally"></span></p>
+<div class="chf" id="chf" role="group" aria-label="Show recipes from"></div>
 <div class="claims" id="claims"></div>
 </div></section>
 
 <section class="band alt" id="bench"><div class="wrap">
-<div class="bench">
+<div class="bench" id="flask">
 <p class="goal" id="goal"></p>
 <p class="small" id="hint" style="margin:0 0 10px"></p>
 <div class="expr" id="expr" aria-label="Flasks on the bench"></div>
@@ -113,6 +127,15 @@
 <div class="say" id="say" aria-live="polite"></div>
 <div class="ask" id="ask"></div>
 <div class="badges" id="badges"></div>
+</div>
+<div class="bench" id="nb" hidden>
+<p class="goal" id="nb-goal"></p>
+<p class="small" id="nb-hint" style="margin:0 0 6px"></p>
+<p class="nbprog" id="nb-prog" aria-live="polite"></p>
+<table class="nbtab"><thead><tr><th style="width:32px">#</th><th>Statement</th><th>Reason</th></tr></thead><tbody id="nb-rows"></tbody></table>
+<div class="say" id="nb-say" aria-live="polite"></div>
+<div class="ask" id="nb-ask"></div>
+<div class="moves"><button id="nbUndo">Undo</button><button id="nbReset">Start over</button></div>
 </div>
 <div id="rep"></div>
 </div></section>
@@ -134,6 +157,7 @@
 <div>
 <h2>How the lab works</h2>
 <p><b>Flasks are numbers.</b> A card like <span class="fl">a</span> is a number you know one fact about (odd, even, one extra). Reading its label means using the definition: an odd number is some number of pairs plus one loose atom. The dots stand for <i>any</i> number of pairs, including none.</p>
+<p><b>Notebook recipes.</b> Some proofs are not about flasks: they split into cases, build a number, pick the smallest of something, or argue by contradiction. In the notebook you write such a proof one line at a time. Each time, choose the true next line (the others are classic mistakes, and Kevin says what is wrong with each), then the reason that makes it true.</p>
 <p><b>Moves are reasons.</b> Every move is a rule of arithmetic or a result you proved earlier. The lab never asks you to follow a fixed path. It only checks that each move is legal, and that your final flask shows what the recipe asks for.</p>
 <p><b>Kevin inspects.</b> He looks for the classic mistakes: using the same letter for two different numbers, using the claim to prove itself, and forgetting the case with no pairs at all.</p>
 </div>
@@ -148,6 +172,7 @@
 <footer class="band"><div class="wrap">Modular Worlds · The Proof Lab · draft · UCI Math CEO</div></footer>
 
 <script src="book.js?v=ea3b3343cd"></script>
+<script src="lab-notebook.js?v=732c3e7c37"></script>
 <script>
 {
 const {$,esc}=MW;
@@ -288,10 +313,22 @@ function say(t,c){const e=$('#say');e.textContent=t;e.className='say'+(c?' '+c:'
 function setAsk(h){$('#ask').innerHTML=h}
 function proven(id){return P.proven.includes(id)}
 
-function drawClaims(){let last='';$('#claims').innerHTML=CLAIMS.map(c=>{const r=P.routes[c.id]||[];const h=c.ch!==last?`<h3 class="chh">${esc(c.ch)}</h3>`:'';last=c.ch;return h+`<button class="claimbtn" data-c="${c.id}" aria-pressed="${C&&C.id===c.id}"><span class="t">${esc(c.title)}</span><span class="s">${esc(c.stmt)}</span><span class="st">${proven(c.id)?`Proven ✓ · routes ${r.length} of ${c.routes.length}`:'Not yet produced'}</span></button>`}).join('')}
-$('#claims').addEventListener('click',e=>{const b=e.target.closest('.claimbtn');if(!b)return;load(b.dataset.c);$('#bench').scrollIntoView({behavior:'smooth',block:'start'})});
+const REFS={c2:'Theorem 0.1',c3:'Theorem 0.1',c4:'Theorem 0.1',c5:'Theorem 0.1',c6:'Theorem 0.1',c15:'Theorem 0.1',c11:'Theorem 0.4',c12:'Theorem 0.5',c13:'Lemma 3.1, one half',c14:'Lemma 4.1',c18:'Theorem 6.2',c19:'Theorem 6.2',c20:'Lemma 7.1',c21:'Theorem 8.2, first step'};
+const CHN=['Chapter 0 · Parity and trios','Chapter 1 · Divisibility','Chapter 2 · Ammonia Bay','Chapter 3 · Euclid’s Forge','Chapter 4 · Diophantine Delta','Chapter 5 · Prime Peaks','Chapter 6 · Clockwork Isles','Chapter 7 · The Calendar Isles','Chapter 8 · Fermat’s Lighthouse'];
+CLAIMS.forEach(c=>{c.chn=+c.ch.match(/Chapter (\d+)/)[1];c.kind='bench';c.ref=REFS[c.id]||''});
+const NB=(window.MW_NB||[]).map(r=>Object.assign(r,{kind:'nb',ch:CHN[r.chn],routes:['nb'],g:null}));
+const ALL=CLAIMS.map((c,i)=>[c.chn,0,i,c]).concat(NB.map((c,i)=>[c.chn,1,i,c])).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]).map(x=>x[3]);
+RN.nb='Step by step';
+let chf='all';
+function drawChf(){$('#chf').innerHTML=['all',...CHN.map((_,i)=>String(i))].map(k=>`<button type="button" data-k="${k}" aria-pressed="${chf===k}">${k==='all'?'All chapters':'Chapter '+k}</button>`).join('')}
+$('#chf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chf=b.dataset.k;drawChf();drawClaims()});
+function drawClaims(){let last='';const list=ALL.filter(c=>chf==='all'||String(c.chn)===chf);
+  $('#claims').innerHTML=list.map(c=>{const r=P.routes[c.id]||[];const h=c.chn!==last?`<h3 class="chh">${esc(CHN[c.chn])}</h3>`:'';last=c.chn;return h+`<button class="claimbtn" data-c="${c.id}" aria-pressed="${!!(C&&C.id===c.id)}"><span class="k">${c.kind==='nb'?'Notebook':'Bench'}${c.ref?' · '+esc(c.ref):''}</span><span class="t">${esc(c.title)}</span><span class="s">${esc(c.stmt)}</span><span class="st">${proven(c.id)?(c.kind==='nb'?'Proven ✓':`Proven ✓ · routes ${r.length} of ${c.routes.length}`):'Not yet produced'}</span></button>`}).join('');
+  const n=ALL.filter(c=>proven(c.id)).length;$('#tally').textContent=`Produced so far: ${n} of ${ALL.length} recipes.`}
+$('#claims').addEventListener('click',e=>{const b=e.target.closest('.claimbtn');if(!b)return;openRecipe(b.dataset.c);$('#bench').scrollIntoView({behavior:'smooth',block:'start'})});
+function openRecipe(id){if(NB.some(r=>r.id===id))loadNB(id);else load(id)}
 
-function load(id){C=CLAIMS.find(c=>c.id===id);S=JSON.parse(JSON.stringify(C.start));hist=[];sel=[];letters=[];usedLem=false;usedDef=false;LOG=[{s:C.given,r:'Given'}];
+function load(id){$('#flask').hidden=false;$('#nb').hidden=true;C=CLAIMS.find(c=>c.id===id);S=JSON.parse(JSON.stringify(C.start));hist=[];sel=[];letters=[];usedLem=false;usedDef=false;LOG=[{s:C.given,r:'Given'}];
   $('#goal').innerHTML=`<b>Recipe: ${esc(C.title)}.</b> ${esc(C.stmt)}`;$('#hint').textContent=C.hint||'Select one or two flasks, then choose a move.';if(C.id==='c6')$('#hint').insertAdjacentHTML('beforeend',' <a href="ch0.html#picture">See it as a picture</a>.');
   $('#mBez').style.display=C.bezout?'':'none';$('#mBond').style.display=famOf(C)==='div'?'none':'';$('#mSplit').style.display=C.g===2?'':'none';
   $('#rep').innerHTML='';setAsk('');say('Select a flask to begin.');draw();drawClaims()}
@@ -534,7 +571,51 @@ function report(r,dist,rows){
     $('#stillout').innerHTML=`<img alt="Lab report image for ${esc(C.title)}: distillate, ${rows.length}-step procedure and result" src="${cv.toDataURL('image/png')}"><p class="small">Right-click or press and hold the image to save it.</p>`}}
 $('#mUndo').onclick=()=>{if(!hist.length){say('Nothing to undo.');return}const h=JSON.parse(hist.pop());S=h.S;LOG=h.LOG;letters=h.letters;usedLem=h.usedLem;usedDef=h.usedDef;sel=[];setAsk('');say('Step undone.');draw()};
 $('#mReset').onclick=()=>load(C.id);
-load('c4');
+
+/* ---------- Notebook recipes: one line at a time ---------- */
+let NBS=null;
+function nbSay(t,c){const e=$('#nb-say');e.textContent=t;e.className='say'+(c?' '+c:'')}
+function loadNB(id){C=NB.find(r=>r.id===id);$('#flask').hidden=true;$('#nb').hidden=false;$('#rep').innerHTML='';
+  NBS={i:0,phase:'s',rows:[{s:C.given,r:'Given'}]};
+  $('#nb-goal').innerHTML=`<b>Recipe: ${esc(C.title)}</b> (${esc(C.ref)}). ${esc(C.stmt)}`;
+  $('#nb-hint').textContent=`Method: ${C.method}. Pick the next line of the proof, then the reason that makes it true. The wrong lines are classic mistakes; Kevin tells you what is wrong with each.`;
+  nbSay('Which line comes next?');nbDraw();drawClaims()}
+function nbDraw(){
+  $('#nb-rows').innerHTML=NBS.rows.map((x,i)=>`<tr><td class="n">${i+1}</td><td class="s">${esc(x.s)}</td><td>${esc(x.r)}</td></tr>`).join('')+(NBS.i<C.steps.length?`<tr class="next"><td class="n">${NBS.rows.length+1}</td><td class="s">${NBS.phase==='r'?esc(C.steps[NBS.i][0]):'?'}</td><td>?</td></tr>`:'');
+  $('#nb-prog').textContent=NBS.i<C.steps.length?`Line ${NBS.i+1} of ${C.steps.length}`:'All lines written.';
+  if(NBS.i>=C.steps.length){nbKevin();return}
+  const st=C.steps[NBS.i];
+  if(NBS.phase==='s'){const opts=shuffle([[st[0],''],...st[2]]);
+    $('#nb-ask').innerHTML=`<span class="q">Next line:</span>`+opts.map(([t],k)=>`<button type="button" data-k="${k}">${esc(t)}</button>`).join('');
+    $('#nb-ask').onclick=e=>{const b=e.target.closest('button');if(!b)return;const [t,fb]=opts[+b.dataset.k];
+      if(fb){nbSay('Kevin: “'+fb+'”','bad');return}
+      NBS.phase='r';nbSay('Right line. Now: why is it true?','good');nbDraw()}}
+  else{const others=[...new Set(C.steps.map(x=>x[1]))].filter(r=>r!==st[1]);const pool=shuffle(others).slice(0,2);
+    const opts=shuffle([[st[1],1],...pool.map(r=>[r,0])]);
+    $('#nb-ask').innerHTML=`<span class="q">Reason for this line:</span>`+opts.map(([t],k)=>`<button type="button" data-k="${k}">${esc(t)}</button>`).join('');
+    $('#nb-ask').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+      if(!opts[+b.dataset.k][1]){nbSay('Kevin: “That reason belongs to a different line of this proof. What makes this line true?”','bad');return}
+      NBS.rows.push({s:st[0],r:st[1]});NBS.i++;NBS.phase='s';nbSay(NBS.i<C.steps.length?'Logged. Which line comes next?':'Every line is in the notebook.','good');nbDraw()}}}
+function nbKevin(){if(!C.kevin){nbDistil();return}const [q,ok,bad]=C.kevin;const opts=shuffle([[ok,''],...bad]);
+  $('#nb-ask').innerHTML=`<span class="q">Kevin’s inspection: ${esc(q)}</span>`+opts.map(([t],k)=>`<button type="button" data-k="${k}">${esc(t)}</button>`).join('');
+  $('#nb-ask').onclick=e=>{const b=e.target.closest('button');if(!b)return;const fb=opts[+b.dataset.k][1];if(fb){nbSay('Kevin: “'+fb+'”','bad');return}nbDistil()}}
+function nbDistil(){const fake=`We checked a few examples and it worked every time, so it must always be true.`;
+  const other=NB.filter(r=>r!==C&&r.chn===C.chn);const decoy=other.length?other[Math.floor(Math.random()*other.length)].dist:'Numbers that look alike behave alike, so it has to work.';
+  const opts=shuffle([[C.dist,'ok'],[fake,'ex'],[decoy,'other']]);
+  $('#nb-ask').innerHTML=`<span class="q">Choose the Distillate: the sentence that captures the essence of this proof.</span>`+opts.map(([t],k)=>`<button type="button" data-k="${k}">${esc(t)}</button>`).join('');
+  nbSay('Kevin passed your inspection. Now distill it.','good');
+  $('#nb-ask').onclick=e=>{const b=e.target.closest('button');if(!b)return;const [t,k]=opts[+b.dataset.k];
+    if(k==='ex'){nbSay('Examples are evidence, not proof: they cover a few numbers, and the claim is about all of them.','bad');return}
+    if(k==='other'){nbSay('That is a true Distillate, but of a different theorem in this chapter. Look at the lines you wrote.','bad');return}
+    if(!P.proven.includes(C.id))P.proven.push(C.id);P.routes[C.id]=['nb'];save();
+    $('#nb-ask').innerHTML='';nbSay('Produced! The lab report is below.','good');drawClaims();
+    report('nb',t,NBS.rows.slice())}}
+$('#nbUndo').onclick=()=>{if(!NBS)return;if(NBS.phase==='r'){NBS.phase='s'}else if(NBS.i>0){NBS.i--;NBS.rows.pop()}else{nbSay('Nothing to undo yet.');return}$('#rep').innerHTML='';nbSay('Step undone.');nbDraw()};
+$('#nbReset').onclick=()=>{if(C&&C.kind==='nb')loadNB(C.id)};
+{const h=location.hash,mc=h.match(/^#ch(\d)$/),mr=h.match(/^#r=(\w+)$/);
+  const pick=(mr&&ALL.find(c=>c.id===mr[1]))||(mc&&ALL.find(c=>String(c.chn)===mc[1]))||null;
+  if(pick)chf=mr?String(pick.chn):mc[1];drawChf();openRecipe(pick?pick.id:'c4');
+  if(pick)setTimeout(()=>$(mr?'#bench':'#recipes').scrollIntoView({block:'start'}),50)}
 }
 </script>
 <script>
