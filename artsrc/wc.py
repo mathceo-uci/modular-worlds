@@ -4,13 +4,15 @@ Style target: loose hand-painted watercolor (layered transparent washes, granula
 pigment, darkened wet edges, white paper showing between shapes, wobbly ink lines),
 inspired by Roberto Forero's M6 Mojadito illustrations.
 """
-import math, random
+import math, os, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import gaussian_filter
 
-ROBOTO = '/usr/local/lib/python3.13/dist-packages/font_roboto/files/'
-MARKER = '/home/claude/mathceo-video-engine/fonts/PermanentMarker-Regular.ttf'
+# Fonts: set MW_FONTS to a folder holding Roboto-*.ttf and PermanentMarker-Regular.ttf (works in any container).
+_F = os.environ.get('MW_FONTS')
+ROBOTO = _F.rstrip('/') + '/' if _F else '/usr/local/lib/python3.13/dist-packages/font_roboto/files/'
+MARKER = ROBOTO + 'PermanentMarker-Regular.ttf' if _F else '/home/claude/mathceo-video-engine/fonts/PermanentMarker-Regular.ttf'
 
 
 def hexc(h):

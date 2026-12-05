@@ -1,16 +1,16 @@
 """Backgrounds for the Modular Worlds story episodes (1920x1080, patchwork style v2).
 Figures stand in the lower part; keep the band y 380..900 readable and leave y > 915 calm (caption bar).
 Night scenes are painted in day colors first, then glazed with a deep blue wash, keeping lights as paper (real watercolor)."""
-import sys, math, random
+import os, sys, math, random
 import numpy as np
-sys.path.insert(0, '/home/claude/modular-worlds/art')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from wc import Painting, MARKER
 from patch import *
 from scenes2 import PAL, pick
 from scipy.ndimage import gaussian_filter
 
 W, H = 1920, 1080
-OUT = '/home/claude/modular-worlds/art/ep/'
+OUT = os.environ.get('MW_OUT', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'art')) + '/ep/'
 
 
 def glow(p, cx, cy, r, color='#ffd27a', amount=0.9):

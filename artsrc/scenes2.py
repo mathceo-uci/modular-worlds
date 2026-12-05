@@ -1,7 +1,7 @@
 """Scenes repainted with the v2 patchwork style (see patch.py). Old scenes stay in scenes.py."""
-import sys, math, random
+import os, sys, math, random
 import numpy as np
-sys.path.insert(0, '/home/claude/modular-worlds/art')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from wc import Painting, MARKER
 from scenes import W, H, rings, rain, palm
 from patch import *
@@ -59,7 +59,8 @@ def town(p, x0, x1, base, top_mid, top_edge, seed=0):
             cypress(p, x + w / 2, y + 2, rnd.uniform(55, 85), rnd.choice(['#2f5a3a', '#1f4a5a', '#3a2a4a']), rnd=rnd)
 
 
-def ch1b(out='/home/claude/modular-worlds/art/ch1_v2.jpg'):
+def ch1b(out=None):
+    out = out or os.environ.get('MW_OUT', '/tmp') + '/ch1_v2.jpg'
     p = Painting(W, H, seed=11)
     sign = p.rect_mask(90, 540, 470, 650)
     from patch import wobbly
