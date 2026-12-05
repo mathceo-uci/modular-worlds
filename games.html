@@ -36,12 +36,107 @@
 .panel-hero h2.ph{font-size:clamp(26px,3.4vw,36px);margin-top:0}
 .tabpanel[hidden]{display:none}
 .tabpanel .panel-hero{background:var(--bg);border-top:1px solid var(--line)}
+/* ---- Puzzles tab ---- */
+/* more moduku, queens, leapers */
+.mm .mk-c.thin{border:1px solid var(--mute)}
+.mm .mk-k{font-size:13px;font-weight:700;color:var(--brass)}
+.mm .mk-c.diag{background:var(--sea-soft)}
+.mm .mk-c.diag::before{content:"";position:absolute;inset:3px;border:2px dotted var(--sea);border-radius:4px;pointer-events:none}
+.mk-c input.given{color:var(--sea);font-weight:900}
+.mk-c .dot{position:absolute;z-index:2;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);pointer-events:none}
+.mk-c .dot.B{background:var(--ink)}.mk-c .dot.W{background:var(--bg)}
+.mk-c .dot.r{right:-9px;top:calc(50% - 7px)}.mk-c .dot.d{bottom:-9px;left:calc(50% - 7px)}
+.qn{display:grid;gap:0;width:min(100%,calc(var(--n)*58px));border:3px solid var(--ink)}
+.qn [role=gridcell]{display:flex}
+.qn-row{display:grid;grid-template-columns:repeat(var(--n),1fr)}
+.qn-c{width:100%;aspect-ratio:1;border-radius:0;border:0;padding:0;min-height:0;font-size:30px;line-height:1;background:var(--bg);color:var(--ink)}
+.qn-c.dk{background:var(--panel)}
+.qn-c.hit{color:var(--ember);font-size:34px;background-image:repeating-linear-gradient(45deg,transparent 0 6px,var(--ember-soft) 6px 9px)}
+.qn-c.bad{box-shadow:inset 0 0 0 4px var(--ember)}
+.lp{display:grid;grid-template-columns:repeat(var(--n),1fr);width:min(100%,calc(var(--n)*34px));border:2px solid var(--ink);margin:8px 0}
+.lp span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font:500 12px "Roboto Mono",monospace;color:var(--mute);background:var(--bg)}
+.lp span.dk{background:var(--panel)}
+.lp span.on{color:var(--ink);font-weight:700;box-shadow:inset 0 0 0 2px var(--sea)}
+.lp span.home{background:var(--brass-soft);color:var(--brass);font-size:16px}
+
+.pz:not([data-lang=es]) [lang=es]:not(.lg),.pz[data-lang=es] [lang=en]:not(.lg){display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.pz-lang{display:flex;gap:6px;margin-top:12px}
+.pz-lang button[aria-pressed=true]{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+.pz-tag{display:inline-block;font:700 12px Roboto,sans-serif;letter-spacing:.04em;padding:2px 8px;border-radius:99px;border:1px solid var(--brass);color:var(--brass);vertical-align:middle}
+.pz-list{margin:0;padding-left:1.1em}.pz-list li{margin:.2em 0}
+.pz-ctl{margin:10px 0;gap:10px;align-items:flex-end}
+.pz-tbl{border-collapse:collapse;margin:8px 0;font-size:15px}
+.pz-tbl caption{text-align:left;font-weight:700;padding-bottom:4px}
+.pz-tbl th,.pz-tbl td{border:1px solid var(--line);padding:4px 8px;text-align:center}
+.pz-big{font:700 20px "Roboto Flex",Roboto,sans-serif;margin:8px 0}
+/* Lamp Moduku */
+.pz-mod-wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.mk{display:grid;grid-template-rows:repeat(var(--n),auto);border:3px solid var(--ink);width:min(100%,calc(var(--n)*64px))}
+.mk-row{display:grid;grid-template-columns:repeat(var(--n),1fr)}
+.mk-c{position:relative;aspect-ratio:1;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center}
+.mk-c.shade{background:var(--panel)}
+.mk-c.bt{border-top:3px solid var(--ink)}.mk-c.bb{border-bottom:3px solid var(--ink)}.mk-c.bl{border-left:3px solid var(--ink)}.mk-c.br{border-right:3px solid var(--ink)}
+.mk-c input{width:100%;height:100%;border:0;background:transparent;text-align:center;font:700 clamp(18px,4vw,26px) Roboto,sans-serif;color:var(--ink);padding:0;min-height:0}
+.mk-c input.bad{text-decoration:underline wavy var(--ember);background:var(--ember-soft)}
+.mk-k{position:absolute;top:2px;left:3px;font:500 11px/1.1 "Roboto Mono",monospace;color:var(--mute);pointer-events:none}
+.mk-pw{position:absolute;bottom:2px;right:4px;font:500 11px Roboto,sans-serif;color:var(--sea);pointer-events:none}
+/* torus tic-tac-toe */
+.pz-tt-wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.tt{display:grid;gap:6px;width:min(100%,270px)}
+.tt-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tt-c{width:100%;aspect-ratio:1;font:700 40px Roboto,sans-serif;min-height:0;padding:0}
+.tt-c.win,.tt-wall .win{outline:4px solid var(--brass);outline-offset:-4px;background:var(--brass-soft)}
+.tt-wall{display:grid;grid-template-columns:repeat(9,22px);grid-auto-rows:22px;gap:1px;font:700 13px "Roboto Mono",monospace;color:var(--mute)}
+.tt-wall span{display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.tt-wall span.mid{color:var(--ink);border-color:var(--sea)}
+/* factor fog */
+#fg-map{width:100%;max-width:700px;height:auto}
+.isl ellipse{fill:var(--sea-soft);stroke:var(--sea);stroke-width:2}.isl .hill{fill:none;stroke:var(--sea);stroke-width:3}
+.isl .mist{fill:var(--panel);stroke:var(--mute);stroke-dasharray:6 5;opacity:.95}.isl text{font:700 16px Roboto,sans-serif;fill:var(--mute)}
+.pz-blanks{font:700 clamp(22px,4vw,32px) "Roboto Mono",monospace;letter-spacing:.04em}
+.pz-blanks .fb.on{color:var(--sea)}
+.pz-keys{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pz-keys button{min-width:52px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.pz-keys button small{font-size:13px}
+/* progression four */
+.pg-line{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pg-n{width:52px;height:52px;padding:0;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;min-height:0}
+.pg-n small{font-size:12px;font-weight:700}
+.pg-n.p1{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+.pg-n.p2{background:var(--bg);border:3px double var(--ember);color:var(--ember)}
+.pg-n.win{outline:4px solid var(--brass);outline-offset:2px}
+/* peg solitaire */
+.pz-peg-wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.peg{display:grid;gap:4px;width:min(100%,380px)}
+.pe-row{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.pe-h{width:100%;aspect-ratio:1;border-radius:50%;padding:0;min-height:0;background:var(--panel);border:2px solid var(--line);position:relative}
+.pe-h.peg::after{content:"";position:absolute;inset:18%;border-radius:50%;background:var(--sea)}
+.pe-h.sel{outline:4px solid var(--brass);outline-offset:1px}
+.pe-h.dst{border:3px dashed var(--brass)}
+.pe-h small{position:absolute;z-index:1;left:0;right:0;bottom:-2px;font:700 10px "Roboto Mono",monospace;color:var(--ink);text-shadow:0 0 3px var(--bg)}
+.pe-count{text-align:left;min-width:16em}
+/* every-remainder grid */
+.sm{display:grid;gap:4px;width:min(100%,calc(var(--n)*62px))}
+.sm-row{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px}
+.sm input{width:100%;aspect-ratio:1;text-align:center;font:700 22px Roboto,sans-serif;border:2px solid var(--line);border-radius:8px;padding:0;min-height:0;background:var(--bg);color:var(--ink)}
+.sm-sum{display:flex;align-items:center;justify-content:center;font:500 15px "Roboto Mono",monospace;color:var(--mute)}
+.sm-sum.dup{color:var(--ember);font-weight:700}
+/* dice */
+.pz-dice{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.dc-dice{display:flex;gap:10px}
+.dc-dice .die{fill:var(--bg);stroke:var(--ink);stroke-width:3}.dc-dice .pip{fill:var(--ink)}
+.dc-t td:nth-child(3){text-align:left;min-width:8em}
+#dc-tally,#dc-fair,#lm-table{max-width:100%;overflow-x:auto}
+.peg [role=gridcell],.tt [role=gridcell],.sm [role=gridcell]{display:flex}
+.mk-c input{padding-top:8px}
+.dc-t .bar{display:inline-block;height:12px;background:var(--sea);vertical-align:middle;max-width:8em}
 </style>
 </head>
 <body>
 
 <nav class="toc" aria-label="Game Room sections"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#board">Board games</a><a href="#juggling">Juggling</a><a href="rooms.html">All rooms</a>
+<a class="brand" href="index.html">Modular Worlds</a><a href="#board">Board games</a><a href="#juggling">Juggling</a><a href="#puzzles">Puzzles</a><a href="rooms.html">All rooms</a>
 </div></nav>
 
 <header class="band hero"><div class="wrap two">
@@ -49,9 +144,9 @@
 <div class="kicker">Modular Worlds · The rooms</div>
 <h1>The Game Room</h1>
 <p class="lede">Below deck: a carved mancala board, a crew that never tires of hot potato, and Mateo juggling whatever is lying around. Win the games, land the throws, then explain why.</p>
-<div class="tabbar" role="tablist" aria-label="The Game Room"><button role="tab" id="tb-board" data-key="board" aria-controls="tab-board" aria-selected="false">Board games</button><button role="tab" id="tb-juggling" data-key="juggling" aria-controls="tab-juggling" aria-selected="false">Juggling</button></div>
+<div class="tabbar" role="tablist" aria-label="The Game Room"><button role="tab" id="tb-board" data-key="board" aria-controls="tab-board" aria-selected="false">Board games</button><button role="tab" id="tb-juggling" data-key="juggling" aria-controls="tab-juggling" aria-selected="false">Juggling</button><button role="tab" id="tb-puzzles" data-key="puzzles" aria-controls="tab-puzzles" aria-selected="false">Puzzles · Acertijos</button></div>
 </div>
-<aside class="box thm"><h3>Two corners</h3><p style="margin:0"><b>Board games</b>: mancala against the computer, Tower Mancala on a muffin tin, and the hot potato circle. <b>Juggling</b>: read and test siteswaps, where odd throws cross and no two balls land together.</p></aside>
+<aside class="box thm"><h3>Three corners</h3><p style="margin:0"><b>Board games</b>: mancala against the computer, Tower Mancala on a muffin tin, and the hot potato circle. <b>Juggling</b>: read and test siteswaps, where odd throws cross and no two balls land together. <b>Puzzles</b> (English and Spanish): four kinds of Moduku, torus tic-tac-toe, queens and leapers on a doughnut, Factor Fog, Progression Four, peg solitaire, the every-remainder grid and the gota dice table.</p></aside>
 </div></header>
 
 <div class="tabpanel" role="tabpanel" id="tab-board" aria-labelledby="tb-board">
@@ -210,12 +305,335 @@
 </div></section>
 </div>
 
+<div class="tabpanel pz" role="tabpanel" id="tab-puzzles" aria-labelledby="tb-puzzles" data-lang="en">
+<section class="band hero panel-hero"><div class="wrap two">
+<div>
+<div class="kicker"><span lang="en">The Game Room · Puzzles</span><span lang="es">La Sala de Juegos · Acertijos</span></div>
+<h2 class="ph"><span lang="en">Puzzles and casual games</span><span lang="es">Acertijos y juegos de mesa</span></h2>
+<p class="lede"><span lang="en">Old games with a modular twist: sudokus whose clues are remainders, dots and shadows, chess pieces on a doughnut, tic-tac-toe on a doughnut, hangman with primes, Connect Four on the number line, peg solitaire with a hidden code, a grid whose sums must all disagree, and a dice table that pays in gotas. Play first. Each game hides a theorem; the boxes say which chapter cracks it.</span><span lang="es">Juegos viejos con un giro modular: sudokus cuyas pistas son residuos, puntos y sombras, piezas de ajedrez en una dona, tres en raya sobre una dona, el ahorcado con primos, Conecta Cuatro en la recta numérica, el solitario con un código escondido, una cuadrícula cuyas sumas deben ser todas distintas y una mesa de dados que paga en gotas. Primero juega. Cada juego esconde un teorema; los recuadros dicen qué capítulo lo resuelve.</span></p>
+<div class="pz-lang" role="group" aria-label="Language / Idioma"><button type="button" class="lg" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" class="lg" data-lang="es" lang="es" aria-pressed="false">Español</button></div>
+</div>
+<aside class="box thm"><h3><span lang="en">Ten tables</span><span lang="es">Diez mesas</span></h3>
+<ul class="pz-list">
+<li><a href="#lamp"><span lang="en">Lamp Moduku</span><span lang="es">Moduku de faroles</span></a> <span class="pz-tag">Ch 8</span></li>
+<li><a href="#moduku"><span lang="en">Clock, Shadow and Torus Moduku</span><span lang="es">Moduku del reloj, de sombras y de la dona</span></a> <span class="pz-tag">Ch 6, 7</span></li>
+<li><a href="#torus"><span lang="en">Torus tic-tac-toe</span><span lang="es">Tres en raya en la dona</span></a> <span class="pz-tag">Ch 6</span></li>
+<li><a href="#queens"><span lang="en">Queens on a doughnut</span><span lang="es">Reinas en la dona</span></a> <span class="pz-tag">Ch 6</span></li>
+<li><a href="#leaper"><span lang="en">The leaper lab</span><span lang="es">El laboratorio de saltadores</span></a> <span class="pz-tag">Ch 3</span></li>
+<li><a href="#fog"><span lang="en">Factor Fog</span><span lang="es">Niebla de factores</span></a> <span class="pz-tag">Ch 5</span></li>
+<li><a href="#prog"><span lang="en">Progression Four</span><span lang="es">Cuatro en progresión</span></a> <span class="pz-tag">Ch 1</span></li>
+<li><a href="#peg"><span lang="en">Peg solitaire's secret</span><span lang="es">El secreto del solitario</span></a> <span class="pz-tag">Ch 6</span></li>
+<li><a href="#sums"><span lang="en">The every-remainder grid</span><span lang="es">La cuadrícula de todos los residuos</span></a> <span class="pz-tag">Ch 0</span></li>
+<li><a href="#dice"><span lang="en">The gota dice table</span><span lang="es">La mesa de dados de gotas</span></a> <span class="pz-tag">Ch 0, 6, 7</span></li>
+</ul></aside>
+</div></section>
+
+<!-- ============ LAMP MODUKU ============ -->
+<section class="band alt" id="lamp"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="en">Lamp Moduku</span><span lang="es">Moduku de faroles</span> <span class="pz-tag">Ch 8</span></h2>
+<p class="note"><span lang="en">Fill the grid so that every row, every column and every shaded box holds each digit once. Each cage (thick outline) shows the <b>product</b> of its cells, as a remainder. No digits are given: the cages are all you get.</span><span lang="es">Llena la cuadrícula de modo que cada fila, cada columna y cada caja sombreada tenga cada dígito una vez. Cada jaula (borde grueso) muestra el <b>producto</b> de sus casillas, como residuo. No hay dígitos dados: solo las jaulas.</span></p>
+</div>
+<aside class="box tool"><h3><span lang="en">The lamp table</span><span lang="es">La tabla de los faroles</span></h3>
+<p style="margin:0"><span lang="en">Turn on the lamp glasses to see each digit you type as a power. Mod 7 every digit 1–6 is a power of 3; mod 5 every digit 1–4 is a power of 2.</span><span lang="es">Enciende las gafas de farol para ver cada dígito que escribas como una potencia. Módulo 7, cada dígito del 1 al 6 es una potencia de 3; módulo 5, cada dígito del 1 al 4 es una potencia de 2.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div class="seg" id="lm-pick" role="group" aria-label="Puzzle"></div>
+<button type="button" id="lm-glass" aria-pressed="false"><span lang="en">Lamp glasses</span><span lang="es">Gafas de farol</span></button>
+<button type="button" id="lm-check" class="primary"><span lang="en">Check</span><span lang="es">Revisar</span></button>
+<button type="button" id="lm-clear"><span lang="en">Clear</span><span lang="es">Borrar</span></button>
+</div>
+<div class="pz-mod-wrap"><div id="lm-grid" class="mk" role="grid"></div><div id="lm-table" class="pz-ltab" aria-live="polite"></div></div>
+<p class="status" id="lm-stat" aria-live="polite"></p>
+<details class="box lab"><summary><span lang="en">Explain it (after you solve one)</span><span lang="es">Explícalo (después de resolver uno)</span></summary>
+<ol>
+<li><span lang="en">Make the lamp table: write 3<sup>0</sup>, 3<sup>1</sup>, …, 3<sup>5</sup> mod 7. Why does every digit 1–6 appear exactly once?</span><span lang="es">Haz la tabla de faroles: escribe 3<sup>0</sup>, 3<sup>1</sup>, …, 3<sup>5</sup> módulo 7. ¿Por qué aparece cada dígito del 1 al 6 exactamente una vez?</span></li>
+<li><span lang="en">Replace each digit by its exponent. Show that a cage with product ≡ <i class="v">c</i> (mod 7) becomes a cage whose exponents add up to the exponent of <i class="v">c</i>, mod 6. (Why 6 and not 7? Use Fermat: 3<sup>6</sup> ≡ 1.)</span><span lang="es">Cambia cada dígito por su exponente. Muestra que una jaula con producto ≡ <i class="v">c</i> (mód 7) se convierte en una jaula cuyos exponentes suman el exponente de <i class="v">c</i>, módulo 6. (¿Por qué 6 y no 7? Usa Fermat: 3<sup>6</sup> ≡ 1.)</span></li>
+<li><span lang="en">What if the grid used mod 6 and digits 0–5? Show that a cage with product 0 could hide many different pairs. Which property of 7 makes the lamp trick work?</span><span lang="es">¿Y si la cuadrícula usara módulo 6 y dígitos 0–5? Muestra que una jaula con producto 0 podría esconder muchos pares distintos. ¿Qué propiedad del 7 hace funcionar el truco de los faroles?</span></li>
+</ol>
+<p style="margin:0"><span lang="en">Exponents that turn products into sums are <b>discrete logarithms</b>. Chapter 9 locks secrets with them.</span><span lang="es">Los exponentes que convierten productos en sumas son <b>logaritmos discretos</b>. El capítulo 9 guarda secretos con ellos.</span></p>
+</details>
+</div></section>
+
+<!-- ============ MORE MODUKU ============ -->
+<section class="band" id="moduku"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="en">Three more Modukus</span><span lang="es">Tres Modukus más</span> <span class="pz-tag">Ch 6, 7</span></h2>
+<p class="note" id="mm-rules"></p>
+</div>
+<aside class="box tool"><h3><span lang="en">Same grid, different clues</span><span lang="es">La misma cuadrícula, otras pistas</span></h3>
+<p style="margin:0"><span lang="en">Each digit once per row and column (and per shaded box, when there are boxes). What changes is the kind of clue: dots about inverses, shadows about remainders, or diagonals that wrap around.</span><span lang="es">Cada dígito una vez por fila y por columna (y por caja sombreada, cuando hay cajas). Lo que cambia es el tipo de pista: puntos sobre inversos, sombras sobre residuos o diagonales que dan la vuelta.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div class="seg" id="mm-pick" role="group" aria-label="Puzzle"></div>
+<button type="button" id="mm-check" class="primary"><span lang="en">Check</span><span lang="es">Revisar</span></button>
+<button type="button" id="mm-clear"><span lang="en">Clear</span><span lang="es">Borrar</span></button>
+</div>
+<div id="mm-grid" class="mk mm" role="grid"></div>
+<p class="status" id="mm-stat" aria-live="polite"></p>
+<details class="box lab"><summary><span lang="en">Explain it</span><span lang="es">Explícalo</span></summary>
+<h3><span lang="en">Clock Moduku</span><span lang="es">Moduku del reloj</span></h3>
+<ol>
+<li><span lang="en">List the pairs that get a black dot (product ≡ 1 mod 7) and a white dot (sum ≡ 0 mod 7). Why can 6 never have a black dot to a neighbor in its row?</span><span lang="es">Haz la lista de los pares con punto negro (producto ≡ 1 mód 7) y con punto blanco (suma ≡ 0 mód 7). ¿Por qué el 6 nunca puede tener un punto negro con una vecina de su fila?</span></li>
+<li><span lang="en">Could two neighbors need both dots? Then <i class="v">x</i> · (−<i class="v">x</i>) ≡ 1, so <i class="v">x</i>² ≡ −1 (mod 7). Show this has no solution. Then redo the dots mod 5, digits 1–4: which pairs clash, and why? (Chapter 10 asks when −1 is a square.)</span><span lang="es">¿Podrían dos vecinas necesitar ambos puntos? Entonces <i class="v">x</i> · (−<i class="v">x</i>) ≡ 1, o sea <i class="v">x</i>² ≡ −1 (mód 7). Muestra que no tiene solución. Luego rehaz los puntos módulo 5, con dígitos 1–4: ¿qué pares chocan y por qué? (El capítulo 10 pregunta cuándo −1 es un cuadrado.)</span></li>
+</ol>
+<h3><span lang="en">Shadow Moduku</span><span lang="es">Moduku de sombras</span></h3>
+<ol>
+<li><span lang="en">Make a table of the digits 0–5 with their two shadows (even or odd, and the remainder mod 3). Why does each pair of shadows belong to exactly one digit? This is the Chinese Remainder Theorem for 6 = 2 × 3 (Chapter 7).</span><span lang="es">Haz una tabla de los dígitos 0–5 con sus dos sombras (par o impar, y el residuo módulo 3). ¿Por qué cada par de sombras corresponde a exactamente un dígito? Es el teorema chino del residuo para 6 = 2 × 3 (capítulo 7).</span></li>
+<li><span lang="en">In one row, how many digits are even? How many leave remainder 1 mod 3? Use these counts as a solving tool.</span><span lang="es">En una fila, ¿cuántos dígitos son pares? ¿Cuántos dejan residuo 1 módulo 3? Usa estas cuentas como herramienta para resolver.</span></li>
+</ol>
+<h3><span lang="en">Torus Moduku</span><span lang="es">Moduku de la dona</span></h3>
+<ol>
+<li><span lang="en">Solve one, then compare each row with the row above. What do you notice? (Every solution, 5 × 5 or 7 × 7, is a clock with a step: row <i class="v">r</i> + 1 is row <i class="v">r</i> shifted by the same amount <i class="v">s</i>.)</span><span lang="es">Resuelve uno y compara cada fila con la de arriba. ¿Qué notas? (Toda solución, de 5 × 5 o 7 × 7, es un reloj con paso: la fila <i class="v">r</i> + 1 es la fila <i class="v">r</i> corrida la misma cantidad <i class="v">s</i>.)</span></li>
+<li><span lang="en">For the step pattern to work, the steps <i class="v">s</i>, <i class="v">s</i> + 1 and <i class="v">s</i> − 1 must all be invertible mod <i class="v">n</i>. Show this is possible exactly when gcd(<i class="v">n</i>, 6) = 1. Try to fill a 4 × 4 or 6 × 6 torus by hand and watch it fail.</span><span lang="es">Para que el patrón funcione, los pasos <i class="v">s</i>, <i class="v">s</i> + 1 y <i class="v">s</i> − 1 deben ser invertibles módulo <i class="v">n</i>. Muestra que eso es posible exactamente cuando mcd(<i class="v">n</i>, 6) = 1. Intenta llenar a mano una dona de 4 × 4 o 6 × 6 y mira cómo falla.</span></li>
+<li><span lang="en">Why does a torus Moduku need at least <i class="v">n</i> − 1 given digits? (If two digits never appear in the givens, swap them everywhere.) These puzzles give exactly <i class="v">n</i> − 1.</span><span lang="es">¿Por qué un Moduku de la dona necesita al menos <i class="v">n</i> − 1 dígitos dados? (Si dos dígitos nunca aparecen entre los dados, intercámbialos en todas partes.) Estos acertijos dan exactamente <i class="v">n</i> − 1.</span></li>
+</ol>
+</details>
+</div></section>
+
+<!-- ============ TORUS TIC-TAC-TOE ============ -->
+<section class="band alt" id="torus"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="en">Torus tic-tac-toe</span><span lang="es">Tres en raya en la dona</span> <span class="pz-tag">Ch 6</span></h2>
+<p class="note"><span lang="en">The board is wrapped onto a doughnut: leave the right edge and you come back on the left, leave the top and you come back at the bottom. So diagonals wrap too, and there are 12 lines instead of 8. Three in a line wins. Play against the computer.</span><span lang="es">El tablero está enrollado en una dona: si sales por el borde derecho vuelves por el izquierdo, si sales por arriba vuelves por abajo. Así que las diagonales también dan la vuelta, y hay 12 líneas en lugar de 8. Tres en línea gana. Juega contra la computadora.</span></p>
+</div>
+<aside class="box tool"><h3><span lang="en">The wallpaper view</span><span lang="es">La vista de papel tapiz</span></h3>
+<p style="margin:0"><span lang="en">The small picture repeats the board in every direction, like tiles on a floor. A wrapped line looks straight there.</span><span lang="es">El dibujo pequeño repite el tablero en todas direcciones, como baldosas en el piso. Allí una línea que da la vuelta se ve recta.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div class="seg" id="tt-shape" role="group" aria-label="Board"></div>
+<div class="seg" id="tt-first" role="group" aria-label="Who starts"></div>
+<button type="button" id="tt-new" class="primary"><span lang="en">New game</span><span lang="es">Nuevo juego</span></button>
+</div>
+<div class="pz-tt-wrap"><div id="tt-board" class="tt" role="grid"></div><div id="tt-wall" class="tt-wall" aria-hidden="true"></div></div>
+<p class="status" id="tt-stat" aria-live="polite"></p>
+<p class="note" id="tt-score"></p>
+<details class="box lab"><summary><span lang="en">Explain it</span><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="en">Name each cell by (row, column) with numbers 0, 1, 2. Show that three different cells form a line on the doughnut exactly when their rows add up to a multiple of 3 and their columns do too.</span><span lang="es">Nombra cada casilla por (fila, columna) con números 0, 1, 2. Muestra que tres casillas distintas forman una línea en la dona exactamente cuando sus filas suman un múltiplo de 3 y sus columnas también.</span></li>
+<li><span lang="en">Show that any two cells lie on exactly one line. (Given two cells, the third is forced. Why?)</span><span lang="es">Muestra que dos casillas cualesquiera están en exactamente una línea. (Dadas dos casillas, la tercera queda forzada. ¿Por qué?)</span></li>
+<li><span lang="en">Find 4 cells with no line among them. Then show that any 5 cells contain a line. Conclude that this game can never end in a draw. (A computer search also shows that the first player can always force a win.)</span><span lang="es">Encuentra 4 casillas sin ninguna línea entre ellas. Luego muestra que cualesquiera 5 casillas contienen una línea. Concluye que este juego nunca puede terminar en empate. (Una búsqueda por computadora muestra además que quien empieza siempre puede forzar la victoria.)</span></li>
+<li><span lang="en">What if the board is 4 × 4 on a doughnut, four in a line to win? A full computer search says it is a draw with best play. On that board, (0, 0) and (2, 2) share two lines and (0, 0) and (1, 2) share none. What goes wrong mod 4 that did not go wrong mod 3?</span><span lang="es">¿Y si el tablero es de 4 × 4 en una dona y se gana con cuatro en línea? Una búsqueda completa por computadora dice que con buen juego es empate. En ese tablero, (0, 0) y (2, 2) comparten dos líneas, y (0, 0) y (1, 2) ninguna. ¿Qué falla módulo 4 que no fallaba módulo 3?</span></li>
+</ol>
+<p style="margin:0"><span lang="en">The card game SET is this same game in four dimensions: three cards make a set when every feature adds up to 0 mod 3.</span><span lang="es">El juego de cartas SET es este mismo juego en cuatro dimensiones: tres cartas forman un set cuando cada característica suma 0 módulo 3.</span></p>
+</details>
+</div></section>
+
+<!-- ============ TORUS QUEENS ============ -->
+<section class="band" id="queens"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="en">Queens on a doughnut</span><span lang="es">Reinas en la dona</span> <span class="pz-tag">Ch 6</span></h2>
+<p class="note"><span lang="en">Place <i class="v">n</i> queens on an <i class="v">n</i> × <i class="v">n</i> board so that no two attack each other. The board wraps like the tic-tac-toe doughnut, so a queen's diagonals continue from one edge to the opposite edge. Try every size from 4 to 8.</span><span lang="es">Coloca <i class="v">n</i> reinas en un tablero de <i class="v">n</i> × <i class="v">n</i> sin que dos se ataquen. El tablero da la vuelta como la dona del tres en raya, así que las diagonales de una reina siguen de un borde al borde opuesto. Prueba todos los tamaños del 4 al 8.</span></p>
+</div>
+<aside class="box tool"><h3><span lang="en">A theorem from 1918</span><span lang="es">Un teorema de 1918</span></h3>
+<p style="margin:0"><span lang="en">George Pólya proved exactly which sizes work. Find the pattern first; the Explain box has his answer, and it matches the Torus Moduku.</span><span lang="es">George Pólya demostró exactamente qué tamaños funcionan. Primero encuentra el patrón; el recuadro Explícalo tiene su respuesta, y coincide con el Moduku de la dona.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div class="seg" id="qn-n" role="group" aria-label="Size"></div>
+<button type="button" id="qn-show" aria-pressed="false"><span lang="en">Show attacked squares</span><span lang="es">Mostrar casillas atacadas</span></button>
+<button type="button" id="qn-clear"><span lang="en">Clear</span><span lang="es">Borrar</span></button>
+</div>
+<div id="qn-board" class="qn" role="grid"></div>
+<p class="status" id="qn-stat" aria-live="polite"></p>
+<details class="box lab"><summary><span lang="en">Explain it</span><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="en">Put a queen in row <i class="v">r</i>, column <i class="v">s</i> · <i class="v">r</i> mod <i class="v">n</i>, for every row <i class="v">r</i>. Two queens share a wrapped diagonal when their (column − row) or (column + row) agree mod <i class="v">n</i>. Show that this placement works exactly when <i class="v">s</i>, <i class="v">s</i> − 1 and <i class="v">s</i> + 1 are all invertible mod <i class="v">n</i>.</span><span lang="es">Pon una reina en la fila <i class="v">r</i>, columna <i class="v">s</i> · <i class="v">r</i> mód <i class="v">n</i>, para cada fila <i class="v">r</i>. Dos reinas comparten diagonal cuando sus (columna − fila) o (columna + fila) coinciden módulo <i class="v">n</i>. Muestra que esta colocación funciona exactamente cuando <i class="v">s</i>, <i class="v">s</i> − 1 y <i class="v">s</i> + 1 son invertibles módulo <i class="v">n</i>.</span></li>
+<li><span lang="en">Pólya's theorem (1918): <i class="v">n</i> non-attacking queens fit on the <i class="v">n</i> × <i class="v">n</i> doughnut exactly when gcd(<i class="v">n</i>, 6) = 1. Prove the easy half: if 2 or 3 divides <i class="v">n</i>, no step <i class="v">s</i> works. (The full proof also rules out placements that are not step patterns. A computer check confirms the pattern up to <i class="v">n</i> = 13.)</span><span lang="es">Teorema de Pólya (1918): caben <i class="v">n</i> reinas sin atacarse en la dona de <i class="v">n</i> × <i class="v">n</i> exactamente cuando mcd(<i class="v">n</i>, 6) = 1. Demuestra la mitad fácil: si 2 o 3 divide a <i class="v">n</i>, ningún paso <i class="v">s</i> funciona. (La demostración completa también descarta colocaciones que no son de paso. Una computadora confirma el patrón hasta <i class="v">n</i> = 13.)</span></li>
+<li><span lang="en">In a solved Torus Moduku, look at where all the 1s are. Why are they a solution to this puzzle?</span><span lang="es">En un Moduku de la dona resuelto, mira dónde están todos los 1. ¿Por qué son una solución de este acertijo?</span></li>
+</ol>
+</details>
+</div></section>
+
+<!-- ============ LEAPER LAB ============ -->
+<section class="band alt" id="leaper"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="en">The leaper lab</span><span lang="es">El laboratorio de saltadores</span> <span class="pz-tag">Ch 3</span></h2>
+<p class="note"><span lang="en">A chess knight jumps 1 square one way and 2 the other. Invent your own jumper: it moves <i class="v">a</i> squares one way and <i class="v">b</i> the other, in any direction. Starting from the center, which squares can it ever reach? Numbers show how many jumps each square takes.</span><span lang="es">El caballo del ajedrez salta 1 casilla en una dirección y 2 en la otra. Inventa tu propio saltador: se mueve <i class="v">a</i> casillas en una dirección y <i class="v">b</i> en la otra, en cualquier sentido. Desde el centro, ¿a qué casillas puede llegar alguna vez? Los números dicen cuántos saltos necesita cada casilla.</span></p>
+</div>
+<aside class="box tool"><h3><span lang="en">Make a prophecy</span><span lang="es">Haz una profecía</span></h3>
+<p style="margin:0"><span lang="en">Try (1, 2), (1, 3), (2, 3), (2, 4), (0, 1) and (1, 1). Some jumpers reach everything, some only half, some even less. Guess a rule in terms of <i class="v">a</i> and <i class="v">b</i> before you open the Explain box.</span><span lang="es">Prueba (1, 2), (1, 3), (2, 3), (2, 4), (0, 1) y (1, 1). Algunos saltadores llegan a todo, otros solo a la mitad, otros a menos. Adivina una regla en términos de <i class="v">a</i> y <i class="v">b</i> antes de abrir el recuadro Explícalo.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div class="field"><label class="lbl" for="lp-a"><span lang="en">a</span><span lang="es">a</span> <output id="lp-a-o"></output></label><input type="range" id="lp-a" min="0" max="6" value="1"></div>
+<div class="field"><label class="lbl" for="lp-b"><span lang="en">b</span><span lang="es">b</span> <output id="lp-b-o"></output></label><input type="range" id="lp-b" min="1" max="6" value="2"></div>
+<div class="seg" id="lp-board" role="group" aria-label="Board"></div>
+</div>
+<div id="lp-grid" class="lp" role="img"></div>
+<p class="status" id="lp-stat" aria-live="polite"></p>
+<details class="box lab"><summary><span lang="en">Explain it</span><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="en">If <i class="v">d</i> = gcd(<i class="v">a</i>, <i class="v">b</i>) is bigger than 1, show that every square the jumper reaches has both coordinates divisible by <i class="v">d</i>.</span><span lang="es">Si <i class="v">d</i> = mcd(<i class="v">a</i>, <i class="v">b</i>) es mayor que 1, muestra que toda casilla que alcanza el saltador tiene ambas coordenadas divisibles entre <i class="v">d</i>.</span></li>
+<li><span lang="en">If <i class="v">a</i> + <i class="v">b</i> is even, show that (row + column) never changes parity: the jumper is stuck on one color, like a bishop.</span><span lang="es">Si <i class="v">a</i> + <i class="v">b</i> es par, muestra que (fila + columna) nunca cambia de paridad: el saltador queda atrapado en un color, como un alfil.</span></li>
+<li><span lang="en">Conversely, if gcd(<i class="v">a</i>, <i class="v">b</i>) = 1 and <i class="v">a</i> + <i class="v">b</i> is odd, use Bézout (Chapter 3) to build a sequence of jumps that moves one square to the right. Conclude that the jumper reaches every square. (A computer check agrees for every <i class="v">a</i>, <i class="v">b</i> up to 6.)</span><span lang="es">Al revés, si mcd(<i class="v">a</i>, <i class="v">b</i>) = 1 y <i class="v">a</i> + <i class="v">b</i> es impar, usa Bézout (capítulo 3) para armar una sucesión de saltos que avance una casilla a la derecha. Concluye que el saltador llega a todas las casillas. (Una computadora lo confirma para todos los <i class="v">a</i>, <i class="v">b</i> hasta 6.)</span></li>
+<li><span lang="en">Switch to a 7 × 7 doughnut board. Why does the (1, 3) jumper now escape its color? Does it escape on a 6 × 6 doughnut?</span><span lang="es">Cambia a un tablero en dona de 7 × 7. ¿Por qué el saltador (1, 3) ahora escapa de su color? ¿Escapa en una dona de 6 × 6?</span></li>
+</ol>
+</details>
+</div></section>
+
+<!-- ============ FACTOR FOG ============ -->
+<section class="band" id="fog"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="en">Factor Fog</span><span lang="es">Niebla de factores</span> <span class="pz-tag">Ch 5</span></h2>
+<p class="note"><span lang="en">A secret number is written as a product of primes, one blank per prime. Guess a prime: if it divides the number, every blank it fills is revealed at once. Each wrong guess lets the fog cover one more island. Uncover the number before all seven islands are gone.</span><span lang="es">Un número secreto está escrito como producto de primos, un espacio por primo. Adivina un primo: si divide al número, se revelan a la vez todos los espacios que ocupa. Cada intento fallido deja que la niebla cubra una isla más. Descubre el número antes de que desaparezcan las siete islas.</span></p>
+</div>
+<aside class="box tool"><h3><span lang="en">Two ways to play</span><span lang="es">Dos maneras de jugar</span></h3>
+<p style="margin:0"><span lang="en"><b>Fog</b>: the number is hidden; you only see its blanks. <b>Clear sky</b>: the number is shown; factor it with as few misses as you can. Or let a friend type a secret number.</span><span lang="es"><b>Niebla</b>: el número está oculto; solo ves sus espacios. <b>Cielo despejado</b>: el número se muestra; factorízalo con la menor cantidad de fallos posible. O deja que alguien escriba un número secreto.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div class="seg" id="fg-mode" role="group" aria-label="Mode"></div>
+<button type="button" id="fg-new" class="primary"><span lang="en">New number</span><span lang="es">Nuevo número</span></button>
+<div class="field"><label class="lbl" for="fg-own"><span lang="en">Friend's secret (2–9999)</span><span lang="es">Secreto de alguien (2–9999)</span></label><input type="password" id="fg-own" inputmode="numeric" autocomplete="off" style="width:8em"></div>
+<button type="button" id="fg-use"><span lang="en">Use it</span><span lang="es">Usarlo</span></button>
+</div>
+<div class="pz-fog">
+<svg id="fg-map" viewBox="0 0 700 150" role="img" aria-labelledby="fg-maplbl"><title id="fg-maplbl">Islands</title></svg>
+<p id="fg-num" class="pz-big" aria-live="polite"></p>
+<p id="fg-blanks" class="pz-blanks" aria-live="polite"></p>
+<div id="fg-keys" class="pz-keys" role="group" aria-label="Primes"></div>
+<div class="row"><label class="note" for="fg-other"><span lang="en">Another prime</span><span lang="es">Otro primo</span></label><input type="number" id="fg-other" min="2" max="9999" style="width:6em"><button type="button" id="fg-try"><span lang="en">Guess</span><span lang="es">Adivinar</span></button></div>
+</div>
+<p class="status" id="fg-stat" aria-live="polite"></p>
+<details class="box lab"><summary><span lang="en">Explain it</span><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="en">Two friends play the same secret number but guess primes in different orders. Why do they always end with the same blanks filled the same way?</span><span lang="es">Dos personas juegan con el mismo número secreto pero adivinan los primos en distinto orden. ¿Por qué siempre terminan con los mismos espacios llenos de la misma manera?</span></li>
+<li><span lang="en">Reverse mode: a number has 4 blanks, and the only primes in it are 2 and 3. List every possible secret number. How many are there with 5 blanks? With <i class="v">k</i> blanks?</span><span lang="es">Modo inverso: un número tiene 4 espacios y los únicos primos en él son 2 y 3. Haz la lista de todos los números secretos posibles. ¿Cuántos hay con 5 espacios? ¿Con <i class="v">k</i> espacios?</span></li>
+<li><span lang="en">In Fog mode, which prime should you guess first, and why? Could a number below 10,000 ever need more than 13 blanks?</span><span lang="es">En modo Niebla, ¿qué primo conviene adivinar primero y por qué? ¿Podría un número menor que 10 000 necesitar más de 13 espacios?</span></li>
+</ol>
+</details>
+</div></section>
+
+<!-- ============ PROGRESSION FOUR ============ -->
+<section class="band alt" id="prog"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="en">Progression Four</span><span lang="es">Cuatro en progresión</span> <span class="pz-tag">Ch 1</span></h2>
+<p class="note"><span lang="en">Connect Four on the number line. Take turns claiming numbers. The first to own four numbers in arithmetic progression (equal steps, like 3, 10, 17, 24) wins. In the junior table you need only three, from 1 to 9.</span><span lang="es">Conecta Cuatro en la recta numérica. Por turnos, cada quien reclama números. Gana quien primero tenga cuatro números en progresión aritmética (pasos iguales, como 3, 10, 17, 24). En la mesa pequeña bastan tres, del 1 al 9.</span></p>
+</div>
+<aside class="box tool"><h3><span lang="en">Can it end in a draw?</span><span lang="es">¿Puede terminar en empate?</span></h3>
+<p style="margin:0"><span lang="en">Try the tables 1–8 and 1–9 (three in progression), and 1–34 and 1–35 (four). In one of each pair a draw is possible; in the other it never is.</span><span lang="es">Prueba las mesas 1–8 y 1–9 (tres en progresión), y 1–34 y 1–35 (cuatro). En una de cada par es posible empatar; en la otra, nunca.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div class="seg" id="pg-size" role="group" aria-label="Table"></div>
+<div class="seg" id="pg-opp" role="group" aria-label="Opponent"></div>
+<button type="button" id="pg-new" class="primary"><span lang="en">New game</span><span lang="es">Nuevo juego</span></button>
+</div>
+<div id="pg-line" class="pg-line" role="group" aria-label="Numbers"></div>
+<p class="status" id="pg-stat" aria-live="polite"></p>
+<details class="box lab"><summary><span lang="en">Explain it</span><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="en">Color 1–8 with two colors so that no color has three numbers in progression (play a two-player game that ends in a draw). Then prove that 1–9 is impossible. Hint: look at where 4, 5 and 6 go.</span><span lang="es">Colorea 1–8 con dos colores sin que un color tenga tres números en progresión (juega una partida de dos personas que termine en empate). Luego demuestra que 1–9 es imposible. Pista: mira dónde van 4, 5 y 6.</span></li>
+<li><span lang="en">Van der Waerden's theorem (1927) says that for any length, a long enough line of numbers always has a one-color progression. For four in progression and two colors the exact length is 35: on 1–34 a draw is possible, on 1–35 it is not (found by computer in 1979; checked again for this book).</span><span lang="es">El teorema de Van der Waerden (1927) dice que, para cualquier largo, una fila de números suficientemente larga siempre tiene una progresión de un solo color. Para cuatro en progresión y dos colores el largo exacto es 35: en 1–34 se puede empatar, en 1–35 no (lo encontró una computadora en 1979; lo volvimos a comprobar para este libro).</span></li>
+<li><span lang="en">What if the numbers sit on a clock, so that progressions wrap mod <i class="v">n</i>? Show that on a clock of 8 a draw (three in progression) is possible, but on a clock of 7 it is not.</span><span lang="es">¿Y si los números están en un reloj, de modo que las progresiones dan la vuelta módulo <i class="v">n</i>? Muestra que en un reloj de 8 es posible empatar (tres en progresión), pero en un reloj de 7 no.</span></li>
+</ol>
+</details>
+</div></section>
+
+<!-- ============ PEG SOLITAIRE ============ -->
+<section class="band" id="peg"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="en">Peg solitaire's secret</span><span lang="es">El secreto del solitario</span> <span class="pz-tag">Ch 6</span></h2>
+<p class="note"><span lang="en">Jump a peg over a neighbor (up, down, left or right) into an empty hole; the jumped peg is removed. Choose a peg, then its landing hole. Goal: one peg left. Before you start, guess which holes the last peg could possibly end in.</span><span lang="es">Salta una ficha sobre una vecina (arriba, abajo, izquierda o derecha) hacia un hueco vacío; la ficha saltada se retira. Elige una ficha y luego su hueco de llegada. Meta: que quede una sola ficha. Antes de empezar, adivina en qué huecos podría terminar la última ficha.</span></p>
+</div>
+<aside class="box tool"><h3><span lang="en">Lucía's labels</span><span lang="es">Las etiquetas de Lucía</span></h3>
+<p style="margin:0"><span lang="en">Label each hole a, b or c by (row + column) mod 3, and again by (row − column) mod 3. Watch the counts of pegs on each label as you jump.</span><span lang="es">Etiqueta cada hueco con a, b o c según (fila + columna) mód 3, y otra vez según (fila − columna) mód 3. Observa cuántas fichas hay en cada etiqueta mientras saltas.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<button type="button" id="pe-lab" aria-pressed="false"><span lang="en">Lucía's labels</span><span lang="es">Etiquetas de Lucía</span></button>
+<button type="button" id="pe-undo"><span lang="en">Undo</span><span lang="es">Deshacer</span></button>
+<button type="button" id="pe-new" class="primary"><span lang="en">Start over</span><span lang="es">Empezar de nuevo</span></button>
+</div>
+<div class="pz-peg-wrap"><div id="pe-board" class="peg" role="grid"></div><div id="pe-count" class="status pe-count" aria-live="polite"></div></div>
+<p class="status" id="pe-stat" aria-live="polite"></p>
+<details class="box lab"><summary><span lang="en">Explain it</span><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="en">A jump changes three holes in a row. Show that, for the (row + column) labels, it changes each of the counts of a, b and c by one: two go down, one goes up. So all three counts switch between even and odd together.</span><span lang="es">Un salto cambia tres huecos en fila. Muestra que, para las etiquetas de (fila + columna), cambia cada una de las cantidades de a, b y c en uno: dos bajan y una sube. Así que las tres cantidades pasan de par a impar al mismo tiempo.</span></li>
+<li><span lang="en">At the start the counts are 10, 11, 11 for both labelings. Use this to show that a single last peg can only be in 5 holes: the center, or one of the four holes three steps from it. (All five can actually happen.)</span><span lang="es">Al principio las cantidades son 10, 11, 11 en ambas etiquetas. Úsalo para mostrar que una última ficha sola solo puede quedar en 5 huecos: el centro o uno de los cuatro huecos a tres pasos de él. (Los cinco pueden ocurrir.)</span></li>
+<li><span lang="en">What if the pegs sit around a ring of <i class="v">n</i> holes with one hole empty? A computer finds that one peg can be left exactly when <i class="v">n</i> is even or <i class="v">n</i> = 3 (checked up to 18). Try <i class="v">n</i> = 5 and 6 by hand.</span><span lang="es">¿Y si las fichas están en un anillo de <i class="v">n</i> huecos con uno vacío? Una computadora encuentra que puede quedar una sola ficha exactamente cuando <i class="v">n</i> es par o <i class="v">n</i> = 3 (comprobado hasta 18). Prueba a mano con <i class="v">n</i> = 5 y 6.</span></li>
+</ol>
+</details>
+</div></section>
+
+<!-- ============ EVERY-REMAINDER GRID ============ -->
+<section class="band alt" id="sums"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="en">The every-remainder grid</span><span lang="es">La cuadrícula de todos los residuos</span> <span class="pz-tag">Ch 0</span></h2>
+<p class="note"><span lang="en">Fill an <i class="v">n</i> × <i class="v">n</i> grid with the digits 0 to <i class="v">n</i> − 1, using each digit exactly <i class="v">n</i> times. Goal: the row sums leave <b>all different</b> remainders mod <i class="v">n</i>, and so do the column sums. Start with 3 × 3. Then try 4 × 4.</span><span lang="es">Llena una cuadrícula de <i class="v">n</i> × <i class="v">n</i> con los dígitos del 0 al <i class="v">n</i> − 1, usando cada dígito exactamente <i class="v">n</i> veces. Meta: que las sumas de las filas dejen residuos <b>todos distintos</b> módulo <i class="v">n</i>, y lo mismo las sumas de las columnas. Empieza con 3 × 3. Luego intenta 4 × 4.</span></p>
+</div>
+<aside class="box tool"><h3><span lang="en">Not a sudoku</span><span lang="es">No es un sudoku</span></h3>
+<p style="margin:0"><span lang="en">In a sudoku every row holds each digit once, so every row has the same sum. Here digits may repeat in a row; only the total count of each digit is fixed.</span><span lang="es">En un sudoku cada fila tiene cada dígito una vez, así que todas las filas suman lo mismo. Aquí los dígitos pueden repetirse en una fila; solo está fija la cantidad total de cada dígito.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div class="seg" id="sm-n" role="group" aria-label="Size"></div>
+<button type="button" id="sm-clear"><span lang="en">Clear</span><span lang="es">Borrar</span></button>
+</div>
+<div id="sm-grid" class="sm" role="grid"></div>
+<p class="status" id="sm-stat" aria-live="polite"></p>
+<details class="box lab"><summary><span lang="en">Explain it</span><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="en">If the <i class="v">n</i> row sums leave all different remainders, those remainders are 0, 1, …, <i class="v">n</i> − 1 in some order. What do they add up to, mod <i class="v">n</i>? Compare with the total of the whole grid. Conclude that no 2 × 2 or 4 × 4 grid works, and in fact no even <i class="v">n</i>.</span><span lang="es">Si las <i class="v">n</i> sumas de las filas dejan residuos todos distintos, esos residuos son 0, 1, …, <i class="v">n</i> − 1 en algún orden. ¿Cuánto suman, módulo <i class="v">n</i>? Compara con el total de toda la cuadrícula. Concluye que ninguna cuadrícula de 2 × 2 o 4 × 4 funciona, y de hecho ninguna con <i class="v">n</i> par.</span></li>
+<li><span lang="en">A recipe for odd <i class="v">n</i>: fill column <i class="v">c</i> with 2<i class="v">c</i> mod <i class="v">n</i>, except put <i class="v">c</i> itself on the diagonal. Check that each digit appears <i class="v">n</i> times, that row <i class="v">r</i> adds up to −<i class="v">r</i> and column <i class="v">c</i> to −<i class="v">c</i>, mod <i class="v">n</i>. Where did you use that <i class="v">n</i> is odd?</span><span lang="es">Una receta para <i class="v">n</i> impar: llena la columna <i class="v">c</i> con 2<i class="v">c</i> mód <i class="v">n</i>, pero pon <i class="v">c</i> en la diagonal. Comprueba que cada dígito aparece <i class="v">n</i> veces, que la fila <i class="v">r</i> suma −<i class="v">r</i> y la columna <i class="v">c</i> suma −<i class="v">c</i>, módulo <i class="v">n</i>. ¿Dónde usaste que <i class="v">n</i> es impar?</span></li>
+<li><span lang="en">What if you drop the rule "each digit exactly <i class="v">n</i> times"? Find a 2 × 2 grid that works. Which step of the proof in question 1 breaks?</span><span lang="es">¿Y si quitas la regla «cada dígito exactamente <i class="v">n</i> veces»? Encuentra una cuadrícula de 2 × 2 que funcione. ¿Qué paso de la demostración de la pregunta 1 falla?</span></li>
+</ol>
+</details>
+</div></section>
+
+<!-- ============ DICE ============ -->
+<section class="band" id="dice"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="en">The gota dice table</span><span lang="es">La mesa de dados de gotas</span> <span class="pz-tag">Ch 0, 6, 7</span></h2>
+<p class="note"><span lang="en">On Mojadito the coins are <b>gotas</b> (drops), and nobody spends real money here. Roll the dice and multiply the numbers. Before each roll, bet some gotas on what the product will be: even or odd, or its remainder mod 3. A right guess wins what you bet; a wrong one loses it. Start with 20 gotas and play many rounds.</span><span lang="es">En Mojadito las monedas son <b>gotas</b>, y aquí nadie gasta dinero de verdad. Lanza los dados y multiplica los números. Antes de cada tirada, apuesta algunas gotas a cómo será el producto: par o impar, o su residuo módulo 3. Si aciertas ganas lo que apostaste; si fallas, lo pierdes. Empieza con 20 gotas y juega muchas rondas.</span></p>
+</div>
+<aside class="box tool"><h3><span lang="en">Is the table fair?</span><span lang="es">¿Es justa la mesa?</span></h3>
+<p style="margin:0"><span lang="en">Keep an eye on the tally. Then switch from product to sum, or from 2 dice to 3, and see whether the tally changes shape. At the end, design payouts that make every bet fair.</span><span lang="es">Fíjate en el conteo. Luego cambia de producto a suma, o de 2 dados a 3, y mira si el conteo cambia de forma. Al final, diseña pagos que hagan justa cada apuesta.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div class="seg" id="dc-n" role="group" aria-label="Dice"></div>
+<div class="seg" id="dc-op" role="group" aria-label="Operation"></div>
+<div class="seg" id="dc-m" role="group" aria-label="Bet on"></div>
+</div>
+<div class="row pz-ctl">
+<div class="seg" id="dc-pick" role="group" aria-label="Your guess"></div>
+<div class="field"><label class="lbl" for="dc-bet"><span lang="en">Bet (gotas)</span><span lang="es">Apuesta (gotas)</span></label><input type="number" id="dc-bet" min="1" max="20" value="2" style="width:5em"></div>
+<button type="button" id="dc-roll" class="primary"><span lang="en">Roll</span><span lang="es">Lanzar</span></button>
+<button type="button" id="dc-reset"><span lang="en">New purse</span><span lang="es">Bolsa nueva</span></button>
+</div>
+<div class="pz-dice"><div id="dc-dice" class="dc-dice" aria-live="polite"></div><p id="dc-purse" class="pz-big"></p></div>
+<p class="status" id="dc-stat" aria-live="polite"></p>
+<div id="dc-tally" class="dc-tally"></div>
+<div class="box cy">
+<h3><span lang="en">Design a fair table</span><span lang="es">Diseña una mesa justa</span></h3>
+<p class="note" style="margin-top:0"><span lang="en">Set what each winning bet pays for every gota bet. The table below uses the exact chances (from all equally likely rolls) to find your average gain per gota, and then plays 1,000 rounds to compare.</span><span lang="es">Elige cuánto paga cada apuesta ganadora por cada gota apostada. La tabla de abajo usa las probabilidades exactas (de todas las tiradas igualmente probables) para hallar tu ganancia promedio por gota, y luego juega 1000 rondas para comparar.</span></p>
+<div id="dc-fair"></div>
+<button type="button" id="dc-sim"><span lang="en">Play 1,000 rounds of each bet</span><span lang="es">Jugar 1000 rondas de cada apuesta</span></button>
+<p class="status" id="dc-simout" aria-live="polite"></p>
+</div>
+<details class="box lab"><summary><span lang="en">Explain it</span><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="en">A product of whole numbers is odd only when every factor is odd. Show that with 2 dice the product is odd 1/4 of the time, and with <i class="v">k</i> dice (1/2)<sup><i class="v">k</i></sup> of the time. What payout makes a bet on odd fair with 2 dice? With 3?</span><span lang="es">Un producto de enteros es impar solo cuando todos los factores son impares. Muestra que con 2 dados el producto es impar 1/4 de las veces, y con <i class="v">k</i> dados (1/2)<sup><i class="v">k</i></sup> de las veces. ¿Qué pago hace justa una apuesta a impar con 2 dados? ¿Y con 3?</span></li>
+<li><span lang="en">Mod 3, the product is 0 with chance 1 − (2/3)<sup><i class="v">k</i></sup> (5/9 with two dice). Why are remainders 1 and 2 always exactly tied, for any number of dice? (Think of 2 as −1.)</span><span lang="es">Módulo 3, el producto es 0 con probabilidad 1 − (2/3)<sup><i class="v">k</i></sup> (5/9 con dos dados). ¿Por qué los residuos 1 y 2 siempre empatan exactamente, con cualquier cantidad de dados? (Piensa en 2 como −1.)</span></li>
+<li><span lang="en">Switch to sums. Why is a bet on the sum's parity, or on its remainder mod 3, always fair, however many dice you roll?</span><span lang="es">Cambia a sumas. ¿Por qué una apuesta a la paridad de la suma, o a su residuo módulo 3, siempre es justa, sin importar cuántos dados lances?</span></li>
+<li><span lang="en">Bet on the product being a multiple of 6. With two dice the chance is 3/4 × 5/9 = 5/12. Why may you multiply the mod 2 and mod 3 chances? (A die's remainders mod 2 and mod 3 are independent: Chapter 7.)</span><span lang="es">Apuesta a que el producto sea múltiplo de 6. Con dos dados la probabilidad es 3/4 × 5/9 = 5/12. ¿Por qué se pueden multiplicar las probabilidades módulo 2 y módulo 3? (Los residuos de un dado módulo 2 y módulo 3 son independientes: capítulo 7.)</span></li>
+</ol>
+</details>
+</div></section>
+</div>
+
 <section class="band alt"><div class="wrap pager"><a href="workshop.html">← The Workshop</a><a href="observatory.html">The Observatory →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · The Game Room · draft · UCI Math CEO</div></footer>
 
 <script src="book.js"></script>
 <script src="rooms.js"></script>
 <script src="tower-mancala.js"></script>
+<script src="puzzles.js"></script>
 <script>
 {
 const R=MWR,{$}=R;
