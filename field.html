@@ -34,7 +34,7 @@
 <body>
 
 <nav class="toc" aria-label="Field Station sections"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#about">The station</a><a href="#ch0">Ch 0</a><a href="#ch1">Ch 1</a><a href="#ch2">Ch 2</a><a href="#ch3">Ch 3</a><a href="#ch4">Ch 4</a><a href="#ch5">Ch 5</a><a href="#ch6">Ch 6</a>
+<a class="brand" href="index.html">Modular Worlds</a><a href="#about">The station</a><a href="#ch0">Ch 0</a><a href="#ch1">Ch 1</a><a href="#ch2">Ch 2</a><a href="#ch3">Ch 3</a><a href="#ch4">Ch 4</a><a href="#ch5">Ch 5</a><a href="#ch6">Ch 6</a><a href="#ch7">Ch 7</a><a href="#ch8">Ch 8</a>
 </div></nav>
 
 <header class="band hero" id="about"><div class="wrap">
@@ -353,7 +353,93 @@
 <p class="fq"><b>Field question:</b> a 64-bit count of seconds wraps after 2<sup>63</sup> seconds. Roughly how many years is that?</p>
 </article>
 </div>
-<p class="small" style="margin-top:16px">More cards arrive with each chapter: splitting big calculations (Chapter 7), random numbers (Chapter 8), secure websites (Chapter 9) and right triangles (Chapter 10).</p>
+</div></section>
+
+<!-- ============ Chapter 7 ============ -->
+<section class="band alt" id="ch7"><div class="wrap">
+<h2>Chapter 7 · The Calendar Isles: the Chinese Remainder Theorem</h2>
+<div class="fgrid">
+
+<article class="fcard" id="rns">
+<span class="ftag">Computer science</span>
+<h3>Split the work</h3>
+<p>Some processors and cryptography libraries do arithmetic on several small clocks at once instead of one huge number, because small clocks can work in parallel and never carry digits to each other. Here the clocks are 999, 1000 and 1001, which share no factor. Their product is almost a billion.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="rnsa">a</label><input id="rnsa" type="number" value="12345" min="0" max="31600" style="width:7em"></div><div><label for="rnsb">b</label><input id="rnsb" type="number" value="6789" min="0" max="31600" style="width:7em"></div><button id="rnsgo">Multiply on three clocks</button></div>
+<div class="out" id="rnsout" aria-live="polite"></div>
+</div>
+<p class="back"><b>Back to the math:</b> each small clock multiplies on its own (Theorem 6.2), and the Chinese Remainder Theorem glues the three answers into one number below 999 · 1000 · 1001 (<a href="ch7.html#general">Corollary 7.4</a>).</p>
+<p class="fq"><b>Field question:</b> why must a and b stay below about 31,600? What goes wrong if the product is bigger than 999 · 1000 · 1001?</p>
+</article>
+
+<article class="fcard" id="share">
+<span class="ftag">Security</span>
+<h3>Share a secret, two of three</h3>
+<p>A vault code is split among three keepers so that any two of them can open it, but no single keeper can. Each keeper gets the code on a different prime clock: 11, 13 or 17. This idea, built on remainders, is known as Mignotte's scheme (1983).</p>
+<div class="demo">
+<div class="ctrl"><div><label for="shs">Secret (18 to 142)</label><input id="shs" type="number" value="100" min="18" max="142" style="width:6em"></div><div><label for="shp">Keepers who meet</label><select id="shp"><option value="0,1">1 and 2</option><option value="0,2">1 and 3</option><option value="1,2">2 and 3</option><option value="0">only keeper 1</option><option value="2">only keeper 3</option></select></div><button id="shgo">Open the vault</button></div>
+<div class="out" id="shout" aria-live="polite"></div>
+</div>
+<p class="back"><b>Back to the math:</b> two shares fix the secret mod 11 · 13 = 143 or more, and the secret is smaller than that (<a href="ch7.html#theory">Theorem 7.2</a>). One share fixes it only mod 17 at best, which leaves several candidates.</p>
+<p class="fq"><b>Field question:</b> why must the secret be bigger than 17 and smaller than 143? Design a scheme where any three of four keepers can open the vault.</p>
+</article>
+
+<article class="fcard" id="ganzhi">
+<span class="ftag">Calendars</span>
+<h3>The 60-year cycle</h3>
+<p>The traditional Chinese calendar names years with one of 10 heavenly stems and one of 12 earthly branches (the animals of the zodiac), both advancing every year. The pair repeats after 60 years, not 120. The year that began in February 2026 is <i>bǐngwǔ</i>, the year of the Fire Horse.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="gzy">Year</label><input id="gzy" type="number" value="2026" min="-2000" max="3000" style="width:6em"></div><button id="gzgo">Name the year</button></div>
+<div class="out" id="gzout" aria-live="polite"></div>
+</div>
+<p class="back"><b>Back to the math:</b> gcd(10, 12) = 2, so only the stem–branch pairs whose positions agree mod 2 ever happen, and the cycle is lcm(10, 12) = 60 (<a href="ch7.html#general">Theorem 7.3</a>), just as the Maya Calendar Round is lcm(260, 365).</p>
+<p class="fq"><b>Field question:</b> can a year ever be a Wood Horse? Which animals can go with the Fire stems?</p>
+</article>
+</div>
+</div></section>
+
+<!-- ============ Chapter 8 ============ -->
+<section class="band" id="ch8"><div class="wrap">
+<h2>Chapter 8 · Fermat's Lighthouse: orders and powers</h2>
+<div class="fgrid">
+
+<article class="fcard" id="lehmer">
+<span class="ftag">Computer science</span>
+<h3>Random numbers from a lamp</h3>
+<p>A computer cannot roll dice. A classic way to get numbers that look random is a lamp: multiply by 16807 on the clock of the prime 2<sup>31</sup> − 1 = 2,147,483,647, over and over. Park and Miller recommended it in 1988 as a "minimal standard". The map on this book's cover uses this very lamp to scatter its waves.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="lgs">Seed</label><input id="lgs" type="number" value="7" min="1" max="2147483646" style="width:9em"></div><button id="lggo">Flash 8 times</button></div>
+<div class="out" id="lgout" aria-live="polite"></div>
+</div>
+<p class="back"><b>Back to the math:</b> 16807 = 7<sup>5</sup> is a primitive root mod 2<sup>31</sup> − 1, so the lamp visits every nonzero mark before it repeats: a period of 2<sup>31</sup> − 2 (<a href="ch8.html#theory">orders, Theorem 8.2</a>). Such numbers are fine for games and maps, but too predictable for secrets.</p>
+<p class="fq"><b>Field question:</b> if you know one output, can you predict the next? Why does that matter for passwords?</p>
+</article>
+
+<article class="fcard" id="shuffle">
+<span class="ftag">Magic</span>
+<h3>Eight perfect shuffles</h3>
+<p>A perfect out-shuffle cuts a deck exactly in half and interleaves the cards one by one, keeping the top card on top. Magicians who can do it know that 8 out-shuffles return a 52-card deck to its starting order.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="shn">Cards (even)</label><input id="shn" type="number" value="52" min="4" max="1000" step="2" style="width:6em"></div><button id="shfgo">Shuffle until home</button></div>
+<div class="out" id="shfout" aria-live="polite"></div>
+</div>
+<p class="back"><b>Back to the math:</b> with positions 0 to <i class="v">n</i> − 1, an out-shuffle sends position <i class="v">i</i> to 2<i class="v">i</i> mod (<i class="v">n</i> − 1) and keeps the last card in place, so the number of shuffles is ord<sub><i class="v">n</i>−1</sub>(2) (<a href="ch8.html#theory">Theorem 8.2</a>).</p>
+<p class="fq"><b>Field question:</b> which deck sizes up to 100 need the most shuffles? What do those <i class="v">n</i> − 1 have in common?</p>
+</article>
+
+<article class="fcard" id="keyprime">
+<span class="ftag">Security</span>
+<h3>Hunting a prime for a key</h3>
+<p>Every secure website needs fresh primes with hundreds of digits (Chapter 9). Nobody has a list. A computer picks random odd numbers of the right size and tests each one with the square-root check until one passes many rounds.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="kpd">Digits</label><input id="kpd" type="number" value="100" min="5" max="200" style="width:5em"></div><button id="kpgo">Hunt</button></div>
+<div class="out" id="kpout" aria-live="polite"></div>
+</div>
+<p class="back"><b>Back to the math:</b> fast powers make each test quick (<a href="ch8.html#fast">Proposition 8.8</a>), and a composite number fails the square-root check for most bases (<a href="ch8.html#liars">Proposition 8.10</a>). Primes are common enough: about one number in 2.3 · <i class="v">d</i> near 10<sup><i class="v">d</i></sup> is prime.</p>
+<p class="fq"><b>Field question:</b> how many odd candidates did the hunt need for 100 digits? Compare with 2.3 · 100 / 2 ≈ 115.</p>
+</article>
+</div>
+<p class="small" style="margin-top:16px">More cards arrive with each chapter: secure websites (Chapter 9) and right triangles (Chapter 10).</p>
 </div></section>
 
 <section class="band"><div class="wrap pager"><a href="index.html">← Contents</a><a href="lab.html">The Proof Lab</a><a href="rooms.html">The Studio →</a></div></section>
@@ -472,6 +558,59 @@ function y38(){const k=Math.floor(num('#ys'));if(!Number.isFinite(k)){$('#ysout'
   const iso=t=>new Date(t*1000).toISOString().replace('T',' ').replace('.000Z',' UTC');
   $('#ysout').textContent=`True count: ${fmt(raw)} s → ${iso(raw)}\nOn the 2^32 clock it lands on ${fmt(wr)}\nwhich the computer reads as ${iso(wr)}`+(raw!==wr?'\n✗ Wrapped around.':'\n✓ Still fits.')}
 $('#ysgo').addEventListener('click',y38);y38();
+/* Ch7: residue arithmetic */
+function rnsF(){const a=Math.floor(num('#rnsa')),b=Math.floor(num('#rnsb'));if(!(a>=0&&b>=0&&a<=31600&&b<=31600)){$('#rnsout').textContent='Use whole numbers from 0 to 31,600.';return}
+  const M=[999,1000,1001],N=999*1000*1001,r=M.map(m=>(a%m)*(b%m)%m);
+  const inv=(x,m)=>{let [o,t]=[x%m,m],[u,v]=[1,0];while(t){const q=Math.floor(o/t);[o,t]=[t,o-q*t];[u,v]=[v,u-q*v]}return ((u%m)+m)%m};
+  let x=0n;M.forEach((m,i)=>{const Mi=N/m;x+=BigInt(r[i])*BigInt(Mi)*BigInt(inv(Mi%m,m))});x%=BigInt(N);
+  $('#rnsout').textContent=M.map((m,i)=>`mod ${m}: ${a%m} × ${b%m} ≡ ${r[i]}`).join('\n')+`\nGlued by the CRT: ${fmt(Number(x))}\nDirect product:    ${fmt(a*b)} ${Number(x)===a*b?'✓':'✗'}`}
+$('#rnsgo').addEventListener('click',rnsF);rnsF();
+
+/* Ch7: secret sharing */
+function shF(){const S=Math.floor(num('#shs'));if(!(S>=18&&S<=142)){$('#shout').textContent='Pick a secret from 18 to 142.';return}
+  const P=[11,13,17],who=$('#shp').value.split(',').map(Number);
+  let t=`Shares: keeper 1 gets ${S%11} (mod 11), keeper 2 gets ${S%13} (mod 13), keeper 3 gets ${S%17} (mod 17).\n`;
+  const L=[];for(let x=18;x<=142;x++)if(who.every(i=>x%P[i]===S%P[i]))L.push(x);
+  t+=`${who.length>1?'Keepers':'Keeper'} ${who.map(i=>i+1).join(' and ')} ${who.length>1?'know':'knows'} x mod ${who.map(i=>P[i]).join(' · ')}.\n`;
+  t+=L.length===1?`Only one possible code from 18 to 142: ${L[0]} ✓ The vault opens.`:`${L.length} possible codes from 18 to 142: ${L.join(', ')}. The vault stays shut.`;
+  $('#shout').textContent=t}
+$('#shgo').addEventListener('click',shF);shF();
+
+/* Ch7: sexagenary cycle */
+function gzF(){const y=Math.floor(num('#gzy'));if(!Number.isFinite(y)){$('#gzout').textContent='Type a year.';return}
+  const ST=['jiǎ','yǐ','bǐng','dīng','wù','jǐ','gēng','xīn','rén','guǐ'],EL=['Wood','Wood','Fire','Fire','Earth','Earth','Metal','Metal','Water','Water'];
+  const BR=['zǐ (Rat)','chǒu (Ox)','yín (Tiger)','mǎo (Rabbit)','chén (Dragon)','sì (Snake)','wǔ (Horse)','wèi (Goat)','shēn (Monkey)','yǒu (Rooster)','xū (Dog)','hài (Pig)'];
+  const md=(a,m)=>((a%m)+m)%m,s=md(y-4,10),b=md(y-4,12),c=md(y-4,60);
+  $('#gzout').textContent=`${y}: stem ${s+1} of 10, ${ST[s]} (${EL[s]}); branch ${b+1} of 12, ${BR[b]}\nYear ${c+1} of the 60-year cycle (counting 1984 as year 1).\n${y} − 4 = ${y-4} ≡ ${s} (mod 10) and ≡ ${b} (mod 12); both are ${s%2?'odd':'even'}, as they must be.\nThe same pair returns in ${y+60}.`}
+$('#gzgo').addEventListener('click',gzF);gzF();
+
+/* Ch8: Lehmer lamp */
+function lgF(){let x=Math.floor(num('#lgs'));const M=2147483647;if(!(x>=1&&x<M)){$('#lgout').textContent='Seed from 1 to 2,147,483,646.';return}
+  const out=[];for(let i=0;i<8;i++){x=x*16807%M;out.push(x)}
+  $('#lgout').textContent=out.map((v,i)=>`flash ${i+1}: ${fmt(v)}   → ${(v/M).toFixed(6)}`).join('\n')}
+$('#lggo').addEventListener('click',lgF);lgF();
+
+/* Ch8: perfect shuffles */
+function shfF(){let n=Math.floor(num('#shn'));if(!(n>=4&&n<=1000)||n%2){$('#shfout').textContent='Use an even number of cards from 4 to 1000.';return}
+  let deck=[...Array(n).keys()],k=0;const start=deck.join();
+  do{const top=deck.slice(0,n/2),bot=deck.slice(n/2);deck=[];for(let i=0;i<n/2;i++)deck.push(top[i],bot[i]);k++}while(deck.join()!==start&&k<2000);
+  let o=1,p=2%(n-1);while(p!==1%(n-1)){p=p*2%(n-1);o++}
+  $('#shfout').textContent=`Shuffling ${n} cards: back in order after ${k} out-shuffle${k===1?'':'s'}.\nord_${n-1}(2) = ${o} ${o===k?'✓':''}`}
+$('#shfgo').addEventListener('click',shfF);shfF();
+
+/* Ch8: prime hunt */
+function kpF(){const d=Math.floor(num('#kpd'));if(!(d>=5&&d<=200)){$('#kpout').textContent='Pick 5 to 200 digits.';return}
+  $('#kpout').textContent='Hunting…';setTimeout(()=>{
+  const rnd=()=>{let s=String(1+Math.floor(Math.random()*9));for(let i=1;i<d;i++)s+=Math.floor(Math.random()*10);return BigInt(s)};
+  const pm=(b,e,m)=>{let r=1n;b%=m;while(e>0n){if(e&1n)r=r*b%m;b=b*b%m;e>>=1n}return r};
+  const SP=[3n,5n,7n,11n,13n,17n,19n,23n,29n,31n,37n,41n,43n,47n];
+  const mr=(n,a)=>{let d0=n-1n,s=0;while(!(d0&1n)){d0>>=1n;s++}let x=pm(a,d0,n);if(x===1n||x===n-1n)return true;for(let i=1;i<s;i++){x=x*x%n;if(x===n-1n)return true}return false};
+  let n=rnd();if(!(n&1n))n+=1n;let tries=0,smallOut=0;const t0=performance.now();
+  for(;;n+=2n){tries++;if(SP.some(p=>n%p===0n&&n!==p)){smallOut++;continue}
+    if([2n,3n,5n,7n,11n,13n,17n,19n,23n,29n].every(a=>mr(n,a)))break}
+  $('#kpout').textContent=`Found (probably prime, passed 10 bases):\n${n}\nOdd candidates tried: ${tries} (${smallOut} removed quickly by small primes)\nTime: ${Math.round(performance.now()-t0)} ms`},30)}
+$('#kpgo').addEventListener('click',kpF);
+
 }
 </script>
 </body>

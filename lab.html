@@ -74,7 +74,7 @@
 
 <header class="band hero"><div class="wrap two">
 <div>
-<div class="kicker">Modular Worlds · companion to Chapters 0–6</div>
+<div class="kicker">Modular Worlds · companion to Chapters 0–8</div>
 <h1>The Proof Lab</h1>
 <p class="lede">Behind the harbor in Mojadito, Lucía found an old laboratory. Every flask holds a number, and the shelves are labelled with recipes: <i>produce an even from two odds</i>, <i>produce a full trio from one extra and one short</i>, and later in the voyage, <i>pack crates of d into crates of d</i>. The rules of the lab are the rules of arithmetic. Follow them, and you produce a proof.</p>
 <p>Each recipe can be produced in more than one way. Find a route, pass Kevin's safety inspection, and the lab writes up your report.</p>
@@ -233,17 +233,27 @@ const CLAIMS=[
   dist:{def:'Because a and b share no factor, Bézout writes 1 as a mix of a and b. Multiply c by that 1: one part is a times something, and the other contains bc, which a divides. Both parts are whole crates of size a, so c is too.',
    lem:'Write c as c times a Bézout mix of a and b. Both products are multiples of a: one contains a, the other contains bc. Multiples of a add up to a multiple of a.',
    mix:'Write c as c times a Bézout mix of a and b, then show that each part is made of crates of size a, by unpacking or by known rules.'}},
- {id:'c15',ch:'Chapter 6 · Clockwork Isles',title:'Clocks add',stmt:'If m divides a − b and m divides c − d, then m divides (a + c) − (b + d). In clock language: a ≡ b and c ≡ d give a + c ≡ b + d (mod m).',g:'m',goal:'multg',lhs:'(a + c) − (b + d)',given:'a ≡ b and c ≡ d (mod m), so m | a − b and m | c − d; regroup: (a + c) − (b + d) = (a − b) + (c − d)',
+ {id:'c18',ch:'Chapter 6 · Clockwork Isles',title:'Clocks add',stmt:'If m divides a − b and m divides c − d, then m divides (a + c) − (b + d). In clock language: a ≡ b and c ≡ d give a + c ≡ b + d (mod m).',g:'m',goal:'multg',lhs:'(a + c) − (b + d)',given:'a ≡ b and c ≡ d (mod m), so m | a − b and m | c − d; regroup: (a + c) − (b + d) = (a − b) + (c − d)',
   start:{mode:'sum',terms:[{t:'mult',of:'m',n:'a − b'},{t:'mult',of:'m',n:'c − d'}]},routes:['def','lem'],zero:'a = b',ex:'12 ≡ 2 and 9 ≡ 4 (mod 5), and 21 ≡ 6',
   hint:'The flasks already show the regrouped difference (a − b) + (c − d). The route by earlier results needs the rule from Crates add up (Chapter 1).',
   dist:{def:'Each difference is made of whole crates of size m. Put the two differences together and you still have only whole crates, so the two sums land on the same mark of the clock.',
    lem:'Both differences are multiples of m, and multiples of m add up to a multiple of m. That difference is exactly the difference of the two sums.'}},
- {id:'c16',ch:'Chapter 6 · Clockwork Isles',title:'Clocks multiply',stmt:'If m divides a − b and m divides c − d, then m divides ac − bd. In clock language: a ≡ b and c ≡ d give ac ≡ bd (mod m).',g:'m',goal:'multg',lhs:'ac − bd',given:'a ≡ b and c ≡ d (mod m), so m | a − b and m | c − d; add and subtract ad: ac − bd = a(c − d) + d(a − b)',
+ {id:'c19',ch:'Chapter 6 · Clockwork Isles',title:'Clocks multiply',stmt:'If m divides a − b and m divides c − d, then m divides ac − bd. In clock language: a ≡ b and c ≡ d give ac ≡ bd (mod m).',g:'m',goal:'multg',lhs:'ac − bd',given:'a ≡ b and c ≡ d (mod m), so m | a − b and m | c − d; add and subtract ad: ac − bd = a(c − d) + d(a − b)',
   start:{mode:'sum',terms:[{t:'mul',n:'a(c − d)',parts:[{t:'int',n:'a'},{t:'mult',of:'m',n:'c − d'}]},{t:'mul',n:'d(a − b)',parts:[{t:'int',n:'d'},{t:'mult',of:'m',n:'a − b'}]}]},routes:['def','lem','mix'],zero:'c = d',ex:'7 ≡ 2 and 9 ≡ 4 (mod 5), and 63 ≡ 8',
   hint:'This is Theorem 6.2 for products. The trick ac − bd = a(c − d) + d(a − b) is already on the bench. The route by earlier results needs the rules from Crates add up and Crates scale.',
   dist:{def:'Adding and subtracting ad splits the difference into two products, and each one contains a difference made of whole crates of size m. Whole crates, taken any number of times and added, are still whole crates.',
    lem:'Each product contains a multiple of m, so each is a multiple of m, and two multiples of m add up to a multiple of m. So ac and bd land on the same mark.',
-   mix:'Split ac − bd into a(c − d) + d(a − b), then show that each part is made of crates of size m, by unpacking or by known rules.'}}];
+   mix:'Split ac − bd into a(c − d) + d(a − b), then show that each part is made of crates of size m, by unpacking or by known rules.' }},
+ {id:'c20',ch:'Chapter 7 · The Calendar Isles',title:'Two clocks agree',stmt:'If gcd(m, n) = 1, m divides x − y and n divides x − y, then mn divides x − y. In clock language: if two days look the same on both dials, they look the same on the mn-clock.',g:'mn',goal:'multg',lhs:'x − y',given:'gcd(m, n) = 1, so mu + nv = 1 (Bézout); m | x − y and n | x − y. Multiply x − y by 1 = mu + nv: x − y = (x − y)mu + (x − y)nv, where (x − y)m is m times a multiple of n and (x − y)n is n times a multiple of m',
+  start:{mode:'sum',terms:[{t:'mul',n:'(x − y)mu',parts:[{t:'mult',of:'mn',n:'(x − y)m'},{t:'int',n:'u'}]},{t:'mul',n:'(x − y)nv',parts:[{t:'mult',of:'mn',n:'(x − y)n'},{t:'int',n:'v'}]}]},routes:['def','lem','mix'],zero:'x = y',ex:'gcd(4, 9) = 1, 4 | 72 and 9 | 72, and 36 | 72',
+  hint:'This is Lemma 7.1. Bézout has already split x − y on the bench. Since n | x − y, the number (x − y)m is m times a multiple of n, so a multiple of mn; the same for (x − y)n. The route by earlier results needs the rules from Crates add up and Crates scale.',
+  dist:{def:'Bézout writes 1 as mu + nv. Multiply x − y by it: one part contains m times a multiple of n, the other n times a multiple of m. Both are whole crates of size mn, so x − y is too.',
+   lem:'Each part is a multiple of mn times an integer, so a multiple of mn, and two multiples of mn add up to a multiple of mn.',
+   mix:'Split x − y with Bézout into (x − y)mu + (x − y)nv, then show that each part is made of crates of size mn, by unpacking or by known rules.'}},
+ {id:'c21',ch:'Chapter 8 · Fermat’s Lighthouse',title:'A lamp at home stays home',stmt:'If m divides a − 1, then m divides aᵏ − 1 for every k ≥ 1. In clock language: a ≡ 1 gives aᵏ ≡ 1 (mod m).',g:'m',goal:'multg',lhs:'aᵏ − 1',given:'m | a − 1; factor: aᵏ − 1 = (a − 1)(aᵏ⁻¹ + ⋯ + a + 1)',
+  start:{mode:'prod',factors:[[{t:'mult',of:'m',n:'a − 1'}],[{t:'int',n:'aᵏ⁻¹ + ⋯ + a + 1'}]]},routes:['def'],zero:'a = 1',ex:'7 | 8 − 1, and 7 | 8³ − 1 = 511 = 7 · 73',
+  hint:'This is the step behind Theorem 8.2: (aᵈ)^q ≡ 1. The factorization is already on the bench; it is Crates scale in disguise.',
+  dist:{def:'aᵏ − 1 is (a − 1) taken (aᵏ⁻¹ + ⋯ + 1) times, and a − 1 is made of whole crates of size m. Whole crates taken any number of times are still whole crates.'}}];
 const LEMMAS=[
  {id:'L1',txt:'odd + 1 = even',from:'c1',pat:['1','odd'],out:'even'},
  {id:'L2',txt:'even + even = even',from:'c2',pat:['even','even'],out:'even'},

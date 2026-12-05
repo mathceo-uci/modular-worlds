@@ -209,3 +209,15 @@ details.sched li{margin:4px 0}
 .epvideo{margin:14px 0 10px}
 .epvideo video{display:block;width:100%;max-width:760px;aspect-ratio:16/9;border-radius:10px;background:#1c1f3a;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .epvideo figcaption{font-size:.9rem;opacity:.8;margin-top:6px}
+/* "What if" labs: change one condition, conjecture, explode, revise, explain; reverse mode */
+.whatif{border:2px solid var(--sea);border-radius:14px;padding:16px 18px;background:var(--bg)}
+.whatif .wk{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--sea);margin-bottom:4px}
+.wsteps{list-style:none;counter-reset:ws;padding:0;margin:10px 0 0}
+.wsteps>li{counter-increment:ws;position:relative;padding:10px 0 10px 42px;border-top:1px solid var(--line)}
+.wsteps>li::before{content:counter(ws);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;border:2px solid var(--sea);display:flex;align-items:center;justify-content:center;font-weight:700}
+.wsteps>li[hidden]{display:none}
+.wsteps h4{margin:2px 0 6px;font-size:17px}
+.wsteps .tbl td,.wsteps .tbl th{text-align:center;padding:4px 8px;font-size:14px}
+.wsteps .mark{font-weight:700}
+.wchoice{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.wchoice label{display:flex;gap:8px;align-items:center;font-weight:400}

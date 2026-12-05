@@ -776,6 +776,183 @@ def ch6():
     p.border(16)
     return p.save(OUT + 'ch6.jpg')
 
+
+def tickdial(p, x, y, R, marks, major=None, face='#f6ecd0', rim='#3a2a1a', hand=None):
+    """A dial with exactly `marks` ticks (every `major`-th tick longer)."""
+    p.lift(p.ellipse_mask(x, y, R, R), 1.0)
+    p.wash(p.ellipse_mask(x, y, R, R), face, 0.55, wobble=1.2, edge=0.9)
+    p.ink([(x + R * math.cos(t), y + R * math.sin(t)) for t in np.linspace(0, 6.3, 60)], 2.2, rim, 0.85)
+    thin = marks > 40
+    for k in range(marks):
+        a = -math.pi / 2 + 2 * math.pi * k / marks
+        big = (major and k % major == 0) or k == 0
+        r0 = R * (0.74 if big else 0.84)
+        p.ink([(x + r0 * math.cos(a), y + r0 * math.sin(a)), (x + R * 0.94 * math.cos(a), y + R * 0.94 * math.sin(a))],
+              (1.6 if big else 0.8) if thin else (2.0 if k else 3.0), '#1d2433', 0.85, 0.1)
+    if hand is not None:
+        a = -math.pi / 2 + hand
+        p.ink([(x, y), (x + R * 0.6 * math.cos(a), y + R * 0.6 * math.sin(a))], 3.0, '#c8401a', 0.95, 0.2)
+        p.wash(p.ellipse_mask(x, y, 5, 5), '#3a2a1a', 0.9, wobble=0.5)
+
+
+def ch7():
+    """The Calendar Isles: a stepped tower with a 260-dial and a 365-dial; shore towers with 4- and 6-dials."""
+    p = Painting(W, H, seed=77)
+    SEA = 560
+    yy = np.mgrid[0:H, 0:W][0]
+    tower = p.poly_mask([(560, SEA + 10), (600, 470), (640, 470), (660, 380), (700, 380), (720, 290), (760, 290), (775, 205),
+                         (1025, 205), (1040, 290), (1080, 290), (1100, 380), (1140, 380), (1160, 470), (1200, 470), (1240, SEA + 10)])
+    signm = p.rect_mask(1180, 640, 1560, 760)
+    small = np.clip(p.rect_mask(140, 300, 250, SEA) + p.rect_mask(330, 340, 440, SEA), 0, 1)
+    res = np.clip(tower + signm + small, 0, 1)
+    sky_bands(p, 0, SEA - 40, ['#f0b3c4', '#c9a3d8', '#f5c9a0', '#b9c8ec', '#e9a6c0'], reserve=res, n=9, gap=10, strength=0.5, seed=71)
+    sun = p.ellipse_mask(900, 120, 58, 58)
+    p.lift(sun, 1.0); p.wash(sun, '#f2c014', 0.85, wobble=1.0, edge=0.95)
+    # patchwork town along the shore (behind the tower)
+    rnd = random.Random(72)
+    cols = ['#e8452a', '#f2a33a', '#2b6fb8', '#3fb08a', '#c8401a', '#8338ec', '#f2c014', '#e86aa0']
+    x = 0
+    while x < W:
+        w = rnd.uniform(60, 120); h = rnd.uniform(70, 150)
+        if not (520 < x + w / 2 < 1280) and not (120 < x + w / 2 < 460):
+            blk = [(x, SEA + 10), (x + w, SEA + 10), (x + w, SEA - h), (x, SEA - h)]
+            p.wash(p.poly_mask(blk), rnd.choice(cols), 0.75, wobble=2, edge=0.8, reserve=res)
+            if rnd.random() < 0.5:
+                p.wash(p.ellipse_mask(x + w / 2, SEA - h, w / 2, w / 3) * (yy < SEA - h), rnd.choice(cols), 0.8, wobble=1.5, edge=0.8, reserve=res)
+            for _ in range(rnd.randint(1, 2)):
+                wx, wy = x + rnd.uniform(0.2, 0.8) * w, SEA - rnd.uniform(0.3, 0.8) * h
+                p.wash(p.ellipse_mask(wx, wy, 5, 8), '#2a2a3a', 0.8, wobble=0.5)
+        x += w + rnd.uniform(-4, 6)
+    # sea and boats
+    sea = p.rect_mask(0, SEA + 10, W, H)
+    fill_strokes(p, sea, ['#1d7fb0', '#2b6fb8', '#1d9ab0', '#3a86c8'], SEA + 10, H, thick=24, strength=0.6, seed=73, reserve=signm, amp=3)
+    for (bx, by, L, fl) in ((160, 690, 90, '#e8452a'), (420, 720, 110, '#f2c014'), (900, 700, 80, '#3fb08a')):
+        boat(p, bx, by, L, hull=['#c8401a', '#2b6fb8', '#8338ec'][int(bx) % 3], flag=fl, seed=int(bx))
+    for _ in range(40):
+        x, y = rnd.uniform(20, 1150), rnd.uniform(SEA + 30, 790)
+        p.ink([(x, y), (x + 10, y - 4), (x + 20, y)], 1.1, '#e8f4fb', 0.6, 0.3)
+    # the stepped stone tower
+    p.lift(tower, 1.0)
+    fill_strokes(p, tower, ['#d6b48a', '#c9a07a', '#e0c49a'], 205, SEA + 10, thick=30, strength=0.55, seed=74)
+    for y0 in (290, 380, 470):
+        p.ink([(560 + (SEA - y0) * 0.0, y0), (1240, y0)], 1.4, '#6a4a2a', 0.5, 1.0)
+    p.ink([(560, SEA + 10), (600, 470), (640, 470), (660, 380), (700, 380), (720, 290), (760, 290), (775, 205),
+           (1025, 205), (1040, 290), (1080, 290), (1100, 380), (1140, 380), (1160, 470), (1200, 470), (1240, SEA + 10)], 2.2, '#3a2a1a', 0.8)
+    stair = p.poly_mask([(870, SEA + 10), (930, SEA + 10), (915, 300), (885, 300)])
+    p.wash(stair, '#a8785a', 0.6, wobble=1.5)
+    for y in range(310, SEA, 18):
+        p.ink([(884 - (y - 300) * 0.06, y), (916 + (y - 300) * 0.06, y)], 1.0, '#5a3a24', 0.6, 0.3)
+    # two dials, 260 and 365 marks, joined by gear teeth
+    tickdial(p, 790, 300, 92, 260, major=20, hand=2 * math.pi * 40 / 260)
+    tickdial(p, 1010, 300, 104, 365, major=20, hand=2 * math.pi * 40 / 365)
+    for k in range(9):
+        gx = 870 + k * 7.5 + 4
+        p.wash(p.rect_mask(gx, 288, gx + 4, 312), '#b8862a', 0.9, wobble=0.5)
+    for (lx, lab) in ((790, '260'), (1010, '365')):
+        p.lift(p.rect_mask(lx - 40, 418, lx + 40, 456), 0.8)
+        p.text((lx, 437), lab, 30, RB, '#1d2433', 0.92)
+    # two small shore towers: dials of 4 and 6 marks
+    for (tx, tw, ttop, marks, roof) in ((140, 110, 300, 4, '#2b6fb8'), (330, 110, 340, 6, '#c8401a')):
+        quad(p, [(tx, SEA + 10), (tx + tw, SEA + 10), (tx + tw, ttop), (tx, ttop)], '#e0c49a', 0.75, lw=1.4)
+        quad(p, [(tx - 8, ttop), (tx + tw + 8, ttop), (tx + tw / 2, ttop - 60)], roof, 0.85, lw=1.2)
+        clockface(p, tx + tw / 2, ttop + 60, 38, marks, hand=2 * math.pi / marks)
+        p.text((tx + tw / 2, ttop + 120), str(marks), 26, RB, '#1d2433', 0.9)
+    # jetty and sign
+    quad(p, [(1150, 770), (1600, 740), (1600, 770), (1150, 800)], '#7a5232', 0.85, lw=1.6)
+    p.lift(signm, 1.0)
+    quad(p, [(1184, 644), (1556, 644), (1556, 756), (1184, 756)], '#f4ead2', 0.5)
+    p.text((1370, 684), 'CALENDAR ISLES', 40, MARKER, '#1d2433', 0.92)
+    p.text((1370, 732), 'two clocks, one day', 22, ROBOTO + 'Roboto-Italic.ttf', '#5a3a24', 0.9)
+    p.border(16)
+    return p.save(OUT + 'ch7.jpg')
+
+
+def ch8():
+    """Fermat's Lighthouse: a ring of 13 lamps; the beam hops by doubling, 1 2 4 8 3 6 12 11 9 5 10 7."""
+    p = Painting(W, H, seed=88)
+    SEA = 500
+    yy, xx = np.mgrid[0:H, 0:W]
+    LX, LY = 1060, 205          # lantern centre
+    RR = 92                    # radius of the ring of 13 lamps
+    lh = p.poly_mask([(1010, 640), (1110, 640), (1092, 330), (1028, 330)])
+    ringm = p.ellipse_mask(LX, LY, RR + 52, RR + 52)
+    signm = p.rect_mask(90, 640, 560, 760)
+    beam = p.poly_mask([(LX - 150, LY - 10), (40, 300), (60, 440), (LX - 150, LY + 12)])
+    res = np.clip(lh + ringm + signm, 0, 1)
+    sky_bands(p, 0, SEA, ['#1d2a6a', '#2a2a7a', '#3a2a80', '#24306e', '#4a2f86'], reserve=res, n=9, gap=8, strength=0.85, seed=81)
+    stars(p, 70, (20, 20, 1580, SEA - 60), seed=82)
+    moon = p.ellipse_mask(300, 110, 46, 46) * (1 - p.ellipse_mask(322, 98, 42, 42))
+    p.lift(moon, 1.0); p.wash(moon, '#f6e27a', 0.8, wobble=0.8, edge=0.95)
+    # beam: lift first, then a warm wash
+    bm = gaussian(beam * (1 - res), 6)
+    p.lift(bm, 1.0); p.wash(bm, '#f7d56a', 0.45, wobble=2, edge=0.6)
+    # sea
+    sea = p.rect_mask(0, SEA, W, H)
+    fill_strokes(p, sea, ['#0c2f5f', '#123a73', '#1d3f80', '#0f2a55'], SEA, H, thick=26, strength=0.75, seed=83, reserve=signm, amp=3)
+    rnd = random.Random(84)
+    for _ in range(45):
+        x, y = rnd.uniform(20, 1580), rnd.uniform(SEA + 20, 790)
+        p.ink([(x, y), (x + 10, y - 4), (x + 20, y)], 1.1, '#c8d8f0', 0.5, 0.3)
+    # rocky island
+    rock = blob(1180, 650, 230, seed=85, sq=0.3)
+    rm = p.poly_mask(rock) * (yy > 590) * (1 - lh)
+    p.lift(rm, 1.0)
+    fill_strokes(p, rm, ['#8a7e96', '#6f6a86', '#9a8ea0', '#7a8a6a'], 560, 800, thick=28, strength=0.55, seed=86)
+    # the striped tower
+    p.lift(lh, 1.0)
+    p.wash(lh, '#f4ead2', 0.4, wobble=1.5)
+    for k, y0 in enumerate(range(330, 640, 56)):
+        band = lh * (yy >= y0) * (yy < y0 + 32)
+        p.wash(band, '#c8401a', 0.85, wobble=1.2, edge=0.8)
+    p.ink([(1010, 640), (1028, 330), (1092, 330), (1110, 640)], 2.0, '#1d2433', 0.8)
+    for y in (400, 510):
+        p.wash(p.rect_mask(1052, y, 1068, y + 26), '#1d2433', 0.8, wobble=0.5)
+    quad(p, [(1000, 332), (1120, 332), (1112, 318), (1008, 318)], '#3a2a1a', 0.9, lw=1.2)
+    # the ring of 13 lamps (a frontal dial around the lantern)
+    p.lift(ringm, 1.0)
+    p.wash(ringm, '#2a2f6a', 0.55, wobble=1.0, edge=0.9)
+    lan = p.rect_mask(LX - 26, LY - 30, LX + 26, LY + 58)
+    p.wash(lan, '#f6c94a', 0.6, wobble=1)
+    p.ink([(LX - 26, LY + 58), (LX - 26, LY - 30), (LX + 26, LY - 30), (LX + 26, LY + 58)], 1.8, '#1d2433', 0.85)
+    quad(p, [(LX - 36, LY - 30), (LX + 36, LY - 30), (LX, LY - 62)], '#c8401a', 0.9, lw=1.2)
+    P = lambda k: (LX + RR * math.sin(2 * math.pi * k / 13), LY - RR * math.cos(2 * math.pi * k / 13))
+    order = [1]
+    while len(order) < 13:
+        order.append(order[-1] * 2 % 13)
+    for a, b in zip(order[:-1], order[1:]):
+        (x1, y1), (x2, y2) = P(a), P(b)
+        n = int(math.hypot(x2 - x1, y2 - y1) / 11)
+        for t in np.linspace(0.12, 0.88, max(n, 2)):
+            x, y = x1 + (x2 - x1) * t, y1 + (y2 - y1) * t
+            p.wash(p.ellipse_mask(x, y, 2.2, 2.2), '#f7d56a', 0.9, wobble=0.3)
+    p.ink([(LX + (RR + 52) * math.cos(t), LY + (RR + 52) * math.sin(t)) for t in np.linspace(0, 6.3, 80)], 2.0, '#f4ead2', 0.8)
+    for k in range(13):
+        x, y = P(k)
+        m = p.ellipse_mask(x, y, 13, 13)
+        if k == 1:
+            g = gaussian(p.ellipse_mask(x, y, 30, 30), 8)
+            p.lift(g, 0.8); p.wash(g, '#f7d56a', 0.55, wobble=1)
+            p.wash(m, '#f2c014', 0.95, wobble=0.5, edge=0.95)
+        elif k == 0:
+            p.wash(m, '#4a4458', 0.85, wobble=0.5)
+        else:
+            p.lift(m, 0.9); p.wash(m, '#f4e6b0', 0.55, wobble=0.5)
+        p.ink([(x + 13 * math.cos(t), y + 13 * math.sin(t)) for t in np.linspace(0, 6.3, 20)], 1.2, '#1d2433', 0.8)
+        lx, ly = LX + (RR + 32) * math.sin(2 * math.pi * k / 13), LY - (RR + 32) * math.cos(2 * math.pi * k / 13)
+        p.text((lx, ly), str(k), 20, RB, '#fbf3dc', 0.98)
+    # jetty, boat and sign
+    jm = p.poly_mask([(640, 720), (1000, 690), (1000, 712), (640, 744)])
+    bm2 = p.poly_mask([(700, 690), (840, 690), (830, 600), (760, 590)])
+    p.lift(np.clip(jm + bm2, 0, 1), 1.0)
+    quad(p, [(640, 720), (1000, 690), (1000, 712), (640, 744)], '#b07a4a', 0.85, lw=1.6)
+    boat(p, 770, 700, 110, hull='#f2a33a', sail='#f6f1e7', flag='#e8452a', seed=8)
+    p.lift(signm, 1.0)
+    quad(p, [(94, 644), (556, 644), (556, 756), (94, 756)], '#f4ead2', 0.5)
+    p.text((325, 684), "FERMAT'S LIGHTHOUSE", 36, MARKER, '#1d2433', 0.92)
+    p.text((325, 732), 'every lamp comes home', 22, ROBOTO + 'Roboto-Italic.ttf', '#5a3a24', 0.9)
+    p.border(16)
+    return p.save(OUT + 'ch8.jpg')
+
 if __name__ == '__main__':
     which = sys.argv[1:] or ['ch3']
     for w in which:
