@@ -91,14 +91,15 @@
 .tt-wall span{display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
 .tt-wall span.mid{color:var(--ink);border-color:var(--sea)}
 /* factor fog */
-#fg-map{width:100%;max-width:700px;height:auto}
-.isl ellipse{fill:var(--sea-soft);stroke:var(--sea);stroke-width:2}.isl .hill{fill:none;stroke:var(--sea);stroke-width:3}
-.isl .mist{fill:var(--panel);stroke:var(--mute);stroke-dasharray:6 5;opacity:.95}.isl text{font:700 16px Roboto,sans-serif;fill:var(--mute)}
-.pz-blanks{font:700 clamp(22px,4vw,32px) "Roboto Mono",monospace;letter-spacing:.04em}
-.pz-blanks .fb.on{color:var(--sea)}
-.pz-keys{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.pz-keys button{min-width:52px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
-.pz-keys button small{font-size:13px}
+.fg-lamps{display:flex;gap:8px;margin:6px 0}
+.fg-lamps .glass{fill:var(--bg);stroke:var(--ink);stroke-width:2}.fg-lamps .frame{fill:var(--ink)}
+.fg-lamps .lit .glass{fill:var(--brass-soft)}.fg-lamps .flame{fill:var(--brass)}
+.fg-lamps .out{opacity:.45}
+.fg-h{margin:14px 0 4px;font-size:18px}
+.fg-board{display:flex;flex-wrap:wrap;gap:5px}
+.fg-n{width:46px;height:40px;padding:0;min-height:0;font:700 15px Roboto,sans-serif}
+.fg-n.gone{color:var(--mute);background:var(--panel);text-decoration:line-through;font-weight:400;opacity:.6}
+.fg-n.sec{background:var(--brass);color:var(--bg);border-color:var(--brass);opacity:1;text-decoration:none}
 /* progression four */
 .pg-line{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .pg-n{width:52px;height:52px;padding:0;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;min-height:0}
@@ -340,7 +341,7 @@
 <div>
 <div class="kicker"><span lang="en">The Game Room · Puzzles</span><span lang="es">La Sala de Juegos · Acertijos</span></div>
 <h2 class="ph"><span lang="en">Puzzles and casual games</span><span lang="es">Acertijos y juegos de mesa</span></h2>
-<p class="lede"><span lang="en">Old games with a modular twist: sudokus whose clues are remainders, dots and shadows, chess pieces on a doughnut, tic-tac-toe on a doughnut, hangman with primes, Connect Four on the number line, peg solitaire with a hidden code, a grid whose sums must all disagree, a dice table that pays in gotas, and four map-coloring games where parity and remainders decide the colors. Play first. Each game hides a theorem; the boxes say which chapter cracks it.</span><span lang="es">Juegos viejos con un giro modular: sudokus cuyas pistas son residuos, puntos y sombras, piezas de ajedrez en una dona, tres en raya sobre una dona, el ahorcado con primos, Conecta Cuatro en la recta numérica, el solitario con un código escondido, una cuadrícula cuyas sumas deben ser todas distintas, una mesa de dados que paga en gotas y cuatro juegos de colorear mapas donde la paridad y los residuos deciden los colores. Primero juega. Cada juego esconde un teorema; los recuadros dicen qué capítulo lo resuelve.</span></p>
+<p class="lede"><span lang="en">Old games with a modular twist: sudokus whose clues are remainders, dots and shadows, chess pieces on a doughnut, tic-tac-toe on a doughnut, a gcd guessing game in the fog, Connect Four on the number line, peg solitaire with a hidden code, a grid whose sums must all disagree, a dice table that pays in gotas, and four map-coloring games where parity and remainders decide the colors. Play first. Each game hides a theorem; the boxes say which chapter cracks it.</span><span lang="es">Juegos viejos con un giro modular: sudokus cuyas pistas son residuos, puntos y sombras, piezas de ajedrez en una dona, tres en raya sobre una dona, un juego de adivinar con el mcd en la niebla, Conecta Cuatro en la recta numérica, el solitario con un código escondido, una cuadrícula cuyas sumas deben ser todas distintas, una mesa de dados que paga en gotas y cuatro juegos de colorear mapas donde la paridad y los residuos deciden los colores. Primero juega. Cada juego esconde un teorema; los recuadros dicen qué capítulo lo resuelve.</span></p>
 <div class="pz-lang" role="group" aria-label="Language / Idioma"><button type="button" class="lg" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" class="lg" data-lang="es" lang="es" aria-pressed="false">Español</button></div>
 </div>
 <aside class="box thm"><h3><span lang="en">Fourteen tables</span><span lang="es">Catorce mesas</span></h3>
@@ -350,7 +351,7 @@
 <li><a href="#torus"><span lang="en">Torus tic-tac-toe</span><span lang="es">Tres en raya en la dona</span></a> <span class="pz-tag">Ch 6</span></li>
 <li><a href="#queens"><span lang="en">Queens on a doughnut</span><span lang="es">Reinas en la dona</span></a> <span class="pz-tag">Ch 6</span></li>
 <li><a href="#leaper"><span lang="en">The leaper lab</span><span lang="es">El laboratorio de saltadores</span></a> <span class="pz-tag">Ch 3</span></li>
-<li><a href="#fog"><span lang="en">Factor Fog</span><span lang="es">Niebla de factores</span></a> <span class="pz-tag">Ch 5</span></li>
+<li><a href="#fog"><span lang="en">Factor Fog</span><span lang="es">Niebla de factores</span></a> <span class="pz-tag">Ch 2, 5</span></li>
 <li><a href="#prog"><span lang="en">Progression Four</span><span lang="es">Cuatro en progresión</span></a> <span class="pz-tag">Ch 1</span></li>
 <li><a href="#peg"><span lang="en">Peg solitaire's secret</span><span lang="es">El secreto del solitario</span></a> <span class="pz-tag">Ch 6</span></li>
 <li><a href="#sums"><span lang="en">The every-remainder grid</span><span lang="es">La cuadrícula de todos los residuos</span></a> <span class="pz-tag">Ch 0</span></li>
@@ -513,31 +514,33 @@
 <section class="band" id="fog"><div class="wrap">
 <div class="two" style="align-items:start">
 <div>
-<h2><span lang="en">Factor Fog</span><span lang="es">Niebla de factores</span> <span class="pz-tag">Ch 5</span></h2>
-<p class="note"><span lang="en">A secret number is written as a product of primes, one blank per prime. Guess a prime: if it divides the number, every blank it fills is revealed at once. Each wrong guess lets the fog cover one more island. Uncover the number before all seven islands are gone.</span><span lang="es">Un número secreto está escrito como producto de primos, un espacio por primo. Adivina un primo: si divide al número, se revelan a la vez todos los espacios que ocupa. Cada intento fallido deja que la niebla cubra una isla más. Descubre el número antes de que desaparezcan las siete islas.</span></p>
+<h2><span lang="en">Factor Fog</span><span lang="es">Niebla de factores</span> <span class="pz-tag">Ch 2, 5</span></h2>
+<p class="note"><span lang="en">A secret number hides in the fog. Light a lamp by naming any number: the lamp shows its <b>gcd</b> with the secret. Guess 30 and you learn at once whether 2, 3 and 5 divide it. Every number that does not fit the answer leaves the board. Name the secret itself before your lamps run out.</span><span lang="es">Un número secreto se esconde en la niebla. Enciende un farol diciendo cualquier número: el farol muestra su <b>mcd</b> con el secreto. Si dices 30, sabes de una vez si 2, 3 y 5 lo dividen. Cada número que no encaja con la respuesta sale del tablero. Di el secreto antes de que se acaben tus faroles.</span></p>
 </div>
-<aside class="box tool"><h3><span lang="en">Two ways to play</span><span lang="es">Dos maneras de jugar</span></h3>
-<p style="margin:0"><span lang="en"><b>Fog</b>: the number is hidden; you only see its blanks. <b>Clear sky</b>: the number is shown; factor it with as few misses as you can. Or let a friend type a secret number.</span><span lang="es"><b>Niebla</b>: el número está oculto; solo ves sus espacios. <b>Cielo despejado</b>: el número se muestra; factorízalo con la menor cantidad de fallos posible. O deja que alguien escriba un número secreto.</span></p></aside>
+<aside class="box tool"><h3><span lang="en">The fine print</span><span lang="es">La letra pequeña</span></h3>
+<p style="margin:0"><span lang="en">Secrets are built only from the primes shown, and every guess must be inside the range. <b>Dock</b>: 2 to 100, primes 2, 3, 5, 7, six lamps. <b>Open sea</b>: 2 to 200, primes up to 13, seven lamps. Lucía's lens suggests a strong guess, for free.</span><span lang="es">Los secretos se arman solo con los primos indicados, y cada intento debe estar dentro del rango. <b>Muelle</b>: del 2 al 100, primos 2, 3, 5, 7, seis faroles. <b>Mar abierto</b>: del 2 al 200, primos hasta el 13, siete faroles. La lupa de Lucía sugiere un buen intento, gratis.</span></p></aside>
 </div>
 <div class="row pz-ctl">
-<div class="seg" id="fg-mode" role="group" aria-label="Mode"></div>
-<button type="button" id="fg-new" class="primary"><span lang="en">New number</span><span lang="es">Nuevo número</span></button>
-<div class="field"><label class="lbl" for="fg-own"><span lang="en">Friend's secret (2–9999)</span><span lang="es">Secreto de alguien (2–9999)</span></label><input type="password" id="fg-own" inputmode="numeric" autocomplete="off" style="width:8em"></div>
+<div class="seg" id="fg-lvl" role="group" aria-label="Table"></div>
+<button type="button" id="fg-new" class="primary"><span lang="en">New secret</span><span lang="es">Nuevo secreto</span></button>
+<div class="field"><label class="lbl" for="fg-own"><span lang="en">Friend's secret</span><span lang="es">Secreto de alguien</span></label><input type="password" id="fg-own" inputmode="numeric" autocomplete="off" style="width:7em"></div>
 <button type="button" id="fg-use"><span lang="en">Use it</span><span lang="es">Usarlo</span></button>
 </div>
 <div class="pz-fog">
-<svg id="fg-map" viewBox="0 0 700 150" role="img" aria-labelledby="fg-maplbl"><title id="fg-maplbl">Islands</title></svg>
-<p id="fg-num" class="pz-big" aria-live="polite"></p>
-<p id="fg-blanks" class="pz-blanks" aria-live="polite"></p>
-<div id="fg-keys" class="pz-keys" role="group" aria-label="Primes"></div>
-<div class="row"><label class="note" for="fg-other"><span lang="en">Another prime</span><span lang="es">Otro primo</span></label><input type="number" id="fg-other" min="2" max="9999" style="width:6em"><button type="button" id="fg-try"><span lang="en">Guess</span><span lang="es">Adivinar</span></button></div>
-</div>
+<div id="fg-lamps" class="fg-lamps" role="img"></div>
+<div class="row"><label class="lbl" for="fg-g"><span lang="en">Your guess</span><span lang="es">Tu intento</span></label><input type="number" id="fg-g" min="2" max="200" style="width:6em"><button type="button" id="fg-go" class="primary"><span lang="en">Light a lamp</span><span lang="es">Encender un farol</span></button><button type="button" id="fg-hint"><span lang="en">Lucía's lens</span><span lang="es">La lupa de Lucía</span></button></div>
 <p class="status" id="fg-stat" aria-live="polite"></p>
+<div id="fg-log"></div>
+<h3 class="fg-h" id="fg-ch"></h3>
+<p class="note" style="margin-top:0"><span lang="en">Tap a number on the board to guess it.</span><span lang="es">Toca un número del tablero para adivinarlo.</span></p>
+<div id="fg-board" class="fg-board" role="group" aria-labelledby="fg-ch"></div>
+</div>
 <details class="box lab"><summary><span lang="en">Explain it</span><span lang="es">Explícalo</span></summary>
 <ol>
-<li><span lang="en">Two friends play the same secret number but guess primes in different orders. Why do they always end with the same blanks filled the same way?</span><span lang="es">Dos personas juegan con el mismo número secreto pero adivinan los primos en distinto orden. ¿Por qué siempre terminan con los mismos espacios llenos de la misma manera?</span></li>
-<li><span lang="en">Reverse mode: a number has 4 blanks, and the only primes in it are 2 and 3. List every possible secret number. How many are there with 5 blanks? With <i class="v">k</i> blanks?</span><span lang="es">Modo inverso: un número tiene 4 espacios y los únicos primos en él son 2 y 3. Haz la lista de todos los números secretos posibles. ¿Cuántos hay con 5 espacios? ¿Con <i class="v">k</i> espacios?</span></li>
-<li><span lang="en">In Fog mode, which prime should you guess first, and why? Could a number below 10,000 ever need more than 13 blanks?</span><span lang="es">En modo Niebla, ¿qué primo conviene adivinar primero y por qué? ¿Podría un número menor que 10 000 necesitar más de 13 espacios?</span></li>
+<li><span lang="en">The secret is 2<sup><i class="v">a</i></sup> 3<sup><i class="v">b</i></sup> 5<sup><i class="v">c</i></sup> 7<sup><i class="v">d</i></sup>. Using unique factorization (Chapter 5), explain why gcd(secret, 60) = 2<sup>min(<i class="v">a</i>, 2)</sup> 3<sup>min(<i class="v">b</i>, 1)</sup> 5<sup>min(<i class="v">c</i>, 1)</sup>. How many different answers can the guess 60 give? Why is that the number of divisors of 60?</span><span lang="es">El secreto es 2<sup><i class="v">a</i></sup> 3<sup><i class="v">b</i></sup> 5<sup><i class="v">c</i></sup> 7<sup><i class="v">d</i></sup>. Con la factorización única (capítulo 5), explica por qué mcd(secreto, 60) = 2<sup>mín(<i class="v">a</i>, 2)</sup> 3<sup>mín(<i class="v">b</i>, 1)</sup> 5<sup>mín(<i class="v">c</i>, 1)</sup>. ¿Cuántas respuestas distintas puede dar el intento 60? ¿Por qué es la cantidad de divisores de 60?</span></li>
+<li><span lang="en">Which is the better first guess, 64 or 60? Count how many secrets could be left after each, in the worst case. What makes a guess strong?</span><span lang="es">¿Qué es mejor para empezar, 64 o 60? Cuenta cuántos secretos podrían quedar después de cada uno, en el peor caso. ¿Qué hace fuerte a un intento?</span></li>
+<li><span lang="en">Suppose the lamp says gcd(secret, <i class="v">g</i>) = <i class="v">d</i>. Show that the secrets still possible are exactly the numbers <i class="v">n</i> with <i class="v">d</i> | <i class="v">n</i> and gcd(<i class="v">n</i>/<i class="v">d</i>, <i class="v">g</i>/<i class="v">d</i>) = 1.</span><span lang="es">Supón que el farol dice mcd(secreto, <i class="v">g</i>) = <i class="v">d</i>. Muestra que los secretos todavía posibles son exactamente los números <i class="v">n</i> con <i class="v">d</i> | <i class="v">n</i> y mcd(<i class="v">n</i>/<i class="v">d</i>, <i class="v">g</i>/<i class="v">d</i>) = 1.</span></li>
+<li><span lang="en">What if any number from 2 to 100 could be the secret? Why would a secret like 89 be so hard to find? (A computer search says the Dock can always be won with 4 lamps when you play well, but with every number allowed, the ten primes between 50 and 100 would all answer 1 to almost every guess.)</span><span lang="es">¿Y si cualquier número del 2 al 100 pudiera ser el secreto? ¿Por qué sería tan difícil encontrar un secreto como 89? (Una búsqueda por computadora dice que el Muelle siempre se gana con 4 faroles si juegas bien, pero si se permitiera cualquier número, los diez primos entre 50 y 100 responderían 1 a casi todos los intentos.)</span></li>
 </ol>
 </details>
 </div></section>
