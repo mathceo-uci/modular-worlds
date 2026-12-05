@@ -1,5 +1,7 @@
 /* Game Room · Puzzles tab (EN/ES). Lamp Moduku, torus tic-tac-toe, Factor Fog,
-   Progression Four, peg solitaire, the every-remainder grid, the gota dice table.
+   Progression Four, peg solitaire, the every-remainder grid, the gota dice table,
+   and four map-coloring tables: the two-color map, the strip tiler, seven countries
+   on a doughnut and rainbow triangles (Sperner).
    Puzzle data verified unique by two solvers (backtracking + Z3), Dec 2026. */
 (function () {
   const root = document.getElementById('tab-puzzles');
@@ -694,5 +696,340 @@
     A.addEventListener('input', run); Bb.addEventListener('input', run);
     seg('lp-board', [['flat', 'Big board', 'Tablero grande'], ['7', '7 × 7 doughnut', 'Dona de 7 × 7'], ['6', '6 × 6 doughnut', 'Dona de 6 × 6']], 'flat', v => { shape = v; run(); }, ['Board', 'Tablero']);
     onLang(run);
+  }
+  /* =================== MAP COLORING: shared palette (Okabe–Ito colors + a shape for each) =================== */
+  const PAL = [
+    { c: '#E69F00', t: '#111', s: '●', en: 'orange circle', es: 'círculo naranja' },
+    { c: '#56B4E9', t: '#111', s: '▲', en: 'sky-blue triangle', es: 'triángulo celeste' },
+    { c: '#CC79A7', t: '#111', s: '■', en: 'pink square', es: 'cuadrado rosa' },
+    { c: '#009E73', t: '#fff', s: '◆', en: 'green diamond', es: 'rombo verde' },
+    { c: '#F0E442', t: '#111', s: '★', en: 'yellow star', es: 'estrella amarilla' },
+    { c: '#0072B2', t: '#fff', s: '✚', en: 'blue cross', es: 'cruz azul' },
+    { c: '#D55E00', t: '#fff', s: '♥', en: 'red heart', es: 'corazón rojo' },
+    { c: '#BBBBBB', t: '#111', s: '▼', en: 'gray down-triangle', es: 'triángulo gris invertido' },
+    { c: '#8C6D46', t: '#fff', s: '✱', en: 'brown asterisk', es: 'asterisco café' }
+  ];
+  const palName = p => T(PAL[p].en, PAL[p].es);
+  /* resolve a theme color (they use light-dark(), which canvas cannot parse) to rgb() */
+  const cssv = n => { const sp = document.createElement('span'); sp.style.color = `var(${n})`; sp.hidden = true; root.appendChild(sp); const c = getComputedStyle(sp).color; sp.remove(); return c; };
+  const mod = (a, m) => ((a % m) + m) % m;
+
+  /* =================== THE TWO-COLOR MAP (lines and circles, mod 2) =================== */
+  {
+    const cv = $('#pc-cv'), stat = $('#pc-stat'), LW = 600, LH = 400;
+    let shapes = [], tool = 'line', paint = true, drag = null, probe = null;
+    const side = (L, x, y) => (L.b[0] - L.a[0]) * (y - L.a[1]) - (L.b[1] - L.a[1]) * (x - L.a[0]) > 0;
+    const inside = (C, x, y) => (x - C.c[0]) ** 2 + (y - C.c[1]) ** 2 < C.r * C.r;
+    function counts(x, y) {
+      let c = 0, l = 0;
+      for (const S of shapes) { if (S.t === 'circle' && inside(S, x, y)) c++; else if (S.t === 'line' && side(S, x, y)) l++; }
+      return [c, l];
+    }
+    function rgb(col) { const k = document.createElement('canvas').getContext('2d'); k.fillStyle = col; k.fillRect(0, 0, 1, 1); return k.getImageData(0, 0, 1, 1).data; }
+    const off = document.createElement('canvas'); off.width = LW; off.height = LH;
+    function draw() {
+      const W = cv.clientWidth || 600, H = W * LH / LW, dpr = window.devicePixelRatio || 1;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      const g = cv.getContext('2d'), sc = cv.width / LW;
+      const bg = rgb(cssv('--bg') || '#fff'), odd = rgb(cssv('--sea-soft') || '#cde'), str = rgb(cssv('--sea') || '#258');
+      const o = off.getContext('2d'), img = o.createImageData(LW, LH), d = img.data;
+      for (let y = 0; y < LH; y++) for (let x = 0; x < LW; x++) {
+        const [c, l] = paint ? counts(x + 0.5, y + 0.5) : [0, 0], p = (c + l) % 2, k = (y * LW + x) * 4;
+        const col = p ? ((x + y) % 10 < 2 ? str : odd) : bg;
+        d[k] = col[0]; d[k + 1] = col[1]; d[k + 2] = col[2]; d[k + 3] = 255;
+      }
+      o.putImageData(img, 0, 0);
+      g.imageSmoothingEnabled = false; g.drawImage(off, 0, 0, cv.width, cv.height);
+      g.save(); g.scale(sc, sc); g.lineCap = 'round';
+      const ink = cssv('--ink') || '#111', ember = cssv('--ember') || '#c30';
+      const all = drag && drag.b ? shapes.concat([mk(drag.t, drag.a, drag.b)].filter(Boolean)) : shapes;
+      for (const S of all) {
+        g.setLineDash([]); g.strokeStyle = ink; g.lineWidth = 3;
+        if (S.t === 'circle') { g.beginPath(); g.arc(S.c[0], S.c[1], S.r, 0, 7); g.stroke(); }
+        else if (S.t === 'line') {
+          const dx = S.b[0] - S.a[0], dy = S.b[1] - S.a[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+          g.beginPath(); g.moveTo(S.a[0] - ux * 2000, S.a[1] - uy * 2000); g.lineTo(S.a[0] + ux * 2000, S.a[1] + uy * 2000); g.stroke();
+          /* small ticks on the counted side */
+          g.lineWidth = 2; const nx = -uy, ny = ux;
+          for (let t = -1000; t < 1000; t += 28) { const px = S.a[0] + ux * t, py = S.a[1] + uy * t; if (px < -10 || py < -10 || px > LW + 10 || py > LH + 10) continue;
+            g.beginPath(); g.moveTo(px, py); g.lineTo(px + (nx - ux) * 8, py + (ny - uy) * 8); g.stroke(); }
+        } else { g.strokeStyle = ember; g.lineWidth = 4; g.setLineDash([10, 7]); g.beginPath(); g.moveTo(S.a[0], S.a[1]); g.lineTo(S.b[0], S.b[1]); g.stroke(); }
+      }
+      if (probe) { const [c, l] = counts(probe[0], probe[1]); g.setLineDash([]);
+        g.fillStyle = ink; g.beginPath(); g.arc(probe[0], probe[1], 5, 0, 7); g.fill();
+        const txt = `${c} + ${l} = ${c + l}`; g.font = '700 17px Roboto, sans-serif';
+        const w = g.measureText(txt).width + 14, bx = Math.min(probe[0] + 10, LW - w - 4), by = Math.max(probe[1] - 34, 4);
+        g.fillStyle = cssv('--bg') || '#fff'; g.strokeStyle = ink; g.lineWidth = 2; g.fillRect(bx, by, w, 26); g.strokeRect(bx, by, w, 26);
+        g.fillStyle = ink; g.fillText(txt, bx + 7, by + 19); }
+      g.restore();
+      const nl = shapes.filter(s => s.t === 'line').length, nc = shapes.filter(s => s.t === 'circle').length, ns = shapes.length - nl - nc;
+      const lab = () => T(`Map with ${nl} line${nl === 1 ? '' : 's'}, ${nc} circle${nc === 1 ? '' : 's'} and ${ns} segment${ns === 1 ? '' : 's'}. ${paint ? 'Odd countries are striped, even countries are plain.' : 'Paint is off.'}`,
+        `Mapa con ${nl} recta${nl === 1 ? '' : 's'}, ${nc} círculo${nc === 1 ? '' : 's'} y ${ns} segmento${ns === 1 ? '' : 's'}. ${paint ? 'Los países impares están rayados y los pares, lisos.' : 'La pintura está apagada.'}`);
+      cv.setAttribute('aria-label', lab());
+      say(stat, () => {
+        let s = '';
+        if (probe) { const [c, l] = counts(probe[0], probe[1]), n = c + l;
+          s += T(`This spot is inside ${c} circle${c === 1 ? '' : 's'} and on the ticked side of ${l} line${l === 1 ? '' : 's'}: ${n}, which is ${n % 2 ? 'odd (striped)' : 'even (plain)'}. `,
+            `Este punto está dentro de ${c} círculo${c === 1 ? '' : 's'} y del lado marcado de ${l} recta${l === 1 ? '' : 's'}: ${n}, que es ${n % 2 ? 'impar (rayado)' : 'par (liso)'}. `); }
+        if (!shapes.length) return s + T('Empty map. Drag on it, or press Random line or Random circle.', 'Mapa vacío. Arrastra sobre él, o pulsa Recta al azar o Círculo al azar.');
+        s += lab() + ' ';
+        s += ns ? T('The rule cannot see the dashed segments, so the countries on their two sides get the same color. Is there any two-coloring now? (See Explain it.)', 'La regla no ve los segmentos punteados, así que los países a ambos lados reciben el mismo color. ¿Hay ahora alguna coloración con dos colores? (Mira Explícalo.)')
+          : T('No two neighbors match. Keep trying to break it!', 'Ningún par de vecinos coincide. ¡Sigue intentando romperla!');
+        return s;
+      });
+    }
+    function mk(t, a, b) {
+      if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 8) return null;
+      return t === 'circle' ? { t, c: a, r: Math.hypot(b[0] - a[0], b[1] - a[1]) } : { t, a, b };
+    }
+    const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * LW / r.width, (e.clientY - r.top) * LH / r.height]; };
+    cv.addEventListener('pointerdown', e => {
+      const p = pos(e);
+      if (tool === 'count') { probe = p; draw(); return; }
+      drag = { t: tool, a: p, b: null }; cv.setPointerCapture(e.pointerId); probe = null;
+    });
+    cv.addEventListener('pointermove', e => { if (!drag) return; drag.b = pos(e); draw(); });
+    cv.addEventListener('pointerup', e => { if (!drag) return; const S = drag.b && mk(drag.t, drag.a, drag.b); drag = null; if (S) shapes.push(S); draw(); });
+    const R = (a, b) => a + Math.random() * (b - a);
+    $('#pc-rl').addEventListener('click', () => { const a = [R(60, 540), R(40, 360)], t = R(0, Math.PI); shapes.push({ t: 'line', a, b: [a[0] + Math.cos(t) * 100, a[1] + Math.sin(t) * 100] }); probe = null; draw(); });
+    $('#pc-rc').addEventListener('click', () => { shapes.push({ t: 'circle', c: [R(90, 510), R(80, 320)], r: R(45, 140) }); probe = null; draw(); });
+    /* a chord across a circle: both ends sit on the circle, so three countries meet at each end */
+    $('#pc-rs').addEventListener('click', () => {
+      let cs = shapes.filter(s => s.t === 'circle');
+      if (!cs.length) { const C = { t: 'circle', c: [R(150, 450), R(130, 270)], r: R(80, 120) }; shapes.push(C); cs = [C]; }
+      const C = cs[rnd(cs.length)], u = R(0, 6.28), v = u + R(1.2, 2.6);
+      shapes.push({ t: 'seg', a: [C.c[0] + C.r * Math.cos(u), C.c[1] + C.r * Math.sin(u)], b: [C.c[0] + C.r * Math.cos(v), C.c[1] + C.r * Math.sin(v)] }); probe = null; draw();
+    });
+    $('#pc-paint').addEventListener('click', e => { paint = !paint; e.currentTarget.setAttribute('aria-pressed', String(paint)); draw(); });
+    $('#pc-undo').addEventListener('click', () => { shapes.pop(); probe = null; draw(); });
+    $('#pc-clear').addEventListener('click', () => { shapes = []; probe = null; draw(); });
+    seg('pc-tool', [['line', 'Line', 'Recta'], ['circle', 'Circle', 'Círculo'], ['seg', 'Segment', 'Segmento'], ['count', 'Count', 'Contar']], 'line', v => { tool = v; }, ['Tool', 'Herramienta']);
+    shapes = [{ t: 'circle', c: [230, 200], r: 120 }, { t: 'circle', c: [380, 190], r: 100 }, { t: 'line', a: [60, 340], b: [560, 80] }];
+    new ResizeObserver(() => draw()).observe(cv);
+    if (window.MW && MW.onTheme) MW.onTheme(draw);
+    onLang(draw);
+  }
+
+  /* =================== THE STRIP TILER (dominoes mod 2, strips of 3 mod 3) =================== */
+  {
+    const MODES = {
+      chess: { n: 2, need: 0, fixed: [0, 63], en: 'Chessboard − 2 corners', es: 'Ajedrez − 2 esquinas' },
+      two: { n: 2, need: 2, en: 'Dominoes: you pick 2 holes', es: 'Dominós: tú eliges 2 huecos' },
+      tri: { n: 3, need: 1, en: 'Strips of 3: you pick 1 hole', es: 'Tiras de 3: tú eliges 1 hueco' }
+    };
+    const N = 8, board = $('#st-board'), stat = $('#st-stat'), cnt = $('#st-count');
+    let mode = 'chess', M = MODES.chess, holes = new Set([0, 63]), own = Array(64).fill(-1), strips = [], sel = null, glass = 'off', msg = null;
+    const rc = i => [Math.floor(i / N), i % N];
+    const lbl = i => { const [r, c] = rc(i); return glass === 'sum' ? mod(r + c, M.n) : glass === 'dif' ? mod(r - c, M.n) : null; };
+    function reset() { holes = new Set(M.fixed || []); own.fill(-1); strips = []; sel = null; msg = null; render(); }
+    function tryStrip(cells) {
+      if (cells.some(i => i < 0 || i >= 64 || holes.has(i) || own[i] >= 0)) return false;
+      const id = strips.length ? Math.max(...strips.map(s => s.id)) + 1 : 0;
+      strips.push({ id, cells }); cells.forEach(i => { own[i] = id; }); return true;
+    }
+    function line(start, dir) { const [r, c] = rc(start), out = [];
+      for (let k = 0; k < M.n; k++) { const R = r + (dir === 'v' ? k : 0), C = c + (dir === 'h' ? k : 0); if (R >= N || C >= N) return null; out.push(R * N + C); } return out; }
+    function placeBetween(a, b) {
+      const [ra, ca] = rc(a), [rb, cb] = rc(b);
+      if (ra !== rb && ca !== cb) return false;
+      const dir = ra === rb ? 'h' : 'v', lo = Math.min(a, b), hi = Math.max(a, b), step = dir === 'h' ? 1 : N;
+      if ((hi - lo) / step > M.n - 1) return false;
+      for (let s = hi - (M.n - 1) * step; s <= lo; s += step) { if (s < 0) continue; const L = line(s, dir); if (L && L.includes(a) && L.includes(b) && tryStrip(L)) return true; }
+      return false;
+    }
+    function act(i, key) {
+      msg = null;
+      if (holes.size < M.need + (M.fixed || []).length && !holes.has(i)) { if (!strips.length) { holes.add(i); sel = null; } render(i); return; }
+      if (holes.has(i)) { if (!strips.length && M.need) { holes.delete(i); } else msg = () => T('That square is a hole.', 'Esa casilla es un hueco.'); render(i); return; }
+      if (key === 'h' || key === 'v') { const L = line(i, key); if (!L || !tryStrip(L)) msg = () => T('No room for a strip there.', 'No cabe una tira ahí.'); sel = null; render(i); return; }
+      if (own[i] >= 0) { const id = own[i]; strips = strips.filter(s => s.id !== id); own = own.map(x => (x === id ? -1 : x)); sel = null; render(i); return; }
+      if (sel === null) sel = i;
+      else if (sel === i) sel = null;
+      else { if (placeBetween(sel, i)) sel = null; else { msg = () => T('Those two squares cannot share one strip there.', 'Esas dos casillas no pueden compartir una tira ahí.'); sel = i; } }
+      render(i);
+    }
+    function render(focusI) {
+      board.style.setProperty('--n', N);
+      board.setAttribute('aria-label', T('Tiling board, 8 by 8', 'Tablero para embaldosar, 8 por 8'));
+      const sea = 'var(--sea)';
+      let h = '';
+      for (let r = 0; r < N; r++) { h += '<div role="row" class="st-row">';
+        for (let c = 0; c < N; c++) { const i = r * N + c, ho = holes.has(i), o = own[i], L = lbl(i);
+          let sh = '';
+          if (o >= 0) { const same = j => j >= 0 && j < 64 && own[j] === o;
+            const e = []; if (!(r > 0 && same(i - N))) e.push(`inset 0 4px 0 ${sea}`); if (!(r < N - 1 && same(i + N))) e.push(`inset 0 -4px 0 ${sea}`);
+            if (!(c > 0 && same(i - 1))) e.push(`inset 4px 0 0 ${sea}`); if (!(c < N - 1 && same(i + 1))) e.push(`inset -4px 0 0 ${sea}`); sh = e.join(','); }
+          const cls = ['st-c', M.n === 2 && glass === 'off' && (r + c) % 2 ? 'dk' : '', L !== null ? 'g' + L : '', ho ? 'hole' : '', o >= 0 ? 'cov' : '', sel === i ? 'sel' : ''].join(' ');
+          const state = ho ? T('hole', 'hueco') : o >= 0 ? T(`covered by strip ${o + 1}`, `cubierta por la tira ${o + 1}`) : sel === i ? T('selected', 'seleccionada') : T('open', 'libre');
+          const lab = T(`Row ${r}, column ${c}: ${state}`, `Fila ${r}, columna ${c}: ${state}`) + (L !== null ? T(`, label ${L}`, `, marca ${L}`) : '');
+          h += `<div role="gridcell"><button type="button" data-i="${i}" class="${cls}" style="${sh ? 'box-shadow:' + sh : ''}" aria-label="${lab}">${ho ? '✕' : L !== null ? L : ''}</button></div>`; }
+        h += '</div>'; }
+      board.innerHTML = h;
+      if (focusI != null) board.querySelector(`[data-i="${focusI}"]`).focus();
+      const open = []; for (let i = 0; i < 64; i++) if (!holes.has(i) && own[i] < 0) open.push(i);
+      if (glass !== 'off') { const k = Array(M.n).fill(0); open.forEach(i => k[lbl(i)]++);
+        const f = glass === 'sum' ? 'i + j' : 'i − j';
+        cnt.innerHTML = T(`Open squares by label (${f} mod ${M.n}): `, `Casillas libres por marca (${f} mód ${M.n}): `) + k.map((x, j) => `<b>${j}</b> → ${x}`).join(' · ');
+      } else cnt.innerHTML = '';
+      const needHoles = M.need + (M.fixed || []).length, total = (64 - needHoles) / M.n;
+      say(stat, () => {
+        if (msg) return msg();
+        if (holes.size < needHoles) return T(`Click ${needHoles - holes.size} square${needHoles - holes.size > 1 ? 's' : ''} to cut out as a hole.`, `Haz clic en ${needHoles - holes.size} casilla${needHoles - holes.size > 1 ? 's' : ''} para recortarla${needHoles - holes.size > 1 ? 's' : ''} como hueco.`);
+        if (!open.length) return T(`Tiled! All ${total} strips fit.`, `¡Embaldosado! Caben las ${total} tiras.`);
+        return T(`Strips placed: ${strips.length} of ${total}. Open squares: ${open.length}.`, `Tiras colocadas: ${strips.length} de ${total}. Casillas libres: ${open.length}.`) + (sel !== null ? T(' Now click a square in line with the selected one.', ' Ahora haz clic en una casilla alineada con la seleccionada.') : '');
+      });
+      stat.classList.toggle('ok', holes.size >= needHoles && !open.length);
+      $('#st-rules').innerHTML = M.n === 2
+        ? bi(mode === 'chess' ? 'Two opposite corners of a chessboard are cut away. Can 31 dominoes cover the other 62 squares? Click a square, then a neighbor, to lay a domino. Click a domino to lift it. Keyboard: arrow keys move, Enter selects, H lays a domino across and V lays one down.' : 'Cut any two squares out of the board, then try to cover the rest with 31 dominoes. Which pairs of holes can be tiled? Click a square, then a neighbor, to lay a domino. Click a domino to lift it. Keyboard: arrow keys move, Enter selects, H lays across, V lays down.',
+             mode === 'chess' ? 'Se recortan dos esquinas opuestas de un tablero de ajedrez. ¿Pueden 31 dominós cubrir las otras 62 casillas? Haz clic en una casilla y luego en una vecina para poner un dominó. Haz clic en un dominó para quitarlo. Teclado: las flechas mueven, Enter selecciona, H pone un dominó acostado y V uno de pie.' : 'Recorta dos casillas cualesquiera del tablero y luego intenta cubrir el resto con 31 dominós. ¿Qué pares de huecos se pueden embaldosar? Haz clic en una casilla y luego en una vecina para poner un dominó. Haz clic en un dominó para quitarlo. Teclado: las flechas mueven, Enter selecciona, H pone acostado y V de pie.')
+        : bi('Cut one square out of the 8 × 8 board, then cover the other 63 with 21 straight strips of 3. Which holes work? Click two squares in a line to lay a strip through them. Click a strip to lift it. Keyboard: arrow keys move, Enter selects, H lays a strip across starting here, V lays one down.',
+             'Recorta una casilla del tablero de 8 × 8 y luego cubre las otras 63 con 21 tiras rectas de 3. ¿Qué huecos funcionan? Haz clic en dos casillas alineadas para poner una tira que pase por ellas. Haz clic en una tira para quitarla. Teclado: las flechas mueven, Enter selecciona, H pone una tira acostada desde aquí y V una de pie.');
+    }
+    board.addEventListener('click', e => { const b = e.target.closest('button'); if (b) act(+b.dataset.i); });
+    board.addEventListener('keydown', e => { const b = e.target.closest('button'); if (!b) return; const k = e.key.toLowerCase();
+      if (k === 'h' || k === 'v') { e.preventDefault(); act(+b.dataset.i, k); } else if (k === 'escape') { sel = null; render(+b.dataset.i); } });
+    gridNav(board, N, 'button');
+    seg('st-mode', Object.entries(MODES).map(([k, v]) => [k, v.en, v.es]), 'chess', v => { mode = v; M = MODES[v]; reset(); }, ['Board', 'Tablero']);
+    seg('st-glass', [['off', 'No glasses', 'Sin gafas'], ['sum', 'i + j glasses', 'Gafas i + j'], ['dif', 'i − j glasses', 'Gafas i − j']], 'off', v => { glass = v; render(); }, ['Glasses', 'Gafas']);
+    $('#st-clear').addEventListener('click', () => { own.fill(-1); strips = []; sel = null; msg = null; render(); });
+    $('#st-reset').addEventListener('click', reset);
+    onLang(() => render());
+  }
+
+  /* =================== SEVEN COUNTRIES ON A DOUGHNUT (hex wallpaper, country = i + k·j mod m) =================== */
+  {
+    const svg = $('#hx-svg'), stat = $('#hx-stat'), mI = $('#hx-m'), kI = $('#hx-k');
+    let m = 7, k = 3, brush = 0, col = Array(9).fill(-1);
+    const ROWS = 7, COLS = 10, S = 33, W3 = Math.sqrt(3) * S;
+    const steps = () => [1, k, k - 1].map(x => mod(x, m));
+    const selfTouch = () => steps().includes(0);
+    const nbrs = x => { const s = new Set(); for (const d of steps()) { s.add(mod(x + d, m)); s.add(mod(x - d, m)); } return [...s].sort((a, b) => a - b); };
+    const chi = (() => { const memo = {}; return () => { const key = m + ',' + k; if (key in memo) return memo[key]; if (selfTouch()) return (memo[key] = null);
+      const adj = [...Array(m)].map((_, x) => nbrs(x));
+      for (let c = 1; c <= m; c++) { const cc = Array(m).fill(-1);
+        const rec = i => { if (i === m) return true; for (let v = 0; v < c; v++) if (adj[i].every(y => y >= i || cc[y] !== v)) { cc[i] = v; if (rec(i + 1)) return true; } cc[i] = -1; return false; };
+        if (rec(0)) return (memo[key] = c); } return (memo[key] = m); }; })();
+    function clashes() { const bad = new Set(); for (let x = 0; x < m; x++) if (col[x] >= 0) for (const y of nbrs(x)) if (col[y] === col[x]) bad.add(x); return bad; }
+    function render() {
+      mI.value = m; kI.max = m - 1; if (k > m - 1) k = m - 1; kI.value = k;
+      $('#hx-m-o').textContent = m; $('#hx-k-o').textContent = k;
+      const bad = clashes(), ink = 'var(--ink)';
+      let h = `<title>${esc(T(`Honeycomb wallpaper: ${m} countries, twist ${k}`, `Panal: ${m} países, giro ${k}`))}</title>`;
+      for (let r = 0; r < ROWS; r++) for (let q = 0; q < COLS; q++) {
+        const cx = 14 + W3 / 2 + W3 * (q + 0.5 * (r & 1)), cy = S + 6 + 1.5 * S * r;
+        const i = q - (r - (r & 1)) / 2, x = mod(i + k * r, m), p = col[x];
+        const pts = [...Array(6)].map((_, t) => { const a = Math.PI / 180 * (60 * t - 30); return `${(cx + (S - 1) * Math.cos(a)).toFixed(1)},${(cy + (S - 1) * Math.sin(a)).toFixed(1)}`; }).join(' ');
+        h += `<g class="hx-h" data-x="${x}"><polygon points="${pts}" fill="${p >= 0 ? PAL[p].c : 'var(--bg)'}" stroke="${ink}" stroke-width="1.5"/>`;
+        if (bad.has(x)) h += `<polygon points="${pts}" fill="none" stroke="var(--ember)" stroke-width="5" stroke-dasharray="6 4" transform="translate(${cx} ${cy}) scale(.82) translate(${-cx} ${-cy})"/>`;
+        h += `<text x="${cx}" y="${cy - 12}" text-anchor="middle" class="hx-n" fill="${p >= 0 ? PAL[p].t : ink}">${x}</text>`;
+        if (p >= 0) h += `<text x="${cx}" y="${cy + 15}" text-anchor="middle" class="hx-s" fill="${PAL[p].t}">${PAL[p].s}</text>`;
+        else if (bad.has(x)) h += `<text x="${cx}" y="${cy + 15}" text-anchor="middle" class="hx-s" fill="var(--ember)">!</text>`;
+        h += '</g>';
+      }
+      svg.innerHTML = h;
+      $('#hx-countries').innerHTML = [...Array(m)].map((_, x) => { const p = col[x];
+        return `<button type="button" data-x="${x}" style="${p >= 0 ? `background:${PAL[p].c};color:${PAL[p].t}` : ''}" aria-label="${esc(T(`Country ${x}: ${p >= 0 ? palName(p) : 'not painted'}${bad.has(x) ? ', clashes with a neighbor' : ''}. Touches ${nbrs(x).join(', ')}.`, `País ${x}: ${p >= 0 ? palName(p) : 'sin pintar'}${bad.has(x) ? ', choca con un vecino' : ''}. Toca ${nbrs(x).join(', ')}.`))}">${x}<small>${p >= 0 ? PAL[p].s : '·'}${bad.has(x) ? ' !' : ''}</small></button>`; }).join('');
+      $('#hx-brush').innerHTML = [...Array(Math.max(m, 3))].map((_, p) => `<button type="button" data-p="${p}" aria-pressed="${brush === p}" aria-label="${esc(palName(p))}" style="background:${PAL[p].c};color:${PAL[p].t}">${PAL[p].s}</button>`).join('')
+        + `<button type="button" data-p="-1" aria-pressed="${brush === -1}">${bi('Eraser', 'Borrador')}</button>`;
+      $('#hx-brush').setAttribute('aria-label', T('Brush', 'Pincel'));
+      $('#hx-countries').setAttribute('aria-label', T('Countries', 'Países'));
+      svg.setAttribute('aria-label', T(`Honeycomb wallpaper of ${m} countries with twist ${k}. Use the country buttons to paint.`, `Panal de ${m} países con giro ${k}. Usa los botones de país para pintar.`));
+      const used = new Set(col.slice(0, m).filter(p => p >= 0)), done = col.slice(0, m).every(p => p >= 0), touchAll = nbrs(0).length === m - 1;
+      say(stat, () => {
+        if (selfTouch()) return T(`With m = ${m} and k = ${k}, one of the steps 1, k, k − 1 is 0 mod ${m}, so every hexagon touches a copy of its own country. No coloring can work: try another twist.`,
+          `Con m = ${m} y k = ${k}, uno de los pasos 1, k, k − 1 es 0 módulo ${m}, así que cada hexágono toca una copia de su propio país. Ninguna coloración funciona: prueba otro giro.`);
+        let s = T(`Each country touches ${nbrs(0).length} other${nbrs(0).length === 1 ? '' : 's'}${touchAll ? ': all of them' : ''} (country 0 touches ${nbrs(0).join(', ')}). `,
+          `Cada país toca a ${nbrs(0).length} otro${nbrs(0).length === 1 ? '' : 's'}${touchAll ? ': a todos' : ''} (el país 0 toca a ${nbrs(0).join(', ')}). `);
+        s += T(`Painted ${col.slice(0, m).filter(p => p >= 0).length} of ${m} countries with ${used.size} color${used.size === 1 ? '' : 's'}. Clashes: ${bad.size}.`, `Pintados ${col.slice(0, m).filter(p => p >= 0).length} de ${m} países con ${used.size} color${used.size === 1 ? '' : 'es'}. Choques: ${bad.size}.`);
+        if (bad.size) s += T(' Clashing countries have a dashed ring and a “!”.', ' Los países que chocan tienen un aro punteado y un «!».');
+        if (done && !bad.size) s += used.size === chi() ? T(` Solved with ${used.size} colors, the fewest possible for this map!`, ` ¡Resuelto con ${used.size} colores, la menor cantidad posible para este mapa!`)
+          : T(` Solved with ${used.size} colors. Can you do it with fewer?`, ` Resuelto con ${used.size} colores. ¿Puedes con menos?`);
+        return s;
+      });
+      stat.classList.toggle('ok', done && !bad.size && !selfTouch());
+    }
+    const paintX = x => { col[x] = brush; render(); };
+    svg.addEventListener('click', e => { const g = e.target.closest('.hx-h'); if (g) paintX(+g.dataset.x); });
+    $('#hx-countries').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const x = +b.dataset.x; paintX(x); $(`#hx-countries [data-x="${x}"]`).focus(); } });
+    $('#hx-brush').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { brush = +b.dataset.p; render(); $(`#hx-brush [data-p="${brush}"]`).focus(); } });
+    mI.addEventListener('input', () => { m = +mI.value; if (brush >= Math.max(m, 3)) brush = 0; col.fill(-1); render(); });
+    kI.addEventListener('input', () => { k = +kI.value; col.fill(-1); render(); });
+    $('#hx-clear').addEventListener('click', () => { col.fill(-1); render(); });
+    onLang(render);
+  }
+
+  /* =================== RAINBOW TRIANGLES (Sperner's lemma) =================== */
+  {
+    const svg = $('#rb-svg'), stat = $('#rb-stat');
+    let n = 5, vs = 'cpu', L = {}, brush = 0, turn = 1, over = 0, loser = 0, busy = false, last = null, msg = null;
+    const key = (a, b) => a + ',' + b;
+    const allowed = (a, b) => { const c = n - a - b, s = []; if (c > 0) s.push(0); if (a > 0) s.push(1); if (b > 0) s.push(2); return s; };
+    const verts = () => { const V = []; for (let a = 0; a <= n; a++) for (let b = 0; b <= n - a; b++) V.push([a, b]); return V; };
+    const tris = () => { const T3 = []; for (let a = 0; a < n; a++) for (let b = 0; b < n - a; b++) { T3.push([[a, b], [a + 1, b], [a, b + 1]]); if (a + b < n - 1) T3.push([[a + 1, b], [a, b + 1], [a + 1, b + 1]]); } return T3; };
+    const isRain = t => new Set(t.map(([a, b]) => L[key(a, b)])).size === 3 && t.every(([a, b]) => L[key(a, b)] >= 0);
+    const rainCount = () => tris().filter(isRain).length;
+    const madeBy = (a, b) => tris().filter(t => t.some(([x, y]) => x === a && y === b) && isRain(t)).length;
+    const xy = (a, b) => { const side = 440 / n; return [40 + side * a + side / 2 * b, 440 - side * Math.sqrt(3) / 2 * b]; };
+    function start() { L = {}; for (const [a, b] of verts()) L[key(a, b)] = -1; L[key(0, 0)] = 0; L[key(n, 0)] = 1; L[key(0, n)] = 2; turn = 1; over = 0; loser = 0; busy = false; last = null; msg = null; render(); }
+    const sideName = (a, b) => { const s = allowed(a, b); return s.length === 3 ? T('inside', 'interior') : s.length === 1 ? T('corner', 'esquina') : T(`on the ${PAL[s[0]].s}–${PAL[s[1]].s} side`, `en el lado ${PAL[s[0]].s}–${PAL[s[1]].s}`); };
+    const full = () => verts().every(([a, b]) => L[key(a, b)] >= 0);
+    function move(a, b, p) {
+      L[key(a, b)] = p; last = key(a, b);
+      if (!over && madeBy(a, b) > 0) { over = 1; loser = turn; }
+      else if (!over) turn = 3 - turn;
+    }
+    function play(a, b) {
+      msg = null;
+      if (busy) return;
+      if (L[key(a, b)] >= 0) { msg = () => T('That dot is already colored.', 'Ese punto ya está coloreado.'); render(key(a, b)); return; }
+      if (!allowed(a, b).includes(brush)) { const s = allowed(a, b); msg = () => T(`This dot is ${sideName(a, b)}: only ${s.map(p => PAL[p].s).join(' or ')}.`, `Este punto está ${sideName(a, b)}: solo ${s.map(p => PAL[p].s).join(' o ')}.`); render(key(a, b)); return; }
+      move(a, b, brush);
+      if (!over && vs === 'cpu' && turn === 2 && !full()) { busy = true; setTimeout(() => { cpu(); busy = false; render(); }, 450); }
+      render(key(a, b));
+    }
+    function cpu() {
+      const opts = [];
+      for (const [a, b] of verts()) if (L[key(a, b)] < 0) for (const p of allowed(a, b)) { L[key(a, b)] = p; opts.push([a, b, p, madeBy(a, b)]); L[key(a, b)] = -1; }
+      const safe = opts.filter(o => !o[3]), pick = (safe.length ? safe : opts)[rnd((safe.length ? safe : opts).length)];
+      if (pick) move(pick[0], pick[1], pick[2]);
+    }
+    function render(focusK) {
+      const R = new Set(tris().filter(isRain).map(t => t.map(([a, b]) => key(a, b)).join('|')));
+      let h = `<title>${esc(T('Triangle grid for the rainbow game', 'Cuadrícula triangular del juego del arcoíris'))}</title>`;
+      for (const t of tris()) { const P = t.map(([a, b]) => xy(a, b)), rain = R.has(t.map(([a, b]) => key(a, b)).join('|'));
+        h += `<polygon points="${P.map(p => p.join(',')).join(' ')}" class="rb-t${rain ? ' rain' : ''}"/>`;
+        if (rain) { const cx = (P[0][0] + P[1][0] + P[2][0]) / 3, cy = (P[0][1] + P[1][1] + P[2][1]) / 3; h += `<text x="${cx}" y="${cy + 7}" text-anchor="middle" class="rb-star">✦</text>`; } }
+      for (const [a, b] of verts()) { const [x, y] = xy(a, b), p = L[key(a, b)], fixed = (a === 0 && b === 0) || (a === n && b === 0) || (a === 0 && b === n);
+        const lab = T(`Dot ${a},${b}, ${sideName(a, b)}: ${p >= 0 ? palName(p) : 'empty'}`, `Punto ${a},${b}, ${sideName(a, b)}: ${p >= 0 ? palName(p) : 'vacío'}`);
+        h += `<g class="rb-v${last === key(a, b) ? ' last' : ''}" data-k="${key(a, b)}" ${fixed ? '' : 'tabindex="0" role="button"'} aria-label="${esc(lab)}">`
+          + `<circle cx="${x}" cy="${y}" r="${n > 5 ? 14 : 16}" fill="${p >= 0 ? PAL[p].c : 'var(--bg)'}" class="${allowed(a, b).length === 2 ? 'edge' : ''}"/>`
+          + (p >= 0 ? `<text x="${x}" y="${y + 6}" text-anchor="middle" fill="${PAL[p].t}" class="rb-s">${PAL[p].s}</text>` : '') + '</g>'; }
+      svg.innerHTML = h;
+      svg.setAttribute('aria-label', T(`Rainbow game, side ${n}. Rainbows so far: ${R.size}.`, `Juego del arcoíris, lado ${n}. Arcoíris hasta ahora: ${R.size}.`));
+      if (focusK) { const g = svg.querySelector(`[data-k="${focusK}"]`); if (g && g.focus) g.focus(); }
+      $('#rb-brush').innerHTML = [0, 1, 2].map(p => `<button type="button" data-p="${p}" aria-pressed="${brush === p}" aria-label="${esc(palName(p))}" style="background:${PAL[p].c};color:${PAL[p].t}">${PAL[p].s}</button>`).join('');
+      const nm = pl => vs === 'cpu' ? (pl === 1 ? T('You', 'Tú') : T('The computer', 'La computadora')) : T(`Player ${pl}`, `Jugador ${pl}`);
+      say(stat, () => {
+        let s = msg ? msg() + ' ' : '';
+        const rc = R.size;
+        if (over) s += T(`${nm(loser)} made a rainbow${vs === 'cpu' ? (loser === 1 ? ': you lose this one.' : ': you win!') : ` and loses.`} `, `${nm(loser)} ${vs === 'cpu' && loser === 1 ? 'hiciste' : 'hizo'} un arcoíris${vs === 'cpu' ? (loser === 1 ? ': pierdes esta.' : ': ¡ganas!') : ' y pierde.'} `);
+        else if (!full()) s += busy ? T('The computer is thinking… ', 'La computadora está pensando… ') : vs === 'cpu' ? T('Your turn. ', 'Tu turno. ') : T(`Player ${turn}'s turn. `, `Turno del jugador ${turn}. `);
+        s += T(`Rainbows on the board: ${rc}.`, `Arcoíris en el tablero: ${rc}.`);
+        if (full()) s += ' ' + T(`The board is full, with ${rc} rainbow${rc === 1 ? '' : 's'}: an ${rc % 2 ? 'odd' : 'even'} number. Try again and fill it differently.`, `El tablero está lleno, con ${rc} arcoíris: un número ${rc % 2 ? 'impar' : 'par'}. Vuelve a jugar y llénalo de otra manera.`);
+        else if (over) s += ' ' + T('Keep coloring to fill the board and count the rainbows.', 'Sigue coloreando hasta llenar el tablero y cuenta los arcoíris.');
+        return s;
+      });
+    }
+    const hit = e => { const g = e.target.closest('.rb-v'); return g && g.hasAttribute('tabindex') ? g.dataset.k.split(',').map(Number) : null; };
+    svg.addEventListener('click', e => { const v = hit(e); if (v) play(...v); });
+    svg.addEventListener('keydown', e => { const v = hit(e); if (!v) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(...v); }
+      else if (['1', '2', '3'].includes(e.key)) { e.preventDefault(); brush = +e.key - 1; play(...v); } });
+    $('#rb-brush').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { brush = +b.dataset.p; render(); $(`#rb-brush [data-p="${brush}"]`).focus(); } });
+    seg('rb-size', [4, 5, 6].map(x => [x, `Side ${x}`, `Lado ${x}`]), 5, v => { n = +v; start(); }, ['Size', 'Tamaño']);
+    seg('rb-who', [['cpu', 'Against the computer', 'Contra la computadora'], ['2p', 'Two players', 'Dos jugadores']], 'cpu', v => { vs = v; start(); }, ['Opponent', 'Rival']);
+    $('#rb-new').addEventListener('click', start);
+    start();
+    onLang(() => render());
   }
 })();
