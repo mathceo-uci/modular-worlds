@@ -1,0 +1,35 @@
+# Rebuilds search-index.js whenever a page of the book changes on main,
+# so the book's search always covers every chapter, lab and room.
+name: Rebuild search index
+on:
+  push:
+    branches: [main]
+    paths: ['*.html', '*.js', 'tools/build-search-index.mjs', '!search-index.js']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: search-index
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+      - name: Build the index
+        run: node tools/build-search-index.mjs
+      - name: Commit if it changed
+        run: |
+          if git diff --quiet -- search-index.js; then echo "Index already up to date."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add search-index.js
+          git commit -m "Rebuild search index"
+          git push

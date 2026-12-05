@@ -74,3 +74,58 @@ window.MW = (() => {
 
   return { $, esc, css, gcd, lcm, egcd, mod, store, cards, cells, onTheme };
 })();
+
+/* Search the whole book: a Search button in the top bar on every page, plus / or Ctrl+K.
+   The search code (search.js) and its index (search-index.js) load only when first used. */
+(() => {
+  const here = (document.currentScript && document.currentScript.src) || '';
+  const base = here.slice(0, here.lastIndexOf('/') + 1);
+  window.MW_SEARCH_BASE = base;
+  let loading = null;
+  const load = () => loading || (loading = new Promise((res, rej) => {
+    if (window.MWSearch) return res(window.MWSearch);
+    const s = document.createElement('script');
+    s.src = base + 'search.js';
+    s.onload = () => res(window.MWSearch);
+    s.onerror = () => { loading = null; rej(new Error('search.js did not load')); };
+    document.head.appendChild(s);
+  }));
+  const open = q => load().then(S => S.open(q)).catch(() => {});
+  const es = () => { try { return localStorage.getItem('mw-lang') === 'es'; } catch (e) { return false; } };
+  function addButton() {
+    if (document.querySelector('.mw-search-btn')) return;
+    const st = document.createElement('style');
+    st.textContent = '.mw-search-btn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;margin:2px 0;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--mute);font:inherit;font-size:15px;cursor:pointer}' +
+      '.mw-search-btn:hover,.mw-search-btn:focus-visible{color:var(--sea);border-color:var(--sea)}.mw-search-btn svg{width:16px;height:16px}' +
+      '.mw-search-btn kbd{font:12px "Roboto Mono",monospace;border:1px solid var(--line);border-radius:4px;padding:0 4px}@media(max-width:600px){.mw-search-btn kbd{display:none}}';
+    document.head.appendChild(st);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'mw-search-btn';
+    b.setAttribute('aria-haspopup', 'dialog');
+    b.setAttribute('aria-keyshortcuts', '/ Control+K');
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="lbl"></span><kbd aria-hidden="true">/</kbd>';
+    b.querySelector('.lbl').textContent = es() ? 'Buscar' : 'Search';
+    b.addEventListener('click', () => open());
+    const bar = document.querySelector('nav.toc .wrap');
+    const brand = bar && bar.querySelector('.brand');
+    if (brand) brand.after(b);
+    else if (bar) bar.prepend(b);
+    else { b.style.cssText = 'position:fixed;top:10px;right:12px;z-index:20'; document.body.appendChild(b); }
+  }
+  document.addEventListener('keydown', e => {
+    const t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+    if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey) && !e.altKey) { e.preventDefault(); open(); }
+    else if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); open(); }
+  });
+  const start = () => {
+    addButton();
+    const p = new URLSearchParams(location.search);
+    if (p.has('mwq') || p.has('mwh')) {
+      const go = () => load().then(S => S.arrive()).catch(() => {});
+      document.readyState === 'complete' ? setTimeout(go, 50) : window.addEventListener('load', () => setTimeout(go, 50));
+    }
+    if (p.has('search')) open(p.get('search'));
+  };
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
+})();
