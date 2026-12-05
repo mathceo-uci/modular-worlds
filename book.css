@@ -221,3 +221,18 @@ details.sched li{margin:4px 0}
 .wsteps .mark{font-weight:700}
 .wchoice{display:flex;flex-direction:column;gap:6px;margin:6px 0}
 .wchoice label{display:flex;gap:8px;align-items:center;font-weight:400}
+/* story slots: last-time recap, ship's log, field guide, story problem (story/inject.py, Dec 2026) */
+.recap{font-size:15px;color:var(--mute);border-left:3px solid var(--brass);padding:2px 0 2px 12px;margin:10px 0 0}
+.recap span[lang=es]{font-style:italic}
+.path.story{background:var(--ember-soft);color:var(--ember);border:1px solid var(--ember)}
+.band.story{background:var(--brass-soft)}
+.shiplog{font-size:17.5px}
+.shiplog h2{font-family:"Roboto Flex",Roboto,sans-serif}
+.shiplog .logby{font-family:Roboto,sans-serif;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--brass)}
+.shiplog details.es,.fguide details.es,.storyp details.es{margin-top:14px;border-top:1px dashed var(--line);padding-top:8px}
+.fguide{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.fguide img{display:block;width:100%;height:auto;border-radius:10px;margin:6px 0 12px}
+.fguide ol,.storyp ol{padding-left:22px}
+.fguide li,.storyp li{margin:8px 0}
+.storyp{background:var(--ember-soft);border:1px solid var(--ember)}
+.storyp h3{color:var(--ember)}
