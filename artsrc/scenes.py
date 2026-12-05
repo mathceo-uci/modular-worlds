@@ -1,10 +1,10 @@
-import sys, math, random
+import os, sys, math, random
 import numpy as np
-sys.path.insert(0, '/home/claude/modular-worlds/art')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from wc import Painting, jag, ROBOTO, MARKER
 
 W, H = 1600, 800
-OUT = '/home/claude/modular-worlds/book/art/'
+OUT = os.environ.get('MW_OUT', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'art')) + '/'
 
 
 def palm(p, x, y, h, lean=0.0, seed=0, colors=('#1d6fa5', '#2f8f6f', '#0c5f73')):
