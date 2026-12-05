@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&family=Roboto+Serif:ital,opsz,wght@0,8..144,400;1,8..144,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="book.css">
-<link rel="stylesheet" href="rooms.css">
+<link rel="stylesheet" href="book.css?v=01f786b7fd">
+<link rel="stylesheet" href="rooms.css?v=998b07e67a">
 <style>
 .field{display:flex;flex-direction:column;gap:4px}
 .field .lbl{display:flex;justify-content:space-between;gap:8px;font-size:15px;color:var(--mute)}
@@ -170,7 +170,7 @@ input[type=range]{width:100%;accent-color:var(--sea);height:32px}
 <section class="band"><div class="wrap pager"><a href="sound.html">← The Sound Room</a><a href="workshop.html">The Workshop →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · The Poets' Corner · draft · UCI Math CEO</div></footer>
 
-<script src="book.js"></script>
+<script src="book.js?v=ea3b3343cd"></script>
 <script>
 {
 const {$,esc}=MW;
@@ -241,7 +241,7 @@ $('#clear-f').addEventListener('click',()=>{counts().forEach((_,i)=>delete S.fl[
 buildFib();
 }
 </script>
-<script src="rooms.js"></script>
+<script src="rooms.js?v=dfbc8760ac"></script>
 <script>
 {
 const R=MWR,{$}=R,{esc}=MW,mod=(a,m)=>((a%m)+m)%m;

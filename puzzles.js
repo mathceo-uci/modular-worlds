@@ -51,8 +51,16 @@
   const rnd = k => Math.floor(Math.random() * k);
   const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
 
+  /* each table runs on its own: if one fails (for example an old cached copy of this file
+     meeting a newer page), it says so in its own section and the others still work */
+  const broke = (name, e) => {
+    console.error('[puzzles] ' + name + ':', e);
+    const box = root.querySelector('.pz-broke') || root.insertAdjacentElement('afterbegin', Object.assign(document.createElement('p'), { className: 'pz-broke', role: 'status' }));
+    box.innerHTML = '<span lang="en">One of these tables did not load. Reloading the page usually fixes it.</span><span lang="es">Una de estas mesas no cargó. Volver a cargar la página suele arreglarlo.</span>';
+  };
+
   /* =================== LAMP MODUKU =================== */
-  {
+  try {
     const P = [
       { id: 'dock', en: 'Dock: 4 × 4, mod 5', es: 'Muelle: 4 × 4, mód 5', n: 4, p: 5, g: 2, bh: 2, bw: 2,
         map: ['ABBB', 'ACDD', 'ECDF', 'EGGF'], t: { A: 3, B: 1, C: 4, D: 2, E: 3, F: 3, G: 1 } },
@@ -140,10 +148,10 @@
     $('#lm-check').addEventListener('click', check);
     $('#lm-clear').addEventListener('click', () => { state[cur.id] = Array(cur.n * cur.n).fill(0); say(stat, null); render(); });
     onLang(render);
-  }
+  } catch (e) { broke('LAMP MODUKU', e); }
 
   /* =================== TORUS TIC-TAC-TOE =================== */
-  {
+  try {
     const LINES = {
       torus: (() => { const L = []; const cells = [...Array(9).keys()];
         for (let a = 0; a < 9; a++) for (let b = a + 1; b < 9; b++) for (let c = b + 1; c < 9; c++) {
@@ -218,10 +226,10 @@
     seg('tt-first', [['you', 'You start', 'Empiezas tú'], ['cpu', 'Computer starts', 'Empieza la computadora']], 'you', v => { first = v; start(); }, ['Who starts', 'Quién empieza']);
     $('#tt-new').addEventListener('click', start);
     start(); onLang(render);
-  }
+  } catch (e) { broke('TORUS TIC-TAC-TOE', e); }
 
   /* =================== FACTOR FOG (gcd lens) =================== */
-  {
+  try {
     const LV = { dock: { max: 100, P: 7, lamps: 6 }, sea: { max: 200, P: 13, lamps: 7 } };
     const big = n => { let m = 1; for (let d = 2; n > 1; d++) while (n % d === 0) { n /= d; m = d; } return m; };
     let lvl = 'dock', pool, N, cand, log, over;
@@ -277,10 +285,10 @@
       else say(stat, () => T(`The secret must be from 2 to ${LV[lvl].max} and use only primes up to ${LV[lvl].P}.`, `El secreto debe estar entre 2 y ${LV[lvl].max} y usar solo primos hasta el ${LV[lvl].P}.`)); });
     seg('fg-lvl', [['dock', 'Dock: 2–100', 'Muelle: 2–100'], ['sea', 'Open sea: 2–200', 'Mar abierto: 2–200']], 'dock', v => { lvl = v; start(); }, ['Table', 'Mesa']);
     start(); onLang(render);
-  }
+  } catch (e) { broke('FACTOR FOG (gcd lens)', e); }
 
   /* =================== PROGRESSION FOUR =================== */
-  {
+  try {
     let N = 35, K = 4, opp = 'cpu', own, turn, over, APs, winAP;
     const line = $('#pg-line'), stat = $('#pg-stat');
     const mk = p => p === 1 ? 'X' : 'O';
@@ -334,10 +342,10 @@
     seg('pg-opp', [['cpu', 'vs computer', 'contra la computadora'], ['friend', 'two players', 'dos personas']], 'cpu', v => { opp = v; start(); }, ['Opponent', 'Rival']);
     $('#pg-new').addEventListener('click', start);
     start(); onLang(() => { render(); });
-  }
+  } catch (e) { broke('PROGRESSION FOUR', e); }
 
   /* =================== PEG SOLITAIRE =================== */
-  {
+  try {
     const valid = (r, c) => r >= 0 && r < 7 && c >= 0 && c < 7 && (r >= 2 && r <= 4 || c >= 2 && c <= 4);
     let pegs, sel, hist, labels = false;
     const board = $('#pe-board'), stat = $('#pe-stat');
@@ -390,10 +398,10 @@
     $('#pe-new').addEventListener('click', start);
     $('#pe-lab').addEventListener('click', e => { labels = !labels; e.currentTarget.setAttribute('aria-pressed', String(labels)); render(); });
     start(); onLang(() => { render(); });
-  }
+  } catch (e) { broke('PEG SOLITAIRE', e); }
 
   /* =================== EVERY-REMAINDER GRID =================== */
-  {
+  try {
     let n = 3; const st = {};
     const grid = $('#sm-grid'), stat = $('#sm-stat');
     function render(focusI) {
@@ -442,10 +450,10 @@
     seg('sm-n', [['3', '3 × 3'], ['4', '4 × 4'], ['5', '5 × 5']], '3', v => { n = +v; render(); }, ['Size', 'Tamaño']);
     $('#sm-clear').addEventListener('click', () => { st[n] = Array(n * n).fill(null); render(); });
     onLang(() => render());
-  }
+  } catch (e) { broke('EVERY-REMAINDER GRID', e); }
 
   /* =================== GOTA DICE TABLE =================== */
-  {
+  try {
     let nd = 2, op = 'mul', m = 2, pickV = 0, purse = 20, rounds = 0;
     const tally = {}, pay = {};
     const stat = $('#dc-stat');
@@ -516,9 +524,9 @@
     $('#dc-dice').innerHTML = face(3) + face(4);
     say(stat, () => T('Choose your guess and your bet, then roll.', 'Elige tu apuesta y cuánto apostar, y luego lanza.'));
     onLang(all);
-  }
+  } catch (e) { broke('GOTA DICE TABLE', e); }
   /* =================== MORE MODUKU (Clock, Shadow, Torus) =================== */
-  {
+  try {
     const DOTS = {"0,6":"B","3,9":"W","8,9":"B","8,14":"W","13,14":"B","16,22":"W","18,19":"W","18,24":"W","20,26":"W","21,22":"B","21,27":"W","23,29":"B","25,26":"B","25,31":"W","29,35":"W","30,31":"B","32,33":"W","34,35":"B"};
     const SH = [[null,null],[null,null],[null,0],[null,0],[null,null],[null,null],[null,null],[0,null],[1,null],[null,null],[null,null],[null,null],[null,null],[null,null],[null,null],[null,null],[null,1],[0,null],[0,null],[null,null],[null,null],[null,null],[null,null],[null,2],[null,null],[0,null],[null,null],[null,null],[null,null],[0,null],[null,null],[null,0],[null,null],[null,0],[0,null],[null,null]];
     const giv = (n, list) => { const g = {}; for (const [r, c, v] of list) g[r * n + c] = v; return g; };
@@ -626,10 +634,10 @@
     $('#mm-check').addEventListener('click', check);
     $('#mm-clear').addEventListener('click', () => { state[cur.id] = null; say(stat, null); stat.classList.remove('ok'); render(); });
     onLang(render);
-  }
+  } catch (e) { broke('MORE MODUKU (Clock, Shadow, Torus)', e); }
 
   /* =================== QUEENS ON A DOUGHNUT =================== */
-  {
+  try {
     let n = 5, Q = new Set(), show = false;
     const board = $('#qn-board'), stat = $('#qn-stat');
     const m = x => ((x % n) + n) % n;
@@ -659,10 +667,10 @@
     $('#qn-show').addEventListener('click', e => { show = !show; e.currentTarget.setAttribute('aria-pressed', String(show)); render(); });
     $('#qn-clear').addEventListener('click', () => { Q = new Set(); render(); });
     onLang(() => render());
-  }
+  } catch (e) { broke('QUEENS ON A DOUGHNUT', e); }
 
   /* =================== LEAPER LAB =================== */
-  {
+  try {
     let shape = 'flat';
     const grid = $('#lp-grid'), stat = $('#lp-stat');
     const A = $('#lp-a'), Bb = $('#lp-b');
@@ -694,7 +702,7 @@
     A.addEventListener('input', run); Bb.addEventListener('input', run);
     seg('lp-board', [['flat', 'Big board', 'Tablero grande'], ['7', '7 × 7 doughnut', 'Dona de 7 × 7'], ['6', '6 × 6 doughnut', 'Dona de 6 × 6']], 'flat', v => { shape = v; run(); }, ['Board', 'Tablero']);
     onLang(run);
-  }
+  } catch (e) { broke('LEAPER LAB', e); }
   /* =================== MAP COLORING: shared palette (Okabe–Ito colors + a shape for each) =================== */
   const PAL = [
     { c: '#E69F00', t: '#111', s: '●', en: 'orange circle', es: 'círculo naranja' },
@@ -713,7 +721,7 @@
   const mod = (a, m) => ((a % m) + m) % m;
 
   /* =================== THE TWO-COLOR MAP (lines and circles, mod 2) =================== */
-  {
+  try {
     const cv = $('#pc-cv'), stat = $('#pc-stat'), LW = 600, LH = 400;
     let shapes = [], tool = 'line', paint = true, drag = null, probe = null;
     const side = (L, x, y) => (L.b[0] - L.a[0]) * (y - L.a[1]) - (L.b[1] - L.a[1]) * (x - L.a[0]) > 0;
@@ -806,10 +814,10 @@
     new ResizeObserver(() => draw()).observe(cv);
     if (window.MW && MW.onTheme) MW.onTheme(draw);
     onLang(draw);
-  }
+  } catch (e) { broke('THE TWO-COLOR MAP (lines and circles, mod 2)', e); }
 
   /* =================== THE STRIP TILER (dominoes mod 2, strips of 3 mod 3) =================== */
-  {
+  try {
     const MODES = {
       chess: { n: 2, need: 0, fixed: [0, 63], en: 'Chessboard − 2 corners', es: 'Ajedrez − 2 esquinas' },
       two: { n: 2, need: 2, en: 'Dominoes: you pick 2 holes', es: 'Dominós: tú eliges 2 huecos' },
@@ -892,10 +900,10 @@
     $('#st-clear').addEventListener('click', () => { own.fill(-1); strips = []; sel = null; msg = null; render(); });
     $('#st-reset').addEventListener('click', reset);
     onLang(() => render());
-  }
+  } catch (e) { broke('THE STRIP TILER (dominoes mod 2, strips of 3 mod 3)', e); }
 
   /* =================== SEVEN COUNTRIES ON A DOUGHNUT (hex wallpaper, country = i + k·j mod m) =================== */
-  {
+  try {
     const svg = $('#hx-svg'), stat = $('#hx-stat'), mI = $('#hx-m'), kI = $('#hx-k');
     let m = 7, k = 3, brush = 0, col = Array(9).fill(-1);
     const ROWS = 7, COLS = 10, S = 33, W3 = Math.sqrt(3) * S;
@@ -954,10 +962,10 @@
     kI.addEventListener('input', () => { k = +kI.value; col.fill(-1); render(); });
     $('#hx-clear').addEventListener('click', () => { col.fill(-1); render(); });
     onLang(render);
-  }
+  } catch (e) { broke('SEVEN COUNTRIES ON A DOUGHNUT (hex wallpaper, country', e); }
 
   /* =================== RAINBOW TRIANGLES (Sperner's lemma) =================== */
-  {
+  try {
     const svg = $('#rb-svg'), stat = $('#rb-stat');
     let n = 5, vs = 'cpu', L = {}, brush = 0, turn = 1, over = 0, loser = 0, busy = false, last = null, msg = null;
     const key = (a, b) => a + ',' + b;
@@ -1029,5 +1037,5 @@
     $('#rb-new').addEventListener('click', start);
     start();
     onLang(() => render());
-  }
+  } catch (e) { broke("RAINBOW TRIANGLES (Sperner's lemma)", e); }
 })();
