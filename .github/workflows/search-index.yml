@@ -29,9 +29,9 @@ jobs:
         run: node tools/build-search-index.mjs
       - name: Commit if it changed
         run: |
-          if git diff --quiet -- search-index.js '*.html'; then echo "Index already up to date."; exit 0; fi
+          if git diff --quiet -- search-index.js ':(glob)*.html'; then echo "Index already up to date."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add -- search-index.js '*.html'
+          git add -- search-index.js ':(glob)*.html'
           git commit -m "Rebuild search index and asset stamps"
           git push
