@@ -14,6 +14,14 @@ const stamp = f => {
   return stamps.get(f);
 };
 let changed = 0;
+// Scripts that load another local script by name ('journal.js?v=...' in book.js) get the same
+// stamp, before the pages are stamped, so a change to the loaded script also changes book.js.
+for (const js of readdirSync('.').filter(f => f.endsWith('.js'))) {
+  const before = readFileSync(js, 'utf8');
+  const after = before.replace(/(['"])([\w.-]+\.js)\?v=[0-9a-f]+\1/g,
+    (all, q, file) => existsSync(file) && file !== js ? `${q}${file}?v=${stamp(file)}${q}` : all);
+  if (after !== before) { writeFileSync(js, after); changed++; stamps.delete(js); }
+}
 for (const page of readdirSync('.').filter(f => f.endsWith('.html'))) {
   const before = readFileSync(page, 'utf8');
   const after = before.replace(/\b(src|href)="([\w.-]+\.(?:js|css))(?:\?v=[0-9a-f]+)?"/g,
