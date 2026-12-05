@@ -236,3 +236,9 @@ details.sched li{margin:4px 0}
 .fguide li,.storyp li{margin:8px 0}
 .storyp{background:var(--ember-soft);border:1px solid var(--ember)}
 .storyp h3{color:var(--ember)}
+/* spot watercolors inside the chapters (art/spots, painted by artsrc/spots.py) */
+.spot{margin:1.4em auto 1.6em;max-width:620px}
+.spot img{display:block;width:100%;height:auto;border-radius:6px}
+.spot figcaption{margin-top:.45em;font-size:15px;line-height:1.45;color:var(--mute);text-align:center;text-wrap:balance}
+.spot figcaption .es-cap{display:block;font-style:italic;font-size:14px}
+.box .spot{max-width:520px}

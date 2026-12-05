@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="book.css?v=01f786b7fd">
+<link rel="stylesheet" href="book.css?v=9f957440ea">
 </head>
 <body>
 
@@ -82,6 +82,7 @@
 <li>Once you can balance 1 with fives and sevens, how do you get 37 for free?</li>
 </ol>
 </div>
+<figure class="spot"><img src="art/spots/c3_balance.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of a level two-pan balance on a beach at night. The left pan holds two red O weights marked 5; the right pan holds one blue N weight marked 7 and a gold bead marked 3. Boards read 5 + 5 and 7 + 3."><figcaption><span lang="en">A bead of 3, balanced: 2 · 5 − 1 · 7 = 3.</span> <span lang="es" class="es-cap">Una cuenta de 3, equilibrada: 2 · 5 − 1 · 7 = 3.</span></figcaption></figure>
 <aside class="box tool">
 <h3>Proof toolkit: two ways to say "can't"</h3>
 <p>To show a bead <b>can</b> be balanced, one recipe is enough: show it.</p>
@@ -101,10 +102,12 @@
 <div class="two">
 <div>
 <p>Write <i class="v">d</i> | <i class="v">a</i> ("<i class="v">d</i> divides <i class="v">a</i>") when <i class="v">a</i> = <i class="v">dk</i> for some integer <i class="v">k</i>. For integers <i class="v">a</i>, <i class="v">b</i> not both 0, the <b>greatest common divisor</b> gcd(<i class="v">a</i>, <i class="v">b</i>) is the largest integer that divides both.</p>
+<figure class="spot"><img src="art/spots/c3_rods.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of three measuring rods. The rod of 18 is made of three gold segments of 6, the rod of 12 of two segments of 6, and the rod of 6 is a single segment."><figcaption><span lang="en">A rod of 6 measures both 18 and 12, and no longer rod does.</span> <span lang="es" class="es-cap">Una vara de 6 mide a 18 y a 12, y ninguna vara más larga lo hace.</span></figcaption></figure>
 <p>Listing divisors works for small numbers and fails fast for big ones. The smiths' trick is to shrink the problem without changing the answer.</p>
 <div class="box thm"><h3>Lemma 3.1 (the forge lemma)</h3>
 <p style="margin:0">If <i class="v">a</i> = <i class="v">qb</i> + <i class="v">r</i>, then gcd(<i class="v">a</i>, <i class="v">b</i>) = gcd(<i class="v">b</i>, <i class="v">r</i>).</p></div>
 <div class="pf"><p><b>Proof.</b> We show the two pairs have exactly the same common divisors; then their greatest ones agree. If <i class="v">d</i> | <i class="v">a</i> and <i class="v">d</i> | <i class="v">b</i>, then <i class="v">d</i> divides <i class="v">a</i> − <i class="v">qb</i> = <i class="v">r</i>. Conversely, if <i class="v">d</i> | <i class="v">b</i> and <i class="v">d</i> | <i class="v">r</i>, then <i class="v">d</i> divides <i class="v">qb</i> + <i class="v">r</i> = <i class="v">a</i>.</p></div>
+<figure class="spot"><img src="art/spots/c3_quilt.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of a 21 by 8 rectangle of tiles cut into squares: two red squares of side 8, an orange 5, a yellow 3, a teal 2 and two blue squares of side 1. A board reads gcd(21, 8) = 1."><figcaption><span lang="en">Cut off the biggest square you can, again and again. The last square is the gcd.</span> <span lang="es" class="es-cap">Corta el cuadrado más grande que quepa, una y otra vez. El último cuadrado es el mcd.</span></figcaption></figure>
 <div class="box thm"><h3>Euclid's algorithm</h3>
 <p style="margin:0">Divide, keep the divisor and the remainder, repeat. The last nonzero remainder is the gcd.</p></div>
 <div class="math">252 = 1·198 + 54
@@ -167,6 +170,7 @@
 <div>
 <h2>Culture: one algorithm, many forges <span class="path core">Core</span></h2>
 <p><b>Greece, about 300 BCE.</b> Euclid's <i>Elements</i>, Book VII, opens with this exact procedure: repeatedly subtract the smaller number from the larger to find the greatest common measure of two numbers.</p>
+<figure class="spot"><img src="art/spots/c3_scrolls.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of a desk by lamplight with a Greek scroll on two wooden rods, bamboo slips tied with cord, red and black counting rods, and a long palm-leaf manuscript."><figcaption><span lang="en">One algorithm, written on scrolls, bamboo and palm leaves.</span> <span lang="es" class="es-cap">Un algoritmo, escrito en rollos, bambú y hojas de palma.</span></figcaption></figure>
 <p><b>China, the <i>Nine Chapters on the Mathematical Art</i>.</b> A method called "mutual subtraction" finds the same common divisor, used there to simplify fractions.</p>
 <p><b>India, 499 CE.</b> Āryabhaṭa's <i>kuṭṭaka</i> ("the pulverizer") runs the same divisions and works backwards through them to solve equations like 5<i class="v">x</i> + 7<i class="v">y</i> = <i class="v">c</i>. That is next week's land.</p>
 <p><b>France, 1844.</b> Gabriel Lamé proved that Euclid's algorithm takes at most about five times as many steps as the smaller number has digits, one of the first analyses of how fast an algorithm runs. The slowest inputs are neighbouring Fibonacci numbers.</p>
