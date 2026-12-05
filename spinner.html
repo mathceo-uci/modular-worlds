@@ -15,6 +15,13 @@
 .calc .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
 @media(max-width:860px){.calc .wrap{grid-template-columns:minmax(0,1fr)}}
 .wheel{width:100%;max-width:560px;aspect-ratio:1;display:block;margin:0 auto}
+.wheels figure{margin:0}
+body.simple [data-adv],body.num .needs-b{display:none!important}
+body:not(.simple) .simple-only{display:none!important}
+.wheels figcaption{font:700 17px "Roboto Mono",monospace;text-align:center;margin:0 0 4px}
+.wheels.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wheels.pair #wv2 figcaption{color:var(--sea)}
+.same{text-align:center;font:700 18px "Roboto",sans-serif;margin:6px 0 0;padding:6px 10px;border:2px solid var(--sea);border-radius:10px;background:var(--sea-soft)}
 .wheel .rim{fill:var(--panel);stroke:var(--line);stroke-width:2}
 .wheel .spot{fill:var(--bg);stroke:var(--mute);stroke-width:1.5}
 .wheel .spot.seen{fill:var(--brass-soft);stroke:var(--brass);stroke-width:3}
@@ -26,6 +33,26 @@
 .wheel .w2{fill:none;stroke:var(--ember);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:9 6}
 .wheel .w0{opacity:.35}
 .wheel .hop{fill:none;stroke:var(--brass);stroke-width:3.5;stroke-linecap:round}
+.wheel .hop.old{stroke-width:2.2;opacity:.45}
+.wheel .hop.now{stroke-width:6}
+.wheel .hb circle{fill:var(--bg);stroke:var(--brass);stroke-width:2}
+.wheel .hb text{font:700 13px "Roboto Mono",monospace;fill:var(--mute)}
+.wheel .hb.now circle{fill:var(--brass);stroke:var(--ink);stroke-width:2.5}
+.wheel .hb.now text{fill:var(--bg);font-size:14px}
+.hops{overflow-x:auto;margin:10px 0 0;padding-bottom:4px}
+.hops h3{font-size:16px;margin:0 0 6px}
+.hops ol{list-style:none;display:flex;gap:4px;margin:0;padding:0;width:max-content}
+.hops li{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:3px 4px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font-family:"Roboto Mono",monospace}
+.hops li small{font-size:11px;color:var(--mute)}
+.hops li b{font-size:20px}
+.hops li.done{border-color:var(--brass);background:var(--brass-soft)}
+.hops li.cur{border:3.5px solid var(--ember);background:var(--ember-soft)}
+.hops li.home{outline:2px dashed var(--ink);outline-offset:2px}
+.hops li.home .sub,.hops li.cur.home .sub{color:var(--ink);font-weight:700}
+.hops li.todo,.hops li.next{border-style:dashed;color:var(--mute)}
+.hops li.next{border-color:var(--ember)}
+.hops li.start{border-style:dotted}
+.hops li.more{justify-content:center;border:0;color:var(--mute)}
 .wheel .map{fill:none;stroke:var(--mute);stroke-width:1.6}
 .wheel .pin{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
 .wheel .pinhead{fill:var(--ink)}
@@ -62,24 +89,27 @@
 <body class="sp" data-lang="en">
 
 <nav class="toc" aria-label="Spinner sections"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#calc"><span lang="en">Calculator</span><span lang="es">Calculadora</span></a><a href="#try"><span lang="en">Try this</span><span lang="es">Prueba esto</span></a><a href="#times"><span lang="en">Multiplying</span><span lang="es">Multiplicar</span></a><a href="ch6.html">Clockwork Isles</a><a href="rooms.html"><span lang="en">All rooms</span><span lang="es">Todas las salas</span></a>
+<a class="brand" href="index.html">Modular Worlds</a><a href="#calc"><span lang="en">Calculator</span><span lang="es">Calculadora</span></a><a href="#try"><span lang="en">Try this</span><span lang="es">Prueba esto</span></a><a href="#times" data-adv><span lang="en">Multiplying</span><span lang="es">Multiplicar</span></a><a href="ch6.html">Clockwork Isles</a><a href="rooms.html"><span lang="en">All rooms</span><span lang="es">Todas las salas</span></a>
 </div></nav>
 
 <header class="band hero"><div class="wrap two">
 <div>
 <div class="kicker">Modular Worlds · <span lang="en">The labs</span><span lang="es">Los laboratorios</span></div>
-<h1><span lang="en">The Spinner Calculator</span><span lang="es">La ruleta calculadora</span></h1>
-<p class="lede"><span lang="en">Choose a modulus <i class="v">n</i> and the wheel gets <i class="v">n</i> spots, 0 to <i class="v">n</i> − 1. Every number is a walk of the pin, starting at 0. Adding walks forward, subtracting walks back, and full laps never change where you land.</span><span lang="es">Elige un módulo <i class="v">n</i> y la ruleta tiene <i class="v">n</i> casillas, del 0 al <i class="v">n</i> − 1. Cada número es una caminata de la aguja que empieza en 0. Sumar camina hacia adelante, restar camina hacia atrás, y las vueltas completas nunca cambian dónde caes.</span></p>
+<h1 data-adv><span lang="en">The Spinner Calculator</span><span lang="es">La ruleta calculadora</span></h1><h1 class="simple-only"><span lang="en">The Remainder Wheel</span><span lang="es">La ruleta de residuos</span></h1>
+<p class="lede simple-only"><span lang="en">Choose a modulus <i class="v">n</i> and the wheel gets <i class="v">n</i> spots, 0 to <i class="v">n</i> − 1. Type a whole number and the pin walks that many steps from 0, going around as many times as it needs. Where it stops is the remainder: the number's spot on the wheel.</span><span lang="es">Elige un módulo <i class="v">n</i> y la ruleta tiene <i class="v">n</i> casillas, del 0 al <i class="v">n</i> − 1. Escribe un número entero y la aguja camina esa cantidad de pasos desde 0, dando todas las vueltas que necesite. Donde se detiene es el residuo: la casilla del número en la ruleta.</span></p>
+<p class="lede" data-adv><span lang="en">Choose a modulus <i class="v">n</i> and the wheel gets <i class="v">n</i> spots, 0 to <i class="v">n</i> − 1. Every number is a walk of the pin, starting at 0. Adding walks forward, subtracting walks back, and full laps never change where you land.</span><span lang="es">Elige un módulo <i class="v">n</i> y la ruleta tiene <i class="v">n</i> casillas, del 0 al <i class="v">n</i> − 1. Cada número es una caminata de la aguja que empieza en 0. Sumar camina hacia adelante, restar camina hacia atrás, y las vueltas completas nunca cambian dónde caes.</span></p>
 <div class="sp-lang" role="group" aria-label="Language / Idioma"><button type="button" class="lg" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" class="lg" data-lang="es" lang="es" aria-pressed="false">Español</button></div>
 </div>
-<aside class="box thm"><h3><span lang="en">How the pin moves</span><span lang="es">Cómo se mueve la aguja</span></h3>
+<aside class="box thm" data-adv><h3><span lang="en">How the pin moves</span><span lang="es">Cómo se mueve la aguja</span></h3>
 <p style="margin:0"><span lang="en">Positive numbers walk <b>clockwise</b>, negative numbers walk <b>counterclockwise</b>. For <b>a + b</b> the pin walks <i class="v">a</i> steps, then <i class="v">b</i> more. For <b>a − b</b> it walks <i class="v">b</i> steps back. For <b>a × b</b> it makes <i class="v">b</i> hops, each as long as <i class="v">a</i>. This is Theorem 6.2 of the <a href="ch6.html#theory">Clockwork Isles</a>, in motion.</span><span lang="es">Los números positivos caminan en el sentido del <b>reloj</b>, los negativos en <b>sentido contrario</b>. Para <b>a + b</b> la aguja camina <i class="v">a</i> pasos y luego <i class="v">b</i> más. Para <b>a − b</b> camina <i class="v">b</i> pasos hacia atrás. Para <b>a × b</b> da <i class="v">b</i> saltos, cada uno tan largo como <i class="v">a</i>. Es el Teorema 6.2 de las <a href="ch6.html#theory">Islas del Reloj</a>, en movimiento.</span></p></aside>
 </div></header>
 
 <section class="band calc" id="calc"><div class="wrap">
 <div>
-<svg class="wheel" id="wheel" viewBox="0 0 440 440" role="img" aria-labelledby="wheel-t"><title id="wheel-t">Spinner</title><defs><marker id="arr-hop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--brass)"/></marker><marker id="arr-map" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mute)"/></marker></defs><g id="g-static"></g><g id="g-dyn"></g></svg>
+<div class="wheels" id="wheels"><figure class="wv" id="wv1"><figcaption id="cap1" hidden></figcaption><svg class="wheel" id="wheel" viewBox="0 0 440 440" role="img" aria-labelledby="wheel-t"><title id="wheel-t">Spinner</title><defs><marker id="arr-hop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--brass)"/></marker><marker id="arr-old" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--brass);opacity:.45"/></marker><marker id="arr-map" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mute)"/></marker></defs><g id="g-static"></g><g id="g-dyn"></g></svg></figure><figure class="wv" id="wv2" hidden><figcaption id="cap2"></figcaption><svg class="wheel" id="wheel2" viewBox="0 0 440 440" role="img" aria-labelledby="wheel2-t"><title id="wheel2-t">Spinner, reduced first</title><g id="g2-static"></g><g id="g2-dyn"></g></svg></figure></div>
+<p class="same" id="same" hidden></p>
 <div class="legend" id="legend"></div>
+<div class="hops" id="hops" hidden></div>
 </div>
 <div class="panel">
 <div class="row2">
@@ -87,11 +117,12 @@
 <span class="nstep"><button type="button" id="n-down" aria-label="n − 1">−</button><input id="in-n" type="number" min="2" max="36" value="6"><button type="button" id="n-up" aria-label="n + 1">+</button></span></label>
 </div>
 <div class="row2">
-<label for="in-a"><i class="v">a</i><input id="in-a" type="number" min="-999" max="999" value="8"></label>
-<div><div class="small" style="color:var(--mute);font-size:15px;margin-bottom:3px"><span lang="en">Operation</span><span lang="es">Operación</span></div><div class="seg" id="seg-op" role="group" aria-label="Operation"></div></div>
-<label for="in-b"><i class="v">b</i><input id="in-b" type="number" min="-999" max="999" value="9"></label>
+<label for="in-a"><span data-adv><i class="v">a</i></span><span class="simple-only"><span lang="en">Your number</span><span lang="es">Tu número</span></span><input id="in-a" type="number" min="-999" max="999" value="8"></label>
+<div data-adv><div class="small" style="color:var(--mute);font-size:15px;margin-bottom:3px"><span lang="en">Operation</span><span lang="es">Operación</span></div><div class="seg" id="seg-op" role="group" aria-label="Operation"></div></div>
+<label for="in-b" class="needs-b"><i class="v">b</i><input id="in-b" type="number" min="-999" max="999" value="9"></label>
 </div>
 <p class="expr" id="expr" aria-hidden="true"></p>
+<p class="simple-only note" style="margin:0"><span lang="en">Type any integer, positive or negative, and spin. Ready to add and multiply? Open the <a href="spinner.html">full Spinner Calculator</a>.</span><span lang="es">Escribe cualquier entero, positivo o negativo, y gira. ¿Listo para sumar y multiplicar? Abre la <a href="spinner.html">ruleta calculadora completa</a>.</span></p>
 <div class="row2">
 <button class="primary" type="button" id="go"><span lang="en">Spin it</span><span lang="es">¡A girar!</span></button>
 <button type="button" id="pause" aria-pressed="false"><span lang="en">Pause</span><span lang="es">Pausa</span></button>
@@ -101,8 +132,8 @@
 <div class="row2">
 <div><div class="small" style="color:var(--mute);font-size:15px;margin-bottom:3px"><span lang="en">Speed</span><span lang="es">Velocidad</span></div><div class="seg small" id="seg-speed" role="group" aria-label="Speed"></div></div>
 </div>
-<label class="chk"><input type="checkbox" id="short"> <span><span lang="en">Shortcut: drop the full laps of <i class="v">b</i> first</span><span lang="es">Atajo: quita primero las vueltas completas de <i class="v">b</i></span></span></label>
-<label class="chk" id="map-row"><input type="checkbox" id="map"> <span><span lang="en">Show where × <i class="v">a</i> sends every spot</span><span lang="es">Mostrar a dónde manda × <i class="v">a</i> cada casilla</span></span></label>
+<label class="chk" data-adv><input type="checkbox" id="compare"> <span><span lang="en">Compare: reduce <i class="v">a</i> and <i class="v">b</i> first, on a second wheel</span><span lang="es">Comparar: reduce primero <i class="v">a</i> y <i class="v">b</i>, en una segunda ruleta</span></span></label>
+<label class="chk needs-b" id="map-row"><input type="checkbox" id="map"> <span><span lang="en">Show where × <i class="v">a</i> sends every spot</span><span lang="es">Mostrar a dónde manda × <i class="v">a</i> cada casilla</span></span></label>
 <p class="say" id="say" aria-live="polite"></p>
 <div><h3 style="margin:4px 0"><span lang="en">Your spins</span><span lang="es">Tus giros</span></h3><ul class="log" id="log"></ul></div>
 </div>
@@ -115,10 +146,10 @@
 </div>
 <aside class="box thm"><h3><span lang="en">Why full laps don't matter</span><span lang="es">Por qué las vueltas completas no importan</span></h3>
 <p><span lang="en">Walking <i class="v">n</i> steps brings the pin back to where it started. So 8 steps on the 6-wheel is one lap plus 2 steps: 8 = 1 · 6 + 2, and 8 ≡ 2 (mod 6). The landing spot is the remainder.</span><span lang="es">Caminar <i class="v">n</i> pasos regresa la aguja a donde empezó. Así que 8 pasos en la ruleta de 6 son una vuelta más 2 pasos: 8 = 1 · 6 + 2, y 8 ≡ 2 (mód 6). La casilla donde caes es el residuo.</span></p>
-<p style="margin:0"><span lang="en">That is why you may reduce first and add later, or add first and reduce later: 8 + 9 = 17 ≡ 5, and 2 + 3 = 5. Turn on the shortcut and watch the pin land on the same spot with fewer steps.</span><span lang="es">Por eso puedes reducir primero y sumar después, o sumar primero y reducir después: 8 + 9 = 17 ≡ 5, y 2 + 3 = 5. Activa el atajo y mira cómo la aguja cae en la misma casilla con menos pasos.</span></p></aside>
+<p style="margin:0"><span lang="en">That is why you may reduce first and add later, or add first and reduce later: 8 + 9 = 17 ≡ 5, and 2 + 3 = 5. Check “Compare” and a second wheel spins the reduced numbers beside the first: same landing spot, fewer steps.</span><span lang="es">Por eso puedes reducir primero y sumar después, o sumar primero y reducir después: 8 + 9 = 17 ≡ 5, y 2 + 3 = 5. Marca “Comparar” y una segunda ruleta gira los números reducidos junto a la primera: la misma casilla, con menos pasos.</span></p></aside>
 </div></section>
 
-<section class="band" id="times"><div class="wrap two">
+<section class="band" id="times" data-adv><div class="wrap two">
 <div>
 <h2><span lang="en">Multiplying on the wheel</span><span lang="es">Multiplicar en la ruleta</span></h2>
 <p><span lang="en"><b>Hops.</b> 8 × 9 means nine hops of size 8. The pin first walks 8 steps to learn the hop size (8 ≡ 2 on the 6-wheel), then goes back to 0 and makes nine hops of 2. The hops draw a star, and the spots it marks are the only places the pin can ever land.</span><span lang="es"><b>Saltos.</b> 8 × 9 significa nueve saltos de tamaño 8. La aguja primero camina 8 pasos para medir el salto (8 ≡ 2 en la ruleta de 6), luego vuelve al 0 y da nueve saltos de 2. Los saltos dibujan una estrella, y las casillas marcadas son los únicos lugares donde la aguja puede caer.</span></p>
