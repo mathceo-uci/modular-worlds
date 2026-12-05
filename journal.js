@@ -35,7 +35,7 @@
     { page: 'field', en: 'The Field Station', es: 'La Estación de Campo' },
     { page: 'practice', en: 'The Practice Deck', es: 'El Mazo de Práctica' },
     { page: 'spinner', en: 'The Spinner Calculator', es: 'La ruleta calculadora' },
-    { page: 'studio', en: 'The Studio', es: 'El Estudio' },
+    { page: 'studio', en: 'The Artists’ Studio', es: 'El Estudio de los Artistas' },
     { page: 'sound', en: 'The Sound Room', es: 'La Sala de Sonido' },
     { page: 'poets', en: "The Poets' Corner", es: 'El Rincón de los Poetas' },
     { page: 'workshop', en: 'The Workshop', es: 'El Taller' },
