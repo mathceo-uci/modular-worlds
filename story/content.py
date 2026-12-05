@@ -266,7 +266,7 @@ qs=[
 CH[6] = dict(
 recap=("Last time: the wax seals pointed to Diego, who had traded the crew's proofs for a Market ticket home. El Gran Pesado didn't throw him off the mountain.",
        "La vez pasada: los sellos de cera señalaron a Diego, que había cambiado las demostraciones de la tripulación por un boleto a casa del Mercado. El Gran Pesado no lo lanzó de la montaña."),
-log=dict(by='Diego', where='Clockwork Isles, the last gate', es_where='las Islas del Reloj, la última puerta',
+log=dict(by='Diego', where='Clockwork Harbor, the last gate', es_where='el Puerto del Reloj, la última puerta',
 en=[
 "Nobody asked me to write this one. I'm writing it anyway.",
 "For three days nobody let me hold a pencil, which is fair. Then the last gate: 7x ≡ 3 on a twelve-dial. Everyone was arguing about a second gate on the Market's map, 4x ≡ 3, the one that “opens for the brave.” I did the inverse in my head. Seven times seven is forty-nine, which is one on this clock, so x is nine. I turned the dial, the gate fell, and the road was right there.",
@@ -283,8 +283,8 @@ es=[
 ]),
 guide=dict(name='Clock crabs', es_name='Cangrejos reloj', latin='dial walkers', es_latin='caminantes de esfera', img='art/creature6.jpg',
 alt="Watercolor of a small crab on a clock face with 12 marks. Its footprints sit only on marks 0, 4 and 8, joined by a dotted triangle.",
-en=f"Crabs that live on the dials of the Clockwork Isles. A crab on a dial of {V('m')} marks walks {V('s')} marks per step, forever, and clicks each time it passes 0. The crew borrows them as timers.",
-es=f"Cangrejos que viven en las esferas de las Islas del Reloj. Un cangrejo en una esfera de {V('m')} marcas camina {V('s')} marcas por paso, para siempre, y hace clic cada vez que pasa por 0. La tripulación los pide prestados como temporizadores.",
+en=f"Crabs that live on the dials of Clockwork Harbor. A crab on a dial of {V('m')} marks walks {V('s')} marks per step, forever, and clicks each time it passes 0. The crew borrows them as timers.",
+es=f"Cangrejos que viven en las esferas del Puerto del Reloj. Un cangrejo en una esfera de {V('m')} marcas camina {V('s')} marcas por paso, para siempre, y hace clic cada vez que pasa por 0. La tripulación los pide prestados como temporizadores.",
 qs=[
 ("A crab on a 12-dial with step 8 starts at 0. Which marks does it ever stand on? After how many steps is it back at 0?",
  "0, 4, 8, the multiples of gcd(12, 8) = 4. It is back after 12/4 = 3 steps.",
@@ -300,8 +300,8 @@ qs=[
  "Una esfera de 5 con una de 12, o una de 10 con una de 12. La alarma suena después de mcm(m, n) tics, y estos son los únicos pares hasta 12 con mcm 60."),
 ]),
 problem=dict(title="Story problem: Diego's gate", es_title='Problema de la historia: la puerta de Diego', tier='Deckhand', es_tier='Grumete',
-en="The last gate of the Clockwork Isles has a 12-mark dial and the carving 7x ≡ 3 (mod 12). The Market's map shows a second gate marked 4x ≡ 3 (mod 12) that “opens for the brave.”",
-es="La última puerta de las Islas del Reloj tiene una esfera de 12 marcas y la inscripción 7x ≡ 3 (mod 12). El mapa del Mercado muestra una segunda puerta marcada 4x ≡ 3 (mod 12) que “se abre para los valientes”.",
+en="The last gate of Clockwork Harbor has a 12-mark dial and the carving 7x ≡ 3 (mod 12). The Market's map shows a second gate marked 4x ≡ 3 (mod 12) that “opens for the brave.”",
+es="La última puerta del Puerto del Reloj tiene una esfera de 12 marcas y la inscripción 7x ≡ 3 (mod 12). El mapa del Mercado muestra una segunda puerta marcada 4x ≡ 3 (mod 12) que “se abre para los valientes”.",
 qs=[
 ("Solve 7x ≡ 3 (mod 12).",
  "7·7 = 49 ≡ 1, so 7 is its own inverse and x ≡ 7·3 = 21 ≡ 9.",

@@ -91,7 +91,7 @@ fieldset.track .pat{font-family:'Roboto Mono',monospace;font-size:15px;letter-sp
 <section class="band piece" id="clock"><div class="wrap">
 <div><div class="easel"><canvas id="cv-clock" role="img" aria-label="A clock of 12 musical notes"></canvas></div></div>
 <div class="panel">
-<div><div class="kicker">The Clockwork Isles</div><h2>The note clock</h2>
+<div><div class="kicker">Clockwork Harbor</div><h2>The note clock</h2>
 <p class="note">A piano repeats every 12 keys, so musicians already count notes mod 12: C is 0, C♯ is 1, up to B, which is 11. Pick a step <i class="v">s</i> and walk around the clock: 0, <i class="v">s</i>, 2<i class="v">s</i>, 3<i class="v">s</i>, … mod 12, until you come home.</p></div>
 <div class="field"><span class="lbl">Famous steps</span><div class="seg" id="clock-pre"></div></div>
 <div class="field"><label class="lbl" for="clock-s">Step s <output id="clock-s-o"></output></label><input type="range" id="clock-s" min="1" max="11" value="7"></div>
@@ -123,7 +123,7 @@ fieldset.track .pat{font-family:'Roboto Mono',monospace;font-size:15px;letter-sp
 <section class="band piece" id="melody"><div class="wrap">
 <div><div class="easel wide"><canvas id="cv-mel" role="img" aria-label="Melody roll"></canvas></div></div>
 <div class="panel">
-<div><div class="kicker">Clockwork Isles and Fermat's Lighthouse</div><h2>Residue melodies</h2>
+<div><div class="kicker">Clockwork Harbor and Fermat's Lighthouse</div><h2>Residue melodies</h2>
 <p class="note">Lay <i class="v">m</i> notes of a scale in a row, numbered 0 to <i class="v">m</i> − 1. The melody plays note (<i class="v">a</i>·<i class="v">k</i> + <i class="v">b</i>) mod <i class="v">m</i> for <i class="v">k</i> = 0, 1, 2, … and loops when the leftovers start to repeat.</p></div>
 <div class="field"><span class="lbl">Scale</span><div class="seg" id="mel-scale"></div></div>
 <div class="field"><label class="lbl" for="mel-m">Notes in the row m <output id="mel-m-o"></output></label><input type="range" id="mel-m" min="2" max="16" value="10"></div>

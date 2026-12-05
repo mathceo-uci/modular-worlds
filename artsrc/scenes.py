@@ -491,7 +491,7 @@ def ch4():
 
 
 # ---------------- The archipelago map ----------------
-NAMES = ['The Entrance Exam', 'Mojadito', 'Ammonia Bay', "Euclid's Forge", 'Diophantine Delta', 'Prime Peaks', 'Clockwork Isles', 'The Calendar Isles', "Fermat's Lighthouse", 'Secret Tides', 'Return to Earth']
+NAMES = ['The Entrance Exam', 'Mojadito', 'Ammonia Bay', "Euclid's Forge", 'Diophantine Delta', 'Prime Peaks', 'Clockwork Harbor', 'The Calendar Isles', "Fermat's Lighthouse", 'Secret Tides', 'Return to Earth']
 
 
 def blob(cx, cy, r, seed, n=40, sq=0.75):
@@ -566,7 +566,7 @@ def archipelago(unlocked=5):
             quad(p, [(x + dx - 30, y + 26), (x + dx + 30, y + 26), (x + dx, y + 26 - h)], c, 0.85, lw=1.2)
         p.ink([(x, y - 48), (x, y - 70)], 1.6, '#3a2a2a', 0.9, 0.3)
         quad(p, [(x, y - 70), (x + 22, y - 64), (x, y - 58)], '#e8452a', 0.95, lw=0.8)
-    if unlocked > 6:   # Clockwork Isles: a clock tower with a round face
+    if unlocked > 6:   # Clockwork Harbor: a clock tower with a round face
         x, y = pts[6]
         quad(p, [(x - 16, y + 30), (x + 16, y + 30), (x + 14, y - 30), (x - 14, y - 30)], '#c8a87a', 0.85, lw=1.2)
         quad(p, [(x - 18, y - 30), (x + 18, y - 30), (x, y - 58)], '#3a4fb0', 0.9, lw=1.0)
@@ -701,7 +701,7 @@ def ch5():
     return p.save(OUT + 'ch5.jpg')
 
 
-# ---------------- Chapter 6: Clockwork Isles ----------------
+# ---------------- Chapter 6: Clockwork Harbor ----------------
 def gear(cx, cy, r, teeth, depth=0.18, rot=0.0):
     """Gear outline polygon with square-ish teeth."""
     pts = []
@@ -799,7 +799,7 @@ def ch6():
         p.lift(p.stroke_mask([(x, 700), (x, 740)], 16), 1.0); p.wash(p.stroke_mask([(x, 700), (x, 740)], 14), '#5a3a24', 0.9, wobble=1)
     p.lift(signm, 1.0)
     quad(p, [(94, 564), (556, 564), (556, 706), (94, 706)], '#f4ead2', 0.5)
-    p.text((325, 610), 'CLOCKWORK ISLES', 44, MARKER, '#1d2433', 0.92)
+    p.text((325, 610), 'CLOCKWORK HARBOR', 37, MARKER, '#1d2433', 0.92)
     p.text((325, 668), 'every number comes back around', 22, ROBOTO + 'Roboto-Italic.ttf', '#5a3a24', 0.9)
     p.border(16)
     return p.save(OUT + 'ch6.jpg')

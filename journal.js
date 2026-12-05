@@ -24,7 +24,7 @@
     { n: 3, page: 'ch3', en: "Euclid's Forge", es: 'La Forja de Euclides' },
     { n: 4, page: 'ch4', en: 'Diophantine Delta', es: 'El Delta Diofántico' },
     { n: 5, page: 'ch5', en: 'Prime Peaks', es: 'Los Picos Primos' },
-    { n: 6, page: 'ch6', en: 'Clockwork Isles', es: 'Las Islas del Reloj' },
+    { n: 6, page: 'ch6', en: 'Clockwork Harbor', es: 'El Puerto del Reloj' },
     { n: 7, page: 'ch7', en: 'The Calendar Isles', es: 'Las Islas del Calendario' },
     { n: 8, page: 'ch8', en: "Fermat's Lighthouse", es: 'El Faro de Fermat' },
     { n: 9, page: '', en: 'Secret Tides', es: 'Mareas Secretas' },
