@@ -25,6 +25,8 @@
   const bi = (en, es) => `<span lang="en">${en}</span><span lang="es">${es ?? en}</span>`;
   /* a status line that re-renders itself when the language changes */
   function say(el, fn) { el._say = fn; el.innerHTML = fn ? fn() : ''; }
+  /* a solved puzzle earns a stamp in the student's travel journal (journal.js) */
+  const solved = (id, en, es) => { try { if (window.MW && MW.stamp) MW.stamp('solved', id, { en, es, href: 'games.html#puzzles' }); } catch (e) {} };
   onLang(() => root.querySelectorAll('.status').forEach(el => { if (el._say) el.innerHTML = el._say(); }));
   function seg(id, items, init, fn, label) {
     const box = $('#' + id);
@@ -142,6 +144,7 @@
         : empty ? T(`No conflicts so far. ${empty} cells to go.`, `Sin conflictos por ahora. Faltan ${empty} casillas.`)
           : T('Solved! Every row, column, box and cage checks out.', '¡Resuelto! Todas las filas, columnas, cajas y jaulas cumplen.'));
       stat.classList.toggle('ok', !issues.length && !empty);
+      if (!issues.length && !empty) solved('lamp-' + cur.id, 'Lamp Moduku · ' + cur.en, 'Moduku de faroles · ' + cur.es);
     }
     seg('lm-pick', P.map(p => [p.id, p.en, p.es]), 'dock', id => { cur = P.find(p => p.id === id); say(stat, null); render(); }, ['Puzzle', 'Acertijo']);
     $('#lm-glass').addEventListener('click', e => { glass = !glass; e.currentTarget.setAttribute('aria-pressed', String(glass)); render(); });
@@ -261,7 +264,7 @@
       const L = LV[lvl];
       if (!(Number.isInteger(g) && g >= 2 && g <= L.max)) { say(stat, () => T(`Guess a whole number from 2 to ${L.max}.`, `Intenta con un número entero del 2 al ${L.max}.`)); return; }
       if (g === N) { log.push([g, 'hit', 1]); cand = [N]; over = true;
-        const k = log.length; say(stat, () => T(`Found it: the secret is ${N}, with ${k} lamp${k > 1 ? 's' : ''}.`, `¡Lo encontraste! El secreto es ${N}, con ${k} farol${k > 1 ? 'es' : ''}.`)); stat.classList.add('ok'); render(); return; }
+        const k = log.length; say(stat, () => T(`Found it: the secret is ${N}, with ${k} lamp${k > 1 ? 's' : ''}.`, `¡Lo encontraste! El secreto es ${N}, con ${k} farol${k > 1 ? 'es' : ''}.`)); stat.classList.add('ok'); solved('fog-' + lvl, 'Factor Fog', 'Niebla de factores'); render(); return; }
       const d = gcd(N, g);
       cand = cand.filter(n => n !== g && gcd(n, g) === d);
       log.push([g, d, cand.length]);
@@ -375,6 +378,7 @@
     function status() {
       say(stat, () => {
         if (pegs.size === 1) { const i = [...pegs][0], r = Math.floor(i / 7) + 1, c = i % 7 + 1;
+          solved('peg', "Peg solitaire: one peg left", 'Solitario: queda una ficha');
           return T(`One peg left, at row ${r}, column ${c}${i === 24 ? ': the center!' : '.'}`, `Queda una ficha, en la fila ${r}, columna ${c}${i === 24 ? ': ¡el centro!' : '.'}`); }
         if (!anyMove()) return T(`No jumps left. ${pegs.size} pegs remain.`, `No quedan saltos. Quedan ${pegs.size} fichas.`);
         if (sel != null) return T('Now choose the hole to land in (or the same peg to cancel).', 'Ahora elige el hueco de llegada (o la misma ficha para cancelar).');
@@ -614,6 +618,7 @@
         : empty ? T(`No conflicts so far. ${empty} cells to go.`, `Sin conflictos por ahora. Faltan ${empty} casillas.`)
           : T('Solved! Every rule checks out.', '¡Resuelto! Se cumplen todas las reglas.'));
       stat.classList.toggle('ok', !issues.length && !empty);
+      if (!issues.length && !empty) solved('moduku-' + cur.id, 'Moduku · ' + cur.en, 'Moduku · ' + cur.es);
     }
     grid.addEventListener('input', e => {
       const inp = e.target.closest('input'); if (!inp || inp.readOnly) return;
@@ -660,6 +665,7 @@
       say(stat, () => Q.size === n && !clash ? T(`All ${n} queens are safe on the ${n} × ${n} doughnut!`, `¡Las ${n} reinas están a salvo en la dona de ${n} × ${n}!`)
         : T(`Queens: ${Q.size} of ${n}. Queens under attack: ${clash}.`, `Reinas: ${Q.size} de ${n}. Reinas atacadas: ${clash}.`) + (clash ? T(' (Marked with a ring.)', ' (Marcadas con un aro.)') : ''));
       stat.classList.toggle('ok', Q.size === n && !clash);
+      if (Q.size === n && !clash) solved('queens-' + n, `Queens on a ${n} × ${n} doughnut`, `Reinas en la dona de ${n} × ${n}`);
     }
     board.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; Q.has(i) ? Q.delete(i) : Q.add(i); render(i); });
     gridNav(board, () => n, 'button');
@@ -953,6 +959,7 @@
         return s;
       });
       stat.classList.toggle('ok', done && !bad.size && !selfTouch());
+      if (done && !bad.size && !selfTouch()) solved(`hexmap-${m}-${k}`, `Seven countries on a doughnut (m = ${m}, k = ${k})`, `Siete países en una dona (m = ${m}, k = ${k})`);
     }
     const paintX = x => { col[x] = brush; render(); };
     svg.addEventListener('click', e => { const g = e.target.closest('.hx-h'); if (g) paintX(+g.dataset.x); });

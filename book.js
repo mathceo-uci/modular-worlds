@@ -129,3 +129,15 @@ window.MW = (() => {
   };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
 })();
+
+/* Travel journal: journal.js keeps each student's stamps and notes in this browser (no login)
+   and adds a Journal button to the top bar. Pages may call MW.stamp(kind, id, {en, es}) at any
+   time; calls made before journal.js arrives wait in a queue. */
+(() => {
+  window.MW = window.MW || {};
+  if (window.MWJournal) { MW.stamp = window.MWJournal.stamp; return; }
+  if (!MW.stamp) MW.stamp = (...a) => { (MW._jq = MW._jq || []).push(a); return false; };
+  const s = document.createElement('script');
+  s.src = (window.MW_SEARCH_BASE || '') + 'journal.js?v=06daa0ad27';
+  document.head.appendChild(s);
+})();
