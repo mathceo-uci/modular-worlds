@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Spinner Calculator · La ruleta calculadora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="book.css">
+<style>
+.sp:not([data-lang=es]) [lang=es]:not(.lg),.sp[data-lang=es] [lang=en]:not(.lg){display:none!important}
+.sp-lang{display:flex;gap:6px;margin-top:12px}
+.sp-lang button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+.calc .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:860px){.calc .wrap{grid-template-columns:minmax(0,1fr)}}
+.wheel{width:100%;max-width:560px;aspect-ratio:1;display:block;margin:0 auto}
+.wheel .rim{fill:var(--panel);stroke:var(--line);stroke-width:2}
+.wheel .spot{fill:var(--bg);stroke:var(--mute);stroke-width:1.5}
+.wheel .spot.seen{fill:var(--brass-soft);stroke:var(--brass);stroke-width:3}
+.wheel .spot.here{fill:var(--ember-soft);stroke:var(--ember);stroke-width:4.5}
+.wheel .spot.home{stroke-dasharray:3 3}
+.wheel text{font-family:"Roboto Mono",monospace;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.wheel text.lbl.here{font-weight:700}
+.wheel .w1{fill:none;stroke:var(--sea);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.wheel .w2{fill:none;stroke:var(--ember);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:9 6}
+.wheel .w0{opacity:.35}
+.wheel .hop{fill:none;stroke:var(--brass);stroke-width:3.5;stroke-linecap:round}
+.wheel .map{fill:none;stroke:var(--mute);stroke-width:1.6}
+.wheel .pin{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.wheel .pinhead{fill:var(--ink)}
+.wheel .hub{fill:var(--bg);stroke:var(--ink);stroke-width:3}
+.wheel .big{font-family:"Roboto Flex",sans-serif;font-weight:900;font-size:46px}
+.wheel .cap{font-family:"Roboto",sans-serif;font-size:14px;fill:var(--mute)}
+.wheel .next{font-family:"Roboto Flex",sans-serif;font-weight:900;font-size:30px;fill:var(--ember)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.row2{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.row2 label{display:flex;flex-direction:column;gap:3px;font-size:15px;color:var(--mute)}
+.row2 input[type=number]{width:6em;min-height:44px;font:700 20px "Roboto Mono",monospace;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-width:48px;font-size:20px;font-weight:700}
+.seg.small button{font-size:15px;font-weight:500}
+.nstep{display:flex;gap:6px;align-items:flex-end}
+.nstep button{width:44px;padding:0;font-size:22px}
+.expr{font-family:"Roboto Flex",sans-serif;font-weight:900;font-size:clamp(26px,3.6vw,34px);margin:0}
+.expr small{font-weight:400;font-size:.6em;color:var(--mute)}
+.say{white-space:pre-line;font-family:"Roboto Mono",monospace;font-size:15px;background:var(--code);border-radius:10px;padding:10px 12px;margin:0;min-height:5.2em}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:8px 0 0;justify-content:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:34px;height:14px}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--mute);background:var(--bg)}
+.legend i.seen{background:var(--brass-soft);border:3px solid var(--brass)}
+.legend i.here{background:var(--ember-soft);border:4px solid var(--ember)}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px}
+.chk input{width:22px;height:22px;accent-color:var(--sea)}
+.log{font-family:"Roboto Mono",monospace;font-size:15px;margin:0;padding:0;list-style:none;color:var(--mute)}
+.log li:first-child{color:var(--ink);font-weight:700}
+.tries li{margin:6px 0}
+.tries button{min-height:34px;font-size:14px;margin-left:6px}
+</style>
+</head>
+<body class="sp" data-lang="en">
+
+<nav class="toc" aria-label="Spinner sections"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#calc"><span lang="en">Calculator</span><span lang="es">Calculadora</span></a><a href="#try"><span lang="en">Try this</span><span lang="es">Prueba esto</span></a><a href="#times"><span lang="en">Multiplying</span><span lang="es">Multiplicar</span></a><a href="ch6.html">Clockwork Isles</a><a href="rooms.html"><span lang="en">All rooms</span><span lang="es">Todas las salas</span></a>
+</div></nav>
+
+<header class="band hero"><div class="wrap two">
+<div>
+<div class="kicker">Modular Worlds · <span lang="en">The labs</span><span lang="es">Los laboratorios</span></div>
+<h1><span lang="en">The Spinner Calculator</span><span lang="es">La ruleta calculadora</span></h1>
+<p class="lede"><span lang="en">Choose a modulus <i class="v">n</i> and the wheel gets <i class="v">n</i> spots, 0 to <i class="v">n</i> − 1. Every number is a walk of the pin, starting at 0. Adding walks forward, subtracting walks back, and full laps never change where you land.</span><span lang="es">Elige un módulo <i class="v">n</i> y la ruleta tiene <i class="v">n</i> casillas, del 0 al <i class="v">n</i> − 1. Cada número es una caminata de la aguja que empieza en 0. Sumar camina hacia adelante, restar camina hacia atrás, y las vueltas completas nunca cambian dónde caes.</span></p>
+<div class="sp-lang" role="group" aria-label="Language / Idioma"><button type="button" class="lg" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" class="lg" data-lang="es" lang="es" aria-pressed="false">Español</button></div>
+</div>
+<aside class="box thm"><h3><span lang="en">How the pin moves</span><span lang="es">Cómo se mueve la aguja</span></h3>
+<p style="margin:0"><span lang="en">Positive numbers walk <b>clockwise</b>, negative numbers walk <b>counterclockwise</b>. For <b>a + b</b> the pin walks <i class="v">a</i> steps, then <i class="v">b</i> more. For <b>a − b</b> it walks <i class="v">b</i> steps back. For <b>a × b</b> it makes <i class="v">b</i> hops, each as long as <i class="v">a</i>. This is Theorem 6.2 of the <a href="ch6.html#theory">Clockwork Isles</a>, in motion.</span><span lang="es">Los números positivos caminan en el sentido del <b>reloj</b>, los negativos en <b>sentido contrario</b>. Para <b>a + b</b> la aguja camina <i class="v">a</i> pasos y luego <i class="v">b</i> más. Para <b>a − b</b> camina <i class="v">b</i> pasos hacia atrás. Para <b>a × b</b> da <i class="v">b</i> saltos, cada uno tan largo como <i class="v">a</i>. Es el Teorema 6.2 de las <a href="ch6.html#theory">Islas del Reloj</a>, en movimiento.</span></p></aside>
+</div></header>
+
+<section class="band calc" id="calc"><div class="wrap">
+<div>
+<svg class="wheel" id="wheel" viewBox="0 0 440 440" role="img" aria-labelledby="wheel-t"><title id="wheel-t">Spinner</title><defs><marker id="arr-hop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--brass)"/></marker><marker id="arr-map" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mute)"/></marker></defs><g id="g-static"></g><g id="g-dyn"></g></svg>
+<div class="legend" id="legend"></div>
+</div>
+<div class="panel">
+<div class="row2">
+<label for="in-n"><span><span lang="en">Modulus</span><span lang="es">Módulo</span> <i class="v">n</i></span>
+<span class="nstep"><button type="button" id="n-down" aria-label="n − 1">−</button><input id="in-n" type="number" min="2" max="36" value="6"><button type="button" id="n-up" aria-label="n + 1">+</button></span></label>
+</div>
+<div class="row2">
+<label for="in-a"><i class="v">a</i><input id="in-a" type="number" min="-999" max="999" value="8"></label>
+<div><div class="small" style="color:var(--mute);font-size:15px;margin-bottom:3px"><span lang="en">Operation</span><span lang="es">Operación</span></div><div class="seg" id="seg-op" role="group" aria-label="Operation"></div></div>
+<label for="in-b"><i class="v">b</i><input id="in-b" type="number" min="-999" max="999" value="9"></label>
+</div>
+<p class="expr" id="expr" aria-hidden="true"></p>
+<div class="row2">
+<button class="primary" type="button" id="go"><span lang="en">Spin it</span><span lang="es">¡A girar!</span></button>
+<button type="button" id="pause" aria-pressed="false"><span lang="en">Pause</span><span lang="es">Pausa</span></button>
+<button type="button" id="step"><span lang="en">One step</span><span lang="es">Un paso</span></button>
+<button type="button" id="skip"><span lang="en">Show the answer</span><span lang="es">Ver la respuesta</span></button>
+</div>
+<div class="row2">
+<div><div class="small" style="color:var(--mute);font-size:15px;margin-bottom:3px"><span lang="en">Speed</span><span lang="es">Velocidad</span></div><div class="seg small" id="seg-speed" role="group" aria-label="Speed"></div></div>
+</div>
+<label class="chk"><input type="checkbox" id="short"> <span><span lang="en">Shortcut: drop the full laps of <i class="v">b</i> first</span><span lang="es">Atajo: quita primero las vueltas completas de <i class="v">b</i></span></span></label>
+<label class="chk" id="map-row"><input type="checkbox" id="map"> <span><span lang="en">Show where × <i class="v">a</i> sends every spot</span><span lang="es">Mostrar a dónde manda × <i class="v">a</i> cada casilla</span></span></label>
+<p class="say" id="say" aria-live="polite"></p>
+<div><h3 style="margin:4px 0"><span lang="en">Your spins</span><span lang="es">Tus giros</span></h3><ul class="log" id="log"></ul></div>
+</div>
+</div></section>
+
+<section class="band alt" id="try"><div class="wrap two">
+<div>
+<h2><span lang="en">Try this</span><span lang="es">Prueba esto</span></h2>
+<ol class="tries" id="tries"></ol>
+</div>
+<aside class="box thm"><h3><span lang="en">Why full laps don't matter</span><span lang="es">Por qué las vueltas completas no importan</span></h3>
+<p><span lang="en">Walking <i class="v">n</i> steps brings the pin back to where it started. So 8 steps on the 6-wheel is one lap plus 2 steps: 8 = 1 · 6 + 2, and 8 ≡ 2 (mod 6). The landing spot is the remainder.</span><span lang="es">Caminar <i class="v">n</i> pasos regresa la aguja a donde empezó. Así que 8 pasos en la ruleta de 6 son una vuelta más 2 pasos: 8 = 1 · 6 + 2, y 8 ≡ 2 (mód 6). La casilla donde caes es el residuo.</span></p>
+<p style="margin:0"><span lang="en">That is why you may reduce first and add later, or add first and reduce later: 8 + 9 = 17 ≡ 5, and 2 + 3 = 5. Turn on the shortcut and watch the pin land on the same spot with fewer steps.</span><span lang="es">Por eso puedes reducir primero y sumar después, o sumar primero y reducir después: 8 + 9 = 17 ≡ 5, y 2 + 3 = 5. Activa el atajo y mira cómo la aguja cae en la misma casilla con menos pasos.</span></p></aside>
+</div></section>
+
+<section class="band" id="times"><div class="wrap two">
+<div>
+<h2><span lang="en">Multiplying on the wheel</span><span lang="es">Multiplicar en la ruleta</span></h2>
+<p><span lang="en"><b>Hops.</b> 8 × 9 means nine hops of size 8. The pin first walks 8 steps to learn the hop size (8 ≡ 2 on the 6-wheel), then goes back to 0 and makes nine hops of 2. The hops draw a star, and the spots it marks are the only places the pin can ever land.</span><span lang="es"><b>Saltos.</b> 8 × 9 significa nueve saltos de tamaño 8. La aguja primero camina 8 pasos para medir el salto (8 ≡ 2 en la ruleta de 6), luego vuelve al 0 y da nueve saltos de 2. Los saltos dibujan una estrella, y las casillas marcadas son los únicos lugares donde la aguja puede caer.</span></p>
+<p><span lang="en"><b>Back home.</b> If the pin comes back to 0 after some hops, the trip repeats from there. With hop size 2 on the 6-wheel that happens after 3 hops, which is 6 ÷ gcd(2, 6).</span><span lang="es"><b>De vuelta a casa.</b> Si la aguja regresa al 0 después de algunos saltos, el viaje se repite desde ahí. Con salto 2 en la ruleta de 6 pasa después de 3 saltos, que es 6 ÷ mcd(2, 6).</span></p>
+<p><span lang="en"><b>The whole wheel at once.</b> Check “Show where × <i class="v">a</i> sends every spot” to draw an arrow from each spot <i class="v">k</i> to <i class="v">a</i> · <i class="v">k</i>. When gcd(<i class="v">a</i>, <i class="v">n</i>) = 1 every spot gets exactly one arrow in: multiplying only shuffles the wheel, so it can be undone (an inverse). Otherwise some spots get no arrows at all.</span><span lang="es"><b>Toda la ruleta a la vez.</b> Marca “Mostrar a dónde manda × <i class="v">a</i> cada casilla” para dibujar una flecha de cada casilla <i class="v">k</i> a <i class="v">a</i> · <i class="v">k</i>. Cuando mcd(<i class="v">a</i>, <i class="v">n</i>) = 1 a cada casilla le llega exactamente una flecha: multiplicar solo baraja la ruleta, y se puede deshacer (un inverso). Si no, a algunas casillas no les llega ninguna flecha.</span></p>
+</div>
+<aside class="box thm"><h3><span lang="en">Navigator problem</span><span lang="es">Problema (Navegante)</span></h3>
+<p style="margin:0"><span lang="en">Prove that the hops of size <i class="v">a</i> on the <i class="v">n</i>-wheel land exactly on the multiples of gcd(<i class="v">a</i>, <i class="v">n</i>). Which theorem of Chapter 3 does the work? Then explain why the arrows of × <i class="v">a</i> never collide when gcd(<i class="v">a</i>, <i class="v">n</i>) = 1 (Theorem 6.5).</span><span lang="es">Demuestra que los saltos de tamaño <i class="v">a</i> en la ruleta de <i class="v">n</i> caen exactamente en los múltiplos de mcd(<i class="v">a</i>, <i class="v">n</i>). ¿Qué teorema del Capítulo 3 hace el trabajo? Luego explica por qué las flechas de × <i class="v">a</i> nunca chocan cuando mcd(<i class="v">a</i>, <i class="v">n</i>) = 1 (Teorema 6.5).</span></p></aside>
+</div></section>
+
+<section class="band alt"><div class="wrap pager"><a href="ch6.html">← Clockwork Isles</a><a href="rooms.html"><span lang="en">All rooms →</span><span lang="es">Todas las salas →</span></a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · The Spinner Calculator · draft · UCI Math CEO</div></footer>
+
+<script src="book.js"></script>
+<script src="spinner.js"></script>
+</body>
+</html>
