@@ -517,4 +517,182 @@
     say(stat, () => T('Choose your guess and your bet, then roll.', 'Elige tu apuesta y cuánto apostar, y luego lanza.'));
     onLang(all);
   }
+  /* =================== MORE MODUKU (Clock, Shadow, Torus) =================== */
+  {
+    const DOTS = {"0,6":"B","3,9":"W","8,9":"B","8,14":"W","13,14":"B","16,22":"W","18,19":"W","18,24":"W","20,26":"W","21,22":"B","21,27":"W","23,29":"B","25,26":"B","25,31":"W","29,35":"W","30,31":"B","32,33":"W","34,35":"B"};
+    const SH = [[null,null],[null,null],[null,0],[null,0],[null,null],[null,null],[null,null],[0,null],[1,null],[null,null],[null,null],[null,null],[null,null],[null,null],[null,null],[null,null],[null,1],[0,null],[0,null],[null,null],[null,null],[null,null],[null,null],[null,2],[null,null],[0,null],[null,null],[null,null],[null,null],[0,null],[null,null],[null,0],[null,null],[null,0],[0,null],[null,null]];
+    const giv = (n, list) => { const g = {}; for (const [r, c, v] of list) g[r * n + c] = v; return g; };
+    const P = [
+      { id: 'clock', en: 'Clock: 6 × 6, dots mod 7', es: 'Reloj: 6 × 6, puntos mód 7', n: 6, lo: 1, bh: 2, bw: 3, giv: { 0: 2, 28: 6 }, dots: DOTS },
+      { id: 'shadow', en: 'Shadow: 6 × 6, digits 0–5', es: 'Sombras: 6 × 6, dígitos 0–5', n: 6, lo: 0, bh: 2, bw: 3, giv: {}, sh: SH },
+      { id: 't5', en: 'Torus: 5 × 5', es: 'Dona: 5 × 5', n: 5, lo: 1, torus: true, giv: giv(5, [[1, 4, 2], [2, 2, 1], [3, 0, 4], [3, 1, 5]]) },
+      { id: 't7', en: 'Torus: 7 × 7', es: 'Dona: 7 × 7', n: 7, lo: 1, torus: true, giv: giv(7, [[1, 6, 1], [2, 5, 2], [3, 1, 6], [3, 4, 4], [4, 4, 3], [5, 2, 7]]) }
+    ];
+    const RULES = {
+      clock: () => T('Fill with 1–6, each once per row, column and shaded 2 × 3 box. A black dot ● joins neighbors whose product is 1 mod 7 (inverses: 2 and 4, 3 and 5). A white dot ○ joins neighbors whose sum is 0 mod 7 (opposites: 1 and 6, 2 and 5, 3 and 4). Every dot is shown: neighbors without a dot are neither.',
+        'Llena con 1–6, una vez por fila, columna y caja sombreada de 2 × 3. Un punto negro ● une vecinas cuyo producto es 1 mód 7 (inversos: 2 y 4, 3 y 5). Un punto blanco ○ une vecinas cuya suma es 0 mód 7 (opuestos: 1 y 6, 2 y 5, 3 y 4). Están todos los puntos: vecinas sin punto no son ninguna de las dos cosas.'),
+      shadow: () => T('Fill with 0–5, each once per row, column and shaded 2 × 3 box. No digit is given, only shadows: E or O says the digit is even or odd, and r0, r1 or r2 gives its remainder mod 3.',
+        'Llena con 0–5, una vez por fila, columna y caja sombreada de 2 × 3. No hay dígitos dados, solo sombras: P o I dice si el dígito es par o impar, y r0, r1 o r2 da su residuo módulo 3.'),
+      torus: n => T(`Fill with 1–${n}, each once per row, per column and per wrapped diagonal in both directions. A diagonal that leaves one edge comes back on the opposite edge. Focus a cell to see its two diagonals marked.`,
+        `Llena con 1–${n}, una vez por fila, por columna y por diagonal en ambos sentidos, con vuelta. Una diagonal que sale por un borde regresa por el borde opuesto. Enfoca una casilla para ver marcadas sus dos diagonales.`)
+    };
+    let cur = P[0]; const state = {};
+    const grid = $('#mm-grid'), stat = $('#mm-stat');
+    const shText = s => [s[0] === null ? '' : (s[0] ? T('O', 'I') : T('E', 'P')), s[1] === null ? '' : 'r' + s[1]].filter(Boolean).join(' ');
+    const shWords = s => [s[0] === null ? '' : (s[0] ? T('odd', 'impar') : T('even', 'par')), s[1] === null ? '' : T(`remainder ${s[1]} mod 3`, `residuo ${s[1]} mód 3`)].filter(Boolean).join(', ');
+    const dotWord = k => k === 'B' ? T('black dot (product 1 mod 7)', 'punto negro (producto 1 mód 7)') : T('white dot (sum 0 mod 7)', 'punto blanco (suma 0 mód 7)');
+    function render() {
+      const pz = cur, n = pz.n, v = state[pz.id] || (state[pz.id] = Array(n * n).fill(null));
+      for (const [i, d] of Object.entries(pz.giv)) v[+i] = d;
+      $('#mm-rules').textContent = RULES[pz.torus ? 'torus' : pz.id](n);
+      grid.style.setProperty('--n', n);
+      grid.setAttribute('aria-label', T(pz.en, pz.es));
+      let h = '';
+      for (let r = 0; r < n; r++) {
+        h += '<div role="row" class="mk-row">';
+        for (let c = 0; c < n; c++) {
+          const i = r * n + c, g = i in pz.giv, cls = ['mk-c'];
+          if (pz.bh) {
+            if ((Math.floor(r / pz.bh) + Math.floor(c / pz.bw)) % 2) cls.push('shade');
+            if (r % pz.bh === 0) cls.push('bt'); if (c % pz.bw === 0) cls.push('bl');
+          } else cls.push('thin');
+          const words = [T(`Row ${r + 1}, column ${c + 1}`, `Fila ${r + 1}, columna ${c + 1}`)];
+          let extra = '';
+          if (pz.sh) { const s = pz.sh[i]; if (s[0] !== null || s[1] !== null) { extra += `<span class="mk-k" aria-hidden="true">${shText(s)}</span>`; words.push(T('shadow: ', 'sombra: ') + shWords(s)); } }
+          if (pz.dots) {
+            const R = pz.dots[`${i},${i + 1}`], D = pz.dots[`${i},${i + n}`], L = c > 0 && pz.dots[`${i - 1},${i}`], U = r > 0 && pz.dots[`${i - n},${i}`];
+            if (R && c < n - 1) { extra += `<span class="dot r ${R}" aria-hidden="true"></span>`; words.push(dotWord(R) + T(' to the right', ' a la derecha')); }
+            if (D && r < n - 1) { extra += `<span class="dot d ${D}" aria-hidden="true"></span>`; words.push(dotWord(D) + T(' below', ' abajo')); }
+            if (L) words.push(dotWord(L) + T(' to the left', ' a la izquierda'));
+            if (U) words.push(dotWord(U) + T(' above', ' arriba'));
+          }
+          if (g) words.push(T('given', 'dado'));
+          h += `<div role="gridcell" class="${cls.join(' ')}" data-c="${i}">${extra}<input data-i="${i}" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="${esc(words.join('. ') + '.')}" value="${v[i] ?? ''}"${g ? ' readonly class="given"' : ''}></div>`;
+        }
+        h += '</div>';
+      }
+      grid.innerHTML = h;
+    }
+    function groups() {
+      const pz = cur, n = pz.n, G = [];
+      for (let r = 0; r < n; r++) G.push([T(`Row ${r + 1}`, `La fila ${r + 1}`), [...Array(n)].map((_, c) => r * n + c)]);
+      for (let c = 0; c < n; c++) G.push([T(`Column ${c + 1}`, `La columna ${c + 1}`), [...Array(n)].map((_, r) => r * n + c)]);
+      if (pz.bh) for (let R = 0; R < n; R += pz.bh) for (let C = 0; C < n; C += pz.bw) { const cells = []; for (let r = 0; r < pz.bh; r++) for (let c = 0; c < pz.bw; c++) cells.push((R + r) * n + C + c); G.push([T(`The box at row ${R + 1}, column ${C + 1}`, `La caja de la fila ${R + 1}, columna ${C + 1}`), cells]); }
+      if (pz.torus) for (let k = 0; k < n; k++) {
+        G.push([T(`The ↘ diagonal through row 1, column ${k + 1}`, `La diagonal ↘ que pasa por la fila 1, columna ${k + 1}`), [...Array(n)].map((_, r) => r * n + (r + k) % n)]);
+        G.push([T(`The ↙ diagonal through row 1, column ${k + 1}`, `La diagonal ↙ que pasa por la fila 1, columna ${k + 1}`), [...Array(n)].map((_, r) => r * n + ((k - r) % n + n) % n)]);
+      }
+      return G;
+    }
+    function check() {
+      const pz = cur, n = pz.n, v = state[pz.id], issues = [], bad = new Set();
+      for (const [name, cells] of groups()) { const seen = {};
+        for (const i of cells) if (v[i] !== null) { if (seen[v[i]] !== undefined) { issues.push(T(`${name} has two ${v[i]}s.`, `${name} tiene dos ${v[i]}.`)); bad.add(i); bad.add(seen[v[i]]); } else seen[v[i]] = i; } }
+      if (pz.dots) for (let i = 0; i < n * n; i++) for (const j of [i % n < n - 1 ? i + 1 : -1, i + n < n * n ? i + n : -1]) {
+        if (j < 0 || v[i] === null || v[j] === null) continue;
+        const k = pz.dots[`${i},${j}`], prod = v[i] * v[j] % 7 === 1, sum = (v[i] + v[j]) % 7 === 0;
+        const where = T(`cells (${Math.floor(i / n) + 1}, ${i % n + 1}) and (${Math.floor(j / n) + 1}, ${j % n + 1})`, `las casillas (${Math.floor(i / n) + 1}, ${i % n + 1}) y (${Math.floor(j / n) + 1}, ${j % n + 1})`);
+        if (k === 'B' && !prod) issues.push(T(`The black dot between ${where} needs product 1 mod 7.`, `El punto negro entre ${where} pide producto 1 mód 7.`));
+        else if (k === 'W' && !sum) issues.push(T(`The white dot between ${where} needs sum 0 mod 7.`, `El punto blanco entre ${where} pide suma 0 mód 7.`));
+        else if (!k && (prod || sum)) issues.push(T(`There is no dot between ${where}, so they cannot be ${prod ? 'inverses' : 'opposites'}.`, `No hay punto entre ${where}, así que no pueden ser ${prod ? 'inversos' : 'opuestos'}.`));
+        else continue;
+        bad.add(i); bad.add(j);
+      }
+      if (pz.sh) v.forEach((d, i) => { if (d === null) return; const s = pz.sh[i];
+        if ((s[0] !== null && d % 2 !== s[0]) || (s[1] !== null && d % 3 !== s[1])) { issues.push(T(`Row ${Math.floor(i / n) + 1}, column ${i % n + 1}: ${d} does not match its shadow (${shWords(s)}).`, `Fila ${Math.floor(i / n) + 1}, columna ${i % n + 1}: ${d} no coincide con su sombra (${shWords(s)}).`)); bad.add(i); } });
+      grid.querySelectorAll('input').forEach(x => { const b = bad.has(+x.dataset.i); x.classList.toggle('bad', b); x.setAttribute('aria-invalid', String(b)); });
+      const empty = v.filter(x => x === null).length;
+      say(stat, () => issues.length ? (issues.length > 4 ? issues.slice(0, 4).concat(T(`…and ${issues.length - 4} more.`, `…y ${issues.length - 4} más.`)) : issues).join('\n')
+        : empty ? T(`No conflicts so far. ${empty} cells to go.`, `Sin conflictos por ahora. Faltan ${empty} casillas.`)
+          : T('Solved! Every rule checks out.', '¡Resuelto! Se cumplen todas las reglas.'));
+      stat.classList.toggle('ok', !issues.length && !empty);
+    }
+    grid.addEventListener('input', e => {
+      const inp = e.target.closest('input'); if (!inp || inp.readOnly) return;
+      const pz = cur, ch = inp.value.slice(-1), d = ch.trim() === '' ? NaN : +ch, i = +inp.dataset.i;
+      state[pz.id][i] = d >= pz.lo && d < pz.lo + pz.n ? d : null;
+      inp.value = state[pz.id][i] ?? '';
+      say(stat, null); stat.classList.remove('ok');
+      if (state[pz.id].every(x => x !== null)) check();
+    });
+    grid.addEventListener('focusin', e => {
+      grid.querySelectorAll('.diag').forEach(x => x.classList.remove('diag'));
+      if (!cur.torus) return; const inp = e.target.closest('input'); if (!inp) return;
+      const n = cur.n, i = +inp.dataset.i, r0 = Math.floor(i / n), c0 = i % n;
+      for (let r = 0; r < n; r++) for (const c of [((c0 + r - r0) % n + n) % n, ((c0 - (r - r0)) % n + n) % n]) { const cell = grid.querySelector(`[data-c="${r * n + c}"]`); if (cell && r * n + c !== i) cell.classList.add('diag'); }
+    });
+    gridNav(grid, () => cur.n, 'input');
+    seg('mm-pick', P.map(p => [p.id, p.en, p.es]), 'clock', id => { cur = P.find(p => p.id === id); say(stat, null); stat.classList.remove('ok'); render(); }, ['Puzzle', 'Acertijo']);
+    $('#mm-check').addEventListener('click', check);
+    $('#mm-clear').addEventListener('click', () => { state[cur.id] = null; say(stat, null); stat.classList.remove('ok'); render(); });
+    onLang(render);
+  }
+
+  /* =================== QUEENS ON A DOUGHNUT =================== */
+  {
+    let n = 5, Q = new Set(), show = false;
+    const board = $('#qn-board'), stat = $('#qn-stat');
+    const m = x => ((x % n) + n) % n;
+    const attacks = (a, b) => { const ra = Math.floor(a / n), ca = a % n, rb = Math.floor(b / n), cb = b % n;
+      return ra === rb || ca === cb || m(ca - ra) === m(cb - rb) || m(ca + ra) === m(cb + rb); };
+    function render(focusI) {
+      const qs = [...Q], hit = new Set();
+      for (let i = 0; i < n * n; i++) if (qs.some(q => q !== i && attacks(q, i))) hit.add(i);
+      board.style.setProperty('--n', n);
+      board.setAttribute('aria-label', T(`${n} by ${n} doughnut board`, `Tablero en dona de ${n} por ${n}`));
+      let h = '';
+      for (let r = 0; r < n; r++) { h += '<div role="row" class="qn-row">';
+        for (let c = 0; c < n; c++) { const i = r * n + c, q = Q.has(i), under = hit.has(i);
+          const lab = T(`Row ${r + 1}, column ${c + 1}: ${q ? 'queen' : 'empty'}${under ? (q ? ', attacked' : ', attacked') : ''}`, `Fila ${r + 1}, columna ${c + 1}: ${q ? 'reina' : 'vacía'}${under ? ', atacada' : ''}`);
+          h += `<div role="gridcell"><button type="button" data-i="${i}" class="qn-c${(r + c) % 2 ? ' dk' : ''}${q ? ' q' : ''}${q && under ? ' bad' : ''}${show && !q && under ? ' hit' : ''}" aria-label="${lab}">${q ? '♛' : show && under ? '·' : ''}</button></div>`; }
+        h += '</div>'; }
+      board.innerHTML = h;
+      if (focusI != null) board.querySelector(`[data-i="${focusI}"]`).focus();
+      const clash = qs.filter(q => qs.some(p => p !== q && attacks(p, q))).length;
+      say(stat, () => Q.size === n && !clash ? T(`All ${n} queens are safe on the ${n} × ${n} doughnut!`, `¡Las ${n} reinas están a salvo en la dona de ${n} × ${n}!`)
+        : T(`Queens: ${Q.size} of ${n}. Queens under attack: ${clash}.`, `Reinas: ${Q.size} de ${n}. Reinas atacadas: ${clash}.`) + (clash ? T(' (Marked with a ring.)', ' (Marcadas con un aro.)') : ''));
+      stat.classList.toggle('ok', Q.size === n && !clash);
+    }
+    board.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; Q.has(i) ? Q.delete(i) : Q.add(i); render(i); });
+    gridNav(board, () => n, 'button');
+    seg('qn-n', [4, 5, 6, 7, 8].map(k => [k, `${k} × ${k}`]), 5, v => { n = +v; Q = new Set(); render(); }, ['Size', 'Tamaño']);
+    $('#qn-show').addEventListener('click', e => { show = !show; e.currentTarget.setAttribute('aria-pressed', String(show)); render(); });
+    $('#qn-clear').addEventListener('click', () => { Q = new Set(); render(); });
+    onLang(() => render());
+  }
+
+  /* =================== LEAPER LAB =================== */
+  {
+    let shape = 'flat';
+    const grid = $('#lp-grid'), stat = $('#lp-stat');
+    const A = $('#lp-a'), Bb = $('#lp-b');
+    function run() {
+      const a = +A.value, b = +Bb.value; $('#lp-a-o').textContent = a; $('#lp-b-o').textContent = b;
+      const tor = shape !== 'flat', n = tor ? +shape : 15, R = tor ? n : 61, off = tor ? 0 : 23;
+      const mv = []; for (const [x, y] of [[a, b], [b, a]]) for (const s of [1, -1]) for (const t of [1, -1]) mv.push([s * x, t * y]);
+      const dist = new Map(), start = tor ? [0, 0] : [30, 30], key = (x, y) => x * 1000 + y, q = [start]; dist.set(key(...start), 0);
+      while (q.length) { const [x, y] = q.shift(), d = dist.get(key(x, y));
+        for (const [dx, dy] of mv) { let X = x + dx, Y = y + dy; if (tor) { X = ((X % n) + n) % n; Y = ((Y % n) + n) % n; } else if (X < 0 || Y < 0 || X >= R || Y >= R) continue;
+          if (!dist.has(key(X, Y))) { dist.set(key(X, Y), d + 1); q.push([X, Y]); } } }
+      const show = tor ? n : 15, c0 = tor ? Math.floor(n / 2) : 0;
+      grid.style.setProperty('--n', show);
+      let h = '', reached = 0;
+      for (let r = 0; r < show; r++) for (let c = 0; c < show; c++) {
+        const X = tor ? ((r - c0) % n + n) % n : r + off, Y = tor ? ((c - c0) % n + n) % n : c + off, d = dist.get(key(X, Y));
+        if (d !== undefined) reached++;
+        const home = tor ? X === 0 && Y === 0 : X === 30 && Y === 30;
+        h += `<span class="${(r + c) % 2 ? 'dk' : ''}${d !== undefined ? ' on' : ''}${home ? ' home' : ''}">${home ? '★' : d !== undefined ? d : ''}</span>`;
+      }
+      grid.innerHTML = h;
+      const tot = show * show;
+      const g = gcd(a, b), odd = (a + b) % 2 === 1;
+      const msg = () => T(`The (${a}, ${b}) jumper reaches ${reached} of the ${tot} squares shown${tor ? ` on the ${n} × ${n} doughnut` : ''}.`, `El saltador (${a}, ${b}) llega a ${reached} de las ${tot} casillas que se ven${tor ? ` en la dona de ${n} × ${n}` : ''}.`)
+        + ' ' + T(`gcd(${a}, ${b}) = ${g}; ${a} + ${b} is ${odd ? 'odd' : 'even'}.`, `mcd(${a}, ${b}) = ${g}; ${a} + ${b} es ${odd ? 'impar' : 'par'}.`);
+      grid.setAttribute('aria-label', msg());
+      say(stat, msg);
+    }
+    A.addEventListener('input', run); Bb.addEventListener('input', run);
+    seg('lp-board', [['flat', 'Big board', 'Tablero grande'], ['7', '7 × 7 doughnut', 'Dona de 7 × 7'], ['6', '6 × 6 doughnut', 'Dona de 6 × 6']], 'flat', v => { shape = v; run(); }, ['Board', 'Tablero']);
+    onLang(run);
+  }
 })();

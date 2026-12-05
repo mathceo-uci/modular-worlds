@@ -28,6 +28,28 @@
 .tabpanel[hidden]{display:none}
 .tabpanel .panel-hero{background:var(--bg);border-top:1px solid var(--line)}
 /* ---- Puzzles tab ---- */
+/* more moduku, queens, leapers */
+.mm .mk-c.thin{border:1px solid var(--mute)}
+.mm .mk-k{font-size:13px;font-weight:700;color:var(--brass)}
+.mm .mk-c.diag{background:var(--sea-soft)}
+.mm .mk-c.diag::before{content:"";position:absolute;inset:3px;border:2px dotted var(--sea);border-radius:4px;pointer-events:none}
+.mk-c input.given{color:var(--sea);font-weight:900}
+.mk-c .dot{position:absolute;z-index:2;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);pointer-events:none}
+.mk-c .dot.B{background:var(--ink)}.mk-c .dot.W{background:var(--bg)}
+.mk-c .dot.r{right:-9px;top:calc(50% - 7px)}.mk-c .dot.d{bottom:-9px;left:calc(50% - 7px)}
+.qn{display:grid;gap:0;width:min(100%,calc(var(--n)*58px));border:3px solid var(--ink)}
+.qn [role=gridcell]{display:flex}
+.qn-row{display:grid;grid-template-columns:repeat(var(--n),1fr)}
+.qn-c{width:100%;aspect-ratio:1;border-radius:0;border:0;padding:0;min-height:0;font-size:30px;line-height:1;background:var(--bg);color:var(--ink)}
+.qn-c.dk{background:var(--panel)}
+.qn-c.hit{color:var(--ember);font-size:34px;background-image:repeating-linear-gradient(45deg,transparent 0 6px,var(--ember-soft) 6px 9px)}
+.qn-c.bad{box-shadow:inset 0 0 0 4px var(--ember)}
+.lp{display:grid;grid-template-columns:repeat(var(--n),1fr);width:min(100%,calc(var(--n)*34px));border:2px solid var(--ink);margin:8px 0}
+.lp span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font:500 12px "Roboto Mono",monospace;color:var(--mute);background:var(--bg)}
+.lp span.dk{background:var(--panel)}
+.lp span.on{color:var(--ink);font-weight:700;box-shadow:inset 0 0 0 2px var(--sea)}
+.lp span.home{background:var(--brass-soft);color:var(--brass);font-size:16px}
+
 .pz:not([data-lang=es]) [lang=es]:not(.lg),.pz[data-lang=es] [lang=en]:not(.lg){display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .pz-lang{display:flex;gap:6px;margin-top:12px}
@@ -115,7 +137,7 @@
 <p class="lede">Below deck: a carved mancala board, a crew that never tires of hot potato, and Mateo juggling whatever is lying around. Win the games, land the throws, then explain why.</p>
 <div class="tabbar" role="tablist" aria-label="The Game Room"><button role="tab" id="tb-board" data-key="board" aria-controls="tab-board" aria-selected="false">Board games</button><button role="tab" id="tb-juggling" data-key="juggling" aria-controls="tab-juggling" aria-selected="false">Juggling</button><button role="tab" id="tb-puzzles" data-key="puzzles" aria-controls="tab-puzzles" aria-selected="false">Puzzles · Acertijos</button></div>
 </div>
-<aside class="box thm"><h3>Three corners</h3><p style="margin:0"><b>Board games</b>: mancala against the computer, and the hot potato circle. <b>Juggling</b>: read and test siteswaps, where odd throws cross and no two balls land together. <b>Puzzles</b> (English and Spanish): Moduku, torus tic-tac-toe, Factor Fog, Progression Four, peg solitaire, the every-remainder grid and the gota dice table.</p></aside>
+<aside class="box thm"><h3>Three corners</h3><p style="margin:0"><b>Board games</b>: mancala against the computer, and the hot potato circle. <b>Juggling</b>: read and test siteswaps, where odd throws cross and no two balls land together. <b>Puzzles</b> (English and Spanish): four kinds of Moduku, torus tic-tac-toe, queens and leapers on a doughnut, Factor Fog, Progression Four, peg solitaire, the every-remainder grid and the gota dice table.</p></aside>
 </div></header>
 
 <div class="tabpanel" role="tabpanel" id="tab-board" aria-labelledby="tb-board">
@@ -267,13 +289,16 @@
 <div>
 <div class="kicker"><span lang="en">The Game Room · Puzzles</span><span lang="es">La Sala de Juegos · Acertijos</span></div>
 <h2 class="ph"><span lang="en">Puzzles and casual games</span><span lang="es">Acertijos y juegos de mesa</span></h2>
-<p class="lede"><span lang="en">Old games with a modular twist: a sudoku whose clues are remainders, tic-tac-toe on a doughnut, hangman with primes, Connect Four on the number line, peg solitaire with a hidden code, a grid whose sums must all disagree, and a dice table that pays in gotas. Play first. Each game hides a theorem; the boxes say which chapter cracks it.</span><span lang="es">Juegos viejos con un giro modular: un sudoku cuyas pistas son residuos, tres en raya sobre una dona, el ahorcado con primos, Conecta Cuatro en la recta numérica, el solitario con un código escondido, una cuadrícula cuyas sumas deben ser todas distintas y una mesa de dados que paga en gotas. Primero juega. Cada juego esconde un teorema; los recuadros dicen qué capítulo lo resuelve.</span></p>
+<p class="lede"><span lang="en">Old games with a modular twist: sudokus whose clues are remainders, dots and shadows, chess pieces on a doughnut, tic-tac-toe on a doughnut, hangman with primes, Connect Four on the number line, peg solitaire with a hidden code, a grid whose sums must all disagree, and a dice table that pays in gotas. Play first. Each game hides a theorem; the boxes say which chapter cracks it.</span><span lang="es">Juegos viejos con un giro modular: sudokus cuyas pistas son residuos, puntos y sombras, piezas de ajedrez en una dona, tres en raya sobre una dona, el ahorcado con primos, Conecta Cuatro en la recta numérica, el solitario con un código escondido, una cuadrícula cuyas sumas deben ser todas distintas y una mesa de dados que paga en gotas. Primero juega. Cada juego esconde un teorema; los recuadros dicen qué capítulo lo resuelve.</span></p>
 <div class="pz-lang" role="group" aria-label="Language / Idioma"><button type="button" class="lg" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" class="lg" data-lang="es" lang="es" aria-pressed="false">Español</button></div>
 </div>
-<aside class="box thm"><h3><span lang="en">Seven tables</span><span lang="es">Siete mesas</span></h3>
+<aside class="box thm"><h3><span lang="en">Ten tables</span><span lang="es">Diez mesas</span></h3>
 <ul class="pz-list">
 <li><a href="#lamp"><span lang="en">Lamp Moduku</span><span lang="es">Moduku de faroles</span></a> <span class="pz-tag">Ch 8</span></li>
+<li><a href="#moduku"><span lang="en">Clock, Shadow and Torus Moduku</span><span lang="es">Moduku del reloj, de sombras y de la dona</span></a> <span class="pz-tag">Ch 6, 7</span></li>
 <li><a href="#torus"><span lang="en">Torus tic-tac-toe</span><span lang="es">Tres en raya en la dona</span></a> <span class="pz-tag">Ch 6</span></li>
+<li><a href="#queens"><span lang="en">Queens on a doughnut</span><span lang="es">Reinas en la dona</span></a> <span class="pz-tag">Ch 6</span></li>
+<li><a href="#leaper"><span lang="en">The leaper lab</span><span lang="es">El laboratorio de saltadores</span></a> <span class="pz-tag">Ch 3</span></li>
 <li><a href="#fog"><span lang="en">Factor Fog</span><span lang="es">Niebla de factores</span></a> <span class="pz-tag">Ch 5</span></li>
 <li><a href="#prog"><span lang="en">Progression Four</span><span lang="es">Cuatro en progresión</span></a> <span class="pz-tag">Ch 1</span></li>
 <li><a href="#peg"><span lang="en">Peg solitaire's secret</span><span lang="es">El secreto del solitario</span></a> <span class="pz-tag">Ch 6</span></li>
@@ -283,7 +308,7 @@
 </div></section>
 
 <!-- ============ LAMP MODUKU ============ -->
-<section class="band" id="lamp"><div class="wrap">
+<section class="band alt" id="lamp"><div class="wrap">
 <div class="two" style="align-items:start">
 <div>
 <h2><span lang="en">Lamp Moduku</span><span lang="es">Moduku de faroles</span> <span class="pz-tag">Ch 8</span></h2>
@@ -307,6 +332,43 @@
 <li><span lang="en">What if the grid used mod 6 and digits 0–5? Show that a cage with product 0 could hide many different pairs. Which property of 7 makes the lamp trick work?</span><span lang="es">¿Y si la cuadrícula usara módulo 6 y dígitos 0–5? Muestra que una jaula con producto 0 podría esconder muchos pares distintos. ¿Qué propiedad del 7 hace funcionar el truco de los faroles?</span></li>
 </ol>
 <p style="margin:0"><span lang="en">Exponents that turn products into sums are <b>discrete logarithms</b>. Chapter 9 locks secrets with them.</span><span lang="es">Los exponentes que convierten productos en sumas son <b>logaritmos discretos</b>. El capítulo 9 guarda secretos con ellos.</span></p>
+</details>
+</div></section>
+
+<!-- ============ MORE MODUKU ============ -->
+<section class="band" id="moduku"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="en">Three more Modukus</span><span lang="es">Tres Modukus más</span> <span class="pz-tag">Ch 6, 7</span></h2>
+<p class="note" id="mm-rules"></p>
+</div>
+<aside class="box tool"><h3><span lang="en">Same grid, different clues</span><span lang="es">La misma cuadrícula, otras pistas</span></h3>
+<p style="margin:0"><span lang="en">Each digit once per row and column (and per shaded box, when there are boxes). What changes is the kind of clue: dots about inverses, shadows about remainders, or diagonals that wrap around.</span><span lang="es">Cada dígito una vez por fila y por columna (y por caja sombreada, cuando hay cajas). Lo que cambia es el tipo de pista: puntos sobre inversos, sombras sobre residuos o diagonales que dan la vuelta.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div class="seg" id="mm-pick" role="group" aria-label="Puzzle"></div>
+<button type="button" id="mm-check" class="primary"><span lang="en">Check</span><span lang="es">Revisar</span></button>
+<button type="button" id="mm-clear"><span lang="en">Clear</span><span lang="es">Borrar</span></button>
+</div>
+<div id="mm-grid" class="mk mm" role="grid"></div>
+<p class="status" id="mm-stat" aria-live="polite"></p>
+<details class="box lab"><summary><span lang="en">Explain it</span><span lang="es">Explícalo</span></summary>
+<h3><span lang="en">Clock Moduku</span><span lang="es">Moduku del reloj</span></h3>
+<ol>
+<li><span lang="en">List the pairs that get a black dot (product ≡ 1 mod 7) and a white dot (sum ≡ 0 mod 7). Why can 6 never have a black dot to a neighbor in its row?</span><span lang="es">Haz la lista de los pares con punto negro (producto ≡ 1 mód 7) y con punto blanco (suma ≡ 0 mód 7). ¿Por qué el 6 nunca puede tener un punto negro con una vecina de su fila?</span></li>
+<li><span lang="en">Could two neighbors need both dots? Then <i class="v">x</i> · (−<i class="v">x</i>) ≡ 1, so <i class="v">x</i>² ≡ −1 (mod 7). Show this has no solution. Then redo the dots mod 5, digits 1–4: which pairs clash, and why? (Chapter 10 asks when −1 is a square.)</span><span lang="es">¿Podrían dos vecinas necesitar ambos puntos? Entonces <i class="v">x</i> · (−<i class="v">x</i>) ≡ 1, o sea <i class="v">x</i>² ≡ −1 (mód 7). Muestra que no tiene solución. Luego rehaz los puntos módulo 5, con dígitos 1–4: ¿qué pares chocan y por qué? (El capítulo 10 pregunta cuándo −1 es un cuadrado.)</span></li>
+</ol>
+<h3><span lang="en">Shadow Moduku</span><span lang="es">Moduku de sombras</span></h3>
+<ol>
+<li><span lang="en">Make a table of the digits 0–5 with their two shadows (even or odd, and the remainder mod 3). Why does each pair of shadows belong to exactly one digit? This is the Chinese Remainder Theorem for 6 = 2 × 3 (Chapter 7).</span><span lang="es">Haz una tabla de los dígitos 0–5 con sus dos sombras (par o impar, y el residuo módulo 3). ¿Por qué cada par de sombras corresponde a exactamente un dígito? Es el teorema chino del residuo para 6 = 2 × 3 (capítulo 7).</span></li>
+<li><span lang="en">In one row, how many digits are even? How many leave remainder 1 mod 3? Use these counts as a solving tool.</span><span lang="es">En una fila, ¿cuántos dígitos son pares? ¿Cuántos dejan residuo 1 módulo 3? Usa estas cuentas como herramienta para resolver.</span></li>
+</ol>
+<h3><span lang="en">Torus Moduku</span><span lang="es">Moduku de la dona</span></h3>
+<ol>
+<li><span lang="en">Solve one, then compare each row with the row above. What do you notice? (Every solution, 5 × 5 or 7 × 7, is a clock with a step: row <i class="v">r</i> + 1 is row <i class="v">r</i> shifted by the same amount <i class="v">s</i>.)</span><span lang="es">Resuelve uno y compara cada fila con la de arriba. ¿Qué notas? (Toda solución, de 5 × 5 o 7 × 7, es un reloj con paso: la fila <i class="v">r</i> + 1 es la fila <i class="v">r</i> corrida la misma cantidad <i class="v">s</i>.)</span></li>
+<li><span lang="en">For the step pattern to work, the steps <i class="v">s</i>, <i class="v">s</i> + 1 and <i class="v">s</i> − 1 must all be invertible mod <i class="v">n</i>. Show this is possible exactly when gcd(<i class="v">n</i>, 6) = 1. Try to fill a 4 × 4 or 6 × 6 torus by hand and watch it fail.</span><span lang="es">Para que el patrón funcione, los pasos <i class="v">s</i>, <i class="v">s</i> + 1 y <i class="v">s</i> − 1 deben ser invertibles módulo <i class="v">n</i>. Muestra que eso es posible exactamente cuando mcd(<i class="v">n</i>, 6) = 1. Intenta llenar a mano una dona de 4 × 4 o 6 × 6 y mira cómo falla.</span></li>
+<li><span lang="en">Why does a torus Moduku need at least <i class="v">n</i> − 1 given digits? (If two digits never appear in the givens, swap them everywhere.) These puzzles give exactly <i class="v">n</i> − 1.</span><span lang="es">¿Por qué un Moduku de la dona necesita al menos <i class="v">n</i> − 1 dígitos dados? (Si dos dígitos nunca aparecen entre los dados, intercámbialos en todas partes.) Estos acertijos dan exactamente <i class="v">n</i> − 1.</span></li>
+</ol>
 </details>
 </div></section>
 
@@ -336,6 +398,59 @@
 <li><span lang="en">What if the board is 4 × 4 on a doughnut, four in a line to win? A full computer search says it is a draw with best play. On that board, (0, 0) and (2, 2) share two lines and (0, 0) and (1, 2) share none. What goes wrong mod 4 that did not go wrong mod 3?</span><span lang="es">¿Y si el tablero es de 4 × 4 en una dona y se gana con cuatro en línea? Una búsqueda completa por computadora dice que con buen juego es empate. En ese tablero, (0, 0) y (2, 2) comparten dos líneas, y (0, 0) y (1, 2) ninguna. ¿Qué falla módulo 4 que no fallaba módulo 3?</span></li>
 </ol>
 <p style="margin:0"><span lang="en">The card game SET is this same game in four dimensions: three cards make a set when every feature adds up to 0 mod 3.</span><span lang="es">El juego de cartas SET es este mismo juego en cuatro dimensiones: tres cartas forman un set cuando cada característica suma 0 módulo 3.</span></p>
+</details>
+</div></section>
+
+<!-- ============ TORUS QUEENS ============ -->
+<section class="band" id="queens"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="en">Queens on a doughnut</span><span lang="es">Reinas en la dona</span> <span class="pz-tag">Ch 6</span></h2>
+<p class="note"><span lang="en">Place <i class="v">n</i> queens on an <i class="v">n</i> × <i class="v">n</i> board so that no two attack each other. The board wraps like the tic-tac-toe doughnut, so a queen's diagonals continue from one edge to the opposite edge. Try every size from 4 to 8.</span><span lang="es">Coloca <i class="v">n</i> reinas en un tablero de <i class="v">n</i> × <i class="v">n</i> sin que dos se ataquen. El tablero da la vuelta como la dona del tres en raya, así que las diagonales de una reina siguen de un borde al borde opuesto. Prueba todos los tamaños del 4 al 8.</span></p>
+</div>
+<aside class="box tool"><h3><span lang="en">A theorem from 1918</span><span lang="es">Un teorema de 1918</span></h3>
+<p style="margin:0"><span lang="en">George Pólya proved exactly which sizes work. Find the pattern first; the Explain box has his answer, and it matches the Torus Moduku.</span><span lang="es">George Pólya demostró exactamente qué tamaños funcionan. Primero encuentra el patrón; el recuadro Explícalo tiene su respuesta, y coincide con el Moduku de la dona.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div class="seg" id="qn-n" role="group" aria-label="Size"></div>
+<button type="button" id="qn-show" aria-pressed="false"><span lang="en">Show attacked squares</span><span lang="es">Mostrar casillas atacadas</span></button>
+<button type="button" id="qn-clear"><span lang="en">Clear</span><span lang="es">Borrar</span></button>
+</div>
+<div id="qn-board" class="qn" role="grid"></div>
+<p class="status" id="qn-stat" aria-live="polite"></p>
+<details class="box lab"><summary><span lang="en">Explain it</span><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="en">Put a queen in row <i class="v">r</i>, column <i class="v">s</i> · <i class="v">r</i> mod <i class="v">n</i>, for every row <i class="v">r</i>. Two queens share a wrapped diagonal when their (column − row) or (column + row) agree mod <i class="v">n</i>. Show that this placement works exactly when <i class="v">s</i>, <i class="v">s</i> − 1 and <i class="v">s</i> + 1 are all invertible mod <i class="v">n</i>.</span><span lang="es">Pon una reina en la fila <i class="v">r</i>, columna <i class="v">s</i> · <i class="v">r</i> mód <i class="v">n</i>, para cada fila <i class="v">r</i>. Dos reinas comparten diagonal cuando sus (columna − fila) o (columna + fila) coinciden módulo <i class="v">n</i>. Muestra que esta colocación funciona exactamente cuando <i class="v">s</i>, <i class="v">s</i> − 1 y <i class="v">s</i> + 1 son invertibles módulo <i class="v">n</i>.</span></li>
+<li><span lang="en">Pólya's theorem (1918): <i class="v">n</i> non-attacking queens fit on the <i class="v">n</i> × <i class="v">n</i> doughnut exactly when gcd(<i class="v">n</i>, 6) = 1. Prove the easy half: if 2 or 3 divides <i class="v">n</i>, no step <i class="v">s</i> works. (The full proof also rules out placements that are not step patterns. A computer check confirms the pattern up to <i class="v">n</i> = 13.)</span><span lang="es">Teorema de Pólya (1918): caben <i class="v">n</i> reinas sin atacarse en la dona de <i class="v">n</i> × <i class="v">n</i> exactamente cuando mcd(<i class="v">n</i>, 6) = 1. Demuestra la mitad fácil: si 2 o 3 divide a <i class="v">n</i>, ningún paso <i class="v">s</i> funciona. (La demostración completa también descarta colocaciones que no son de paso. Una computadora confirma el patrón hasta <i class="v">n</i> = 13.)</span></li>
+<li><span lang="en">In a solved Torus Moduku, look at where all the 1s are. Why are they a solution to this puzzle?</span><span lang="es">En un Moduku de la dona resuelto, mira dónde están todos los 1. ¿Por qué son una solución de este acertijo?</span></li>
+</ol>
+</details>
+</div></section>
+
+<!-- ============ LEAPER LAB ============ -->
+<section class="band alt" id="leaper"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="en">The leaper lab</span><span lang="es">El laboratorio de saltadores</span> <span class="pz-tag">Ch 3</span></h2>
+<p class="note"><span lang="en">A chess knight jumps 1 square one way and 2 the other. Invent your own jumper: it moves <i class="v">a</i> squares one way and <i class="v">b</i> the other, in any direction. Starting from the center, which squares can it ever reach? Numbers show how many jumps each square takes.</span><span lang="es">El caballo del ajedrez salta 1 casilla en una dirección y 2 en la otra. Inventa tu propio saltador: se mueve <i class="v">a</i> casillas en una dirección y <i class="v">b</i> en la otra, en cualquier sentido. Desde el centro, ¿a qué casillas puede llegar alguna vez? Los números dicen cuántos saltos necesita cada casilla.</span></p>
+</div>
+<aside class="box tool"><h3><span lang="en">Make a prophecy</span><span lang="es">Haz una profecía</span></h3>
+<p style="margin:0"><span lang="en">Try (1, 2), (1, 3), (2, 3), (2, 4), (0, 1) and (1, 1). Some jumpers reach everything, some only half, some even less. Guess a rule in terms of <i class="v">a</i> and <i class="v">b</i> before you open the Explain box.</span><span lang="es">Prueba (1, 2), (1, 3), (2, 3), (2, 4), (0, 1) y (1, 1). Algunos saltadores llegan a todo, otros solo a la mitad, otros a menos. Adivina una regla en términos de <i class="v">a</i> y <i class="v">b</i> antes de abrir el recuadro Explícalo.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div class="field"><label class="lbl" for="lp-a"><span lang="en">a</span><span lang="es">a</span> <output id="lp-a-o"></output></label><input type="range" id="lp-a" min="0" max="6" value="1"></div>
+<div class="field"><label class="lbl" for="lp-b"><span lang="en">b</span><span lang="es">b</span> <output id="lp-b-o"></output></label><input type="range" id="lp-b" min="1" max="6" value="2"></div>
+<div class="seg" id="lp-board" role="group" aria-label="Board"></div>
+</div>
+<div id="lp-grid" class="lp" role="img"></div>
+<p class="status" id="lp-stat" aria-live="polite"></p>
+<details class="box lab"><summary><span lang="en">Explain it</span><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="en">If <i class="v">d</i> = gcd(<i class="v">a</i>, <i class="v">b</i>) is bigger than 1, show that every square the jumper reaches has both coordinates divisible by <i class="v">d</i>.</span><span lang="es">Si <i class="v">d</i> = mcd(<i class="v">a</i>, <i class="v">b</i>) es mayor que 1, muestra que toda casilla que alcanza el saltador tiene ambas coordenadas divisibles entre <i class="v">d</i>.</span></li>
+<li><span lang="en">If <i class="v">a</i> + <i class="v">b</i> is even, show that (row + column) never changes parity: the jumper is stuck on one color, like a bishop.</span><span lang="es">Si <i class="v">a</i> + <i class="v">b</i> es par, muestra que (fila + columna) nunca cambia de paridad: el saltador queda atrapado en un color, como un alfil.</span></li>
+<li><span lang="en">Conversely, if gcd(<i class="v">a</i>, <i class="v">b</i>) = 1 and <i class="v">a</i> + <i class="v">b</i> is odd, use Bézout (Chapter 3) to build a sequence of jumps that moves one square to the right. Conclude that the jumper reaches every square. (A computer check agrees for every <i class="v">a</i>, <i class="v">b</i> up to 6.)</span><span lang="es">Al revés, si mcd(<i class="v">a</i>, <i class="v">b</i>) = 1 y <i class="v">a</i> + <i class="v">b</i> es impar, usa Bézout (capítulo 3) para armar una sucesión de saltos que avance una casilla a la derecha. Concluye que el saltador llega a todas las casillas. (Una computadora lo confirma para todos los <i class="v">a</i>, <i class="v">b</i> hasta 6.)</span></li>
+<li><span lang="en">Switch to a 7 × 7 doughnut board. Why does the (1, 3) jumper now escape its color? Does it escape on a 6 × 6 doughnut?</span><span lang="es">Cambia a un tablero en dona de 7 × 7. ¿Por qué el saltador (1, 3) ahora escapa de su color? ¿Escapa en una dona de 6 × 6?</span></li>
+</ol>
 </details>
 </div></section>
 
