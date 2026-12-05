@@ -38,7 +38,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <body>
 
 <nav class="toc" aria-label="Chapter sections"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Landing</a><a href="#explore">Explore</a><a href="#prophecies">Prophecies</a><a href="#theory">The lamp comes home</a><a href="#whatif">What if?</a><a href="#lamplab">Change the lamp</a><a href="#euler">Euler</a><a href="#fast">Fast powers</a><a href="#arena">Liars</a><a href="#liars">Catching liars</a><a href="#proofs">More proofs</a><a href="#culture">Culture</a><a href="#problems">Problems</a><a href="#code">Code quest</a><a href="#logbook">Logbook</a>
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Landing</a><a href="#explore">Explore</a><a href="#prophecies">Prophecies</a><a href="#theory">The lamp comes home</a><a href="#whatif">What if?</a><a href="#lamplab">Change the lamp</a><a href="#euler">Euler</a><a href="#fast">Fast powers</a><a href="#arena">Liars</a><a href="#liars">Catching liars</a><a href="#proofs">More proofs</a><a href="#culture">Culture</a><a href="#problems">Problems</a><a href="#code">Code quest</a><a href="#logbook">Logbook</a><!-- story:nav --><a href="#shiplog">Ship's log</a><!-- /story:nav -->
 </div></nav>
 
 <figure class="opener"><img src="art/ch8.jpg" width="1600" height="800" alt="Watercolor of Fermat's Lighthouse at night: a tall striped lighthouse on a rocky island, its lantern room ringed by thirteen small lamps, one of them lit and throwing a wide yellow beam across a deep blue sea. A dotted path of light hops from lamp to lamp around the ring. A crescent moon disc hangs in the violet sky, and the crew's small boat waits at a jetty below. A sign on the rocks reads: FERMAT'S LIGHTHOUSE, EVERY LAMP COMES HOME."></figure>
@@ -47,6 +47,9 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <div class="kicker">Modular Worlds · Chapter 8</div>
 <h1>Fermat's Lighthouse</h1>
 <p class="lede">A lighthouse whose beam multiplies instead of turning. Every lamp it lights comes home to the first one, and the time it takes is written into the size of the clock. A keeper uses that rhythm to tell prime ships from the rest, and some ships have learned to lie.</p>
+<!-- story:recap -->
+<p class="recap">Last time: the crew worked out that the door home opens in 21 days, or else in 52 years, and El Gran Pesado said he knows exactly how long that is.<br><span lang="es">La vez pasada: la tripulación calculó que la puerta a casa se abre en 21 días, o si no en 52 años, y El Gran Pesado dijo que sabe exactamente cuánto es eso.</span></p>
+<!-- /story:recap -->
 <div class="episode" aria-label="Episode 8 opening scene">
 <p class="stage">Night. The lantern room has 13 lamps in a ring, numbered 0 to 12. Lamp 0 is dark and dusty. The beam jumps: 1, 2, 4, 8, 3, 6, 12, 11, 9, 5, 10, 7, 1.</p>
 <p><span class="who">Sofía:</span> It doubles. Eight doubled is sixteen, which is lamp 3 on this ring.</p>
@@ -369,7 +372,16 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <li><b>Liars come in groups.</b> Prove that the liars for a composite <i class="v">n</i> are closed under multiplication, and finish the Arena's strategy question: if there is at least one witness coprime to <i class="v">n</i>, at most half of the bases coprime to <i class="v">n</i> lie.</li>
 </ol></div>
 </div>
-</div></section>
+
+<!-- story:problem -->
+<div class="box storyp">
+<h3>Story problem: Neto's ticket <span class="small">(Navigator)</span></h3>
+<p>In 1974 the Market's “proof” was stamped with the number 341, which the Market swore was prime because 2³⁴⁰ ≡ 1 (mod 341).</p>
+<ol><li>Factor 341.<details><summary>Answer</summary>341 = 11·31.</details></li><li>Check that 2¹⁰ ≡ 1 (mod 341), and use it to show 2³⁴⁰ ≡ 1 (mod 341).<details><summary>Answer</summary>2¹⁰ = 1024 = 3·341 + 1. Then 2³⁴⁰ = (2¹⁰)³⁴ ≡ 1.</details></li><li>Show that 3³⁴⁰ is not ≡ 1 (mod 341), so a second test would have caught the lie.<details><summary>Answer</summary>Mod 31: 3³⁴⁰ = (3³⁰)¹¹·3¹⁰ ≡ 3¹⁰ by Fermat. 3⁵ = 243 ≡ 26 ≡ −5, so 3¹⁰ ≡ 25, not 1. (In fact 3³⁴⁰ ≡ 56 mod 341.)</details></li></ol>
+<details class="es" lang="es"><summary>En español</summary><h4>Problema de la historia: el boleto de Neto <span class="small">(Navegante)</span></h4><p>En 1974 la “demostración” del Mercado venía sellada con el número 341, que el Mercado juraba que era primo porque 2³⁴⁰ ≡ 1 (mod 341).</p><ol><li>Factoriza 341.<details><summary>Respuesta</summary>341 = 11·31.</details></li><li>Comprueba que 2¹⁰ ≡ 1 (mod 341) y úsalo para mostrar que 2³⁴⁰ ≡ 1 (mod 341).<details><summary>Respuesta</summary>2¹⁰ = 1024 = 3·341 + 1. Entonces 2³⁴⁰ = (2¹⁰)³⁴ ≡ 1.</details></li><li>Muestra que 3³⁴⁰ no es ≡ 1 (mod 341), así que una segunda prueba habría descubierto la mentira.<details><summary>Respuesta</summary>Mod 31: 3³⁴⁰ = (3³⁰)¹¹·3¹⁰ ≡ 3¹⁰ por Fermat. 3⁵ = 243 ≡ 26 ≡ −5, así que 3¹⁰ ≡ 25, no 1. (De hecho 3³⁴⁰ ≡ 56 mod 341.)</details></li></ol></details>
+<p class="small">Optional. The answer is part of the story in the next chapter, so skipping it costs nothing.</p>
+</div>
+<!-- /story:problem --></div></section>
 
 <section class="band alt" id="code"><div class="wrap">
 <h2>Code quest: the lighthouse in Python <span class="path opt">Optional</span></h2>
@@ -403,6 +415,24 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <p class="stage" style="margin-top:16px">Before dawn the keeper climbs down and hands Ana the logbook. On its last page, two numbers: a huge one, and 65537. "Ships use the lamp to send messages now," she says. "Anyone can light a lamp. Only one person in the world can run it backwards." El Gran Pesado is already untying the boat. "Next stop, the Secret Tides. Bring your fast powers."</p>
 </div>
 </div></section>
+<!-- story:log -->
+<section class="band story" id="shiplog" aria-labelledby="shiplog-h"><div class="wrap two">
+<div class="shiplog">
+<h2 id="shiplog-h">Ship's log <span class="path story">Story</span></h2>
+<p class="logby">Sofía · Fermat's Lighthouse</p>
+<figure class="epvideo logvideo"><video controls preload="none" playsinline poster="video/log8-en.jpg" aria-label="Ship's log, Chapter 8, read by Sofía. Narrated over the chapter's watercolors; captions are on screen and the full text is right below."><source src="video/log8-en.mp4" type="video/mp4"></video><figcaption>▶ Watch the ship's log (79 s, read by Sofía, captions on screen). Spanish version in the box below.</figcaption></figure>
+<p>The keeper is old and quick and doesn't waste words. She looked at El Gran Pesado for a long time and said, “Take it off, Neto.”</p><p>He did. Under the mask is an old man with a tired face. Ernesto Peña. First-year student, fall 1974. The boy on the paper ID.</p><p>He told us everything. A crew of six, like us. Six Vault cards opened, one left. He was scared, the Market sold him a proof of the last card, and he paid with his crew's notes. The proof was a liar, like the ships tonight that pass the lamp's test and aren't prime. The lock jammed. Fifty-two years.</p><p>The keeper was his crewmate. So are the two Keepers. The torn signature in their logbook is his.</p><p>Diego was crying. Neto put a hand on his shoulder. “You stayed,” he said. “I ran.”</p><p>I wrote it all down. Some things you write so nobody ever has to tell you twice.</p>
+<details class="es" lang="es"><summary>En español: Bitácora del barco</summary><p class="logby">Sofía · el Faro de Fermat</p><figure class="epvideo logvideo"><video controls preload="none" playsinline poster="video/log8-es.jpg" aria-label="Bitácora del barco, Capítulo 8, narrada por Sofía. Narración sobre las acuarelas del capítulo; subtítulos en pantalla y el texto completo aquí abajo."><source src="video/log8-es.mp4" type="video/mp4"></video><figcaption>▶ Mira la bitácora (85 s, narra Sofía, subtítulos en pantalla).</figcaption></figure><p>La guardiana es vieja y rápida y no desperdicia palabras. Miró a El Gran Pesado un largo rato y dijo: “Quítatela, Neto.”</p><p>Se la quitó. Debajo de la máscara hay un hombre mayor con la cara cansada. Ernesto Peña. Estudiante de primer año, otoño de 1974. El muchacho del carné de papel.</p><p>Nos lo contó todo. Una tripulación de seis, como nosotros. Seis cartas de la Bóveda abiertas, una pendiente. Tenía miedo, el Mercado le vendió una demostración de la última carta y él pagó con las notas de su tripulación. La demostración era mentirosa, como los barcos de esta noche que pasan la prueba del faro y no son primos. La cerradura se trabó. Cincuenta y dos años.</p><p>La guardiana era de su tripulación. También los dos Guardianes. La firma arrancada de su bitácora es la de él.</p><p>Diego lloraba. Neto le puso una mano en el hombro. “Tú te quedaste”, le dijo. “Yo huí.”</p><p>Lo anoté todo. Hay cosas que uno escribe para que nadie tenga que contárselas dos veces.</p></details>
+</div>
+<aside class="fguide" aria-labelledby="fg-h">
+<h3 id="fg-h">Field guide: Lamp moths <span class="small">(beam followers)</span></h3>
+<img src="art/creature8.jpg" width="1200" height="800" loading="lazy" alt="Watercolor of a ring of 13 lamps numbered 0 to 12 around a lighthouse lantern. Three moths circle lamps 1, 3 and 9, joined by a dotted triangle.">
+<p>Moths that follow the lighthouse beam. A moth with multiplier <i class="v">a</i> flies from lamp 1 to lamp <i class="v">a</i>, then <i class="v">a</i>², <i class="v">a</i>³, …, always landing on the 13-clock, until it is home at lamp 1. Lamp 0 is never visited.</p>
+<ol><li>Which lamps does a moth with multiplier 3 visit?<details><summary>Answer</summary>1, 3, 9, and then 27 ≡ 1, home. Its order is 3.</details></li><li>Which multipliers send a moth to all twelve lamps from 1 to 12?<details><summary>Answer</summary>2, 6, 7 and 11, the elements of order 12 (primitive roots mod 13).</details></li><li>Why is every moth's cycle length a divisor of 12?<details><summary>Answer</summary><i class="v">a</i>¹² ≡ 1 (mod 13) by Fermat (Theorem 8.3), and the moth is home exactly at multiples of its order (Theorem 8.2), so the order divides 12.</details></li></ol>
+<details class="es" lang="es"><summary>En español: Guía de campo</summary><h4>Guía de campo: Polillas del faro <span class="small">(seguidoras del haz)</span></h4><p>Polillas que siguen el haz del faro. Una polilla con multiplicador <i class="v">a</i> vuela de la lámpara 1 a la lámpara <i class="v">a</i>, luego <i class="v">a</i>², <i class="v">a</i>³, …, siempre en el reloj de 13, hasta volver a la lámpara 1. La lámpara 0 nunca recibe visitas.</p><ol><li>¿Qué lámparas visita una polilla con multiplicador 3?<details><summary>Respuesta</summary>1, 3, 9, y luego 27 ≡ 1, de vuelta en casa. Su orden es 3.</details></li><li>¿Qué multiplicadores llevan a una polilla por las doce lámparas del 1 al 12?<details><summary>Respuesta</summary>2, 6, 7 y 11, los elementos de orden 12 (raíces primitivas módulo 13).</details></li><li>¿Por qué la longitud del ciclo de toda polilla divide a 12?<details><summary>Respuesta</summary><i class="v">a</i>¹² ≡ 1 (mod 13) por Fermat (Teorema 8.3), y la polilla está en casa exactamente en los múltiplos de su orden (Teorema 8.2), así que el orden divide a 12.</details></li></ol></details>
+</aside>
+</div></section>
+<!-- /story:log -->
 
 <section class="band"><div class="wrap pager"><a href="ch7.html">← Chapter 7: The Calendar Isles</a><a href="index.html">Contents</a><a href="index.html#map">Chapter 9: Secret Tides (coming) →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Chapter 8 · draft · UCI Math CEO<br><span class="credit">Watercolor style after Roberto Forero's illustrations for Math CEO.</span></div></footer>
