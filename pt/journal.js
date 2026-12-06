@@ -187,7 +187,7 @@
     } else l.append(word);
     a.querySelector('.ct').textContent = count();
     const title = n ? (es ? `Diario de viaje de ${n}` : `${n}: diário de viagem`) : T('Diário de viagem', 'Diario de viaje');
-    a.setAttribute('aria-label', `${title}: ${count()} ${es ? 'sellos' : 'stamps'}`);
+    a.setAttribute('aria-label', `${title}: ${count()} ${es ? 'sellos' : 'carimbos'}`);
   }
   function addButton() {
     if (document.querySelector('.mw-journal-btn')) return badge();

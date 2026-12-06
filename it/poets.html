@@ -67,7 +67,7 @@ input[type=range]{width:100%;accent-color:var(--sea);height:32px}
 <div>
 <div class="kicker">Capitolo 0 · pari e dispari</div>
 <h2>Una poesia a due voci</h2>
-<p>Due lettori si dividono una poesia: il primo legge i versi dispari, il secondo quelli pari. Il verso <i class="v">n</i> va alla voce data dal suo resto, <i class="v">n</i> mod 2. Con tre voci, usa <i class="v">n</i> mod 3, come i trii di Doña Trina.</p>
+<p>Due lettori si dividono una poesia: il primo legge i versi dispari, il secondo quelli pari. Il verso <i class="v">n</i> va alla voce data dal suo resto, <i class="v">n</i> mod 2. Con tre voci, usa <i class="v">n</i> mod 3, come le terne di Doña Trina.</p>
 <div class="field"><span class="lbl">Voci</span><div class="seg" id="vk"></div></div>
 <div class="field"><label class="lbl" for="vtext">La tua poesia, un verso per riga</label><textarea id="vtext" style="width:100%;min-height:190px;font-family:'Roboto Serif',Georgia,serif;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></textarea></div>
 <div class="row" style="align-items:end"><div class="field"><label class="lbl" for="vq">Quale voce legge il verso…</label><input id="vq" min="1" style="width:7em" type="number" value="100"></div><button id="vgo">Dimmelo</button></div>
@@ -160,7 +160,7 @@ input[type=range]{width:100%;accent-color:var(--sea);height:32px}
 </div></section>
 <section class="band"><div class="wrap pager"><a href="sound.html">← La Sala del Suono</a><a href="workshop.html">L'Officina →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · L'Angolo dei Poeti · bozza · UCI Math CEO</div></footer>
-<script src="book.js?v=8c6c796db1"></script>
+<script src="book.js?v=aa2306559a"></script>
 <script>
 {
 const {$,esc}=MW;
@@ -187,24 +187,24 @@ seg('presets',[['en','Parole del viaggio (inglese)'],['es','Palabras del viaje (
 const nw=$('#nw');nw.addEventListener('input',()=>{N=+nw.value;$('#nw-o').textContent=N;buildWords();drawGrid();buildLines()});$('#nw-o').textContent=N;
 function drawGrid(){const st=stanzas(N),c=cycles(N),ord=c.reduce(lcm,1);
   let h='<table><tr><th scope="col">Strofa</th>'+Array.from({length:N},(_,i)=>`<th scope="col">Verso ${i+1}</th>`).join('')+'</tr>';
-  st.forEach((row,k)=>{h+=`<tr><th scope="row">${k+1}</th>`+row.map(w=>`<td>${chip(w)}<span class="sr-only"> ${esc(S.words[w]||'word '+(w+1))}</span></td>`).join('')+'</tr>'});
+  st.forEach((row,k)=>{h+=`<tr><th scope="row">${k+1}</th>`+row.map(w=>`<td>${chip(w)}<span class="sr-only"> ${esc(S.words[w]||'parola '+(w+1))}</span></td>`).join('')+'</tr>'});
   $('#sgrid').innerHTML=h+'</table>';
   const one=c.length===1;
-  $('#perm-info').textContent=`n = ${N}: il rimescolamento a spirale si divide in cicli${c.length>1?'s':''} di lunghezza ${c.join(', ')}.\nLe parole-rima tornano al loro posto di partenza dopo mcm = ${ord} stanza${ord>1?'s':''}.\n${one?`Un solo ciclo: ${N} è un numero di Queneau, e ogni parola visita ogni verso.`:`Più di un ciclo: alcune parole non raggiungono mai alcuni versi.`}`}
+  $('#perm-info').textContent=`n = ${N}: il rimescolamento a spirale si divide in cicli${c.length>1?'':''} di lunghezza ${c.join(', ')}.\nLe parole-rima tornano al loro posto di partenza dopo mcm = ${ord} strofe${ord>1?'':''}.\n${one?`Un solo ciclo: ${N} è un numero di Queneau, e ogni parola visita ogni verso.`:`Più di un ciclo: alcune parole non raggiungono mai alcuni versi.`}`}
 const sr=document.createElement('style');sr.textContent='.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}';document.head.appendChild(sr);
 
 /* lines */
 const ENVOI=[[1,4],[3,2],[5,0]]; /* middle word, end word (0-based), classic envoi pattern 2-5, 4-3, 6-1 */
 function buildLines(keepFocus){if(keepFocus){$('#slines').querySelectorAll('.end').forEach(el=>{const w=+el.dataset.w;el.textContent=S.words[w]||'…'});return}
   const st=stanzas(N);let h='';
-  st.forEach((row,k)=>{h+=`<p class="stanza">Strofa ${k+1}</p>`;row.forEach((w,i)=>{const id=`s${N}-${k}-${i}`;h+=`<div class="line"><span class="n">${k*N+i+1}</span><input id="${id}" data-k="${id}" value="${esc(S.sl[id]||'')}" aria-label="Stanza ${k+1}, verso ${i+1}, finisce con ${esc(S.words[w]||'')}"><span class="end" data-w="${w}">${esc(S.words[w]||'…')}</span></div>`})});
+  st.forEach((row,k)=>{h+=`<p class="stanza">Strofa ${k+1}</p>`;row.forEach((w,i)=>{const id=`${N}-${k}-${i}`;h+=`<div class="line"><span class="n">${k*N+i+1}</span><input id="${id}" data-k="${id}" value="${esc(S.sl[id]||'')}" aria-label="Stanza ${k+1}, verso ${i+1}, finisce con ${esc(S.words[w]||'')}"><span class="end" data-w="${w}">${esc(S.words[w]||'…')}</span></div>`})});
   if(N===6){h+='<p class="stanza">Congedo</p>';ENVOI.forEach(([m,e],i)=>{const id=`s6-env-${i}`;h+=`<div class="line"><span class="n">${37+i}</span><input id="${id}" data-k="${id}" value="${esc(S.sl[id]||'')}" aria-label="Envoi line ${i+1}: usa ${esc(S.words[m])} all'interno e finisci con ${esc(S.words[e])}"><span class="end">…<span data-w="${m}" class="end">${esc(S.words[m])}</span>… <span class="end" data-w="${e}">${esc(S.words[e])}</span></span></div>`})}
   $('#slines').innerHTML=h}
 $('#slines').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S.sl[k]=e.target.value;save()});
-$('#show-s').addEventListener('click',()=>{const st=stanzas(N);let t=[];st.forEach((row,k)=>{row.forEach((w,i)=>t.push(S.sl[`s${N}-${k}-${i}`]||`…${S.words[w]||''}`));t.push('')});
+$('#show-s').addEventListener('click',()=>{const st=stanzas(N);let t=[];st.forEach((row,k)=>{row.forEach((w,i)=>t.push(S.sl[`${N}-${k}-${i}`]||`…${S.words[w]||''}`));t.push('')});
   if(N===6)ENVOI.forEach((_,i)=>t.push(S.sl[`s6-env-${i}`]||'…'));
   $('#out-s').innerHTML=`<div class="poem">${esc(t.join('\n').trim())}</div><p class="note">Seleziona il testo per copiarlo.</p>`});
-$('#clear-s').addEventListener('click',()=>{Object.keys(S.sl).filter(k=>k.startsWith(`s${N}-`)).forEach(k=>delete S.sl[k]);save();buildLines();$('#out-s').innerHTML=''});
+$('#clear-s').addEventListener('click',()=>{Object.keys(S.sl).filter(k=>k.startsWith(`${N}-`)).forEach(k=>delete S.sl[k]);save();buildLines();$('#out-s').innerHTML=''});
 buildWords();drawGrid();buildLines();
 
 /* ---------- Fibonacci tides ---------- */
@@ -222,7 +222,7 @@ const syl=t=>(t.match(/[\p{L}'’]+/gu)||[]).reduce((s,w)=>s+(LANG==='en'?sylEN(
 const fkey=i=>`${FM==='classic'?'c':'m'+M}-${i}`;
 function buildFib(){const c=counts();
   $('#fib-info').textContent=FM==='classic'?'Sei versi: 1, 1, 2, 3, 5, 8 sillabe.':`Fibonacci mod ${M}: ${c.join(', ')}\nIl periodo di Pisano è ${c.length}: dopo ${c.length} versi la marea è di nuovo a 1, 1.`;
-  $('#flines').innerHTML=c.map((k,i)=>`<div class="line"><span class="n">${k}</span><input data-i="${i}" value="${esc(S.fl[fkey(i)]||'')}" aria-label="Line ${i+1}: ${k?k+' syllable'+(k>1?'s':''):'un respiro, lascialo vuoto'}" ${k?'':'placeholder="(breath)"'}><span class="cnt" id="fc${i}" aria-live="off"></span></div>`).join('');
+  $('#flines').innerHTML=c.map((k,i)=>`<div class="line"><span class="n">${k}</span><input data-i="${i}" value="${esc(S.fl[fkey(i)]||'')}" aria-label="Line ${i+1}: ${k?k+' sill.'+(k>1?'':''):'un respiro, lascialo vuoto'}" ${k?'':'placeholder="(breath)"'}><span class="cnt" id="fc${i}" aria-live="off"></span></div>`).join('');
   c.forEach((_,i)=>mark(i))}
 function mark(i){const c=counts()[i],t=S.fl[fkey(i)]||'',n=syl(t),el=$('#fc'+i);el.textContent=t?`${n} / ${c}${n===c?' ✓':''}`:`0 / ${c}${c===0?' ✓':''}`;el.classList.toggle('ok',n===c)}
 $('#flines').addEventListener('input',e=>{const i=+e.target.dataset.i;S.fl[fkey(i)]=e.target.value;save();mark(i)});
@@ -231,7 +231,7 @@ $('#clear-f').addEventListener('click',()=>{counts().forEach((_,i)=>delete S.fl[
 buildFib();
 }
 </script>
-<script src="rooms.js?v=dfbc8760ac"></script>
+<script src="rooms.js?v=27d571c90d"></script>
 <script>
 {
 const R=MWR,{$}=R,{esc}=MW,mod=(a,m)=>((a%m)+m)%m;
@@ -258,19 +258,19 @@ function drawS(){Q.s=$('#stext').value;save();const L=Q.s.split('\n').filter(t=>
   let h='';for(let k=0;k<q;k++)h+=L.slice(k*d,k*d+d).map(esc).join('\n')+'\n\n';
   if(r)h+=`<div class="coda">${L.slice(q*d).map(esc).join('\n')}</div>`;
   $('#sout').innerHTML=h.trim();
-  $('#sinfo').textContent=`${n} versi = ${q} × ${d} + ${r}: ${q} stanza${q===1?'':'s'} of ${d}${r?`, e una coda di ${r} line${r===1?'':'s'}`:', senza coda'}.\nLunghezze delle strofe senza coda (i divisori di ${n}): ${divs.join(', ')}.${divs.length===2?` ${n} è primo: solo 1 e ${n} work.`:''}`}
+  $('#sinfo').textContent=`${n} versi = ${q} × ${d} + ${r}: ${q} strofe${q===1?'':''} di ${d}${r?`, e una coda di ${r} versi${r===1?'':''}`:', senza coda'}.\nLunghezze delle strofe senza coda (i divisori di ${n}): ${divs.join(', ')}.${divs.length===2?` ${n} è primo: solo 1 e ${n} funzionano.`:''}`}
 drawS();
 /* pantoum */
 const P0=['Le luci del porto contano le ore all\'indietro,','impacchetto le mie paure in casse da tre e da due,','i gabbiani scrivono numeri nell\'aria del mattino,','e ogni numero torna in cerchio fino a te.'];
 Q.p=Q.p||{};
-function drawPI(){const s=+$('#pans').value;let h='<fieldset style="border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:0 0 8px"><legend>Stanza 1 (four new lines)</legend>'+[0,1,2,3].map(i=>`<input type="text" data-k="s1-${i}" aria-label="Stanza 1, line ${i+1}" value="${esc(Q.p['s1-'+i]??P0[i])}">`).join('')+'</fieldset>';
-  for(let k=2;k<s;k++)h+=`<fieldset style="border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:0 0 8px"><legend>Stanza ${k} (due versi nuovi: 2 e 4)</legend>`+[1,3].map(i=>`<input type="text" data-k="s${k}-${i}" aria-label="Stanza ${k}, verso ${i+1}" placeholder="New line ${i+1}" value="${esc(Q.p['s'+k+'-'+i]||'')}">`).join('')+'</fieldset>';
+function drawPI(){const s=+$('#pans').value;let h='<fieldset style="border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:0 0 8px"><legend>Strofa 1 (quattro versi nuovi)</legend>'+[0,1,2,3].map(i=>`<input type="text" data-k="s1-${i}" aria-label="Stanza 1, line ${i+1}" value="${esc(Q.p['s1-'+i]??P0[i])}">`).join('')+'</fieldset>';
+  for(let k=2;k<s;k++)h+=`<fieldset style="border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:0 0 8px"><legend>Strofa ${k} (due versi nuovi: 2 e 4)</legend>`+[1,3].map(i=>`<input type="text" data-k="s${k}-${i}" aria-label="Stanza ${k}, verso ${i+1}" placeholder="New line ${i+1}" value="${esc(Q.p[''+k+'-'+i]||'')}">`).join('')+'</fieldset>';
   h+=`<p class="note">La strofa ${s} non ha versi nuovi: riporta i versi della strofa 1.</p>`;$('#pinputs').innerHTML=h;drawP()}
 $('#pinputs').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;Q.p[k]=e.target.value;save();drawP()});
 R.range('pans',drawPI);
-function drawP(){const s=+$('#pans').value,get=(k,i)=>Q.p[`s${k}-${i}`]??(k===1?P0[i]:''),st=[[0,1,2,3].map(i=>get(1,i))];
+function drawP(){const s=+$('#pans').value,get=(k,i)=>Q.p[`${k}-${i}`]??(k===1?P0[i]:''),st=[[0,1,2,3].map(i=>get(1,i))];
   for(let k=2;k<=s;k++){const p=st[k-2];st.push(k<s?[p[1],get(k,1)||'(verso nuovo)',p[3],get(k,3)||'(verso nuovo)']:[p[1],st[0][2],p[3],st[0][0]])}
-  $('#pout').innerHTML=st.map(x=>x.map(esc).join('\n')).join('\n\n');$('#pinfo').textContent=`${4*s} lines, ${2*s} diversi, ciascuno usato esattamente due volte.`}
+  $('#pout').innerHTML=st.map(x=>x.map(esc).join('\n')).join('\n\n');$('#pinfo').textContent=`${4*s} versi, ${2*s} diversi, ciascuno usato esattamente due volte.`}
 drawPI();
 /* Queneau */
 const QL=[['La marea arriva alle sette, mai in ritardo,','Mia nonna conta le perline accanto alla porta,','Il faro manda al buio la sua domanda,','Un orologio di sale tiene il tempo nella baia,'],
@@ -284,8 +284,8 @@ function drawQG(){const V=qv();$('#qgrid').innerHTML=QL.map((row,l)=>`<fieldset>
 $('#qgrid').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;Q.q[k]=e.target.value;save()});
 R.range('qv',drawQG);
 function showQ(num){const V=qv(),tot=Math.pow(V,4);num=mod(num,tot);const dg=[];let x=num;for(let l=0;l<4;l++){dg.unshift(x%V);x=Math.floor(x/V)}
-  const lines=dg.map((v,l)=>Q.q[l+'-'+v]??(QL[l][v]||`(version ${v} del verso ${l+1})`));$('#qn').value=num;
-  $('#qout').innerHTML=lines.map(esc).join('\n');$('#qinfo').textContent=`Poesia ${num} of ${tot} (numerate da 0 a ${tot-1}). In base ${V}, ${num} is ${dg.join('')}: versioni ${dg.join(', ')} dei versi da 1 a 4.\nCon 14 versi e 10 versioni, come nel libro di Queneau: 10^14 poesie. Leggendone una al minuto, giorno e notte, ci vorrebbero circa 190 milioni di anni.`}
+  const lines=dg.map((v,l)=>Q.q[l+'-'+v]??(QL[l][v]||`(versione ${v} del verso ${l+1})`));$('#qn').value=num;
+  $('#qout').innerHTML=lines.map(esc).join('\n');$('#qinfo').textContent=`Poesia ${num} di ${tot} (numerate da 0 a ${tot-1}). In base ${V}, ${num} è ${dg.join('')}: versioni ${dg.join(', ')} dei versi da 1 a 4.\nCon 14 versi e 10 versioni, come nel libro di Queneau: 10^14 poesie. Leggendone una al minuto, giorno e notte, ci vorrebbero circa 190 milioni di anni.`}
 $('#qgo').onclick=()=>showQ(Math.floor(Math.random()*Math.pow(qv(),4)));
 $('#qshow').onclick=()=>showQ(parseInt($('#qn').value,10)||0);
 drawQG();

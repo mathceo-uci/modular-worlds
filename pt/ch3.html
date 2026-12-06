@@ -227,7 +227,7 @@
 <section class="band"><div class="wrap pager"><a href="ch2.html">← Capítulo 2: Baía da Amônia</a><a href="index.html">Sumário</a><a href="guide-w3.html">Guia docente, Semana 3</a><a href="ch4.html">Capítulo 4: O Delta Diofantino →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 3 · rascunho · UCI Math CEO<br><span class="credit">Estilo aquarela inspirado nas ilustrações de Roberto Forero para o Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=8c6c796db1"></script>
+<script src="book.js?v=75c640481a"></script>
 <script>
 {
 const {$,esc,css,egcd}=MW;
@@ -261,7 +261,7 @@ function drawBal(){
   s+=`<line x1="${lx}" y1="${ly}" x2="${rx}" y2="${ry}" stroke="${css('--ink')}" stroke-width="6" stroke-linecap="round"/><circle cx="${cx}" cy="${top}" r="8" fill="${css('--ember')}"/>`;
   s+=pan(lx,ly,B.L,'Esquerda: '+sumL,true)+pan(rx,ry,B.R,'Direita: '+sumR,false);
   svg.innerHTML=s;
-  svg.setAttribute('aria-label',`Balança. O prato esquerdo tem a conta de ${B.bead} plus ${B.L.length} pesos, total ${sumL}. Total do prato direito: ${sumR}. ${diff===0?'Equilibrada.':diff>0?'O lado direito está mais pesado.':'O lado esquerdo está mais pesado.'}`);
+  svg.setAttribute('aria-label',`Balança. O prato esquerdo tem a conta de ${B.bead} mais ${B.L.length} pesos, total ${sumL}. Total do prato direito: ${sumR}. ${diff===0?'Equilibrada.':diff>0?'O lado direito está mais pesado.':'O lado esquerdo está mais pesado.'}`);
   const st=$('#bstat');
   if(diff===0){const x=B.R.filter(k=>k==='a').length-B.L.filter(k=>k==='a').length,y=B.R.filter(k=>k==='b').length-B.L.filter(k=>k==='b').length;
     st.textContent=`Equilibrada! ${B.bead} = ${B.w[0]}·(${x}) + ${B.w[1]}·(${y})`;st.className='status ok'}
@@ -293,7 +293,7 @@ function runE(){
   $('#etab').innerHTML='<thead><tr><th>Passo</th><th>a</th><th class="l"></th><th>q</th><th class="l"></th><th>b</th><th class="l"></th><th>r</th></tr></thead><tbody>'+
    rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td class="l">=</td><td>${r[1]}</td><td class="l">×</td><td>${r[2]}</td><td class="l">+</td><td>${r[3]}</td></tr>`).join('')+'</tbody>';
   const[g,u,v]=egcd(a,b);
-  $('#eres').innerHTML=`gcd(${a}, ${b}) = <b>${g}</b> after ${rows.length} step${rows.length>1?'s':''}. Bézout: ${g} = ${a}·(${u}) + ${b}·(${v}).`;
+  $('#eres').innerHTML=`gcd(${a}, ${b}) = <b>${g}</b> depois de ${rows.length} passo${rows.length>1?'s':''}. Bézout: ${g} = ${a}·(${u}) + ${b}·(${v}).`;
 }
 $('#erun').addEventListener('click',runE);runE();
 
@@ -305,7 +305,7 @@ const G={a:30,b:7,over:false};
 function drawG(){
   const mx=Math.max(G.a,G.b,1);
   $('#piles').innerHTML=[G.a,G.b].map(n=>`<div class="pile"><div class="bar" style="height:${Math.max(4,Math.round(130*n/mx))}px"></div><div class="num">${n}</div></div>`).join('');
-  $('#piles').setAttribute('aria-label',`O tabuleiro mostra ${G.a} and ${G.b}`);
+  $('#piles').setAttribute('aria-label',`O tabuleiro mostra ${G.a} e ${G.b}`);
   const big=Math.max(G.a,G.b),sm=Math.min(G.a,G.b),mv=$('#moves');
   if(G.over||sm===0){mv.innerHTML='';return}
   mv.innerHTML=Array.from({length:Math.floor(big/sm)},(_,i)=>i+1).map(m=>`<button class="o" data-m="${m}">− ${m}×${sm} → ${big-m*sm}</button>`).join('');
@@ -383,7 +383,7 @@ def ext_gcd(a, b):
 MW.cells($('#cells'),CELLS,{setup:SETUP,status:$('#pystat')});
 }
 </script>
-<script src="notes.js?v=a53f3edce1"></script>
-<script src="practice.js?v=1c3c0f3088"></script>
+<script src="notes.js?v=011c114ea0"></script>
+<script src="practice.js?v=0feca3eda1"></script>
 </body>
 </html>

@@ -79,8 +79,8 @@
 </div></section>
 <section class="band"><div class="wrap pager"><a href="games.html">← A Sala de Jogos</a><a href="cipher.html">A Sala das Cifras →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · O Observatório · rascunho · UCI Math CEO</div></footer>
-<script src="book.js?v=8c6c796db1"></script>
-<script src="rooms.js?v=dfbc8760ac"></script>
+<script src="book.js?v=75c640481a"></script>
+<script src="rooms.js?v=d0fd747bfd"></script>
 <script>
 {
 const R=MWR,{$}=R;
@@ -109,7 +109,7 @@ function draw(){const cv=$('#cv'),[g,W,H]=R.ctx(cv),c=cr(J),cx=W/2,cy=H/2,Rm=Mat
   ring(365,Rm*0.66,Rm*0.97,c.h,i=>i%20===0?HB[Math.floor(i/20)]:'',(i,on)=>on?R.col('--ink'):(Math.floor(i/20)%2?R.col('--brass-soft'):R.col('--panel')),true);
   g.fillStyle=R.col('--ink');g.beginPath();g.moveTo(cx,cy-Rm*0.985);g.lineTo(cx-8,cy-Rm*1.0+ -2);g.lineTo(cx+8,cy-Rm*1.0-2);g.fill();
   $('#now').textContent=`${fmt(J)} (${WD[mod(J+1,7)]})\nRoda Calendárica: ${crTxt(c)}\nConta Longa: ${lc(J)}\nDias percorridos: ${(J-TODAY).toLocaleString('en-US')}`;
-  cv.setAttribute('aria-label',`Rodas do calendário mostrando ${crTxt(c)} for ${fmt(J)}`)}
+  cv.setAttribute('aria-label',`Rodas do calendário mostrando ${crTxt(c)} em ${fmt(J)}`)}
 document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{J+=+b.dataset.step;draw()}));
 $('#today').onclick=()=>{J=TODAY;draw()};
 $('#play').onclick=e=>{spin=!spin;e.target.setAttribute('aria-pressed',spin);e.target.textContent=spin?'Parar':'Girar';cancelAnimationFrame(raf);let lastT=0;
@@ -124,8 +124,8 @@ $('#hm').addEventListener('change',()=>{const n=+$('#hm').value===18?5:20,cur=+$
 $('#mgo').onclick=()=>{const N=+$('#mn').value+1,s=+$('#ms').value,h=+$('#hm').value*20+ +$('#hd').value;
   let found=null;for(let k=0;k<18980;k++){const c=cr(TODAY+k);if(c.n===N&&c.s===s&&c.h===h){found=TODAY+k;break}}
   const tzPos=(()=>{for(let k=0;k<260;k++){const c=cr(EPOCH+k);if(c.n===N&&c.s===s)return k}})();
-  $('#mres').textContent=found!==null?`${N} ${TZ[s]} with ${h%20} ${HB[Math.floor(h/20)]}: sim. Próxima vez: ${fmt(found)}, e depois a cada 18.980 dias.`:
-   `${N} ${TZ[s]} with ${h%20} ${HB[Math.floor(h/20)]}: nunca.\nO dia do Tzolk'in está na posição ${tzPos} de 260, o dia do Haab' na posição ${mod(h-348,365)} de 365 (contando a partir do mesmo início). Elas diferem mod 5 (${mod(tzPos,5)} and ${mod(h-348,5)}), e cada dia avança as duas contagens em 1, então a diferença mod 5 nunca muda.`};
+  $('#mres').textContent=found!==null?`${N} ${TZ[s]} com ${h%20} ${HB[Math.floor(h/20)]}: sim. Próxima vez: ${fmt(found)}, e depois a cada 18.980 dias.`:
+   `${N} ${TZ[s]} com ${h%20} ${HB[Math.floor(h/20)]}: nunca.\nO dia do Tzolk'in está na posição ${tzPos} de 260, o dia do Haab' na posição ${mod(h-348,365)} de 365 (contando a partir do mesmo início). Elas diferem mod 5 (${mod(tzPos,5)} e ${mod(h-348,5)}), e cada dia avança as duas contagens em 1, então a diferença mod 5 nunca muda.`};
 $('#wgo').onclick=()=>{const n=parseInt($('#wd').value,10);if(isNaN(n)){$('#wres').textContent='Digite um número inteiro de dias.';return}
   const q=Math.floor(n/7),r=mod(n,7);$('#wres').textContent=`Hoje é ${WD[mod(TODAY+1,7)]}. ${n.toLocaleString('en-US')} = 7 × ${q.toLocaleString('en-US')} + ${r}, então daqui a ${n.toLocaleString('en-US')} dias será ${WD[mod(TODAY+1+n,7)]}, ${fmt(TODAY+n)}.`};
 draw();

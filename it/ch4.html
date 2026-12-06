@@ -253,7 +253,7 @@
 <section class="band"><div class="wrap pager"><a href="ch3.html">← Capitolo 3: La Forgia di Euclide</a><a href="index.html">Indice</a><a href="ch5.html">Capitolo 5: Le Vette Prime →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capitolo 4 · bozza · UCI Math CEO<br><span class="credit">Stile acquerello ispirato alle illustrazioni di Roberto Forero per Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=8c6c796db1"></script>
+<script src="book.js?v=aa2306559a"></script>
 <script>
 {
 const {$,esc,gcd,egcd}=MW;
@@ -271,13 +271,13 @@ function drawTolls(){
   const box=$('#tolls');box.style.gridTemplateColumns=`repeat(${a},minmax(0,1fr))`;
   let h=Array.from({length:a},(_,r)=>`<div class="hd">r = ${r}</div>`).join('');
   for(let t=0;t<=lim;t++){const c=['pay'];if(!pay[t])c[0]='no';if(t===N)c.push('frob');if(firstInCol.has(t)&&t>0)c.push('stair');
-    h+=`<button class="${c.join(' ')}" data-t="${t}" aria-pressed="${t===T.sel}" aria-label="Toll ${t}: ${pay[t]?'payable':'non pagabile'}${t===N?', l\'ultimo pedaggio non pagabile':''}">${t}</button>`}
+    h+=`<button class="${c.join(' ')}" data-t="${t}" aria-pressed="${t===T.sel}" aria-label="Toll ${t}: ${pay[t]?'pagabile':'non pagabile'}${t===N?', l\'ultimo pedaggio non pagabile':''}">${t}</button>`}
   box.innerHTML=h;
   const gapsN=pay.filter(v=>!v).length;
-  if(T.sel<0)$('#tstat').textContent=d===1?`Monete ${a} and ${b}: ${gapsN} pedaggi non pagabili, e l'ultimo è ${N} = ${a}·${b} − ${a} − ${b}.`:`Monete ${a} and ${b}: MCD = ${d}, quindi ogni pedaggio che non è multiplo di ${d} non è pagabile. Non esiste un ultimo pedaggio non pagabile.`;
+  if(T.sel<0)$('#tstat').textContent=d===1?`Monete ${a} e ${b}: ${gapsN} pedaggi non pagabili, e l'ultimo è ${N} = ${a}·${b} − ${a} − ${b}.`:`Monete ${a} e ${b}: MCD = ${d}, quindi ogni pedaggio che non è multiplo di ${d} non è pagabile. Non esiste un ultimo pedaggio non pagabile.`;
 }
 $('#tolls').addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;T.sel=+bt.dataset.t;const w=ways(T.sel);drawTolls();
-  $('#tstat').textContent=w.length?`Pedaggio ${T.sel}: ${w.length} way${w.length>1?'s':''} per pagare. `+w.map(([x,y])=>`${x}×${T.a} + ${y}×${T.b}`).join(';  '):`Pedaggio ${T.sel} non si può pagare con monete da ${T.a} e da ${T.b}s.`+(gcd(T.a,T.b)===1&&T.sel<=T.a*T.b-T.a-T.b?` Il suo specchio ${T.a*T.b-T.a-T.b-T.sel} invece sì.`:'')});
+  $('#tstat').textContent=w.length?`Pedaggio ${T.sel}: ${w.length} possibilità${w.length>1?'':''} di pagamento. `+w.map(([x,y])=>`${x}×${T.a} + ${y}×${T.b}`).join(';  '):`Pedaggio ${T.sel} non si può pagare con monete da ${T.a} e da ${T.b}.`+(gcd(T.a,T.b)===1&&T.sel<=T.a*T.b-T.a-T.b?` Il suo specchio ${T.a*T.b-T.a-T.b-T.sel} invece sì.`:'')});
 $('#tpair').addEventListener('change',e=>{[T.a,T.b]=e.target.value.split(',').map(Number);T.sel=-1;drawTolls()});
 drawTolls();
 
@@ -310,7 +310,7 @@ function solve(){
   pts.forEach(([x,y])=>{const ok=x>=0&&y>=0;g.beginPath();g.arc(sx(x),sy(y),6,0,7);g.fillStyle=ok?col('--sea'):col('--bg');g.fill();g.strokeStyle=ok?col('--sea'):col('--ember');g.lineWidth=2;g.stroke();
     g.fillStyle=col('--ink');g.font='12px "Roboto Mono", monospace';{const lb=`(${x<0?'−'+(-x):x}, ${y<0?'−'+(-y):y})`,tw=g.measureText(lb).width;g.fillText(lb,sx(x)+8+tw>W-4?sx(x)-8-tw:sx(x)+8,sy(y)-8)}});
   const sign=n=>n<0?`− ${-n}`:`+ ${n}`,num=n=>n<0?`−${-n}`:`${n}`;const X0=x0+sb*tStd,Y0=y0-sa*tStd;
-  $('#sres').textContent=`gcd(${a}, ${b}) = ${d}. Una soluzione: (${num(X0)}, ${num(Y0)}).\nTutte le soluzioni: x = ${num(X0)} ${sign(sb)}t, y = ${num(Y0)} ${sign(-sa)}t.\n`+(nonneg.length?`Con x, y ≥ 0: ${nonneg.length>40?'più di 40':nonneg.length} solution${nonneg.length>1?'s':''}: `+nonneg.slice(0,12).map(p=>`(${p[0]}, ${p[1]})`).join(', ')+(nonneg.length>12?', …':''):`Nessuna soluzione con x, y ≥ 0: ${c} non si può pagare senza resto.`);
+  $('#sres').textContent=`gcd(${a}, ${b}) = ${d}. Una soluzione: (${num(X0)}, ${num(Y0)}).\nTutte le soluzioni: x = ${num(X0)} ${sign(sb)}t, y = ${num(Y0)} ${sign(-sa)}t.\n`+(nonneg.length?`Soluzioni con x, y ≥ 0: ${nonneg.length>40?'più di 40':nonneg.length} in tutto${nonneg.length>1?'':''}: `+nonneg.slice(0,12).map(p=>`(${p[0]}, ${p[1]})`).join(', ')+(nonneg.length>12?', …':''):`Nessuna soluzione con x, y ≥ 0: ${c} non si può pagare senza resto.`);
   cv.setAttribute('aria-label',`Retta ${a}x + ${b}y = ${c} con punti del reticolo ${pts.map(p=>'('+p[0]+', '+p[1]+')').join(', ')}. ${nonneg.length} con x e y almeno 0.`);
 }
 $('#srun').addEventListener('click',solve);new ResizeObserver(solve).observe($('#plot'));MW.onTheme(solve);
@@ -331,7 +331,7 @@ function drawM(){
   $('#mtiles').innerHTML=M.gaps.map(t=>`<button class="tile" data-t="${t}" ${rem.includes(t)&&!M.over?'':'disabled'} aria-label="Mint a ${t}-coin${rem.includes(t)?'':' (già pagabile)'}">${t}</button>`).join('');
 }
 function logM(s){const li=document.createElement('li');li.textContent=s;$('#mlog').appendChild(li);$('#mlog').scrollTop=1e6}
-function mint(t,who){M.minted.push(t);logM(`${who} ${who==='You'?'mint':'mints'} a ${t}-coin.`);const rem=current();
+function mint(t,who){M.minted.push(t);logM(`${who} ${who==='You'?'conii':'conia'} una moneta da ${t}-coin.`);const rem=current();
   if(t===1){M.over=true;$('#mstat').textContent=who==='You'?'Hai dovuto coniare la moneta da 1. Questo round è di El Gran Pesado.':'El Gran Pesado ha dovuto coniare la moneta da 1. Il Delta è tuo!';}
   return rem}
 $('#mtiles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||M.over||b.disabled)return;
@@ -424,6 +424,6 @@ def unpayable(coins, limit=500):
 MW.cells($('#cells'),CELLS,{setup:SETUP,status:$('#pystat')});
 }
 </script>
-<script src="practice.js?v=1c3c0f3088"></script>
+<script src="practice.js?v=e12c5cc4fc"></script>
 </body>
 </html>

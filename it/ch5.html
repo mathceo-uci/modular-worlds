@@ -312,7 +312,7 @@
 <section class="band"><div class="wrap pager"><a href="ch4.html">← Capitolo 4: Il Delta Diofanteo</a><a href="index.html">Indice</a><a href="ch6.html">Capitolo 6: Il Porto dell'Orologio →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capitolo 5 · bozza · UCI Math CEO<br><span class="credit">Stile acquerello ispirato alle illustrazioni di Roberto Forero per Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=8c6c796db1"></script>
+<script src="book.js?v=aa2306559a"></script>
 <script>
 {
 const {$,esc}=MW;
@@ -363,11 +363,11 @@ $('#hround').innerHTML=ROUNDS.map((n,i)=>`<option value="${n}">Round ${i+1}: ${n
 const Hs={n:45,stones:[],sel:-1,found:new Set()};
 function hNew(){Hs.n=+$('#hround').value;Hs.found=new Set();$('#hfound').innerHTML='';hAgain()}
 function hAgain(){Hs.stones=[Hs.n];Hs.sel=-1;$('#hsplits').innerHTML='';drawH();
-  const tot=allF(Hs.n).length;$('#hgoal').textContent=`El Gran Pesado: "${Hs.n} si spezza in primi del Libro in ${tot} way${tot>1?'s':''}. Trova ${tot>1?'tutte le spezzature':'it'}."`;
+  const tot=allF(Hs.n).length;$('#hgoal').textContent=`El Gran Pesado: "${Hs.n} si spezza in primi del Libro: ${tot} possibilità${tot>1?'':''}. Trova ${tot>1?'tutte le spezzature':'it'}."`;
   $('#hstat').textContent='Premi una pietra per dividerla.'}
 function drawH(){$('#hchips').innerHTML=Hs.stones.map((s,i)=>hprime(s)?`<button class="chip2 hp" aria-label="${s}, a Book prime" aria-disabled="true">${s}</button>`:`<button class="chip2" data-i="${i}" aria-pressed="${i===Hs.sel}" aria-label="Split ${s}">${s}</button>`).join('')}
 $('#hchips').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;Hs.sel=+b.dataset.i;const s=Hs.stones[Hs.sel];drawH();
-  $('#hsplits').innerHTML=`<span class="small" style="align-self:center">${s} = </span>`+splits(s).map(([a,c])=>`<button data-a="${a}" data-c="${c}">${a} × ${c}</button>`).join('<span class="small" style="align-self:center">or</span>');
+  $('#hsplits').innerHTML=`<span class="small" style="align-self:center">${s} = </span>`+splits(s).map(([a,c])=>`<button data-a="${a}" data-c="${c}">${a} × ${c}</button>`).join('<span class="small" style="align-self:center">oppure</span>');
   $('#hstat').textContent=`Scegli come dividere ${s} in due pesi del Libro.`});
 $('#hsplits').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||Hs.sel<0)return;
   Hs.stones.splice(Hs.sel,1,+b.dataset.a,+b.dataset.c);Hs.stones.sort((u,v)=>u-v);Hs.sel=-1;$('#hsplits').innerHTML='';drawH();
@@ -386,9 +386,9 @@ function cut(){const n=parseInt($('#fn').value,10);
   if(n===1){$('#fres').textContent='1 non ha fattori primi: è il prodotto vuoto.\nτ(1) = 1, quindi la porta 1 finisce aperta (1 è un quadrato).';$('#fdiv').textContent='1';return}
   const f=factor(n);let tau=1,sigma=1;f.forEach(([p,e])=>{tau*=e+1;sigma*=(Math.pow(p,e+1)-1)/(p-1)});
   const divs=[1];f.forEach(([p,e])=>{const cur=divs.slice();let pw=1;for(let k=1;k<=e;k++){pw*=p;cur.forEach(d=>divs.push(d*pw))}});divs.sort((a,b)=>a-b);
-  const prop=sigma-n,kind=prop===n?'perfect':prop>n?'abbondante (i suoi divisori propri sommano a di più)':'difettivo (i suoi divisori propri sommano a di meno)';
+  const prop=sigma-n,kind=prop===n?'perfetto':prop>n?'abbondante (i suoi divisori propri sommano a di più)':'difettivo (i suoi divisori propri sommano a di meno)';
   const sq=f.every(([,e])=>e%2===0);
-  $('#fres').textContent=`${n} = ${fstr(f)}${f.length===1&&f[0][1]===1?'  (prime)':''}\nτ(${n}) = ${f.map(([,e])=>'('+e+' + 1)').join('')} = ${tau} divisors: ${tau%2?'dispari, quindi '+n+' è un quadrato e la porta '+n+' finisce aperta':'pari, quindi la porta '+n+' finisce chiusa'}.\nI divisori propri sommano a ${prop}: ${n} is ${kind}.`;
+  $('#fres').textContent=`${n} = ${fstr(f)}${f.length===1&&f[0][1]===1?'  (prime)':''}\nτ(${n}) = ${f.map(([,e])=>'('+e+' + 1)').join('')} = ${tau} divisors: ${tau%2?'dispari, quindi '+n+' è un quadrato e la porta '+n+' finisce aperta':'pari, quindi la porta '+n+' finisce chiusa'}.\nI divisori propri sommano a ${prop}: ${n} è ${kind}.`;
   $('#fdiv').textContent=divs.length>240?divs.slice(0,240).join(', ')+', … ('+divs.length+' in tutto)':divs.join(', ')}
 $('#frun').addEventListener('click',cut);$('#fn').addEventListener('keydown',e=>{if(e.key==='Enter')cut()});
 $('#f28').addEventListener('click',()=>{$('#fn').value=28;cut()});$('#f100').addEventListener('click',()=>{$('#fn').value=100;cut()});cut();
@@ -506,7 +506,7 @@ const SETUP=`def sieve(n):
 MW.cells($('#cells'),CELLS,{setup:SETUP,status:$('#pystat')});
 }
 </script>
-<script src="notes.js?v=a53f3edce1"></script>
-<script src="practice.js?v=1c3c0f3088"></script>
+<script src="notes.js?v=f2d6d2acfc"></script>
+<script src="practice.js?v=e12c5cc4fc"></script>
 </body>
 </html>

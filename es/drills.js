@@ -11,7 +11,7 @@ const fstr=f=>f.map(([p,e])=>e>1?p+sup(e):String(p)).join(' · ');
 const divs=n=>{const d=[];for(let k=1;k<=n;k++)if(n%k===0)d.push(k);return d};
 const SYN={'sí':'yes',si:'yes','sì':'yes',sim:'yes','não':'no',nao:'no',par:'even',pari:'even',impar:'odd','ímpar':'odd',dispari:'odd',nunca:'never',mai:'never',jamás:'never'}; // i18n:skip (answers typed in any edition)
 const norm=s=>{const t=String(s).trim().toLowerCase().replace(/[−–]/g,'-');return SYN[t]||t;};
-const PW=n=>(n%2?'Odd':'Even').toLowerCase();
+const PW=n=>(n%2?'Impar':'Par').toLowerCase();
 const N=s=>{const t=norm(s).replace(/,/g,'');return t===''?NaN:Number(t)};
 const par=n=>n%2?'odd':'even';
 const euclidSteps=(a,b)=>{const L=[];while(b){L.push(`${a} = ${Math.floor(a/b)} · ${b} + ${a%b}`);[a,b]=[b,a%b]}return [a,L]};
@@ -19,22 +19,22 @@ const euclidSteps=(a,b)=>{const L=[];while(b){L.push(`${a} = ${Math.floor(a/b)} 
 const SK=[
 {ch:'ch0',t:'¿Par o impar?',gen(){const a=R(11,999),b=R(11,999),c=R(11,999);const v=a*b+c;
   return {q:`¿Es ${a} · ${b} + ${c} par o impar? Decide sin multiplicar. Responde en inglés: even (par) u odd (impar).`,f:[['even (par) u odd (impar)','',1]],ok:x=>norm(x[0])===par(v),
-  sol:`${a} is ${PW(a)}, ${b} is ${PW(b)}, así que el producto es ${PW(a*b)}.\n${PW(a*b)} + ${PW(c)} = ${PW(v)}.\n(Comprobación: ${v.toLocaleString('en-US')}.)`}}},
+  sol:`${a} es ${PW(a)}, ${b} es ${PW(b)}, así que el producto es ${PW(a*b)}.\n${PW(a*b)} + ${PW(c)} = ${PW(v)}.\n(Comprobación: ${v.toLocaleString('en-US')}.)`}}},
 {ch:'ch0',t:'Cuenta los divisores',gen(){const n=pick([R(12,150),R(12,150),pick([16,25,36,49,64,81,100,121,144])]);const d=divs(n);
   return {q:`¿Cuántos divisores positivos tiene ${n} en total?`,f:[['divisors','']],ok:x=>N(x[0])===d.length,
-  sol:`Parejas d · (${n}/d): ${d.filter(k=>k*k<=n).map(k=>k*k===n?`${k} · ${k}`:`${k} · ${n/k}`).join(', ')}\n${d.length} divisors${d.length%2?`, odd: ${n} es un cuadrado`:''}.`}}},
+  sol:`Parejas d · (${n}/d): ${d.filter(k=>k*k<=n).map(k=>k*k===n?`${k} · ${k}`:`${k} · ${n/k}`).join(', ')}\n${d.length} divisores${d.length%2?`, odd: ${n} es un cuadrado`:''}.`}}},
 {ch:'ch1',t:'El algoritmo de la división',gen(){const b=R(3,12),a=R(-150,150);const q=Math.floor(a/b),r=a-q*b;
-  return {q:`Divide ${a} by ${b}: encuentra q y r con ${a} = q · ${b} + r y 0 ≤ r < ${b}.`,f:[['q',''],['r','']],ok:x=>N(x[0])===q&&N(x[1])===r,
+  return {q:`Divide ${a} entre ${b}: encuentra q y r con ${a} = q · ${b} + r y 0 ≤ r < ${b}.`,f:[['q',''],['r','']],ok:x=>N(x[0])===q&&N(x[1])===r,
   sol:`${a} = ${q<0?'('+q+')':q} · ${b} + ${r}${a<0?'\n(Para un número negativo, baja hasta el siguiente múltiplo de '+b+' para que r no sea negativo.)':''}`}}},
 {ch:'ch1',t:'¿Es un peso de agua?',gen(){const n=R(9,400);const yes=n%4===1;
-  return {q:`¿Es ${n} un peso de agua en Mojadito (en el Libro 9, 13, 17, …)? Escribe yes (sí) o no.`,f:[['yes (sí) o no','',1]],ok:x=>norm(x[0])===(yes?'yes':'no'),
+  return {q:`¿Es ${n} un peso de agua en Mojadito (en el Libro 9, 13, 17, …)? Escribe sí o no.`,f:[['sí o no','',1]],ok:x=>norm(x[0])===(yes?'yes':'no'),
   sol:`${n} = 4 · ${Math.floor(n/4)} + ${n%4}: residuo ${n%4}.\n`+(yes?`Sí. Cada hidrógeno pesa (${n} − 5)/2 = ${(n-5)/2}.`:`No: los pesos de agua dejan residuo 1.`)}}},
 {ch:'ch2',t:'mcd y mcm',gen(){const g=pick([1,2,3,4,6,5]);const a=g*R(2,15),b=g*R(2,15);
   return {q:`Encuentra mcd(${a}, ${b}) y mcm(${a}, ${b}).`,f:[['gcd',''],['lcm','']],ok:x=>N(x[0])===gcd(a,b)&&N(x[1])===a*b/gcd(a,b),
   sol:`gcd(${a}, ${b}) = ${gcd(a,b)}\nmcm = ${a} · ${b} / ${gcd(a,b)} = ${a*b/gcd(a,b)}`}}},
 {ch:'ch2',t:'¿Se encuentran los Libros?',gen(){const d=R(2,12),e=R(2,12),s=R(1,12),t=R(1,12);const l=d*e/gcd(d,e);let first=null;
   for(let w=Math.max(s,t);w<Math.max(s,t)+l+1;w++)if(w>=s&&w>=t&&(w-s)%d===0&&(w-t)%e===0){first=w;break}
-  return {q:`Libros (inicio ${s}, paso ${d}) y (inicio ${t}, paso ${e}): escribe su primer peso en común, o never (nunca).`,f:[['primer peso en común o never (nunca)','',1]],ok:x=>first===null?norm(x[0])==='never':N(x[0])===first,
+  return {q:`Libros (inicio ${s}, paso ${d}) y (inicio ${t}, paso ${e}): escribe su primer peso en común, o nunca.`,f:[['primer peso en común o nunca','',1]],ok:x=>first===null?norm(x[0])==='never':N(x[0])===first,
   sol:`gcd(${d}, ${e}) = ${gcd(d,e)} y los inicios difieren en ${Math.abs(s-t)}.\n`+(first===null?`${gcd(d,e)} no divide a ${Math.abs(s-t)}: nunca (Teorema 2.3).`:`Se encuentran en ${first}, y luego cada mcm = ${l}: ${first}, ${first+l}, ${first+2*l}, …`)}}},
 {ch:'ch3',t:"El algoritmo de Euclides",gen(){const g=pick([1,1,2,3,7,11,13]);let a=g*R(10,90),b=g*R(10,90);if(a<b)[a,b]=[b,a];if(a===b)a+=g;
   const [G,L]=euclidSteps(a,b);return {q:`Usa el algoritmo de Euclides para encontrar mcd(${a}, ${b}).`,f:[['gcd','']],ok:x=>N(x[0])===G,sol:L.join('\n')+`\nmcd = ${G}`}}},
@@ -45,7 +45,7 @@ const SK=[
   return {q:`¿Cuántas soluciones tiene ${a}x + ${b}y = ${c} con x, y ≥ 0?`,f:[['cuántas','']],ok:v=>N(v[0])===sols.length,
   sol:sols.length?`Las soluciones: ${sols.map(([x,y])=>`(${x}, ${y})`).join(', ')}.\nLas consecutivas difieren en (${b}, −${a}) (Teorema 4.2).`:'Ninguna.'}}},
 {ch:'ch4',t:'El mayor peaje impagable',gen(){let a=R(3,12),b=R(3,15);while(gcd(a,b)>1||a===b)b++;
-  return {q:`Con monedas de ${a} and ${b} solamente, ¿cuál es el mayor peaje que no puedes pagar?`,f:[['mayor peaje','']],ok:v=>N(v[0])===a*b-a-b,
+  return {q:`Con monedas de ${a} y ${b} solamente, ¿cuál es el mayor peaje que no puedes pagar?`,f:[['mayor peaje','']],ok:v=>N(v[0])===a*b-a-b,
   sol:`gcd(${a}, ${b}) = 1, así que el Corolario 4.4 da ${a} · ${b} − ${a} − ${b} = ${a*b-a-b}.\nHay (${a} − 1)(${b} − 1)/2 = ${(a-1)*(b-1)/2} peajes impagables en total.`}}},
 {ch:'ch5',t:'Menor factor primo',gen(){const n=pick([R(100,999),R(100,999)*1,pick([7,11,13,17,19,23,29,31])*pick([11,13,17,19,23,29,31,37])]);const p=fac(n)[0][0];
   return {q:`¿Cuál es el menor factor primo de ${n}? (Si ${n} es primo, escribe ${n}.)`,f:[['prime','']],ok:v=>N(v[0])===p,
@@ -55,7 +55,7 @@ const SK=[
     for(const p of parts){const m=p.match(/^(\d+)(?:\^(\d+))?$/);if(!m)return false;const b=+m[1],e=m[2]?+m[2]:1;if(!isP(b))return false;prod*=Math.pow(b,e)}return prod===n},
   sol:`${n} = ${fstr(f)}\nTiene ${f.reduce((a,[,e])=>a*(e+1),1)} divisores (Corolario 5.6).`}}},
 {ch:'ch7',t:'Lee dos relojes',gen(){const ps=[[3,5],[4,7],[5,6],[3,8],[7,9],[4,9],[5,8],[4,6],[6,10],[6,9],[8,12]];const [m,n]=pick(ps);const a=R(0,m-1),b=R(0,n-1);const g=gcd(m,n),L=m*n/g;let x=null;for(let t=0;t<L;t++)if(t%m===a&&t%n===b){x=t;break}
-  return {q:`Encuentra el menor x ≥ 0 con x ≡ ${a} (mod ${m}) y x ≡ ${b} (mod ${n}), o escribe never (nunca).`,f:[['x o never (nunca)','',1]],ok:v=>x===null?norm(v[0])==='never':N(v[0])===x,
+  return {q:`Encuentra el menor x ≥ 0 con x ≡ ${a} (mod ${m}) y x ≡ ${b} (mod ${n}), o escribe nunca.`,f:[['x o nunca','',1]],ok:v=>x===null?norm(v[0])==='never':N(v[0])===x,
   sol:`gcd(${m}, ${n}) = ${g}`+(x===null?`, y ${g} no divide a ${a} − ${b}: nunca (Teorema 7.3).`:`, que divide a ${a} − ${b}.\nLista de x ≡ ${b} (mod ${n}): ${Array.from({length:Math.min(8,L/n)},(_,i)=>b+i*n).join(', ')}, …\nEl primero ≡ ${a} (mod ${m}) es ${x}. Todas las soluciones: x ≡ ${x} (mod ${L}).`)}}},
 {ch:'ch7',t:'¿Cuántos pares aparecen?',gen(){const m=pick([4,6,8,9,10,12,14,15]),n=pick([6,9,10,12,15,20,21]);const g=gcd(m,n);
   return {q:`Una torre tiene una esfera de ${m} y una esfera de ${n}, las dos empiezan en 0 y avanzan una marca por día. ¿Cuántos de los ${m*n} pares de marcas llegan a aparecer?`,f:[['pairs','']],ok:v=>N(v[0])===m*n/g,

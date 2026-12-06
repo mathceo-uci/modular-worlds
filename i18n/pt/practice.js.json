@@ -6,7 +6,7 @@
 {"en": "fb no", "tr": "fb no", "k": "js"},
 {"en": "✗ Not yet. ", "tr": "✗ Ainda não. ", "k": "js"},
 {"en": "Try again.", "tr": "Tente de novo.", "k": "js"},
-{"en": "button", "tr": null, "k": "js"},
+{"en": "button", "tr": "button", "k": "js"},
 {"en": "Show the answer", "tr": "Mostrar a resposta", "k": "js"},
 {"en": "Answer: ", "tr": "Resposta: ", "k": "js"}
 ]

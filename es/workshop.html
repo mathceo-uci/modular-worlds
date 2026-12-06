@@ -60,7 +60,7 @@ input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-rad
 </div>
 <aside class="box thm">
 <h3>Cómo guardar una pieza</h3>
-<p style="margin:0">Presiona <b>Hacer una captura</b> y luego haz clic derecho sobre la imagen (o mantenla presionada en el celular) para guardarla. Las tradiciones de chaquira, desde el trabajo wixárika (huichol) en México hasta la chaquira emberá en Colombia, y los tejedores de Oaxaca a los Andes resuelven estos mismos acertijos a mano.</p>
+<p style="margin:0">Presiona <b>Hacer una imagen fija</b> y luego haz clic derecho sobre la imagen (o mantenla presionada en el celular) para guardarla. Las tradiciones de chaquira, desde el trabajo wixárika (huichol) en México hasta la chaquira emberá en Colombia, y los tejedores de Oaxaca a los Andes resuelven estos mismos acertijos a mano.</p>
 </aside>
 </div></section>
 <section class="band piece" id="beads"><div class="wrap">
@@ -72,7 +72,7 @@ input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-rad
 <div class="field"><label class="lbl" for="bn">Lugares en la pulsera n<output id="bn-o"></output></label><input id="bn" max="30" min="3" type="range" value="12"></div>
 <div class="field"><label class="lbl" for="bp">Longitud del patrón p<output id="bp-o"></output></label><input id="bp" max="8" min="1" type="range" value="5"></div>
 <div class="field"><span class="lbl">Colores del patrón</span><div class="swatches" id="bsw"></div></div>
-<div class="row"><button id="b-rand">Sorpréndeme</button><button class="primary" id="b-still">Hacer una captura</button></div>
+<div class="row"><button id="b-rand">Sorpréndeme</button><button class="primary" id="b-still">Hacer una imagen fija</button></div>
 <p aria-live="polite" class="status" id="b-info"></p>
 <div class="still" id="b-out"></div>
 <div class="box tool" style="margin:0"><h3>Pregúntate por qué</h3>
@@ -91,7 +91,7 @@ input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-rad
 <div class="field"><label class="lbl" for="lt">Hilos por lado<output id="lt-o"></output></label><input id="lt" max="72" min="10" type="range" value="30"></div>
 <div class="field"><label class="lbl" for="lsw">Ancho de las franjas<output id="lsw-o"></output></label><input id="lsw" max="12" min="1" type="range" value="5"></div>
 <div class="field"><span class="lbl">Colores de urdimbre (verticales) · colores de trama (horizontales)</span><div class="swatches" id="lsw-c"></div></div>
-<div class="row"><button id="l-rand">Sorpréndeme</button><button class="primary" id="l-still">Hacer una captura</button></div>
+<div class="row"><button id="l-rand">Sorpréndeme</button><button class="primary" id="l-still">Hacer una imagen fija</button></div>
 <p aria-live="polite" class="status" id="l-info"></p>
 <div class="still" id="l-out"></div>
 <div class="box tool" style="margin:0"><h3>Pregúntate por qué</h3>
@@ -108,7 +108,7 @@ input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-rad
 <div class="row"><button class="primary" id="ktie">Anudar el khipu</button><button id="kquiz">Lee un khipu misterioso</button></div>
 <div class="row" id="kq" style="align-items:end"></div>
 <p aria-live="polite" class="status" id="kinfo"></p>
-<div class="row"><button id="kstill">Hacer una captura</button></div>
+<div class="row"><button id="kstill">Hacer una imagen fija</button></div>
 <div class="still" id="kout"></div>
 </div>
 </div></section>
@@ -136,7 +136,7 @@ input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-rad
 <label>última<input aria-label="Color de la última vuelta" id="c2" type="color" value="#0c5f73"></label>
 <label>papel<input aria-label="Color del papel" id="c3" type="color" value="#fffaf0"></label></div></div>
 <div class="field"><label class="lbl" for="w">Grosor de la pluma<output id="w-o"></output></label><input id="w" max="4" min="0.5" step="0.5" type="range" value="1.5"></div>
-<div class="row"><button class="primary" id="draw">Dibujar despacio</button><button aria-pressed="false" id="layer">Conservar capas</button><button id="clear">Limpiar el papel</button><button id="still">Hacer una captura</button></div>
+<div class="row"><button class="primary" id="draw">Dibujar despacio</button><button aria-pressed="false" id="layer">Conservar capas</button><button id="clear">Limpiar el papel</button><button id="still">Hacer una imagen fija</button></div>
 <p aria-live="polite" class="status" id="info"></p>
 <div class="still" id="out"></div>
 </div>
@@ -158,8 +158,8 @@ input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-rad
 </div>
 <section class="band alt"><div class="wrap pager"><a href="poets.html">← El Rincón de los Poetas</a><a href="games.html">La Sala de Juegos →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · El Taller · borrador · UCI Math CEO</div></footer>
-<script src="book.js?v=8c6c796db1"></script>
-<script src="rooms.js?v=dfbc8760ac"></script>
+<script src="book.js?v=cc5fcc0241"></script>
+<script src="rooms.js?v=e39ddb51ca"></script>
 <script>
 {
 const {$,gcd}=MW;const lcm=(a,b)=>a/gcd(a,b)*b;const mod=(a,m)=>((a%m)+m)%m;
@@ -186,17 +186,17 @@ function drawB(){const cv=$('#cv-beads'),[g,W,H]=ctx(cv),n=+bn.value,p=+bp.value
   for(let lap=0;lap<shown;lap++){const R=R0-lap*gap;g.strokeStyle=col('--line');g.lineWidth=1;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
     for(let s=0;s<n;s++){const k=lap*n+s,a=2*Math.PI*s/n-Math.PI/2,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);g.beginPath();g.arc(x,y,br,0,7);g.fillStyle=B.cols[k%p];g.fill();g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=1;g.stroke()}}
   if(n%p){const a=-Math.PI/2-Math.PI/n;g.strokeStyle=col('--ember');g.lineWidth=3;g.setLineDash([6,5]);g.beginPath();g.moveTo(cx+(R0+br*1.8)*Math.cos(a),cy+(R0+br*1.8)*Math.sin(a));g.lineTo(cx+(R0-br*1.8)*Math.cos(a),cy+(R0-br*1.8)*Math.sin(a));g.stroke();g.setLineDash([])}
-  g.fillStyle=col('--ink');g.font=`700 ${Math.max(14,R0*0.09)}px "Roboto Flex",Roboto,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(`${laps} lap${laps>1?'s':''}`,cx,cy);
+  g.fillStyle=col('--ink');g.font=`700 ${Math.max(14,R0*0.09)}px "Roboto Flex",Roboto,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(`${laps} vuelta${laps>1?'s':''}`,cx,cy);
   const d=gcd(n,p);
-  $('#b-info').textContent=`n = ${n}, p = ${p}, mcd = ${d}.\n${n%p?`Primera vuelta: una costura, porque ${p} no divide a ${n}.`:`${p} divides ${n}: el patrón cierra en la primera vuelta.`}\nEl patrón cierra a la perfección tras mcm(${n}, ${p}) = ${L} beads, ${laps} lap${laps>1?'s':''}.${laps>8?' (La imagen muestra las primeras 8.)':''}\nCada lugar lleva ${p/d} de los ${p} colours.`;
-  cv.setAttribute('aria-label',`Pulsera con ${n} lugares y un patrón de ${p} colores, dibujada como ${shown} anillos. Cierra tras ${laps} vueltas; cada lugar ve ${p/d} colours.`)}
+  $('#b-info').textContent=`n = ${n}, p = ${p}, mcd = ${d}.\n${n%p?`Primera vuelta: una costura, porque ${p} no divide a ${n}.`:`${p} divide a ${n}: el patrón cierra en la primera vuelta.`}\nEl patrón cierra a la perfección tras mcm(${n}, ${p}) = ${L} cuentas, ${laps} vuelta${laps>1?'s':''}.${laps>8?' (La imagen muestra las primeras 8.)':''}\nCada lugar lleva ${p/d} de los ${p} colores.`;
+  cv.setAttribute('aria-label',`Pulsera con ${n} lugares y un patrón de ${p} colores, dibujada como ${shown} anillos. Cierra tras ${laps} vueltas; cada lugar ve ${p/d} colores.`)}
 swB();new ResizeObserver(drawB).observe($('#cv-beads'));
 
 /* ---------- loom ---------- */
 const Lm={w:'satin',warp:['#0c5f73','#f2b134'],weft:['#f6f1e7','#c8401a']};
 seg('lw',[['plain','Tafetán'],['twill','Sarga'],['satin','Satén']],'satin',v=>{Lm.w=v;$('#f-s').style.display=v==='satin'?'':'none';$('#ln').min=v==='plain'?2:v==='twill'?3:2;drawL()});
 const ln=range('ln',()=>{$('#ls').max=Math.max(1,+ln.value-1);if(+$('#ls').value>+$('#ls').max)setR('ls',$('#ls').max);drawL()}),ls=range('ls',drawL),lt=range('lt',drawL),lsw=range('lsw',drawL);
-function swL(){$('#lsw-c').innerHTML=Lm.warp.map((c,i)=>`<label>warp ${i+1}<input type="color" data-k="warp" data-i="${i}" value="${c}" aria-label="Warp colour ${i+1}"></label>`).join('')+Lm.weft.map((c,i)=>`<label>weft ${i+1}<input type="color" data-k="weft" data-i="${i}" value="${c}" aria-label="Weft colour ${i+1}"></label>`).join('')}
+function swL(){$('#lsw-c').innerHTML=Lm.warp.map((c,i)=>`<label>urdimbre ${i+1}<input type="color" data-k="warp" data-i="${i}" value="${c}" aria-label="Warp colour ${i+1}"></label>`).join('')+Lm.weft.map((c,i)=>`<label>trama ${i+1}<input type="color" data-k="weft" data-i="${i}" value="${c}" aria-label="Weft colour ${i+1}"></label>`).join('')}
 $('#lsw-c').addEventListener('input',e=>{Lm[e.target.dataset.k][+e.target.dataset.i]=e.target.value;drawL()});
 $('#l-rand').addEventListener('click',()=>{const P=PALS[rnd(0,2)].slice().sort(()=>Math.random()-0.5);Lm.warp=[P[0],P[1]];Lm.weft=[P[2],P[3]];setR('lsw',rnd(1,8));if(Lm.w==='satin'){const n=rnd(5,12);setR('ln',n);$('#ls').max=n-1;let s;do{s=rnd(2,n-2)}while(gcd(s,n)!==1&&n>4);setR('ls',s)}else setR('ln',rnd(3,8));swL();drawL()});
 $('#l-still').addEventListener('click',()=>still('#cv-loom','#l-out','una tela tejida'));
@@ -209,7 +209,7 @@ function drawL(){const cv=$('#cv-loom'),[g,W]=ctx(cv),T=+lt.value,sw=+lsw.value,
   else if(Lm.w==='twill')msg=`Sarga: el hilo i está arriba en la fila j cuando (i + j) mod ${n} < ${Math.ceil(n/2)}. Cada fila se corre uno, así que aparecen diagonales.`;
   else{const d=gcd(s,n),lifted=new Set();for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(up(i,j))lifted.add(i);
     msg=`Satén: la fila j levanta los hilos i con i ≡ ${s}·j (mod ${n}).\n`+(d>1?`gcd(${s}, ${n}) = ${d}: solo ${lifted.size} de cada ${n} hilos de urdimbre se levantan alguna vez. Los demás flotan sueltos y nunca quedan amarrados a la tela.`:s===1||s===n-1?`gcd(${s}, ${n}) = 1, así que se levantan todos los hilos, pero el paso ${s} pone cada levantamiento justo al lado del anterior: una línea de sarga, no un satén.`:`gcd(${s}, ${n}) = 1 y ${s} no es 1 ni ${n-1}: un verdadero satén de ${n} hilos. Todos los hilos quedan amarrados y ningún par de levantamientos se toca.`)}
-  $('#l-info').textContent=msg;cv.setAttribute('aria-label',`Tela tejida, ${T} by ${T} threads, ${Lm.w} weave${Lm.w==='satin'?` con repetición ${n} y paso ${s}`:Lm.w==='twill'?` que se repite cada ${n} threads`:''}, franjas de ${sw} hilos de ancho`)}
+  $('#l-info').textContent=msg;cv.setAttribute('aria-label',`Tela tejida, ${T} por ${T} hilos, ligamento ${Lm.w} ${Lm.w==='satin'?` con repetición ${n} y paso ${s}`:Lm.w==='twill'?` que se repite cada ${n} hilos`:''}, franjas de ${sw} hilos de ancho`)}
 swL();new ResizeObserver(drawL).observe($('#cv-loom'));
 MW.onTheme(()=>{drawB();drawL()});
 }
@@ -230,16 +230,16 @@ function drawK(nums,showSum,labels){const cv=$('#cv-k'),[g,W,H]=R.ctx(cv);g.fill
       if(li<3){const h=(k-1)*kr*1.9;for(let j=0;j<k;j++){g.beginPath();g.arc(x,y-h/2+j*kr*1.9,kr,0,7);g.fill()}}
       else if(k===1){g.lineWidth=3;g.beginPath();g.arc(x,y-kr,kr,0,7);g.stroke();g.beginPath();g.arc(x,y+kr,kr,0,7);g.stroke()}
       else{const h=k*kr*1.15;g.beginPath();g.ellipse(x,y,kr*1.2,h/2+kr*0.4,0,0,7);g.fill();g.strokeStyle=R.col('--panel');g.lineWidth=1.5;for(let j=1;j<k;j++){const yy=y-h/2+j*h/k;g.beginPath();g.moveTo(x-kr*1.1,yy);g.lineTo(x+kr*1.1,yy);g.stroke()}}});
-    if(labels){g.fillStyle=R.col('--ink');g.font='700 14px "Roboto Mono", monospace';g.textAlign='center';g.fillText(showSum&&ci===n-1?`sum ${v}`:String(v),x,H*0.99)}});
+    if(labels){g.fillStyle=R.col('--ink');g.font='700 14px "Roboto Mono", monospace';g.textAlign='center';g.fillText(showSum&&ci===n-1?`suma ${v}`:String(v),x,H*0.99)}});
   ['thousands','hundreds','tens','units'].forEach((t,i)=>{g.fillStyle=R.col('--mute');g.font='12px Roboto, sans-serif';g.textAlign='left';g.fillText(t,4,levels[i]+4)});
-  cv.setAttribute('aria-label',labels?`Khipu con cordones para ${nums.join(', ')}${showSum?' y un cordón de suma':''}`:`Un khipu misterioso con ${nums.length} cords`)}
+  cv.setAttribute('aria-label',labels?`Khipu con cordones para ${nums.join(', ')}${showSum?' y un cordón de suma':''}`:`Un khipu misterioso con ${nums.length} cordones`)}
 function tie(){K=parse($('#kn').value);if(!K.length){$('#kinfo').textContent='Escribe números enteros del 0 al 9999.';return}quiz=null;$('#kq').innerHTML='';drawK(K,true,true);
   $('#kinfo').textContent=K.map(v=>`${v}: `+[1000,100,10,1].map(p=>Math.floor(v/p)%10).join(' | ')).join('\n')+`\nEl cordón negro de la derecha registra la suma, ${K.reduce((a,b)=>a+b,0)}. Algunos khipus reales registran totales así.`}
 $('#ktie').onclick=tie;
 $('#kquiz').onclick=()=>{quiz=Array.from({length:3},()=>Math.floor(Math.random()*(Math.random()<0.5?999:9999)));drawK(quiz,false,false);
   $('#kq').innerHTML=quiz.map((_,i)=>`<div class="field"><label class="lbl" for="kq${i}">Cordón ${i+1}</label><input type="number" id="kq${i}" style="width:6.5em"></div>`).join('')+'<button class="primary" id="kcheck">Revisar</button>';
   $('#kinfo').textContent='Lee cada cordón de arriba hacia abajo: millares, centenas, decenas, unidades.';
-  $('#kcheck').onclick=()=>{const ok=quiz.map((v,i)=>+$('#kq'+i).value===v);$('#kinfo').textContent=ok.every(Boolean)?`Los tres están bien: ${quiz.join(', ')}. Todo un khipukamayuq.`:quiz.map((v,i)=>`Cordón ${i+1}: ${ok[i]?'right':'todavía no'}`).join('\n')+'\nCuenta de nuevo los nudos de cada nivel; un nivel vacío es 0.';if(ok.every(Boolean))drawK(quiz,false,true)}};
+  $('#kcheck').onclick=()=>{const ok=quiz.map((v,i)=>+$('#kq'+i).value===v);$('#kinfo').textContent=ok.every(Boolean)?`Los tres están bien: ${quiz.join(', ')}. Todo un khipukamayuq.`:quiz.map((v,i)=>`Cordón ${i+1}: ${ok[i]?'bien':'todavía no'}`).join('\n')+'\nCuenta de nuevo los nudos de cada nivel; un nivel vacío es 0.';if(ok.every(Boolean))drawK(quiz,false,true)}};
 $('#kstill').onclick=()=>R.still('#cv-k','#kout','un khipu');
 tie();new ResizeObserver(()=>quiz?drawK(quiz,false,false):drawK(K,true,true)).observe($('#cv-k'));
 }
@@ -252,7 +252,7 @@ const Rr=R.range('R',()=>{if(+$('#r').value>=+$('#R').value)R.setR('r',+$('#R').
 R.range('d',redraw);R.range('w',redraw);['c1','c2','c3'].forEach(id=>$('#'+id).addEventListener('input',redraw));
 R.seg('side',[['in','Dentro del anillo'],['out','Fuera del anillo']],'in',v=>{side=v;redraw()});
 const PRE=[[96,36],[105,64],[150,52],[120,100],[84,32],[100,99],[63,24],[144,90]];
-R.seg('pre',PRE.map(([a,b])=>[a+','+b,a+' and '+b]),'96,36',v=>{const[a,b]=v.split(',').map(Number);R.setR('R',a);R.setR('r',b);redraw()});
+R.seg('pre',PRE.map(([a,b])=>[a+','+b,a+' y '+b]),'96,36',v=>{const[a,b]=v.split(',').map(Number);R.setR('R',a);R.setR('r',b);redraw()});
 $('#layer').onclick=e=>{keep=!keep;e.target.setAttribute('aria-pressed',keep);e.target.textContent=keep?'Capas activadas':'Conservar capas';if(!keep){layers=[];redraw()}};
 $('#clear').onclick=()=>{layers=[];redraw()};
 $('#still').onclick=()=>R.still('#cv','#out','un dibujo de engranes');
@@ -268,7 +268,7 @@ function paint(s,upto,g,W,H){const steps=Math.min(24000,Math.max(1200,s.trips*60
 function base(){const cv=$('#cv'),[g,W,H]=R.ctx(cv);g.fillStyle=$('#c3').value;g.fillRect(0,0,W,H);return[g,W,H]}
 function redraw(){cancelAnimationFrame(anim);const s=spec(),[g,W,H]=base();layers.forEach(L=>paint(L,1,g,W,H));paint(s,1,g,W,H);info(s)}
 function info(s){$('#info').textContent=`R = ${s.Rv}, r = ${s.rv}: mcd = ${s.g}.\nPétalos: ${s.Rv} ÷ ${s.g} = ${s.petals}.  Vueltas alrededor del anillo: ${s.rv} ÷ ${s.g} = ${s.trips}.\nmcm(${s.Rv}, ${s.rv}) = ${s.Rv*s.rv/s.g} dientes recorridos antes de que la pluma vuelva a casa.${layers.length?`\nCapas conservadas: ${layers.length}.`:''}`;
-  $('#cv').setAttribute('aria-label',`Espirógrafo con anillo ${s.Rv} y rueda ${s.rv}: ${s.petals} petals, ${s.trips} trips${layers.length?`, sobre ${layers.length} capas anteriores`:''}`)}
+  $('#cv').setAttribute('aria-label',`Espirógrafo con anillo ${s.Rv} y rueda ${s.rv}: ${s.petals} pétalos, ${s.trips} vueltas${layers.length?`, sobre ${layers.length} capas anteriores`:''}`)}
 $('#draw').onclick=()=>{const s=spec();if(keep)layers.push(s);cancelAnimationFrame(anim);
   if(R.reduce){redraw();return}
   const t0=performance.now(),dur=Math.min(12000,2500*s.trips);

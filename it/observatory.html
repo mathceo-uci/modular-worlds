@@ -19,7 +19,7 @@
 <div>
 <div class="kicker">Le sale dello Studio · Capitolo 7</div>
 <h1>L'Osservatorio</h1>
-<p class="lede">Sulle Isole del Calendario, un osservatorio tiene il tempo come facevano i maya: con ruote dentro ruote. Un conteggio di 13 giorni gira insieme a 20 nomi di giorni e forma lo <b>Tzolk'in</b> di 260 giorni. Accanto gira l'<b>Haab'</b> di 365 giorni. Insieme formano il <b>Ciclo del Calendario</b>, che si ripete ogni 52 anni.</p>
+<p class="lede">Sulle Isole del Calendario, un osservatorio tiene il tempo come facevano i maya: con ruote dentro ruote. Un conteggio di 13 giorni gira insieme a 20 nomi di giorni e forma lo <b>Tzolk'in</b> di 260 giorni. Accanto gira l'<b>Haab'</b> di 365 giorni. Insieme formano la <b>Ruota calendariale</b>, che si ripete ogni 52 anni.</p>
 </div>
 <aside class="box thm"><h3>Tre cicli, una domanda</h3>
 <p style="margin:0">Quanto manca perché tutte le ruote si riallineino? È un mcm. Quali combinazioni possono capitare davvero? È il Teorema cinese del resto, e la risposta dipende da un MCD.</p></aside>
@@ -38,7 +38,7 @@
 <ol style="margin:0">
 <li>Dopo 13 giorni, quale anello è tornato al punto di partenza? Dopo 20? Dopo 260?</li>
 <li>Dopo 365 giorni, l'Haab' è tornato al punto di partenza. E lo Tzolk'in? Dove arriva invece, e perché è 365 mod 260?</li>
-<li>Perché il Ciclo del Calendario dura 18.980 giorni e non 260 × 365 = 94.900?</li>
+<li>Perché la Ruota calendariale dura 18.980 giorni e non 260 × 365 = 94.900?</li>
 </ol></div>
 </div>
 </div></section>
@@ -79,8 +79,8 @@
 </div></section>
 <section class="band"><div class="wrap pager"><a href="games.html">← La Sala Giochi</a><a href="cipher.html">La Sala dei Cifrari →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · L'Osservatorio · bozza · UCI Math CEO</div></footer>
-<script src="book.js?v=8c6c796db1"></script>
-<script src="rooms.js?v=dfbc8760ac"></script>
+<script src="book.js?v=aa2306559a"></script>
+<script src="rooms.js?v=27d571c90d"></script>
 <script>
 {
 const R=MWR,{$}=R;
@@ -109,7 +109,7 @@ function draw(){const cv=$('#cv'),[g,W,H]=R.ctx(cv),c=cr(J),cx=W/2,cy=H/2,Rm=Mat
   ring(365,Rm*0.66,Rm*0.97,c.h,i=>i%20===0?HB[Math.floor(i/20)]:'',(i,on)=>on?R.col('--ink'):(Math.floor(i/20)%2?R.col('--brass-soft'):R.col('--panel')),true);
   g.fillStyle=R.col('--ink');g.beginPath();g.moveTo(cx,cy-Rm*0.985);g.lineTo(cx-8,cy-Rm*1.0+ -2);g.lineTo(cx+8,cy-Rm*1.0-2);g.fill();
   $('#now').textContent=`${fmt(J)} (${WD[mod(J+1,7)]})\nCiclo del Calendario: ${crTxt(c)}\nLungo Computo: ${lc(J)}\nGiorni spostati: ${(J-TODAY).toLocaleString('en-US')}`;
-  cv.setAttribute('aria-label',`Ruote del calendario che mostrano ${crTxt(c)} for ${fmt(J)}`)}
+  cv.setAttribute('aria-label',`Ruote del calendario che mostrano ${crTxt(c)} per il giorno ${fmt(J)}`)}
 document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{J+=+b.dataset.step;draw()}));
 $('#today').onclick=()=>{J=TODAY;draw()};
 $('#play').onclick=e=>{spin=!spin;e.target.setAttribute('aria-pressed',spin);e.target.textContent=spin?'Ferma':'Fai girare';cancelAnimationFrame(raf);let lastT=0;
@@ -117,15 +117,15 @@ $('#play').onclick=e=>{spin=!spin;e.target.setAttribute('aria-pressed',spin);e.t
 new ResizeObserver(draw).observe($('#cv'));MW.onTheme(draw);
 
 $('#bgo').onclick=()=>{const v=$('#bd').value;if(!v){$('#bres').textContent='Prima scegli una data.';return}const[y,m,d]=v.split('-').map(Number),B=jdn(y,m,d),c=cr(B);
-  $('#bres').textContent=`${fmt(B)} era di ${WD[mod(B+1,7)]}.\nCiclo del Calendario: ${crTxt(c)}\nLungo Computo: ${lc(B)}\nLo stesso Ciclo del Calendario torna 18.980 giorni dopo: ${fmt(B+18980)} (circa 52 anni).\nLo stesso giorno dello Tzolk'in torna ogni 260 giorni: il prossimo è il ${fmt(B+260)}.`;J=B;draw()};
+  $('#bres').textContent=`${fmt(B)} era di ${WD[mod(B+1,7)]}.\nCiclo del Calendario: ${crTxt(c)}\nLungo Computo: ${lc(B)}\nLa stessa Ruota calendariale torna 18.980 giorni dopo: ${fmt(B+18980)} (circa 52 anni).\nLo stesso giorno dello Tzolk'in torna ogni 260 giorni: il prossimo è il ${fmt(B+260)}.`;J=B;draw()};
 const opt=(n,f)=>Array.from({length:n},(_,i)=>`<option value="${i}">${f(i)}</option>`).join('');
 $('#mn').innerHTML=opt(13,i=>i+1);$('#ms').innerHTML=opt(20,i=>TZ[i]);$('#hd').innerHTML=opt(20,i=>i);$('#hm').innerHTML=opt(19,i=>HB[i]);
 $('#hm').addEventListener('change',()=>{const n=+$('#hm').value===18?5:20,cur=+$('#hd').value;$('#hd').innerHTML=opt(n,i=>i);$('#hd').value=Math.min(cur,n-1)});
 $('#mgo').onclick=()=>{const N=+$('#mn').value+1,s=+$('#ms').value,h=+$('#hm').value*20+ +$('#hd').value;
   let found=null;for(let k=0;k<18980;k++){const c=cr(TODAY+k);if(c.n===N&&c.s===s&&c.h===h){found=TODAY+k;break}}
   const tzPos=(()=>{for(let k=0;k<260;k++){const c=cr(EPOCH+k);if(c.n===N&&c.s===s)return k}})();
-  $('#mres').textContent=found!==null?`${N} ${TZ[s]} with ${h%20} ${HB[Math.floor(h/20)]}: sì. La prossima volta: ${fmt(found)}, poi ogni 18.980 giorni.`:
-   `${N} ${TZ[s]} with ${h%20} ${HB[Math.floor(h/20)]}: mai.\nIl giorno dello Tzolk'in sta nella posizione ${tzPos} su 260, il giorno dell'Haab' nella posizione ${mod(h-348,365)} su 365 (contando dallo stesso inizio). Queste sono diverse mod 5 (${mod(tzPos,5)} and ${mod(h-348,5)}), e ogni giorno sposta entrambi i conteggi di 1, quindi la differenza mod 5 non cambia mai.`};
+  $('#mres').textContent=found!==null?`${N} ${TZ[s]} con ${h%20} ${HB[Math.floor(h/20)]}: sì. La prossima volta: ${fmt(found)}, poi ogni 18.980 giorni.`:
+   `${N} ${TZ[s]} con ${h%20} ${HB[Math.floor(h/20)]}: mai.\nIl giorno dello Tzolk'in sta nella posizione ${tzPos} su 260, il giorno dell'Haab' nella posizione ${mod(h-348,365)} su 365 (contando dallo stesso inizio). Queste sono diverse mod 5 (${mod(tzPos,5)} e ${mod(h-348,5)}), e ogni giorno sposta entrambi i conteggi di 1, quindi la differenza mod 5 non cambia mai.`};
 $('#wgo').onclick=()=>{const n=parseInt($('#wd').value,10);if(isNaN(n)){$('#wres').textContent='Scrivi un numero intero di giorni.';return}
   const q=Math.floor(n/7),r=mod(n,7);$('#wres').textContent=`Oggi è ${WD[mod(TODAY+1,7)]}. ${n.toLocaleString('en-US')} = 7 × ${q.toLocaleString('en-US')} + ${r}, quindi tra ${n.toLocaleString('en-US')} giorni sarà ${WD[mod(TODAY+1+n,7)]}, ${fmt(TODAY+n)}.`};
 draw();

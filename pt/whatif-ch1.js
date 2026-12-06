@@ -55,7 +55,7 @@
       title: { en: 'Os dois hidrogênios podem ser diferentes', es: 'Los dos hidrógenos pueden ser distintos' },
       desc: { en: 'Cada H continua sendo um número par positivo, mas os dois não precisam mais ser iguais.', es: 'Cada H sigue siendo un número par positivo, pero ya no tienen que ser iguales.' },
       why: {
-        en: [`Escreva os hidrogênios como 2${v('a')} e 2${v('b')} with ${v('a')}, ${v('b')} ≥ 1.`,
+        en: [`Escreva os hidrogênios como 2${v('a')} e 2${v('b')} com ${v('a')}, ${v('b')} ≥ 1.`,
              `${v('W')} = 2${v('a')} + 5 + 2${v('b')} = 2(${v('a')} + ${v('b')} + 2) + 1, então todo peso é ímpar.`,
              `${v('a')} + ${v('b')} pode ser qualquer número inteiro a partir de 2, então o menor peso é 2·4 + 1 = 9.`,
              `Todo ímpar ${v('W')} ≥ 9 aparece de verdade: tome ${v('a')} = 1 e ${v('b')} = (${v('W')} − 7)/2. Então o novo Livro é formado por todos os números ímpares a partir de 9.`,
@@ -129,7 +129,7 @@
       title: { en: 'Hidrogênios divisíveis por 3', es: 'Hidrógenos divisibles entre 3' },
       desc: { en: 'Os dois H continuam iguais, mas H precisa ser um múltiplo positivo de 3 (3, 6, 9, …) em vez de par.', es: 'Los dos H siguen siendo iguales, pero H debe ser un múltiplo positivo de 3 (3, 6, 9, …) en vez de par.' },
       why: {
-        en: [`${v('h')} = 3${v('k')} with ${v('k')} ≥ 1, então ${v('W')} = 6${v('k')} + 5: 11, 17, 23, …`,
+        en: [`${v('h')} = 3${v('k')} com ${v('k')} ≥ 1, então ${v('W')} = 6${v('k')} + 5: 11, 17, 23, …`,
              `É exatamente o Livro de “Três hidrogênios”. Moléculas diferentes, a mesma página.`,
              `As duas regras dão 6${v('k')} + 5 porque 3 · (2${v('k')}) = 2 · (3${v('k')}). Um Livro nem sempre diz qual regra o escreveu.`],
         es: [`${v('h')} = 3${v('k')} con ${v('k')} ≥ 1, así que ${v('W')} = 6${v('k')} + 5: 11, 17, 23, …`,
@@ -140,7 +140,7 @@
       title: { en: 'Hidrogênios fantasmas', es: 'Hidrógenos fantasma' },
       desc: { en: 'Agora H pode pesar 0: H = 0, 2, 4, 6, … (um hidrogênio sem peso continua contando como átomo).', es: 'Ahora H puede pesar 0: H = 0, 2, 4, 6, … (un hidrógeno sin peso sigue siendo un átomo).' },
       why: {
-        en: [`${v('h')} = 2${v('k')} with ${v('k')} ≥ 0, então ${v('W')} = 4${v('k')} + 5 = 4(${v('k')} + 1) + 1.`,
+        en: [`${v('h')} = 2${v('k')} com ${v('k')} ≥ 0, então ${v('W')} = 4${v('k')} + 5 = 4(${v('k')} + 1) + 1.`,
              `O mesmo resto do Livro original, 1 mod 4, mas agora o Livro começa em 5 (0 + 5 + 0).`,
              `Então a condição ${v('m')} ≥ 2 no Teorema 1.2 está lá justamente porque os hidrogênios precisam ser positivos.`],
         es: [`${v('h')} = 2${v('k')} con ${v('k')} ≥ 0, así que ${v('W')} = 4${v('k')} + 5 = 4(${v('k')} + 1) + 1.`,
@@ -152,7 +152,7 @@
       title: { en: 'Diferentes e de qualquer peso', es: 'Distintos y de cualquier peso' },
       desc: { en: 'Os dois H podem ser diferentes, e cada um pode ser qualquer número inteiro positivo.', es: 'Los dos H pueden ser distintos, y cada uno puede ser cualquier entero positivo.' },
       why: {
-        en: [`${v('W')} = ${v('a')} + 5 + ${v('b')} with ${v('a')}, ${v('b')} ≥ 1, e ${v('a')} + ${v('b')} pode ser qualquer número inteiro a partir de 2.`,
+        en: [`${v('W')} = ${v('a')} + 5 + ${v('b')} com ${v('a')}, ${v('b')} ≥ 1, e ${v('a')} + ${v('b')} pode ser qualquer número inteiro a partir de 2.`,
              `Então o novo Livro é formado por todos os números inteiros a partir de 7, pares e ímpares.`,
              `Cada mudança sozinha mantinha todo peso ímpar. Juntas elas quebram a paridade: 1 + 5 + 2 = 8.`],
         es: [`${v('W')} = ${v('a')} + 5 + ${v('b')} con ${v('a')}, ${v('b')} ≥ 1, y ${v('a')} + ${v('b')} puede ser cualquier entero desde 2.`,

@@ -9,7 +9,7 @@
       close: 'Fechar a busca', lang: 'Idioma', filter: 'Mostrar', all: 'Tudo', chapters: 'Capítulos', labs: 'Laboratórios e salas',
       loading: 'Carregando o índice…', failed: 'Não foi possível carregar o índice de busca. Recarregue a página e tente de novo.',
       empty: 'Digite uma palavra, o número de um teorema ou um nome.', none: q => `Nada encontrado para “${q}”. Tente menos palavras ou outra grafia.`,
-      count: (n, m) => n === 1 ? '1 resultado' : (m > n ? `Mostrando os primeiros ${n} of ${m} results` : `${n} results`),
+      count: (n, m) => n === 1 ? '1 resultado' : (m > n ? `Mostrando os primeiros ${n} de ${m} resultados` : `${n} resultados`),
       kinds: { Chapter: 'Capítulo', Lab: 'Laboratório', Room: 'Sala', Contents: 'Sumário', Instructors: 'Docentes' },
       paths: { Core: 'Essencial', Semester: 'Semestre', Optional: 'Opcional', Story: 'História' },
       tips: 'Dicas: cada palavra precisa aparecer no resultado. Acentos não importam (Bezout encontra Bézout). Coloque uma frase entre aspas. Aperte / ou Ctrl+K para buscar de qualquer página; use as setas para navegar pelos resultados.'
@@ -22,7 +22,7 @@
       count: (n, m) => n === 1 ? '1 resultado' : (m > n ? `Mostrando los ${n} mejores de ${m} resultados` : `${n} resultados`),
       kinds: { Chapter: 'Capítulo', Lab: 'Laboratorio', Room: 'Sala', Contents: 'Índice', Instructors: 'Docentes' },
       paths: { Core: 'Esencial', Semester: 'Semestre', Optional: 'Opcional', Story: 'Historia' },
-      tips: 'Consejos: cada palabra debe aparecer en el resultado. Los acentos no importan (Bezout encuentra Bézout). Pon una frase entre comillas. Pulsa / o Ctrl+K para buscar desde cualquier página; usa las flechas para moverte por los resultados. El texto del libro está en inglés: prueba también palabras en inglés.'
+      tips: 'Consejos: cada palabra debe aparecer en el resultado. Los acentos no importan (Bezout encuentra Bézout). Pon una frase entre comillas. Pulsa / o Ctrl+K para buscar desde cualquier página; usa las flechas para moverte por los resultados.'
     }
   };
   const MAX = 60;

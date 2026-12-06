@@ -82,7 +82,7 @@
 </head>
 <body>
 <nav aria-label="Sezioni del Laboratorio delle Dimostrazioni" class="toc"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#recipes">Ricette</a><a href="#bench">Il banco</a><a href="#casebook">I casi di Kevin</a><a href="#how">Come funziona il laboratorio</a><a href="ch0.html">Capitolo 0</a>
+<a class="brand" href="index.html">Modular Worlds</a><a href="#recipes">Ricette</a><a href="#bench">Il banco</a><a href="#casebook">Il fascicolo di Kevin</a><a href="#how">Come funziona il laboratorio</a><a href="ch0.html">Capitolo 0</a>
 </div></nav>
 <header class="band hero"><div class="wrap two">
 <div>
@@ -137,7 +137,7 @@
 <div id="rep"></div>
 </div></section>
 <section class="band" id="casebook"><div class="wrap">
-<h2>I casi di Kevin</h2>
+<h2>Il fascicolo di Kevin</h2>
 <p>Kevin tiene un quaderno di dimostrazioni che sembrano giuste e non lo sono. Ogni caso ha esattamente un'idea rotta. Trova la riga in cui si rompe, poi di' che cosa è andato storto. <span id="cb-score"></span></p>
 <div class="seg" id="cb-cases" style="margin:10px 0"></div>
 <div class="bench">
@@ -164,8 +164,8 @@
 </div></section>
 <section class="band alt"><div class="wrap pager"><a href="ch0.html">← Capitolo 0: L'Esame d'Ingresso</a><a href="index.html">Indice</a><a href="studio.html">Lo Studio →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · Il Laboratorio delle Dimostrazioni · bozza · UCI Math CEO</div></footer>
-<script src="book.js?v=8c6c796db1"></script>
-<script src="lab-notebook.js?v=732c3e7c37"></script>
+<script src="book.js?v=aa2306559a"></script>
+<script src="lab-notebook.js?v=35ae1230dd"></script>
 <script>
 {
 const {$,esc}=MW;
@@ -175,100 +175,100 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
 const RN={def:'Per definizione',lem:'Con risultati precedenti',mix:'Strada mista'};
 
 const CLAIMS=[
- {id:'c1',ch:'Chapter 0 · Parity and trios',title:'Vicini',stmt:'Se a è dispari, allora a + 1 è pari.',g:2,goal:'even',lhs:'a + 1',given:'a è dispari',
+ {id:'c1',ch:'Capitolo 0 · Parità e terne',title:'Vicini',stmt:'Se a è dispari, allora a + 1 è pari.',g:2,goal:'even',lhs:'a + 1',given:'a è dispari',
   start:{mode:'sum',terms:[{t:'odd',n:'a'},{t:'one',v:1}]},routes:['def'],zero:'a = 1',ex:'3 + 1 = 4 e 9 + 1 = 10',
   dist:{def:'Un numero dispari è una pila di coppie con un atomo avanzato. Aggiungi un altro atomo, e i due atomi liberi si legano in una coppia, quindi non avanza niente.'}},
- {id:'c2',ch:'Chapter 0 · Parity and trios',title:'Pari + pari',stmt:'Se a e b sono pari, allora a + b è pari.',g:2,goal:'even',lhs:'a + b',given:'a e b sono pari',
+ {id:'c2',ch:'Capitolo 0 · Parità e terne',title:'Pari + pari',stmt:'Se a e b sono pari, allora a + b è pari.',g:2,goal:'even',lhs:'a + b',given:'a e b sono pari',
   start:{mode:'sum',terms:[{t:'even',n:'a'},{t:'even',n:'b'}]},routes:['def'],zero:'a = 0',ex:'4 + 6 = 10 e 8 + 2 = 10',
   dist:{def:'Due numeri pari sono fatti solo di coppie. Versali insieme e hai ancora solo coppie, senza niente che avanza.'}},
- {id:'c3',ch:'Chapter 0 · Parity and trios',title:'Pari + dispari',stmt:'Se a è pari e b è dispari, allora a + b è dispari.',g:2,goal:'odd',lhs:'a + b',given:'a è pari e b è dispari',
+ {id:'c3',ch:'Capitolo 0 · Parità e terne',title:'Pari + dispari',stmt:'Se a è pari e b è dispari, allora a + b è dispari.',g:2,goal:'odd',lhs:'a + b',given:'a è pari e b è dispari',
   start:{mode:'sum',terms:[{t:'even',n:'a'},{t:'odd',n:'b'}]},routes:['def'],zero:'b = 1',ex:'4 + 3 = 7 e 10 + 5 = 15',
   dist:{def:'Un numero pari è tutto coppie, e un numero dispari è coppie più un atomo libero. Insieme, le coppie restano coppie e l\'atomo libero non ha un compagno, quindi ne avanza esattamente uno.'}},
- {id:'c4',ch:'Chapter 0 · Parity and trios',title:'Dispari + dispari',stmt:'Se a e b sono dispari, allora a + b è pari.',g:2,goal:'even',lhs:'a + b',given:'a e b sono dispari',
+ {id:'c4',ch:'Capitolo 0 · Parità e terne',title:'Dispari + dispari',stmt:'Se a e b sono dispari, allora a + b è pari.',g:2,goal:'even',lhs:'a + b',given:'a e b sono dispari',
   start:{mode:'sum',terms:[{t:'odd',n:'a'},{t:'odd',n:'b'}]},routes:['def','lem','mix'],zero:'a = 1',ex:'3 + 5 = 8 e 7 + 9 = 16',
   hint:'Ci sono tre strade. La strada con risultati precedenti richiede le regole di Vicini e Pari + dispari.',
   dist:{def:'Ogni numero dispari è coppie più un atomo libero. Mettili insieme, e i due atomi liberi si legano in una nuova coppia, quindi non avanza niente.',
    lem:'Stacca l\'atomo libero da uno dei due dispari, e quello che resta è pari. Pari più dispari è dispari, e rimettere l\'atomo staccato trasforma quel dispari in un pari.',
    mix:'Spezza entrambi i numeri in coppie e atomi liberi, usando quello che già sappiamo sui numeri pari. Le coppie restano coppie, e i due atomi liberi ne formano un\'altra, quindi non avanza niente.'}},
- {id:'c5',ch:'Chapter 0 · Parity and trios',title:'Pari × qualsiasi',stmt:'Se a è pari e n è un intero qualsiasi, allora a × n è pari.',g:2,goal:'even',lhs:'a × n',given:'a è pari e n è un intero',
+ {id:'c5',ch:'Capitolo 0 · Parità e terne',title:'Pari × qualsiasi',stmt:'Se a è pari e n è un intero qualsiasi, allora a × n è pari.',g:2,goal:'even',lhs:'a × n',given:'a è pari e n è un intero',
   start:{mode:'prod',factors:[[{t:'even',n:'a'}],[{t:'int',n:'n'}]]},routes:['def'],zero:'a = 0',ex:'4 × 3 = 12 e 6 × 5 = 30',
   dist:{def:'Un numero pari è tutto coppie. Prenderlo un numero qualsiasi di volte dà solo altre coppie, quindi il prodotto è ancora fatto solo di coppie.'}},
- {id:'c6',ch:'Chapter 0 · Parity and trios',title:'Dispari × dispari',stmt:'Se a e b sono dispari, allora a × b è dispari.',g:2,goal:'odd',lhs:'a × b',given:'a e b sono dispari',
+ {id:'c6',ch:'Capitolo 0 · Parità e terne',title:'Dispari × dispari',stmt:'Se a e b sono dispari, allora a × b è dispari.',g:2,goal:'odd',lhs:'a × b',given:'a e b sono dispari',
   start:{mode:'prod',factors:[[{t:'odd',n:'a'}],[{t:'odd',n:'b'}]]},routes:['def','lem','mix'],zero:'a = 1',ex:'3 × 5 = 15 e 7 × 9 = 63',
   hint:'Sviluppa il prodotto per vederne ogni parte. La strada con risultati precedenti richiede le regole di Pari + dispari e Pari × qualsiasi.',
   dist:{def:'Ogni numero dispari è coppie più un atomo libero. Quando moltiplichi, ogni parte che tocca una coppia diventa coppie, e si incontrano solo i due atomi liberi, che danno un atomo libero. Quindi ne avanza esattamente uno.',
    lem:'Stacca un atomo dal secondo dispari, e resta un pari. Il primo numero per quella parte pari è pari, e quello che resta è il primo numero stesso, che è dispari. Pari più dispari è dispari.',
    mix:'Dividi il prodotto in parti. Ogni parte che contiene un pezzo pari è pari, e resta esattamente una parte dispari, quindi il prodotto è dispari.'}},
- {id:'c7',ch:'Chapter 0 · Parity and trios',title:'La terna di Trina',stmt:'Se a lascia 1 e b lascia 2 quando li metti in terne, allora a + b è un multiplo di 3.',g:3,goal:'mult3',lhs:'a + b',given:'a lascia 1 e b lascia 2 in terne',
+ {id:'c7',ch:'Capitolo 0 · Parità e terne',title:'La terna di Trina',stmt:'Se a lascia 1 e b lascia 2 quando li metti in terne, allora a + b è un multiplo di 3.',g:3,goal:'mult3',lhs:'a + b',given:'a lascia 1 e b lascia 2 in terne',
   start:{mode:'sum',terms:[{t:'r1',n:'a'},{t:'r2',n:'b'}]},routes:['def'],zero:'a = 1',ex:'4 + 5 = 9 e 7 + 8 = 15',
   dist:{def:'Un numero ha un atomo oltre le sue terne complete, e l\'altro ne ha due. I tre atomi in più formano un\'altra terna completa, quindi non avanza niente.'}},
- {id:'c8',ch:'Chapter 0 · Parity and trios',title:'Tre in più',stmt:'Se a, b e c lasciano ciascuno 1 quando li metti in terne, allora a + b + c è un multiplo di 3.',g:3,goal:'mult3',lhs:'a + b + c',given:'a, b e c lasciano ciascuno 1 in terne',
+ {id:'c8',ch:'Capitolo 0 · Parità e terne',title:'Tre in più',stmt:'Se a, b e c lasciano ciascuno 1 quando li metti in terne, allora a + b + c è un multiplo di 3.',g:3,goal:'mult3',lhs:'a + b + c',given:'a, b e c lasciano ciascuno 1 in terne',
   start:{mode:'sum',terms:[{t:'r1',n:'a'},{t:'r1',n:'b'},{t:'r1',n:'c'}]},routes:['def'],zero:'a = 1',ex:'4 + 7 + 10 = 21',
   dist:{def:'Ogni numero ha un atomo oltre le sue terne complete. I tre atomi in più formano un\'altra terna completa, quindi non avanza niente.'}},
- {id:'c15',ch:'Chapter 0 · Parity and trios',title:'Tre dispari',stmt:'Se a, b e c sono dispari, allora a + b + c è dispari.',g:2,goal:'odd',lhs:'a + b + c',given:'a, b e c sono dispari',
+ {id:'c15',ch:'Capitolo 0 · Parità e terne',title:'Tre dispari',stmt:'Se a, b e c sono dispari, allora a + b + c è dispari.',g:2,goal:'odd',lhs:'a + b + c',given:'a, b e c sono dispari',
   start:{mode:'sum',terms:[{t:'odd',n:'a'},{t:'odd',n:'b'},{t:'odd',n:'c'}]},routes:['def','lem','mix'],zero:'a = 1',ex:'3 + 5 + 7 = 15 e 1 + 1 + 9 = 11',
   hint:'Ci sono tre strade. La strada con risultati precedenti richiede le regole di Dispari + dispari e Pari + dispari.',
   dist:{def:'Ogni numero dispari è coppie più un atomo libero. Due dei tre atomi liberi si legano in una coppia, e il terzo non ha un compagno, quindi ne avanza esattamente uno.',
    lem:'Due numeri dispari danno un numero pari. Aggiungere il terzo dispari a quel pari dà un numero dispari.',
    mix:'Apri alcuni numeri in coppie e atomi liberi e tratta il resto con le regole note: alla fine è tutto coppie tranne un atomo libero.'}},
- {id:'c16',ch:'Chapter 0 · Parity and trios',title:'Due terne incomplete',stmt:'Se a e b lasciano ciascuno 2 quando li metti in terne, allora a + b lascia 1.',g:3,goal:'r1',lhs:'a + b',given:'a e b lasciano ciascuno 2 in terne',
+ {id:'c16',ch:'Capitolo 0 · Parità e terne',title:'Due terne incomplete',stmt:'Se a e b lasciano ciascuno 2 quando li metti in terne, allora a + b lascia 1.',g:3,goal:'r1',lhs:'a + b',given:'a e b lasciano ciascuno 2 in terne',
   start:{mode:'sum',terms:[{t:'r2',n:'a'},{t:'r2',n:'b'}]},routes:['def'],zero:'a = 2',ex:'5 + 8 = 13 = 3·4 + 1 e 2 + 2 = 4 = 3·1 + 1',
   hint:'Apri entrambe le etichette. Quattro atomi liberi fanno una terna completa con un atomo d\'avanzo.',
   dist:{def:'Ogni numero ha due atomi oltre le sue terne complete. I quattro atomi in più fanno un\'altra terna completa, e avanza un atomo.'}},
- {id:'c9',ch:'Chapter 1 · Divisibility',title:'Le casse si sommano',stmt:'Se d divide a e d divide b, allora d divide a + b.',g:'d',goal:'multg',lhs:'a + b',given:'d | a and d | b',
+ {id:'c9',ch:'Capitolo 1 · Divisibilità',title:'Le casse si sommano',stmt:'Se d divide a e d divide b, allora d divide a + b.',g:'d',goal:'multg',lhs:'a + b',given:'d | a and d | b',
   start:{mode:'sum',terms:[{t:'mult',of:'d',n:'a'},{t:'mult',of:'d',n:'b'}]},routes:['def'],zero:'a = 0',ex:'3 | 6 e 3 | 9, e 3 | 15',
   dist:{def:'Entrambi i numeri sono fatti di casse intere da d. Versali insieme e hai ancora solo casse intere, senza niente che avanza.'}},
- {id:'c10',ch:'Chapter 1 · Divisibility',title:'Le casse si moltiplicano',stmt:'Se d divide a, allora d divide a × n per ogni intero n.',g:'d',goal:'multg',lhs:'a × n',given:'d | a e n è un intero',
+ {id:'c10',ch:'Capitolo 1 · Divisibilità',title:'Le casse si moltiplicano',stmt:'Se d divide a, allora d divide a × n per ogni intero n.',g:'d',goal:'multg',lhs:'a × n',given:'d | a e n è un intero',
   start:{mode:'prod',factors:[[{t:'mult',of:'d',n:'a'}],[{t:'int',n:'n'}]]},routes:['def'],zero:'a = 0',ex:'4 | 8, e 4 divide 16, 24 e 32',
   dist:{def:'Un numero fatto di casse intere da d, preso un numero qualsiasi di volte, è ancora fatto di casse intere.'}},
- {id:'c11',ch:'Chapter 1 · Divisibility',title:'Casse di casse',stmt:'Se d divide a e a divide b, allora d divide b.',g:'d',goal:'multg',lhs:'b',given:'d | a e a | b',
+ {id:'c11',ch:'Capitolo 1 · Divisibilità',title:'Casse di casse',stmt:'Se d divide a e a divide b, allora d divide b.',g:'d',goal:'multg',lhs:'b',given:'d | a e a | b',
   start:{mode:'sum',terms:[{t:'mult',of:'a',n:'b'}]},inner:{t:'mult',of:'d',n:'a'},routes:['def','mix'],zero:'b = 0',ex:'2 | 6 e 6 | 18, e 2 | 18',
   hint:'Leggi prima l\'etichetta di b. La strada mista richiede la regola di Le casse si moltiplicano.',
   dist:{def:'b è fatto di casse da a, e ognuna di quelle casse è fatta di casse da d. Apri tutto, e b è fatto solo di casse da d.',
    mix:'b è un multiplo di a, e a è un multiplo di d. Un multiplo di d, preso un numero qualsiasi di volte, è ancora un multiplo di d.'}},
- {id:'c12',ch:'Chapter 1 · Divisibility',title:'Casse mescolate',stmt:'Se d divide a e d divide b, allora d divide ax + by per tutti gli interi x e y.',g:'d',goal:'multg',lhs:'ax + by',given:'d | a e d | b; x e y sono interi',
+ {id:'c12',ch:'Capitolo 1 · Divisibilità',title:'Casse mescolate',stmt:'Se d divide a e d divide b, allora d divide ax + by per tutti gli interi x e y.',g:'d',goal:'multg',lhs:'ax + by',given:'d | a e d | b; x e y sono interi',
   start:{mode:'sum',terms:[{t:'mul',n:'ax',parts:[{t:'mult',of:'d',n:'a'},{t:'int',n:'x'}]},{t:'mul',n:'by',parts:[{t:'mult',of:'d',n:'b'},{t:'int',n:'y'}]}]},routes:['def','lem','mix'],zero:'a = 0',ex:'3 | 6 e 3 | 9, e 3 divide 6·2 + 9·5 = 57',
   hint:'La strada con risultati precedenti richiede le regole di Le casse si sommano e Le casse si moltiplicano.',
   dist:{def:'Sia a sia b sono fatti di casse intere da d. Prenderli un numero qualsiasi di volte e sommare i risultati dà sempre e solo casse intere.',
    lem:'Ogni prodotto è un multiplo di d, perché un multiplo di d resta tale quando lo moltiplichi. Due multipli di d sommati danno un multiplo di d.',
    mix:'Alcuni pezzi si aprono in casse da d e gli altri seguono dalle regole note: ogni pezzo è un multiplo di d, quindi lo è anche il totale.'}},
- {id:'c17',ch:'Chapter 1 · Divisibility',title:'Tre casse',stmt:'Se d divide a, b e c, allora d divide a + b + c.',g:'d',goal:'multg',lhs:'a + b + c',given:'d | a, d | b e d | c',
+ {id:'c17',ch:'Capitolo 1 · Divisibilità',title:'Tre casse',stmt:'Se d divide a, b e c, allora d divide a + b + c.',g:'d',goal:'multg',lhs:'a + b + c',given:'d | a, d | b e d | c',
   start:{mode:'sum',terms:[{t:'mult',of:'d',n:'a'},{t:'mult',of:'d',n:'b'},{t:'mult',of:'d',n:'c'}]},routes:['def','lem','mix'],zero:'a = 0',ex:'5 | 10, 5 | 15 e 5 | 25, e 5 | 50',
   hint:'La strada con risultati precedenti richiede la regola di Le casse si sommano, usata due volte.',
   dist:{def:'Tutti e tre i numeri sono fatti di casse intere da d. Versali insieme e hai ancora solo casse intere.',
    lem:'Due multipli di d sommati danno un multiplo di d. Fallo due volte: prima a + b, poi (a + b) + c.',
    mix:'Apri alcuni numeri in casse da d e combina il resto con la regola per sommare multipli: il totale è tutto casse intere.'}},
- {id:'c13',ch:'Chapter 3 · Euclid’s Forge',title:'Il lemma della forgia',stmt:'Se d divide b e d divide r, allora d divide qb + r per ogni intero q.',g:'d',goal:'multg',lhs:'qb + r',given:'d | b e d | r; q è un intero',
+ {id:'c13',ch:'Capitolo 3 · La Forgia di Euclide',title:'Il lemma della forgia',stmt:'Se d divide b e d divide r, allora d divide qb + r per ogni intero q.',g:'d',goal:'multg',lhs:'qb + r',given:'d | b e d | r; q è un intero',
   start:{mode:'sum',terms:[{t:'mul',n:'qb',parts:[{t:'int',n:'q'},{t:'mult',of:'d',n:'b'}]},{t:'mult',of:'d',n:'r'}]},routes:['def','lem','mix'],zero:'r = 0',ex:'7 | 14 e 7 | 21, e 7 divide 3·14 + 21 = 63',
   hint:'Questa è metà del Lemma 3.1: ogni divisore comune di b e r divide anche a = qb + r.',
   dist:{def:'b e r sono entrambi fatti di casse intere da d. Prendere b un numero qualsiasi di volte e aggiungere r dà ancora solo casse intere, quindi ogni divisore comune di b e r divide anche qb + r.',
    lem:'qb è un multiplo di d perché lo è b, e aggiungere il multiplo r lo lascia multiplo di d.',
    mix:'Alcuni pezzi si aprono in casse da d e gli altri seguono dalle regole note: entrambi i pezzi sono multipli di d, quindi lo è anche qb + r.'}},
- {id:'c14',ch:'Chapter 4 · Diophantine Delta',title:'Il lemma di Euclide',stmt:'Se MCD(a, b) = 1 e a divide bc, allora a divide c.',g:'a',goal:'multg',lhs:'c',given:'MCD(a, b) = 1 e a | bc',bezout:true,
+ {id:'c14',ch:'Capitolo 4 · Il Delta Diofanteo',title:'Il lemma di Euclide',stmt:'Se MCD(a, b) = 1 e a divide bc, allora a divide c.',g:'a',goal:'multg',lhs:'c',given:'MCD(a, b) = 1 e a | bc',bezout:true,
   start:{mode:'sum',terms:[{t:'int',n:'c'}]},routes:['def','lem','mix'],zero:'c = 0',ex:'5 | 3·10, e 5 | 10',
   hint:'Comincia con Bézout: siccome MCD(a, b) = 1, puoi scrivere 1 = ax + by. La strada con risultati precedenti richiede le regole di Le casse si sommano e Le casse si moltiplicano.',
   mulHook:(u,v)=>u.n==='c'&&v.n==='ax'?{t:'mul',n:'acx',parts:[{t:'self',n:'a'},{t:'int',n:'cx'}]}:u.n==='c'&&v.n==='by'?{t:'mul',n:'bcy',parts:[{t:'mult',of:'a',n:'bc'},{t:'int',n:'y'}]}:null,
   dist:{def:'Siccome a e b non hanno fattori in comune, Bézout scrive 1 come un mix di a e b. Moltiplica c per quell\'1: una parte è a per qualcosa, e l\'altra contiene bc, che a divide. Entrambe le parti sono casse intere da a, quindi lo è anche c.',
    lem:'Scrivi c come c per un mix di Bézout di a e b. Entrambi i prodotti sono multipli di a: uno contiene a, l\'altro contiene bc. Multipli di a sommati danno un multiplo di a.',
    mix:'Scrivi c come c per un mix di Bézout di a e b, poi mostra che ogni parte è fatta di casse da a, aprendola o con le regole note.'}},
- {id:'c18',ch:'Chapter 6 · Clockwork Harbor',title:'Gli orologi sommano',stmt:'Se m divide a − b e m divide c − d, allora m divide (a + c) − (b + d). Nella lingua degli orologi: a ≡ b e c ≡ d danno a + c ≡ b + d (mod m).',g:'m',goal:'multg',lhs:'(a + c) − (b + d)',given:'a ≡ b e c ≡ d (mod m), quindi m | a − b e m | c − d; raggruppa: (a + c) − (b + d) = (a − b) + (c − d)',
+ {id:'c18',ch:'Capitolo 6 · Il Porto dell\'Orologio',title:'Gli orologi sommano',stmt:'Se m divide a − b e m divide c − d, allora m divide (a + c) − (b + d). Nella lingua degli orologi: a ≡ b e c ≡ d danno a + c ≡ b + d (mod m).',g:'m',goal:'multg',lhs:'(a + c) − (b + d)',given:'a ≡ b e c ≡ d (mod m), quindi m | a − b e m | c − d; raggruppa: (a + c) − (b + d) = (a − b) + (c − d)',
   start:{mode:'sum',terms:[{t:'mult',of:'m',n:'a − b'},{t:'mult',of:'m',n:'c − d'}]},routes:['def','lem'],zero:'a = b',ex:'12 ≡ 2 e 9 ≡ 4 (mod 5), e 21 ≡ 6',
   hint:'Le ampolle mostrano già la differenza raggruppata (a − b) + (c − d). La strada con risultati precedenti richiede la regola di Le casse si sommano (Capitolo 1).',
   dist:{def:'Ogni differenza è fatta di casse intere da m. Metti insieme le due differenze e hai ancora solo casse intere, quindi le due somme cadono sulla stessa tacca dell\'orologio.',
    lem:'Entrambe le differenze sono multipli di m, e multipli di m sommati danno un multiplo di m. Quella differenza è esattamente la differenza delle due somme.'}},
- {id:'c19',ch:'Chapter 6 · Clockwork Harbor',title:'Gli orologi moltiplicano',stmt:'Se m divide a − b e m divide c − d, allora m divide ac − bd. Nella lingua degli orologi: a ≡ b e c ≡ d danno ac ≡ bd (mod m).',g:'m',goal:'multg',lhs:'ac − bd',given:'a ≡ b e c ≡ d (mod m), quindi m | a − b e m | c − d; aggiungi e togli ad: ac − bd = a(c − d) + d(a − b)',
+ {id:'c19',ch:'Capitolo 6 · Il Porto dell\'Orologio',title:'Gli orologi moltiplicano',stmt:'Se m divide a − b e m divide c − d, allora m divide ac − bd. Nella lingua degli orologi: a ≡ b e c ≡ d danno ac ≡ bd (mod m).',g:'m',goal:'multg',lhs:'ac − bd',given:'a ≡ b e c ≡ d (mod m), quindi m | a − b e m | c − d; aggiungi e togli ad: ac − bd = a(c − d) + d(a − b)',
   start:{mode:'sum',terms:[{t:'mul',n:'a(c − d)',parts:[{t:'int',n:'a'},{t:'mult',of:'m',n:'c − d'}]},{t:'mul',n:'d(a − b)',parts:[{t:'int',n:'d'},{t:'mult',of:'m',n:'a − b'}]}]},routes:['def','lem','mix'],zero:'c = d',ex:'7 ≡ 2 e 9 ≡ 4 (mod 5), e 63 ≡ 8',
   hint:'Questo è il Teorema 6.2 per i prodotti. Il trucco ac − bd = a(c − d) + d(a − b) è già sul banco. La strada con risultati precedenti richiede le regole di Le casse si sommano e Le casse si moltiplicano.',
   dist:{def:'Aggiungere e togliere ad divide la differenza in due prodotti, e ognuno contiene una differenza fatta di casse intere da m. Casse intere, prese un numero qualsiasi di volte e sommate, sono ancora casse intere.',
    lem:'Ogni prodotto contiene un multiplo di m, quindi è un multiplo di m, e due multipli di m sommati danno un multiplo di m. Quindi ac e bd cadono sulla stessa tacca.',
    mix:'Dividi ac − bd in a(c − d) + d(a − b), poi mostra che ogni parte è fatta di casse da m, aprendola o con le regole note.' }},
- {id:'c20',ch:'Chapter 7 · The Calendar Isles',title:'Due orologi d\'accordo',stmt:'Se MCD(m, n) = 1, m divide x − y e n divide x − y, allora mn divide x − y. Nella lingua degli orologi: se due giorni sembrano uguali su entrambi i quadranti, sembrano uguali sull\'orologio da mn.',g:'mn',goal:'multg',lhs:'x − y',given:'MCD(m, n) = 1, quindi mu + nv = 1 (Bézout); m | x − y e n | x − y. Moltiplica x − y per 1 = mu + nv: x − y = (x − y)mu + (x − y)nv, dove (x − y)m è m per un multiplo di n e (x − y)n è n per un multiplo di m',
+ {id:'c20',ch:'Capitolo 7 · Le Isole del Calendario',title:'Due orologi d\'accordo',stmt:'Se MCD(m, n) = 1, m divide x − y e n divide x − y, allora mn divide x − y. Nella lingua degli orologi: se due giorni sembrano uguali su entrambi i quadranti, sembrano uguali sull\'orologio da mn.',g:'mn',goal:'multg',lhs:'x − y',given:'MCD(m, n) = 1, quindi mu + nv = 1 (Bézout); m | x − y e n | x − y. Moltiplica x − y per 1 = mu + nv: x − y = (x − y)mu + (x − y)nv, dove (x − y)m è m per un multiplo di n e (x − y)n è n per un multiplo di m',
   start:{mode:'sum',terms:[{t:'mul',n:'(x − y)mu',parts:[{t:'mult',of:'mn',n:'(x − y)m'},{t:'int',n:'u'}]},{t:'mul',n:'(x − y)nv',parts:[{t:'mult',of:'mn',n:'(x − y)n'},{t:'int',n:'v'}]}]},routes:['def','lem','mix'],zero:'x = y',ex:'MCD(4, 9) = 1, 4 | 72 e 9 | 72, e 36 | 72',
   hint:'Questo è il Lemma 7.1. Bézout ha già diviso x − y sul banco. Siccome n | x − y, il numero (x − y)m è m per un multiplo di n, quindi un multiplo di mn; lo stesso vale per (x − y)n. La strada con risultati precedenti richiede le regole di Le casse si sommano e Le casse si moltiplicano.',
   dist:{def:'Bézout scrive 1 come mu + nv. Moltiplica x − y per quello: una parte contiene m per un multiplo di n, l\'altra n per un multiplo di m. Sono entrambe casse intere da mn, quindi lo è anche x − y.',
    lem:'Ogni parte è un multiplo di mn per un intero, quindi un multiplo di mn, e due multipli di mn sommati danno un multiplo di mn.',
    mix:'Dividi x − y con Bézout in (x − y)mu + (x − y)nv, poi mostra che ogni parte è fatta di casse da mn, aprendola o con le regole note.'}},
- {id:'c21',ch:'Chapter 8 · Fermat’s Lighthouse',title:'Una lampada a casa resta a casa',stmt:'Se m divide a − 1, allora m divide aᵏ − 1 per ogni k ≥ 1. Nella lingua degli orologi: a ≡ 1 dà aᵏ ≡ 1 (mod m).',g:'m',goal:'multg',lhs:'aᵏ − 1',given:'m | a − 1; fattorizza: aᵏ − 1 = (a − 1)(aᵏ⁻¹ + ⋯ + a + 1)',
+ {id:'c21',ch:'Capitolo 8 · Il Faro di Fermat',title:'Una lampada a casa resta a casa',stmt:'Se m divide a − 1, allora m divide aᵏ − 1 per ogni k ≥ 1. Nella lingua degli orologi: a ≡ 1 dà aᵏ ≡ 1 (mod m).',g:'m',goal:'multg',lhs:'aᵏ − 1',given:'m | a − 1; fattorizza: aᵏ − 1 = (a − 1)(aᵏ⁻¹ + ⋯ + a + 1)',
   start:{mode:'prod',factors:[[{t:'mult',of:'m',n:'a − 1'}],[{t:'int',n:'aᵏ⁻¹ + ⋯ + a + 1'}]]},routes:['def'],zero:'a = 1',ex:'7 | 8 − 1, e 7 | 8³ − 1 = 511 = 7 · 73',
   hint:'Questo è il passo dietro il Teorema 8.2: (aᵈ)^q ≡ 1. La fattorizzazione è già sul banco; è Le casse si moltiplicano travestita.',
   dist:{def:'aᵏ − 1 è (a − 1) preso (aᵏ⁻¹ + ⋯ + 1) volte, e a − 1 è fatto di casse intere da m. Casse intere prese un numero qualsiasi di volte sono ancora casse intere.'}}];
@@ -282,13 +282,13 @@ const LEMMAS=[
  {id:'L7',txt:'multiplo di d + multiplo di d = multiplo di d',from:'c9',pat:['mg','mg'],out:'mg',fam:'div'},
  {id:'L8',txt:'multiplo di d × intero = multiplo di d',from:'c10',pat:'mulMult',out:'mg',fam:'div'}];
 const famOf=c=>typeof c.g==='string'?'div':'parity';
-const GN=()=>C.g===2?'pairs':C.g===3?'trios':`casse da ${C.g}`;
-const GN1=()=>C.g===2?'pair':C.g===3?'trio':`cassa da ${C.g}`;
+const GN=()=>C.g===2?'coppie':C.g===3?'terne':`casse da ${C.g}`;
+const GN1=()=>C.g===2?'coppia':C.g===3?'terna':`cassa da ${C.g}`;
 const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
 const goalWord=()=>({even:'even',odd:'odd',r1:'1 in più di un multiplo di 3',mult3:'un multiplo di 3',multg:`un multiplo di ${C.g}`})[C.goal];
 const mk=(k,n)=>k==='mg'?{t:'mult',of:C.g,n}:{t:k,n};
 const desc=o=>o.t==='mult'?`un multiplo di ${o.of}`:o.t;
-function multDef(x){return {ok:`${x.of}·(un intero)`,bad:[[`(un intero) ÷ ${x.of}`,`Così ${x.n} sarebbe una frazione di ${x.of}, non un suo multiplo.`],[`${x.of} ÷ (un intero)`,`Questo dice che ${x.n} divides ${x.of}: è al contrario.`]],res:l=>[{t:'grp',w:l}],form:l=>`${x.of}${l}`,word:`un multiplo di ${x.of} (${x.of} | ${x.n})`}}
+function multDef(x){return {ok:`${x.of}·(un intero)`,bad:[[`(un intero) ÷ ${x.of}`,`Così ${x.n} sarebbe una frazione di ${x.of}, non un suo multiplo.`],[`${x.of} ÷ (un intero)`,`Questo dice che ${x.n} divide ${x.of}: è al contrario.`]],res:l=>[{t:'grp',w:l}],form:l=>`${x.of}${l}`,word:`un multiplo di ${x.of} (${x.of} | ${x.n})`}}
 const DEF={
  odd:{ok:'2·(un intero) + 1',bad:[['2·(un intero)','Questa è la definizione di pari.'],['(un intero) + 1','Ogni intero è (un intero) + 1. Questo non dice niente sulla parità.']],res:l=>[{t:'grp',w:l},{t:'one',v:1}],form:l=>`2${l} + 1`,word:'odd'},
  even:{ok:'2·(un intero)',bad:[['2·(un intero) + 1','Questa è la definizione di dispari.'],['(un intero) + 2','Ogni intero è (un intero) + 2. Questo non dice niente sulla parità.']],res:l=>[{t:'grp',w:l}],form:l=>`2${l}`,word:'even'},
@@ -307,7 +307,7 @@ function setAsk(h){$('#ask').innerHTML=h}
 function proven(id){return P.proven.includes(id)}
 
 const REFS={c2:'Teorema 0.1',c3:'Teorema 0.1',c4:'Teorema 0.1',c5:'Teorema 0.1',c6:'Teorema 0.1',c15:'Teorema 0.1',c11:'Teorema 0.4',c12:'Teorema 0.5',c13:'Lemma 3.1, una metà',c14:'Lemma 4.1',c18:'Teorema 6.2',c19:'Teorema 6.2',c20:'Lemma 7.1',c21:'Teorema 8.2, primo passo'};
-const CHN=['Chapter 0 · Parity and trios','Chapter 1 · Divisibility','Chapter 2 · Ammonia Bay','Chapter 3 · Euclid’s Forge','Chapter 4 · Diophantine Delta','Chapter 5 · Prime Peaks','Chapter 6 · Clockwork Harbor','Chapter 7 · The Calendar Isles','Chapter 8 · Fermat’s Lighthouse'];
+const CHN=['Capitolo 0 · Parità e terne','Capitolo 1 · Divisibilità','Capitolo 2 · Baia dell\'Ammoniaca','Capitolo 3 · La Forgia di Euclide','Capitolo 4 · Il Delta Diofanteo','Capitolo 5 · Le Vette Prime','Capitolo 6 · Il Porto dell\'Orologio','Capitolo 7 · Le Isole del Calendario','Chapter 8 · Fermat’s Lighthouse'];
 CLAIMS.forEach(c=>{c.chn=+c.ch.match(/(\d+)/)[1];c.kind='bench';c.ref=REFS[c.id]||''});
 const NB=(window.MW_NB||[]).map(r=>Object.assign(r,{kind:'nb',ch:CHN[r.chn],routes:['nb'],g:null}));
 const ALL=CLAIMS.map((c,i)=>[c.chn,0,i,c]).concat(NB.map((c,i)=>[c.chn,1,i,c])).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]).map(x=>x[3]);
@@ -316,8 +316,8 @@ let chf='all';
 function drawChf(){$('#chf').innerHTML=['all',...CHN.map((_,i)=>String(i))].map(k=>`<button type="button" data-k="${k}" aria-pressed="${chf===k}">${k==='all'?'Tutti i capitoli':'Capitolo '+k}</button>`).join('')}
 $('#chf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chf=b.dataset.k;drawChf();drawClaims()});
 function drawClaims(){let last='';const list=ALL.filter(c=>chf==='all'||String(c.chn)===chf);
-  $('#claims').innerHTML=list.map(c=>{const r=P.routes[c.id]||[];const h=c.chn!==last?`<h3 class="chh">${esc(CHN[c.chn])}</h3>`:'';last=c.chn;return h+`<button class="claimbtn" data-c="${c.id}" aria-pressed="${!!(C&&C.id===c.id)}"><span class="k">${c.kind==='nb'?'Quaderno':'Banco'}${c.ref?' · '+esc(c.ref):''}</span><span class="t">${esc(c.title)}</span><span class="s">${esc(c.stmt)}</span><span class="st">${proven(c.id)?(c.kind==='nb'?'Dimostrata ✓':`Dimostrata ✓ · strade ${r.length} of ${c.routes.length}`):'Non ancora ottenuta'}</span></button>`}).join('');
-  const n=ALL.filter(c=>proven(c.id)).length;$('#tally').textContent=`Ottenute finora: ${n} of ${ALL.length} recipes.`}
+  $('#claims').innerHTML=list.map(c=>{const r=P.routes[c.id]||[];const h=c.chn!==last?`<h3 class="chh">${esc(CHN[c.chn])}</h3>`:'';last=c.chn;return h+`<button class="claimbtn" data-c="${c.id}" aria-pressed="${!!(C&&C.id===c.id)}"><span class="k">${c.kind==='nb'?'Quaderno':'Banco'}${c.ref?' · '+esc(c.ref):''}</span><span class="t">${esc(c.title)}</span><span class="s">${esc(c.stmt)}</span><span class="st">${proven(c.id)?(c.kind==='nb'?'Dimostrata ✓':`Dimostrata ✓ · strade ${r.length} su ${c.routes.length}`):'Non ancora ottenuta'}</span></button>`}).join('');
+  const n=ALL.filter(c=>proven(c.id)).length;$('#tally').textContent=`Ottenute finora: ${n} su ${ALL.length} ricette.`}
 $('#claims').addEventListener('click',e=>{const b=e.target.closest('.claimbtn');if(!b)return;openRecipe(b.dataset.c);$('#bench').scrollIntoView({behavior:'smooth',block:'start'})});
 function openRecipe(id){if(NB.some(r=>r.id===id))loadNB(id);else load(id)}
 
@@ -327,14 +327,14 @@ function load(id){$('#flask').hidden=false;$('#nb').hidden=true;C=CLAIMS.find(c=
   $('#rep').innerHTML='';setAsk('');say('Seleziona un\'ampolla per cominciare.');draw();drawClaims()}
 
 function termHTML(x){
-  if(x.t==='one')return `<div class="dots">${'<span class="d one"></span>'.repeat(x.v)}</div><span class="tl">${x.v} loose</span>`;
+  if(x.t==='one')return `<div class="dots">${'<span class="d one"></span>'.repeat(x.v)}</div><span class="tl">${x.v} in più</span>`;
   if(x.t==='grp'){const num=/^\d+$/.test(x.w)?+x.w:null,shown=num===null?3:Math.min(num,3),more=num===null||num>3;
     const unit=typeof C.g==='string'?'<span class="crate"></span>':`<div class="col">${'<span class="d"></span>'.repeat(C.g)}</div>`;
     return `<div class="dots">${unit.repeat(shown)}${more?'<span class="tl">…</span>':''}</div><span class="tl">${esc(x.w)} ${esc(num===1?GN1():GN())}</span>`}
   const lab={odd:'odd',even:'even',int:'integer',r1:'1 in più',r2:'1 in meno',mul:'product',mult:`multiplo di ${x.of}`}[x.t];
   return `<span class="fl">${esc(x.n)}</span><span class="tl">${lab}</span>`}
 function draw(){
-  const btn=(x,id)=>`<button class="term" data-id="${id}" aria-pressed="${sel.includes(id)}" aria-label="${esc(alg(x))}, ${x.t==='grp'?'groups':x.t}">${termHTML(x)}</button>`;
+  const btn=(x,id)=>`<button class="term" data-id="${id}" aria-pressed="${sel.includes(id)}" aria-label="${esc(alg(x))}, ${x.t==='grp'?'gruppi':x.t}">${termHTML(x)}</button>`;
   if(S.mode==='sum')$('#expr').innerHTML=S.terms.map((x,i)=>btn(x,String(i))).join('<span class="plus" aria-hidden="true">+</span>');
   else $('#expr').innerHTML=S.factors.map((f,fi)=>`<div class="factor" aria-label="Factor ${fi+1}">${f.map((x,i)=>btn(x,fi+':'+i)).join('<span class="plus" aria-hidden="true">+</span>')}</div>`).join('<span class="par" aria-hidden="true">×</span>');
   const r=P.routes[C.id]||[];$('#badges').innerHTML=C.routes.map(k=>`<span class="badge${r.includes(k)?' on':''}">${RN[k]}${r.includes(k)?' ✓':''}</span>`).join('');gate()}
@@ -373,7 +373,7 @@ function liveLabel(id){const ts=sel.map(get);
   case 'mUnpack':return ts.length===1?['Leggi l\'etichetta di ',ts[0].n]:null;
   case 'mSplit':return ts.length===1?['Stacca un atomo da ',ts[0].n]:null;
   case 'mBond':return ts.length===2?['Lega ',`${ts[0].v} + ${ts[1].v}`,' atomi liberi']:null;
-  case 'mPour':return ts.length===2?['Versa ',`${ts[0].w} and ${ts[1].w}`,` ${GN()} together`]:null;
+  case 'mPour':return ts.length===2?['Versa ',`${ts[0].w} e ${ts[1].w}`,` ${GN()} insieme`]:null;
   case 'mExpand':return S.mode==='prod'?['Sviluppa ',S.factors.map(f=>f.length>1?`(${f.map(alg).join(' + ')})`:wrapd(alg(f[0]))).join(' × ')]:null;
   }return null}
 function gate(){if(!C)return;GATED.forEach(id=>{const b=document.getElementById(id),w=why(id);b.classList.toggle('off',!!w);
@@ -395,18 +395,18 @@ $('#mUnpack').onclick=()=>{if(!need(1,'Seleziona un\'ampolla di cui vuoi leggere
   let T=x,rest=null;
   if(x.t==='mul'){const ps=x.parts||[],sp=ps.find(p=>p.t==='self'),mp=ps.find(p=>(p.t==='mult'&&p.of===C.g)||(C.g===2&&p.t==='even'));
     if(sp){const r=ps.filter(p=>p!==sp).map(p=>p.n).reduce((u,v)=>pn(u,v));snap();usedDef=true;replace([id],[{t:'grp',w:r}]);
-      log(`${x.n} = ${C.g}·${wrapd(r)}: ${C.g} per un intero`);say(`${x.n} has ${C.g} come fattore, quindi è ${wrapd(r)} ${GN()}.`);draw();return}
+      log(`${x.n} = ${C.g}·${wrapd(r)}: ${C.g} per un intero`);say(`${x.n} ha ${C.g} come fattore, quindi è ${wrapd(r)} ${GN()}.`);draw();return}
     if(!mp){say('Nessuna etichetta in questo prodotto dice qualcosa su '+C.g+'. Prova una regola del laboratorio.','bad');return}
     T=mp;rest=ps.filter(p=>p!==mp).map(p=>p.n).reduce((u,v)=>pn(u,v))}
   const D=T.t==='mult'?multDef(T):DEF[T.t];if(!D){say('Quell\'ampolla è già aperta.','bad');return}
   const opts=shuffle([[D.ok,''],...D.bad]);
-  setAsk(`<span class="q">Che cosa vuol dire l'etichetta "${esc(T.n)} is ${esc(D.word)}"? ${esc(T.n)} = …</span>`+opts.map(([t,m],i)=>`<button data-i="${i}">${esc(t)}</button>`).join(''));
+  setAsk(`<span class="q">Che cosa vuol dire l'etichetta "${esc(T.n)} è ${esc(D.word)}"? ${esc(T.n)} = …</span>`+opts.map(([t,m],i)=>`<button data-i="${i}">${esc(t)}</button>`).join(''));
   say('Scegli la definizione che stai usando.');
   $('#ask').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const [t,m]=opts[+b.dataset.i];if(m){say(m,'bad');return}
     setAsk(`<span class="q">Dai un nome all'intero:</span>`+['k','m','j','p'].map(l=>`<button data-l="${l}">${esc(T.n)} = ${esc(D.form(l))}</button>`).join(''));
     say(T.t==='mult'&&T.of!==C.g?`Scegli una lettera per il numero di casse da ${T.of}.`:`Scegli una lettera per il numero di ${GN()}.`);
     $('#ask').onclick=ev2=>{const b2=ev2.target.closest('button');if(!b2)return;const l=b2.dataset.l;snap();letters.push(l);usedDef=true;
-      const base=`${T.n} is ${D.word}, quindi ${T.n} = ${D.form(l)} per un certo intero ${l} (definition)`;
+      const base=`${T.n} è ${D.word}, quindi ${T.n} = ${D.form(l)} per un certo intero ${l} (definition)`;
       if(rest!==null){const w=pn(l,rest);replace([id],[{t:'grp',w}]);log(`${base}; quindi ${x.n} = ${C.g}${wrapd(w)}`);say(`${x.n} = ${C.g}${wrapd(w)}: solo ${GN()}.`)}
       else if(T.t==='mult'&&T.of!==C.g){S={mode:'prod',factors:[[JSON.parse(JSON.stringify(C.inner))],[{t:'int',n:l}]]};sel=[];log(base);say(`${T.n} = ${D.form(l)}: ${l} casse da ${T.of}. Ora guarda dentro ${T.of}.`)}
       else{replace([id],D.res(l));log(base);say(`${T.n} = ${D.form(l)}. I puntini stanno per un numero qualsiasi di ${GN()}, anche nessuna.`)}
@@ -422,7 +422,7 @@ $('#mBond').onclick=()=>{if(!need(2,'Seleziona due ampolle di atomi liberi.'))re
   const[p,q]=sel.map(get),s=p.v+q.v,g=C.g;let out,eq;
   if(s<g){out=[{t:'one',v:s}];eq=`${p.v} + ${q.v} = ${s}`}else if(s===g){out=[{t:'grp',w:'1'}];eq=`${p.v} + ${q.v} = ${g}·1`}else{out=[{t:'grp',w:'1'},{t:'one',v:s-g}];eq=`${p.v} + ${q.v} = ${g}·1 + ${s-g}`}
   snap();usedDef=true;replace(sel,out);log(`Riordina la somma e lega gli atomi liberi: ${eq}`);
-  say(s>=g?`Gli atomi liberi si legano in un'altra ${g===2?'pair':'trio'}.`:'Gli atomi liberi stanno nella stessa ampolla, ma non sono ancora una terna completa.');draw()};
+  say(s>=g?`Gli atomi liberi si legano in un'altra ${g===2?'coppia':'terna'}.`:'Gli atomi liberi stanno nella stessa ampolla, ma non sono ancora una terna completa.');draw()};
 $('#mPour').onclick=()=>{if(!need(2,'Seleziona due ampolle di '+GN()+'.'))return;
   if(S.mode==='prod'){say('Prima sviluppa il prodotto.','bad');return}
   if(!sel.every(s=>get(s).t==='grp')){say('Versa insieme vuole due ampolle di '+GN()+'. Un\'ampolla con l\'etichetta si può aprire prima con Leggi un\'etichetta.','bad');return}
@@ -461,7 +461,7 @@ function atGoal(){if(S.mode!=='sum')return null;const T=S.terms,g=C.g;
   if(C.goal==='multg'&&T.length===1&&T[0].t==='mult'&&T[0].of===g)return 'card';
   return null}
 function goalHint(k){if(k==='card')return `Kevin: "Non serve nessuna regola: quell'ampolla ha già l'etichetta ${goalWord()}. Prova Consegna per l'ispezione."`;
-  const what={even:'solo coppie, senza niente che avanza, è esattamente ciò che vuol dire pari',odd:'coppie più un atomo libero è esattamente ciò che vuol dire dispari',r1:'terne più un atomo libero è esattamente ciò che vuol dire "lascia 1 in terne"',mult3:'solo terne, senza niente che avanza, è esattamente ciò che vuol dire multiplo di 3',multg:`solo casse da ${C.g} è esattamente ciò che vuol dire multiplo di ${C.g} means`}[C.goal];
+  const what={even:'solo coppie, senza niente che avanza, è esattamente ciò che vuol dire pari',odd:'coppie più un atomo libero è esattamente ciò che vuol dire dispari',r1:'terne più un atomo libero è esattamente ciò che vuol dire "lascia 1 in terne"',mult3:'solo terne, senza niente che avanza, è esattamente ciò che vuol dire multiplo di 3',multg:`solo casse da ${C.g} è esattamente ciò che vuol dire multiplo di ${C.g} per definizione`}[C.goal];
   return `Kevin: "Non serve nessuna regola: ${what}. Prova Consegna per l'ispezione."`}
 $('#mRule').onclick=()=>{
   if(C.g===3){say('Il laboratorio non ha ancora regole per le terne. Usa le definizioni.','bad');return}
@@ -491,7 +491,7 @@ $('#mRule').onclick=()=>{
       out=mk(L.out,target.n);snap();usedLem=true;
       if(S.mode==='prod')S={mode:'sum',terms:[out]};else replace(ids,[out]);sel=[];
     }
-    setAsk('');log(`${out.n} is ${desc(out)} (regola del laboratorio: ${L.txt})`);say('Regola applicata.');draw()}};
+    setAsk('');log(`${out.n} è ${desc(out)} (regola del laboratorio: ${L.txt})`);say('Regola applicata.');draw()}};
 const route=()=>usedLem&&usedDef?'mix':usedLem?'lem':'def';
 $('#mClaim').onclick=()=>{
   if(S.mode==='prod'){say('Prima dell\'ispezione, sviluppa il prodotto o usa una regola su di esso.','bad');return}
@@ -504,14 +504,14 @@ $('#mClaim').onclick=()=>{
   if((C.goal==='mult3'||C.goal==='multg')&&T.length===1&&T[0].t==='grp'){shape='grp';w=T[0].w}
   if(C.goal==='multg'&&T.length===1&&T[0].t==='mult'&&T[0].of===C.g)shape='card';
   if(!shape){const want={even:'un\'ampolla di coppie, o un\'ampolla con l\'etichetta pari',odd:'un\'ampolla di coppie più un atomo libero, o un\'ampolla con l\'etichetta dispari',mult3:'un\'ampolla di terne',r1:'un\'ampolla di terne più un atomo libero',multg:`un'ampolla di casse da ${C.g}, o un'ampolla con l'etichetta multiplo di ${C.g}`}[C.goal];say(`Kevin: "Non è pronta. Devo vedere ${want}."`,'bad');return}
-  if(shape==='card'){const last=T[0];inspect({s:`${C.lhs} is ${goalWord()}`,r:`${C.lhs} = ${last.n}, che il passo precedente ha mostrato essere ${goalWord()}`});return}
+  if(shape==='card'){const last=T[0];inspect({s:`${C.lhs} è ${goalWord()}`,r:`${C.lhs} = ${last.n}, che il passo precedente ha mostrato essere ${goalWord()}`});return}
   const parts=w.split(' + '),drop=parts.length>1?parts.slice(0,-1).join(' + '):(w==='1'?'0':w+' + 1');
   const opts=shuffle([[w,1],[drop,0],[`${g}(${w})`,0]]);const tail=shape==='grp1'?' + 1':'';
   setAsk(`<span class="q">Completa l'affermazione: ${esc(C.lhs)} = ${g} × ___${tail}</span>`+opts.map(([t,c],i)=>`<button data-i="${i}">${esc(t)}</button>`).join(''));
   say('Di\' esattamente che cosa moltiplica il '+g+'.');
   $('#ask').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;if(!opts[+b.dataset.i][1]){say('Conta di nuovo: ogni gruppo, compreso ogni gruppo nuovo.','bad');return}
     const word=goalWord(),def={even:'definizione di pari',odd:'definizione di dispari',r1:'definizione di lasciare 1 in terne',mult3:'definizione di multiplo',multg:'definizione di divide'}[C.goal];
-    inspect({s:`${C.lhs} is ${word}`,r:`${C.lhs} = ${g}(${w})${tail}, e ${w} è un intero, perché somme e prodotti di interi sono interi (${def})`})}};
+    inspect({s:`${C.lhs} è ${word}`,r:`${C.lhs} = ${g}(${w})${tail}, e ${w} è un intero, perché somme e prodotti di interi sono interi (${def})`})}};
 function inspect(last){
   setAsk(`<span class="q">Kevin: "Le tue ampolle mostrano sempre tre ${GN()}. La tua dimostrazione funziona ancora quando un numero non ne ha nessuna, come ${esc(C.zero)}?"</span><button data-y="1">Sì: la lettera può essere 0, quindi anche zero ${GN()} è un caso coperto</button><button data-y="0">No: la dimostrazione ne vuole almeno una</button>`);
   say('Ultima domanda di sicurezza.','good');
@@ -575,7 +575,7 @@ function loadNB(id){C=NB.find(r=>r.id===id);$('#flask').hidden=true;$('#nb').hid
   nbSay('Quale riga viene dopo?');nbDraw();drawClaims()}
 function nbDraw(){
   $('#nb-rows').innerHTML=NBS.rows.map((x,i)=>`<tr><td class="n">${i+1}</td><td class="s">${esc(x.s)}</td><td>${esc(x.r)}</td></tr>`).join('')+(NBS.i<C.steps.length?`<tr class="next"><td class="n">${NBS.rows.length+1}</td><td class="s">${NBS.phase==='r'?esc(C.steps[NBS.i][0]):'?'}</td><td>?</td></tr>`:'');
-  $('#nb-prog').textContent=NBS.i<C.steps.length?`Riga ${NBS.i+1} of ${C.steps.length}`:'Tutte le righe sono scritte.';
+  $('#nb-prog').textContent=NBS.i<C.steps.length?`Riga ${NBS.i+1} su ${C.steps.length}`:'Tutte le righe sono scritte.';
   if(NBS.i>=C.steps.length){nbKevin();return}
   const st=C.steps[NBS.i];
   if(NBS.phase==='s'){const opts=shuffle([[st[0],''],...st[2]]);
@@ -625,7 +625,7 @@ const CASES=[
  {t:'La leggenda del mercato',claim:'Se a divide bc, allora a divide b oppure a divide c.',lines:['2 divide 3 × 4, e 2 divide 4.','3 divide 2 × 9, e 3 divide 9.','5 divide 5 × 7, e 5 divide 5.','Funziona ogni volta, quindi è vero. ∎'],bad:[3],type:'B',opts:['B','A','E','D'],why:'Gli esempi possono solo sostenere un\'affermazione, e qui l\'affermazione è falsa: 6 divide 4 × 9 = 36, ma 6 non divide né 4 né 9. È vera quando a è primo (Capitolo 5).'}];
 const KEY='mw-casebook';let done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 let C=null,line=null;
-const score=()=>{$('#cb-score').textContent=`Casi chiusi: ${Object.keys(done).length} of ${CASES.length}.`};
+const score=()=>{$('#cb-score').textContent=`Casi chiusi: ${Object.keys(done).length} su ${CASES.length}.`};
 $('#cb-cases').innerHTML=CASES.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${esc(c.t)}${done[i]?' ✓':''}</button>`).join('');
 $('#cb-cases').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;open(+b.dataset.i)});
 function open(i){C=i;line=null;const c=CASES[i];document.querySelectorAll('#cb-cases button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));

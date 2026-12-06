@@ -72,7 +72,7 @@
       desc: { en: 'Mostradores de 4 e 5. O de 4 mostra 1, o de 5 mostra 3.', es: 'Diales de 4 y 5. El de 4 marca 1 y el de 5 marca 3.' },
       why: {
         en: [`mdc(4, 5) = 1: um dia a cada 20.`,
-             `Bézout: 4·(−1) + 5·1 = 1. The piece 5 is ≡ 1 (mod 4) and ≡ 0 (mod 5); the piece −4 is ≡ 0 (mod 4) and ≡ 1 (mod 5).`,
+             `Bézout: 4·(−1) + 5·1 = 1. A peça 5 é ≡ 1 (mod 4) e ≡ 0 (mod 5); a peça −4 é ≡ 0 (mod 4) e ≡ 1 (mod 5).`,
              `${v('x')} = 1·5 + 3·(−4) = −7 ≡ 13 (mod 20). Confira: 13 = 4·3 + 1 = 5·2 + 3. Os dias são 13, 33, 53.`],
         es: [`mcd(4, 5) = 1: un día de cada 20.`,
              `Bézout: 4·(−1) + 5·1 = 1. La pieza 5 es ≡ 1 (mód 4) y ≡ 0 (mód 5); la pieza −4 es ≡ 0 (mód 4) y ≡ 1 (mód 5).`,

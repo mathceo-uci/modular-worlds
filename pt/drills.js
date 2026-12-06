@@ -11,7 +11,7 @@ const fstr=f=>f.map(([p,e])=>e>1?p+sup(e):String(p)).join(' · ');
 const divs=n=>{const d=[];for(let k=1;k<=n;k++)if(n%k===0)d.push(k);return d};
 const SYN={'sí':'yes',si:'yes','sì':'yes',sim:'yes','não':'no',nao:'no',par:'even',pari:'even',impar:'odd','ímpar':'odd',dispari:'odd',nunca:'never',mai:'never',jamás:'never'}; // i18n:skip (answers typed in any edition)
 const norm=s=>{const t=String(s).trim().toLowerCase().replace(/[−–]/g,'-');return SYN[t]||t;};
-const PW=n=>(n%2?'Odd':'Even').toLowerCase();
+const PW=n=>(n%2?'Ímpar':'Par').toLowerCase();
 const N=s=>{const t=norm(s).replace(/,/g,'');return t===''?NaN:Number(t)};
 const par=n=>n%2?'odd':'even';
 const euclidSteps=(a,b)=>{const L=[];while(b){L.push(`${a} = ${Math.floor(a/b)} · ${b} + ${a%b}`);[a,b]=[b,a%b]}return [a,L]};
@@ -19,12 +19,12 @@ const euclidSteps=(a,b)=>{const L=[];while(b){L.push(`${a} = ${Math.floor(a/b)} 
 const SK=[
 {ch:'ch0',t:'Par ou ímpar?',gen(){const a=R(11,999),b=R(11,999),c=R(11,999);const v=a*b+c;
   return {q:`Diga se ${a} · ${b} + ${c} é par ou ímpar, sem multiplicar. Digite even (par) ou odd (ímpar).`,f:[['even (par) ou odd (ímpar)','',1]],ok:x=>norm(x[0])===par(v),
-  sol:`${a} is ${PW(a)}, ${b} is ${PW(b)}, então o produto é ${PW(a*b)}.\n${PW(a*b)} + ${PW(c)} = ${PW(v)}.\n(Conferindo: ${v.toLocaleString('en-US')}.)`}}},
+  sol:`${a} é ${PW(a)}, ${b} é ${PW(b)}, então o produto é ${PW(a*b)}.\n${PW(a*b)} + ${PW(c)} = ${PW(v)}.\n(Conferindo: ${v.toLocaleString('en-US')}.)`}}},
 {ch:'ch0',t:'Conte os divisores',gen(){const n=pick([R(12,150),R(12,150),pick([16,25,36,49,64,81,100,121,144])]);const d=divs(n);
   return {q:`Quantos divisores positivos ${n} tem?`,f:[['divisors','']],ok:x=>N(x[0])===d.length,
-  sol:`Pares d · (${n}/d): ${d.filter(k=>k*k<=n).map(k=>k*k===n?`${k} · ${k}`:`${k} · ${n/k}`).join(', ')}\n${d.length} divisors${d.length%2?`, odd: ${n} é um quadrado`:''}.`}}},
+  sol:`Pares d · (${n}/d): ${d.filter(k=>k*k<=n).map(k=>k*k===n?`${k} · ${k}`:`${k} · ${n/k}`).join(', ')}\n${d.length} divisores${d.length%2?`, odd: ${n} é um quadrado`:''}.`}}},
 {ch:'ch1',t:'O algoritmo da divisão',gen(){const b=R(3,12),a=R(-150,150);const q=Math.floor(a/b),r=a-q*b;
-  return {q:`Divida ${a} by ${b}: encontre q e r com ${a} = q · ${b} + r e 0 ≤ r < ${b}.`,f:[['q',''],['r','']],ok:x=>N(x[0])===q&&N(x[1])===r,
+  return {q:`Divida ${a} por ${b}: encontre q e r com ${a} = q · ${b} + r e 0 ≤ r < ${b}.`,f:[['q',''],['r','']],ok:x=>N(x[0])===q&&N(x[1])===r,
   sol:`${a} = ${q<0?'('+q+')':q} · ${b} + ${r}${a<0?'\n(Para um número negativo, desça até o múltiplo anterior de '+b+' para que r não fique negativo.)':''}`}}},
 {ch:'ch1',t:'É um peso de água?',gen(){const n=R(9,400);const yes=n%4===1;
   return {q:`Diga se ${n} é um peso de água em Mojadito (no Livro: 9, 13, 17, …). Digite yes (sim) ou no (não).`,f:[['yes (sim) ou no (não)','',1]],ok:x=>norm(x[0])===(yes?'yes':'no'),
@@ -45,7 +45,7 @@ const SK=[
   return {q:`Quantas soluções a equação ${a}x + ${b}y = ${c} tem com x, y ≥ 0?`,f:[['quantas','']],ok:v=>N(v[0])===sols.length,
   sol:sols.length?`As soluções: ${sols.map(([x,y])=>`(${x}, ${y})`).join(', ')}.\nSoluções consecutivas diferem por (${b}, −${a}) (Teorema 4.2).`:'Nenhuma.'}}},
 {ch:'ch4',t:'O maior pedágio impossível de pagar',gen(){let a=R(3,12),b=R(3,15);while(gcd(a,b)>1||a===b)b++;
-  return {q:`Com moedas de ${a} and ${b} apenas, qual é o maior pedágio que você não consegue pagar?`,f:[['maior pedágio','']],ok:v=>N(v[0])===a*b-a-b,
+  return {q:`Com moedas de ${a} e ${b} apenas, qual é o maior pedágio que você não consegue pagar?`,f:[['maior pedágio','']],ok:v=>N(v[0])===a*b-a-b,
   sol:`gcd(${a}, ${b}) = 1, então o Corolário 4.4 dá ${a} · ${b} − ${a} − ${b} = ${a*b-a-b}.\nAo todo, há (${a} − 1)(${b} − 1)/2 = ${(a-1)*(b-1)/2} pedágios impossíveis de pagar.`}}},
 {ch:'ch5',t:'Menor fator primo',gen(){const n=pick([R(100,999),R(100,999)*1,pick([7,11,13,17,19,23,29,31])*pick([11,13,17,19,23,29,31,37])]);const p=fac(n)[0][0];
   return {q:`Qual é o menor fator primo de ${n}? (Se ${n} for primo, digite ${n}.)`,f:[['prime','']],ok:v=>N(v[0])===p,

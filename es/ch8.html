@@ -408,7 +408,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <section class="band"><div class="wrap pager"><a href="ch7.html">← Capítulo 7: Las Islas del Calendario</a><a href="index.html">Contenido</a><a href="index.html#map">Capítulo 9: Mareas Secretas (próximamente) →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 8 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=8c6c796db1"></script>
+<script src="book.js?v=cc5fcc0241"></script>
 <script>
 {
 const {$,esc,gcd,mod}=MW;
@@ -424,8 +424,8 @@ function lhReset(){LH.m=int('#lm',2,40,13);LH.a=int('#la',-99,999,2);LH.x=1%LH.m
   const b=mod(LH.a,LH.m);$('#lstat').textContent=`Lámpara ${LH.x} encendida. El multiplicador ${LH.a} cae en ${b} en el reloj de ${LH.m}.\nPresiona "Un destello".`}
 function lhFlash(){const nx=mod(LH.x*LH.a,LH.m);LH.hops.push([LH.x,nx]);LH.k++;const rep=LH.seen.includes(nx);LH.x=nx;if(!rep)LH.seen.push(nx);lhDraw();return rep}
 function lhReport(rep){const g=gcd(mod(LH.a,LH.m),LH.m),n=LH.seen.length;let t=`Destello ${LH.k}: lámpara ${LH.x}. Lámparas encendidas: ${LH.seen.join(' → ')}.`;
-  if(rep){if(LH.x===1%LH.m&&g===1){const d=ord(LH.a,LH.m);t+=`\nEn casa, en la lámpara 1, tras ${d} flash${d===1?'':'es'}: ord = ${d}.\nEl reloj tiene φ(${LH.m}) = ${phi(LH.m)} unidades, y ${d} divides ${phi(LH.m)}.`+(phi(LH.m)===LH.m-1?` (${LH.m} es primo: ${d} divides ${LH.m} − 1.)`:'')+(d===phi(LH.m)?`\nSe encienden todas las unidades: ${mod(LH.a,LH.m)} es una raíz primitiva.`:'')}
-    else t+=`\nEl haz se repite sin volver a 1: ${LH.a} comparte el factor ${g} with ${LH.m}, así que no tiene inverso, y ninguna de sus potencias es 1.`}
+  if(rep){if(LH.x===1%LH.m&&g===1){const d=ord(LH.a,LH.m);t+=`\nEn casa, en la lámpara 1, tras ${d} resplandor${d===1?'':'es'}: ord = ${d}.\nEl reloj tiene φ(${LH.m}) = ${phi(LH.m)} unidades, y ${d} divide a ${phi(LH.m)}.`+(phi(LH.m)===LH.m-1?` (${LH.m} es primo: ${d} divide a ${LH.m} − 1.)`:'')+(d===phi(LH.m)?`\nSe encienden todas las unidades: ${mod(LH.a,LH.m)} es una raíz primitiva.`:'')}
+    else t+=`\nEl haz se repite sin volver a 1: ${LH.a} comparte el factor ${g} con ${LH.m}, así que no tiene inverso, y ninguna de sus potencias es 1.`}
   $('#lstat').textContent=t}
 function lhDraw(){const m=LH.m,cx=200,cy=200,R=150;const P=k=>{const a=-Math.PI/2+2*Math.PI*k/m;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]};
   let s=`<circle class="rim" cx="${cx}" cy="${cy}" r="${R+26}"/>`;const [hx,hy]=P(LH.x);
@@ -449,8 +449,8 @@ MW.cards($('#cards'),[
 $('#orun').addEventListener('click',()=>{const m=int('#om',2,200,13),ph=phi(m);const rows=[];let best=0;
   for(let a=1;a<m;a++)if(gcd(a,m)===1){const d=ord(a,m);rows.push([a,d]);best=Math.max(best,d)}
   const byD=new Map();rows.forEach(([a,d])=>{if(!byD.has(d))byD.set(d,[]);byD.get(d).push(a)});
-  const t=[...byD.keys()].sort((x,y)=>x-y).map(d=>`order ${d}${d===ph?' ★':''}: ${byD.get(d).join(', ')}`).join('\n');
-  $('#ores').textContent=`${m}: φ(${m}) = ${ph} units.\n${t}\n`+(best===ph?`★ = raíces primitivas (orden φ(${m}) = ${ph}).`:`Ninguna unidad tiene orden ${ph}: este reloj no tiene raíz primitiva. Mayor orden: ${best}.`)+`\nTodo orden divide a ${ph}.`});
+  const t=[...byD.keys()].sort((x,y)=>x-y).map(d=>`orden ${d}${d===ph?' ★':''}: ${byD.get(d).join(', ')}`).join('\n');
+  $('#ores').textContent=`${m}: φ(${m}) = ${ph} unidades.\n${t}\n`+(best===ph?`★ = raíces primitivas (orden φ(${m}) = ${ph}).`:`Ninguna unidad tiene orden ${ph}: este reloj no tiene raíz primitiva. Mayor orden: ${best}.`)+`\nTodo orden divide a ${ph}.`});
 $('#orun').click();
 
 /* ---------- what if: not prime ---------- */
@@ -459,8 +459,8 @@ const units=m=>{const u=[];for(let a=1;a<m;a++)if(gcd(a,m)===1)u.push(a);return 
 const powm=(a,k,m)=>{let r=1n,b=BigInt(a)%BigInt(m),e=BigInt(k);const M=BigInt(m);while(e>0n){if(e&1n)r=r*b%M;b=b*b%M;e>>=1n}return Number(r)};
 const passCount=(m,e)=>units(m).filter(a=>powm(a,e,m)===1%m).length;
 const W=[4,6,8,9,10,12,15,21];
-function wTable(){let h='<caption class="small" style="caption-side:top;text-align:left">Clocks that are not prime</caption><thead><tr><th scope="col">m</th><th scope="col">units φ(m)</th><th scope="col">units with a^(m−1) ≡ 1</th><th scope="col">units with a^φ(m) ≡ 1</th></tr></thead><tbody>';
-  W.forEach(m=>{const u=phi(m),p1=passCount(m,m-1),p2=passCount(m,u);h+=`<tr><td>${m}</td><td>${u}</td><td class="mark">${p1} of ${u}${p1===u?' (¡todas!)':''}</td><td class="mark">${p2} of ${u}${p2===u?' (all)':''}</td></tr>`});
+function wTable(){let h='<caption class="small" style="caption-side:top;text-align:left">Relojes que no son primos</caption><thead><tr><th scope="col">m</th><th scope="col">unidades φ(m)</th><th scope="col">unidades con a^(m−1) ≡ 1</th><th scope="col">unidades con a^φ(m) ≡ 1</th></tr></thead><tbody>';
+  W.forEach(m=>{const u=phi(m),p1=passCount(m,m-1),p2=passCount(m,u);h+=`<tr><td>${m}</td><td>${u}</td><td class="mark">${p1} de ${u}${p1===u?' (¡todas!)':''}</td><td class="mark">${p2} de ${u}${p2===u?' (all)':''}</td></tr>`});
   $('#wtab').innerHTML=h+'</tbody>'}
 $('#wlock').addEventListener('click',()=>{const v=parseInt($('#wq1').value,10);$('#wout1').hidden=false;if(!Number.isFinite(v)){$('#wout1').textContent='Primero escribe un número del 0 al 8: tu respuesta honesta.';return}
   store.data.q1=v;store.save();const real=passCount(15,14);
@@ -471,7 +471,7 @@ $('#w561').addEventListener('click',()=>{if(!W.includes(561))W.push(561);wTable(
 const RU={a:m=>m-1,b:m=>phi(m),c:m=>m,d:m=>Math.floor((m-1)/2)};
 $('#wcheck').addEventListener('click',()=>{const r=document.querySelector('input[name="wrule"]:checked');$('#wout4').hidden=false;if(!r){$('#wout4').textContent='Primero elige un exponente.';return}
   const bad=W.find(m=>passCount(m,RU[r.value](m))!==phi(m));
-  if(bad){const e=RU[r.value](bad),u=units(bad).find(a=>powm(a,e,bad)!==1);$('#wout4').textContent=`El reloj ${bad} la rompe: la unidad ${u} has ${u}^${e} ≡ ${powm(u,e,bad)}, no 1. Revisa y vuelve a probar.`}
+  if(bad){const e=RU[r.value](bad),u=units(bad).find(a=>powm(a,e,bad)!==1);$('#wout4').textContent=`El reloj ${bad} la rompe: la unidad ${u} da ${u}^${e} ≡ ${powm(u,e,bad)}, no 1. Revisa y vuelve a probar.`}
   else{$('#wout4').textContent=`Tu exponente funciona para toda unidad en los ${W.length} relojes. Agrega más relojes para intentar romperlo, y luego lee por qué nunca se rompe.`;$('#ws5').hidden=false}});
 if(store.data.q1!==undefined)$('#wq1').value=store.data.q1;
 
@@ -493,11 +493,11 @@ $('#prun').click();
 $('#frun').addEventListener('click',()=>{const rd=id=>$(id).value.replace(/[\s,]/g,'');const A=rd('#fa'),K=rd('#fk'),M=rd('#fm');
   if(![A,K,M].every(x=>/^\d{1,60}$/.test(x))||BigInt(M)<2n||BigInt(K)<1n){$('#fres').textContent='Escribe números enteros (de hasta 60 dígitos), con m ≥ 2 y k ≥ 1.';$('#flad').innerHTML='';return}
   const m=BigInt(M),k=BigInt(K);let b=BigInt(A)%m;const bits=k.toString(2).split('').reverse();let res=1n,muls=0,sq=0,used=0;
-  let h='<caption class="small" style="caption-side:top;text-align:left">Binary digits of k from the right; a^(2^i) mod m on each row</caption><thead><tr><th scope="col">i</th><th scope="col">digit</th><th scope="col">a^(2^i) mod m</th></tr></thead><tbody>';
+  let h='<caption class="small" style="caption-side:top;text-align:left">Dígitos binarios de k desde la derecha; a^(2^i) mod m en cada fila</caption><thead><tr><th scope="col">i</th><th scope="col">dígito</th><th scope="col">a^(2^i) mod m</th></tr></thead><tbody>';
   bits.forEach((d,i)=>{if(i>0){b=b*b%m;sq++}if(d==='1'){if(used>0)muls++;res=res*b%m;used++}
     if(i<40||i===bits.length-1)h+=`<tr><td>${i}</td><td>${d}</td><td class="${d==='1'?'use':''}">${b}${d==='1'?' (used)':''}</td></tr>`;else if(i===40)h+='<tr><td colspan="3">…</td></tr>'});
   $('#flad').innerHTML=h+'</tbody>';
-  $('#fres').textContent=`k = ${K} = ${k.toString(2)} en base 2\n${sq} elevaciones al cuadrado + ${muls} multiplicaciones = ${sq+muls}\n${A}^${K} ≡ ${res} (mod ${M})`+(k<1000000n?`\nPaso a paso tomaría ${(k-1n).toString()} multiplications.`:`\nPaso a paso tomaría un número de multiplicaciones de unos ${K.length} dígitos.`)});
+  $('#fres').textContent=`k = ${K} = ${k.toString(2)} en base 2\n${sq} elevaciones al cuadrado + ${muls} multiplicaciones = ${sq+muls}\n${A}^${K} ≡ ${res} (mod ${M})`+(k<1000000n?`\nPaso a paso tomaría ${(k-1n).toString()} multiplicaciones.`:`\nPaso a paso tomaría un número de multiplicaciones de unos ${K.length} dígitos.`)});
 $('#frun').click();
 
 /* ---------- arena: liar's lighthouse ---------- */
@@ -512,7 +512,7 @@ function chain(a,n){let d=n-1,s=0;while(d%2===0){d/=2;s++}const L=[powm(a,d,n)];
 $('#atest').addEventListener('click',()=>{if(S.done){$('#astat').textContent='Este barco ya se resolvió. Elige otro barco o reinícialo.';return}
   const a=parseInt($('#abase').value,10),n=S.n;if(!(a>=2&&a<=n-2)){$('#astat').textContent=`Elige una base del 2 al ${n-2}.`;return}
   aScore(0,1);const r=powm(a,n-1,n),g=gcd(a,n);let t=`${a}^${n-1} ≡ ${r} (mod ${n}).`;
-  if(g>1){S.proof=true;t+=`\n${a} comparte el factor ${g} with ${n}: hay un factor en el pizarrón.`}
+  if(g>1){S.proof=true;t+=`\n${a} comparte el factor ${g} con ${n}: hay un factor en el pizarrón.`}
   else if(r!==1){S.proof=true;t+=`\nNo es 1: ${a} es un testigo. ${n} es compuesto (Teorema 8.3).`}
   else t+=`\nLa lámpara dice 1. ¿Primo, o mentiroso?`;
   if($('#asq').checked&&g===1){const {d,s,L}=chain(a,n);t+=`\nPrueba de la raíz cuadrada: ${n-1} = 2^${s}·${d}; lista ${L.join(', ')}`;
@@ -613,9 +613,9 @@ print(power_mod(3, 10**100, 10**9 + 7))   # a googol as exponent, instantly`}];
 MW.cells($('#cells'),CELLS,{status:$('#pystat')});
 }
 </script>
-<script src="whatif.js?v=aad7bdc286"></script>
+<script src="whatif.js?v=d39e0cf1f8"></script>
 <script src="whatif-ch8.js?v=3f8f968daf"></script>
-<script src="notes.js?v=a53f3edce1"></script>
-<script src="practice.js?v=1c3c0f3088"></script>
+<script src="notes.js?v=dfdd5812a1"></script>
+<script src="practice.js?v=abb284ee81"></script>
 </body>
 </html>

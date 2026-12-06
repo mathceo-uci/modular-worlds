@@ -216,7 +216,7 @@
 </div>
 <div class="two" style="margin-top:18px">
 <div class="box tool"><h3>Para docentes</h3><p style="margin:0">Unos 20 minutos. Las tripulaciones suelen adivinar «la más larga es la más segura» (20) o un número redondo; la sorpresa es que 18 le va casi tan mal como 12. El paso 6 es para Navegantes: si los depredadores empiezan en cualquier año, todas las duraciones empatan, así que la ventaja de los primos necesita depredadores que se alineen con la camada. Di con claridad que todavía se debate por qué las cigarras reales tienen ciclos de 13 y 17 años. La guía de campo al final del capítulo tiene la doble emergencia real de 2024.</p></div>
-<div class="box tool"><h3>Sala de Juegos: Mancala de la Torre</h3><p>Siembra fichas en diagonal por un molde de panquecitos de 3 × 4 y resulta que las 12 cavidades forman un solo anillo de mancala: el Teorema 7.2 en tus manos. En un molde de 4 × 6 el tablero se parte en dos anillos que nunca se tocan (Teorema 7.3). Juega contra la computadora o con alguien más, o imprime las reglas (EN/ES) y juega con fichas.</p><p style="margin:0"><a class="btn" href="games.html#tower">Jugar Mancala de la Torre</a> <a class="btn" href="tower-mancala-print.html">Reglas para imprimir</a></p></div>
+<div class="box tool"><h3>Sala de Juegos: Mancala de la Torre</h3><p>Siembra fichas en diagonal por un molde de panquecitos de 3 × 4 y resulta que las 12 cavidades forman un solo anillo de mancala: el Teorema 7.2 en tus manos. En un molde de 4 × 6 el tablero se parte en dos anillos que nunca se tocan (Teorema 7.3). Juega contra la computadora o con alguien más, o imprime las reglas y juega con fichas.</p><p style="margin:0"><a class="btn" href="games.html#tower">Jugar Mancala de la Torre</a> <a class="btn" href="tower-mancala-print.html">Reglas para imprimir</a></p></div>
 </div>
 </div></section>
 <section class="band alt" id="round"><div class="wrap two">
@@ -401,7 +401,7 @@
 <section class="band"><div class="wrap pager"><a href="ch6.html">← Capítulo 6: El Puerto del Reloj</a><a href="index.html">Contenido</a><a href="ch8.html">Capítulo 8: El Faro de Fermat →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 7 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=8c6c796db1"></script>
+<script src="book.js?v=cc5fcc0241"></script>
 <script>
 {
 const {$,esc,gcd,lcm,egcd,mod}=MW;
@@ -414,11 +414,11 @@ function tReset(){T.m=int('#tm1',2,16,3);T.n=int('#tm2',2,16,5);T.day=0;T.seen=n
   $('#tstat').textContent=`El día 0 marca (0, 0). Hay ${T.m} · ${T.n} = ${T.m*T.n} casillas.\nPresiona "Día siguiente".`}
 function tStep(){T.day++;const k=`${T.day%T.m},${T.day%T.n}`;const back=T.day%T.m===0&&T.day%T.n===0;if(!T.seen.has(k))T.seen.set(k,T.day);tDraw();return back}
 function tReport(back){const x=T.day,a=x%T.m,b=x%T.n,f=T.seen.size,g=gcd(T.m,T.n);
-  let t=`Día ${x} marca (${a}, ${b}). Casillas llenas: ${f} of ${T.m*T.n}.`;
-  if(back){t+=`\nDe vuelta en (0, 0) el día ${x} = mcm(${T.m}, ${T.n}). De aquí en adelante los días se repiten.`+(g===1?`\nTodas las casillas llenas: ${T.m} and ${T.n} no comparten factores (Teorema 7.2).`:`\nSolo se llenaron ${f} casillas. ${T.m} and ${T.n} comparten el factor ${g}: en cada casilla llena las dos marcas coinciden mod ${g}.`)}
+  let t=`Día ${x} marca (${a}, ${b}). Casillas llenas: ${f} de ${T.m*T.n}.`;
+  if(back){t+=`\nDe vuelta en (0, 0) el día ${x} = mcm(${T.m}, ${T.n}). De aquí en adelante los días se repiten.`+(g===1?`\nTodas las casillas llenas: ${T.m} y ${T.n} no comparten factores (Teorema 7.2).`:`\nSolo se llenaron ${f} casillas. ${T.m} y ${T.n} comparten el factor ${g}: en cada casilla llena las dos marcas coinciden mod ${g}.`)}
   $('#tstat').textContent=t}
 function tDraw(){const cur=`${T.day%T.m},${T.day%T.n}`;
-  let h=`<caption class="small" style="caption-side:top;text-align:left">Rows: first dial (mod ${T.m}). Columnas: segunda esfera (mod ${T.n}). Un número en una casilla es el primer día que muestra ese par.</caption><thead><tr><th scope="col"><span class="small">mod ${T.m} \\ ${T.n}</span></th>`;
+  let h=`<caption class="small" style="caption-side:top;text-align:left">Filas: primera esfera (mod ${T.m}). Columnas: segunda esfera (mod ${T.n}). Un número en una casilla es el primer día que muestra ese par.</caption><thead><tr><th scope="col"><span class="small">mod ${T.m} \\ ${T.n}</span></th>`;
   for(let b=0;b<T.n;b++)h+=`<th scope="col">${b}</th>`;h+='</tr></thead><tbody>';
   for(let a=0;a<T.m;a++){h+=`<tr><th scope="row">${a}</th>`;for(let b=0;b<T.n;b++){const k=`${a},${b}`,s=T.seen.has(k);
     h+=`<td class="${k===cur?'here':s?'seen':''}">${s?T.seen.get(k):''}${k===cur?'<span class="small" style="position:absolute;left:-9999px"> (today)</span>':''}</td>`}h+='</tr>'}
@@ -457,7 +457,7 @@ $('#srun').addEventListener('click',solve);solve();
 const pairsSeen=(m,n)=>{const s=new Set();let x=0;do{s.add(`${x%m},${x%n}`);x++}while(x%m||x%n);return s.size};
 const ROWS=[[3,5],[4,6],[2,7],[6,9],[5,10],[8,12],[7,11],[10,15]];
 function wTable(){const sg=$('#wgcd').checked;
-  let h=`<caption class="small" style="caption-side:top;text-align:left">Towers and the number of pairs that ever happen</caption><thead><tr><th scope="col">m</th><th scope="col">n</th><th scope="col">m · n</th><th scope="col">pairs that happen</th>${sg?'<th scope="col">gcd</th>':''}</tr></thead><tbody>`;
+  let h=`<caption class="small" style="caption-side:top;text-align:left">Torres y la cantidad de pares que llegan a ocurrir</caption><thead><tr><th scope="col">m</th><th scope="col">n</th><th scope="col">m · n</th><th scope="col">pares que ocurren</th>${sg?'<th scope="col">mcd</th>':''}</tr></thead><tbody>`;
   ROWS.forEach(([m,n])=>{h+=`<tr><td>${m}</td><td>${n}</td><td>${m*n}</td><td class="mark">${pairsSeen(m,n)}</td>${sg?`<td>${gcd(m,n)}</td>`:''}</tr>`});
   $('#wtab').innerHTML=h+'</tbody>'}
 function reveal(id){$(id).hidden=false}
@@ -471,7 +471,7 @@ const RULES={a:(m,n)=>m*n,b:(m,n)=>m*n/gcd(m,n),c:(m,n)=>gcd(m,n)>1?m*n/2:m*n,d:
 $('#wcheck').addEventListener('click',()=>{const r=document.querySelector('input[name="wrule"]:checked');$('#wout4').hidden=false;
   if(!r){$('#wout4').textContent='Primero elige una regla.';return}
   const bad=ROWS.find(([m,n])=>RULES[r.value](m,n)!==pairsSeen(m,n));
-  if(bad){const[m,n]=bad;$('#wout4').textContent=`La torre ${m} and ${n} rompe esa regla: predice ${RULES[r.value](m,n)}, pero ocurren ${pairsSeen(m,n)} pares. Revisa y vuelve a probar.`}
+  if(bad){const[m,n]=bad;$('#wout4').textContent=`La torre ${m} y ${n} rompe esa regla: predice ${RULES[r.value](m,n)}, pero ocurren ${pairsSeen(m,n)} pares. Revisa y vuelve a probar.`}
   else{$('#wout4').textContent=`Tu regla encaja con las ${ROWS.length} torres. Presiona "Mostrar 8 torres más" para intentar romperla, y luego lee por qué no se puede romper.`;reveal('#ws5')}});
 if(store.data.q1!==undefined){$('#wq1').value=store.data.q1}
 
@@ -490,7 +490,7 @@ $('#hask').addEventListener('click',()=>{if(G.done){$('#hstat').textContent='Est
   const L=G.asked.reduce((a,[q])=>lcm(a,q),1);$('#hstat').textContent=`x ≡ ${r} (mod ${k}). Juntas, sus respuestas fijan x mod ${L}.`;$('#hstat').className='status'});
 $('#hname').addEventListener('click',()=>{if(G.done){$('#hstat').textContent='Este secreto ya se encontró. Presiona Nuevo secreto.';return}
   const v=parseInt($('#hg').value,10);if(!Number.isFinite(v)){$('#hstat').textContent='Escribe tu respuesta para x.';return}
-  if(v===G.x){G.done=true;hScore(5,0);hLog(`Dijeron ${v}: ¡correcto! Salón +5.`);$('#hstat').textContent=`Correcto: x = ${v}, encontrado con ${G.asked.length} question${G.asked.length===1?'':'s'}.`;$('#hstat').className='status ok'}
+  if(v===G.x){G.done=true;hScore(5,0);hLog(`Dijeron ${v}: ¡correcto! Salón +5.`);$('#hstat').textContent=`Correcto: x = ${v}, encontrado con ${G.asked.length} pregunta${G.asked.length===1?'':'s'}.`;$('#hstat').className='status ok'}
   else{hScore(0,3);const bad=G.asked.find(([k,r])=>v%k!==r);hLog(`Dijeron ${v}: incorrecto. El Gran Pesado +3.`);
     $('#hstat').textContent=bad?`Incorrecto: ${v} mod ${bad[0]} = ${v%bad[0]}, pero él dijo ${bad[1]}.`:`Incorrecto: ${v} encaja con todas las respuestas hasta ahora, pero otros números también.`;$('#hstat').className='status'}});
 $('#hhint').addEventListener('click',()=>{if(!G.asked.length){$('#hstat').textContent=`Diego: "Una respuesta mod k fija x mod k. Para x menor que ${G.N} quiero un reloj, o varios, cuyo mcm sea al menos ${G.N}."`;return}
@@ -502,7 +502,7 @@ $('#hnew').addEventListener('click',hNew);$('#hround').addEventListener('change'
 function fac(n){const f=[];for(let p=2;p*p<=n;p++){let e=0;while(n%p===0){n/=p;e++}if(e)f.push([p,e])}if(n>1)f.push([n,1]);return f}
 $('#rrun').addEventListener('click',()=>{const m=int('#rm',2,5000,105);const R=[];for(let x=0;x<m;x++)if(x*x%m===1%m)R.push(x);
   const F=fac(m),parts=F.map(([p,e])=>{const q=p**e;let c=0;for(let x=0;x<q;x++)if(x*x%q===1%q)c++;return[q,c]});
-  $('#rres').textContent=`${m} = ${F.map(([p,e])=>e>1?p+'^'+e:p).join(' · ')}\n`+parts.map(([q,c])=>`mod ${q}: ${c} root${c===1?'':'s'} de 1`).join('\n')+`\nProducto: ${parts.reduce((a,[,c])=>a*c,1)} (Proposición 7.6)\nRaíces mod ${m}: ${R.length>40?R.slice(0,40).join(', ')+', …':R.join(', ')}`+
+  $('#rres').textContent=`${m} = ${F.map(([p,e])=>e>1?p+'^'+e:p).join(' · ')}\n`+parts.map(([q,c])=>`mod ${q}: ${c} número${c===1?'':'s'} con cuadrado 1`).join('\n')+`\nProducto: ${parts.reduce((a,[,c])=>a*c,1)} (Proposición 7.6)\nRaíces mod ${m}: ${R.length>40?R.slice(0,40).join(', ')+', …':R.join(', ')}`+
   (R.length>2?`\nUna raíz rara r = ${R[1]}: mcd(r − 1, ${m}) = ${gcd(R[1]-1,m)} es un factor de ${m}.`:'')});
 $('#rrun').click();
 
@@ -580,10 +580,10 @@ for m in range(3, 200, 2):
 MW.cells($('#cells'),CELLS,{status:$('#pystat')});
 }
 </script>
-<script src="whatif.js?v=aad7bdc286"></script>
+<script src="whatif.js?v=d39e0cf1f8"></script>
 <script src="whatif-ch7.js?v=6c347f3f39"></script>
-<script src="cicada-lab.js?v=212ce38583"></script>
-<script src="notes.js?v=a53f3edce1"></script>
-<script src="practice.js?v=1c3c0f3088"></script>
+<script src="cicada-lab.js?v=8b39d790f1"></script>
+<script src="notes.js?v=dfdd5812a1"></script>
+<script src="practice.js?v=abb284ee81"></script>
 </body>
 </html>

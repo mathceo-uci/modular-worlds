@@ -214,9 +214,9 @@
 <div class="kicker">As salas</div>
 <h1>A Sala de Jogos</h1>
 <p class="lede">No porão: um tabuleiro de mancala entalhado, uma tripulação que nunca cansa de batata quente e o Mateo fazendo malabarismo com o que estiver à mão. Ganhe os jogos, acerte os lançamentos e depois explique por quê.</p>
-<div aria-label="A Sala de Jogos" class="tabbar" role="tablist"><button aria-controls="tab-board" aria-selected="false" data-key="board" id="tb-board" role="tab">Jogos de tabuleiro</button><button aria-controls="tab-juggling" aria-selected="false" data-key="juggling" id="tb-juggling" role="tab">Malabarismo</button><button aria-controls="tab-puzzles" aria-selected="false" data-key="puzzles" id="tb-puzzles" role="tab">Desafios · Acertijos</button><button aria-controls="tab-court" aria-selected="false" data-key="court" id="tb-court" role="tab">Tribunal das Criaturas · Tribunal</button></div>
+<div aria-label="A Sala de Jogos" class="tabbar" role="tablist"><button aria-controls="tab-board" aria-selected="false" data-key="board" id="tb-board" role="tab">Jogos de tabuleiro</button><button aria-controls="tab-juggling" aria-selected="false" data-key="juggling" id="tb-juggling" role="tab">Malabarismo</button><button aria-controls="tab-puzzles" aria-selected="false" data-key="puzzles" id="tb-puzzles" role="tab">Desafios</button><button aria-controls="tab-court" aria-selected="false" data-key="court" id="tb-court" role="tab">Tribunal das Criaturas</button></div>
 </div>
-<aside class="box thm"><h3>Quatro cantos</h3><p style="margin:0"><b>Jogos de tabuleiro</b>: mancala contra o computador, Mancala da Torre numa forma de cupcake e a roda da batata quente. <b>Malabarismo</b>: leia e teste siteswaps, em que lançamentos ímpares cruzam e duas bolas nunca caem juntas. <b>Desafios</b> (em português e espanhol): quatro tipos de Moduku, jogo da velha no toro, rainhas e saltadores numa rosquinha, Névoa dos Fatores, Progressão Quatro, resta um, a grade de todos os restos, a mesa de dados das gotas e quatro jogos de colorir mapas (mapas de duas cores, ladrilhos de tiras, sete países numa rosquinha, triângulos arco-íris). <b>Tribunal das Criaturas</b> (em português e espanhol): duas criaturas da ilha discordam sobre uma armadilha clássica da teoria dos números; você testa as duas afirmações, dá o veredito e escreve o tratado de paz.</p></aside>
+<aside class="box thm"><h3>Quatro cantos</h3><p style="margin:0"><b>Jogos de tabuleiro</b>: mancala contra o computador, Mancala da Torre numa forma de cupcake e a roda da batata quente. <b>Malabarismo</b>: leia e teste siteswaps, em que lançamentos ímpares cruzam e duas bolas nunca caem juntas. <b>Desafios</b>: quatro tipos de Moduku, jogo da velha no toro, rainhas e saltadores numa rosquinha, Névoa dos Fatores, Progressão Quatro, resta um, a grade de todos os restos, a mesa de dados das gotas e quatro jogos de colorir mapas (mapas de duas cores, ladrilhos de tiras, sete países numa rosquinha, triângulos arco-íris). <b>Tribunal das Criaturas</b>: duas criaturas da ilha discordam sobre uma armadilha clássica da teoria dos números; você testa as duas afirmações, dá o veredito e escreve o tratado de paz.</p></aside>
 </div></header>
 <div aria-labelledby="tb-board" class="tabpanel" id="tab-board" role="tabpanel">
 <section class="band hero panel-hero"><div class="wrap two">
@@ -331,7 +331,7 @@
 <div class="row" style="align-items:end"><div class="field" style="flex:1"><label class="lbl" for="ss">Siteswap</label><input autocomplete="off" class="mono" id="ss" inputmode="numeric" style="font-size:22px;letter-spacing:.1em" type="text" value="441"></div><button class="primary" id="go">Fazer malabarismo</button></div>
 <div class="field"><span class="lbl">Padrões famosos</span><div class="seg" id="pre"></div></div>
 <div class="field"><label class="lbl" for="sp">Velocidade (tempos por segundo)<output id="sp-o"></output></label><input id="sp" max="6" min="1" step="0.5" type="range" value="3"></div>
-<div class="row"><button aria-pressed="false" id="pause">Pausar</button><button id="j-still">Congelar uma imagem</button></div>
+<div class="row"><button aria-pressed="false" id="pause">Pausar</button><button id="j-still">Fazer um still</button></div>
 <p aria-live="polite" class="status" id="info"></p>
 <div class="still" id="j-out"></div>
 </div>
@@ -827,12 +827,12 @@
 </div>
 <section class="band alt"><div class="wrap pager"><a href="workshop.html">← A Oficina</a><a href="observatory.html">O Observatório →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · A Sala de Jogos · rascunho · UCI Math CEO</div></footer>
-<script src="book.js?v=8c6c796db1"></script>
-<script src="rooms.js?v=dfbc8760ac"></script>
-<script src="tower-mancala.js?v=81a92069ba"></script>
-<script src="puzzles.js?v=23068c3482"></script>
-<script src="court-cases.js?v=8e61702cce"></script>
-<script src="court.js?v=df3f90e9e7"></script>
+<script src="book.js?v=75c640481a"></script>
+<script src="rooms.js?v=d0fd747bfd"></script>
+<script src="tower-mancala.js?v=a5aa9ff9f4"></script>
+<script src="puzzles.js?v=c1b17a8df8"></script>
+<script src="court-cases.js?v=de9ab062c9"></script>
+<script src="court.js?v=e0391dccab"></script>
 <script>
 {
 const R=MWR,{$}=R;
@@ -851,14 +851,14 @@ function search(b,who,depth,al,be){const ms=moves(b,who);if(depth===0||!ms.lengt
     if(who===1){if(v>best){best=v;bm=m}al=Math.max(al,v)}else{if(v<best){best=v;bm=m}be=Math.min(be,v)}if(be<=al)break}
   return [best,bm]}
 function draw(){const bd=$('#board');const pit=i=>{const yours=i<6,d=6-i,s=B[i];const land=yours?((i+s)%13):0;const ex=marks&&yours&&s>0&&(s%13)===(d%13);
-    const lm=marks&&yours&&s>0?`<small>${ex?'depósito!':'→ '+(()=>{let j=i,k=s;while(k>0){j=(j+1)%14;if(j===13)continue;k--}return j<6?'pit '+(j+1):j===6?'store':'theirs'})()}</small>`:'';
-    return `<button class="pit${ex?' extra':''}${i===lastHole?' last':''}" data-i="${i}" ${(!yours||turn!==0||over||!s)?'disabled':''} aria-label="${yours?'Sua cova '+(i+1):'Cova do computador '+(13-i)}: ${s} seeds${ex?', cai no seu depósito':''}">${s}${lm}</button>`};
-  bd.innerHTML=`<div class="store" style="grid-column:1" aria-label="Computer store: ${B[13]} seeds"><small>computer</small>${B[13]}</div>`+
+    const lm=marks&&yours&&s>0?`<small>${ex?'depósito!':'→ '+(()=>{let j=i,k=s;while(k>0){j=(j+1)%14;if(j===13)continue;k--}return j<6?'cova '+(j+1):j===6?'depósito':'do outro lado'})()}</small>`:'';
+    return `<button class="pit${ex?' extra':''}${i===lastHole?' last':''}" data-i="${i}" ${(!yours||turn!==0||over||!s)?'disabled':''} aria-label="${yours?'Sua cova '+(i+1):'Cova do computador '+(13-i)}: ${s} sementes${ex?', cai no seu depósito':''}">${s}${lm}</button>`};
+  bd.innerHTML=`<div class="store" style="grid-column:1" aria-label="Computer store: ${B[13]} sementes"><small>computador</small>${B[13]}</div>`+
     [12,11,10,9,8,7].map((i,c)=>`<div style="grid-column:${c+2};grid-row:1">${pit(i)}</div>`).join('')+
     [0,1,2,3,4,5].map((i,c)=>`<div style="grid-column:${c+2};grid-row:2">${pit(i)}</div>`).join('')+
-    `<div class="store" style="grid-column:8" aria-label="Your store: ${B[6]} seeds"><small>you</small>${B[6]}</div>`}
+    `<div class="store" style="grid-column:8" aria-label="Your store: ${B[6]} sementes"><small>você</small>${B[6]}</div>`}
 function status(t){$('#mstat').textContent=t}
-function finish(){over=true;draw();status(B[6]>B[13]?`Você venceu, ${B[6]} to ${B[13]}!`:B[6]<B[13]?`O computador venceu, ${B[13]} to ${B[6]}. Tente de novo com as marcas da Lucía.`:`Empate, ${B[6]} to ${B[13]}.`)}
+function finish(){over=true;draw();status(B[6]>B[13]?`Você venceu, ${B[6]} a ${B[13]}!`:B[6]<B[13]?`O computador venceu, ${B[13]} a ${B[6]}. Tente de novo com as marcas da Lucía.`:`Empate, ${B[6]} a ${B[13]}.`)}
 function cpu(){if(over)return;status('O computador está pensando…');setTimeout(()=>{const[,m]=search(B,1,7,-1e9,1e9);const r=sow(B,m,1);B=r.b;lastHole=r.last;
   if(r.end)return finish();if(r.extra){draw();status(`O computador semeou a cova ${13-m} e caiu no próprio depósito: ele joga de novo.`);return cpu()}turn=0;draw();status(`O computador semeou sua cova ${13-m}. Sua vez.`)},500)}
 $('#board').addEventListener('click',e=>{const p=e.target.closest('.pit');if(!p||p.disabled||turn!==0||over)return;const i=+p.dataset.i;const r=sow(B,i,0);B=r.b;lastHole=r.last;
@@ -870,7 +870,7 @@ newGame();
 
 /* ---------- Hot potato (Josephus) ---------- */
 let ring=[],out=[],pos=0,pn=10,pk=2,timer=0;
-function presetP(){clearInterval(timer);pn=+$('#pn').value;pk=+$('#pk').value;ring=Array.from({length:pn},(_,i)=>i+1);out=[];pos=0;$('#guess').max=pn;drawP();$('#pstat').textContent=`${pn} jogadores, sai cada ${pk === 2 ? 'second' : pk+'th'} jogador. Dê um palpite e depois jogue.`}
+function presetP(){clearInterval(timer);pn=+$('#pn').value;pk=+$('#pk').value;ring=Array.from({length:pn},(_,i)=>i+1);out=[];pos=0;$('#guess').max=pn;drawP();$('#pstat').textContent=`${pn} jogadores, sai cada ${pk === 2 ? 'segundo' : pk+'º'} jogador. Dê um palpite e depois jogue.`}
 function stepP(){if(ring.length<=1)return false;pos=(pos+pk-1)%ring.length;out.push(ring.splice(pos,1)[0]);if(pos>=ring.length)pos=0;drawP();return ring.length>1}
 function drawP(){const cv=$('#cv-p'),[g,W,H]=R.ctx(cv),cx=W/2,cy=H/2,rad=Math.min(W,H)*0.4,r=Math.min(22,rad*Math.PI/pn*0.8);g.clearRect(0,0,W,H);
   for(let i=1;i<=pn;i++){const a=-Math.PI/2+2*Math.PI*(i-1)/pn,x=cx+rad*Math.cos(a),y=cy+rad*Math.sin(a),alive=ring.includes(i),isNext=alive&&ring[pos]===i&&ring.length>1;
@@ -878,7 +878,7 @@ function drawP(){const cv=$('#cv-p'),[g,W,H]=R.ctx(cv),cx=W/2,cy=H/2,rad=Math.mi
     g.fillStyle=alive?'#fff':R.col('--mute');g.font=`700 ${Math.max(10,r*0.8)}px Roboto, sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(i,x,y)}
   if(out.length){g.fillStyle=R.col('--mute');g.font='13px Roboto, sans-serif';g.fillText('out: '+out.slice(-12).join(', ')+(out.length>12?' …':''),cx,cy)}
   cv.setAttribute('aria-label',`Roda de ${pn} jogadores; ainda no jogo: ${ring.join(', ')}`)}
-function result(){const g=+$('#guess').value,s=ring[0];let msg=`Jogador ${s} survives. ${g===s?'Você acertou!':'Seu palpite foi '+g+'.'}`;
+function result(){const g=+$('#guess').value,s=ring[0];let msg=`Jogador ${s} sobrevive. ${g===s?'Você acertou!':'Seu palpite foi '+g+'.'}`;
   if(pk===2){let m=1;while(m*2<=pn)m*=2;const L=pn-m;msg+=`\n${pn} = ${m} + ${L}, e o sobrevivente é 2 × ${L} + 1 = ${2*L+1}.`}
   $('#pstat').textContent=msg}
 $('#pgo').onclick=()=>{presetP();clearInterval(timer);if(R.reduce){while(stepP());result();return}timer=setInterval(()=>{if(!stepP()){clearInterval(timer);result()}},Math.max(120,1800/pn))};
@@ -905,10 +905,10 @@ function load(str){str=(str||'').toLowerCase().replace(/[^0-9a-z]/g,'');if(!str)
   let msg=`Padrão ${str}, comprimento ${c.p}. Soma ${c.sum}, média ${+(c.sum/c.p).toFixed(2)}.\n`;
   if(!c.avgOK)msg+=`A média não é um número inteiro, então nenhuma quantidade de bolas consegue fazê-lo.`;
   else{msg+=`Tempos de queda (${landTxt}) mod ${c.p} = ${c.land.join(', ')}.\n`;
-    const od=s.filter(t=>t%2).length;msg+=c.ok?`Todos diferentes: funciona, com ${c.n} ball${c.n===1?'':'s'}. ${od} lançamento${od===1?' crosses':'s ímpares trocam'} de mão em cada rodada.`:`${c.dup.length>1?'Os tempos':'O tempo'} ${c.dup.join(', ')} ${c.dup.length>1?'get':'gets'} duas bolas ao mesmo tempo: colisão. A média diz ${c.n} bolas, mas o truque não pode ser executado.`}
+    const od=s.filter(t=>t%2).length;msg+=c.ok?`Todos diferentes: funciona, com ${c.n} bola${c.n===1?'':'s'}. ${od} lançamento${od===1?' ímpar troca':'s ímpares trocam'} de mão em cada rodada.`:`${c.dup.length>1?'Os tempos':'O tempo'} ${c.dup.join(', ')} ${c.dup.length>1?'recebem':'recebe'} duas bolas ao mesmo tempo: colisão. A média diz ${c.n} bolas, mas o truque não pode ser executado.`}
   $('#info').textContent=msg;
   balls=c.ok?simulate(s):[];T=0;drawLadder(s,c);
-  $('#cv-j').setAttribute('aria-label',c.ok?`Um malabarista fazendo ${str} with ${c.n} balls`:`Padrão ${str} não pode ser executado`);
+  $('#cv-j').setAttribute('aria-label',c.ok?`Um malabarista fazendo ${str} com ${c.n} bolas`:`Padrão ${str} não pode ser executado`);
   if(!c.ok)drawJ()}
 const PRE=['3','4','5','441','531','51','423','534','633','55500','7441','432','543','45'];
 R.seg('pre',PRE.map(p=>[p,p]),'441',v=>{$('#ss').value=v;load(v)});
@@ -938,7 +938,7 @@ raf=requestAnimationFrame(loop);
 
 function drawLadder(s,c){const cv=$('#cv-l'),[g,W,H]=R.ctx(cv);g.clearRect(0,0,W,H);
   const beats=Math.max(12,s.length*3),dx=(W-40)/beats,x=i=>20+i*dx+dx/2,yR=H*0.3,yL=H*0.75,y=i=>i%2?yL:yR;
-  g.fillStyle=R.col('--mute');g.font='13px Roboto, sans-serif';g.fillText('right',4,yR-14);g.fillText('left',4,yL+24);
+  g.fillStyle=R.col('--mute');g.font='13px Roboto, sans-serif';g.fillText('direita',4,yR-14);g.fillText('esquerda',4,yL+24);
   const landCount={};
   for(let i=0;i<beats;i++){const t=s[i%s.length];if(!t)continue;const j=i+t;landCount[j]=(landCount[j]||0)+1;
     const x1=x(i),x2=x(j),y1=y(i),y2=y(j);g.strokeStyle=COLS[(i%s.length)%COLS.length];g.lineWidth=2;g.beginPath();
@@ -953,7 +953,7 @@ function finder(){const p=+$('#fp').value,b=+$('#fb').value,maxT=p*b,found={};le
   const rec=(arr)=>{if(arr.length===p){const c=check(arr);if(c.ok&&c.n<b){total++;(found[c.n]=found[c.n]||[]).push(arr.map(t=>t<10?t:String.fromCharCode(87+t)).join(''))}return}
     for(let t=0;t<=maxT;t++){arr.push(t);rec(arr);arr.pop()}};
   rec([]);
-  $('#fres').innerHTML=`Comprimento ${p}, menos de ${b} balls: <b>${total}</b> patterns.\n`+Object.keys(found).map(n=>`${n} ball${n==='1'?'':'s'}: `+found[n].slice(0,60).map(s=>`<button type="button" class="ssb" data-s="${s}" style="min-height:32px;padding:2px 8px;margin:2px">${s}</button>`).join('')+(found[n].length>60?' …':'')).join('\n')}
+  $('#fres').innerHTML=`Comprimento ${p}, menos de ${b} balls: <b>${total}</b> padrões.\n`+Object.keys(found).map(n=>`${n} bola${n==='1'?'':'s'}: `+found[n].slice(0,60).map(s=>`<button type="button" class="ssb" data-s="${s}" style="min-height:32px;padding:2px 8px;margin:2px">${s}</button>`).join('')+(found[n].length>60?' …':'')).join('\n')}
 R.range('fp',finder);R.range('fb',finder);
 $('#fres').addEventListener('click',e=>{const b=e.target.closest('.ssb');if(!b)return;$('#ss').value=b.dataset.s;load(b.dataset.s);$('#yard').scrollIntoView({behavior:'smooth'})});
 load('441');finder();

@@ -9,7 +9,7 @@
       close: 'Chiudi la ricerca', lang: 'Lingua', filter: 'Mostra', all: 'Tutto', chapters: 'Capitoli', labs: 'Laboratori e sale',
       loading: 'Caricamento dell\'indice…', failed: 'Non è stato possibile caricare l\'indice di ricerca. Ricarica la pagina e riprova.',
       empty: 'Scrivi una parola, il numero di un teorema o un nome.', none: q => `Nessun risultato per «${q}». Prova con meno parole o un'altra grafia.`,
-      count: (n, m) => n === 1 ? '1 risultato' : (m > n ? `Mostro i primi ${n} of ${m} results` : `${n} results`),
+      count: (n, m) => n === 1 ? '1 risultato' : (m > n ? `Mostro i primi ${n} su ${m} risultati` : `${n} risultati`),
       kinds: { Chapter: 'Capitolo', Lab: 'Laboratorio', Room: 'Sala', Contents: 'Indice', Instructors: 'Docenti' },
       paths: { Core: 'Essenziale', Semester: 'Semestre', Optional: 'Facoltativo', Story: 'Storia' },
       tips: 'Consigli: ogni parola deve comparire nel risultato. Gli accenti non contano (Bezout trova Bézout). Metti una frase tra virgolette. Premi / o Ctrl+K per cercare da qualsiasi pagina; usa le frecce per muoverti tra i risultati.'
@@ -22,7 +22,7 @@
       count: (n, m) => n === 1 ? '1 resultado' : (m > n ? `Mostrando los ${n} mejores de ${m} resultados` : `${n} resultados`),
       kinds: { Chapter: 'Capítulo', Lab: 'Laboratorio', Room: 'Sala', Contents: 'Índice', Instructors: 'Docentes' },
       paths: { Core: 'Esencial', Semester: 'Semestre', Optional: 'Opcional', Story: 'Historia' },
-      tips: 'Consejos: cada palabra debe aparecer en el resultado. Los acentos no importan (Bezout encuentra Bézout). Pon una frase entre comillas. Pulsa / o Ctrl+K para buscar desde cualquier página; usa las flechas para moverte por los resultados. El texto del libro está en inglés: prueba también palabras en inglés.'
+      tips: 'Consejos: cada palabra debe aparecer en el resultado. Los acentos no importan (Bezout encuentra Bézout). Pon una frase entre comillas. Pulsa / o Ctrl+K para buscar desde cualquier página; usa las flechas para moverte por los resultados.'
     }
   };
   const MAX = 60;

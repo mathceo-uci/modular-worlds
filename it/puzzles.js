@@ -103,7 +103,7 @@
       if (glass) {
         let row1 = '', row2 = '';
         for (let e = 0, x = 1; e < pz.p - 1; e++, x = x * pz.g % pz.p) { row1 += `<td>${pz.g}<sup>${e}</sup></td>`; row2 += `<td>${x}</td>`; }
-        tb.innerHTML = `<table class="pz-tbl"><caption>${T(`Potenze di ${pz.g} mod ${pz.p}`, `Potencias de ${pz.g} mód ${pz.p}`)}</caption><tr><th scope="row">${T('power', 'potencia')}</th>${row1}</tr><tr><th scope="row">${T('digit', 'dígito')}</th>${row2}</tr></table><p class="note">${T(`Ora le etichette delle gabbie mostrano anche Σ: quanto devono fare gli esponenti sommati, mod ${pz.p - 1}.`, `Las etiquetas de las jaulas ahora muestran también Σ: cuánto deben sumar los exponentes, módulo ${pz.p - 1}.`)}</p>`;
+        tb.innerHTML = `<table class="pz-tbl"><caption>${T(`Potenze di ${pz.g} mod ${pz.p}`, `Potencias de ${pz.g} mód ${pz.p}`)}</caption><tr><th scope="row">${T('potenza', 'potencia')}</th>${row1}</tr><tr><th scope="row">${T('cifra', 'dígito')}</th>${row2}</tr></table><p class="note">${T(`Ora le etichette delle gabbie mostrano anche Σ: quanto devono fare gli esponenti sommati, mod ${pz.p - 1}.`, `Las etiquetas de las jaulas ahora muestran también Σ: cuánto deben sumar los exponentes, módulo ${pz.p - 1}.`)}</p>`;
       } else tb.innerHTML = '';
     }
     grid.addEventListener('input', e => {
@@ -140,7 +140,7 @@
       }
       grid.querySelectorAll('input').forEach(x => { const b = bad.has(+x.dataset.i); x.classList.toggle('bad', b); x.setAttribute('aria-invalid', String(b)); });
       const empty = v.filter(x => !x).length;
-      say(stat, () => issues.length ? (issues.length > 4 ? issues.slice(0, 4).concat(T(`…e altri ${issues.length - 4} more.`, `…y ${issues.length - 4} más.`)) : issues).join('\n')
+      say(stat, () => issues.length ? (issues.length > 4 ? issues.slice(0, 4).concat(T(`…e altri ${issues.length - 4} da sistemare.`, `…y ${issues.length - 4} más.`)) : issues).join('\n')
         : empty ? T(`Nessun conflitto per ora. ${empty} caselle da riempire.`, `Sin conflictos por ahora. Faltan ${empty} casillas.`)
           : T('Risolto! Ogni riga, colonna, riquadro e gabbia torna.', '¡Resuelto! Todas las filas, columnas, cajas y jaulas cumplen.'));
       stat.classList.toggle('ok', !issues.length && !empty);
@@ -251,9 +251,9 @@
     function render() {
       const L = LV[lvl], left = lamps();
       $('#fg-lamps').innerHTML = [...Array(L.lamps)].map((_, k) => `<svg viewBox="0 0 30 44" width="30" height="44" aria-hidden="true" class="${k < left ? 'lit' : 'out'}"><path d="M9 6h12l3 6v18a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V12z" class="glass"/><path d="M12 2h6v4h-6zM10 33h10v6H10z" class="frame"/>${k < left ? '<ellipse cx="15" cy="21" rx="4" ry="6" class="flame"/>' : ''}</svg>`).join('');
-      $('#fg-lamps').setAttribute('aria-label', T(`Lanterne rimaste: ${left} of ${L.lamps}`, `Faroles restantes: ${left} de ${L.lamps}`));
+      $('#fg-lamps').setAttribute('aria-label', T(`Lanterne rimaste: ${left} su ${L.lamps}`, `Faroles restantes: ${left} de ${L.lamps}`));
       $('#fg-log').innerHTML = log.length ? `<table class="pz-tbl"><caption>${T('Le tue lanterne', 'Tus faroles')}</caption><tr><th scope="col">${T('Tentativo', 'Intento')}</th><th scope="col">${T('MCD con il segreto', 'mcd con el secreto')}</th><th scope="col">${T('Ancora possibili', 'Todavía posibles')}</th></tr>${log.map(([g, d, k]) => `<tr><td>${g}</td><td>${d === 'hit' ? T('è lui!', '¡es ese!') : d}</td><td>${k}</td></tr>`).join('')}</table>` : '';
-      $('#fg-ch').textContent = T(`Segreti possibili: ${cand.length} of ${pool.length}`, `Secretos posibles: ${cand.length} de ${pool.length}`);
+      $('#fg-ch').textContent = T(`Segreti possibili: ${cand.length} su ${pool.length}`, `Secretos posibles: ${cand.length} de ${pool.length}`);
       const C = new Set(cand);
       $('#fg-board').innerHTML = pool.map(n => { const on = C.has(n) && !over, sec = over && n === N;
         return `<button type="button" data-n="${n}" class="fg-n${C.has(n) ? '' : ' gone'}${sec ? ' sec' : ''}"${!C.has(n) || over ? ' aria-disabled="true"' : ''} aria-label="${n}${C.has(n) ? '' : T(', escluso', ', descartado')}${sec ? T(', il segreto', ', el secreto') : ''}">${n}</button>`; }).join('');
@@ -264,12 +264,12 @@
       const L = LV[lvl];
       if (!(Number.isInteger(g) && g >= 2 && g <= L.max)) { say(stat, () => T(`Prova un numero intero da 2 a ${L.max}.`, `Intenta con un número entero del 2 al ${L.max}.`)); return; }
       if (g === N) { log.push([g, 'hit', 1]); cand = [N]; over = true;
-        const k = log.length; say(stat, () => T(`Trovato: il segreto è ${N}, con ${k} lamp${k > 1 ? 's' : ''}.`, `¡Lo encontraste! El secreto es ${N}, con ${k} farol${k > 1 ? 'es' : ''}.`)); stat.classList.add('ok'); solved('fog-' + lvl, 'Nebbia dei Fattori', 'Niebla de factores'); render(); return; }
+        const k = log.length; say(stat, () => T(`Trovato: il segreto è ${N}, lanterne usate: ${k} in tutto${k > 1 ? '' : ''}.`, `¡Lo encontraste! El secreto es ${N}, con ${k} farol${k > 1 ? 'es' : ''}.`)); stat.classList.add('ok'); solved('fog-' + lvl, 'Nebbia dei Fattori', 'Niebla de factores'); render(); return; }
       const d = gcd(N, g);
       cand = cand.filter(n => n !== g && gcd(n, g) === d);
       log.push([g, d, cand.length]);
       if (lamps() <= 0) { over = true; say(stat, () => T(`Lanterne finite. Il segreto era ${N} = ${factorStr(N)}.`, `Se acabaron los faroles. El secreto era ${N} = ${factorStr(N)}.`)); }
-      else say(stat, () => T(`gcd(secret, ${g}) = ${d}. ${cand.length} segreti possibili: secret${cand.length > 1 ? 's' : ''} left.`, `mcd(secreto, ${g}) = ${d}. Queda${cand.length > 1 ? 'n' : ''} ${cand.length} secreto${cand.length > 1 ? 's' : ''} posible${cand.length > 1 ? 's' : ''}.`));
+      else say(stat, () => T(`gcd(secret, ${g}) = ${d}. ${cand.length} possibilità${cand.length > 1 ? '' : ''} per il segreto.`, `mcd(secreto, ${g}) = ${d}. Queda${cand.length > 1 ? 'n' : ''} ${cand.length} secreto${cand.length > 1 ? '' : ''} posible${cand.length > 1 ? '' : ''}.`));
       render();
     }
     const factorStr = n => { const f = []; for (let d = 2; n > 1; d++) while (n % d === 0) { f.push(d); n /= d; } return f.join(' × '); };
@@ -280,7 +280,7 @@
     $('#fg-board').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled')) return; const n = +b.dataset.n; guess(n);
       const f = $(`#fg-board [data-n="${n}"]`); if (f && !f.getAttribute('aria-disabled')) f.focus(); else { const nx = $('#fg-board button:not([aria-disabled])'); (nx || $('#fg-g')).focus(); } });
     $('#fg-hint').addEventListener('click', () => { if (over) return; const [g, m] = best();
-      say(stat, () => T(`La lente di Lucía: prova ${g}. Qualunque cosa dica la lanterna, resteranno al massimo ${m} secret${m > 1 ? 's' : ''} in tutto${cand.includes(g) ? ', e potrebbe essere proprio il segreto' : ''}.`, `La lupa de Lucía: prueba con ${g}. Diga lo que diga el farol, quedarán a lo sumo ${m} secreto${m > 1 ? 's' : ''}${cand.includes(g) ? ', y podría ser el secreto mismo' : ''}.`));
+      say(stat, () => T(`La lente di Lucía: prova ${g}. Qualunque cosa dica la lanterna, resteranno al massimo ${m} possibilità${m > 1 ? '' : ''} in tutto${cand.includes(g) ? ', e potrebbe essere proprio il segreto' : ''}.`, `La lupa de Lucía: prueba con ${g}. Diga lo que diga el farol, quedarán a lo sumo ${m} secreto${m > 1 ? '' : ''}${cand.includes(g) ? ', y podría ser el secreto mismo' : ''}.`));
       $('#fg-g').value = g; });
     $('#fg-new').addEventListener('click', () => start());
     $('#fg-use').addEventListener('click', () => { const n = Math.round(+$('#fg-own').value); setPool();
@@ -403,12 +403,12 @@
         for (let c = 0; c < 7; c++) { const i = r * 7 + c;
           if (!valid(r, c)) { h += '<div role="presentation" class="pe-x"></div>'; continue; }
           const p = pegs.has(i), l = `${ABC[m3(r + c)]}${ABC[m3(r - c)]}`;
-          const lab = T(`Riga ${r + 1}, colonna ${c + 1}: ${p ? 'peg' : 'buco vuoto'}${i === sel ? ', scelto' : ''}${ds.includes(i) ? ', ci si può atterrare' : ''}${labels ? `, etichette ${l[0]} and ${l[1]}` : ''}`,
+          const lab = T(`Riga ${r + 1}, colonna ${c + 1}: ${p ? 'peg' : 'buco vuoto'}${i === sel ? ', scelto' : ''}${ds.includes(i) ? ', ci si può atterrare' : ''}${labels ? `, etichette ${l[0]} e ${l[1]}` : ''}`,
             `Fila ${r + 1}, columna ${c + 1}: ${p ? 'ficha' : 'hueco vacío'}${i === sel ? ', elegida' : ''}${ds.includes(i) ? ', puede llegar aquí' : ''}${labels ? `, etiquetas ${l[0]} y ${l[1]}` : ''}`);
           h += `<div role="gridcell"><button type="button" data-i="${i}" class="pe-h${p ? ' peg' : ''}${i === sel ? ' sel' : ''}${ds.includes(i) ? ' dst' : ''}" aria-label="${lab}">${labels ? `<small aria-hidden="true">${l}</small>` : ''}</button></div>`; }
         h += '</div>'; }
       board.innerHTML = h;
-      const [a, b] = counts(), par = x => x % 2 ? T('odd', 'impar') : T('even', 'par');
+      const [a, b] = counts(), par = x => x % 2 ? T('dispari', 'impar') : T('pari', 'par');
       $('#pe-count').innerHTML = `${T('Pioli', 'Fichas')}: ${pegs.size}` + (labels ? `\n${T('Ogni buco: prima lettera (riga + colonna), seconda (riga − colonna).', 'Cada hueco: primera letra (fila + columna), segunda (fila − columna).')}\n${T('(riga + colonna)', '(fila + columna)')}: a ${a[0]}, b ${a[1]}, c ${a[2]} (${a.map(par).join(', ')})\n${T('(riga − colonna)', '(fila − columna)')}: a ${b[0]}, b ${b[1]}, c ${b[2]} (${b.map(par).join(', ')})` : '');
     }
     function status() {
@@ -453,15 +453,15 @@
       const rep = arr => arr.map((x, i) => x !== null && arr.some((y, j) => j !== i && y === x));
       const rr = rep(rowR), cr = rep(colR);
       grid.style.setProperty('--n', n + 1);
-      grid.setAttribute('aria-label', T(`${n} by ${n} con i resti di righe e colonne`, `Cuadrícula de ${n} por ${n} con residuos de filas y columnas`));
+      grid.setAttribute('aria-label', T(`${n} × ${n} con i resti di righe e colonne`, `Cuadrícula de ${n} por ${n} con residuos de filas y columnas`));
       let h = '';
       for (let r = 0; r < n; r++) {
         h += '<div role="row" class="sm-row">';
         for (let c = 0; c < n; c++) { const i = r * n + c;
           h += `<div role="gridcell"><input data-i="${i}" inputmode="numeric" maxlength="1" autocomplete="off" value="${v[i] ?? ''}" aria-label="${T(`Riga ${r + 1}, colonna ${c + 1}`, `Fila ${r + 1}, columna ${c + 1}`)}"></div>`; }
-        h += `<div role="rowheader" class="sm-sum${rr[r] ? ' dup' : ''}">${rowR[r] === null ? '' : `≡ ${rowR[r]}${rr[r] ? ' ✱' : ''}`}<span class="sr-only">${rowR[r] === null ? '' : T(`row ${r + 1} – resto della somma ${rowR[r]}${rr[r] ? ', ripetuto' : ''}`, `resto de la fila ${r + 1}: ${rowR[r]}${rr[r] ? ', repetido' : ''}`)}</span></div></div>`;
+        h += `<div role="rowheader" class="sm-sum${rr[r] ? ' dup' : ''}">${rowR[r] === null ? '' : `≡ ${rowR[r]}${rr[r] ? ' ✱' : ''}`}<span class="sr-only">${rowR[r] === null ? '' : T(`riga ${r + 1} – resto della somma ${rowR[r]}${rr[r] ? ', ripetuto' : ''}`, `resto de la fila ${r + 1}: ${rowR[r]}${rr[r] ? ', repetido' : ''}`)}</span></div></div>`;
       }
-      h += '<div role="row" class="sm-row">' + colR.map((x, c) => `<div role="columnheader" class="sm-sum${cr[c] ? ' dup' : ''}">${x === null ? '' : `≡ ${x}${cr[c] ? ' ✱' : ''}`}<span class="sr-only">${x === null ? '' : T(`column ${c + 1} – resto della somma ${x}${cr[c] ? ', ripetuto' : ''}`, `resto de la columna ${c + 1}: ${x}${cr[c] ? ', repetido' : ''}`)}</span></div>`).join('') + '<div></div></div>';
+      h += '<div role="row" class="sm-row">' + colR.map((x, c) => `<div role="columnheader" class="sm-sum${cr[c] ? ' dup' : ''}">${x === null ? '' : `≡ ${x}${cr[c] ? ' ✱' : ''}`}<span class="sr-only">${x === null ? '' : T(`colonna ${c + 1} – resto della somma ${x}${cr[c] ? ', ripetuto' : ''}`, `resto de la columna ${c + 1}: ${x}${cr[c] ? ', repetido' : ''}`)}</span></div>`).join('') + '<div></div></div>';
       grid.innerHTML = h;
       if (focusI != null) { const x = grid.querySelector(`input[data-i="${focusI}"]`); x && x.focus(); }
       const cnt = [...Array(n)].map((_, d) => v.filter(x => x === d).length);
@@ -472,7 +472,7 @@
         const okCount = cnt.every(k => k === n), okR = !rr.some(x => x), okC = !cr.some(x => x);
         if (okCount && okR && okC) return counts + '\n' + T('Funziona! I resti delle righe sono tutti diversi, e anche quelli delle colonne.', '¡Funciona! Todos los residuos de las filas son distintos, y los de las columnas también.');
         const why = [];
-        if (!okCount) why.push(T(`ogni cifra deve comparire esattamente ${n} times`, `cada dígito debe aparecer exactamente ${n} veces`));
+        if (!okCount) why.push(T(`ogni cifra deve comparire esattamente ${n} volte`, `cada dígito debe aparecer exactamente ${n} veces`));
         if (!okR) why.push(T('due righe hanno lo stesso resto', 'dos filas comparten residuo'));
         if (!okC) why.push(T('due colonne hanno lo stesso resto', 'dos columnas comparten residuo'));
         return counts + '\n' + T('Non ancora: ', 'Todavía no: ') + why.join('; ') + '.' + (n % 2 === 0 ? T(' (Bloccato? Forse è impossibile. Sai dimostrarlo?)', ' (¿Atascado? Quizá sea imposible. ¿Puedes demostrarlo?)') : '');
@@ -499,7 +499,7 @@
     const stat = $('#dc-stat');
     const key = () => `${nd}${op}${m}`;
     const outcome = ds => (op === 'mul' ? ds.reduce((a, b) => a * b, 1) : ds.reduce((a, b) => a + b, 0));
-    const name = r => m === 2 ? (r ? T('odd', 'impar') : T('even', 'par')) : T(`remainder ${r}`, `residuo ${r}`);
+    const name = r => m === 2 ? (r ? T('dispari', 'impar') : T('pari', 'par')) : T(`resto ${r}`, `residuo ${r}`);
     function exact() { const c = Array(m).fill(0); const tot = 6 ** nd;
       const rec = (k, acc) => { if (k === nd) { c[acc % m]++; return; } for (let f = 1; f <= 6; f++) rec(k + 1, op === 'mul' ? acc * f : acc + f); };
       rec(0, op === 'mul' ? 1 : 0); return c.map(x => [x, tot]); }
@@ -514,8 +514,8 @@
     }
     function renderTally() {
       const t = tally[key()] || (tally[key()] = Array(m).fill(0)), tot = t.reduce((a, b) => a + b, 0), ex = exact();
-      const opN = op === 'mul' ? T('product', 'producto') : T('sum', 'suma');
-      let h = `<table class="pz-tbl dc-t"><caption>${T(`Conteggio per ${nd} dice, ${opN}, ${m === 2 ? 'pari o dispari' : 'mod 3'}: ${tot} round${tot === 1 ? '' : 's'}`, `Conteo con ${nd} dados, ${opN}, ${m === 2 ? 'par o impar' : 'mód 3'}: ${tot} ronda${tot === 1 ? '' : 's'}`)}</caption><tr><th scope="col">${T('Risultato', 'Resultado')}</th><th scope="col">${T('Turni', 'Rondas')}</th><th scope="col">${T('Quota', 'Parte')}</th><th scope="col">${T('Probabilità esatta', 'Probabilidad exacta')}</th></tr>`;
+      const opN = op === 'mul' ? T('prodotto', 'producto') : T('sum', 'suma');
+      let h = `<table class="pz-tbl dc-t"><caption>${T(`Conteggio per ${nd} dadi, ${opN}, ${m === 2 ? 'pari o dispari' : 'mod 3'}: ${tot} round${tot === 1 ? '' : ''}`, `Conteo con ${nd} dados, ${opN}, ${m === 2 ? 'par o impar' : 'mód 3'}: ${tot} ronda${tot === 1 ? '' : ''}`)}</caption><tr><th scope="col">${T('Risultato', 'Resultado')}</th><th scope="col">${T('Turni', 'Rondas')}</th><th scope="col">${T('Quota', 'Parte')}</th><th scope="col">${T('Probabilità esatta', 'Probabilidad exacta')}</th></tr>`;
       for (let r = 0; r < m; r++) { const pc = tot ? Math.round(100 * t[r] / tot) : 0;
         h += `<tr><th scope="row">${name(r)}</th><td>${t[r]}</td><td><span class="bar" style="width:${pc}%"></span> ${pc}%</td><td>${tot >= 10 ? frac(...ex[r]) : `<i>${T('gioca 10 turni', 'juega 10 rondas')}</i>`}</td></tr>`; }
       $('#dc-tally').innerHTML = h + '</table>';
@@ -532,7 +532,7 @@
       const [a, b] = exact()[r], p = pay[key()][r];
       const num = Math.round((a * p - (b - a)) * 100), den = b * 100, g = gcd(num, den) || 1;
       const val = num === 0 ? '0' : `${num < 0 ? '−' : '+'}${frac(Math.abs(num) / g, den / g)}`;
-      const verdict = num === 0 ? T('fair', 'justa') : num > 0 ? T('ti favorisce', 'te favorece') : T('favorisce il banco', 'favorece a la mesa');
+      const verdict = num === 0 ? T('equa', 'justa') : num > 0 ? T('ti favorisce', 'te favorece') : T('favorisce il banco', 'favorece a la mesa');
       return `${val} (${verdict})`;
     }
     $('#dc-fair').addEventListener('input', e => { const x = e.target.closest('input'); if (!x) return; const r = +x.dataset.r; pay[key()][r] = Math.max(0, +x.value || 0); $('#dc-g' + r).textContent = gainText(r); });
@@ -587,7 +587,7 @@
     let cur = P[0]; const state = {};
     const grid = $('#mm-grid'), stat = $('#mm-stat');
     const shText = s => [s[0] === null ? '' : (s[0] ? T('O', 'I') : T('E', 'P')), s[1] === null ? '' : 'r' + s[1]].filter(Boolean).join(' ');
-    const shWords = s => [s[0] === null ? '' : (s[0] ? T('odd', 'impar') : T('even', 'par')), s[1] === null ? '' : T(`remainder ${s[1]} mod 3`, `residuo ${s[1]} mód 3`)].filter(Boolean).join(', ');
+    const shWords = s => [s[0] === null ? '' : (s[0] ? T('dispari', 'impar') : T('pari', 'par')), s[1] === null ? '' : T(`resto ${s[1]} mod 3`, `residuo ${s[1]} mód 3`)].filter(Boolean).join(', ');
     const dotWord = k => k === 'B' ? T('punto nero (prodotto 1 mod 7)', 'punto negro (producto 1 mód 7)') : T('punto bianco (somma 0 mod 7)', 'punto blanco (suma 0 mód 7)');
     function render() {
       const pz = cur, n = pz.n, v = state[pz.id] || (state[pz.id] = Array(n * n).fill(null));
@@ -610,11 +610,11 @@
           if (pz.dots) {
             const R = pz.dots[`${i},${i + 1}`], D = pz.dots[`${i},${i + n}`], L = c > 0 && pz.dots[`${i - 1},${i}`], U = r > 0 && pz.dots[`${i - n},${i}`];
             if (R && c < n - 1) { extra += `<span class="dot r ${R}" aria-hidden="true"></span>`; words.push(dotWord(R) + T(' a destra', ' a la derecha')); }
-            if (D && r < n - 1) { extra += `<span class="dot d ${D}" aria-hidden="true"></span>`; words.push(dotWord(D) + T(' below', ' abajo')); }
+            if (D && r < n - 1) { extra += `<span class="dot d ${D}" aria-hidden="true"></span>`; words.push(dotWord(D) + T(' sotto', ' abajo')); }
             if (L) words.push(dotWord(L) + T(' a sinistra', ' a la izquierda'));
-            if (U) words.push(dotWord(U) + T(' above', ' arriba'));
+            if (U) words.push(dotWord(U) + T(' sopra', ' arriba'));
           }
-          if (g) words.push(T('given', 'dado'));
+          if (g) words.push(T('dato', 'dado'));
           h += `<div role="gridcell" class="${cls.join(' ')}" data-c="${i}">${extra}<input data-i="${i}" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="${esc(words.join('. ') + '.')}" value="${v[i] ?? ''}"${g ? ' readonly class="given"' : ''}></div>`;
         }
         h += '</div>';
@@ -642,7 +642,7 @@
         const where = T(`le caselle (${Math.floor(i / n) + 1}, ${i % n + 1}) e (${Math.floor(j / n) + 1}, ${j % n + 1})`, `las casillas (${Math.floor(i / n) + 1}, ${i % n + 1}) y (${Math.floor(j / n) + 1}, ${j % n + 1})`);
         if (k === 'B' && !prod) issues.push(T(`Il punto nero tra ${where} richiede prodotto 1 mod 7.`, `El punto negro entre ${where} pide producto 1 mód 7.`));
         else if (k === 'W' && !sum) issues.push(T(`Il punto bianco tra ${where} richiede somma 0 mod 7.`, `El punto blanco entre ${where} pide suma 0 mód 7.`));
-        else if (!k && (prod || sum)) issues.push(T(`Non c'è nessun punto tra ${where}, quindi non possono essere ${prod ? 'inverses' : 'opposites'}.`, `No hay punto entre ${where}, así que no pueden ser ${prod ? 'inversos' : 'opuestos'}.`));
+        else if (!k && (prod || sum)) issues.push(T(`Non c'è nessun punto tra ${where}, quindi non possono essere ${prod ? 'inversi' : 'opposti'}.`, `No hay punto entre ${where}, así que no pueden ser ${prod ? 'inversos' : 'opuestos'}.`));
         else continue;
         bad.add(i); bad.add(j);
       }
@@ -650,7 +650,7 @@
         if ((s[0] !== null && d % 2 !== s[0]) || (s[1] !== null && d % 3 !== s[1])) { issues.push(T(`Riga ${Math.floor(i / n) + 1}, colonna ${i % n + 1}: ${d} non corrisponde alla sua ombra (${shWords(s)}).`, `Fila ${Math.floor(i / n) + 1}, columna ${i % n + 1}: ${d} no coincide con su sombra (${shWords(s)}).`)); bad.add(i); } });
       grid.querySelectorAll('input').forEach(x => { const b = bad.has(+x.dataset.i); x.classList.toggle('bad', b); x.setAttribute('aria-invalid', String(b)); });
       const empty = v.filter(x => x === null).length;
-      say(stat, () => issues.length ? (issues.length > 4 ? issues.slice(0, 4).concat(T(`…e altri ${issues.length - 4} more.`, `…y ${issues.length - 4} más.`)) : issues).join('\n')
+      say(stat, () => issues.length ? (issues.length > 4 ? issues.slice(0, 4).concat(T(`…e altri ${issues.length - 4} da sistemare.`, `…y ${issues.length - 4} más.`)) : issues).join('\n')
         : empty ? T(`Nessun conflitto per ora. ${empty} caselle da riempire.`, `Sin conflictos por ahora. Faltan ${empty} casillas.`)
           : T('Risolto! Ogni regola torna.', '¡Resuelto! Se cumplen todas las reglas.'));
       stat.classList.toggle('ok', !issues.length && !empty);
@@ -688,20 +688,20 @@
       const qs = [...Q], hit = new Set();
       for (let i = 0; i < n * n; i++) if (qs.some(q => q !== i && attacks(q, i))) hit.add(i);
       board.style.setProperty('--n', n);
-      board.setAttribute('aria-label', T(`${n} by ${n} a ciambella`, `Tablero en dona de ${n} por ${n}`));
+      board.setAttribute('aria-label', T(`${n} × ${n} a ciambella`, `Tablero en dona de ${n} por ${n}`));
       let h = '';
       for (let r = 0; r < n; r++) { h += '<div role="row" class="qn-row">';
         for (let c = 0; c < n; c++) { const i = r * n + c, q = Q.has(i), under = hit.has(i);
-          const lab = T(`Riga ${r + 1}, colonna ${c + 1}: ${q ? 'queen' : 'empty'}${under ? (q ? ', attaccata' : ', attaccata') : ''}`, `Fila ${r + 1}, columna ${c + 1}: ${q ? 'reina' : 'vacía'}${under ? ', atacada' : ''}`);
+          const lab = T(`Riga ${r + 1}, colonna ${c + 1}: ${q ? 'regina' : 'vuota'}${under ? (q ? ', attaccata' : ', attaccata') : ''}`, `Fila ${r + 1}, columna ${c + 1}: ${q ? 'reina' : 'vacía'}${under ? ', atacada' : ''}`);
           h += `<div role="gridcell"><button type="button" data-i="${i}" class="qn-c${(r + c) % 2 ? ' dk' : ''}${q ? ' q' : ''}${q && under ? ' bad' : ''}${show && !q && under ? ' hit' : ''}" aria-label="${lab}">${q ? '♛' : show && under ? '·' : ''}</button></div>`; }
         h += '</div>'; }
       board.innerHTML = h;
       if (focusI != null) board.querySelector(`[data-i="${focusI}"]`).focus();
       const clash = qs.filter(q => qs.some(p => p !== q && attacks(p, q))).length;
       say(stat, () => Q.size === n && !clash ? T(`Tutte le ${n} regine sono al sicuro sulla tavola ${n} × ${n} a ciambella!`, `¡Las ${n} reinas están a salvo en la dona de ${n} × ${n}!`)
-        : T(`Regine: ${Q.size} of ${n}. Regine sotto attacco: ${clash}.`, `Reinas: ${Q.size} de ${n}. Reinas atacadas: ${clash}.`) + (clash ? T(' (Segnate con un cerchio.)', ' (Marcadas con un aro.)') : ''));
+        : T(`Regine: ${Q.size} su ${n}. Regine sotto attacco: ${clash}.`, `Reinas: ${Q.size} de ${n}. Reinas atacadas: ${clash}.`) + (clash ? T(' (Segnate con un cerchio.)', ' (Marcadas con un aro.)') : ''));
       stat.classList.toggle('ok', Q.size === n && !clash);
-      if (Q.size === n && !clash) solved('queens-' + n, `Regine su una ciambella ${n} × ${n} doughnut`, `Reinas en la dona de ${n} × ${n}`);
+      if (Q.size === n && !clash) solved('queens-' + n, `Regine su una ciambella ${n} × ${n} `, `Reinas en la dona de ${n} × ${n}`);
     }
     board.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; Q.has(i) ? Q.delete(i) : Q.add(i); render(i); });
     gridNav(board, () => n, 'button');
@@ -736,8 +736,8 @@
       grid.innerHTML = h;
       const tot = show * show;
       const g = gcd(a, b), odd = (a + b) % 2 === 1;
-      const msg = () => T(`Il saltatore (${a}, ${b}) raggiunge ${reached} delle ${tot} caselle mostrate${tor ? ` sulla ciambella ${n} × ${n} doughnut` : ''}.`, `El saltador (${a}, ${b}) llega a ${reached} de las ${tot} casillas que se ven${tor ? ` en la dona de ${n} × ${n}` : ''}.`)
-        + ' ' + T(`gcd(${a}, ${b}) = ${g}; ${a} + ${b} is ${odd ? 'odd' : 'even'}.`, `mcd(${a}, ${b}) = ${g}; ${a} + ${b} es ${odd ? 'impar' : 'par'}.`);
+      const msg = () => T(`Il saltatore (${a}, ${b}) raggiunge ${reached} delle ${tot} caselle mostrate${tor ? ` sulla ciambella ${n} × ${n} ` : ''}.`, `El saltador (${a}, ${b}) llega a ${reached} de las ${tot} casillas que se ven${tor ? ` en la dona de ${n} × ${n}` : ''}.`)
+        + ' ' + T(`gcd(${a}, ${b}) = ${g}; ${a} + ${b} è ${odd ? 'dispari' : 'pari'}.`, `mcd(${a}, ${b}) = ${g}; ${a} + ${b} es ${odd ? 'impar' : 'par'}.`);
       grid.setAttribute('aria-label', msg());
       say(stat, msg);
     }
@@ -811,14 +811,14 @@
         g.fillStyle = ink; g.fillText(txt, bx + 7, by + 19); }
       g.restore();
       const nl = shapes.filter(s => s.t === 'line').length, nc = shapes.filter(s => s.t === 'circle').length, ns = shapes.length - nl - nc;
-      const lab = () => T(`Mappa con ${nl} line${nl === 1 ? '' : 's'}, ${nc} circle${nc === 1 ? '' : 's'} and ${ns} segment${ns === 1 ? '' : 's'}. ${paint ? 'I paesi dispari sono a righe, quelli pari sono lisci.' : 'Colori spenti.'}`,
-        `Mapa con ${nl} recta${nl === 1 ? '' : 's'}, ${nc} círculo${nc === 1 ? '' : 's'} y ${ns} segmento${ns === 1 ? '' : 's'}. ${paint ? 'Los países impares están rayados y los pares, lisos.' : 'La pintura está apagada.'}`);
+      const lab = () => T(`Mappa con ${nl} rette${nl === 1 ? '' : ''}, ${nc} cerchi${nc === 1 ? '' : ''} e ${ns} segmenti${ns === 1 ? '' : ''}. ${paint ? 'I paesi dispari sono a righe, quelli pari sono lisci.' : 'Colori spenti.'}`,
+        `Mapa con ${nl} recta${nl === 1 ? '' : ''}, ${nc} círculo${nc === 1 ? '' : ''} y ${ns} segmento${ns === 1 ? '' : ''}. ${paint ? 'Los países impares están rayados y los pares, lisos.' : 'La pintura está apagada.'}`);
       cv.setAttribute('aria-label', lab());
       say(stat, () => {
         let s = '';
         if (probe) { const [c, l] = counts(probe[0], probe[1]), n = c + l;
-          s += T(`Questo punto sta dentro ${c} circle${c === 1 ? '' : 's'} e dal lato con le tacche di ${l} line${l === 1 ? '' : 's'}: ${n}, cioè ${n % 2 ? 'dispari (a righe)' : 'pari (liscio)'}. `,
-            `Este punto está dentro de ${c} círculo${c === 1 ? '' : 's'} y del lado marcado de ${l} recta${l === 1 ? '' : 's'}: ${n}, que es ${n % 2 ? 'impar (rayado)' : 'par (liso)'}. `); }
+          s += T(`Questo punto sta dentro ${c} cerchi${c === 1 ? '' : ''} e dal lato con le tacche di ${l} rette${l === 1 ? '' : ''}: ${n}, cioè ${n % 2 ? 'dispari (a righe)' : 'pari (liscio)'}. `,
+            `Este punto está dentro de ${c} círculo${c === 1 ? '' : ''} y del lado marcado de ${l} recta${l === 1 ? '' : ''}: ${n}, que es ${n % 2 ? 'impar (rayado)' : 'par (liso)'}. `); }
         if (!shapes.length) return s + T('Mappa vuota. Trascina sulla mappa, o premi Retta a caso o Cerchio a caso.', 'Mapa vacío. Arrastra sobre él, o pulsa Recta al azar o Círculo al azar.');
         s += lab() + ' ';
         s += ns ? T('La regola non vede i segmenti tratteggiati, quindi i paesi ai loro due lati prendono lo stesso colore. Esiste ancora una colorazione con due colori? (Vedi Spiegalo.)', 'La regla no ve los segmentos punteados, así que los países a ambos lados reciben el mismo color. ¿Hay ahora alguna coloración con dos colores? (Mira Explícalo.)')
@@ -922,9 +922,9 @@
       const needHoles = M.need + (M.fixed || []).length, total = (64 - needHoles) / M.n;
       say(stat, () => {
         if (msg) return msg();
-        if (holes.size < needHoles) return T(`Clicca ${needHoles - holes.size} square${needHoles - holes.size > 1 ? 's' : ''} da ritagliare come buco.`, `Haz clic en ${needHoles - holes.size} casilla${needHoles - holes.size > 1 ? 's' : ''} para recortarla${needHoles - holes.size > 1 ? 's' : ''} como hueco.`);
+        if (holes.size < needHoles) return T(`Caselle da ritagliare come buchi: ${needHoles - holes.size} ${needHoles - holes.size > 1 ? '' : ''} — fai clic sul tabellone.`, `Haz clic en ${needHoles - holes.size} casilla${needHoles - holes.size > 1 ? '' : ''} para recortarla${needHoles - holes.size > 1 ? '' : ''} como hueco.`);
         if (!open.length) return T(`Ricoperta! Ci stanno tutte le ${total} strisce.`, `¡Embaldosado! Caben las ${total} tiras.`);
-        return T(`Strisce posate: ${strips.length} of ${total}. Caselle libere: ${open.length}.`, `Tiras colocadas: ${strips.length} de ${total}. Casillas libres: ${open.length}.`) + (sel !== null ? T(' Ora clicca una casella in linea con quella selezionata.', ' Ahora haz clic en una casilla alineada con la seleccionada.') : '');
+        return T(`Strisce posate: ${strips.length} su ${total}. Caselle libere: ${open.length}.`, `Tiras colocadas: ${strips.length} de ${total}. Casillas libres: ${open.length}.`) + (sel !== null ? T(' Ora clicca una casella in linea con quella selezionata.', ' Ahora haz clic en una casilla alineada con la seleccionada.') : '');
       });
       stat.classList.toggle('ok', holes.size >= needHoles && !open.length);
       $('#st-rules').innerHTML = M.n === 2
@@ -986,9 +986,9 @@
       say(stat, () => {
         if (selfTouch()) return T(`Con m = ${m} e k = ${k}, uno dei passi 1, k, k − 1 è 0 mod ${m}, quindi ogni esagono tocca una copia del suo stesso paese. Nessuna colorazione può funzionare: prova un'altra torsione.`,
           `Con m = ${m} y k = ${k}, uno de los pasos 1, k, k − 1 es 0 módulo ${m}, así que cada hexágono toca una copia de su propio país. Ninguna coloración funciona: prueba otro giro.`);
-        let s = T(`Ogni paese tocca ${nbrs(0).length} other${nbrs(0).length === 1 ? '' : 's'}${touchAll ? ': tutti' : ''} (il paese 0 tocca ${nbrs(0).join(', ')}). `,
-          `Cada país toca a ${nbrs(0).length} otro${nbrs(0).length === 1 ? '' : 's'}${touchAll ? ': a todos' : ''} (el país 0 toca a ${nbrs(0).join(', ')}). `);
-        s += T(`Colorati ${col.slice(0, m).filter(p => p >= 0).length} of ${m} paesi con ${used.size} color${used.size === 1 ? '' : 's'}. Scontri: ${bad.size}.`, `Pintados ${col.slice(0, m).filter(p => p >= 0).length} de ${m} países con ${used.size} color${used.size === 1 ? '' : 'es'}. Choques: ${bad.size}.`);
+        let s = T(`Ogni paese tocca ${nbrs(0).length} altri${nbrs(0).length === 1 ? '' : ''}${touchAll ? ': tutti' : ''} (il paese 0 tocca ${nbrs(0).join(', ')}). `,
+          `Cada país toca a ${nbrs(0).length} otro${nbrs(0).length === 1 ? '' : ''}${touchAll ? ': a todos' : ''} (el país 0 toca a ${nbrs(0).join(', ')}). `);
+        s += T(`Colorati ${col.slice(0, m).filter(p => p >= 0).length} su ${m} paesi; colori usati: ${used.size} in tutto${used.size === 1 ? '' : ''}. Scontri: ${bad.size}.`, `Pintados ${col.slice(0, m).filter(p => p >= 0).length} de ${m} países con ${used.size} in tutto${used.size === 1 ? '' : 'es'}. Choques: ${bad.size}.`);
         if (bad.size) s += T(' I paesi in conflitto hanno un cerchio tratteggiato e un “!”.', ' Los países que chocan tienen un aro punteado y un «!».');
         if (done && !bad.size) s += used.size === chi() ? T(` Risolto con ${used.size} colori, il minimo possibile per questa mappa!`, ` ¡Resuelto con ${used.size} colores, la menor cantidad posible para este mapa!`)
           : T(` Risolto con ${used.size} colori. Ce la fai con meno?`, ` Resuelto con ${used.size} colores. ¿Puedes con menos?`);
@@ -1020,7 +1020,7 @@
     const madeBy = (a, b) => tris().filter(t => t.some(([x, y]) => x === a && y === b) && isRain(t)).length;
     const xy = (a, b) => { const side = 440 / n; return [40 + side * a + side / 2 * b, 440 - side * Math.sqrt(3) / 2 * b]; };
     function start() { L = {}; for (const [a, b] of verts()) L[key(a, b)] = -1; L[key(0, 0)] = 0; L[key(n, 0)] = 1; L[key(0, n)] = 2; turn = 1; over = 0; loser = 0; busy = false; last = null; msg = null; render(); }
-    const sideName = (a, b) => { const s = allowed(a, b); return s.length === 3 ? T('inside', 'interior') : s.length === 1 ? T('corner', 'esquina') : T(`sul lato ${PAL[s[0]].s}–${PAL[s[1]].s} side`, `en el lado ${PAL[s[0]].s}–${PAL[s[1]].s}`); };
+    const sideName = (a, b) => { const s = allowed(a, b); return s.length === 3 ? T('all\'interno', 'interior') : s.length === 1 ? T('in un angolo', 'esquina') : T(`sul lato ${PAL[s[0]].s}–${PAL[s[1]].s} del triangolo`, `en el lado ${PAL[s[0]].s}–${PAL[s[1]].s}`); };
     const full = () => verts().every(([a, b]) => L[key(a, b)] >= 0);
     function move(a, b, p) {
       L[key(a, b)] = p; last = key(a, b);
@@ -1031,7 +1031,7 @@
       msg = null;
       if (busy) return;
       if (L[key(a, b)] >= 0) { msg = () => T('Quel punto è già colorato.', 'Ese punto ya está coloreado.'); render(key(a, b)); return; }
-      if (!allowed(a, b).includes(brush)) { const s = allowed(a, b); msg = () => T(`Questo punto è ${sideName(a, b)}: solo ${s.map(p => PAL[p].s).join(' or ')}.`, `Este punto está ${sideName(a, b)}: solo ${s.map(p => PAL[p].s).join(' o ')}.`); render(key(a, b)); return; }
+      if (!allowed(a, b).includes(brush)) { const s = allowed(a, b); msg = () => T(`Questo punto è ${sideName(a, b)}: solo ${s.map(p => PAL[p].s).join(' o ')}.`, `Este punto está ${sideName(a, b)}: solo ${s.map(p => PAL[p].s).join(' o ')}.`); render(key(a, b)); return; }
       move(a, b, brush);
       if (!over && vs === 'cpu' && turn === 2 && !full()) { busy = true; setTimeout(() => { cpu(); busy = false; render(); }, 450); }
       render(key(a, b));
@@ -1049,7 +1049,7 @@
         h += `<polygon points="${P.map(p => p.join(',')).join(' ')}" class="rb-t${rain ? ' rain' : ''}"/>`;
         if (rain) { const cx = (P[0][0] + P[1][0] + P[2][0]) / 3, cy = (P[0][1] + P[1][1] + P[2][1]) / 3; h += `<text x="${cx}" y="${cy + 7}" text-anchor="middle" class="rb-star">✦</text>`; } }
       for (const [a, b] of verts()) { const [x, y] = xy(a, b), p = L[key(a, b)], fixed = (a === 0 && b === 0) || (a === n && b === 0) || (a === 0 && b === n);
-        const lab = T(`Punto ${a},${b}, ${sideName(a, b)}: ${p >= 0 ? palName(p) : 'empty'}`, `Punto ${a},${b}, ${sideName(a, b)}: ${p >= 0 ? palName(p) : 'vacío'}`);
+        const lab = T(`Punto ${a},${b}, ${sideName(a, b)}: ${p >= 0 ? palName(p) : 'vuota'}`, `Punto ${a},${b}, ${sideName(a, b)}: ${p >= 0 ? palName(p) : 'vacío'}`);
         h += `<g class="rb-v${last === key(a, b) ? ' last' : ''}" data-k="${key(a, b)}" ${fixed ? '' : 'tabindex="0" role="button"'} aria-label="${esc(lab)}">`
           + `<circle cx="${x}" cy="${y}" r="${n > 5 ? 14 : 16}" fill="${p >= 0 ? PAL[p].c : 'var(--bg)'}" class="${allowed(a, b).length === 2 ? 'edge' : ''}"/>`
           + (p >= 0 ? `<text x="${x}" y="${y + 6}" text-anchor="middle" fill="${PAL[p].t}" class="rb-s">${PAL[p].s}</text>` : '') + '</g>'; }
@@ -1064,7 +1064,7 @@
         if (over) s += T(`${nm(loser)} ha fatto un arcobaleno${vs === 'cpu' ? (loser === 1 ? ': questa la perdi.' : ': hai vinto!') : ` e perde.`} `, `${nm(loser)} ${vs === 'cpu' && loser === 1 ? 'hiciste' : 'hizo'} un arcoíris${vs === 'cpu' ? (loser === 1 ? ': pierdes esta.' : ': ¡ganas!') : ' y pierde.'} `);
         else if (!full()) s += busy ? T('Il computer sta pensando… ', 'La computadora está pensando… ') : vs === 'cpu' ? T('Tocca a te. ', 'Tu turno. ') : T(`Giocatore ${turn}: tocca a te. `, `Turno del jugador ${turn}. `);
         s += T(`Arcobaleni sulla tavola: ${rc}.`, `Arcoíris en el tablero: ${rc}.`);
-        if (full()) s += ' ' + T(`La tavola è piena, con ${rc} rainbow${rc === 1 ? '' : 's'}: un numero ${rc % 2 ? 'odd' : 'even'} — riprova e riempila in un altro modo.`, `El tablero está lleno, con ${rc} arcoíris: un número ${rc % 2 ? 'impar' : 'par'}. Vuelve a jugar y llénalo de otra manera.`);
+        if (full()) s += ' ' + T(`La tavola è piena. Arcobaleni: ${rc} in tutto${rc === 1 ? '' : ''}: un numero ${rc % 2 ? 'dispari' : 'pari'} — riprova e riempila in un altro modo.`, `El tablero está lleno, con ${rc} arcoíris: un número ${rc % 2 ? 'impar' : 'par'}. Vuelve a jugar y llénalo de otra manera.`);
         else if (over) s += ' ' + T('Continua a colorare per riempire la tavola e conta gli arcobaleni.', 'Sigue coloreando hasta llenar el tablero y cuenta los arcoíris.');
         return s;
       });

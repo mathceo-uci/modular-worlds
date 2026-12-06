@@ -208,7 +208,7 @@
 <section class="band"><div class="wrap pager"><a href="ch1.html">← Capítulo 1: Mojadito</a><a href="index.html">Sumário</a><a href="ch3.html">Capítulo 3: A Forja de Euclides →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 2 · rascunho · UCI Math CEO<br><span class="credit">Estilo aquarela inspirado nas ilustrações de Roberto Forero para o Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=8c6c796db1"></script>
+<script src="book.js?v=75c640481a"></script>
 <script>
 {
 const {$,gcd,lcm}=MW;
@@ -241,9 +241,9 @@ MW.cards($('#cards'),[
 const R={q:null,streak:0,done:false};
 const rnd=n=>Math.floor(Math.random()*n);
 function nextR(){const d=2+rnd(9),e=2+rnd(9),s=1+rnd(25),t=1+rnd(25);R.q=[s,d,t,e];R.ans=firstMeet(s,d,t,e);R.done=false;
-  $('#rq').textContent=`start ${s}, passo ${d}   e   início ${t}, passo ${e}`;$('#ra').value='';$('#rout').textContent='';$('#rout').className='verdict'}
+  $('#rq').textContent=`início ${s}, passo ${d}   e   início ${t}, passo ${e}`;$('#ra').value='';$('#rout').textContent='';$('#rout').className='verdict'}
 function say(ok,msg){if(R.done)return;R.done=true;R.streak=ok?R.streak+1:0;$('#rout').textContent=msg;$('#rout').className='verdict '+(ok?'ok':'no');$('#rstreak').textContent='Sequência: '+R.streak}
-const why=()=>{const[s,d,t,e]=R.q;return `gcd(${d}, ${e}) = ${gcd(d,e)} and ${s} − ${t} = ${neg(s-t)}`};
+const why=()=>{const[s,d,t,e]=R.q;return `gcd(${d}, ${e}) = ${gcd(d,e)} e ${s} − ${t} = ${neg(s-t)}`};
 $('#rcheck').addEventListener('click',()=>{const v=parseInt($('#ra').value,10);if(!(v>0)){$('#rout').textContent='Digite primeiro um peso.';return}
   if(R.ans===null)say(false,`Eles nunca se encontram: ${why()}.`);else say(v===R.ans,v===R.ans?`Isso! ${v}, depois a cada ${lcm(R.q[1],R.q[3])}.`:`Quase: o primeiro peso em comum é ${R.ans}.`)});
 $('#rnever').addEventListener('click',()=>{if(R.ans===null)say(true,`Nunca, demonstrado: ${why()}, e o mdc não divide a diferença.`);else say(false,`Eles se encontram, sim, primeiro em ${R.ans}.`)});
@@ -281,7 +281,7 @@ for a, b in [(4, 6), (6, 9), (12, 18), (7, 13), (20, 30), (21, 6)]:
 {status:$('#pystat')});
 }
 </script>
-<script src="notes.js?v=a53f3edce1"></script>
-<script src="practice.js?v=1c3c0f3088"></script>
+<script src="notes.js?v=011c114ea0"></script>
+<script src="practice.js?v=0feca3eda1"></script>
 </body>
 </html>

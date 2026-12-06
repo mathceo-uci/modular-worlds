@@ -1,10 +1,11 @@
-# Rebuilds search-index.js whenever a page of the book changes on main,
-# so the book's search always covers every chapter, lab and room.
+# Rebuilds the language editions (es/, it/, pt/ from i18n/ catalogs), asset stamps and the
+# search indexes whenever a page of the book changes on main, so every edition and its
+# search always cover every chapter, lab and room.
 name: Rebuild search index
 on:
   push:
     branches: [main]
-    paths: ['*.html', '*.js', '*.css', 'tools/*.mjs', '!search-index.js']
+    paths: ['*.html', '*.js', '*.css', 'tools/*.mjs', 'tools/i18n.py', 'i18n/**', '!search-index.js']
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,19 +20,30 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Install Playwright and Chromium
         run: |
           npm install --no-save --no-package-lock playwright@1
           npx playwright install --with-deps chromium
       - name: Stamp scripts and styles (so browsers never mix a new page with an old cached script)
         run: node tools/stamp-assets.mjs
-      - name: Build the index
-        run: node tools/build-search-index.mjs
+      - name: Build the Spanish, Italian and Portuguese editions
+        run: |
+          pip install --quiet beautifulsoup4
+          python3 tools/i18n.py extract
+          python3 tools/i18n.py build
+          for l in es it pt; do (cd $l && node ../tools/stamp-assets.mjs); done
+      - name: Build the indexes
+        run: |
+          node tools/build-search-index.mjs
+          for l in es it pt; do node tools/build-search-index.mjs $l; done
       - name: Commit if it changed
         run: |
-          if git diff --quiet -- search-index.js ':(glob)*.html'; then echo "Index already up to date."; exit 0; fi
+          if [ -z "$(git status --porcelain -- search-index.js ':(glob)*.html' es it pt i18n)" ]; then echo "Index already up to date."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add -- search-index.js ':(glob)*.html'
-          git commit -m "Rebuild search index and asset stamps"
+          git add -- search-index.js ':(glob)*.html' es it pt i18n
+          git commit -m "Rebuild editions, search indexes and asset stamps"
           git push

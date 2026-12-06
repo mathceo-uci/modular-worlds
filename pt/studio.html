@@ -64,7 +64,7 @@ input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-rad
 </div>
 <aside class="box thm">
 <h3>Como guardar uma pintura</h3>
-<p style="margin:0">Aperte <b>Tirar um retrato</b> embaixo de qualquer tela. A imagem aparece abaixo dos controles: clique com o botão direito (ou toque e segure no celular) para salvá-la. Compartilhe as melhores com a sua tripulação, junto com as configurações que as criaram.</p>
+<p style="margin:0">Aperte <b>Fazer um still</b> embaixo de qualquer tela. A imagem aparece abaixo dos controles: clique com o botão direito (ou toque e segure no celular) para salvá-la. Compartilhe as melhores com a sua tripulação, junto com as configurações que as criaram.</p>
 </aside>
 </div></section>
 <section class="band piece" id="weave"><div class="wrap">
@@ -78,7 +78,7 @@ input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-rad
 <div class="field"><span class="lbl">Forma do ladrilho</span><div class="seg" id="weave-shape"></div></div>
 <div class="field"><span class="lbl">Cores, uma por resto</span><div class="swatches" id="weave-sw"></div></div>
 <div class="field"><label class="lbl" for="weave-pal">Paleta</label><select id="weave-pal"></select></div>
-<div class="row"><button id="weave-rand">Me surpreenda</button><button class="primary" id="weave-still">Tirar um retrato</button></div>
+<div class="row"><button id="weave-rand">Me surpreenda</button><button class="primary" id="weave-still">Fazer um still</button></div>
 <div class="still" id="weave-out"></div>
 </div>
 </div></section>
@@ -92,7 +92,7 @@ input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-rad
 <div class="field"><span class="lbl">Múltiplos de m</span><div class="seg" id="pascal-zero"></div></div>
 <div class="field"><span class="lbl">Cores, uma por resto</span><div class="swatches" id="pascal-sw"></div></div>
 <div class="field"><label class="lbl" for="pascal-pal">Paleta</label><select id="pascal-pal"></select></div>
-<div class="row"><button id="pascal-rand">Me surpreenda</button><button class="primary" id="pascal-still">Tirar um retrato</button></div>
+<div class="row"><button id="pascal-rand">Me surpreenda</button><button class="primary" id="pascal-still">Fazer um still</button></div>
 <div class="still" id="pascal-out"></div>
 </div>
 </div></section>
@@ -106,7 +106,7 @@ input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-rad
 <div class="field"><label class="lbl" for="circle-w">Espessura da linha<output id="circle-w-o"></output></label><input id="circle-w" max="3" min="0.3" step="0.1" type="range" value="0.8"></div>
 <div class="field"><span class="lbl">Cores: primeira linha, última linha, fundo</span><div class="swatches" id="circle-sw"></div></div>
 <div class="field"><label class="lbl" for="circle-pal">Paleta</label><select id="circle-pal"></select></div>
-<div class="row"><button aria-pressed="false" id="circle-play">Variar o multiplicador aos poucos</button><button class="primary" id="circle-still">Tirar um retrato</button></div>
+<div class="row"><button aria-pressed="false" id="circle-play">Variar o multiplicador aos poucos</button><button class="primary" id="circle-still">Fazer um still</button></div>
 <div class="still" id="circle-out"></div>
 </div>
 </div></section>
@@ -121,7 +121,7 @@ input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-rad
 <div class="field"><span class="lbl">Cores, uma por passo</span><div class="swatches" id="quilt-sw"></div></div>
 <div class="field"><label class="lbl" for="quilt-pal">Paleta</label><select id="quilt-pal"></select></div>
 <p aria-live="polite" class="note" id="quilt-info"></p>
-<div class="row"><button id="quilt-rand">Me surpreenda</button><button class="primary" id="quilt-still">Tirar um retrato</button></div>
+<div class="row"><button id="quilt-rand">Me surpreenda</button><button class="primary" id="quilt-still">Fazer um still</button></div>
 <div class="still" id="quilt-out"></div>
 </div>
 </div></section>
@@ -135,7 +135,7 @@ input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-rad
 <div class="field"><span class="lbl">Acender</span><div class="seg" id="spiral-hi"></div></div>
 <div class="field"><span class="lbl">Cores, uma por resto</span><div class="swatches" id="spiral-sw"></div></div>
 <div class="field"><label class="lbl" for="spiral-pal">Paleta</label><select id="spiral-pal"></select></div>
-<div class="row"><button id="spiral-rand">Me surpreenda</button><button class="primary" id="spiral-still">Tirar um retrato</button></div>
+<div class="row"><button id="spiral-rand">Me surpreenda</button><button class="primary" id="spiral-still">Fazer um still</button></div>
 <div class="still" id="spiral-out"></div>
 </div>
 </div></section>
@@ -146,7 +146,7 @@ input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-rad
 <p class="note">Linha <i class="v">a</i>, coluna <i class="v">k</i>: a cor de <i class="v">a</i><sup><i class="v">k</i></sup> mod <i class="v">n</i>. Cada linha é um ciclo. Quando <i class="v">n</i> é primo, olhe a última coluna; depois procure linhas que usam todas as cores antes de se repetir.</p></div>
 <div class="field"><label class="lbl" for="pw-n">Módulo n<output id="pw-n-o"></output></label><input id="pw-n" max="41" min="3" type="range" value="11"></div>
 <div class="field"><span class="lbl">Coloração</span><div class="seg" id="pw-mode"></div></div>
-<div class="row"><button class="primary" id="pw-still">Tirar um retrato</button></div>
+<div class="row"><button class="primary" id="pw-still">Fazer um still</button></div>
 <p aria-live="polite" class="status" id="pw-info"></p>
 <div class="still" id="pw-out"></div>
 </div>
@@ -162,7 +162,7 @@ input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-rad
 <label>nos eixos<input aria-label="Cor dos primos nos eixos" id="gs-c2" type="color" value="#c8401a"></label>
 <label>papel<input aria-label="Cor do papel" id="gs-c3" type="color" value="#fffaf0"></label></div></div>
 <div class="field"><span class="lbl">Forma</span><div class="seg" id="gs-shape"></div></div>
-<div class="row"><button class="primary" id="gs-still">Tirar um retrato</button></div>
+<div class="row"><button class="primary" id="gs-still">Fazer um still</button></div>
 <p aria-live="polite" class="status" id="gs-info"></p>
 <div class="still" id="gs-out"></div>
 </div>
@@ -187,7 +187,7 @@ input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-rad
 <div class="field"><span class="lbl">Regra: (x, y) → (a·x + b·y, c·x + d·y) mod N</span>
 <div class="row"><label>a <input id="ma" style="width:4.5em" type="number" value="1"></label><label>b <input id="mb" style="width:4.5em" type="number" value="1"></label><label>c <input id="mc" style="width:4.5em" type="number" value="1"></label><label>d <input id="md" style="width:4.5em" type="number" value="2"></label></div></div>
 <div class="field"><span class="lbl">Regras para experimentar</span><div class="seg" id="rules"></div></div>
-<div class="row"><button class="primary" id="step">Um passo</button><button aria-pressed="false" id="play">Rodar</button><button id="reset">Recomeçar</button><button id="still">Tirar um retrato</button></div>
+<div class="row"><button class="primary" id="step">Um passo</button><button aria-pressed="false" id="play">Rodar</button><button id="reset">Recomeçar</button><button id="still">Fazer um still</button></div>
 <p aria-live="polite" class="status" id="info"></p>
 <div class="still" id="out"></div>
 </div>
@@ -252,8 +252,8 @@ input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-rad
 <section class="band alt"><div class="wrap pager"><a href="rooms.html">← Todas as salas</a><a href="sound.html">A Sala do Som →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · O Ateliê dos Artistas · rascunho · UCI Math CEO</div></footer>
 <script>if(location.hash==='#rooms')location.replace('rooms.html')</script>
-<script src="book.js?v=8c6c796db1"></script>
-<script src="rooms.js?v=dfbc8760ac"></script>
+<script src="book.js?v=75c640481a"></script>
+<script src="rooms.js?v=d0fd747bfd"></script>
 <script>
 {
 const {$}=MW;
@@ -283,7 +283,7 @@ function setup(id,opt){
 }
 function swatches(P){
   const n=P.count(P),box=$('#'+P.id+'-sw');
-  box.innerHTML=Array.from({length:n},(_,i)=>`<label>${P.labels?P.labels[i]:i}<input type="color" data-i="${i}" value="${P.colors[i%P.colors.length]}" aria-label="Colour for ${P.labels?P.labels[i]:'leftover '+i}"></label>`).join('');
+  box.innerHTML=Array.from({length:n},(_,i)=>`<label>${P.labels?P.labels[i]:i}<input type="color" data-i="${i}" value="${P.colors[i%P.colors.length]}" aria-label="Colour for ${P.labels?P.labels[i]:'resto '+i}"></label>`).join('');
   box.oninput=e=>{const i=+e.target.dataset.i;P.colors[i]=e.target.value;render(P)};
 }
 function ctx(P){const c=P.cv,d=window.devicePixelRatio||1,W=c.clientWidth||500,H=c.clientHeight||500;c.width=Math.round(W*d);c.height=Math.round(H*d);const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return[g,W,H]}
@@ -303,7 +303,7 @@ setup('weave',{pal:'Mojadito',ranges:['m','n'],
      if(shape==='sq')g.fillRect(j*s,i*s,s+0.5,s+0.5);
      else if(shape==='dot'){g.beginPath();g.arc(j*s+s/2,i*s+s/2,s*0.42,0,7);g.fill()}
      else{g.beginPath();g.moveTo(j*s+s/2,i*s+1);g.lineTo(j*s+s-1,i*s+s/2);g.lineTo(j*s+s/2,i*s+s-1);g.lineTo(j*s+1,i*s+s/2);g.fill()}}
-   P.cv.setAttribute('aria-label',`Trama de restos: ${n} by ${n} ladrilhos coloridos por (${$('#weave-rule [aria-pressed=true]').textContent}) mod ${m}`)}});
+   P.cv.setAttribute('aria-label',`Trama de restos: ${n} por ${n} ladrilhos coloridos por (${$('#weave-rule [aria-pressed=true]').textContent}) mod ${m}`)}});
 
 /* 2 Pascal */
 setup('pascal',{pal:'Cravo-de-defunto',ranges:['m','r'],segs:[['zero',[['show','Pintá-los'],['blank','Deixar em branco']],'blank']],
@@ -344,8 +344,8 @@ setup('quilt',{pal:'Papel picado',ranges:['a','b'],segs:[['arc',[['plain','Quadr
      qs.push(q);step++}
    function draw1(x,y,s,col,st){const X=ox+x*sc,Y=oy+y*sc,S=s*sc;g.fillStyle=col;g.fillRect(X,Y,S,S);g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=Math.max(0.5,Math.min(2,S/40));g.strokeRect(X,Y,S,S);
      if(arc==='arc'&&S>3){g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=Math.max(0.8,Math.min(3,S/30));g.beginPath();const c=[[X+S,Y+S,Math.PI,1.5*Math.PI],[X,Y+S,1.5*Math.PI,2*Math.PI],[X,Y,0,0.5*Math.PI],[X+S,Y,0.5*Math.PI,Math.PI]][st%4];g.arc(c[0],c[1],S,c[2],c[3]);g.stroke()}}
-   const gg=MW.gcd(a,b);$('#quilt-info').textContent=`${a} × ${b}: ${qs.length} step${qs.length>1?'s':''}, quadrados por passo ${qs.join(', ')}. O menor quadrado é ${gg} × ${gg}, então mdc(${a}, ${b}) = ${gg}.`;
-   P.cv.setAttribute('aria-label',`Colcha de Euclides para ${a} by ${b}: ${qs.length} cores de quadrados, menor quadrado ${gg}`)}});
+   const gg=MW.gcd(a,b);$('#quilt-info').textContent=`${a} × ${b}: ${qs.length} passo${qs.length>1?'s':''}, quadrados por passo ${qs.join(', ')}. O menor quadrado é ${gg} × ${gg}, então mdc(${a}, ${b}) = ${gg}.`;
+   P.cv.setAttribute('aria-label',`Colcha de Euclides para ${a} por ${b}: ${qs.length} cores de quadrados, menor quadrado ${gg}`)}});
 
 /* 5 number spiral */
 const isP=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
@@ -379,7 +379,7 @@ function drawPow(){const cv=$('#cv-power'),[g,W,H]=R.ctx(cv),n=+$('#pw-n').value
   for(let a=1;a<n;a++)if(m<=24||a%5===0||a===1)g.fillText(a,ox-4,oy+(a-0.5)*c);
   g.textAlign='center';for(let k=1;k<=m;k++)if(m<=24||k%5===0||k===1)g.fillText(k,ox+(k-0.5)*c,oy-9);
   const isPrime=phi===m;
-  $('#pw-info').textContent=`n = ${n}${isPrime?' (prime)':''}. Linhas coprimas com ${n}: ${phi}.\n`+(isPrime?`Última coluna: toda linha vale 1 ali, porque a^${m} ≡ 1 (mod ${n}) (Fermat).\n`:'')+(prims.length?`Raízes primitivas (linhas que usam todos os ${phi} valores antes de se repetir): ${prims.join(', ')}.`:`Não há raízes primitivas mod ${n}: nenhuma linha alcança todos os ${phi} values.`);
+  $('#pw-info').textContent=`n = ${n}${isPrime?' (prime)':''}. Linhas coprimas com ${n}: ${phi}.\n`+(isPrime?`Última coluna: toda linha vale 1 ali, porque a^${m} ≡ 1 (mod ${n}) (Fermat).\n`:'')+(prims.length?`Raízes primitivas (linhas que usam todos os ${phi} valores antes de se repetir): ${prims.join(', ')}.`:`Não há raízes primitivas mod ${n}: nenhuma linha alcança todos os ${phi} valores.`);
   cv.setAttribute('aria-label',`Tabela de potências mod ${n}: linhas a de 1 a ${m}, colunas k de 1 a ${m}, colorida por a elevado a k mod ${n}. Raízes primitivas: ${prims.join(', ')||'none'}`)}
 $('#pw-still').onclick=()=>R.still('#cv-power','#pw-out','uma tabela de potências');
 
@@ -419,8 +419,8 @@ function stepOnce(){const[a,b,c,d]=M(),src=cur.data,img=new ImageData(N,N),dst=i
 function same(){const a=cur.data,b=orig.data;for(let i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true}
 function show(){const cv=$('#cv'),[g,W,H]=R.ctx(cv),o=document.createElement('canvas');o.width=o.height=N;o.getContext('2d').putImageData(cur,0,0);g.imageSmoothingEnabled=false;g.clearRect(0,0,W,H);g.drawImage(o,0,0,W,H);
   const m=M(),det=m[0]*m[3]-m[1]*m[2],gd=gcd(Math.abs(det),N),ord=gd===1?order(m,N):null;
-  $('#info').textContent=`N = ${N}. Regra (x, y) → (${m[0]}x + ${m[1]}y, ${m[2]}x + ${m[3]}y) mod ${N}.\nDeterminante ad − bc = ${det}; mdc(${det}, ${N}) = ${gd}. `+(gd===1?`A regra é um embaralhamento de verdade, e volta depois de ${ord===null?'mais de 20.000':ord} steps.`:`Não é um embaralhamento: pixels diferentes caem no mesmo lugar, então a imagem perde informação e nunca mais pode voltar.`)+`\nPassos dados: ${steps}.`+(steps>0&&gd===1&&same()?' A original voltou!':'');
-  cv.setAttribute('aria-label',`A imagem depois de ${steps} steps${steps>0&&same()?', de volta à original':''}`)}
+  $('#info').textContent=`N = ${N}. Regra (x, y) → (${m[0]}x + ${m[1]}y, ${m[2]}x + ${m[3]}y) mod ${N}.\nDeterminante ad − bc = ${det}; mdc(${det}, ${N}) = ${gd}. `+(gd===1?`A regra é um embaralhamento de verdade, e volta depois de ${ord===null?'mais de 20.000':ord} passos.`:`Não é um embaralhamento: pixels diferentes caem no mesmo lugar, então a imagem perde informação e nunca mais pode voltar.`)+`\nPassos dados: ${steps}.`+(steps>0&&gd===1&&same()?' A original voltou!':'');
+  cv.setAttribute('aria-label',`A imagem depois de ${steps} passos${steps>0&&same()?', de volta à original':''}`)}
 function reset(){N=+$('#N').value;orig=scene(N,pic);cur=new ImageData(new Uint8ClampedArray(orig.data),N,N);steps=0;show()}
 R.range('N',reset);
 R.seg('pic',[['harbor','Porto'],['letters','Tabuleiro de xadrez'],['photo','Minha foto']],'harbor',v=>{if(v==='photo'&&!userImg){$('#up').click();return}pic=v;reset()});
@@ -433,14 +433,14 @@ $('#reset').onclick=reset;
 $('#still').onclick=()=>R.still('#cv','#out','uma imagem embaralhada');
 $('#play').onclick=e=>{playing=!playing;e.target.setAttribute('aria-pressed',playing);e.target.textContent=playing?'Parar':'Rodar';cancelAnimationFrame(raf);let lt=0;
   const tick=ts=>{if(!playing)return;if(ts-lt>(R.reduce?900:320)){stepOnce();show();lt=ts;if(same()){playing=false;e.target.setAttribute('aria-pressed','false');e.target.textContent='Rodar';return}}raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
-$('#ptable').textContent='Período do gato de Arnold para cada N:\n'+[10,50,61,64,100,101,124,128,150,199].map(n=>`N = ${n}: ${order([1,1,1,2],n)} steps`).join('\n');
+$('#ptable').textContent='Período do gato de Arnold para cada N:\n'+[10,50,61,64,100,101,124,128,150,199].map(n=>`N = ${n}: ${order([1,1,1,2],n)} passos`).join('\n');
 reset();new ResizeObserver(show).observe($('#cv'));
 }
 </script>
 <script>
 {
 const R=MWR,{$}=R,{esc}=MW;
-const ROOMS=[['O Ateliê dos Artistas','studio.html#canvases','Pinte a trama de restos para m = 3 e explique por que as cores correm em diagonais.'],['A Sala do Som','sound.html','Construa um ritmo na máquina de múltiplos em que duas vozes nunca se encontram, e explique por quê com um mdc.'],['O Cantinho dos Poetas','poets.html','Escreva um poema para três vozes com 25 versos, e diga quem lê o último verso e por quê.'],['A Oficina','workshop.html#weaving','Crie uma pulseira em que cada posição usa todas as cores, e explique o número de voltas com um mmc.'],['A Sala de Jogos','games.html#juggling','Encontre um padrão de 3 bolas de comprimento 4 que não seja uma rotação de um padrão famoso, e mostre as batidas de pouso mod 4.'],['A Oficina','workshop.html#gears','Faça uma flor de 5 pétalas de três jeitos diferentes e explique cada um com um mdc.'],['O Observatório','observatory.html','Encontre um par Tzolk’in e Haab’ que nunca pode acontecer, e explique por quê com mod 5.'],['A Sala das Cifras','cipher.html','Faça um cartão de cifra afim em espanhol com uma chave que funcione, e explique por que a = 3 falharia.'],['O Ateliê dos Artistas','studio.html#pixels','Embaralhe uma imagem e diga o passo exato em que ela volta, com o motivo.'],['A Sala de Jogos','games.html#board','Descreva uma jogada de mancala que dá uma jogada extra e a congruência por trás dela.']];
+const ROOMS=[['O Ateliê dos Artistas','studio.html#canvases','Pinte a trama de restos para m = 3 e explique por que as cores correm em diagonais.'],['A Sala do Som','sound.html','Construa um ritmo na máquina de múltiplos em que duas vozes nunca se encontram, e explique por quê com um mdc.'],['O Cantinho dos Poetas','poets.html','Escreva um poema para três vozes com 25 versos, e diga quem lê o último verso e por quê.'],['A Oficina','workshop.html#weaving','Crie uma pulseira em que cada posição usa todas as cores, e explique o número de voltas com um mmc.'],['A Sala de Jogos','games.html#juggling','Encontre um padrão de 3 bolas de comprimento 4 que não seja uma rotação de um padrão famoso, e mostre os tempos de queda mod 4.'],['A Oficina','workshop.html#gears','Faça uma flor de 5 pétalas de três jeitos diferentes e explique cada um com um mdc.'],['O Observatório','observatory.html','Encontre um par Tzolk’in e Haab’ que nunca pode acontecer, e explique por quê com mod 5.'],['A Sala das Cifras','cipher.html','Faça um cartão de cifra afim em espanhol com uma chave que funcione, e explique por que a = 3 falharia.'],['O Ateliê dos Artistas','studio.html#pixels','Embaralhe uma imagem e diga o passo exato em que ela volta, com o motivo.'],['A Sala de Jogos','games.html#board','Descreva uma jogada de mancala que dá uma jogada extra e a congruência por trás dela.']];
 $('#groom').innerHTML=[...new Set(ROOMS.map(r=>r[0]))].map(n=>`<option>${n}</option>`).join('');$('#groom').value='O Ateliê dos Artistas';
 $('#ideas').innerHTML=ROOMS.map(([t,h,p])=>`<a class="room" href="${h}"><h3>${t}</h3><p>${esc(p)}</p></a>`).join('');
 let img=null;

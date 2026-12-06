@@ -91,8 +91,8 @@
 </div></section>
 <section class="band"><div class="wrap pager"><a href="observatory.html">← El Observatorio</a><a href="rooms.html">Todas las salas →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · La Sala de Cifrados · borrador · UCI Math CEO</div></footer>
-<script src="book.js?v=8c6c796db1"></script>
-<script src="rooms.js?v=dfbc8760ac"></script>
+<script src="book.js?v=cc5fcc0241"></script>
+<script src="rooms.js?v=e39ddb51ca"></script>
 <script>
 {
 const R=MWR,{$,gcd}=Object.assign({},MWR,{gcd:MW.gcd}),mod=(a,m)=>((a%m)+m)%m;
@@ -107,7 +107,7 @@ function key(){const A=AL[L],m=A.length,a=+$('#ka').value,b=+$('#kb').value,g=gc
   $('#map').innerHTML=A.map((ch,i)=>`<span class="${hit[img[i]]>1?'bad':''}" aria-label="${ch} va a ${A[img[i]]}">${ch}<b>${A[img[i]]}</b></span>`).join('');
   const ai=inv(a,m);
   if(g===1)$('#kinfo').textContent=`x → ${a}x + ${b} (mod ${m}). mcd(${a}, ${m}) = 1, así que la clave funciona.\nPara descifrar: x → ${ai}·(x − ${b}) (mod ${m}), porque ${a} × ${ai} = ${a*ai} ≡ 1 (mod ${m}).`;
-  else{const i1=0,i2=m/g;$('#kinfo').textContent=`x → ${a}x + ${b} (mod ${m}). mcd(${a}, ${m}) = ${g}: clave rota.\n${A[i1]} and ${A[i2]} van ambas a ${A[img[i1]]}, así que quien recibe no puede distinguirlas. Solo aparecen ${m/g} letras distintas.`}}
+  else{const i1=0,i2=m/g;$('#kinfo').textContent=`x → ${a}x + ${b} (mod ${m}). mcd(${a}, ${m}) = ${g}: clave rota.\n${A[i1]} y ${A[i2]} van ambas a ${A[img[i1]]}, así que quien recibe no puede distinguirlas. Solo aparecen ${m/g} letras distintas.`}}
 $('#enc').onclick=()=>{const m=AL[L].length,a=+$('#ka').value,b=+$('#kb').value;$('#cout').textContent=apply($('#plain').value,i=>mod(a*i+b,m))};
 $('#dec').onclick=()=>{const m=AL[L].length,a=+$('#ka').value,b=+$('#kb').value,ai=inv(a,m);if(ai===null){$('#cout').textContent='Esta clave no se puede deshacer: mcd(a, m) no es 1.';return}$('#cout').textContent=apply($('#plain').value,i=>mod(ai*(i-b),m))};
 function counts(t){const A=AL[L],c=A.map(()=>0);clean(t).split('').forEach(ch=>{const i=A.indexOf(ch);if(i>=0)c[i]++});return c}
@@ -116,7 +116,7 @@ function drawF(){const cv=$('#cv-f'),[g,W,H]=R.ctx(cv),A=AL[L],c=counts($('#ctex
   const top=A.map((ch,i)=>[ch,c[i]]).sort((p,q)=>q[1]-p[1]).slice(0,3).filter(p=>p[1]);
   cv.setAttribute('aria-label','Conteo de letras. Más comunes: '+top.map(p=>`${p[0]} (${p[1]})`).join(', '));return top}
 $('#freq').onclick=()=>{const top=drawF();$('#crackout').textContent=`Letras más comunes: ${top.map(p=>p[0]+' ('+p[1]+')').join(', ')}.\nSi la letra más frecuente representa la E, el desplazamiento es ${top.length?mod(AL[L].indexOf(top[0][0])-AL[L].indexOf('E'),AL[L].length):'?'}. Pruébalo con Descifrar.`};
-$('#brute').onclick=()=>{const m=AL[L].length;$('#crackout').textContent=Array.from({length:m},(_,b)=>`shift ${String(b).padStart(2)}: ${apply($('#ctext').value,i=>mod(i-b,m))}`).join('\n');drawF()};
+$('#brute').onclick=()=>{const m=AL[L].length;$('#crackout').textContent=Array.from({length:m},(_,b)=>`desplazamiento ${String(b).padStart(2)}: ${apply($('#ctext').value,i=>mod(i-b,m))}`).join('\n');drawF()};
 $('#bruteA').onclick=()=>{const m=AL[L].length,out=[];for(let a=1;a<m;a++){const ai=inv(a,m);if(ai===null)continue;for(let b=0;b<m;b++)out.push({a,b,t:apply($('#ctext').value,i=>mod(ai*(i-b),m))})}
   const common=L==='en'?/\b(THE|AND|AT|OF|TO|IS|IN)\b/g:/\b(EL|LA|DE|QUE|EN|Y|LOS)\b/g;
   out.forEach(o=>o.score=(o.t.match(common)||[]).length);out.sort((p,q)=>q.score-p.score);
@@ -134,7 +134,7 @@ $('#rgo').onclick=()=>{const p=+$('#rp').value,q=+$('#rq').value,e=parseInt($('#
   const d=egcdInv(e,phi),c=pow(M,e,n),back=pow(c,d,n);
   $('#rres').textContent=`Pública: n = ${p} × ${q} = ${n}, e = ${e}.\nPrivada: d = ${d}, ya que ${e} × ${d} = ${e*d} ≡ 1 (mod ${phi}).\nCifrar: ${M}^${e} mod ${n} = ${c}.\nDescifrar: ${c}^${d} mod ${n} = ${back}. ${Number(back)===M?'El mensaje está de vuelta.':''}`};
 $('#rbreak').onclick=()=>{const n=+$('#rp').value*+$('#rq').value;let f=2,tries=0;while(n%f){f++;tries++}
-  $('#rres').textContent+=`\n\nAlguien que espía ve n = ${n}. Probando divisores 2, 3, 4, … encuentra ${f} after ${tries+1} intentos, así que n = ${f} × ${n/f}, y la clave privada cae sola. Con primos de 300 dígitos, la misma búsqueda duraría más que el universo.`};
+  $('#rres').textContent+=`\n\nAlguien que espía ve n = ${n}. Probando divisores 2, 3, 4, … encuentra ${f} tras ${tries+1} intentos, así que n = ${f} × ${n/f}, y la clave privada cae sola. Con primos de 300 dígitos, la misma búsqueda duraría más que el universo.`};
 /* card */
 $('#pmake').onclick=()=>{const cv=document.createElement('canvas'),W=1000,g=cv.getContext('2d'),pad=50;
   const wrap=(t,w,font)=>{g.font=font;const out=[];let line='';t.split(' ').forEach(wd=>{const tr=line?line+' '+wd:wd;if(g.measureText(tr).width>w&&line){out.push(line);line=wd}else line=tr});out.push(line);return out};

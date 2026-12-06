@@ -138,7 +138,7 @@ window.MW = (() => {
   if (window.MWJournal) { MW.stamp = window.MWJournal.stamp; return; }
   if (!MW.stamp) MW.stamp = (...a) => { (MW._jq = MW._jq || []).push(a); return false; };
   const s = document.createElement('script');
-  s.src = (window.MW_SEARCH_BASE || '') + 'journal.js?v=ac405ac97e';
+  s.src = (window.MW_SEARCH_BASE || '') + 'journal.js?v=5679a8487c';
   document.head.appendChild(s);
 })();
 

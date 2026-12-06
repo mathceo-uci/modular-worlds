@@ -218,12 +218,12 @@
       }
       if (s.kind === 'walk') {
         const st = Math.floor(t + 1e-9);
-        caption = T(`step ${st} of ${s.count}`, `paso ${st} de ${s.count}`);
+        caption = T(`passo ${st} di ${s.count}`, `paso ${st} de ${s.count}`);
         const laps = Math.floor(st / n);
-        if (laps) caption2 = T(`${laps} lap${laps > 1 ? 's' : ''}`, `${laps} vuelta${laps > 1 ? 's' : ''}`);
+        if (laps) caption2 = T(`${laps} × giro${laps > 1 ? '' : ''}`, `${laps} vuelta${laps > 1 ? '' : ''}`);
       } else {
         const st = Math.floor(t + 1e-9);
-        caption = T(`hop ${st} of ${s.count}`, `salto ${st} de ${s.count}`);
+        caption = T(`salto ${st} di ${s.count}`, `salto ${st} de ${s.count}`);
       }
     }
     big = String(here);
@@ -269,7 +269,7 @@
       const v = mod(posAt(s, k), S.n), done = atHops && k <= t;
       const home = done && v === 0;
       const cls = done ? (k === t ? 'cur' : 'done') + (home ? ' home' : '') : (moving && k === t + 1 ? 'next' : 'todo');
-      h += chip(k, cls, done ? v : '?', T(`hop ${k}`, `salto ${k}`), home ? T('home', 'casa') : '');
+      h += chip(k, cls, done ? v : '?', T(`salto ${k}`, `salto ${k}`), home ? T('home', 'casa') : '');
     }
     if (hi < s.count) h += `<li class="more">+${s.count - hi}</li>`;
     box.innerHTML = `<h3>${T('I salti, uno per uno', 'Los saltos, uno por uno')}</h3><ol aria-label="${T('Salti', 'Saltos')}">${h}</ol>`;
@@ -281,7 +281,7 @@
   const neg = x => (x < 0 ? `(${x})` : String(x));
   const divLine = x => { const q = fdiv(x, S.n), r = mod(x, S.n); return `${x} = ${neg(q)} · ${S.n} + ${r}`; };
   const modW = () => T(`mod ${S.n}`, `mód ${S.n}`);
-  const dirW = d => (d > 0 ? T('clockwise', 'en el sentido del reloj') : T('counterclockwise', 'en sentido contrario al reloj'));
+  const dirW = d => (d > 0 ? T('in senso orario', 'en el sentido del reloj') : T('in senso antiorario', 'en sentido contrario al reloj'));
   function hopVisits() {
     const r = mod(S.a, S.n), g = gcd(r, S.n), list = [];
     for (let k = 0; k < S.n; k += g || S.n) list.push(k);
@@ -297,18 +297,18 @@
   }
   function sayPhase(which) {
     const n = S.n, a = S.a, b = S.b, r = mod(a, n), s0 = S.segs[0], s1 = S.segs[1];
-    const first = T(`Parti da 0. Fai ${s0.count} step${s0.count === 1 ? '' : 's'} ${dirW(s0.dir)}.`, `Empieza en 0. Camina ${s0.count} paso${s0.count === 1 ? '' : 's'} ${dirW(s0.dir)}.`);
+    const first = T(`Parti da 0. Avanza di ${s0.count} ${s0.count === 1 ? '' : ''} ${dirW(s0.dir)}.`, `Empieza en 0. Camina ${s0.count} paso${s0.count === 1 ? '' : ''} ${dirW(s0.dir)}.`);
     const landed1 = T(`Arrivo su ${r}: ${divLine(a)}, quindi ${a} ≡ ${r} (${modW()}).`, `Caíste en ${r}: ${divLine(a)}, así que ${a} ≡ ${r} (${modW()}).`);
     let next = '';
     if (!s1) next = '';
-    else if (S.op === 'mul') next = T(`Poi: × ${b}. Ogni salto è lungo ${r} spot${r === 1 ? '' : 's'}. Torna a 0, poi ${s1.count} hop${s1.count === 1 ? '' : 's'} ${dirW(s1.dir)}.`, `Ahora: × ${b}. Cada salto mide ${r} casilla${r === 1 ? '' : 's'}. De vuelta al 0, y ${s1.count} salto${s1.count === 1 ? '' : 's'} ${dirW(s1.dir)}.`);
-    else next = T(`Poi: ${OPS[S.op]} ${b}. Fai ${s1.count} step${s1.count === 1 ? '' : 's'} ${dirW(s1.dir)} from ${r}.`, `Ahora: ${OPS[S.op]} ${b}. Camina ${s1.count} paso${s1.count === 1 ? '' : 's'} ${dirW(s1.dir)} desde ${r}.`);
+    else if (S.op === 'mul') next = T(`Poi: × ${b}. Ogni salto avanza di ${r} ${r === 1 ? '' : ''}. Torna a 0; salti da fare: ${s1.count} ${s1.count === 1 ? '' : ''} ${dirW(s1.dir)}.`, `Ahora: × ${b}. Cada salto mide ${r} casilla${r === 1 ? '' : ''}. De vuelta al 0, y ${s1.count} salto${s1.count === 1 ? '' : ''} ${dirW(s1.dir)}.`);
+    else next = T(`Poi: ${OPS[S.op]} ${b}. Avanza di ${s1.count} ${s1.count === 1 ? '' : ''} ${dirW(s1.dir)} partendo da ${r}.`, `Ahora: ${OPS[S.op]} ${b}. Camina ${s1.count} paso${s1.count === 1 ? '' : ''} ${dirW(s1.dir)} desde ${r}.`);
     if (which === 0) return first;
     if (S.op === 'num') {
       const q = fdiv(a, n), laps = Math.abs(q);
       const lines = [landed1];
-      if (a >= n) lines.push(T(`Sono ${q} giro completo${q === 1 ? '' : 's'} of ${n}, più ${r} altro passo${r === 1 ? '' : 's'}.`, `Son ${q} vuelta${q === 1 ? '' : 's'} completa${q === 1 ? '' : 's'} de ${n}, más ${r} paso${r === 1 ? '' : 's'}.`));
-      else if (a < 0) lines.push(T(`Tornare indietro di ${-a} equivale a ${laps} lap${laps === 1 ? '' : 's'} indietro, poi ${r} step${r === 1 ? '' : 's'} forward.`, `Retroceder ${-a} es lo mismo que ${laps} vuelta${laps === 1 ? '' : 's'} hacia atrás y luego ${r} paso${r === 1 ? '' : 's'} hacia adelante.`));
+      if (a >= n) lines.push(T(`Cioè ${q} × giro completo${q === 1 ? '' : ''} di ${n}, più ${r} in avanti${r === 1 ? '' : ''}.`, `Son ${q} vuelta${q === 1 ? '' : ''} completa${q === 1 ? '' : ''} de ${n}, más ${r} paso${r === 1 ? '' : ''}.`));
+      else if (a < 0) lines.push(T(`Tornare indietro di ${-a} equivale a ${laps} × giro${laps === 1 ? '' : ''} indietro, poi ${r} ${r === 1 ? '' : ''} in avanti.`, `Retroceder ${-a} es lo mismo que ${laps} vuelta${laps === 1 ? '' : ''} hacia atrás y luego ${r} paso${r === 1 ? '' : ''} hacia adelante.`));
       else lines.push(T(`${a} è minore di ${n}, quindi è già il suo stesso resto.`, `${a} es menor que ${n}, así que ya es su propio residuo.`));
       lines.push(T(`Tutta la famiglia di questa casella: …, ${[r - 2 * n, r - n, r, r + n, r + 2 * n].join(', ')}, …`, `Toda la familia de esta casilla: …, ${[r - 2 * n, r - n, r, r + n, r + 2 * n].join(', ')}, …`));
       lines.push(T(`Risposta: ${a} ≡ ${r} (${modW()})`, `Respuesta: ${a} ≡ ${r} (${modW()})`));
@@ -330,8 +330,8 @@
     } else {
       const hv = hopVisits();
       if (r === 0) lines.push(T(`I salti lunghi 0 non si muovono mai: la lancetta resta su 0.`, `Los saltos de tamaño 0 no se mueven: la aguja se queda en 0.`));
-      else if (s1.count >= hv.period) lines.push(T(`Di nuovo su 0 dopo ${hv.period} hop${hv.period === 1 ? '' : 's'} (${n} ÷ MCD(${r}, ${n})), quindi i salti si ripetono. La lancetta visita solo ${hv.list.join(', ')}.`,
-        `De vuelta en 0 después de ${hv.period} salto${hv.period === 1 ? '' : 's'} (${n} ÷ mcd(${r}, ${n})), así que los saltos se repiten. La aguja solo visita ${hv.list.join(', ')}.`));
+      else if (s1.count >= hv.period) lines.push(T(`Di nuovo su 0; salti necessari: ${hv.period} ${hv.period === 1 ? '' : ''} (${n} ÷ MCD(${r}, ${n})), quindi i salti si ripetono. La lancetta visita solo ${hv.list.join(', ')}.`,
+        `De vuelta en 0 después de ${hv.period} salto${hv.period === 1 ? '' : ''} (${n} ÷ mcd(${r}, ${n})), así que los saltos se repiten. La aguja solo visita ${hv.list.join(', ')}.`));
       lines.push(T(`${s1.count} salti da ${r}: ${r} × ${neg(b)} = ${r * b}${mod(r * b, n) !== r * b ? ` ≡ ${ans}` : ''}.`, `${s1.count} saltos de ${r}: ${r} × ${neg(b)} = ${r * b}${mod(r * b, n) !== r * b ? ` ≡ ${ans}` : ''}.`));
       lines.push(T(`Verifica: ${a} × ${neg(b)} = ${a * b}, e ${divLine(a * b)}.`, `Comprueba: ${a} × ${neg(b)} = ${a * b}, y ${divLine(a * b)}.`));
       lines.push(T(`Risposta: ${a} × ${neg(b)} ≡ ${ans} (${modW()})`, `Respuesta: ${a} × ${neg(b)} ≡ ${ans} (${modW()})`));

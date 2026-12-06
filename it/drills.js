@@ -11,7 +11,7 @@ const fstr=f=>f.map(([p,e])=>e>1?p+sup(e):String(p)).join(' · ');
 const divs=n=>{const d=[];for(let k=1;k<=n;k++)if(n%k===0)d.push(k);return d};
 const SYN={'sí':'yes',si:'yes','sì':'yes',sim:'yes','não':'no',nao:'no',par:'even',pari:'even',impar:'odd','ímpar':'odd',dispari:'odd',nunca:'never',mai:'never',jamás:'never'}; // i18n:skip (answers typed in any edition)
 const norm=s=>{const t=String(s).trim().toLowerCase().replace(/[−–]/g,'-');return SYN[t]||t;};
-const PW=n=>(n%2?'Odd':'Even').toLowerCase();
+const PW=n=>(n%2?'Dispari':'Pari').toLowerCase();
 const N=s=>{const t=norm(s).replace(/,/g,'');return t===''?NaN:Number(t)};
 const par=n=>n%2?'odd':'even';
 const euclidSteps=(a,b)=>{const L=[];while(b){L.push(`${a} = ${Math.floor(a/b)} · ${b} + ${a%b}`);[a,b]=[b,a%b]}return [a,L]};
@@ -19,12 +19,12 @@ const euclidSteps=(a,b)=>{const L=[];while(b){L.push(`${a} = ${Math.floor(a/b)} 
 const SK=[
 {ch:'ch0',t:'Pari o dispari?',gen(){const a=R(11,999),b=R(11,999),c=R(11,999);const v=a*b+c;
   return {q:`Il numero ${a} · ${b} + ${c} è pari o dispari? Decidi senza moltiplicare. Rispondi in inglese: even (pari) o odd (dispari).`,f:[['even (pari) o odd (dispari)','',1]],ok:x=>norm(x[0])===par(v),
-  sol:`${a} is ${PW(a)}, ${b} is ${PW(b)}, quindi il prodotto è ${PW(a*b)}.\n${PW(a*b)} + ${PW(c)} = ${PW(v)}.\n(Verifica: ${v.toLocaleString('en-US')}.)`}}},
+  sol:`${a} è ${PW(a)}, ${b} è ${PW(b)}, quindi il prodotto è ${PW(a*b)}.\n${PW(a*b)} + ${PW(c)} = ${PW(v)}.\n(Verifica: ${v.toLocaleString('en-US')}.)`}}},
 {ch:'ch0',t:'Conta i divisori',gen(){const n=pick([R(12,150),R(12,150),pick([16,25,36,49,64,81,100,121,144])]);const d=divs(n);
   return {q:`Quanti divisori positivi ha ${n} in tutto?`,f:[['divisors','']],ok:x=>N(x[0])===d.length,
-  sol:`Coppie d · (${n}/d): ${d.filter(k=>k*k<=n).map(k=>k*k===n?`${k} · ${k}`:`${k} · ${n/k}`).join(', ')}\n${d.length} divisors${d.length%2?`, odd: ${n} è un quadrato`:''}.`}}},
+  sol:`Coppie d · (${n}/d): ${d.filter(k=>k*k<=n).map(k=>k*k===n?`${k} · ${k}`:`${k} · ${n/k}`).join(', ')}\n${d.length} divisori${d.length%2?`, odd: ${n} è un quadrato`:''}.`}}},
 {ch:'ch1',t:'L\'algoritmo della divisione',gen(){const b=R(3,12),a=R(-150,150);const q=Math.floor(a/b),r=a-q*b;
-  return {q:`Dividi ${a} by ${b}: trova q e r con ${a} = q · ${b} + r e 0 ≤ r < ${b}.`,f:[['q',''],['r','']],ok:x=>N(x[0])===q&&N(x[1])===r,
+  return {q:`Dividi ${a} per ${b}: trova q e r con ${a} = q · ${b} + r e 0 ≤ r < ${b}.`,f:[['q',''],['r','']],ok:x=>N(x[0])===q&&N(x[1])===r,
   sol:`${a} = ${q<0?'('+q+')':q} · ${b} + ${r}${a<0?'\n(Per un numero negativo, scendi al multiplo di '+b+' precedente, così r non è negativo.)':''}`}}},
 {ch:'ch1',t:'È un peso d\'acqua?',gen(){const n=R(9,400);const yes=n%4===1;
   return {q:`Il numero ${n} è un peso d'acqua a Mojadito (nel Libro 9, 13, 17, …)? Rispondi in inglese: yes (sì) o no.`,f:[['yes (sì) o no','',1]],ok:x=>norm(x[0])===(yes?'yes':'no'),
@@ -45,7 +45,7 @@ const SK=[
   return {q:`Quante soluzioni ha ${a}x + ${b}y = ${c} con x, y ≥ 0?`,f:[['quante','']],ok:v=>N(v[0])===sols.length,
   sol:sols.length?`Le soluzioni: ${sols.map(([x,y])=>`(${x}, ${y})`).join(', ')}.\nQuelle consecutive differiscono di (${b}, −${a}) (Teorema 4.2).`:'Nessuna.'}}},
 {ch:'ch4',t:'Il più grande pedaggio non pagabile',gen(){let a=R(3,12),b=R(3,15);while(gcd(a,b)>1||a===b)b++;
-  return {q:`Con monete da ${a} and ${b} e basta, qual è il pedaggio più grande che non puoi pagare?`,f:[['pedaggio più grande','']],ok:v=>N(v[0])===a*b-a-b,
+  return {q:`Con monete da ${a} e ${b} e basta, qual è il pedaggio più grande che non puoi pagare?`,f:[['pedaggio più grande','']],ok:v=>N(v[0])===a*b-a-b,
   sol:`gcd(${a}, ${b}) = 1, quindi il Corollario 4.4 dà ${a} · ${b} − ${a} − ${b} = ${a*b-a-b}.\nIn tutto ci sono (${a} − 1)(${b} − 1)/2 = ${(a-1)*(b-1)/2} pedaggi non pagabili.`}}},
 {ch:'ch5',t:'Il più piccolo fattore primo',gen(){const n=pick([R(100,999),R(100,999)*1,pick([7,11,13,17,19,23,29,31])*pick([11,13,17,19,23,29,31,37])]);const p=fac(n)[0][0];
   return {q:`Qual è il più piccolo fattore primo di ${n}? (Se ${n} è primo, scrivi ${n}.)`,f:[['prime','']],ok:v=>N(v[0])===p,

@@ -252,8 +252,8 @@ input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-rad
 <section class="band alt"><div class="wrap pager"><a href="rooms.html">← Tutte le sale</a><a href="sound.html">La Sala del Suono →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · Lo Studio degli Artisti · bozza · UCI Math CEO</div></footer>
 <script>if(location.hash==='#rooms')location.replace('rooms.html')</script>
-<script src="book.js?v=8c6c796db1"></script>
-<script src="rooms.js?v=dfbc8760ac"></script>
+<script src="book.js?v=aa2306559a"></script>
+<script src="rooms.js?v=27d571c90d"></script>
 <script>
 {
 const {$}=MW;
@@ -283,7 +283,7 @@ function setup(id,opt){
 }
 function swatches(P){
   const n=P.count(P),box=$('#'+P.id+'-sw');
-  box.innerHTML=Array.from({length:n},(_,i)=>`<label>${P.labels?P.labels[i]:i}<input type="color" data-i="${i}" value="${P.colors[i%P.colors.length]}" aria-label="Colour for ${P.labels?P.labels[i]:'leftover '+i}"></label>`).join('');
+  box.innerHTML=Array.from({length:n},(_,i)=>`<label>${P.labels?P.labels[i]:i}<input type="color" data-i="${i}" value="${P.colors[i%P.colors.length]}" aria-label="Colour for ${P.labels?P.labels[i]:'resto '+i}"></label>`).join('');
   box.oninput=e=>{const i=+e.target.dataset.i;P.colors[i]=e.target.value;render(P)};
 }
 function ctx(P){const c=P.cv,d=window.devicePixelRatio||1,W=c.clientWidth||500,H=c.clientHeight||500;c.width=Math.round(W*d);c.height=Math.round(H*d);const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return[g,W,H]}
@@ -303,7 +303,7 @@ setup('weave',{pal:'Mojadito',ranges:['m','n'],
      if(shape==='sq')g.fillRect(j*s,i*s,s+0.5,s+0.5);
      else if(shape==='dot'){g.beginPath();g.arc(j*s+s/2,i*s+s/2,s*0.42,0,7);g.fill()}
      else{g.beginPath();g.moveTo(j*s+s/2,i*s+1);g.lineTo(j*s+s-1,i*s+s/2);g.lineTo(j*s+s/2,i*s+s-1);g.lineTo(j*s+1,i*s+s/2);g.fill()}}
-   P.cv.setAttribute('aria-label',`Trama dei resti: ${n} by ${n} tessere colorate secondo (${$('#weave-rule [aria-pressed=true]').textContent}) mod ${m}`)}});
+   P.cv.setAttribute('aria-label',`Trama dei resti: ${n} × ${n} tessere colorate secondo (${$('#weave-rule [aria-pressed=true]').textContent}) mod ${m}`)}});
 
 /* 2 Pascal */
 setup('pascal',{pal:'Calendula',ranges:['m','r'],segs:[['zero',[['show','Colorali'],['blank','Lasciali vuoti']],'blank']],
@@ -345,7 +345,7 @@ setup('quilt',{pal:'Papel picado',ranges:['a','b'],segs:[['arc',[['plain','Quadr
    function draw1(x,y,s,col,st){const X=ox+x*sc,Y=oy+y*sc,S=s*sc;g.fillStyle=col;g.fillRect(X,Y,S,S);g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=Math.max(0.5,Math.min(2,S/40));g.strokeRect(X,Y,S,S);
      if(arc==='arc'&&S>3){g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=Math.max(0.8,Math.min(3,S/30));g.beginPath();const c=[[X+S,Y+S,Math.PI,1.5*Math.PI],[X,Y+S,1.5*Math.PI,2*Math.PI],[X,Y,0,0.5*Math.PI],[X+S,Y,0.5*Math.PI,Math.PI]][st%4];g.arc(c[0],c[1],S,c[2],c[3]);g.stroke()}}
    const gg=MW.gcd(a,b);$('#quilt-info').textContent=`${a} × ${b}: ${qs.length} step${qs.length>1?'s':''}, quadrati per passo ${qs.join(', ')}. Il quadrato più piccolo è ${gg} × ${gg}, quindi MCD(${a}, ${b}) = ${gg}.`;
-   P.cv.setAttribute('aria-label',`La trapunta di Euclide per ${a} by ${b}: ${qs.length} colori di quadrati, quadrato più piccolo ${gg}`)}});
+   P.cv.setAttribute('aria-label',`La trapunta di Euclide per ${a} × ${b}: ${qs.length} colori di quadrati, quadrato più piccolo ${gg}`)}});
 
 /* 5 number spiral */
 const isP=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
@@ -379,7 +379,7 @@ function drawPow(){const cv=$('#cv-power'),[g,W,H]=R.ctx(cv),n=+$('#pw-n').value
   for(let a=1;a<n;a++)if(m<=24||a%5===0||a===1)g.fillText(a,ox-4,oy+(a-0.5)*c);
   g.textAlign='center';for(let k=1;k<=m;k++)if(m<=24||k%5===0||k===1)g.fillText(k,ox+(k-0.5)*c,oy-9);
   const isPrime=phi===m;
-  $('#pw-info').textContent=`n = ${n}${isPrime?' (prime)':''}. Righe coprime con ${n}: ${phi}.\n`+(isPrime?`Ultima colonna: lì ogni riga vale 1, perché a^${m} ≡ 1 (mod ${n}) (Fermat).\n`:'')+(prims.length?`Radici primitive (righe che usano tutti i ${phi} valori prima di ripetersi): ${prims.join(', ')}.`:`Nessuna radice primitiva mod ${n}: nessuna riga raggiunge tutti i ${phi} values.`);
+  $('#pw-info').textContent=`n = ${n}${isPrime?' (prime)':''}. Righe coprime con ${n}: ${phi}.\n`+(isPrime?`Ultima colonna: lì ogni riga vale 1, perché a^${m} ≡ 1 (mod ${n}) (Fermat).\n`:'')+(prims.length?`Radici primitive (righe che usano tutti i ${phi} valori prima di ripetersi): ${prims.join(', ')}.`:`Nessuna radice primitiva mod ${n}: nessuna riga raggiunge tutti i ${phi} valori.`);
   cv.setAttribute('aria-label',`Tabella delle potenze mod ${n}: righe a da 1 a ${m}, colonne k da 1 a ${m}, colorate secondo a alla k mod ${n}. Radici primitive: ${prims.join(', ')||'none'}`)}
 $('#pw-still').onclick=()=>R.still('#cv-power','#pw-out','una tabella delle potenze');
 
@@ -419,8 +419,8 @@ function stepOnce(){const[a,b,c,d]=M(),src=cur.data,img=new ImageData(N,N),dst=i
 function same(){const a=cur.data,b=orig.data;for(let i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true}
 function show(){const cv=$('#cv'),[g,W,H]=R.ctx(cv),o=document.createElement('canvas');o.width=o.height=N;o.getContext('2d').putImageData(cur,0,0);g.imageSmoothingEnabled=false;g.clearRect(0,0,W,H);g.drawImage(o,0,0,W,H);
   const m=M(),det=m[0]*m[3]-m[1]*m[2],gd=gcd(Math.abs(det),N),ord=gd===1?order(m,N):null;
-  $('#info').textContent=`N = ${N}. Regola (x, y) → (${m[0]}x + ${m[1]}y, ${m[2]}x + ${m[3]}y) mod ${N}.\nDeterminante ad − bc = ${det}; MCD(${det}, ${N}) = ${gd}. `+(gd===1?`La regola è un vero rimescolamento, e torna dopo ${ord===null?'più di 20.000':ord} steps.`:`Non è un rimescolamento: pixel diversi finiscono nello stesso posto, quindi l'immagine perde informazione e non può mai tornare.`)+`\nPassi fatti: ${steps}.`+(steps>0&&gd===1&&same()?' L\'originale è tornato!':'');
-  cv.setAttribute('aria-label',`L'immagine dopo ${steps} steps${steps>0&&same()?', tornata all\'originale':''}`)}
+  $('#info').textContent=`N = ${N}. Regola (x, y) → (${m[0]}x + ${m[1]}y, ${m[2]}x + ${m[3]}y) mod ${N}.\nDeterminante ad − bc = ${det}; MCD(${det}, ${N}) = ${gd}. `+(gd===1?`La regola è un vero rimescolamento, e torna dopo ${ord===null?'più di 20.000':ord} passi.`:`Non è un rimescolamento: pixel diversi finiscono nello stesso posto, quindi l'immagine perde informazione e non può mai tornare.`)+`\nPassi fatti: ${steps}.`+(steps>0&&gd===1&&same()?' L\'originale è tornato!':'');
+  cv.setAttribute('aria-label',`L'immagine dopo ${steps} passi${steps>0&&same()?', tornata all\'originale':''}`)}
 function reset(){N=+$('#N').value;orig=scene(N,pic);cur=new ImageData(new Uint8ClampedArray(orig.data),N,N);steps=0;show()}
 R.range('N',reset);
 R.seg('pic',[['harbor','Porto'],['letters','Scacchiera'],['photo','La mia foto']],'harbor',v=>{if(v==='photo'&&!userImg){$('#up').click();return}pic=v;reset()});
@@ -433,14 +433,14 @@ $('#reset').onclick=reset;
 $('#still').onclick=()=>R.still('#cv','#out','un\'immagine rimescolata');
 $('#play').onclick=e=>{playing=!playing;e.target.setAttribute('aria-pressed',playing);e.target.textContent=playing?'Ferma':'Avvia';cancelAnimationFrame(raf);let lt=0;
   const tick=ts=>{if(!playing)return;if(ts-lt>(R.reduce?900:320)){stepOnce();show();lt=ts;if(same()){playing=false;e.target.setAttribute('aria-pressed','false');e.target.textContent='Avvia';return}}raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
-$('#ptable').textContent='Periodo della mappa del gatto per ogni N:\n'+[10,50,61,64,100,101,124,128,150,199].map(n=>`N = ${n}: ${order([1,1,1,2],n)} steps`).join('\n');
+$('#ptable').textContent='Periodo della mappa del gatto per ogni N:\n'+[10,50,61,64,100,101,124,128,150,199].map(n=>`N = ${n}: ${order([1,1,1,2],n)} passi`).join('\n');
 reset();new ResizeObserver(show).observe($('#cv'));
 }
 </script>
 <script>
 {
 const R=MWR,{$}=R,{esc}=MW;
-const ROOMS=[['Lo Studio degli Artisti','studio.html#canvases','Dipingi la trama dei resti per m = 3 e spiega perché i colori corrono in diagonale.'],['La Sala del Suono','sound.html','Costruisci un ritmo con la macchina dei multipli in cui due voci non si incontrano mai, e spiega perché con un MCD.'],['L\'Angolo dei Poeti','poets.html','Scrivi una poesia a tre voci di 25 versi, e di\' chi legge l\'ultimo verso e perché.'],['L\'Officina','workshop.html#weaving','Progetta un braccialetto in cui ogni posto indossa ogni colore, e spiega il numero di giri con un mcm.'],['La Sala Giochi','games.html#juggling','Trova uno schema a 3 palline di lunghezza 4 che non sia una rotazione di uno famoso, e mostra i suoi battiti di atterraggio mod 4.'],['L\'Officina','workshop.html#gears','Fai un fiore a 5 petali in tre modi diversi e spiega ciascuno con un MCD.'],['L\'Osservatorio','observatory.html','Trova una coppia Tzolk’in e Haab’ che non può mai capitare, e spiega perché con mod 5.'],['La Sala dei Cifrari','cipher.html','Crea una carta di cifrario affine per lo spagnolo con una chiave che funziona, e spiega perché a = 3 non andrebbe bene.'],['Lo Studio degli Artisti','studio.html#pixels','Rimescola un\'immagine e indica il passo esatto in cui torna, con il motivo.'],['La Sala Giochi','games.html#board','Descrivi una mossa di mancala che dà un turno in più e la congruenza che c\'è dietro.']];
+const ROOMS=[['Lo Studio degli Artisti','studio.html#canvases','Dipingi la trama dei resti per m = 3 e spiega perché i colori corrono in diagonale.'],['La Sala del Suono','sound.html','Costruisci un ritmo con la macchina dei multipli in cui due voci non si incontrano mai, e spiega perché con un MCD.'],['L\'Angolo dei Poeti','poets.html','Scrivi una poesia a tre voci di 25 versi, e di\' chi legge l\'ultimo verso e perché.'],['L\'Officina','workshop.html#weaving','Progetta un braccialetto in cui ogni posto indossa ogni colore, e spiega il numero di giri con un mcm.'],['La Sala Giochi','games.html#juggling','Trova uno schema a 3 palline di lunghezza 4 che non sia una rotazione di uno famoso, e mostra le sue battute di atterraggio mod 4.'],['L\'Officina','workshop.html#gears','Fai un fiore a 5 petali in tre modi diversi e spiega ciascuno con un MCD.'],['L\'Osservatorio','observatory.html','Trova una coppia Tzolk’in e Haab’ che non può mai capitare, e spiega perché con mod 5.'],['La Sala dei Cifrari','cipher.html','Crea una carta di cifrario affine per lo spagnolo con una chiave che funziona, e spiega perché a = 3 non andrebbe bene.'],['Lo Studio degli Artisti','studio.html#pixels','Rimescola un\'immagine e indica il passo esatto in cui torna, con il motivo.'],['La Sala Giochi','games.html#board','Descrivi una mossa di mancala che dà un turno in più e la congruenza che c\'è dietro.']];
 $('#groom').innerHTML=[...new Set(ROOMS.map(r=>r[0]))].map(n=>`<option>${n}</option>`).join('');$('#groom').value='Lo Studio degli Artisti';
 $('#ideas').innerHTML=ROOMS.map(([t,h,p])=>`<a class="room" href="${h}"><h3>${t}</h3><p>${esc(p)}</p></a>`).join('');
 let img=null;

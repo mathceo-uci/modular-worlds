@@ -13,7 +13,7 @@
 {"en": "A landing", "tr": "Un desembarco", "k": "seg"},
 {"en": "A watercolor of the land and a short scene from the crew's voyage that sets the puzzle.", "tr": "Una acuarela de la tierra y una escena corta del viaje de la tripulación que plantea el acertijo.", "k": "seg"},
 {"en": "Ship's log and field guide", "tr": "Bitácora del barco y guía de campo", "k": "seg"},
-{"en": "A short cliffhanger from one of the crew, in English and Spanish, and one creature of the land whose habits follow the chapter's math. The story is optional: every plot puzzle is an ordinary problem, and the next chapter tells you the answer.", "tr": "Un cliffhanger corto de alguien de la tripulación, en inglés y en español, y una criatura de la tierra cuyas costumbres siguen las matemáticas del capítulo. La historia es opcional: cada acertijo de la trama es un problema común y corriente, y el siguiente capítulo te dice la respuesta.", "k": "seg"},
+{"en": "A short cliffhanger from one of the crew, and one creature of the land whose habits follow the chapter's math. The story is optional: every plot puzzle is an ordinary problem, and the next chapter tells you the answer.", "tr": "Un cliffhanger corto de alguien de la tripulación y una criatura de la tierra cuyas costumbres siguen las matemáticas del capítulo. La historia es opcional: cada acertijo de la trama es un problema común y corriente, y el siguiente capítulo te dice la respuesta.", "k": "seg"},
 {"en": "Explore and prophecies", "tr": "Explora y profecías", "k": "seg"},
 {"en": "Hands-on questions that lead you to a pattern before any theory. Then seal prophecies, conjectures you mark with how sure you are; each one is opened later. Breaking one, and repairing it, counts as a discovery.", "tr": "Preguntas prácticas que te llevan a un patrón antes de cualquier teoría. Luego sellas profecías, conjeturas que marcas según qué tan seguro estás; cada una se abre más adelante. Romper una, y repararla, cuenta como un descubrimiento.", "k": "seg"},
 {"en": "Theory, with help", "tr": "Teoría, con ayuda", "k": "seg"},
@@ -104,7 +104,7 @@
 {"en": "Ammonia Bay", "tr": "Bahía Amoníaco", "k": "js"},
 {"en": "Arithmetic progressions, gcd and lcm, when two Books meet", "tr": "Progresiones aritméticas, mcd y mcm, cuando se juntan dos Libros", "k": "js"},
 {"en": "Euclid's Forge", "tr": "La Forja de Euclides", "k": "js"},
-{"en": "Euclid's algorithm, Bézout's identity, the smiths' balance", "tr": null, "k": "js"},
+{"en": "Euclid's algorithm, Bézout's identity, the smiths' balance", "tr": "El algoritmo de Euclides, la identidad de Bézout, la balanza de los herreros", "k": "js"},
 {"en": "Week 3", "tr": "Semana 3", "k": "js"},
 {"en": "Diophantine Delta", "tr": "El Delta Diofántico", "k": "js"},
 {"en": "Linear Diophantine equations, the Frobenius coin problem, the Mint Game", "tr": "Ecuaciones diofánticas lineales, el problema de las monedas de Frobenius, el Juego de la Casa de Moneda", "k": "js"},
@@ -131,5 +131,5 @@
 {"en": "</p><span class=\"badge\">Ready to read</span></a>", "tr": "</p><span class=\"badge\">Listo para leer</span></a>", "k": "js"},
 {"en": "<div class=\"chap soon\"><div class=\"n\">Chapter ", "tr": "<div class=\"chap soon\"><div class=\"n\">Capítulo ", "k": "js"},
 {"en": "</p><span class=\"badge\">Coming</span></div>", "tr": "</p><span class=\"badge\">Próximamente</span></div>", "k": "js"},
-{"en": " l", "tr": null, "k": "js"}
+{"en": " l", "tr": " l", "k": "js"}
 ]

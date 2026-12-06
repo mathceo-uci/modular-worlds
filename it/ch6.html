@@ -121,7 +121,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <h2>Aritmetica dell'orologio <span class="path core">Essenziale</span></h2>
 <p>Sia <i class="v">m</i> ≥ 2 un intero, il <b>modulo</b>. Diciamo che <i class="v">a</i> è <b>congruo</b> a <i class="v">b</i> modulo <i class="v">m</i>, e scriviamo</p>
 <div class="math">a ≡ b (mod m) quando m | a − b.</div>
-<p>L'hai già incontrata nel Capitolo 0 per <i class="v">m</i> = 3, con i terzetti di Doña Trina, e il Capitolo 4 ha smistato i pedaggi in colonne secondo il resto. Ora le colonne hanno un nome: la <b>classe di congruenza</b> di <i class="v">a</i> è l'insieme di tutti gli interi congrui ad <i class="v">a</i>, una tacca sull'orologio.</p>
+<p>L'hai già incontrata nel Capitolo 0 per <i class="v">m</i> = 3, con le terne di Doña Trina, e il Capitolo 4 ha smistato i pedaggi in colonne secondo il resto. Ora le colonne hanno un nome: la <b>classe di congruenza</b> di <i class="v">a</i> è l'insieme di tutti gli interi congrui ad <i class="v">a</i>, una tacca sull'orologio.</p>
 <div class="box thm"><h3>Teorema 6.1 (stessa tacca, stessa classe)</h3>
 <p style="margin:0">(a) <i class="v">a</i> ≡ <i class="v">b</i> (mod <i class="v">m</i>) esattamente quando <i class="v">a</i> e <i class="v">b</i> danno lo stesso resto nella divisione per <i class="v">m</i>. (b) La congruenza si comporta come l'uguaglianza: <i class="v">a</i> ≡ <i class="v">a</i>; se <i class="v">a</i> ≡ <i class="v">b</i> allora <i class="v">b</i> ≡ <i class="v">a</i>; se <i class="v">a</i> ≡ <i class="v">b</i> e <i class="v">b</i> ≡ <i class="v">c</i> allora <i class="v">a</i> ≡ <i class="v">c</i>. Quindi gli interi si dividono in esattamente <i class="v">m</i> classi, una per ogni resto 0, 1, …, <i class="v">m</i> − 1.</p></div>
 <div class="pf"><p><b>Dimostrazione.</b> (a) Scriviamo <i class="v">a</i> = <i class="v">qm</i> + <i class="v">r</i> e <i class="v">b</i> = <i class="v">q'm</i> + <i class="v">r'</i> con 0 ≤ <i class="v">r</i>, <i class="v">r'</i> &lt; <i class="v">m</i>. Allora <i class="v">a</i> − <i class="v">b</i> = (<i class="v">q</i> − <i class="v">q'</i>)<i class="v">m</i> + (<i class="v">r</i> − <i class="v">r'</i>). Se <i class="v">r</i> = <i class="v">r'</i>, questo è un multiplo di <i class="v">m</i>. Viceversa, se <i class="v">m</i> | <i class="v">a</i> − <i class="v">b</i>, allora <i class="v">m</i> | <i class="v">r</i> − <i class="v">r'</i>, e |<i class="v">r</i> − <i class="v">r'</i>| &lt; <i class="v">m</i>, quindi <i class="v">r</i> − <i class="v">r'</i> = 0.</p>
@@ -415,7 +415,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <section class="band"><div class="wrap pager"><a href="ch5.html">← Capitolo 5: Le Vette Prime</a><a href="index.html">Indice</a><a href="ch7.html">Capitolo 7: Le Isole del Calendario →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capitolo 6 · bozza · UCI Math CEO<br><span class="credit">Stile ad acquerello ispirato alle illustrazioni di Roberto Forero per Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=8c6c796db1"></script>
+<script src="book.js?v=aa2306559a"></script>
 <script>
 {
 const {$,esc,gcd,egcd,mod}=MW;
@@ -427,8 +427,8 @@ function cwReset(){CW.m=int('#cm',2,24,12);CW.s=int('#cs',-99,99,8);const st=int
   $('#cstat').textContent=`Partenza ${st} atterra su ${CW.x} sull'orologio da ${CW.m}-clock${st!==CW.x?` (${st} = ${Math.floor(st/CW.m)}·${CW.m} + ${CW.x})`:''}.\nPremi "Salta una volta".`}
 function cwHop(){const nx=mod(CW.x+CW.s,CW.m);CW.hops.push([CW.x,nx]);const rep=CW.seen.includes(nx);CW.x=nx;if(!rep)CW.seen.push(nx);drawCW();return rep}
 function cwReport(rep){const g=gcd(CW.s,CW.m),n=CW.seen.length;
-  let t=`Ora sei su ${CW.x}. Visitate ${n} of ${CW.m} marks: ${CW.seen.slice().sort((a,b)=>a-b).join(', ')}.`;
-  if(rep){t+=`\nSei tornato su una tacca già visitata: da qui i salti si ripetono per sempre.\nIl passo ${CW.s} visits ${CW.m} / MCD(${CW.s}, ${CW.m}) = ${CW.m} / ${g} = ${CW.m/g} marks.`+(g===1?` Tutte le tacche: ${CW.s} and ${CW.m} non hanno fattori in comune.`:` Le tacche visitate distano ${g} apart.`)}
+  let t=`Ora sei su ${CW.x}. Visitate ${n} su ${CW.m} marks: ${CW.seen.slice().sort((a,b)=>a-b).join(', ')}.`;
+  if(rep){t+=`\nSei tornato su una tacca già visitata: da qui i salti si ripetono per sempre.\nIl passo ${CW.s} visita ${CW.m} / MCD(${CW.s}, ${CW.m}) = ${CW.m} / ${g} = ${CW.m/g} tacche.`+(g===1?` Tutte le tacche: ${CW.s} e ${CW.m} non hanno fattori in comune.`:` Le tacche visitate distano ${g} l'una dall'altra.`)}
   $('#cstat').textContent=t}
 function drawCW(){const m=CW.m,cx=200,cy=200,R=150;const P=k=>{const a=-Math.PI/2+2*Math.PI*k/m;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]};
   let s=`<circle class="rim" cx="${cx}" cy="${cy}" r="${R+28}"/>`;
@@ -456,7 +456,7 @@ function powRun(){const a=int('#pa',-9999,9999,7),k=int('#pk',1,100000,2026),m=i
   let t=`${a} atterra su ${b} sull'orologio da ${m}.\nPotenze di ${b}, riportate sul quadrante dopo ogni passo:\n`;
   const show=seq.slice(1,Math.min(seq.length,13)).map((v,i)=>`${b}^${i+1} ≡ ${v}`).join('\n');t+=show+(seq.length>13?'\n…':'');
   let ans;if(cyc>0){const idx=k<start?k:start+((k-start)%cyc);ans=seq[idx];
-    t+=`\nLe potenze si ripetono: dall'esponente ${start} in poi, ogni ${cyc} steps.\n${k} = ${start} + ${cyc}·${Math.floor((k-start)/cyc)} + ${(k-start)%cyc}, quindi ${a}^${k} ≡ ${b}^${idx} ≡ ${ans} (mod ${m}).`}
+    t+=`\nLe potenze si ripetono: dall'esponente ${start} in poi, ogni ${cyc} passi.\n${k} = ${start} + ${cyc}·${Math.floor((k-start)/cyc)} + ${(k-start)%cyc}, quindi ${a}^${k} ≡ ${b}^${idx} ≡ ${ans} (mod ${m}).`}
   else{ans=seq[k];t+=`\nQuindi ${a}^${k} ≡ ${ans} (mod ${m}).`}
   $('#pres').textContent=t}
 $('#prun').addEventListener('click',powRun);['#pa','#pk','#pm'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')powRun()}));powRun();
@@ -464,10 +464,10 @@ $('#prun').addEventListener('click',powRun);['#pa','#pk','#pm'].forEach(id=>$(id
 /* ---------- times table ---------- */
 $('#tm').innerHTML=Array.from({length:14},(_,i)=>i+2).map(m=>`<option value="${m}"${m===10?' selected':''}>${m}</option>`).join('');
 function drawT(){const m=+$('#tm').value;const unit=a=>gcd(a,m)===1;
-  let h=`<caption class="small" style="text-align:left;caption-side:top">Times table on the ${m}: riga a, colonna b, casella a·b mod ${m}</caption><thead><tr><th scope="col">×</th>`;
+  let h=`<caption class="small" style="text-align:left;caption-side:top">Tabellina sull'orologio da ${m}: riga a, colonna b, casella a·b mod ${m}</caption><thead><tr><th scope="col">×</th>`;
   for(let b=0;b<m;b++)h+=`<th scope="col">${b}</th>`;h+='</tr></thead><tbody>';
   for(let a=0;a<m;a++){h+=`<tr><th scope="row" class="${unit(a)?'unit':''}">${unit(a)?'★ ':''}${a}</th>`;
-    for(let b=0;b<m;b++){const v=a*b%m;h+=`<td class="${v===1?'one':v===0?'zero':''}"${v===1?` aria-label="${a} times ${b} is 1"`:''}>${v}</td>`}h+='</tr>'}
+    for(let b=0;b<m;b++){const v=a*b%m;h+=`<td class="${v===1?'one':v===0?'zero':''}"${v===1?` aria-label="${a} per ${b} is 1"`:''}>${v}</td>`}h+='</tr>'}
   $('#mtab').innerHTML=h+'</tbody>';
   const U=[];for(let a=1;a<m;a++)if(unit(a))U.push(`${a}⁻¹ = ${mod(egcd(a,m)[1],m)}`);
   const Z=[];for(let a=1;a<m;a++)if(!unit(a))Z.push(a);
@@ -501,7 +501,7 @@ $('#ltry').addEventListener('click',()=>{if(L.done){$('#lstat').textContent='Que
   const x=mod(raw,L.m),land=mod(L.a*raw,L.m);const where=raw!==x?` (${raw} atterra su ${x})`:'';
   if(L.sols.includes(x)){if(L.open.includes(x)){$('#lstat').textContent=`La serratura ${x} è già aperta${where}. Una chiave sulla stessa tacca apre la stessa serratura.`;return}
     L.open.push(x);L.open.sort((p,q)=>p-q);$('#lkeys').innerHTML=L.open.map(k=>`<li>x ≡ ${k}</li>`).join('');score(1,0);
-    logL(`Chiave ${raw}: ${L.a}·${raw} ≡ ${land}. Apre la serratura ${x}. Classe +1.`);$('#lstat').textContent=`Clic. ${L.a}·${x} ≡ ${L.b}: si apre la serratura ${x} opens${where}.`;$('#lstat').className='status ok'}
+    logL(`Chiave ${raw}: ${L.a}·${raw} ≡ ${land}. Apre la serratura ${x}. Classe +1.`);$('#lstat').textContent=`Clic. ${L.a}·${x} ≡ ${L.b}: la serratura ${x} si apre${where}.`;$('#lstat').className='status ok'}
   else{score(0,1);logL(`Chiave ${raw}: ${L.a}·${raw} ≡ ${land}, non ${L.b}. El Gran Pesado +1.`);$('#lstat').textContent=`El Gran Pesado sogghigna: ${L.a}·${raw} atterra su ${land}, non ${L.b}.`;$('#lstat').className='status'}});
 $('#lkey').addEventListener('keydown',e=>{if(e.key==='Enter')$('#ltry').click()});
 $('#limp').addEventListener('click',()=>{if(L.done)return;const g=gcd(L.a,L.m);
@@ -510,7 +510,7 @@ $('#limp').addEventListener('click',()=>{if(L.done)return;const g=gcd(L.a,L.m);
 $('#ldone').addEventListener('click',()=>{if(L.done)return;
   if(!L.sols.length){score(0,3);logL('«Trovate tutte» su un cancello impossibile. El Gran Pesado +3.');lEnd(false,`Non c'era nessuna serratura: MCD(${L.a}, ${L.m}) = ${gcd(L.a,L.m)} non divide ${L.b}. Dovevate gridare ¡Imposible! El Gran Pesado +3.`);return}
   const miss=L.sols.filter(x=>!L.open.includes(x));
-  if(!miss.length){score(3,0);logL('Trovate tutte le serrature. Classe +3.');lEnd(true,`Il cancello si spalanca: tutte e ${L.sols.length} keyhole${L.sols.length>1?'s':''}, ${L.sols.join(', ')}, distanti ${L.m/gcd(L.a,L.m)} l'una dall'altra. Classe +3.`)}
+  if(!miss.length){score(3,0);logL('Trovate tutte le serrature. Classe +3.');lEnd(true,`Il cancello si spalanca! Serrature: ${L.sols.length} in tutto${L.sols.length>1?'':''}, ${L.sols.join(', ')}, distanti ${L.m/gcd(L.a,L.m)} l'una dall'altra. Classe +3.`)}
   else{score(0,3);logL(`Mancate: ${miss.join(', ')}. El Gran Pesado +3.`);lEnd(false,`Non ancora: il cancello ha ${L.sols.length} serrature. Ancora chiuse: ${miss.join(', ')}. El Gran Pesado +3.`)}});
 $('#lhint').addEventListener('click',()=>{const g=gcd(L.a,L.m);L.hint++;
   if(L.hint===1){$('#lstat').textContent=`Diego: "MCD(${L.a}, ${L.m}) = ${g}. ${g} divide ${L.b}? Il Teorema 6.7 dice che è questo a decidere tutto, perfino quante serrature ci sono."`}
@@ -543,24 +543,24 @@ function drawK(){const S=SCH[$('#ksch').value];
 function inspect(ds){const S=SCH[$('#ksch').value];const s=S.sum(ds);return {ok:S.ok(ds),txt:`${S.expl(ds)}\n${s} ≡ ${mod(s,S.mod)} (mod ${S.mod}): ${S.ok(ds)?'valido ✓':'NON VALIDO ✗'}`}}
 function kAdd(){const sc=$('#ksch').value,S=SCH[sc];const ds=parse($('#kin').value,false);$('#ktam').textContent='';
   if(!ds||!ds.length){$('#kres').textContent='Scrivi solo cifre (spazi e trattini vanno bene).';return}
-  if(S.n&&ds.length!==S.n-1){$('#kres').textContent=`${S.name} needs ${S.n-1} cifre prima della cifra di controllo. Ne hai scritte ${ds.length}.`;return}
+  if(S.n&&ds.length!==S.n-1){$('#kres').textContent=`${S.name} richiede ${S.n-1} cifre prima della cifra di controllo. Ne hai scritte ${ds.length}.`;return}
   if(ds.length>30){$('#kres').textContent='Al massimo 30 cifre, per favore.';return}
   const c=S.check(ds);K.code=ds.concat([c]);K.bad=[];drawK();
   $('#kres').textContent=`Cifra di controllo: ${S.sym(c)}${c===10?' (il valore 10)':''}.\nCodice completo: ${K.code.map(S.sym).join('')}\n`+inspect(K.code).txt}
 function kChk(){const sc=$('#ksch').value,S=SCH[sc];const ds=parse($('#kin').value,sc==='isbn');$('#ktam').textContent='';
   if(!ds||ds.length<2){$('#kres').textContent='Scrivi il codice completo, solo cifre'+(sc==='isbn'?' (X ammessa alla fine)':'')+'.';return}
-  if(S.n&&ds.length!==S.n){$('#kres').textContent=`Un ${S.name} has ${S.n} cifre. Ne hai scritte ${ds.length}.`;return}
+  if(S.n&&ds.length!==S.n){$('#kres').textContent=`Un ${S.name} ha ${S.n} cifre. Ne hai scritte ${ds.length}.`;return}
   if(ds.slice(0,-1).includes(10)){$('#kres').textContent='X può essere solo l\'ultimo simbolo di un ISBN-10.';return}
   K.code=ds;K.bad=[];drawK();$('#kres').textContent=inspect(ds).txt}
 function needCode(){if(K.code.length<2){$('#ktam').textContent='Prima crea o ispeziona un codice.';return false}return true}
 $('#ktypo').addEventListener('click',()=>{if(!needCode())return;const S=SCH[$('#ksch').value];const i=Math.floor(Math.random()*K.code.length);
   const maxd=$('#ksch').value==='isbn'&&i===K.code.length-1?10:9;let d;do{d=Math.floor(Math.random()*(maxd+1))}while(d===K.code[i]);
   const t=K.code.slice();t[i]=d;const r=inspect(t);K.bad=[i];const save=K.code;K.code=t;drawK();K.code=save;
-  $('#ktam').textContent=`El Gran Pesado cambia la cifra ${i+1} from ${S.sym(save[i])} to ${S.sym(d)}.\n${r.txt}\n${r.ok?'L\'ha fatta franca!':'Preso! L\'ispettore rifiuta il codice.'}`});
+  $('#ktam').textContent=`El Gran Pesado cambia la cifra ${i+1} da ${S.sym(save[i])} a ${S.sym(d)}.\n${r.txt}\n${r.ok?'L\'ha fatta franca!':'Preso! L\'ispettore rifiuta il codice.'}`});
 $('#kswap').addEventListener('click',()=>{if(!needCode())return;const S=SCH[$('#ksch').value];const pairs=[];for(let i=0;i+1<K.code.length;i++)if(K.code[i]!==K.code[i+1])pairs.push(i);
   if(!pairs.length){$('#ktam').textContent='Tutte le coppie di vicine sono uguali, quindi gli scambi non cambiano niente.';return}
   const i=pairs[Math.floor(Math.random()*pairs.length)];const t=K.code.slice();[t[i],t[i+1]]=[t[i+1],t[i]];const r=inspect(t);K.bad=[i,i+1];const save=K.code;K.code=t;drawK();K.code=save;
-  $('#ktam').textContent=`El Gran Pesado scambia le cifre ${i+1} and ${i+2} (${S.sym(save[i])} and ${S.sym(save[i+1])}).\n${r.txt}\n${r.ok?'L\'ha fatta franca!':'Preso! L\'ispettore rifiuta il codice.'}`});
+  $('#ktam').textContent=`El Gran Pesado scambia le cifre ${i+1} e ${i+2} (${S.sym(save[i])} e ${S.sym(save[i+1])}).\n${r.txt}\n${r.ok?'L\'ha fatta franca!':'Preso! L\'ispettore rifiuta il codice.'}`});
 $('#kall').addEventListener('click',()=>{if(!needCode())return;const S=SCH[$('#ksch').value];let tot=0,caught=0;const missed=[];
   for(let i=0;i+1<K.code.length;i++){if(K.code[i]===K.code[i+1])continue;tot++;const t=K.code.slice();[t[i],t[i+1]]=[t[i+1],t[i]];if(!S.ok(t))caught++;else missed.push(`${i+1}–${i+2} (${S.sym(K.code[i])}${S.sym(K.code[i+1])})`)}
   K.bad=[];drawK();$('#ktam').textContent=`${tot} scambi tra vicine cambiano questo codice. Scovati: ${caught}.`+(missed.length?`\nMancati: ${missed.join(', ')}.`:'\nScovati tutti.')});

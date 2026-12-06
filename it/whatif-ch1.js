@@ -55,7 +55,7 @@
       title: { en: 'I due idrogeni possono essere diversi', es: 'Los dos hidrógenos pueden ser distintos' },
       desc: { en: 'Ogni H è ancora un numero pari positivo, ma i due non devono più essere uguali.', es: 'Cada H sigue siendo un número par positivo, pero ya no tienen que ser iguales.' },
       why: {
-        en: [`Scrivi gli idrogeni come 2${v('a')} e 2${v('b')} with ${v('a')}, ${v('b')} ≥ 1.`,
+        en: [`Scrivi gli idrogeni come 2${v('a')} e 2${v('b')} con ${v('a')}, ${v('b')} ≥ 1.`,
              `${v('W')} = 2${v('a')} + 5 + 2${v('b')} = 2(${v('a')} + ${v('b')} + 2) + 1, quindi ogni peso è dispari.`,
              `${v('a')} + ${v('b')} può essere qualsiasi numero intero da 2 in su, quindi il peso minimo è 2·4 + 1 = 9.`,
              `Ogni valore dispari ${v('W')} ≥ 9 compare davvero: prendi ${v('a')} = 1 e ${v('b')} = (${v('W')} − 7)/2. Quindi il nuovo Libro è fatto di tutti i numeri dispari da 9 in poi.`,
@@ -129,7 +129,7 @@
       title: { en: 'Idrogeni divisibili per 3', es: 'Hidrógenos divisibles entre 3' },
       desc: { en: 'I due H sono ancora uguali, ma H deve essere un multiplo positivo di 3 (3, 6, 9, …) invece che pari.', es: 'Los dos H siguen siendo iguales, pero H debe ser un múltiplo positivo de 3 (3, 6, 9, …) en vez de par.' },
       why: {
-        en: [`${v('h')} = 3${v('k')} with ${v('k')} ≥ 1, quindi ${v('W')} = 6${v('k')} + 5: 11, 17, 23, …`,
+        en: [`${v('h')} = 3${v('k')} con ${v('k')} ≥ 1, quindi ${v('W')} = 6${v('k')} + 5: 11, 17, 23, …`,
              `È esattamente il Libro di «Tre idrogeni». Molecole diverse, stessa pagina.`,
              `Entrambe le regole danno 6${v('k')} + 5 perché 3 · (2${v('k')}) = 2 · (3${v('k')}). Un Libro non ti dice sempre quale regola l'ha scritto.`],
         es: [`${v('h')} = 3${v('k')} con ${v('k')} ≥ 1, así que ${v('W')} = 6${v('k')} + 5: 11, 17, 23, …`,
@@ -140,7 +140,7 @@
       title: { en: 'Idrogeni fantasma', es: 'Hidrógenos fantasma' },
       desc: { en: 'Ora H può pesare 0: H = 0, 2, 4, 6, … (un idrogeno senza peso conta comunque come atomo).', es: 'Ahora H puede pesar 0: H = 0, 2, 4, 6, … (un hidrógeno sin peso sigue siendo un átomo).' },
       why: {
-        en: [`${v('h')} = 2${v('k')} with ${v('k')} ≥ 0, quindi ${v('W')} = 4${v('k')} + 5 = 4(${v('k')} + 1) + 1.`,
+        en: [`${v('h')} = 2${v('k')} con ${v('k')} ≥ 0, quindi ${v('W')} = 4${v('k')} + 5 = 4(${v('k')} + 1) + 1.`,
              `Stesso resto del Libro originale, 1 mod 4, ma ora il Libro parte da 5 (0 + 5 + 0).`,
              `Quindi la condizione ${v('m')} ≥ 2 nel Teorema 1.2 c'è proprio perché gli idrogeni devono essere positivi.`],
         es: [`${v('h')} = 2${v('k')} con ${v('k')} ≥ 0, así que ${v('W')} = 4${v('k')} + 5 = 4(${v('k')} + 1) + 1.`,
@@ -152,7 +152,7 @@
       title: { en: 'Diversi e di peso qualsiasi', es: 'Distintos y de cualquier peso' },
       desc: { en: 'I due H possono essere diversi, e ciascuno può essere qualsiasi numero intero positivo.', es: 'Los dos H pueden ser distintos, y cada uno puede ser cualquier entero positivo.' },
       why: {
-        en: [`${v('W')} = ${v('a')} + 5 + ${v('b')} with ${v('a')}, ${v('b')} ≥ 1, e ${v('a')} + ${v('b')} può essere qualsiasi numero intero da 2 in su.`,
+        en: [`${v('W')} = ${v('a')} + 5 + ${v('b')} con ${v('a')}, ${v('b')} ≥ 1, e ${v('a')} + ${v('b')} può essere qualsiasi numero intero da 2 in su.`,
              `Quindi il nuovo Libro è fatto di tutti i numeri interi da 7 in poi, pari e dispari.`,
              `Ogni cambiamento da solo lasciava ogni peso dispari. Insieme rompono la parità: 1 + 5 + 2 = 8.`],
         es: [`${v('W')} = ${v('a')} + 5 + ${v('b')} con ${v('a')}, ${v('b')} ≥ 1, y ${v('a')} + ${v('b')} puede ser cualquier entero desde 2.`,

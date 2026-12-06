@@ -405,7 +405,7 @@
 </div></section>
 <section class="band"><div class="wrap pager"><a href="index.html">← Sumário</a><a href="lab.html">O Laboratório de Demonstrações</a><a href="rooms.html">O Ateliê →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · A Estação de Campo · rascunho · UCI Math CEO</div></footer>
-<script src="book.js?v=8c6c796db1"></script>
+<script src="book.js?v=75c640481a"></script>
 <script>
 {
 const {$,gcd}=MW;
@@ -422,13 +422,13 @@ $('#pbits').addEventListener('click',e=>{const b=e.target.closest('button[data-i
 function send(noise){P.flip=-1;const all=drawP().slice();if(noise){P.flip=Math.floor(Math.random()*8);all[P.flip]^=1}
   const ones=all.reduce((a,b)=>a+b,0);
   if(noise){$('#pbits').querySelectorAll('button')[P.flip].classList.add('flip')}
-  $('#pout').textContent=`Recebido: ${all.join('')}\nNúmero de 1s: ${ones}, ${ones%2?'odd':'even'}.\n`+(ones%2?`Erro detectado! (o bit ${P.flip+1} virou no caminho, mostrado em vermelho)`:'Parece certo: número par de 1s.')}
+  $('#pout').textContent=`Recebido: ${all.join('')}\nNúmero de 1s: ${ones}, ${ones%2?'ímpar':'par'}.\n`+(ones%2?`Erro detectado! (o bit ${P.flip+1} virou no caminho, mostrado em vermelho)`:'Parece certo: número par de 1s.')}
 $('#psend').addEventListener('click',()=>send(true));$('#pclean').addEventListener('click',()=>send(false));drawP();
 
 /* seconds */
 function secs(){let s=Math.floor(num('#secs'));if(!(s>=0)){$('#secout').textContent='Digite um número inteiro de segundos.';return}
   const s0=s;const sec=s%60;s=Math.floor(s/60);const min=s%60;s=Math.floor(s/60);const hr=s%24;const d=Math.floor(s/24);
-  $('#secout').textContent=`${fmt(s0)} = ${fmt(Math.floor(s0/60))}·60 + ${sec}\n${fmt(Math.floor(s0/60))} = ${fmt(Math.floor(s0/3600))}·60 + ${min}\n${fmt(Math.floor(s0/3600))} = ${fmt(d)}·24 + ${hr}\nOu seja: ${fmt(d)} days, ${hr} hours, ${min} minutes, ${sec} seconds.`}
+  $('#secout').textContent=`${fmt(s0)} = ${fmt(Math.floor(s0/60))}·60 + ${sec}\n${fmt(Math.floor(s0/60))} = ${fmt(Math.floor(s0/3600))}·60 + ${min}\n${fmt(Math.floor(s0/3600))} = ${fmt(d)}·24 + ${hr}\nOu seja: ${fmt(d)} dias, ${hr} horas, ${min} minutos, ${sec} segundos.`}
 $('#secgo').addEventListener('click',secs);secs();
 
 /* leap */
@@ -440,7 +440,7 @@ $('#lygo').addEventListener('click',leap);leap();
 /* gears */
 function gears(){const a=Math.floor(num('#ga')),b=Math.floor(num('#gb'));if(!(a>1&&b>1)){$('#gout').textContent='Digite números de dentes a partir de 2.';return}
   const g=gcd(a,b),l=a*b/g;
-  $('#gout').textContent=`gcd(${a}, ${b}) = ${g}, mmc = ${l}\nDe volta ao início depois de ${l} passos de dente.\nCada dente de A encontra ${b/g} dos ${b} teeth.\n`+(g===1?'✓ Todo dente encontra todo dente: o desgaste se espalha por igual.':`✗ Cada dente só encontra 1 em cada ${g} dentes da outra engrenagem. Tente ${b+1} dentes para B.`)}
+  $('#gout').textContent=`gcd(${a}, ${b}) = ${g}, mmc = ${l}\nDe volta ao início depois de ${l} passos de dente.\nCada dente de A encontra ${b/g} dos ${b} dentes.\n`+(g===1?'✓ Todo dente encontra todo dente: o desgaste se espalha por igual.':`✗ Cada dente só encontra 1 em cada ${g} dentes da outra engrenagem. Tente ${b+1} dentes para B.`)}
 $('#ggo').addEventListener('click',gears);gears();
 
 /* lights */
@@ -452,7 +452,7 @@ $('#lgo').addEventListener('click',lights);lights();
 /* screens */
 function screens(){const w=Math.floor(num('#sw')),h=Math.floor(num('#sh'));if(!(w>0&&h>0)){$('#sout').textContent='Digite a largura e a altura.';return}
   let a=w,b=h;const steps=[];while(b){steps.push(`${a} = ${Math.floor(a/b)}·${b} + ${a%b}`);[a,b]=[b,a%b]}
-  $('#sout').textContent=steps.slice(0,6).join('\n')+(steps.length>6?'\n…':'')+`\nmdc = ${a}, então ${w} × ${h} is ${w/a}:${h/a}`}
+  $('#sout').textContent=steps.slice(0,6).join('\n')+(steps.length>6?'\n…':'')+`\nmdc = ${a}, então ${w} × ${h} é ${w/a}:${h/a}`}
 $('#sgo').addEventListener('click',screens);screens();
 
 /* continued fraction */
@@ -461,7 +461,7 @@ function cfr(){let x=num('#cf');if(!(x>0&&x<1)){$('#cfout').textContent='Digite 
   const g0=gcd(a,b);const qs=[];let A=b,B=a;while(B&&qs.length<10){qs.push(Math.floor(A/B));[A,B]=[B,A%B]}
   let h1=1,h2=0,k1=0,k2=1;const conv=[];for(const q of qs){const h=q*h1+h2,k=q*k1+k2;h2=h1;h1=h;k2=k1;k1=k;conv.push([h,k])}
   /* x = a/b < 1: x = 1/(q0 + ...), convergents are k/h */
-  $('#cfout').textContent=`Euclides em ${b} and ${a}: quocientes ${qs.join(', ')}\nMelhores frações simples:\n`+conv.slice(0,6).map(([h,k])=>`${k}/${h} = ${(k/h).toFixed(5)}  (${k} dia bissexto${k>1?'s':''} every ${h} years)`).join('\n')}
+  $('#cfout').textContent=`Euclides em ${b} e ${a}: quocientes ${qs.join(', ')}\nMelhores frações simples:\n`+conv.slice(0,6).map(([h,k])=>`${k}/${h} = ${(k/h).toFixed(5)}  (${k} dia${k>1?'s':''} extra a cada ${h} anos)`).join('\n')}
 $('#cfgo').addEventListener('click',cfr);cfr();
 
 /* jugs */
@@ -473,18 +473,18 @@ function jugs(){const a=Math.floor(num('#ja')),b=Math.floor(num('#jb')),c=Math.f
   const big=Math.max(a,b),small=Math.min(a,b),Sn=a===small?'A':'B',Bn=a===small?'B':'A';
   let s=0,t=0;const log=[];const seen=new Set();
   for(let i=0;i<60;i++){if(s===c||t===c)break;const key=s+','+t;if(seen.has(key))break;seen.add(key);
-    if(s===0){s=small;log.push(`fill ${Sn} (${small})`)}
-    else if(t===big){t=0;log.push(`empty ${Bn}`)}
-    else{const m=Math.min(s,big-t);s-=m;t+=m;log.push(`pour ${Sn} → ${Bn}: ${Sn} has ${s}, ${Bn} has ${t}`)}}
+    if(s===0){s=small;log.push(`encher ${Sn} (${small})`)}
+    else if(t===big){t=0;log.push(`esvaziar ${Bn}`)}
+    else{const m=Math.min(s,big-t);s-=m;t+=m;log.push(`despejar ${Sn} → ${Bn}: ${Sn} fica com ${s}, ${Bn} fica com ${t}`)}}
   const ok=s===c||t===c;
-  $('#jout').textContent=`gcd(${a}, ${b}) = ${g} divides ${c}: possível.\n`+(ok?log.join('\n')+`\n✓ ${c} litros medidos em ${log.length} steps.`:'(Tente despejar no outro sentido.)')}
+  $('#jout').textContent=`gcd(${a}, ${b}) = ${g} divide ${c}: possível.\n`+(ok?log.join('\n')+`\n✓ ${c} litros medidos em ${log.length} passos.`:'(Tente despejar no outro sentido.)')}
 $('#jgo').addEventListener('click',jugs);jugs();
 
 /* hash */
 function hash(){const m=Math.floor(num('#hm')),s=Math.floor(num('#hs'));if(!(m>=2&&m<=60&&s>=1)){$('#hout').textContent='Tamanho da tabela de 2 a 60, passo de pelo menos 1.';return}
   const cnt=new Array(m).fill(0);for(let k=0;k<60;k++)cnt[(k*s)%m]++;const used=cnt.filter(x=>x).length;
   $('#hb').innerHTML=cnt.map(x=>`<span class="${x?'used':''}">${x||''}</span>`).join('');
-  $('#hout').textContent=`Chaves 0, ${s}, ${2*s}, … caem em ${used} of ${m} posições (m / mdc(${s}, ${m}) = ${m}/${gcd(s,m)} = ${m/gcd(s,m)}).\nA posição mais cheia tem ${Math.max(...cnt)} keys.`+(used===m?' ✓ Espalhadas por todas as posições.':' ✗ Amontoamento.')}
+  $('#hout').textContent=`Chaves 0, ${s}, ${2*s}, … caem em ${used} de ${m} posições (m / mdc(${s}, ${m}) = ${m}/${gcd(s,m)} = ${m/gcd(s,m)}).\nA posição mais cheia tem ${Math.max(...cnt)} chaves.`+(used===m?' ✓ Espalhadas por todas as posições.':' ✗ Amontoamento.')}
 $('#hgo').addEventListener('click',hash);hash();
 
 /* factor */
@@ -497,7 +497,7 @@ $('#fout').textContent='Escolha um par e aperte o botão.';
 function i10(){const raw=$('#i10').value.replace(/[\s-]/g,'');if(!/^[0-9]{9}[0-9Xx]$/.test(raw)){$('#i10out').textContent='Digite 9 dígitos e um último dígito ou X.';return}
   const d=raw.split('').map(c=>/[xX]/.test(c)?10:+c);const s10=d.reduce((t,x,i)=>t+(10-i)*x,0);
   const b=[9,7,8].concat(d.slice(0,9));const s=b.reduce((t,x,i)=>t+(i%2?3:1)*x,0);const c=(10-s%10)%10;
-  $('#i10out').textContent=`Verificação do ISBN-10: soma ponderada ${s10} ≡ ${s10%11} (mod 11): ${s10%11===0?'válido ✓':'INVÁLIDO ✗'}\nISBN-13: ${b.join('')}${c}\n(pesos 1, 3, 1, 3, …: a soma ${s} needs ${c} para cair em 0 mod 10)`}
+  $('#i10out').textContent=`Verificação do ISBN-10: soma ponderada ${s10} ≡ ${s10%11} (mod 11): ${s10%11===0?'válido ✓':'INVÁLIDO ✗'}\nISBN-13: ${b.join('')}${c}\n(pesos 1, 3, 1, 3, …: a soma ${s} precisa de ${c} para cair em 0 mod 10)`}
 $('#i10go').addEventListener('click',i10);i10();
 
 /* Luhn */
@@ -531,7 +531,7 @@ function shF(){const S=Math.floor(num('#shs'));if(!(S>=18&&S<=142)){$('#shout').
   const P=[11,13,17],who=$('#shp').value.split(',').map(Number);
   let t=`Partes: o guardião 1 recebe ${S%11} (mod 11), o guardião 2 recebe ${S%13} (mod 13), o guardião 3 recebe ${S%17} (mod 17).\n`;
   const L=[];for(let x=18;x<=142;x++)if(who.every(i=>x%P[i]===S%P[i]))L.push(x);
-  t+=`${who.length>1?'Guardiões':'Guardião'} ${who.map(i=>i+1).join(' and ')} ${who.length>1?'know':'knows'} x mod ${who.map(i=>P[i]).join(' · ')}.\n`;
+  t+=`${who.length>1?'Guardiões':'Guardião'} ${who.map(i=>i+1).join(' e ')} ${who.length>1?'sabem':'sabe'} x mod ${who.map(i=>P[i]).join(' · ')}.\n`;
   t+=L.length===1?`Só um código possível de 18 a 142: ${L[0]} ✓ O cofre abre.`:`${L.length} códigos possíveis de 18 a 142: ${L.join(', ')}. O cofre continua fechado.`;
   $('#shout').textContent=t}
 $('#shgo').addEventListener('click',shF);shF();
@@ -541,7 +541,7 @@ function gzF(){const y=Math.floor(num('#gzy'));if(!Number.isFinite(y)){$('#gzout
   const ST=['jiǎ','yǐ','bǐng','dīng','wù','jǐ','gēng','xīn','rén','guǐ'],EL=['Madeira','Madeira','Fogo','Fogo','Terra','Terra','Metal','Metal','Água','Water'];
   const BR=['zǐ (Rato)','chǒu (Boi)','yín (Tiger)','mǎo (Coelho)','chén (Dragon)','sì (Serpente)','wǔ (Cavalo)','wèi (Cabra)','shēn (Macaco)','yǒu (Rooster)','xū (Cão)','hài (Pig)'];
   const md=(a,m)=>((a%m)+m)%m,s=md(y-4,10),b=md(y-4,12),c=md(y-4,60);
-  $('#gzout').textContent=`${y}: tronco ${s+1} de 10, ${ST[s]} (${EL[s]}); ramo ${b+1} de 12, ${BR[b]}\nAno ${c+1} do ciclo de 60 anos (contando 1984 como ano 1).\n${y} − 4 = ${y-4} ≡ ${s} (mod 10) e ≡ ${b} (mod 12); os dois são ${s%2?'odd':'even'}, como tem que ser.\nO mesmo par volta em ${y+60}.`}
+  $('#gzout').textContent=`${y}: tronco ${s+1} de 10, ${ST[s]} (${EL[s]}); ramo ${b+1} de 12, ${BR[b]}\nAno ${c+1} do ciclo de 60 anos (contando 1984 como ano 1).\n${y} − 4 = ${y-4} ≡ ${s} (mod 10) e ≡ ${b} (mod 12); a paridade dos dois é ${s%2?'ímpar':'par'}, como tem que ser.\nO mesmo par volta em ${y+60}.`}
 $('#gzgo').addEventListener('click',gzF);gzF();
 
 /* Ch8: Lehmer lamp */
@@ -555,7 +555,7 @@ function shfF(){let n=Math.floor(num('#shn'));if(!(n>=4&&n<=1000)||n%2){$('#shfo
   let deck=[...Array(n).keys()],k=0;const start=deck.join();
   do{const top=deck.slice(0,n/2),bot=deck.slice(n/2);deck=[];for(let i=0;i<n/2;i++)deck.push(top[i],bot[i]);k++}while(deck.join()!==start&&k<2000);
   let o=1,p=2%(n-1);while(p!==1%(n-1)){p=p*2%(n-1);o++}
-  $('#shfout').textContent=`Embaralhando ${n} cartas: de volta à ordem depois de ${k} out-shuffle${k===1?'':'s'}.\nord_${n-1}(2) = ${o} ${o===k?'✓':''}`}
+  $('#shfout').textContent=`Embaralhando ${n} cartas: de volta à ordem depois de ${k} embaralhada${k===1?'':'s'}.\nord_${n-1}(2) = ${o} ${o===k?'✓':''}`}
 $('#shfgo').addEventListener('click',shfF);shfF();
 
 /* Ch8: prime hunt */

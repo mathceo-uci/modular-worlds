@@ -13,7 +13,7 @@
 {"en": "A landing", "tr": "Un approdo", "k": "seg"},
 {"en": "A watercolor of the land and a short scene from the crew's voyage that sets the puzzle.", "tr": "Un acquerello della terra e una breve scena del viaggio dell'equipaggio che presenta il rompicapo.", "k": "seg"},
 {"en": "Ship's log and field guide", "tr": "Diario di bordo e guida sul campo", "k": "seg"},
-{"en": "A short cliffhanger from one of the crew, in English and Spanish, and one creature of the land whose habits follow the chapter's math. The story is optional: every plot puzzle is an ordinary problem, and the next chapter tells you the answer.", "tr": "Un breve cliffhanger raccontato da qualcuno dell'equipaggio, in inglese e spagnolo, e una creatura della terra le cui abitudini seguono la matematica del capitolo. La storia è facoltativa: ogni rompicapo della trama è un normale problema, e il capitolo successivo ti dà la risposta.", "k": "seg"},
+{"en": "A short cliffhanger from one of the crew, and one creature of the land whose habits follow the chapter's math. The story is optional: every plot puzzle is an ordinary problem, and the next chapter tells you the answer.", "tr": "Un breve cliffhanger raccontato da qualcuno dell'equipaggio e una creatura della terra le cui abitudini seguono la matematica del capitolo. La storia è facoltativa: ogni rompicapo della trama è un normale problema, e il capitolo successivo ti dà la risposta.", "k": "seg"},
 {"en": "Explore and prophecies", "tr": "Esplora e profezie", "k": "seg"},
 {"en": "Hands-on questions that lead you to a pattern before any theory. Then seal prophecies, conjectures you mark with how sure you are; each one is opened later. Breaking one, and repairing it, counts as a discovery.", "tr": "Domande pratiche che ti portano a uno schema prima di qualsiasi teoria. Poi sigilli le profezie, congetture su cui segni quanto sei sicuro; ognuna viene aperta più avanti. Romperne una, e ripararla, conta come una scoperta.", "k": "seg"},
 {"en": "Theory, with help", "tr": "Teoria, con aiuto", "k": "seg"},
@@ -26,7 +26,7 @@
 {"en": "About twenty problems in three tiers: Deckhand for everyone, Navigator for harder proofs, Cartographer for open questions. Answers and hints open with a click. Optional Python <b>code quests</b> run in the page, and a logbook sums up the land.", "tr": "Una ventina di problemi su tre livelli: Mozzo per tutti, Navigatore per dimostrazioni più difficili, Cartografo per domande aperte. Risposte e suggerimenti si aprono con un clic. Le <b>missioni codice</b> facoltative in Python girano nella pagina, e un registro riassume la terra.", "k": "seg"},
 {"en": "Beside the chapters: three labs <span class=\"sub\">learn it, use it, drill it</span>", "tr": "Accanto ai capitoli: tre laboratori <span class=\"sub\">capiscilo, usalo, allenalo</span>", "k": "seg"},
 {"en": "<a href=\"lab.html\">The Proof Lab</a>", "tr": "<a href=\"lab.html\">Il Laboratorio delle Dimostrazioni</a>", "k": "seg"},
-{"en": "<b>Why it is true.</b> Produce proofs like a chemist: read labels, bond loose atoms, use rules you proved before, or write a proof line by line in the notebook. Every theorem has a recipe, and each one ends in a lab report.", "tr": "<b>Perché è vero.</b> Prepara dimostrazioni come un chimico: leggi le etichette, lega gli atomi sciolti, usa regole che hai già dimostrato, o scrivi una dimostrazione riga per riga nel quaderno. Ogni teorema ha una ricetta, e ognuna finisce con una relazione di laboratorio.", "k": "seg"},
+{"en": "<b>Why it is true.</b> Produce proofs like a chemist: read labels, bond loose atoms, use rules you proved before, or write a proof line by line in the notebook. Every theorem has a recipe, and each one ends in a lab report.", "tr": "<b>Perché è vero.</b> Prepara dimostrazioni come un chimico: leggi le etichette, lega gli atomi liberi, usa regole che hai già dimostrato, o scrivi una dimostrazione riga per riga nel quaderno. Ogni teorema ha una ricetta, e ognuna finisce con una relazione di laboratorio.", "k": "seg"},
 {"en": "<a href=\"field.html\">The Field Station</a>", "tr": "<a href=\"field.html\">La Stazione sul Campo</a>", "k": "seg"},
 {"en": "<b>Where it is used.</b> Field cards for every chapter, from parity bits and gear teeth to hash tables and cicadas, each tied to a theorem.", "tr": "<b>Dove si usa.</b> Schede sul campo per ogni capitolo, dai bit di parità e i denti degli ingranaggi alle tabelle hash e alle cicale, ognuna legata a un teorema.", "k": "seg"},
 {"en": "<a href=\"practice.html\">The Practice Deck</a>", "tr": "<a href=\"practice.html\">Il Mazzo di Esercizi</a>", "k": "seg"},
@@ -104,7 +104,7 @@
 {"en": "Ammonia Bay", "tr": "Baia dell'Ammoniaca", "k": "js"},
 {"en": "Arithmetic progressions, gcd and lcm, when two Books meet", "tr": "Progressioni aritmetiche, MCD e mcm, quando due Libri si incontrano", "k": "js"},
 {"en": "Euclid's Forge", "tr": "La Forgia di Euclide", "k": "js"},
-{"en": "Euclid's algorithm, Bézout's identity, the smiths' balance", "tr": null, "k": "js"},
+{"en": "Euclid's algorithm, Bézout's identity, the smiths' balance", "tr": "L'algoritmo di Euclide, l'identità di Bézout, la bilancia dei fabbri", "k": "js"},
 {"en": "Week 3", "tr": "Settimana 3", "k": "js"},
 {"en": "Diophantine Delta", "tr": "Il Delta Diofanteo", "k": "js"},
 {"en": "Linear Diophantine equations, the Frobenius coin problem, the Mint Game", "tr": "Equazioni diofantee lineari, il problema delle monete di Frobenius, il Gioco della Zecca", "k": "js"},
@@ -116,7 +116,7 @@
 {"en": "Congruences, inverses, check digits", "tr": "Congruenze, inversi, cifre di controllo", "k": "js"},
 {"en": "Week 6", "tr": "Settimana 6", "k": "js"},
 {"en": "The Calendar Isles", "tr": "Le Isole del Calendario", "k": "js"},
-{"en": "The Chinese Remainder Theorem and the Maya Calendar Round", "tr": "Il Teorema cinese del resto e il Ciclo del Calendario maya", "k": "js"},
+{"en": "The Chinese Remainder Theorem and the Maya Calendar Round", "tr": "Il Teorema cinese del resto e la Ruota calendariale maya", "k": "js"},
 {"en": "Week 7", "tr": "Settimana 7", "k": "js"},
 {"en": "Fermat's Lighthouse", "tr": "Il Faro di Fermat", "k": "js"},
 {"en": "Orders, Fermat's and Euler's theorems, fast powers", "tr": "Ordini, i teoremi di Fermat e di Euler, potenze veloci", "k": "js"},
@@ -131,5 +131,5 @@
 {"en": "</p><span class=\"badge\">Ready to read</span></a>", "tr": "</p><span class=\"badge\">Pronto da leggere</span></a>", "k": "js"},
 {"en": "<div class=\"chap soon\"><div class=\"n\">Chapter ", "tr": "<div class=\"chap soon\"><div class=\"n\">Capitolo ", "k": "js"},
 {"en": "</p><span class=\"badge\">Coming</span></div>", "tr": "</p><span class=\"badge\">In arrivo</span></div>", "k": "js"},
-{"en": " l", "tr": null, "k": "js"}
+{"en": " l", "tr": " l", "k": "js"}
 ]

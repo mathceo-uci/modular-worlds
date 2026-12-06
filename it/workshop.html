@@ -158,8 +158,8 @@ input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-rad
 </div>
 <section class="band alt"><div class="wrap pager"><a href="poets.html">← L'Angolo dei Poeti</a><a href="games.html">La Sala Giochi →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · L'Officina · bozza · UCI Math CEO</div></footer>
-<script src="book.js?v=8c6c796db1"></script>
-<script src="rooms.js?v=dfbc8760ac"></script>
+<script src="book.js?v=aa2306559a"></script>
+<script src="rooms.js?v=27d571c90d"></script>
 <script>
 {
 const {$,gcd}=MW;const lcm=(a,b)=>a/gcd(a,b)*b;const mod=(a,m)=>((a%m)+m)%m;
@@ -186,17 +186,17 @@ function drawB(){const cv=$('#cv-beads'),[g,W,H]=ctx(cv),n=+bn.value,p=+bp.value
   for(let lap=0;lap<shown;lap++){const R=R0-lap*gap;g.strokeStyle=col('--line');g.lineWidth=1;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
     for(let s=0;s<n;s++){const k=lap*n+s,a=2*Math.PI*s/n-Math.PI/2,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);g.beginPath();g.arc(x,y,br,0,7);g.fillStyle=B.cols[k%p];g.fill();g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=1;g.stroke()}}
   if(n%p){const a=-Math.PI/2-Math.PI/n;g.strokeStyle=col('--ember');g.lineWidth=3;g.setLineDash([6,5]);g.beginPath();g.moveTo(cx+(R0+br*1.8)*Math.cos(a),cy+(R0+br*1.8)*Math.sin(a));g.lineTo(cx+(R0-br*1.8)*Math.cos(a),cy+(R0-br*1.8)*Math.sin(a));g.stroke();g.setLineDash([])}
-  g.fillStyle=col('--ink');g.font=`700 ${Math.max(14,R0*0.09)}px "Roboto Flex",Roboto,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(`${laps} lap${laps>1?'s':''}`,cx,cy);
+  g.fillStyle=col('--ink');g.font=`700 ${Math.max(14,R0*0.09)}px "Roboto Flex",Roboto,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(`${laps} giri${laps>1?'':''}`,cx,cy);
   const d=gcd(n,p);
-  $('#b-info').textContent=`n = ${n}, p = ${p}, MCD = ${d}.\n${n%p?`Primo giro: c'è una cucitura, perché ${p} non divide ${n}.`:`${p} divides ${n}: lo schema si chiude al primo giro.`}\nLo schema si chiude perfettamente dopo mcm(${n}, ${p}) = ${L} beads, ${laps} lap${laps>1?'s':''}.${laps>8?' (L\'immagine mostra i primi 8.)':''}\nOgni posto indossa ${p/d} dei ${p} colours.`;
-  cv.setAttribute('aria-label',`Braccialetto con ${n} posti e uno schema di ${p} colori, disegnato come ${shown} anelli. Si chiude dopo ${laps} giri; ogni posto vede ${p/d} colours.`)}
+  $('#b-info').textContent=`n = ${n}, p = ${p}, MCD = ${d}.\n${n%p?`Primo giro: c'è una cucitura, perché ${p} non divide ${n}.`:`${p} divide ${n}: lo schema si chiude al primo giro.`}\nLo schema si chiude perfettamente dopo mcm(${n}, ${p}) = ${L} perline, ${laps} giri${laps>1?'':''}.${laps>8?' (L\'immagine mostra i primi 8.)':''}\nOgni posto indossa ${p/d} dei ${p} colori.`;
+  cv.setAttribute('aria-label',`Braccialetto con ${n} posti e uno schema di ${p} colori, disegnato come ${shown} anelli. Si chiude dopo ${laps} giri; ogni posto vede ${p/d} colori.`)}
 swB();new ResizeObserver(drawB).observe($('#cv-beads'));
 
 /* ---------- loom ---------- */
 const Lm={w:'satin',warp:['#0c5f73','#f2b134'],weft:['#f6f1e7','#c8401a']};
 seg('lw',[['plain','Tela'],['twill','Saia'],['satin','Raso']],'satin',v=>{Lm.w=v;$('#f-s').style.display=v==='satin'?'':'none';$('#ln').min=v==='plain'?2:v==='twill'?3:2;drawL()});
 const ln=range('ln',()=>{$('#ls').max=Math.max(1,+ln.value-1);if(+$('#ls').value>+$('#ls').max)setR('ls',$('#ls').max);drawL()}),ls=range('ls',drawL),lt=range('lt',drawL),lsw=range('lsw',drawL);
-function swL(){$('#lsw-c').innerHTML=Lm.warp.map((c,i)=>`<label>warp ${i+1}<input type="color" data-k="warp" data-i="${i}" value="${c}" aria-label="Warp colour ${i+1}"></label>`).join('')+Lm.weft.map((c,i)=>`<label>weft ${i+1}<input type="color" data-k="weft" data-i="${i}" value="${c}" aria-label="Weft colour ${i+1}"></label>`).join('')}
+function swL(){$('#lsw-c').innerHTML=Lm.warp.map((c,i)=>`<label>ordito ${i+1}<input type="color" data-k="warp" data-i="${i}" value="${c}" aria-label="Warp colour ${i+1}"></label>`).join('')+Lm.weft.map((c,i)=>`<label>trama ${i+1}<input type="color" data-k="weft" data-i="${i}" value="${c}" aria-label="Weft colour ${i+1}"></label>`).join('')}
 $('#lsw-c').addEventListener('input',e=>{Lm[e.target.dataset.k][+e.target.dataset.i]=e.target.value;drawL()});
 $('#l-rand').addEventListener('click',()=>{const P=PALS[rnd(0,2)].slice().sort(()=>Math.random()-0.5);Lm.warp=[P[0],P[1]];Lm.weft=[P[2],P[3]];setR('lsw',rnd(1,8));if(Lm.w==='satin'){const n=rnd(5,12);setR('ln',n);$('#ls').max=n-1;let s;do{s=rnd(2,n-2)}while(gcd(s,n)!==1&&n>4);setR('ls',s)}else setR('ln',rnd(3,8));swL();drawL()});
 $('#l-still').addEventListener('click',()=>still('#cv-loom','#l-out','una stoffa tessuta'));
@@ -209,7 +209,7 @@ function drawL(){const cv=$('#cv-loom'),[g,W]=ctx(cv),T=+lt.value,sw=+lsw.value,
   else if(Lm.w==='twill')msg=`Saia: il filo i è sollevato nella riga j quando (i + j) mod ${n} < ${Math.ceil(n/2)}. Ogni riga si sposta di uno, quindi compaiono le diagonali.`;
   else{const d=gcd(s,n),lifted=new Set();for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(up(i,j))lifted.add(i);
     msg=`Raso: la riga j solleva i fili i con i ≡ ${s}·j (mod ${n}).\n`+(d>1?`gcd(${s}, ${n}) = ${d}: solo ${lifted.size} su ${n} fili d'ordito vengono sollevati prima o poi. Gli altri restano liberi e non vengono mai legati alla stoffa.`:s===1||s===n-1?`gcd(${s}, ${n}) = 1, quindi ogni filo viene sollevato, ma il passo ${s} mette ogni sollevamento proprio accanto al precedente: una linea di saia, non un raso.`:`gcd(${s}, ${n}) = 1 e ${s} non è 1 né ${n-1}: un vero raso a ${n} fili. Ogni filo è legato, e nessun sollevamento ne tocca un altro.`)}
-  $('#l-info').textContent=msg;cv.setAttribute('aria-label',`Stoffa tessuta, ${T} by ${T} threads, ${Lm.w} weave${Lm.w==='satin'?` con rapporto ${n} e passo ${s}`:Lm.w==='twill'?` che si ripete ogni ${n} threads`:''}, righe larghe ${sw} fili`)}
+  $('#l-info').textContent=msg;cv.setAttribute('aria-label',`Stoffa tessuta, ${T} × ${T} fili, ${Lm.w} (armatura)${Lm.w==='satin'?` con rapporto ${n} e passo ${s}`:Lm.w==='twill'?` che si ripete ogni ${n} fili`:''}, righe larghe ${sw} fili`)}
 swL();new ResizeObserver(drawL).observe($('#cv-loom'));
 MW.onTheme(()=>{drawB();drawL()});
 }
@@ -230,16 +230,16 @@ function drawK(nums,showSum,labels){const cv=$('#cv-k'),[g,W,H]=R.ctx(cv);g.fill
       if(li<3){const h=(k-1)*kr*1.9;for(let j=0;j<k;j++){g.beginPath();g.arc(x,y-h/2+j*kr*1.9,kr,0,7);g.fill()}}
       else if(k===1){g.lineWidth=3;g.beginPath();g.arc(x,y-kr,kr,0,7);g.stroke();g.beginPath();g.arc(x,y+kr,kr,0,7);g.stroke()}
       else{const h=k*kr*1.15;g.beginPath();g.ellipse(x,y,kr*1.2,h/2+kr*0.4,0,0,7);g.fill();g.strokeStyle=R.col('--panel');g.lineWidth=1.5;for(let j=1;j<k;j++){const yy=y-h/2+j*h/k;g.beginPath();g.moveTo(x-kr*1.1,yy);g.lineTo(x+kr*1.1,yy);g.stroke()}}});
-    if(labels){g.fillStyle=R.col('--ink');g.font='700 14px "Roboto Mono", monospace';g.textAlign='center';g.fillText(showSum&&ci===n-1?`sum ${v}`:String(v),x,H*0.99)}});
+    if(labels){g.fillStyle=R.col('--ink');g.font='700 14px "Roboto Mono", monospace';g.textAlign='center';g.fillText(showSum&&ci===n-1?`somma ${v}`:String(v),x,H*0.99)}});
   ['thousands','hundreds','tens','units'].forEach((t,i)=>{g.fillStyle=R.col('--mute');g.font='12px Roboto, sans-serif';g.textAlign='left';g.fillText(t,4,levels[i]+4)});
-  cv.setAttribute('aria-label',labels?`Khipu con cordicelle per ${nums.join(', ')}${showSum?' e una cordicella della somma':''}`:`Un khipu misterioso con ${nums.length} cords`)}
+  cv.setAttribute('aria-label',labels?`Khipu con cordicelle per ${nums.join(', ')}${showSum?' e una cordicella della somma':''}`:`Un khipu misterioso con ${nums.length} cordicelle`)}
 function tie(){K=parse($('#kn').value);if(!K.length){$('#kinfo').textContent='Scrivi numeri interi da 0 a 9999.';return}quiz=null;$('#kq').innerHTML='';drawK(K,true,true);
   $('#kinfo').textContent=K.map(v=>`${v}: `+[1000,100,10,1].map(p=>Math.floor(v/p)%10).join(' | ')).join('\n')+`\nLa cordicella nera a destra registra la somma, ${K.reduce((a,b)=>a+b,0)}. Alcuni khipu veri registrano i totali così.`}
 $('#ktie').onclick=tie;
 $('#kquiz').onclick=()=>{quiz=Array.from({length:3},()=>Math.floor(Math.random()*(Math.random()<0.5?999:9999)));drawK(quiz,false,false);
   $('#kq').innerHTML=quiz.map((_,i)=>`<div class="field"><label class="lbl" for="kq${i}">Cordicella ${i+1}</label><input type="number" id="kq${i}" style="width:6.5em"></div>`).join('')+'<button class="primary" id="kcheck">Verifica</button>';
   $('#kinfo').textContent='Leggi ogni cordicella dall\'alto in basso: migliaia, centinaia, decine, unità.';
-  $('#kcheck').onclick=()=>{const ok=quiz.map((v,i)=>+$('#kq'+i).value===v);$('#kinfo').textContent=ok.every(Boolean)?`Tutte e tre giuste: ${quiz.join(', ')}. Un vero khipukamayuq.`:quiz.map((v,i)=>`Cordicella ${i+1}: ${ok[i]?'right':'non ancora'}`).join('\n')+'\nConta di nuovo i nodi a ogni livello; un livello vuoto vale 0.';if(ok.every(Boolean))drawK(quiz,false,true)}};
+  $('#kcheck').onclick=()=>{const ok=quiz.map((v,i)=>+$('#kq'+i).value===v);$('#kinfo').textContent=ok.every(Boolean)?`Tutte e tre giuste: ${quiz.join(', ')}. Un vero khipukamayuq.`:quiz.map((v,i)=>`Cordicella ${i+1}: ${ok[i]?'giusta':'non ancora'}`).join('\n')+'\nConta di nuovo i nodi a ogni livello; un livello vuoto vale 0.';if(ok.every(Boolean))drawK(quiz,false,true)}};
 $('#kstill').onclick=()=>R.still('#cv-k','#kout','un khipu');
 tie();new ResizeObserver(()=>quiz?drawK(quiz,false,false):drawK(K,true,true)).observe($('#cv-k'));
 }
@@ -252,7 +252,7 @@ const Rr=R.range('R',()=>{if(+$('#r').value>=+$('#R').value)R.setR('r',+$('#R').
 R.range('d',redraw);R.range('w',redraw);['c1','c2','c3'].forEach(id=>$('#'+id).addEventListener('input',redraw));
 R.seg('side',[['in','Dentro l\'anello'],['out','Fuori dall\'anello']],'in',v=>{side=v;redraw()});
 const PRE=[[96,36],[105,64],[150,52],[120,100],[84,32],[100,99],[63,24],[144,90]];
-R.seg('pre',PRE.map(([a,b])=>[a+','+b,a+' and '+b]),'96,36',v=>{const[a,b]=v.split(',').map(Number);R.setR('R',a);R.setR('r',b);redraw()});
+R.seg('pre',PRE.map(([a,b])=>[a+','+b,a+' e '+b]),'96,36',v=>{const[a,b]=v.split(',').map(Number);R.setR('R',a);R.setR('r',b);redraw()});
 $('#layer').onclick=e=>{keep=!keep;e.target.setAttribute('aria-pressed',keep);e.target.textContent=keep?'Livelli attivi':'Tieni i livelli';if(!keep){layers=[];redraw()}};
 $('#clear').onclick=()=>{layers=[];redraw()};
 $('#still').onclick=()=>R.still('#cv','#out','un disegno con gli ingranaggi');
@@ -268,7 +268,7 @@ function paint(s,upto,g,W,H){const steps=Math.min(24000,Math.max(1200,s.trips*60
 function base(){const cv=$('#cv'),[g,W,H]=R.ctx(cv);g.fillStyle=$('#c3').value;g.fillRect(0,0,W,H);return[g,W,H]}
 function redraw(){cancelAnimationFrame(anim);const s=spec(),[g,W,H]=base();layers.forEach(L=>paint(L,1,g,W,H));paint(s,1,g,W,H);info(s)}
 function info(s){$('#info').textContent=`R = ${s.Rv}, r = ${s.rv}: MCD = ${s.g}.\nPetali: ${s.Rv} ÷ ${s.g} = ${s.petals}.  Giri intorno all'anello: ${s.rv} ÷ ${s.g} = ${s.trips}.\nmcm(${s.Rv}, ${s.rv}) = ${s.Rv*s.rv/s.g} denti percorsi prima che la penna torni a casa.${layers.length?`\nLivelli tenuti: ${layers.length}.`:''}`;
-  $('#cv').setAttribute('aria-label',`Spirografo con anello ${s.Rv} e ruota ${s.rv}: ${s.petals} petals, ${s.trips} trips${layers.length?`, sopra ${layers.length} livelli precedenti`:''}`)}
+  $('#cv').setAttribute('aria-label',`Spirografo con anello ${s.Rv} e ruota ${s.rv}: ${s.petals} petali, ${s.trips} giri${layers.length?`, sopra ${layers.length} livelli precedenti`:''}`)}
 $('#draw').onclick=()=>{const s=spec();if(keep)layers.push(s);cancelAnimationFrame(anim);
   if(R.reduce){redraw();return}
   const t0=performance.now(),dur=Math.min(12000,2500*s.trips);

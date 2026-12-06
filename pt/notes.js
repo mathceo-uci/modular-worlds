@@ -44,9 +44,9 @@ if($('#bdgo')){const run=()=>{const m=+$('#bdm').value,d=Math.floor(+$('#bdd').v
   if(m===2&&d===29){$('#bdout').textContent='29 de fevereiro só existe em anos bissextos: esse aniversário avança 5 dias da semana a cada 4 anos (4 · 365 + 1 = 1461 dias = 7 · 208 + 5). Tente outra data.';return}
   const lines=[];let first=null;const w0=dt.getUTCDay();
   for(let k=0;k<12;k++){const t=new Date(Date.UTC(y+k,m-1,d));const w=t.getUTCDay();
-    let note='';if(k>0){const prev=new Date(Date.UTC(y+k-1,m-1,d));const days=Math.round((t-prev)/864e5);note=`  (+${days} dias = 52 semanas + ${days-364} → ${days-364} weekday${days-364>1?'s':''} on)`}
+    let note='';if(k>0){const prev=new Date(Date.UTC(y+k-1,m-1,d));const days=Math.round((t-prev)/864e5);note=`  (+${days} dias = 52 semanas + ${days-364} → ${days-364} dia${days-364>1?'s':''} da semana adiante)`}
     if(k>0&&w===w0&&first===null)first=k;lines.push(`${y+k}: ${DAYS[w]}${note}`)}
-  $('#bdout').textContent=lines.join('\n')+(first?`\nO mesmo dia da semana de ${y} volta depois de ${first} years.`:'')};
+  $('#bdout').textContent=lines.join('\n')+(first?`\nO mesmo dia da semana de ${y} volta depois de ${first} anos.`:'')};
   $('#bdgo').addEventListener('click',run);run()}
 
 /* Ch1: Bachet's pile */
@@ -54,9 +54,9 @@ if($('#bpgo')){const B={n:20,turn:'you',over:true};
   const draw=(msg)=>{$('#bppile').textContent='●'.repeat(B.n)||'(empty)';$('#bppile').setAttribute('aria-label',B.n+' pedras restantes');
     $('#bpn').textContent=B.n;[1,2,3].forEach(k=>{$('#bp'+k).disabled=B.over||B.turn!=='you'||k>B.n});if(msg)$('#bpout').textContent=msg};
   const pesado=()=>{let k=B.n%4;let line;if(k===0){k=1;line='El Gran Pesado franze a testa e pega 1.'}else line=`El Gran Pesado pega ${k} com um sorriso.`;
-    B.n-=k;if(B.n===0){B.over=true;draw(line+' Ele pegou a última pedra: ele vence! Quer revanche?');return}B.turn='you';draw(line+` Sua vez: ${B.n} left.`)};
-  const take=k=>{if(B.over||B.turn!=='you'||k>B.n)return;B.n-=k;if(B.n===0){B.over=true;draw(`Você pegou a última pedra. Você venceu! Consegue explicar por que ${$('#bpstart').value} was ${(+$('#bpstart').value)%4?'uma largada vencedora para quem joga primeiro':'uma largada vencedora para quem joga em segundo'}?`);return}
-    B.turn='pesado';draw(`Você pegou ${k}. ${B.n} left.`);setTimeout(pesado,650)};
+    B.n-=k;if(B.n===0){B.over=true;draw(line+' Ele pegou a última pedra: ele vence! Quer revanche?');return}B.turn='you';draw(line+` Sua vez: ${B.n} restantes.`)};
+  const take=k=>{if(B.over||B.turn!=='you'||k>B.n)return;B.n-=k;if(B.n===0){B.over=true;draw(`Você pegou a última pedra. Você venceu! Consegue explicar por que ${$('#bpstart').value} era ${(+$('#bpstart').value)%4?'uma largada vencedora para quem joga primeiro':'uma largada vencedora para quem joga em segundo'}?`);return}
+    B.turn='pesado';draw(`Você pegou ${k}. ${B.n} restantes.`);setTimeout(pesado,650)};
   [1,2,3].forEach(k=>$('#bp'+k).addEventListener('click',()=>take(k)));
   $('#bpgo').addEventListener('click',()=>{B.n=Math.max(5,Math.min(40,Math.floor(+$('#bpstart').value)||20));B.over=false;
     if($('#bpwho').value==='me'){B.turn='you';draw(`Nova pilha de ${B.n}. Você começa: pegue 1, 2 ou 3.`)}else{B.turn='pesado';draw(`Nova pilha de ${B.n}. El Gran Pesado começa…`);setTimeout(pesado,650)}});
@@ -68,7 +68,7 @@ if($('#f13go')){const cnt=[0,0,0,0,0,0,0];for(let y=2000;y<2400;y++)for(let m=0;
   $('#f13bars').textContent=cnt.map((c,i)=>`${DAYS[i].slice(0,3)}  ${'█'.repeat(c-680)} ${c}`).join('\n')+'\n(as barras mostram quanto cada contagem passa de 680)';
   const run=()=>{const y=Math.floor(+$('#f13y').value);if(!(y>=1600&&y<=3000)){$('#f13out').textContent='Escolha um ano de 1600 a 3000.';return}
     const fr=[];for(let m=0;m<12;m++)if(new Date(Date.UTC(y,m,13)).getUTCDay()===5)fr.push(new Date(Date.UTC(y,m,13)).toLocaleString('en-US',{month:'long',timeZone:'UTC'}));
-    $('#f13out').textContent=`${y} has ${fr.length} sexta-feira 13${fr.length>1?'s':''}: ${fr.join(', ')}.`};
+    $('#f13out').textContent=`${y} tem sexta-feira 13 em ${fr.length} data${fr.length>1?'s':''}: ${fr.join(', ')}.`};
   $('#f13go').addEventListener('click',run);run()}
 
 /* Ch3: halves on a clock */

@@ -12,11 +12,11 @@ function draw(msg){
   const m=partner(),done=!canMore();
   CELL=Math.max(28,Math.min(40,Math.floor((root.clientWidth-16)/W)));const g=$('.pg-grid');g.style.gridTemplateColumns=`repeat(${W},${CELL}px)`;g.style.setProperty('--cell',CELL+'px');
   let h='';for(let r=0;r<H;r++)for(let c=0;c<W;c++){const k=key(r,c),on=m.has(k),isSel=sel&&sel[0]===r&&sel[1]===c,left=done&&!on;
-    h+=`<button data-r="${r}" data-c="${c}" class="${on?'on':''}${isSel?' sel':''}${left?' left':''}" tabindex="${r===focus[0]&&c===focus[1]?0:-1}" aria-label="Row ${r+1}, coluna ${c+1}: ${on?'paired':left?'sobrando':isSel?'selected':'free'}"></button>`}
+    h+=`<button data-r="${r}" data-c="${c}" class="${on?'on':''}${isSel?' sel':''}${left?' left':''}" tabindex="${r===focus[0]&&c===focus[1]?0:-1}" aria-label="Row ${r+1}, coluna ${c+1}: ${on?'em par':left?'sobrando':isSel?'selecionado':'livre'}"></button>`}
   g.innerHTML=h;
   const svg=$('.pg-svg');svg.setAttribute('width',W*CELL);svg.setAttribute('height',H*CELL);
   svg.innerHTML=pairs.map(([a,b])=>`<line x1="${a[1]*CELL+CELL/2}" y1="${a[0]*CELL+CELL/2}" x2="${b[1]*CELL+CELL/2}" y2="${b[0]*CELL+CELL/2}" style="stroke:var(--sea);stroke-width:5;stroke-linecap:round"/>`).join('');
-  const L=freeLeft();$('.pg-count').textContent=`${W} × ${H} = ${W*H} pontos · ${pairs.length} pair${pairs.length===1?'':'s'} · ${L} free`;
+  const L=freeLeft();$('.pg-count').textContent=`${W} × ${H} = ${W*H} pontos · ${pairs.length} dupla${pairs.length===1?'':'s'} · ${L} sem par`;
   if(msg!==undefined)$('.pg-msg').textContent=msg;
   else if(done&&!auto){const bothOdd=W%2&&H%2;
     $('.pg-msg').textContent=L===0?`Nenhum ponto sobrando: ${W} × ${H} fica todo em pares.${bothOdd?'':' Um dos lados é par, então isso sempre funciona.'}`:
@@ -45,11 +45,11 @@ $('#pgAuto').onclick=()=>{
   if(!auto){pairs=[];sel=null;auto={step:0}}
   const cols=W%2?W-1:W,rows=H%2?H-1:H;auto.step++;
   if(auto.step===1){for(let r=0;r<H;r++)for(let c=0;c+1<cols;c+=2)pairs.push([[r,c],[r,c+1]]);
-    draw(cols===0?`A largura é 1, então não há colunas para emparelhar.`:`Passo 1. As primeiras ${cols} column${cols>1?'s':''} (um número par) formam pares ao longo de cada linha: ${cols} × ${H} = ${cols*H} pontos em ${cols*H/2} pairs.`);
+    draw(cols===0?`A largura é 1, então não há colunas para emparelhar.`:`Passo 1. As primeiras ${cols} coluna${cols>1?'s':''} (um número par) formam pares ao longo de cada linha: ${cols} × ${H} = ${cols*H} pontos em ${cols*H/2} pares.`);
     if(W%2===0){$('.pg-msg').textContent+=`\nA largura é par, então isso cobre todos os pontos: ${W} × ${H} fica todo em pares.`;auto=null;$('#pgAuto').textContent='Mostre um jeito';return}
     $('#pgAuto').textContent='Próximo passo';return}
   if(auto.step===2){for(let r=0;r+1<rows;r+=2)pairs.push([[r,W-1],[r+1,W-1]]);
-    draw(`Passo 2. A última coluna tem ${H} dot${H>1?'s':''}. ${rows} deles formam pares a partir do topo.`+(H%2?'':' A altura é par, então a coluna fica toda em pares.'));
+    draw(`Passo 2. A última coluna tem ${H} ponto${H>1?'s':''}. ${rows} deles formam pares a partir do topo.`+(H%2?'':' A altura é par, então a coluna fica toda em pares.'));
     if(H%2===0){$('.pg-msg').textContent+=`\nEntão ${W} × ${H} fica todo em pares.`;auto=null;$('#pgAuto').textContent='Mostre um jeito';return}return}
   if(auto.step===3){const k=(W-1)/2,m=(H-1)/2;
     draw(`Passo 3. Sobra um ponto.\n${W} × ${H} = ${W-1}·${H} + ${H-1} + 1 = ${(W-1)*H} + ${H-1} + 1.\nEm letras: (2k + 1)(2m + 1) = 2k(2m + 1) + 2m + 1, ou seja, pares mais um: ímpar.`);

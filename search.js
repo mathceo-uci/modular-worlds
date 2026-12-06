@@ -22,7 +22,7 @@
       count: (n, m) => n === 1 ? '1 resultado' : (m > n ? `Mostrando los ${n} mejores de ${m} resultados` : `${n} resultados`),
       kinds: { Chapter: 'Capítulo', Lab: 'Laboratorio', Room: 'Sala', Contents: 'Índice', Instructors: 'Docentes' },
       paths: { Core: 'Esencial', Semester: 'Semestre', Optional: 'Opcional', Story: 'Historia' },
-      tips: 'Consejos: cada palabra debe aparecer en el resultado. Los acentos no importan (Bezout encuentra Bézout). Pon una frase entre comillas. Pulsa / o Ctrl+K para buscar desde cualquier página; usa las flechas para moverte por los resultados. El texto del libro está en inglés: prueba también palabras en inglés.'
+      tips: 'Consejos: cada palabra debe aparecer en el resultado. Los acentos no importan (Bezout encuentra Bézout). Pon una frase entre comillas. Pulsa / o Ctrl+K para buscar desde cualquier página; usa las flechas para moverte por los resultados.'
     }
   };
   const MAX = 60;

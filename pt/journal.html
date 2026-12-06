@@ -167,7 +167,7 @@
 <div class="rooms" data-nosearch id="jl-rooms"></div>
 <div class="lists" data-nosearch>
 <div><h3 data-t="Desafios resolvidos|Acertijos resueltos"></h3><ul id="jl-solved"></ul></div>
-<div><h3 data-t="Laboratório de Demonstrações e Caderno de Casos|Laboratorio de Pruebas y Casos"></h3><ul id="jl-lab"></ul></div>
+<div><h3 data-t="Laboratório de Demonstrações e Dossiê|Laboratorio de Pruebas y Casos"></h3><ul id="jl-lab"></ul></div>
 <div><h3 data-t="Atividades experimentadas nas salas|Actividades probadas en las salas"></h3><ul id="jl-tried"></ul></div>
 </div>
 </div></section>
@@ -204,8 +204,8 @@
 </div></section>
 <section class="band"><div class="wrap pager"><a data-t="Sumário|Contenido" href="index.html"></a><a data-t="Todos os laboratórios e salas|Todos los laboratorios y salas" href="rooms.html"></a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · <span data-t="Diário de viagem|Diario de viaje"></span> · UCI Math CEO<br><span class="credit">Estilo aquarela inspirado nas ilustrações de Roberto Forero para o Math CEO.</span></div></footer>
-<script src="journal.js?v=ac405ac97e"></script>
-<script src="book.js?v=8c6c796db1"></script>
+<script src="journal.js?v=e570523950"></script>
+<script src="book.js?v=75c640481a"></script>
 <script>
 {
 const Jn = window.MWJournal, {esc} = MW;
@@ -258,7 +258,7 @@ function petLayers(P) {
 function petAlt(P) {
   const c = optOf('color', P.color), t = optOf('top', P.top), m = optOf('marks', P.marks), i = optOf('item', P.item);
   const nm = P.name ? (P.name + ': ') : '';
-  return nm + T(`um companheiro redondo de cor ${c[1].toLowerCase()} em aquarela, com ${P.top === 'cap' ? 'um gorro de marinheiro' : t[1].toLowerCase()}${P.marks === 'none' ? '' : ', ' + m[1].toLowerCase()}${P.item === 'none' ? '' : ', segurando ' + (P.item === 'umbrella' ? 'um guarda-chuva na chuva' : 'a ' + i[1].replace('Book', 'book').toLowerCase())}.`,
+  return nm + T(`um companheiro redondo de cor ${c[1].toLowerCase()} em aquarela, com ${P.top === 'cap' ? 'um gorro de marinheiro' : t[1].toLowerCase()}${P.marks === 'none' ? '' : ', ' + m[1].toLowerCase()}${P.item === 'none' ? '' : ', segurando ' + (P.item === 'umbrella' ? 'um guarda-chuva na chuva' : 'um ' + i[1].replace('Book', 'book').toLowerCase())}.`,
     `un compañero redondo en acuarela, color ${c[2].toLowerCase()}, con ${t[2].toLowerCase()}${P.marks === 'none' ? '' : ', ' + m[2].toLowerCase()}${P.item === 'none' ? '' : ', que lleva ' + (P.item === 'umbrella' ? 'un paraguas bajo la lluvia' : (P.item === 'book' ? 'el Libro del Agua' : 'un ' + i[2].toLowerCase()))}.`);
 }
 const petNum = P => PETKEYS.reduce((n, [k]) => n * PET[k].length + PET[k].findIndex(o => o[0] === P[k]), 0) + 1;
@@ -274,14 +274,14 @@ function renderPet() {
   ctl.innerHTML = `<fieldset class="whole"><legend>${esc(T('Companheiro', 'Compañero'))}</legend><div class="petopts">
       <button type="button" data-k="on" data-v="1" aria-pressed="${on}">${esc(T('Sim, levar um', 'Sí, traer uno'))}</button>
       <button type="button" data-k="on" data-v="0" aria-pressed="${!on}">${esc(T('Sem companheiro', 'Sin compañero'))}</button></div></fieldset>`
-    + PETKEYS.map(([k, en, es]) => `<fieldset><legend>${esc(T(en, es))}<span class="k">${esc(T(`${PET[k].length} choices`, `${PET[k].length} opciones`))}</span></legend><div class="petopts">`
+    + PETKEYS.map(([k, en, es]) => `<fieldset><legend>${esc(T(en, es))}<span class="k">${esc(T(`${PET[k].length} opções`, `${PET[k].length} opciones`))}</span></legend><div class="petopts">`
       + PET[k].map(o => `<button type="button" data-k="${k}" data-v="${o[0]}" aria-pressed="${on && P[k] === o[0]}"${on ? '' : ' disabled'}>${o[3] ? `<span class="sw" style="background:${o[3]}" aria-hidden="true"></span>` : ''}${esc(T(o[1], o[2]))}</button>`).join('') + '</div></fieldset>').join('');
   const f = PETKEYS.map(([k]) => PET[k].length);
   $('#jl-count').innerHTML = `<h3>${esc(T('Quantos companheiros são possíveis?', '¿Cuántos compañeros son posibles?'))}</h3>
     <p class="eq">${f.join(' × ')}${f.every(x => x === f[0]) ? ` = ${f[0]}<sup>${f.length}</sup>` : ''} = ${total}</p>
     <p>${esc(T(`Cada escolha multiplica as outras: ${f[0]} cores, cada uma com ${f[1]} coisas na cabeça, cada uma com ${f[2]} marcas, cada uma carregando uma de ${f[3]} coisas. “Nenhum” e “nada” também contam como escolhas. Some a escolha de não levar companheiro nenhum, e há ${total} + 1 = ${total + 1} jeitos de partir.`,
       `Cada elección multiplica a las demás: ${f[0]} colores, cada uno con ${f[1]} cosas en la cabeza, cada una con ${f[2]} marcas, y cada una llevando una de ${f[3]} cosas. «Ninguna» y «nada» también cuentan como opciones. Si agregas la opción de no llevar compañero, hay ${total} + 1 = ${total + 1} maneras de zarpar.`))}</p>
-    ${on ? `<p><b>${esc(T(`${P.name || 'Seu companheiro'} é o companheiro número ${petNum(P)} of ${total}.`, `${P.name || 'Tu compañero'} es el compañero número ${petNum(P)} de ${total}.`))}</b> <span class="small">${esc(T(`(Numerado como um hodômetro cujas rodas têm ${f.join(', ')} posições: suas escolhas ${PETKEYS.map(([k]) => PET[k].findIndex(o => o[0] === P[k])).join('')} lidas na base ${f[0]}, mais 1.)`, `(Numerados como un odómetro cuyas ruedas tienen ${f.join(', ')} posiciones: sus elecciones ${PETKEYS.map(([k]) => PET[k].findIndex(o => o[0] === P[k])).join('')} leídas en base ${f[0]}, más 1.)`))}</span></p>` : ''}`;
+    ${on ? `<p><b>${esc(T(`${P.name || 'Seu companheiro'} é o companheiro número ${petNum(P)} de ${total}.`, `${P.name || 'Tu compañero'} es el compañero número ${petNum(P)} de ${total}.`))}</b> <span class="small">${esc(T(`(Numerado como um hodômetro cujas rodas têm ${f.join(', ')} posições: suas escolhas ${PETKEYS.map(([k]) => PET[k].findIndex(o => o[0] === P[k])).join('')} lidas na base ${f[0]}, mais 1.)`, `(Numerados como un odómetro cuyas ruedas tienen ${f.join(', ')} posiciones: sus elecciones ${PETKEYS.map(([k]) => PET[k].findIndex(o => o[0] === P[k])).join('')} leídas en base ${f[0]}, más 1.)`))}</span></p>` : ''}`;
   const mini = $('#jl-petmini'), saved = Jn.get().pet;
   mini.hidden = !(saved && saved.on !== false);
   if (!mini.hidden) { mini.innerHTML = petLayers(P); mini.setAttribute('aria-label', T('Meu companheiro: ', 'Mi compañero: ') + petAlt(P)); }
@@ -365,7 +365,7 @@ function render() {
   const routes = Object.values(lab.routes || {}).reduce((s, r) => s + (Array.isArray(r) ? r.length : typeof r === 'object' && r ? Object.keys(r).length : 0), 0);
   $('#jl-lab').innerHTML = `<li>${esc(T('Afirmações demonstradas no Laboratório de Demonstrações: ', 'Afirmaciones probadas en el Laboratorio: '))}<b>${(lab.proven || []).length}</b></li>`
     + (routes ? `<li>${esc(T('Roteiros de demonstração redigidos: ', 'Rutas de prueba redactadas: '))}<b>${routes}</b></li>` : '')
-    + `<li>${esc(T('Demonstrações quebradas consertadas no Caderno de Casos: ', 'Pruebas rotas reparadas en los Casos: '))}<b>${Object.keys(cb).length}</b></li>`;
+    + `<li>${esc(T('Demonstrações quebradas consertadas no Dossiê: ', 'Pruebas rotas reparadas en los Casos: '))}<b>${Object.keys(cb).length}</b></li>`;
   $('#jl-tried').innerHTML = li(Object.entries(S).filter(([k]) => k.startsWith('tried:') && !Jn.ISLANDS.some(i => i.page && k.startsWith('tried:' + i.page + '#'))).sort(byDate)
     .map(([k, x]) => `<li><a href="${esc(x.href || '#')}">${esc(pick(x))}</a> <span class="d">${esc(T(x.wen || '', x.wes || ''))}</span></li>`), T('Nada ainda. Toda sala tem alguma coisa para brincar.', 'Nada todavía. Cada sala tiene algo con qué jugar.'));
 
@@ -417,7 +417,7 @@ $('#jl-copy').addEventListener('click', async () => {
 async function bringIn(text) {
   try { const obj = await Jn.parse(text); const before = Object.keys(Jn.get().stamps).length; Jn.merge(obj); render();
     const added = Object.keys(Jn.get().stamps).length - before;
-    say('#jl-say2', T(`Diário trazido${obj.journal.name ? ' from ' + obj.journal.name : ''}: ${added} carimbo novo${added === 1 ? '' : 's'}. As anotações foram combinadas.`, `Diario traído${obj.journal.name ? ' de ' + obj.journal.name : ''}: ${added} sello${added === 1 ? '' : 's'} nuevo${added === 1 ? '' : 's'}. Las notas se combinaron.`), 'ok');
+    say('#jl-say2', T(`Diário trazido${obj.journal.name ? ' de ' + obj.journal.name : ''}: ${added} carimbo novo${added === 1 ? '' : 's'}. As anotações foram combinadas.`, `Diario traído${obj.journal.name ? ' de ' + obj.journal.name : ''}: ${added} sello${added === 1 ? '' : 's'} nuevo${added === 1 ? '' : 's'}. Las notas se combinaron.`), 'ok');
     $('#jl-paste').value = ''; $('#jl-file').value = '';
   } catch (e) { say('#jl-say2', T('Isso não parece um diário do Modular Worlds. Confira se o código inteiro foi copiado, começando com MW.', 'Eso no parece un diario de Mundos Modulares. Revisa que se haya copiado el código completo, empezando con MW.'), 'bad'); }
 }

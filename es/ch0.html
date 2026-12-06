@@ -203,7 +203,7 @@
 <h2>El Mercado de Cajas: múltiplos y divisores <span class="path core">Esencial</span></h2>
 <div class="scene">
 <p class="stage">Ya casi amanece. El mercado del puerto: pilas de cajas de faroles. Cada tamaño de caja lleva un número exacto de faroles.</p>
-<figure class="spot"><img alt="Acuarela de tres pilas de cajas de faroles en un mercado al amanecer: nueve cajas con 4 faroles cada una, seis cajas con 6 y cuatro cajas con 9. Los letreros dicen 9 × 4, 6 × 6 y 4 × 9, y un cartel dice 36." height="600" loading="lazy" src="../art/spots/c0_crates.jpg" width="1200"><figcaption>Treinta y seis faroles, empacados de tres maneras: los tamaños 4, 6 y 9 dividen a 36.</figcaption></figure>
+<figure class="spot"><img alt="Acuarela de tres pilas de cajas de faroles en un mercado al amanecer: nueve cajas con 4 faroles cada una, seis cajas con 6 y cuatro cajas con 9. Los letreros dicen 9 × 4, 6 × 6 y 4 × 9, y un cartel dice 36." height="600" loading="lazy" src="../art/spots/c0_crates.jpg" width="1200"><figcaption>Treinta y seis faroles, empacados de tres maneras: los tamaños de caja 4, 6 y 9 dividen a 36.</figcaption></figure>
 <p><span class="who">El Gran Pesado:</span> Empaquen 36 faroles. Cada caja llena, sin que sobre ninguno. ¿Qué tamaños de caja sirven?</p>
 <p><span class="who">Diego:</span> 1, 2, 3, 4, 6, 9, 12, 18, 36. Nueve tamaños.</p>
 <p><span class="who">Ana:</span> Y si una caja de 12 cabe exacta en la bodega del barco, y las cajas de 3 caben dentro de la de 12…</p>
@@ -269,8 +269,8 @@
 <div class="kicker">Misión secundaria · antes de que zarpe el barco</div>
 <h2>Los Tríos de Doña Trina: dos maneras de fallar <span class="path ext">Semestre</span></h2>
 <div class="scene">
-<p class="stage">La fiesta se está acabando. En el último puesto, una vieja embotelladora llena frascos de vidrio que chisporrotean con luz azul. Su letrero dice: "Trina. Ozono. Solo tríos."</p>
-<figure class="spot"><img alt="Acuarela de tres repisas de frascos de vidrio brillantes de noche, cada frasco con tres fichas rojas de O. Cada repisa tiene cuatro frascos llenos. La repisa con la etiqueta 12 no tiene sobrante, la de 13 tiene una ficha de O suelta y la de 14 tiene dos." height="600" loading="lazy" src="../art/spots/c0_trios.jpg" width="1200"><figcaption>Al empacar de tres en tres se falla de dos maneras: sobra un átomo o sobran dos.</figcaption></figure>
+<p class="stage">La fiesta se está acabando. En el último puesto, una vieja embotelladora llena matraces de vidrio que chisporrotean con luz azul. Su letrero dice: "Trina. Ozono. Solo tríos."</p>
+<figure class="spot"><img alt="Acuarela de tres repisas de matraces de vidrio brillantes de noche, cada matraz con tres fichas rojas de O. Cada repisa tiene cuatro matraces llenos. La repisa con la etiqueta 12 no tiene sobrante, la de 13 tiene una ficha de O suelta y la de 14 tiene dos." height="600" loading="lazy" src="../art/spots/c0_trios.jpg" width="1200"><figcaption>Al empacar de tres en tres se falla de dos maneras: sobra un átomo o sobran dos.</figcaption></figure>
 <p><span class="who">Doña Trina:</span> En este pueblo todos embotellan el oxígeno en parejas. O<sub>2</sub>, O<sub>2</sub>, O<sub>2</sub>. Yo lo embotello de tres en tres. Y cuando empacas de tres en tres, un montón de átomos puede fallar de dos maneras distintas.</p>
 <p><span class="who">Kevin:</span> Fallar es fallar.</p>
 <p><span class="who">Doña Trina</span> <span class="stage">(levantando un átomo suelto, luego dos)</span>: ¿Uno de más es lo mismo que uno de menos?</p>
@@ -394,7 +394,7 @@
 <section class="band"><div class="wrap pager"><a href="index.html">Contenido</a><a href="ch1.html">Capítulo 1: Mojadito, Puerto de Origen →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 0 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=8c6c796db1"></script>
+<script src="book.js?v=cc5fcc0241"></script>
 <script>
 {
 const {$}=MW;
@@ -407,10 +407,10 @@ function drawDance(){
   const odd=dancers.length%2===1;
   $('#dance').innerHTML=pairs.map((p,i)=>`<div class="pair">${p.map(g=>`<span class="dot ${g==='b'?'b':''} ${odd&&i===pairs.length-1&&p.length===1?'odd':''}"></span>`).join('')}</div>`).join('');
   $('#na').textContent=D.a;$('#nb').textContent=D.b;
-  const par=n=>n%2?'odd':'even',o=$('#dout');
+  const par=n=>n%2?'odd':'par',o=$('#dout');
   o.textContent=`${D.a} (${par(D.a)}) + ${D.b} (${par(D.b)}) = ${D.a+D.b}: ${odd?'sobra un bailarín, impar':'todos emparejados, par'}`;
   o.className='verdict '+(odd?'no':'ok');
-  $('#dance').setAttribute('aria-label',`${D.a} verde azulado y ${D.b} dorados, bailarines en ${Math.floor(dancers.length/2)} pairs${odd?', sobra uno':''}`);
+  $('#dance').setAttribute('aria-label',`${D.a} verde azulado y ${D.b} dorados, bailarines en ${Math.floor(dancers.length/2)} parejas${odd?', sobra uno':''}`);
 }
 document.querySelectorAll('.stepper button').forEach(b=>b.addEventListener('click',()=>{const g=b.dataset.g;D[g]=Math.max(0,Math.min(15,D[g]+(+b.dataset.d)));drawDance()}));
 drawDance();
@@ -432,7 +432,7 @@ function drawFloor(){
     h+=`<button data-k="${k}" class="${g?'gone':''} ${(r+c)%2?'dk':''} ${rg?'dom':''} ${F.sel===k?'sel':''}" aria-label="Row ${r+1}, columna ${c+1}${g?', rota':rg?', cubierta por la alfombra '+rg:''}" ${g?'tabindex="-1" aria-hidden="true"':''}>${rg||''}</button>`}
   $('#floor').innerHTML=h;
   const n=Object.keys(F.rug).length/2,dark=F.gone.filter(([r,c])=>(r+c)%2).length,o=$('#fout');
-  o.textContent=`${n} rug${n===1?'':'s'} puestas, se necesitan 31.`+(n===31?' ¡Cubierto!':'')+($('#fcol').checked?` Baldosas libres: ${32-(2-dark)} light, ${32-dark} dark.`:'');
+  o.textContent=`${n} alfombra${n===1?'':'s'} puestas, se necesitan 31.`+(n===31?' ¡Cubierto!':'')+($('#fcol').checked?` Baldosas libres: ${32-(2-dark)} claras, ${32-dark} oscuras.`:'');
   o.className='verdict'+(n===31?' ok':'');
 }
 $('#floor').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('gone'))return;const k=+b.dataset.k;
@@ -453,7 +453,7 @@ function drawCrates(){
   const crate=(k,bad)=>`<div class="crate ${bad?'bad':''}" style="grid-template-columns:repeat(${Math.min(cols,k||1)},9px)">${'<i></i>'.repeat(k)}</div>`;
   $('#crates').innerHTML=Array.from({length:Math.min(full,40)},()=>crate(d,false)).join('')+(left?crate(left,true):'');
   $('#crates').setAttribute('aria-label',`${full} cajas llenas de ${d}${left?' y una caja a medio llenar con '+left:''}`);
-  o.textContent=left?`${d} no divide a ${n}: ${full} cajas llenas y ${left} lantern${left>1?'s':''} de sobra.`:`${d} | ${n}: ${full} caja${full>1?'s':''}, sin que sobre nada.`;
+  o.textContent=left?`${d} no divide a ${n}: ${full} cajas llenas y ${left} linterna${left>1?'s':''} de sobra.`:`${d} | ${n}: ${full} caja${full>1?'s':''}, sin que sobre nada.`;
   o.className='verdict '+(left?'no':'ok');
   const divs=[];for(let k=1;k<=n;k++)if(n%k===0)divs.push(k);
   $('#clist').textContent=`Divisores de ${n}: ${divs.join(', ')} (${divs.length} en total).`;
@@ -463,7 +463,7 @@ function drawCrates(){
 /* Trial 5: doors */
 const R={open:Array(101).fill(false),k:0};
 function drawDoors(hit){
-  $('#doors').innerHTML=Array.from({length:100},(_,i)=>{const n=i+1;return `<div class="door ${R.open[n]?'open':''} ${hit&&n%hit===0?'hit':''}" aria-label="Door ${n} ${R.open[n]?'open':'closed'}">${n}</div>`}).join('');
+  $('#doors').innerHTML=Array.from({length:100},(_,i)=>{const n=i+1;return `<div class="door ${R.open[n]?'open':''} ${hit&&n%hit===0?'hit':''}" aria-label="Door ${n} ${R.open[n]?'open':'cerrada'}">${n}</div>`}).join('');
   const open=R.open.reduce((s,v,i)=>v&&i?s.concat(i):s,[]);
   $('#dstat').textContent=R.k===0?'Las 100 puertas están cerradas.':`Después del aprendiz ${R.k}: ${open.length} puertas abiertas${open.length<=12?' ('+open.join(', ')+')':''}.`;
   $('#dnext').disabled=R.k>=100;
@@ -547,8 +547,8 @@ for n in range(1, 31):
 print("montones perdedores:", lose)`}],{status:$('#pystat')});
 }
 </script>
-<script src="notes.js?v=a53f3edce1"></script>
-<script src="practice.js?v=1c3c0f3088"></script>
-<script src="pairgrid.js?v=2318bbcc2c"></script>
+<script src="notes.js?v=dfdd5812a1"></script>
+<script src="practice.js?v=abb284ee81"></script>
+<script src="pairgrid.js?v=8c0a9e360a"></script>
 </body>
 </html>

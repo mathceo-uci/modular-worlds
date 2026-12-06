@@ -167,7 +167,7 @@
 <div class="rooms" data-nosearch id="jl-rooms"></div>
 <div class="lists" data-nosearch>
 <div><h3 data-t="Rompicapi risolti|Acertijos resueltos"></h3><ul id="jl-solved"></ul></div>
-<div><h3 data-t="Laboratorio delle Dimostrazioni e Casellario|Laboratorio de Pruebas y Casos"></h3><ul id="jl-lab"></ul></div>
+<div><h3 data-t="Laboratorio delle Dimostrazioni e Fascicolo|Laboratorio de Pruebas y Casos"></h3><ul id="jl-lab"></ul></div>
 <div><h3 data-t="Attività provate nelle stanze|Actividades probadas en las salas"></h3><ul id="jl-tried"></ul></div>
 </div>
 </div></section>
@@ -204,8 +204,8 @@
 </div></section>
 <section class="band"><div class="wrap pager"><a data-t="Indice|Contenido" href="index.html"></a><a data-t="Tutti i laboratori e le stanze|Todos los laboratorios y salas" href="rooms.html"></a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · <span data-t="Diario di viaggio|Diario de viaje"></span> · UCI Math CEO<br><span class="credit">Stile ad acquerello ispirato alle illustrazioni di Roberto Forero per Math CEO.</span></div></footer>
-<script src="journal.js?v=ac405ac97e"></script>
-<script src="book.js?v=8c6c796db1"></script>
+<script src="journal.js?v=5679a8487c"></script>
+<script src="book.js?v=aa2306559a"></script>
 <script>
 {
 const Jn = window.MWJournal, {esc} = MW;
@@ -242,7 +242,7 @@ const PET = {
   color: [['teal', 'Verde acqua', 'Verde mar', '#2f9bb0'], ['coral', 'Corallo', 'Corallo', '#e8735a'], ['gold', 'Oro', 'Dorado', '#e2a72e'], ['violet', 'Viola', 'Violeta', '#8a63c9'], ['moss', 'Verde muschio', 'Verde musgo', '#5f9e45']],
   top: [['round', 'Orecchie rotonde', 'Orejas redondas'], ['pointy', 'Orecchie a punta', 'Orejas puntiagudas'], ['atoms', 'Antenne atomiche (O e N)', 'Antenas de átomos (O y N)'], ['sprout', 'Germoglio di foglia', 'Brote de hoja'], ['cap', 'Berretto da marinaio', 'Gorra de marinero']],
   marks: [['none', 'Nessuno', 'Ninguna'], ['stars2', 'Due stelle', 'Dos estrellas'], ['stripes3', 'Tre strisce', 'Tres rayas'], ['spots5', 'Cinque macchie', 'Cinco manchas'], ['freckles7', 'Sette lentiggini', 'Siete pecas']],
-  item: [['none', 'Niente', 'Nada'], ['flask', 'Fiasca di rame', 'Frasco de cobre'], ['umbrella', 'Ombrello', 'Paraguas'], ['star', 'Stella', 'Estrella'], ['book', 'Libro dell\'Acqua', 'Libro del Agua']]
+  item: [['none', 'Niente', 'Nada'], ['flask', 'Ampolla di rame', 'Frasco de cobre'], ['umbrella', 'Ombrello', 'Paraguas'], ['star', 'Stella', 'Estrella'], ['book', 'Libro dell\'Acqua', 'Libro del Agua']]
 };
 const PETKEYS = [['color', 'Colore', 'Color'], ['top', 'In testa', 'En la cabeza'], ['marks', 'Segni', 'Marcas'], ['item', 'Porta', 'Lleva']];
 const DEFPET = { on: true, color: 'teal', top: 'round', marks: 'none', item: 'none', name: '' };
@@ -258,7 +258,7 @@ function petLayers(P) {
 function petAlt(P) {
   const c = optOf('color', P.color), t = optOf('top', P.top), m = optOf('marks', P.marks), i = optOf('item', P.item);
   const nm = P.name ? (P.name + ': ') : '';
-  return nm + T(`un compagno rotondo ad acquerello color ${c[1].toLowerCase()} e con ${P.top === 'cap' ? 'un berretto da marinaio' : t[1].toLowerCase()}${P.marks === 'none' ? '' : ', ' + m[1].toLowerCase()}${P.item === 'none' ? '' : ', che tiene ' + (P.item === 'umbrella' ? 'un ombrello sotto la pioggia' : 'a ' + i[1].replace('Book', 'book').toLowerCase())}.`,
+  return nm + T(`un compagno rotondo ad acquerello color ${c[1].toLowerCase()} e con ${P.top === 'cap' ? 'un berretto da marinaio' : t[1].toLowerCase()}${P.marks === 'none' ? '' : ', ' + m[1].toLowerCase()}${P.item === 'none' ? '' : ', che tiene ' + (P.item === 'umbrella' ? 'un ombrello sotto la pioggia' : 'una ' + i[1].replace('Book', 'book').toLowerCase())}.`,
     `un compañero redondo en acuarela, color ${c[2].toLowerCase()}, con ${t[2].toLowerCase()}${P.marks === 'none' ? '' : ', ' + m[2].toLowerCase()}${P.item === 'none' ? '' : ', que lleva ' + (P.item === 'umbrella' ? 'un paraguas bajo la lluvia' : (P.item === 'book' ? 'el Libro del Agua' : 'un ' + i[2].toLowerCase()))}.`);
 }
 const petNum = P => PETKEYS.reduce((n, [k]) => n * PET[k].length + PET[k].findIndex(o => o[0] === P[k]), 0) + 1;
@@ -274,14 +274,14 @@ function renderPet() {
   ctl.innerHTML = `<fieldset class="whole"><legend>${esc(T('Compagno', 'Compañero'))}</legend><div class="petopts">
       <button type="button" data-k="on" data-v="1" aria-pressed="${on}">${esc(T('Sì, portane uno', 'Sí, traer uno'))}</button>
       <button type="button" data-k="on" data-v="0" aria-pressed="${!on}">${esc(T('Nessun compagno', 'Sin compañero'))}</button></div></fieldset>`
-    + PETKEYS.map(([k, en, es]) => `<fieldset><legend>${esc(T(en, es))}<span class="k">${esc(T(`${PET[k].length} choices`, `${PET[k].length} opciones`))}</span></legend><div class="petopts">`
+    + PETKEYS.map(([k, en, es]) => `<fieldset><legend>${esc(T(en, es))}<span class="k">${esc(T(`${PET[k].length} scelte`, `${PET[k].length} opciones`))}</span></legend><div class="petopts">`
       + PET[k].map(o => `<button type="button" data-k="${k}" data-v="${o[0]}" aria-pressed="${on && P[k] === o[0]}"${on ? '' : ' disabled'}>${o[3] ? `<span class="sw" style="background:${o[3]}" aria-hidden="true"></span>` : ''}${esc(T(o[1], o[2]))}</button>`).join('') + '</div></fieldset>').join('');
   const f = PETKEYS.map(([k]) => PET[k].length);
   $('#jl-count').innerHTML = `<h3>${esc(T('Quanti compagni sono possibili?', '¿Cuántos compañeros son posibles?'))}</h3>
     <p class="eq">${f.join(' × ')}${f.every(x => x === f[0]) ? ` = ${f[0]}<sup>${f.length}</sup>` : ''} = ${total}</p>
     <p>${esc(T(`Ogni scelta moltiplica le altre: ${f[0]} colori, ciascuno con ${f[1]} cose in testa, ciascuna con ${f[2]} tipi di segni, ciascuno con in mano una di ${f[3]} cose. Anche «Nessuno» e «Niente» contano come scelte. Aggiungi la scelta di non avere nessun compagno, e ci sono ${total} + 1 = ${total + 1} modi di partire.`,
       `Cada elección multiplica a las demás: ${f[0]} colores, cada uno con ${f[1]} cosas en la cabeza, cada una con ${f[2]} marcas, y cada una llevando una de ${f[3]} cosas. «Ninguna» y «nada» también cuentan como opciones. Si agregas la opción de no llevar compañero, hay ${total} + 1 = ${total + 1} maneras de zarpar.`))}</p>
-    ${on ? `<p><b>${esc(T(`${P.name || 'Il tuo compagno'} è il compagno numero ${petNum(P)} of ${total}.`, `${P.name || 'Tu compañero'} es el compañero número ${petNum(P)} de ${total}.`))}</b> <span class="small">${esc(T(`(Numerati come un contachilometri le cui ruote hanno ${f.join(', ')} posizioni: le sue scelte ${PETKEYS.map(([k]) => PET[k].findIndex(o => o[0] === P[k])).join('')} lette in base ${f[0]}, più 1.)`, `(Numerados como un odómetro cuyas ruedas tienen ${f.join(', ')} posiciones: sus elecciones ${PETKEYS.map(([k]) => PET[k].findIndex(o => o[0] === P[k])).join('')} leídas en base ${f[0]}, más 1.)`))}</span></p>` : ''}`;
+    ${on ? `<p><b>${esc(T(`${P.name || 'Il tuo compagno'} è il compagno numero ${petNum(P)} su ${total}.`, `${P.name || 'Tu compañero'} es el compañero número ${petNum(P)} de ${total}.`))}</b> <span class="small">${esc(T(`(Numerati come un contachilometri le cui ruote hanno ${f.join(', ')} posizioni: le sue scelte ${PETKEYS.map(([k]) => PET[k].findIndex(o => o[0] === P[k])).join('')} lette in base ${f[0]}, più 1.)`, `(Numerados como un odómetro cuyas ruedas tienen ${f.join(', ')} posiciones: sus elecciones ${PETKEYS.map(([k]) => PET[k].findIndex(o => o[0] === P[k])).join('')} leídas en base ${f[0]}, más 1.)`))}</span></p>` : ''}`;
   const mini = $('#jl-petmini'), saved = Jn.get().pet;
   mini.hidden = !(saved && saved.on !== false);
   if (!mini.hidden) { mini.innerHTML = petLayers(P); mini.setAttribute('aria-label', T('Il mio compagno: ', 'Mi compañero: ') + petAlt(P)); }
@@ -365,7 +365,7 @@ function render() {
   const routes = Object.values(lab.routes || {}).reduce((s, r) => s + (Array.isArray(r) ? r.length : typeof r === 'object' && r ? Object.keys(r).length : 0), 0);
   $('#jl-lab').innerHTML = `<li>${esc(T('Affermazioni dimostrate nel Laboratorio delle Dimostrazioni: ', 'Afirmaciones probadas en el Laboratorio: '))}<b>${(lab.proven || []).length}</b></li>`
     + (routes ? `<li>${esc(T('Percorsi di dimostrazione messi per iscritto: ', 'Rutas de prueba redactadas: '))}<b>${routes}</b></li>` : '')
-    + `<li>${esc(T('Dimostrazioni rotte riparate nel Casellario: ', 'Pruebas rotas reparadas en los Casos: '))}<b>${Object.keys(cb).length}</b></li>`;
+    + `<li>${esc(T('Dimostrazioni rotte riparate nel Fascicolo: ', 'Pruebas rotas reparadas en los Casos: '))}<b>${Object.keys(cb).length}</b></li>`;
   $('#jl-tried').innerHTML = li(Object.entries(S).filter(([k]) => k.startsWith('tried:') && !Jn.ISLANDS.some(i => i.page && k.startsWith('tried:' + i.page + '#'))).sort(byDate)
     .map(([k, x]) => `<li><a href="${esc(x.href || '#')}">${esc(pick(x))}</a> <span class="d">${esc(T(x.wen || '', x.wes || ''))}</span></li>`), T('Ancora niente. Ogni stanza ha qualcosa con cui giocare.', 'Nada todavía. Cada sala tiene algo con qué jugar.'));
 
@@ -417,7 +417,7 @@ $('#jl-copy').addEventListener('click', async () => {
 async function bringIn(text) {
   try { const obj = await Jn.parse(text); const before = Object.keys(Jn.get().stamps).length; Jn.merge(obj); render();
     const added = Object.keys(Jn.get().stamps).length - before;
-    say('#jl-say2', T(`Diario importato${obj.journal.name ? ' from ' + obj.journal.name : ''}: ${added} nuovi timbri${added === 1 ? '' : 's'}. Gli appunti sono stati uniti.`, `Diario traído${obj.journal.name ? ' de ' + obj.journal.name : ''}: ${added} sello${added === 1 ? '' : 's'} nuevo${added === 1 ? '' : 's'}. Las notas se combinaron.`), 'ok');
+    say('#jl-say2', T(`Diario importato${obj.journal.name ? ' da ' + obj.journal.name : ''}: ${added} nuovi timbri${added === 1 ? '' : ''}. Gli appunti sono stati uniti.`, `Diario traído${obj.journal.name ? ' de ' + obj.journal.name : ''}: ${added} sello${added === 1 ? '' : ''} nuevo${added === 1 ? '' : ''}. Las notas se combinaron.`), 'ok');
     $('#jl-paste').value = ''; $('#jl-file').value = '';
   } catch (e) { say('#jl-say2', T('Questo non sembra un diario di Modular Worlds. Controlla di aver copiato tutto il codice, a partire da MW.', 'Eso no parece un diario de Mundos Modulares. Revisa que se haya copiado el código completo, empezando con MW.'), 'bad'); }
 }

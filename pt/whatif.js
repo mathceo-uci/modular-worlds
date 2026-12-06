@@ -61,7 +61,7 @@
     const sets = Object.fromEntries(rules.map(r => [r.id, setOf(r)]));
     const L = o => typeof o === 'function' ? o(lang) : (o && typeof o === 'object' && !Array.isArray(o)) ? (o[lang] ?? o.en) : o;
     const t = (k, v = {}) => {
-      const setName = L(cfg.setName) || (lang === 'es' ? 'el nuevo conjunto' : 'set');
+      const setName = L(cfg.setName) || (lang === 'es' ? 'el nuevo conjunto' : 'conjunto');
       let s = T[lang][k];
       s = s.replace('{Set}', cap(setName)).replace(/\{set\}/g, setName);
       for (const [a, b] of Object.entries(v)) s = s.split('{' + a + '}').join(b);

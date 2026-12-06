@@ -82,7 +82,7 @@
 </head>
 <body>
 <nav aria-label="Secciones del Laboratorio de Pruebas" class="toc"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#recipes">Recetas</a><a href="#bench">La mesa</a><a href="#casebook">Los casos de Kevin</a><a href="#how">Cómo funciona el laboratorio</a><a href="ch0.html">Capítulo 0</a>
+<a class="brand" href="index.html">Modular Worlds</a><a href="#recipes">Recetas</a><a href="#bench">La mesa</a><a href="#casebook">El expediente de Kevin</a><a href="#how">Cómo funciona el laboratorio</a><a href="ch0.html">Capítulo 0</a>
 </div></nav>
 <header class="band hero"><div class="wrap two">
 <div>
@@ -137,7 +137,7 @@
 <div id="rep"></div>
 </div></section>
 <section class="band" id="casebook"><div class="wrap">
-<h2>Los casos de Kevin</h2>
+<h2>El expediente de Kevin</h2>
 <p>Kevin lleva un cuaderno de demostraciones que parecen correctas y no lo son. Cada caso tiene exactamente una idea rota. Encuentra la línea donde se rompe y luego di qué salió mal. <span id="cb-score"></span></p>
 <div class="seg" id="cb-cases" style="margin:10px 0"></div>
 <div class="bench">
@@ -164,8 +164,8 @@
 </div></section>
 <section class="band alt"><div class="wrap pager"><a href="ch0.html">← Capítulo 0: El Examen de Entrada</a><a href="index.html">Contenido</a><a href="studio.html">El Estudio →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · El Laboratorio de Pruebas · borrador · UCI Math CEO</div></footer>
-<script src="book.js?v=8c6c796db1"></script>
-<script src="lab-notebook.js?v=732c3e7c37"></script>
+<script src="book.js?v=cc5fcc0241"></script>
+<script src="lab-notebook.js?v=d5f2fc8991"></script>
 <script>
 {
 const {$,esc}=MW;
@@ -282,13 +282,13 @@ const LEMMAS=[
  {id:'L7',txt:'múltiplo de d + múltiplo de d = múltiplo de d',from:'c9',pat:['mg','mg'],out:'mg',fam:'div'},
  {id:'L8',txt:'múltiplo de d × entero = múltiplo de d',from:'c10',pat:'mulMult',out:'mg',fam:'div'}];
 const famOf=c=>typeof c.g==='string'?'div':'parity';
-const GN=()=>C.g===2?'pairs':C.g===3?'trios':`cajas de ${C.g}`;
-const GN1=()=>C.g===2?'pair':C.g===3?'trio':`caja de ${C.g}`;
+const GN=()=>C.g===2?'parejas':C.g===3?'tríos':`cajas de ${C.g}`;
+const GN1=()=>C.g===2?'pareja':C.g===3?'trío':`caja de ${C.g}`;
 const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
 const goalWord=()=>({even:'even',odd:'odd',r1:'1 más que un múltiplo de 3',mult3:'un múltiplo de 3',multg:`un múltiplo de ${C.g}`})[C.goal];
 const mk=(k,n)=>k==='mg'?{t:'mult',of:C.g,n}:{t:k,n};
 const desc=o=>o.t==='mult'?`un múltiplo de ${o.of}`:o.t;
-function multDef(x){return {ok:`${x.of}·(un entero)`,bad:[[`(un entero) ÷ ${x.of}`,`Eso haría que ${x.n} fuera una fracción de ${x.of}, no un múltiplo.`],[`${x.of} ÷ (un entero)`,`Eso dice que ${x.n} divides ${x.of}: al revés.`]],res:l=>[{t:'grp',w:l}],form:l=>`${x.of}${l}`,word:`un múltiplo de ${x.of} (${x.of} | ${x.n})`}}
+function multDef(x){return {ok:`${x.of}·(un entero)`,bad:[[`(un entero) ÷ ${x.of}`,`Eso haría que ${x.n} fuera una fracción de ${x.of}, no un múltiplo.`],[`${x.of} ÷ (un entero)`,`Eso dice que ${x.n} divide a ${x.of}: al revés.`]],res:l=>[{t:'grp',w:l}],form:l=>`${x.of}${l}`,word:`un múltiplo de ${x.of} (${x.of} | ${x.n})`}}
 const DEF={
  odd:{ok:'2·(un entero) + 1',bad:[['2·(un entero)','Esa es la definición de par.'],['(un entero) + 1','Todo entero es (un entero) + 1. Eso no dice nada sobre la paridad.']],res:l=>[{t:'grp',w:l},{t:'one',v:1}],form:l=>`2${l} + 1`,word:'odd'},
  even:{ok:'2·(un entero)',bad:[['2·(un entero) + 1','Esa es la definición de impar.'],['(un entero) + 2','Todo entero es (un entero) + 2. Eso no dice nada sobre la paridad.']],res:l=>[{t:'grp',w:l}],form:l=>`2${l}`,word:'even'},
@@ -316,8 +316,8 @@ let chf='all';
 function drawChf(){$('#chf').innerHTML=['all',...CHN.map((_,i)=>String(i))].map(k=>`<button type="button" data-k="${k}" aria-pressed="${chf===k}">${k==='all'?'Todos los capítulos':'Capítulo '+k}</button>`).join('')}
 $('#chf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chf=b.dataset.k;drawChf();drawClaims()});
 function drawClaims(){let last='';const list=ALL.filter(c=>chf==='all'||String(c.chn)===chf);
-  $('#claims').innerHTML=list.map(c=>{const r=P.routes[c.id]||[];const h=c.chn!==last?`<h3 class="chh">${esc(CHN[c.chn])}</h3>`:'';last=c.chn;return h+`<button class="claimbtn" data-c="${c.id}" aria-pressed="${!!(C&&C.id===c.id)}"><span class="k">${c.kind==='nb'?'Cuaderno':'Mesa'}${c.ref?' · '+esc(c.ref):''}</span><span class="t">${esc(c.title)}</span><span class="s">${esc(c.stmt)}</span><span class="st">${proven(c.id)?(c.kind==='nb'?'Demostrada ✓':`Demostrada ✓ · rutas ${r.length} of ${c.routes.length}`):'Aún no producida'}</span></button>`}).join('');
-  const n=ALL.filter(c=>proven(c.id)).length;$('#tally').textContent=`Producidas hasta ahora: ${n} of ${ALL.length} recipes.`}
+  $('#claims').innerHTML=list.map(c=>{const r=P.routes[c.id]||[];const h=c.chn!==last?`<h3 class="chh">${esc(CHN[c.chn])}</h3>`:'';last=c.chn;return h+`<button class="claimbtn" data-c="${c.id}" aria-pressed="${!!(C&&C.id===c.id)}"><span class="k">${c.kind==='nb'?'Cuaderno':'Mesa'}${c.ref?' · '+esc(c.ref):''}</span><span class="t">${esc(c.title)}</span><span class="s">${esc(c.stmt)}</span><span class="st">${proven(c.id)?(c.kind==='nb'?'Demostrada ✓':`Demostrada ✓ · rutas ${r.length} de ${c.routes.length}`):'Aún no producida'}</span></button>`}).join('');
+  const n=ALL.filter(c=>proven(c.id)).length;$('#tally').textContent=`Producidas hasta ahora: ${n} de ${ALL.length} recetas.`}
 $('#claims').addEventListener('click',e=>{const b=e.target.closest('.claimbtn');if(!b)return;openRecipe(b.dataset.c);$('#bench').scrollIntoView({behavior:'smooth',block:'start'})});
 function openRecipe(id){if(NB.some(r=>r.id===id))loadNB(id);else load(id)}
 
@@ -327,14 +327,14 @@ function load(id){$('#flask').hidden=false;$('#nb').hidden=true;C=CLAIMS.find(c=
   $('#rep').innerHTML='';setAsk('');say('Selecciona un matraz para empezar.');draw();drawClaims()}
 
 function termHTML(x){
-  if(x.t==='one')return `<div class="dots">${'<span class="d one"></span>'.repeat(x.v)}</div><span class="tl">${x.v} loose</span>`;
+  if(x.t==='one')return `<div class="dots">${'<span class="d one"></span>'.repeat(x.v)}</div><span class="tl">${x.v} sueltos</span>`;
   if(x.t==='grp'){const num=/^\d+$/.test(x.w)?+x.w:null,shown=num===null?3:Math.min(num,3),more=num===null||num>3;
     const unit=typeof C.g==='string'?'<span class="crate"></span>':`<div class="col">${'<span class="d"></span>'.repeat(C.g)}</div>`;
     return `<div class="dots">${unit.repeat(shown)}${more?'<span class="tl">…</span>':''}</div><span class="tl">${esc(x.w)} ${esc(num===1?GN1():GN())}</span>`}
   const lab={odd:'odd',even:'even',int:'integer',r1:'1 de más',r2:'1 de menos',mul:'product',mult:`múltiplo de ${x.of}`}[x.t];
   return `<span class="fl">${esc(x.n)}</span><span class="tl">${lab}</span>`}
 function draw(){
-  const btn=(x,id)=>`<button class="term" data-id="${id}" aria-pressed="${sel.includes(id)}" aria-label="${esc(alg(x))}, ${x.t==='grp'?'groups':x.t}">${termHTML(x)}</button>`;
+  const btn=(x,id)=>`<button class="term" data-id="${id}" aria-pressed="${sel.includes(id)}" aria-label="${esc(alg(x))}, ${x.t==='grp'?'grupos':x.t}">${termHTML(x)}</button>`;
   if(S.mode==='sum')$('#expr').innerHTML=S.terms.map((x,i)=>btn(x,String(i))).join('<span class="plus" aria-hidden="true">+</span>');
   else $('#expr').innerHTML=S.factors.map((f,fi)=>`<div class="factor" aria-label="Factor ${fi+1}">${f.map((x,i)=>btn(x,fi+':'+i)).join('<span class="plus" aria-hidden="true">+</span>')}</div>`).join('<span class="par" aria-hidden="true">×</span>');
   const r=P.routes[C.id]||[];$('#badges').innerHTML=C.routes.map(k=>`<span class="badge${r.includes(k)?' on':''}">${RN[k]}${r.includes(k)?' ✓':''}</span>`).join('');gate()}
@@ -373,7 +373,7 @@ function liveLabel(id){const ts=sel.map(get);
   case 'mUnpack':return ts.length===1?['Lee la etiqueta de ',ts[0].n]:null;
   case 'mSplit':return ts.length===1?['Sepárale un átomo a ',ts[0].n]:null;
   case 'mBond':return ts.length===2?['Une ',`${ts[0].v} + ${ts[1].v}`,' átomos sueltos']:null;
-  case 'mPour':return ts.length===2?['Junta ',`${ts[0].w} and ${ts[1].w}`,` ${GN()} together`]:null;
+  case 'mPour':return ts.length===2?['Junta ',`${ts[0].w} y ${ts[1].w}`,` ${GN()} en un matraz`]:null;
   case 'mExpand':return S.mode==='prod'?['Desarrolla ',S.factors.map(f=>f.length>1?`(${f.map(alg).join(' + ')})`:wrapd(alg(f[0]))).join(' × ')]:null;
   }return null}
 function gate(){if(!C)return;GATED.forEach(id=>{const b=document.getElementById(id),w=why(id);b.classList.toggle('off',!!w);
@@ -395,18 +395,18 @@ $('#mUnpack').onclick=()=>{if(!need(1,'Selecciona el matraz cuya etiqueta quiere
   let T=x,rest=null;
   if(x.t==='mul'){const ps=x.parts||[],sp=ps.find(p=>p.t==='self'),mp=ps.find(p=>(p.t==='mult'&&p.of===C.g)||(C.g===2&&p.t==='even'));
     if(sp){const r=ps.filter(p=>p!==sp).map(p=>p.n).reduce((u,v)=>pn(u,v));snap();usedDef=true;replace([id],[{t:'grp',w:r}]);
-      log(`${x.n} = ${C.g}·${wrapd(r)}: ${C.g} por un entero`);say(`${x.n} has ${C.g} como factor, así que es ${wrapd(r)} ${GN()}.`);draw();return}
+      log(`${x.n} = ${C.g}·${wrapd(r)}: ${C.g} por un entero`);say(`${x.n} tiene ${C.g} como factor, así que es ${wrapd(r)} ${GN()}.`);draw();return}
     if(!mp){say('Ninguna etiqueta de este producto dice algo sobre '+C.g+'. Prueba con una regla del laboratorio.','bad');return}
     T=mp;rest=ps.filter(p=>p!==mp).map(p=>p.n).reduce((u,v)=>pn(u,v))}
   const D=T.t==='mult'?multDef(T):DEF[T.t];if(!D){say('Ese matraz ya está abierto.','bad');return}
   const opts=shuffle([[D.ok,''],...D.bad]);
-  setAsk(`<span class="q">¿Qué significa la etiqueta "${esc(T.n)} is ${esc(D.word)}"? ${esc(T.n)} = …</span>`+opts.map(([t,m],i)=>`<button data-i="${i}">${esc(t)}</button>`).join(''));
+  setAsk(`<span class="q">¿Qué significa la etiqueta "${esc(T.n)} es ${esc(D.word)}"? ${esc(T.n)} = …</span>`+opts.map(([t,m],i)=>`<button data-i="${i}">${esc(t)}</button>`).join(''));
   say('Elige la definición que estás usando.');
   $('#ask').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const [t,m]=opts[+b.dataset.i];if(m){say(m,'bad');return}
     setAsk(`<span class="q">Ponle nombre al entero:</span>`+['k','m','j','p'].map(l=>`<button data-l="${l}">${esc(T.n)} = ${esc(D.form(l))}</button>`).join(''));
     say(T.t==='mult'&&T.of!==C.g?`Elige una letra para la cantidad de cajas de ${T.of}.`:`Elige una letra para la cantidad de ${GN()}.`);
     $('#ask').onclick=ev2=>{const b2=ev2.target.closest('button');if(!b2)return;const l=b2.dataset.l;snap();letters.push(l);usedDef=true;
-      const base=`${T.n} is ${D.word}, así que ${T.n} = ${D.form(l)} para algún entero ${l} (definition)`;
+      const base=`${T.n} es ${D.word}, así que ${T.n} = ${D.form(l)} para algún entero ${l} (definition)`;
       if(rest!==null){const w=pn(l,rest);replace([id],[{t:'grp',w}]);log(`${base}; así que ${x.n} = ${C.g}${wrapd(w)}`);say(`${x.n} = ${C.g}${wrapd(w)}: puras ${GN()}.`)}
       else if(T.t==='mult'&&T.of!==C.g){S={mode:'prod',factors:[[JSON.parse(JSON.stringify(C.inner))],[{t:'int',n:l}]]};sel=[];log(base);say(`${T.n} = ${D.form(l)}: ${l} cajas de ${T.of}. Ahora mira dentro de ${T.of}.`)}
       else{replace([id],D.res(l));log(base);say(`${T.n} = ${D.form(l)}. Los puntos representan cualquier cantidad de ${GN()}, incluso ninguna.`)}
@@ -422,7 +422,7 @@ $('#mBond').onclick=()=>{if(!need(2,'Selecciona dos matraces de átomos sueltos.
   const[p,q]=sel.map(get),s=p.v+q.v,g=C.g;let out,eq;
   if(s<g){out=[{t:'one',v:s}];eq=`${p.v} + ${q.v} = ${s}`}else if(s===g){out=[{t:'grp',w:'1'}];eq=`${p.v} + ${q.v} = ${g}·1`}else{out=[{t:'grp',w:'1'},{t:'one',v:s-g}];eq=`${p.v} + ${q.v} = ${g}·1 + ${s-g}`}
   snap();usedDef=true;replace(sel,out);log(`Reordena la suma y une los átomos sueltos: ${eq}`);
-  say(s>=g?`Los átomos sueltos se unen en un grupo más: ${g===2?'pair':'trio'}.`:'Los átomos sueltos comparten matraz, pero todavía no forman un trío completo.');draw()};
+  say(s>=g?`Los átomos sueltos se unen en un grupo más: ${g===2?'pareja':'trío'}.`:'Los átomos sueltos comparten matraz, pero todavía no forman un trío completo.');draw()};
 $('#mPour').onclick=()=>{if(!need(2,'Selecciona dos matraces de '+GN()+'.'))return;
   if(S.mode==='prod'){say('Desarrolla primero el producto.','bad');return}
   if(!sel.every(s=>get(s).t==='grp')){say('Junta matraces necesita dos matraces de '+GN()+'. Un matraz con etiqueta se puede abrir primero con Lee una etiqueta.','bad');return}
@@ -461,7 +461,7 @@ function atGoal(){if(S.mode!=='sum')return null;const T=S.terms,g=C.g;
   if(C.goal==='multg'&&T.length===1&&T[0].t==='mult'&&T[0].of===g)return 'card';
   return null}
 function goalHint(k){if(k==='card')return `Kevin: "No hace falta ninguna regla: ese matraz ya tiene la etiqueta ${goalWord()}. Prueba con Entregar para inspección."`;
-  const what={even:'solo parejas, sin que sobre nada, es exactamente lo que significa par',odd:'parejas más un átomo suelto es exactamente lo que significa impar',r1:'tríos más un átomo suelto es exactamente lo que significa "deja 1 en tríos"',mult3:'solo tríos, sin que sobre nada, es exactamente lo que significa múltiplo de 3',multg:`solo cajas de ${C.g} es exactamente lo que significa múltiplo de ${C.g} means`}[C.goal];
+  const what={even:'solo parejas, sin que sobre nada, es exactamente lo que significa par',odd:'parejas más un átomo suelto es exactamente lo que significa impar',r1:'tríos más un átomo suelto es exactamente lo que significa "deja 1 en tríos"',mult3:'solo tríos, sin que sobre nada, es exactamente lo que significa múltiplo de 3',multg:`solo cajas de ${C.g} es exactamente lo que significa múltiplo de ${C.g} por definición`}[C.goal];
   return `Kevin: "No hace falta ninguna regla: ${what}. Prueba con Entregar para inspección."`}
 $('#mRule').onclick=()=>{
   if(C.g===3){say('El laboratorio todavía no tiene reglas para tríos. Usa las definiciones.','bad');return}
@@ -491,7 +491,7 @@ $('#mRule').onclick=()=>{
       out=mk(L.out,target.n);snap();usedLem=true;
       if(S.mode==='prod')S={mode:'sum',terms:[out]};else replace(ids,[out]);sel=[];
     }
-    setAsk('');log(`${out.n} is ${desc(out)} (regla del laboratorio: ${L.txt})`);say('Regla aplicada.');draw()}};
+    setAsk('');log(`${out.n} es ${desc(out)} (regla del laboratorio: ${L.txt})`);say('Regla aplicada.');draw()}};
 const route=()=>usedLem&&usedDef?'mix':usedLem?'lem':'def';
 $('#mClaim').onclick=()=>{
   if(S.mode==='prod'){say('Desarrolla el producto, o usa una regla con él, antes de la inspección.','bad');return}
@@ -504,14 +504,14 @@ $('#mClaim').onclick=()=>{
   if((C.goal==='mult3'||C.goal==='multg')&&T.length===1&&T[0].t==='grp'){shape='grp';w=T[0].w}
   if(C.goal==='multg'&&T.length===1&&T[0].t==='mult'&&T[0].of===C.g)shape='card';
   if(!shape){const want={even:'un matraz de parejas, o un matraz con la etiqueta par',odd:'un matraz de parejas más un átomo suelto, o un matraz con la etiqueta impar',mult3:'un matraz de tríos',r1:'un matraz de tríos más un átomo suelto',multg:`un matraz de cajas de ${C.g}, o un matraz con la etiqueta múltiplo de ${C.g}`}[C.goal];say(`Kevin: "Todavía no. Necesito ver ${want}."`,'bad');return}
-  if(shape==='card'){const last=T[0];inspect({s:`${C.lhs} is ${goalWord()}`,r:`${C.lhs} = ${last.n}, que según el último paso es ${goalWord()}`});return}
+  if(shape==='card'){const last=T[0];inspect({s:`${C.lhs} es ${goalWord()}`,r:`${C.lhs} = ${last.n}, que según el último paso es ${goalWord()}`});return}
   const parts=w.split(' + '),drop=parts.length>1?parts.slice(0,-1).join(' + '):(w==='1'?'0':w+' + 1');
   const opts=shuffle([[w,1],[drop,0],[`${g}(${w})`,0]]);const tail=shape==='grp1'?' + 1':'';
   setAsk(`<span class="q">Completa la afirmación: ${esc(C.lhs)} = ${g} × ___${tail}</span>`+opts.map(([t,c],i)=>`<button data-i="${i}">${esc(t)}</button>`).join(''));
   say('Di exactamente qué multiplica al '+g+'.');
   $('#ask').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;if(!opts[+b.dataset.i][1]){say('Cuenta otra vez: todos los grupos, incluido cualquier grupo nuevo.','bad');return}
     const word=goalWord(),def={even:'definición de par',odd:'definición de impar',r1:'definición de dejar 1 en tríos',mult3:'definición de múltiplo',multg:'definición de divide'}[C.goal];
-    inspect({s:`${C.lhs} is ${word}`,r:`${C.lhs} = ${g}(${w})${tail}, y ${w} es un entero, porque las sumas y los productos de enteros son enteros (${def})`})}};
+    inspect({s:`${C.lhs} es ${word}`,r:`${C.lhs} = ${g}(${w})${tail}, y ${w} es un entero, porque las sumas y los productos de enteros son enteros (${def})`})}};
 function inspect(last){
   setAsk(`<span class="q">Kevin: "Tus matraces siempre muestran tres ${GN()}. ¿Tu demostración sigue funcionando cuando un número no tiene ninguna, como ${esc(C.zero)}?"</span><button data-y="1">Sí: la letra puede ser 0, así que el caso de cero ${GN()} está cubierto</button><button data-y="0">No: la demostración necesita al menos una</button>`);
   say('Última pregunta de seguridad.','good');
@@ -575,7 +575,7 @@ function loadNB(id){C=NB.find(r=>r.id===id);$('#flask').hidden=true;$('#nb').hid
   nbSay('¿Qué línea sigue?');nbDraw();drawClaims()}
 function nbDraw(){
   $('#nb-rows').innerHTML=NBS.rows.map((x,i)=>`<tr><td class="n">${i+1}</td><td class="s">${esc(x.s)}</td><td>${esc(x.r)}</td></tr>`).join('')+(NBS.i<C.steps.length?`<tr class="next"><td class="n">${NBS.rows.length+1}</td><td class="s">${NBS.phase==='r'?esc(C.steps[NBS.i][0]):'?'}</td><td>?</td></tr>`:'');
-  $('#nb-prog').textContent=NBS.i<C.steps.length?`Línea ${NBS.i+1} of ${C.steps.length}`:'Todas las líneas están escritas.';
+  $('#nb-prog').textContent=NBS.i<C.steps.length?`Línea ${NBS.i+1} de ${C.steps.length}`:'Todas las líneas están escritas.';
   if(NBS.i>=C.steps.length){nbKevin();return}
   const st=C.steps[NBS.i];
   if(NBS.phase==='s'){const opts=shuffle([[st[0],''],...st[2]]);
@@ -625,7 +625,7 @@ const CASES=[
  {t:'La leyenda del mercado',claim:'Si a divide a bc, entonces a divide a b o a divide a c.',lines:['2 divide a 3 × 4, y 2 divide a 4.','3 divide a 2 × 9, y 3 divide a 9.','5 divide a 5 × 7, y 5 divide a 5.','Funciona todas las veces, así que es cierto. ∎'],bad:[3],type:'B',opts:['B','A','E','D'],why:'Los ejemplos solo pueden apoyar una afirmación, y aquí la afirmación es falsa: 6 divide a 4 × 9 = 36, pero 6 no divide ni a 4 ni a 9. Es cierta cuando a es primo (Capítulo 5).'}];
 const KEY='mw-casebook';let done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 let C=null,line=null;
-const score=()=>{$('#cb-score').textContent=`Casos cerrados: ${Object.keys(done).length} of ${CASES.length}.`};
+const score=()=>{$('#cb-score').textContent=`Casos cerrados: ${Object.keys(done).length} de ${CASES.length}.`};
 $('#cb-cases').innerHTML=CASES.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${esc(c.t)}${done[i]?' ✓':''}</button>`).join('');
 $('#cb-cases').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;open(+b.dataset.i)});
 function open(i){C=i;line=null;const c=CASES[i];document.querySelectorAll('#cb-cases button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));

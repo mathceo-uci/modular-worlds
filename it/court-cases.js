@@ -86,7 +86,7 @@
       test: ({ n }) => {
         const q = n * n;
         const A = q % 2 ? na(`${n}² = ${q} è dispari, quindi la regola di Nox non dice niente.`, `${n}² = ${q} es impar, así que la regla de Nox no dice nada.`) : (n % 2 ? no(`${q} è pari ma ${n} è dispari.`, `${q} es par pero ${n} es impar.`) : ok(`${q} è pari e lo è anche ${n}.`, `${q} es par y ${n} también.`));
-        const B = q % 4 ? na(`4 non divide ${q}.`, `4 no divide a ${q}.`) : (n % 4 ? no(`4 divide ${q} ma non ${n}.`, `4 divide a ${q} pero no a ${n}.`) : ok(`4 divide ${q} and ${n}.`, `4 divide a ${q} y a ${n}.`));
+        const B = q % 4 ? na(`4 non divide ${q}.`, `4 no divide a ${q}.`) : (n % 4 ? no(`4 divide ${q} ma non ${n}.`, `4 divide a ${q} pero no a ${n}.`) : ok(`4 divide ${q} e ${n}.`, `4 divide a ${q} y a ${n}.`));
         return { A, B };
       },
       why: ['Nox ha ragione: se n fosse dispari, n² sarebbe dispari. Lumi ha controllato solo multipli di 4. Prova n = 2: 4 divide 4 ma non 2. Quello che 4 | n² dà davvero è 2 | n. La regola "p | n² ⇒ p | n" funziona per i primi p (Capitolo 5), e 4 non è primo.',
@@ -148,8 +148,8 @@
       test: ({ a, b, c }) => {
         if (!a || !b || c % a || c % b) { const m = na(`Scegli c con ${a} | c e ${b} | c.`, `Elige c con ${a} | c y ${b} | c.`); return { A: m, B: m }; }
         const L = lcm(a, b);
-        return { A: c % (a * b) ? no(`${a} · ${b} = ${a * b} non divide ${c}.`, `${a} · ${b} = ${a * b} no divide a ${c}.`) : ok(`${a * b} divides ${c}.`, `${a * b} divide a ${c}.`),
-                 B: ok(`lcm(${a}, ${b}) = ${L} divides ${c}.`, `mcm(${a}, ${b}) = ${L} divide a ${c}.`), more: [`gcd(${a}, ${b}) = ${gcd(a, b)}.`, `mcd(${a}, ${b}) = ${gcd(a, b)}.`] };
+        return { A: c % (a * b) ? no(`${a} · ${b} = ${a * b} non divide ${c}.`, `${a} · ${b} = ${a * b} no divide a ${c}.`) : ok(`${a * b} divide ${c}.`, `${a * b} divide a ${c}.`),
+                 B: ok(`lcm(${a}, ${b}) = ${L} divide ${c}.`, `mcm(${a}, ${b}) = ${L} divide a ${c}.`), more: [`gcd(${a}, ${b}) = ${gcd(a, b)}.`, `mcd(${a}, ${b}) = ${gcd(a, b)}.`] };
       },
       why: ['Ha ragione Concha: ogni multiplo comune è un multiplo del mcm (Capitolo 2). Gli esempi di Espira avevano tutti MCD(a, b) = 1, e allora mcm(a, b) = ab, quindi la regola di Espira è vera in quell\'habitat. 4 e 6 hanno in comune un 2: 12 è multiplo di entrambi, e 24 non lo divide.',
             'Concha tiene razón: todo múltiplo común es múltiplo del mcm (capítulo 2). Los ejemplos de Espira tenían todos mcd(a, b) = 1, y entonces mcm(a, b) = ab, así que la regla de Espira es cierta en ese hábitat. 4 y 6 comparten un 2: 12 es múltiplo de ambos y 24 no lo divide.'],
@@ -165,9 +165,9 @@
       verdict: 'B',
       vars: [['a', 6], ['b', 5], ['c', 9]], gen: () => ({ a: rnd(2, 30), b: pick([5, 7, 11, 13, 1]), c: rnd(2, 30) }),
       test: ({ a, b, c }) => {
-        const A = gcd(a, b) !== 1 || gcd(b, c) !== 1 ? na(`Serve MCD(a, b) = MCD(b, c) = 1; qui valgono ${gcd(a, b)} and ${gcd(b, c)}.`, `Necesita mcd(a, b) = mcd(b, c) = 1; aquí son ${gcd(a, b)} y ${gcd(b, c)}.`)
+        const A = gcd(a, b) !== 1 || gcd(b, c) !== 1 ? na(`Serve MCD(a, b) = MCD(b, c) = 1; qui valgono ${gcd(a, b)} e ${gcd(b, c)}.`, `Necesita mcd(a, b) = mcd(b, c) = 1; aquí son ${gcd(a, b)} y ${gcd(b, c)}.`)
           : gcd(a, c) === 1 ? ok(`gcd(${a}, ${c}) = 1.`, `mcd(${a}, ${c}) = 1.`) : no(`gcd(${a}, ${c}) = ${gcd(a, c)}.`, `mcd(${a}, ${c}) = ${gcd(a, c)}.`);
-        const B = gcd(a, b) !== 1 || gcd(a, c) !== 1 ? na(`Serve MCD(a, b) = MCD(a, c) = 1; qui valgono ${gcd(a, b)} and ${gcd(a, c)}.`, `Necesita mcd(a, b) = mcd(a, c) = 1; aquí son ${gcd(a, b)} y ${gcd(a, c)}.`)
+        const B = gcd(a, b) !== 1 || gcd(a, c) !== 1 ? na(`Serve MCD(a, b) = MCD(a, c) = 1; qui valgono ${gcd(a, b)} e ${gcd(a, c)}.`, `Necesita mcd(a, b) = mcd(a, c) = 1; aquí son ${gcd(a, b)} y ${gcd(a, c)}.`)
           : ok(`gcd(${a}, ${b * c}) = ${gcd(a, b * c)}.`, `mcd(${a}, ${b * c}) = ${gcd(a, b * c)}.`);
         return { A, B };
       },
@@ -241,7 +241,7 @@
     /* ---------------- Chapter 4 ---------------- */
     { id: 'sixnine', ch: 4, topic: ['Crocchette da 6 e da 9', 'Paquetes de 6 y 9'],
       A: { who: C.pinza, say: ['Con 5 e 7 si può formare ogni quantità da 24 in su.', 'Con 5 y 7, toda cantidad desde 24 se puede formar.'], because: ['24, 25, 26, 27, 28: cinque di fila, poi aggiungi 5 per sempre.', '24, 25, 26, 27, 28: cinco seguidas, y luego sumo 5 para siempre.'] },
-      B: { who: C.tenaza, say: ['Lo stesso con 6 e 9: da un certo punto in poi, ogni quantità funziona.', 'Igual con 6 y 9: a partir de algún punto, toda cantidad sale.'], because: ['Due tipi di cassette alla fine vincono sempre.', 'Dos tipos de cajas siempre ganan al final.'] },
+      B: { who: C.tenaza, say: ['Lo stesso con 6 e 9: da un certo punto in poi, ogni quantità funziona.', 'Igual con 6 y 9: a partir de algún punto, toda cantidad sale.'], because: ['Due tipi di casse alla fine vincono sempre.', 'Dos tipos de cajas siempre ganan al final.'] },
       verdict: 'A',
       vars: [['n', 40]], gen: () => ({ n: rnd(24, 80) }),
       test: ({ n }) => {
@@ -254,7 +254,7 @@
             'Todo 6a + 9b es múltiplo de mcd(6, 9) = 3, así que cantidades como 100 o 1001 nunca se forman: no hay "a partir de algún punto". La regla de Tenaza vive donde los dos tamaños son coprimos; entonces toda cantidad mayor que ab − a − b funciona (capítulo 4).'],
       treaty: [
         { t: ['Con 6 e 9, funziona ogni quantità sopra 6 · 9 − 6 − 9 = 39.', 'Con 6 y 9, toda cantidad mayor que 6 · 9 − 6 − 9 = 39 funciona.'], fb: ['Prova 40 sul banco.', 'Prueba 40 en el banco.'] },
-        { t: ['Due misure di cassette qualsiasi formano ogni quantità abbastanza grande.', 'Dos tamaños de caja cualesquiera forman toda cantidad bastante grande.'], fb: ['È la regola di Tenaza; 100 la smentisce per 6 e 9.', 'Es la regla de Tenaza; 100 la rompe con 6 y 9.'] },
+        { t: ['Due misure di casse qualsiasi formano ogni quantità abbastanza grande.', 'Dos tamaños de caja cualesquiera forman toda cantidad bastante grande.'], fb: ['È la regola di Tenaza; 100 la smentisce per 6 e 9.', 'Es la regla de Tenaza; 100 la rompe con 6 y 9.'] },
         { ok: true, t: ['Se MCD(a, b) = 1, funziona ogni quantità sopra ab − a − b; se MCD(a, b) = d > 1, si possono formare solo multipli di d.', 'Si mcd(a, b) = 1, toda cantidad mayor que ab − a − b funciona; si mcd(a, b) = d > 1, solo los múltiplos de d se pueden formar.'] }
       ], proof: lab(4) },
 
@@ -267,7 +267,7 @@
       test: ({ a, b, c }) => {
         if (!a || (b * c) % a) { const m = na(`${a} non divide ${b} · ${c} = ${b * c}.`, `${a} no divide a ${b} · ${c} = ${b * c}.`); return { A: m, B: m }; }
         const hit = b % a === 0 || c % a === 0;
-        const res = hit ? ok(`${a} | ${b * c}, e ${a} divides ${b % a === 0 ? b : c}.`, `${a} | ${b * c}, y ${a} divide a ${b % a === 0 ? b : c}.`) : no(`${a} | ${b * c}, ma ${a} non divide né ${b} nor ${c}.`, `${a} | ${b * c}, pero ${a} no divide ni a ${b} ni a ${c}.`);
+        const res = hit ? ok(`${a} | ${b * c}, e ${a} divide ${b % a === 0 ? b : c}.`, `${a} | ${b * c}, y ${a} divide a ${b % a === 0 ? b : c}.`) : no(`${a} | ${b * c}, ma ${a} non divide né ${b} né ${c}.`, `${a} | ${b * c}, pero ${a} no divide ni a ${b} ni a ${c}.`);
         return { A: res, B: isPrime(a) ? res : na(`${a} non è primo, quindi la regola di Guijarro non dice niente.`, `${a} no es primo, así que la regla de Guijarro no dice nada.`) };
       },
       why: ['6 divide 4 · 9 = 36 ma non divide né 4 né 9: il 2 di 6 si nasconde nel 4 e il 3 nel 9. Un primo non si può dividere così, ed è il lemma di Euclide (Lemma 5.4). Roca ha passato la vita tra capre prime, dove la regola è vera; l\'errore è stato portarla ad a composti.',
@@ -287,8 +287,8 @@
         if (n < 2) return { A: na('Scegli n ≥ 2.', 'Elige n ≥ 2.'), B: na('Scegli n ≥ 2.', 'Elige n ≥ 2.') };
         const A = ok(`${n} = ${dot(factor(n))}, un solo gregge.`, `${n} = ${dot(factor(n))}, un rebaño.`);
         if (!isBook(n) || n > 100000) return { A, B: na(`${n} non è un numero del Libro (4m + 1).`, `${n} no es un número del Libro (4m + 1).`) };
-        const f = bookFacts(n), s = f.map(dot).join(' and '), se = f.map(dot).join(' y ');
-        return { A, B: f.length > 1 ? ok(`Nel Libro: ${s}, ${f.length} herds.`, `En el Libro: ${se}, ${f.length} rebaños.`) : ['na', [`Nel Libro: ${s}, un solo gregge. Continua a cercare.`, `En el Libro: ${se}, un rebaño. Sigue buscando.`]] };
+        const f = bookFacts(n), s = f.map(dot).join(' e '), se = f.map(dot).join(' y ');
+        return { A, B: f.length > 1 ? ok(`Nel Libro: ${s}, ${f.length} greggi.`, `En el Libro: ${se}, ${f.length} rebaños.`) : ['na', [`Nel Libro: ${s}, un solo gregge. Continua a cercare.`, `En el Libro: ${se}, un rebaño. Sigue buscando.`]] };
       },
       why: ['Hanno ragione entrambe. La fattorizzazione unica è un teorema sui numeri interi (Teorema 5.5), e la sua dimostrazione usa il lemma di Euclide. Nel mondo del Libro esistono solo i numeri 4m + 1, 3 e 7 mancano, e 441 = 3 · 3 · 7 · 7 si può raggruppare come (3 · 3)(7 · 7) o (3 · 7)(3 · 7). Lì il lemma di Euclide non vale: 21 divide 9 · 49 ma non divide nessuno dei due.',
             'Ambos tienen razón. La factorización única es un teorema de los números enteros (teorema 5.5), y su demostración usa el lema de Euclides. En el mundo del Libro solo existen los números 4m + 1, faltan 3 y 7, y 441 = 3 · 3 · 7 · 7 se agrupa como (3 · 3)(7 · 7) o (3 · 7)(3 · 7). Allí falla el lema de Euclides: 21 divide a 9 · 49 pero no divide a ninguno.'],
@@ -307,7 +307,7 @@
         if (n < 2) return { A: na('Scegli n ≥ 2.', 'Elige n ≥ 2.'), B: na('Scegli n ≥ 2.', 'Elige n ≥ 2.') };
         const run = lim => { for (let d = 2; d <= lim; d++) if (n % d === 0) return [d, d - 1]; return [0, Math.max(0, lim - 1)]; };
         const [da, ta] = run(Math.floor(n / 2)), [db, tb] = run(Math.floor(Math.sqrt(n)));
-        const say = (d, t) => d ? [`found ${d} after ${t} tentativi: composto.`, `encontró ${d} tras ${t} pruebas: compuesto.`] : [`nessun divisore in ${t} tentativi: primo.`, `ningún divisor en ${t} pruebas: primo.`];
+        const say = (d, t) => d ? [`trovato ${d} dopo ${t} tentativi: composto.`, `encontró ${d} tras ${t} pruebas: compuesto.`] : [`nessun divisore in ${t} tentativi: primo.`, `ningún divisor en ${t} pruebas: primo.`];
         const s = (isPrime(n) === !da) ? 'ok' : 'no', u = (isPrime(n) === !db) ? 'ok' : 'no';
         return { A: [s, say(da, ta)], B: [u, say(db, tb)] };
       },
@@ -453,7 +453,7 @@
         const L = lcm(m, n), g = gcd(m, n); let day = -1; for (let d = 0; d < L; d++) if (mod(d, m) === mod(r, m) && mod(d, n) === mod(s, n)) { day = d; break; }
         const A = day >= 0 ? ok(`Il giorno ${day} mostra (${mod(r, m)}, ${mod(s, n)}).`, `El día ${day} muestra (${mod(r, m)}, ${mod(s, n)}).`) : no(`In un ciclo completo di ${L} giorni, (${mod(r, m)}, ${mod(s, n)}) non compare mai.`, `En un ciclo completo de ${L} días, (${mod(r, m)}, ${mod(s, n)}) nunca aparece.`);
         const pred = mod(r - s, g) === 0;
-        const B = pred === (day >= 0) ? ok(`MCD = ${g}; r − s = ${r - s} ${pred ? 'is' : 'non è'} un multiplo di ${g}, e la coppia ${day >= 0 ? 'compare' : 'non compare mai'}.`, `mcd = ${g}; r − s = ${r - s} ${pred ? 'es' : 'no es'} múltiplo de ${g}, y el par ${day >= 0 ? 'aparece' : 'nunca aparece'}.`) : no('Non torna!', '¡No coincide!');
+        const B = pred === (day >= 0) ? ok(`MCD = ${g}; r − s = ${r - s} ${pred ? 'è' : 'non è'} un multiplo di ${g}, e la coppia ${day >= 0 ? 'compare' : 'non compare mai'}.`, `mcd = ${g}; r − s = ${r - s} ${pred ? 'es' : 'no es'} múltiplo de ${g}, y el par ${day >= 0 ? 'aparece' : 'nunca aparece'}.`) : no('Non torna!', '¡No coincide!');
         return { A, B };
       },
       why: ['Ogni giorno entrambi i quadranti avanzano di un passo, quindi la differenza delle letture r − s non cambia mai mod MCD(m, n). Sui quadranti 12 e 18 (MCD 6), la coppia (1, 2) non compare mai. L\'habitat di Trece sono i quadranti coprimi come 13 e 17, dove MCD = 1 e ogni coppia compare davvero, una volta ogni mcm giorni: è il Teorema cinese del resto (Capitolo 7).',
@@ -514,7 +514,7 @@
         if (n < 3) return { A: na('Scegli n ≥ 3.', 'Elige n ≥ 3.'), B: na('Scegli n ≥ 3.', 'Elige n ≥ 3.') };
         const roots = []; for (let x = 0; x < n; x++) if (mod(x * x, n) === 1) roots.push(x);
         const extra = roots.filter(x => x !== 1 && x !== n - 1);
-        const r = extra.length ? no(`Radici quadrate di 1 mod ${n}: ${roots.join(', ')}. In più: ${extra.join(', ')}.`, `Raíces cuadradas de 1 módulo ${n}: ${roots.join(', ')}. De más: ${extra.join(', ')}.`) : ok(`Radici quadrate di 1 mod ${n}: ${roots.join(', ')} only.`, `Raíces cuadradas de 1 módulo ${n}: solo ${roots.join(', ')}.`);
+        const r = extra.length ? no(`Radici quadrate di 1 mod ${n}: ${roots.join(', ')}. In più: ${extra.join(', ')}.`, `Raíces cuadradas de 1 módulo ${n}: ${roots.join(', ')}. De más: ${extra.join(', ')}.`) : ok(`Radici quadrate di 1 mod ${n}: ${roots.join(', ')} e basta.`, `Raíces cuadradas de 1 módulo ${n}: solo ${roots.join(', ')}.`);
         return { A: r, B: isPrime(n) ? r : na(`${n} non è primo.`, `${n} no es primo.`) };
       },
       why: ['x² ≡ 1 vuol dire n | (x − 1)(x + 1). Se n è primo, il lemma di Euclide dà n | x − 1 o n | x + 1, quindi solo ±1. Se n è composto, i suoi fattori possono dividersi tra x − 1 e x + 1: mod 8, 3² = 9 ≡ 1; mod 15, 4² = 16 ≡ 1. È proprio il controllo della "radice quadrata di 1" che smaschera i numeri di Carmichael nel Capitolo 8.',

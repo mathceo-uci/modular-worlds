@@ -49,7 +49,7 @@ input[type=range]{width:100%;accent-color:var(--sea);height:32px}
 </head>
 <body>
 <nav aria-label="Seções do Cantinho dos Poetas" class="toc"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#voices">Duas vozes</a><a href="#stanzas">Caixotes de estrofes</a><a href="#sestina">A máquina de sextinas</a><a href="#write-s">Escreva uma sextina</a><a href="#fib">Marés de Fibonacci</a><a href="#pantoum">Pantum</a><a href="#queneau">100 trilhões de poemas</a><a href="rooms.html">Todas as salas</a>
+<a class="brand" href="index.html">Modular Worlds</a><a href="#voices">Duas vozes</a><a href="#stanzas">Caixas de estrofes</a><a href="#sestina">A máquina de sextinas</a><a href="#write-s">Escreva uma sextina</a><a href="#fib">Marés de Fibonacci</a><a href="#pantoum">Pantum</a><a href="#queneau">100 trilhões de poemas</a><a href="rooms.html">Todas as salas</a>
 </div></nav>
 <header class="band hero"><div class="wrap two">
 <div>
@@ -79,8 +79,8 @@ input[type=range]{width:100%;accent-color:var(--sea);height:32px}
 <section class="band" id="stanzas"><div class="wrap two2">
 <div>
 <div class="kicker">Capítulos 0 e 1 · divisores e o algoritmo da divisão</div>
-<h2>Caixotes de estrofes</h2>
-<p>Empacote os versos de um poema em estrofes do mesmo tamanho, como o Mercado dos Caixotes empacota lanternas. Se o tamanho divide o número de versos, toda estrofe fica cheia. Se não, os versos que sobram viram uma <b>coda</b> curta no final: <i class="v">n</i> = <i class="v">q</i> × <i class="v">d</i> + <i class="v">r</i>.</p>
+<h2>Caixas de estrofes</h2>
+<p>Empacote os versos de um poema em estrofes do mesmo tamanho, como o Mercado das Caixas empacota lanternas. Se o tamanho divide o número de versos, toda estrofe fica cheia. Se não, os versos que sobram viram uma <b>coda</b> curta no final: <i class="v">n</i> = <i class="v">q</i> × <i class="v">d</i> + <i class="v">r</i>.</p>
 <div class="field"><label class="lbl" for="stext">Seu poema</label><textarea id="stext" style="width:100%;min-height:190px;font-family:'Roboto Serif',Georgia,serif;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></textarea></div>
 <div class="field"><label class="lbl" for="sd">Versos por estrofe d<output id="sd-o"></output></label><input id="sd" max="12" min="1" type="range" value="4"></div>
 <p aria-live="polite" class="status" id="sinfo"></p>
@@ -160,7 +160,7 @@ input[type=range]{width:100%;accent-color:var(--sea);height:32px}
 </div></section>
 <section class="band"><div class="wrap pager"><a href="sound.html">← A Sala do Som</a><a href="workshop.html">A Oficina →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · O Cantinho dos Poetas · rascunho · UCI Math CEO</div></footer>
-<script src="book.js?v=8c6c796db1"></script>
+<script src="book.js?v=75c640481a"></script>
 <script>
 {
 const {$,esc}=MW;
@@ -187,10 +187,10 @@ seg('presets',[['en','Palavras da viagem (inglês)'],['es','Palabras del viaje (
 const nw=$('#nw');nw.addEventListener('input',()=>{N=+nw.value;$('#nw-o').textContent=N;buildWords();drawGrid();buildLines()});$('#nw-o').textContent=N;
 function drawGrid(){const st=stanzas(N),c=cycles(N),ord=c.reduce(lcm,1);
   let h='<table><tr><th scope="col">Estrofe</th>'+Array.from({length:N},(_,i)=>`<th scope="col">Verso ${i+1}</th>`).join('')+'</tr>';
-  st.forEach((row,k)=>{h+=`<tr><th scope="row">${k+1}</th>`+row.map(w=>`<td>${chip(w)}<span class="sr-only"> ${esc(S.words[w]||'word '+(w+1))}</span></td>`).join('')+'</tr>'});
+  st.forEach((row,k)=>{h+=`<tr><th scope="row">${k+1}</th>`+row.map(w=>`<td>${chip(w)}<span class="sr-only"> ${esc(S.words[w]||'palavra '+(w+1))}</span></td>`).join('')+'</tr>'});
   $('#sgrid').innerHTML=h+'</table>';
   const one=c.length===1;
-  $('#perm-info').textContent=`n = ${N}: o embaralhamento em espiral se divide em ciclo${c.length>1?'s':''} de comprimento ${c.join(', ')}.\nAs palavras finais voltam aos lugares de partida depois de mmc = ${ord} stanza${ord>1?'s':''}.\n${one?`Um único ciclo: ${N} é um número de Queneau, e cada palavra visita cada verso.`:`Mais de um ciclo: algumas palavras nunca chegam a alguns versos.`}`}
+  $('#perm-info').textContent=`n = ${N}: o embaralhamento em espiral se divide em ciclo${c.length>1?'s':''} de comprimento ${c.join(', ')}.\nAs palavras finais voltam aos lugares de partida depois de mmc = ${ord} estrofe${ord>1?'s':''}.\n${one?`Um único ciclo: ${N} é um número de Queneau, e cada palavra visita cada verso.`:`Mais de um ciclo: algumas palavras nunca chegam a alguns versos.`}`}
 const sr=document.createElement('style');sr.textContent='.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}';document.head.appendChild(sr);
 
 /* lines */
@@ -222,7 +222,7 @@ const syl=t=>(t.match(/[\p{L}'’]+/gu)||[]).reduce((s,w)=>s+(LANG==='en'?sylEN(
 const fkey=i=>`${FM==='classic'?'c':'m'+M}-${i}`;
 function buildFib(){const c=counts();
   $('#fib-info').textContent=FM==='classic'?'Seis versos: 1, 1, 2, 3, 5, 8 sílabas.':`Fibonacci mod ${M}: ${c.join(', ')}\nO período de Pisano é ${c.length}: depois de ${c.length} versos a maré volta a 1, 1.`;
-  $('#flines').innerHTML=c.map((k,i)=>`<div class="line"><span class="n">${k}</span><input data-i="${i}" value="${esc(S.fl[fkey(i)]||'')}" aria-label="Line ${i+1}: ${k?k+' syllable'+(k>1?'s':''):'uma respiração, deixe vazio'}" ${k?'':'placeholder="(breath)"'}><span class="cnt" id="fc${i}" aria-live="off"></span></div>`).join('');
+  $('#flines').innerHTML=c.map((k,i)=>`<div class="line"><span class="n">${k}</span><input data-i="${i}" value="${esc(S.fl[fkey(i)]||'')}" aria-label="Line ${i+1}: ${k?k+' sílaba'+(k>1?'s':''):'uma respiração, deixe vazio'}" ${k?'':'placeholder="(breath)"'}><span class="cnt" id="fc${i}" aria-live="off"></span></div>`).join('');
   c.forEach((_,i)=>mark(i))}
 function mark(i){const c=counts()[i],t=S.fl[fkey(i)]||'',n=syl(t),el=$('#fc'+i);el.textContent=t?`${n} / ${c}${n===c?' ✓':''}`:`0 / ${c}${c===0?' ✓':''}`;el.classList.toggle('ok',n===c)}
 $('#flines').addEventListener('input',e=>{const i=+e.target.dataset.i;S.fl[fkey(i)]=e.target.value;save();mark(i)});
@@ -231,7 +231,7 @@ $('#clear-f').addEventListener('click',()=>{counts().forEach((_,i)=>delete S.fl[
 buildFib();
 }
 </script>
-<script src="rooms.js?v=dfbc8760ac"></script>
+<script src="rooms.js?v=d0fd747bfd"></script>
 <script>
 {
 const R=MWR,{$}=R,{esc}=MW,mod=(a,m)=>((a%m)+m)%m;
@@ -250,7 +250,7 @@ $('#vgo').onclick=()=>{const n=parseInt($('#vq').value,10);if(!(n>=1)){$('#vans'
   $('#vans').textContent=`${n} = ${VK} × ${q} + ${r}, então o verso ${n} tem resto ${r}: ${vname(r).split(':')[0]} lê esse verso.`};
 drawV();
 /* stanza crates */
-const S0=`Deixamos o porto antes do sino tocar,\ncom sal nas mãos e mapas para guardar.\nO mar tinha números em cada onda,\nas gaivotas marcavam o tempo da ronda.\nContamos caixotes e contamos estrelas,\ncontamos as marcas nos mastros e velas.\nUns montes davam certo, outros deixavam um,\noutros deixavam dois, sem motivo algum.\nAprendemos que todo número sabe de cor\no resto que carrega aonde quer que for.\nEntão escreva seus versos, bem empacotados:\nà noite, a coda é cantada pelos restos guardados.`;
+const S0=`Deixamos o porto antes do sino tocar,\ncom sal nas mãos e mapas para guardar.\nO mar tinha números em cada onda,\nas gaivotas marcavam o tempo da ronda.\nContamos caixas e contamos estrelas,\ncontamos as marcas nos mastros e velas.\nUns montes davam certo, outros deixavam um,\noutros deixavam dois, sem motivo algum.\nAprendemos que todo número sabe de cor\no resto que carrega aonde quer que for.\nEntão escreva seus versos, bem empacotados:\nà noite, a coda é cantada pelos restos guardados.`;
 $('#stext').value=Q.s||S0;R.range('sd',drawS);$('#stext').addEventListener('input',drawS);
 function drawS(){Q.s=$('#stext').value;save();const L=Q.s.split('\n').filter(t=>t.trim()!=='');const n=L.length;$('#sd').max=Math.max(1,n);let d=Math.min(+$('#sd').value,Math.max(1,n));R.setR('sd',d);
   if(!n){$('#sout').innerHTML='';$('#sinfo').textContent='Escreva alguns versos primeiro.';return}
@@ -258,24 +258,24 @@ function drawS(){Q.s=$('#stext').value;save();const L=Q.s.split('\n').filter(t=>
   let h='';for(let k=0;k<q;k++)h+=L.slice(k*d,k*d+d).map(esc).join('\n')+'\n\n';
   if(r)h+=`<div class="coda">${L.slice(q*d).map(esc).join('\n')}</div>`;
   $('#sout').innerHTML=h.trim();
-  $('#sinfo').textContent=`${n} versos = ${q} × ${d} + ${r}: ${q} stanza${q===1?'':'s'} of ${d}${r?`, e uma coda de ${r} line${r===1?'':'s'}`:', sem coda'}.\nTamanhos de estrofe sem coda (os divisores de ${n}): ${divs.join(', ')}.${divs.length===2?` ${n} é primo: só 1 e ${n} work.`:''}`}
+  $('#sinfo').textContent=`${n} versos = ${q} × ${d} + ${r}: ${q} estrofe${q===1?'':'s'} de ${d}${r?`, e uma coda de ${r} verso${r===1?'':'s'}`:', sem coda'}.\nTamanhos de estrofe sem coda (os divisores de ${n}): ${divs.join(', ')}.${divs.length===2?` ${n} é primo: só 1 e ${n} servem.`:''}`}
 drawS();
 /* pantoum */
-const P0=['As luzes do porto fazem a contagem das horas,','guardo meus medos em caixotes de três e de dois,','as gaivotas escrevem números no ar da manhã,','e todo número dá a volta e volta para você.'];
+const P0=['As luzes do porto fazem a contagem das horas,','guardo meus medos em caixas de três e de dois,','as gaivotas escrevem números no ar da manhã,','e todo número dá a volta e volta para você.'];
 Q.p=Q.p||{};
-function drawPI(){const s=+$('#pans').value;let h='<fieldset style="border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:0 0 8px"><legend>Stanza 1 (four new lines)</legend>'+[0,1,2,3].map(i=>`<input type="text" data-k="s1-${i}" aria-label="Stanza 1, line ${i+1}" value="${esc(Q.p['s1-'+i]??P0[i])}">`).join('')+'</fieldset>';
-  for(let k=2;k<s;k++)h+=`<fieldset style="border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:0 0 8px"><legend>Stanza ${k} (dois versos novos: 2 e 4)</legend>`+[1,3].map(i=>`<input type="text" data-k="s${k}-${i}" aria-label="Stanza ${k}, verso ${i+1}" placeholder="New line ${i+1}" value="${esc(Q.p['s'+k+'-'+i]||'')}">`).join('')+'</fieldset>';
+function drawPI(){const s=+$('#pans').value;let h='<fieldset style="border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:0 0 8px"><legend>Estrofe 1 (quatro versos novos)</legend>'+[0,1,2,3].map(i=>`<input type="text" data-k="s1-${i}" aria-label="Stanza 1, line ${i+1}" value="${esc(Q.p['s1-'+i]??P0[i])}">`).join('')+'</fieldset>';
+  for(let k=2;k<s;k++)h+=`<fieldset style="border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:0 0 8px"><legend>Estrofe ${k} (dois versos novos: 2 e 4)</legend>`+[1,3].map(i=>`<input type="text" data-k="s${k}-${i}" aria-label="Stanza ${k}, verso ${i+1}" placeholder="New line ${i+1}" value="${esc(Q.p['s'+k+'-'+i]||'')}">`).join('')+'</fieldset>';
   h+=`<p class="note">A estrofe ${s} não tem versos novos: ela traz de volta versos da estrofe 1.</p>`;$('#pinputs').innerHTML=h;drawP()}
 $('#pinputs').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;Q.p[k]=e.target.value;save();drawP()});
 R.range('pans',drawPI);
 function drawP(){const s=+$('#pans').value,get=(k,i)=>Q.p[`s${k}-${i}`]??(k===1?P0[i]:''),st=[[0,1,2,3].map(i=>get(1,i))];
   for(let k=2;k<=s;k++){const p=st[k-2];st.push(k<s?[p[1],get(k,1)||'(verso novo)',p[3],get(k,3)||'(verso novo)']:[p[1],st[0][2],p[3],st[0][0]])}
-  $('#pout').innerHTML=st.map(x=>x.map(esc).join('\n')).join('\n\n');$('#pinfo').textContent=`${4*s} lines, ${2*s} diferentes, cada um usado exatamente duas vezes.`}
+  $('#pout').innerHTML=st.map(x=>x.map(esc).join('\n')).join('\n\n');$('#pinfo').textContent=`${4*s} versos, ${2*s} diferentes, cada um usado exatamente duas vezes.`}
 drawPI();
 /* Queneau */
 const QL=[['A maré chega às sete, nunca atrasa,','Minha avó conta suas contas junto à porta,','O farol pisca a sua pergunta para o escuro,','Um relógio de sal marca o tempo dentro da baía,'],
 ['e cada onda é uma a mais que a anterior;','e cada conta lembra onde caiu;','e cada resposta volta como um anel;','e cada hora está a nove horas de antes;'],
-['contamos os restos que o oceano guarda','guardamos nossas dúvidas em caixotes de três e de dois,','as estrelas se repetem, mas nunca todas de uma vez,','um número bate à porta; abrimos: era a nossa casa,'],
+['contamos os restos que o oceano guarda','guardamos nossas dúvidas em caixas de três e de dois,','as estrelas se repetem, mas nunca todas de uma vez,','um número bate à porta; abrimos: era a nossa casa,'],
 ['e encontramos a praia exatamente onde estava.','e zarpamos antes que os restos vençam.','até que o calendário mais antigo dê a volta.','e algo ímpar vira par na espuma.']];
 Q.q=Q.q||{};
 function qv(){return +$('#qv').value}
@@ -284,8 +284,8 @@ function drawQG(){const V=qv();$('#qgrid').innerHTML=QL.map((row,l)=>`<fieldset>
 $('#qgrid').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;Q.q[k]=e.target.value;save()});
 R.range('qv',drawQG);
 function showQ(num){const V=qv(),tot=Math.pow(V,4);num=mod(num,tot);const dg=[];let x=num;for(let l=0;l<4;l++){dg.unshift(x%V);x=Math.floor(x/V)}
-  const lines=dg.map((v,l)=>Q.q[l+'-'+v]??(QL[l][v]||`(version ${v} do verso ${l+1})`));$('#qn').value=num;
-  $('#qout').innerHTML=lines.map(esc).join('\n');$('#qinfo').textContent=`Poema ${num} of ${tot} (numerados de 0 a ${tot-1}). Na base ${V}, ${num} is ${dg.join('')}: versões ${dg.join(', ')} dos versos 1 a 4.\nCom 14 versos e 10 versões, como no livro de Queneau: 10^14 poemas. Lendo um por minuto, dia e noite, levaria uns 190 milhões de anos.`}
+  const lines=dg.map((v,l)=>Q.q[l+'-'+v]??(QL[l][v]||`(versão ${v} do verso ${l+1})`));$('#qn').value=num;
+  $('#qout').innerHTML=lines.map(esc).join('\n');$('#qinfo').textContent=`Poema ${num} de ${tot} (numerados de 0 a ${tot-1}). Na base ${V}, ${num} é ${dg.join('')}: versões ${dg.join(', ')} dos versos 1 a 4.\nCom 14 versos e 10 versões, como no livro de Queneau: 10^14 poemas. Lendo um por minuto, dia e noite, levaria uns 190 milhões de anos.`}
 $('#qgo').onclick=()=>showQ(Math.floor(Math.random()*Math.pow(qv(),4)));
 $('#qshow').onclick=()=>showQ(parseInt($('#qn').value,10)||0);
 drawQG();

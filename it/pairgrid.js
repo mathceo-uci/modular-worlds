@@ -12,11 +12,11 @@ function draw(msg){
   const m=partner(),done=!canMore();
   CELL=Math.max(28,Math.min(40,Math.floor((root.clientWidth-16)/W)));const g=$('.pg-grid');g.style.gridTemplateColumns=`repeat(${W},${CELL}px)`;g.style.setProperty('--cell',CELL+'px');
   let h='';for(let r=0;r<H;r++)for(let c=0;c<W;c++){const k=key(r,c),on=m.has(k),isSel=sel&&sel[0]===r&&sel[1]===c,left=done&&!on;
-    h+=`<button data-r="${r}" data-c="${c}" class="${on?'on':''}${isSel?' sel':''}${left?' left':''}" tabindex="${r===focus[0]&&c===focus[1]?0:-1}" aria-label="Row ${r+1}, colonna ${c+1}: ${on?'paired':left?'avanzato':isSel?'selected':'free'}"></button>`}
+    h+=`<button data-r="${r}" data-c="${c}" class="${on?'on':''}${isSel?' sel':''}${left?' left':''}" tabindex="${r===focus[0]&&c===focus[1]?0:-1}" aria-label="Row ${r+1}, colonna ${c+1}: ${on?'accoppiato':left?'avanzato':isSel?'selezionato':'libero'}"></button>`}
   g.innerHTML=h;
   const svg=$('.pg-svg');svg.setAttribute('width',W*CELL);svg.setAttribute('height',H*CELL);
   svg.innerHTML=pairs.map(([a,b])=>`<line x1="${a[1]*CELL+CELL/2}" y1="${a[0]*CELL+CELL/2}" x2="${b[1]*CELL+CELL/2}" y2="${b[0]*CELL+CELL/2}" style="stroke:var(--sea);stroke-width:5;stroke-linecap:round"/>`).join('');
-  const L=freeLeft();$('.pg-count').textContent=`${W} × ${H} = ${W*H} puntini · ${pairs.length} pair${pairs.length===1?'':'s'} · ${L} free`;
+  const L=freeLeft();$('.pg-count').textContent=`${W} × ${H} = ${W*H} puntini · coppie: ${pairs.length} ${pairs.length===1?'':''} · ${L} senza coppia`;
   if(msg!==undefined)$('.pg-msg').textContent=msg;
   else if(done&&!auto){const bothOdd=W%2&&H%2;
     $('.pg-msg').textContent=L===0?`Nessun puntino avanzato: ${W} × ${H} è tutto coppie.${bothOdd?'':' Un lato è pari, quindi funziona sempre.'}`:
@@ -45,11 +45,11 @@ $('#pgAuto').onclick=()=>{
   if(!auto){pairs=[];sel=null;auto={step:0}}
   const cols=W%2?W-1:W,rows=H%2?H-1:H;auto.step++;
   if(auto.step===1){for(let r=0;r<H;r++)for(let c=0;c+1<cols;c+=2)pairs.push([[r,c],[r,c+1]]);
-    draw(cols===0?`La larghezza è 1, quindi non ci sono colonne da accoppiare.`:`Passo 1. Le prime ${cols} column${cols>1?'s':''} (un numero pari) si accoppiano lungo ogni riga: ${cols} × ${H} = ${cols*H} puntini in ${cols*H/2} pairs.`);
+    draw(cols===0?`La larghezza è 1, quindi non ci sono colonne da accoppiare.`:`Passo 1. Le prime ${cols} colonne${cols>1?'':''} (un numero pari) si accoppiano lungo ogni riga: ${cols} × ${H} = ${cols*H} puntini in ${cols*H/2} coppie.`);
     if(W%2===0){$('.pg-msg').textContent+=`\nLa larghezza è pari, quindi sono tutti i puntini: ${W} × ${H} è tutto coppie.`;auto=null;$('#pgAuto').textContent='Fammi vedere un modo';return}
     $('#pgAuto').textContent='Passo successivo';return}
   if(auto.step===2){for(let r=0;r+1<rows;r+=2)pairs.push([[r,W-1],[r+1,W-1]]);
-    draw(`Passo 2. L'ultima colonna ha ${H} dot${H>1?'s':''}. ${rows} si accoppiano partendo dall'alto.`+(H%2?'':' L\'altezza è pari, quindi la colonna è tutta coppie.'));
+    draw(`Passo 2. Puntini nell'ultima colonna: ${H} in tutto${H>1?'':''}. ${rows} si accoppiano partendo dall'alto.`+(H%2?'':' L\'altezza è pari, quindi la colonna è tutta coppie.'));
     if(H%2===0){$('.pg-msg').textContent+=`\nQuindi ${W} × ${H} è tutto coppie.`;auto=null;$('#pgAuto').textContent='Fammi vedere un modo';return}return}
   if(auto.step===3){const k=(W-1)/2,m=(H-1)/2;
     draw(`Passo 3. Avanza un puntino.\n${W} × ${H} = ${W-1}·${H} + ${H-1} + 1 = ${(W-1)*H} + ${H-1} + 1.\nIn lettere: (2k + 1)(2m + 1) = 2k(2m + 1) + 2m + 1, cioè coppie più uno: dispari.`);

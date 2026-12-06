@@ -405,7 +405,7 @@
 </div></section>
 <section class="band"><div class="wrap pager"><a href="index.html">← Contenido</a><a href="lab.html">El Laboratorio de Pruebas</a><a href="rooms.html">El Estudio →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · La Estación de Campo · borrador · UCI Math CEO</div></footer>
-<script src="book.js?v=8c6c796db1"></script>
+<script src="book.js?v=cc5fcc0241"></script>
 <script>
 {
 const {$,gcd}=MW;
@@ -422,13 +422,13 @@ $('#pbits').addEventListener('click',e=>{const b=e.target.closest('button[data-i
 function send(noise){P.flip=-1;const all=drawP().slice();if(noise){P.flip=Math.floor(Math.random()*8);all[P.flip]^=1}
   const ones=all.reduce((a,b)=>a+b,0);
   if(noise){$('#pbits').querySelectorAll('button')[P.flip].classList.add('flip')}
-  $('#pout').textContent=`Recibido: ${all.join('')}\nCantidad de unos: ${ones}, ${ones%2?'odd':'even'}.\n`+(ones%2?`¡Error detectado! (el bit ${P.flip+1} se volteó en el camino, en rojo)`:'Todo bien: cantidad par de unos.')}
+  $('#pout').textContent=`Recibido: ${all.join('')}\nCantidad de unos: ${ones}, ${ones%2?'impar':'par'}.\n`+(ones%2?`¡Error detectado! (el bit ${P.flip+1} se volteó en el camino, en rojo)`:'Todo bien: cantidad par de unos.')}
 $('#psend').addEventListener('click',()=>send(true));$('#pclean').addEventListener('click',()=>send(false));drawP();
 
 /* seconds */
 function secs(){let s=Math.floor(num('#secs'));if(!(s>=0)){$('#secout').textContent='Escribe un número entero de segundos.';return}
   const s0=s;const sec=s%60;s=Math.floor(s/60);const min=s%60;s=Math.floor(s/60);const hr=s%24;const d=Math.floor(s/24);
-  $('#secout').textContent=`${fmt(s0)} = ${fmt(Math.floor(s0/60))}·60 + ${sec}\n${fmt(Math.floor(s0/60))} = ${fmt(Math.floor(s0/3600))}·60 + ${min}\n${fmt(Math.floor(s0/3600))} = ${fmt(d)}·24 + ${hr}\nO sea: ${fmt(d)} days, ${hr} hours, ${min} minutes, ${sec} seconds.`}
+  $('#secout').textContent=`${fmt(s0)} = ${fmt(Math.floor(s0/60))}·60 + ${sec}\n${fmt(Math.floor(s0/60))} = ${fmt(Math.floor(s0/3600))}·60 + ${min}\n${fmt(Math.floor(s0/3600))} = ${fmt(d)}·24 + ${hr}\nO sea: ${fmt(d)} días, ${hr} horas, ${min} minutos, ${sec} segundos.`}
 $('#secgo').addEventListener('click',secs);secs();
 
 /* leap */
@@ -440,7 +440,7 @@ $('#lygo').addEventListener('click',leap);leap();
 /* gears */
 function gears(){const a=Math.floor(num('#ga')),b=Math.floor(num('#gb'));if(!(a>1&&b>1)){$('#gout').textContent='Escribe cantidades de dientes de 2 o más.';return}
   const g=gcd(a,b),l=a*b/g;
-  $('#gout').textContent=`gcd(${a}, ${b}) = ${g}, mcm = ${l}\nDe vuelta al inicio tras ${l} pasos de diente.\nCada diente de A se encuentra con ${b/g} de los ${b} teeth.\n`+(g===1?'✓ Cada diente se encuentra con todos: el desgaste se reparte parejo.':`✗ Cada diente solo se encuentra con 1 de cada ${g} dientes del otro engranaje. Prueba con ${b+1} dientes para B.`)}
+  $('#gout').textContent=`gcd(${a}, ${b}) = ${g}, mcm = ${l}\nDe vuelta al inicio tras ${l} pasos de diente.\nCada diente de A se encuentra con ${b/g} de los ${b} dientes de B.\n`+(g===1?'✓ Cada diente se encuentra con todos: el desgaste se reparte parejo.':`✗ Cada diente solo se encuentra con 1 de cada ${g} dientes del otro engranaje. Prueba con ${b+1} dientes para B.`)}
 $('#ggo').addEventListener('click',gears);gears();
 
 /* lights */
@@ -452,7 +452,7 @@ $('#lgo').addEventListener('click',lights);lights();
 /* screens */
 function screens(){const w=Math.floor(num('#sw')),h=Math.floor(num('#sh'));if(!(w>0&&h>0)){$('#sout').textContent='Escribe el ancho y el alto.';return}
   let a=w,b=h;const steps=[];while(b){steps.push(`${a} = ${Math.floor(a/b)}·${b} + ${a%b}`);[a,b]=[b,a%b]}
-  $('#sout').textContent=steps.slice(0,6).join('\n')+(steps.length>6?'\n…':'')+`\nmcd = ${a}, así que ${w} × ${h} is ${w/a}:${h/a}`}
+  $('#sout').textContent=steps.slice(0,6).join('\n')+(steps.length>6?'\n…':'')+`\nmcd = ${a}, así que ${w} × ${h} es ${w/a}:${h/a}`}
 $('#sgo').addEventListener('click',screens);screens();
 
 /* continued fraction */
@@ -461,7 +461,7 @@ function cfr(){let x=num('#cf');if(!(x>0&&x<1)){$('#cfout').textContent='Escribe
   const g0=gcd(a,b);const qs=[];let A=b,B=a;while(B&&qs.length<10){qs.push(Math.floor(A/B));[A,B]=[B,A%B]}
   let h1=1,h2=0,k1=0,k2=1;const conv=[];for(const q of qs){const h=q*h1+h2,k=q*k1+k2;h2=h1;h1=h;k2=k1;k1=k;conv.push([h,k])}
   /* x = a/b < 1: x = 1/(q0 + ...), convergents are k/h */
-  $('#cfout').textContent=`Euclides con ${b} and ${a}: cocientes ${qs.join(', ')}\nMejores fracciones sencillas:\n`+conv.slice(0,6).map(([h,k])=>`${k}/${h} = ${(k/h).toFixed(5)}  (${k} bisiesto${k>1?'s':''} every ${h} years)`).join('\n')}
+  $('#cfout').textContent=`Euclides con ${b} y ${a}: cocientes ${qs.join(', ')}\nMejores fracciones sencillas:\n`+conv.slice(0,6).map(([h,k])=>`${k}/${h} = ${(k/h).toFixed(5)}  (${k} bisiesto${k>1?'s':''} cada ${h} años)`).join('\n')}
 $('#cfgo').addEventListener('click',cfr);cfr();
 
 /* jugs */
@@ -473,18 +473,18 @@ function jugs(){const a=Math.floor(num('#ja')),b=Math.floor(num('#jb')),c=Math.f
   const big=Math.max(a,b),small=Math.min(a,b),Sn=a===small?'A':'B',Bn=a===small?'B':'A';
   let s=0,t=0;const log=[];const seen=new Set();
   for(let i=0;i<60;i++){if(s===c||t===c)break;const key=s+','+t;if(seen.has(key))break;seen.add(key);
-    if(s===0){s=small;log.push(`fill ${Sn} (${small})`)}
-    else if(t===big){t=0;log.push(`empty ${Bn}`)}
-    else{const m=Math.min(s,big-t);s-=m;t+=m;log.push(`pour ${Sn} → ${Bn}: ${Sn} has ${s}, ${Bn} has ${t}`)}}
+    if(s===0){s=small;log.push(`llenar ${Sn} (${small})`)}
+    else if(t===big){t=0;log.push(`vaciar ${Bn}`)}
+    else{const m=Math.min(s,big-t);s-=m;t+=m;log.push(`verter ${Sn} → ${Bn}: ${Sn} tiene ${s}, ${Bn} tiene ${t}`)}}
   const ok=s===c||t===c;
-  $('#jout').textContent=`gcd(${a}, ${b}) = ${g} divides ${c}: se puede.\n`+(ok?log.join('\n')+`\n✓ ${c} litros medidos en ${log.length} steps.`:'(Prueba a verter al revés.)')}
+  $('#jout').textContent=`gcd(${a}, ${b}) = ${g} divide a ${c}: se puede.\n`+(ok?log.join('\n')+`\n✓ ${c} litros medidos en ${log.length} pasos.`:'(Prueba a verter al revés.)')}
 $('#jgo').addEventListener('click',jugs);jugs();
 
 /* hash */
 function hash(){const m=Math.floor(num('#hm')),s=Math.floor(num('#hs'));if(!(m>=2&&m<=60&&s>=1)){$('#hout').textContent='Tamaño de tabla de 2 a 60, salto de al menos 1.';return}
   const cnt=new Array(m).fill(0);for(let k=0;k<60;k++)cnt[(k*s)%m]++;const used=cnt.filter(x=>x).length;
   $('#hb').innerHTML=cnt.map(x=>`<span class="${x?'used':''}">${x||''}</span>`).join('');
-  $('#hout').textContent=`Claves 0, ${s}, ${2*s}, … caen en ${used} of ${m} casillas (m / mcd(${s}, ${m}) = ${m}/${gcd(s,m)} = ${m/gcd(s,m)}).\nLa casilla más llena tiene ${Math.max(...cnt)} keys.`+(used===m?' ✓ Repartidas en todas las casillas.':' ✗ Amontonadas.')}
+  $('#hout').textContent=`Claves 0, ${s}, ${2*s}, … caen en ${used} de ${m} casillas (m / mcd(${s}, ${m}) = ${m}/${gcd(s,m)} = ${m/gcd(s,m)}).\nLa casilla más llena tiene ${Math.max(...cnt)} claves.`+(used===m?' ✓ Repartidas en todas las casillas.':' ✗ Amontonadas.')}
 $('#hgo').addEventListener('click',hash);hash();
 
 /* factor */
@@ -497,7 +497,7 @@ $('#fout').textContent='Elige un par y presiona el botón.';
 function i10(){const raw=$('#i10').value.replace(/[\s-]/g,'');if(!/^[0-9]{9}[0-9Xx]$/.test(raw)){$('#i10out').textContent='Escribe 9 dígitos y un último dígito o X.';return}
   const d=raw.split('').map(c=>/[xX]/.test(c)?10:+c);const s10=d.reduce((t,x,i)=>t+(10-i)*x,0);
   const b=[9,7,8].concat(d.slice(0,9));const s=b.reduce((t,x,i)=>t+(i%2?3:1)*x,0);const c=(10-s%10)%10;
-  $('#i10out').textContent=`Control ISBN-10: suma ponderada ${s10} ≡ ${s10%11} (mod 11): ${s10%11===0?'válido ✓':'INVÁLIDO ✗'}\nISBN-13: ${b.join('')}${c}\n(pesos 1, 3, 1, 3, …: la suma ${s} needs ${c} para caer en 0 mod 10)`}
+  $('#i10out').textContent=`Control ISBN-10: suma ponderada ${s10} ≡ ${s10%11} (mod 11): ${s10%11===0?'válido ✓':'INVÁLIDO ✗'}\nISBN-13: ${b.join('')}${c}\n(pesos 1, 3, 1, 3, …: la suma ${s} necesita ${c} para caer en 0 mod 10)`}
 $('#i10go').addEventListener('click',i10);i10();
 
 /* Luhn */
@@ -531,7 +531,7 @@ function shF(){const S=Math.floor(num('#shs'));if(!(S>=18&&S<=142)){$('#shout').
   const P=[11,13,17],who=$('#shp').value.split(',').map(Number);
   let t=`Partes: el guardián 1 recibe ${S%11} (mod 11), el guardián 2 recibe ${S%13} (mod 13), el guardián 3 recibe ${S%17} (mod 17).\n`;
   const L=[];for(let x=18;x<=142;x++)if(who.every(i=>x%P[i]===S%P[i]))L.push(x);
-  t+=`${who.length>1?'Guardianes':'Guardián'} ${who.map(i=>i+1).join(' and ')} ${who.length>1?'know':'knows'} x mod ${who.map(i=>P[i]).join(' · ')}.\n`;
+  t+=`${who.length>1?'Guardianes':'Guardián'} ${who.map(i=>i+1).join(' y ')} ${who.length>1?'conocen':'conoce'} x mod ${who.map(i=>P[i]).join(' · ')}.\n`;
   t+=L.length===1?`Solo hay un código posible de 18 a 142: ${L[0]} ✓ La bóveda se abre.`:`${L.length} códigos posibles de 18 a 142: ${L.join(', ')}. La bóveda sigue cerrada.`;
   $('#shout').textContent=t}
 $('#shgo').addEventListener('click',shF);shF();
@@ -541,13 +541,13 @@ function gzF(){const y=Math.floor(num('#gzy'));if(!Number.isFinite(y)){$('#gzout
   const ST=['jiǎ','yǐ','bǐng','dīng','wù','jǐ','gēng','xīn','rén','guǐ'],EL=['Madera','Madera','Fuego','Fuego','Tierra','Tierra','Metal','Metal','Agua','Water'];
   const BR=['zǐ (Rata)','chǒu (Buey)','yín (Tiger)','mǎo (Conejo)','chén (Dragon)','sì (Serpiente)','wǔ (Caballo)','wèi (Cabra)','shēn (Mono)','yǒu (Rooster)','xū (Perro)','hài (Pig)'];
   const md=(a,m)=>((a%m)+m)%m,s=md(y-4,10),b=md(y-4,12),c=md(y-4,60);
-  $('#gzout').textContent=`${y}: tronco ${s+1} de 10, ${ST[s]} (${EL[s]}); rama ${b+1} de 12, ${BR[b]}\nAño ${c+1} del ciclo de 60 años (contando 1984 como año 1).\n${y} − 4 = ${y-4} ≡ ${s} (mod 10) y ≡ ${b} (mod 12); los dos son ${s%2?'odd':'even'}, como debe ser.\nLa misma pareja vuelve en ${y+60}.`}
+  $('#gzout').textContent=`${y}: tronco ${s+1} de 10, ${ST[s]} (${EL[s]}); rama ${b+1} de 12, ${BR[b]}\nAño ${c+1} del ciclo de 60 años (contando 1984 como año 1).\n${y} − 4 = ${y-4} ≡ ${s} (mod 10) y ≡ ${b} (mod 12); ambos tienen paridad ${s%2?'impar':'par'}, como debe ser.\nLa misma pareja vuelve en ${y+60}.`}
 $('#gzgo').addEventListener('click',gzF);gzF();
 
 /* Ch8: Lehmer lamp */
 function lgF(){let x=Math.floor(num('#lgs'));const M=2147483647;if(!(x>=1&&x<M)){$('#lgout').textContent='Semilla de 1 a 2,147,483,646.';return}
   const out=[];for(let i=0;i<8;i++){x=x*16807%M;out.push(x)}
-  $('#lgout').textContent=out.map((v,i)=>`flash ${i+1}: ${fmt(v)}   → ${(v/M).toFixed(6)}`).join('\n')}
+  $('#lgout').textContent=out.map((v,i)=>`destello ${i+1}: ${fmt(v)}   → ${(v/M).toFixed(6)}`).join('\n')}
 $('#lggo').addEventListener('click',lgF);lgF();
 
 /* Ch8: perfect shuffles */
@@ -555,7 +555,7 @@ function shfF(){let n=Math.floor(num('#shn'));if(!(n>=4&&n<=1000)||n%2){$('#shfo
   let deck=[...Array(n).keys()],k=0;const start=deck.join();
   do{const top=deck.slice(0,n/2),bot=deck.slice(n/2);deck=[];for(let i=0;i<n/2;i++)deck.push(top[i],bot[i]);k++}while(deck.join()!==start&&k<2000);
   let o=1,p=2%(n-1);while(p!==1%(n-1)){p=p*2%(n-1);o++}
-  $('#shfout').textContent=`Barajando ${n} cartas: vuelven a su orden tras ${k} out-shuffle${k===1?'':'s'}.\nord_${n-1}(2) = ${o} ${o===k?'✓':''}`}
+  $('#shfout').textContent=`Barajando ${n} cartas: vuelven a su orden tras ${k} barajada${k===1?'':'s'}.\nord_${n-1}(2) = ${o} ${o===k?'✓':''}`}
 $('#shfgo').addEventListener('click',shfF);shfF();
 
 /* Ch8: prime hunt */

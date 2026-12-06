@@ -51,10 +51,10 @@
         const done = st.s[c.id] && st.s[c.id].treaty;
         return `<a class="ct-case${cur === c ? ' cur' : ''}" id="court-${c.id}" href="#court-${c.id}" data-id="${c.id}"${cur === c ? ' aria-current="true"' : ''}>` +
           `<img src="${c.A.who.img}" alt="" width="40" height="40"><img src="${c.B.who.img}" alt="" width="40" height="40">` +
-          `<span>${esc(L(c.topic))}${done ? ` <b class="ct-done">✓ ${T('settled', 'resuelto')}</b>` : ''}</span></a>`;
+          `<span>${esc(L(c.topic))}${done ? ` <b class="ct-done">✓ ${T('resolvido', 'resuelto')}</b>` : ''}</span></a>`;
       }).join('') + '</div></div>').join('');
     const n = CASES.filter(c => st.s[c.id] && st.s[c.id].treaty).length;
-    $('#ct-purse').innerHTML = T(`Sua bolsa: <b>${st.g}</b> gotas · Tratados assinados: <b>${n}</b> of ${CASES.length}`, `Tu bolsa: <b>${st.g}</b> gotas · Tratados firmados: <b>${n}</b> de ${CASES.length}`);
+    $('#ct-purse').innerHTML = T(`Sua bolsa: <b>${st.g}</b> gotas · Tratados assinados: <b>${n}</b> de ${CASES.length}`, `Tu bolsa: <b>${st.g}</b> gotas · Tratados firmados: <b>${n}</b> de ${CASES.length}`);
   }
   $('#ct-docket').addEventListener('click', e => {
     const a = e.target.closest('.ct-case'); if (!a) return;
@@ -85,7 +85,7 @@
     box.innerHTML =
       `<h3 id="ct-title">${esc(L(c.topic))} <span class="pz-tag">${chName(c.ch)}${c.also ? ` · ${c.also}` : ''}</span></h3>` +
       `<p class="ct-step"><b>1 · ${T('Ouvido na ilha', 'Se oyó en la isla')}</b></p>` +
-      `<div class="ct-debate">${bubble('A', c)}<div class="ct-bridge${solid ? ' solid' : ''}" role="img" aria-label="${solid ? T('Ponte firme: o caso está resolvido.', 'Puente sólido: el caso está resuelto.') : T('Ponte na névoa: nada está resolvido ainda.', 'Puente con niebla: nada está resuelto aún.')}"><span>${solid ? T('solid', 'sólido') : T('fog', 'niebla')}</span></div>${bubble('B', c)}</div>` +
+      `<div class="ct-debate">${bubble('A', c)}<div class="ct-bridge${solid ? ' solid' : ''}" role="img" aria-label="${solid ? T('Ponte firme: o caso está resolvido.', 'Puente sólido: el caso está resuelto.') : T('Ponte na névoa: nada está resolvido ainda.', 'Puente con niebla: nada está resuelto aún.')}"><span>${solid ? T('sólida', 'sólido') : T('névoa', 'niebla')}</span></div>${bubble('B', c)}</div>` +
       // 2. bet
       `<div class="ct-panel"><p class="ct-step"><b>2 · ${T('Seu palpite', 'Tu corazonada')}</b> ${T('Antes de testar qualquer coisa: quem você acha que tem razão? Aposte algumas gotas de brincadeira.', 'Antes de probar nada: ¿quién crees que tiene razón? Apuesta unas gotas de juego.')}</p>` +
       verdButtons('bet', view.bet, view.bet !== undefined) +
