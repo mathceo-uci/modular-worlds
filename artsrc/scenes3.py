@@ -115,7 +115,7 @@ def flask(p, x, y, s=1.0, seed=0):
     belly = p.poly_mask(lumpy(x, y - 11 * s, 11 * s, seed))
     neck = p.poly_mask(bend([(x - 4 * s, y - 20 * s), (x + 4 * s, y - 20 * s), (x + 4 * s, y - 33 * s), (x - 4 * s, y - 33 * s)], 0.8, 4, seed))
     m = np.clip(belly + neck, 0, 1)
-    p.lift(gaussian_filter(m, 1.5), 0.95)
+    p.lift(m * gaussian_filter(m, 1.2), 0.95)
     p.wash(m, '#c87533', 0.9, wobble=0.8, edge=0.9, rough=0.25, mix='#9a4a1a', pool=0.8)
     p.lift(gaussian_filter(p.ellipse_mask(x - 4 * s, y - 15 * s, 2.6 * s, 4 * s), 1.2), 0.75)
 
@@ -126,7 +126,8 @@ def sailboat(p, x, y, L, hull='#8a3b1a', flag='#3fb0a8', seed=0):
     hp = [(x - L / 2 - 6, y - L * 0.12)] + hp + [(x + L / 2 + 8, y - L * 0.13)]
     sail = [(x + 7, y - L * 0.9), (x + 7, y - L * 0.17), (x + L * 0.4, y - L * 0.19)]
     # lift the paint under hull and sail first, so they sit clean on top of busy washes
-    p.lift(gaussian_filter(np.clip(p.poly_mask(bend(hp, 1.5, seed=seed)) + p.poly_mask(bend(sail, 2.0, seed=seed + 2)), 0, 1), 1.5), 0.93)
+    _m = np.clip(p.poly_mask(bend(hp, 1.5, seed=seed)) + p.poly_mask(bend(sail, 2.0, seed=seed + 2)), 0, 1)
+    p.lift(_m * gaussian_filter(_m, 1.2), 0.93)
     hshape(p, hp, hull, 0.88, amp=1.5, seed=seed, edge=0.9, mix='#5a2a10')
     p.ink([(x - L / 2 + 4, y - L * 0.07), (x + L / 2 - 2, y - L * 0.075)], 1.2, '#f4c430', 0.75, 0.6)
     brush(p, [(x, y - L * 0.11), (x + 2, y - L * 0.55), (x + 3, y - L * 0.95)], 5, 3, BROWN, 0.92, amp=0.8, seed=seed + 1)
@@ -298,7 +299,7 @@ def ch5():
         wet_band(p, top, 830, c, 0.5, mix=mx, reserve=signm, seed=80 + k, amp=4, backrun=0.8)
     # winding path up to the peaks
     path = [(400, 830), (450, 735), (540, 668), (650, 618), (735, 584)]
-    p.lift(p.stroke_mask(bend(path, 6, seed=3, closed=False), 58, 10, blur=2), 0.8)
+    p.lift(p.stroke_mask(bend(path, 6, seed=3, closed=False), 48, 8, blur=1), 0.8)
     brush(p, path, 50, 8, '#d9b98a', 0.55, amp=6, seed=3, edge=0.8)
     # sieve plots 1..30 on the terraces: crosses on 1 and on multiples of 2, 3, 5 (other than themselves),
     # a round stone on each prime (no composite <= 30 escapes 2, 3, 5, since 7*7 = 49 > 30)
@@ -309,7 +310,7 @@ def ch5():
             cx, cy = 828 + i * 70 + j * 16 + rnd.uniform(-3, 3), 640 + j * 50 + rnd.uniform(-3, 3)
             if n in primes:
                 st = p.poly_mask(lumpy(cx, cy, 15, seed=n, sq=0.3))
-                p.lift(gaussian_filter(st, 1.5), 0.95)
+                p.lift(st * gaussian_filter(st, 1.2), 0.95)
                 p.wash(st, '#c8c0b0', 0.8, wobble=1.0, edge=0.9, mix='#a09888', pool=0.9, gran=0.6)
                 contour(p, lumpy(cx, cy, 15, seed=n, sq=0.3), 1.2, '#3a3a3a', 0.7, seed=n)
                 p.text((cx, cy + 1), str(n), 14, RB, INK, 0.92)
@@ -320,7 +321,7 @@ def ch5():
     # signpost
     for x in (160, 520):
         brush(p, [(x, 700), (x + rnd.uniform(-2, 2), 800)], 15, 13, BROWN, 0.9, seed=x)
-    p.lift(gaussian_filter(signm, 2), 0.95)
+    p.lift(signm * gaussian_filter(signm, 1.2), 0.95)
     hshape(p, sign_pts, '#f4ead2', 0.42, amp=3, seed=4, mix='#e8d4a8', edge=0.9)
     p.text((340, 585), 'PRIME PEAKS', 46, MK, INK, 0.92)
     p.text((340, 640), 'HILBERT MARKET  1, 5, 9, 13, ...', 25, MK, '#c8401a', 0.95)
@@ -354,7 +355,7 @@ def creature5():
     bx, by = 330, 540
     rock = bend([(bx + 152 * math.cos(t), by + 122 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 40, endpoint=False)], 4, seed=5)
     rm = p.poly_mask(rock)
-    p.lift(gaussian_filter(rm, 1.5), 0.95)
+    p.lift(rm * gaussian_filter(rm, 1.2), 0.95)
     p.wash(rm, '#a49c8c', 0.7, wobble=1.0, edge=0.9, rough=0.4, mix='#8a8272', pool=0.9, gran=0.7)
     p.wash(rm * gaussian_filter(p.ellipse_mask(bx + 95, by + 40, 120, 120), 25), '#5a5448', 0.35, wobble=1, edge=0.2, gran=0.6)
     contour(p, rock, 1.8, INK, 0.85, seed=5)
@@ -372,7 +373,7 @@ def creature5():
             brush(p, [(x + dx, y + 18), (x + dx + rnd.uniform(-3, 3), y + 46)], 4.5, 3.5, '#3a3430', 0.9, amp=0.6, seed=k * 10 + dx)
         for shp, col in ((body, '#b8b0a0'), (head, '#a8a090')):
             m = p.poly_mask(shp)
-            p.lift(gaussian_filter(m, 1.2), 0.95)
+            p.lift(m * gaussian_filter(m, 1.2), 0.95)
             p.wash(m, col, 0.72, wobble=1.0, edge=0.85, rough=0.35, mix='#8a8476', pool=0.8, gran=0.5)
             contour(p, shp, 1.4, INK, 0.8, seed=k + len(shp))
         p.wash(p.poly_mask(body) * gaussian_filter(p.rect_mask(x - 50, y + 6, x + 50, y + 30), 6), '#6a6458', 0.3, wobble=1, edge=0.2)

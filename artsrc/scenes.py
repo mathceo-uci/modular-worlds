@@ -118,10 +118,7 @@ def ch3():
     # sea
     sea = p.poly_mask([(-10, 478), (1010, 470), (1030, 605), (-10, 612)])
     fill_strokes(p, sea, ['#1f5fb8', '#2b6fc8', '#1a4fa0', '#2b8fc0'], 470, 612, thick=26, overlap=0.15, strength=0.8, seed=4, reserve=res)
-    random.seed(5)
-    for y in (500, 522, 548, 575, 598):
-        xs = random.uniform(0, 300)
-        p.lift(p.stroke_mask([(xs, y), (xs + random.uniform(250, 650), y + random.uniform(-3, 3))], 4, 2), 0.9)
+    glints(p, [504, 516, 530, 540, 558, 578, 598], 300, (30, 120), 0.6, seed=5)  # moon path
     # cliff
     cliff = [(980, 800), (1010, 520), (1080, 400), (1150, 300), (1260, 232), (1370, 192), (1480, 212), (1610, 172), (1610, 800)]
     p.wash(p.poly_mask(cliff), '#6a5a84', 0.55, wobble=4, edge=0.8, seed=5, reserve=archm, mix='#4a5a7a', bloom=2)
@@ -152,9 +149,6 @@ def ch3():
     p.splatter(160, '#15131a', (0, 620, 1000, 800), 1, 3, 0.5)
     sp = gaussian(p.poly_mask([(1150, 615), (1450, 615), (1610, 800), (1000, 800)]), 30)
     p.lift(sp, 0.35); p.wash(sp, '#f0a050', 0.35, wobble=0, edge=0, tooth=0, pool=0)
-    random.seed(11)
-    for y in (650, 700, 750):
-        x = random.uniform(0, 300); p.lift(p.stroke_mask([(x, y), (x + random.uniform(300, 600), y + 6)], 2.5, 1), 0.35)
     # the balance, painted on reserved paper
     wood = '#9a6230'
     for x in (560, 900):
@@ -391,6 +385,20 @@ def ch1():
 
 
 # ---------------- Chapter 2: Ammonia Bay ----------------
+
+def glints(p, rows, cx, spread, amount=0.5, seed=0):
+    """Hand-painted water sparkle: short, wavy, broken lifts (no ruler lines)."""
+    rng = random.Random(seed)
+    m = np.zeros((p.H, p.W), np.float32)
+    for i, y in enumerate(rows):
+        sp = spread[0] + (spread[1] - spread[0]) * i / max(1, len(rows) - 1)
+        for _ in range(rng.randint(2, 4)):
+            x0 = cx + rng.uniform(-sp, sp); L = rng.uniform(25, 90); yy = y + rng.uniform(-4, 4)
+            pts = [(x0 + L * t, yy + 2.2 * math.sin(t * 6.3 + rng.uniform(0, 6)) + rng.uniform(-0.6, 0.6))
+                   for t in np.linspace(0, 1, 7)]
+            m = np.maximum(m, p.stroke_mask(pts, rng.uniform(2.5, 4), 0.8))
+    p.lift(__import__("scipy.ndimage", fromlist=["x"]).gaussian_filter(m, 0.9) * m.clip(0, 1) ** 0.5, amount)
+
 def ch2():
     p = Painting(W, H, seed=12)
     c1 = [(-10, 300), (90, 262), (180, 250), (300, 214), (420, 236), (470, 246), (560, 268), (680, 330), (760, 430), (760, 470), (-10, 470)]
@@ -413,9 +421,7 @@ def ch2():
     bay = p.poly_mask([(-10, 470), (1610, 465), (1610, 810), (-10, 810)])
     p.wash(bay, '#3fb0a8', 0.7, wobble=3, streak=(400, 12), var=0.6, reserve=walk)
     p.wash(p.poly_mask([(-10, 620), (1610, 610), (1610, 810), (-10, 810)]), '#1f8f9a', 0.4, wobble=4, streak=(400, 12), reserve=walk)
-    random.seed(5)
-    for y in range(495, 800, 26):
-        x = random.uniform(600, 1500); p.lift(p.stroke_mask([(x, y), (x + random.uniform(100, 300), y + 2)], 2.5, 1.5), 0.6)
+    glints(p, list(range(495, 800, 26)), 1050, (380, 450), 0.55, seed=5)
     quad(p, [(260, 810), (560, 810), (1180, 470), (1110, 470)], '#b07a46', 0.75, lw=1.6)
     for k in range(1, 16):
         t = k / 16; xl = 260 + (1110 - 260) * t; xr = 560 + (1180 - 560) * t; y = 810 + (470 - 810) * t

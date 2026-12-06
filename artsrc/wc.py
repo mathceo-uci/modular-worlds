@@ -15,6 +15,10 @@ ROBOTO = _F.rstrip('/') + '/' if _F else '/usr/local/lib/python3.13/dist-package
 MARKER = ROBOTO + 'PermanentMarker-Regular.ttf' if _F else '/home/claude/mathceo-video-engine/fonts/PermanentMarker-Regular.ttf'
 
 
+# False = the v1/v2 look: a white paper halo around every reserved shape
+TIGHT_RESERVE = True
+
+
 def hexc(h):
     h = h.lstrip('#')
     return np.array([int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)])
@@ -95,8 +99,14 @@ class Painting:
         if wobble == 0:
             m2 = m2 * (mask > 0.02)
         if reserve is not None:
-            rv = gaussian_filter(reserve.astype(np.float32), halo)
-            rv = np.clip((rv + (self.noise(30, 30, 2) - 0.5) * 0.3 - 0.12) * 6, 0, 1)
+            if TIGHT_RESERVE:
+                # v3 (Dec 2026): keep paper exactly under the reserved shape, no white halo around it;
+                # a little noise lets the wash creep a pixel or two in or out, like a real brush edge
+                rv = gaussian_filter(reserve.astype(np.float32), min(halo, 1.2))
+                rv = np.clip((rv + (self.noise(30, 30, 2) - 0.5) * 0.18 - 0.5) * 8 + 0.5, 0, 1)
+            else:
+                rv = gaussian_filter(reserve.astype(np.float32), halo)
+                rv = np.clip((rv + (self.noise(30, 30, 2) - 0.5) * 0.3 - 0.12) * 6, 0, 1)
             m2 = m2 * (1 - rv)
         inner = gaussian_filter(m2, 3.5)
         rim = np.clip(m2 - inner, 0, 1) * edge * 3.0
