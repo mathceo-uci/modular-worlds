@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="book.css?v=01f786b7fd">
+<link rel="stylesheet" href="book.css?v=78c28d5a2b">
 <link rel="stylesheet" href="rooms.css?v=a6db201cc2">
 <link rel="stylesheet" href="whatif.css?v=8fc9ac9c04">
 <style>
@@ -168,12 +168,46 @@
 .peg [role=gridcell],.tt [role=gridcell],.sm [role=gridcell]{display:flex}
 .mk-c input{padding-top:8px}
 .dc-t .bar{display:inline-block;height:12px;background:var(--sea);vertical-align:middle;max-width:8em}
+/* ---- Creature Court tab ---- */
+.ct-ch h4{margin:14px 0 6px}
+.ct-cases{display:flex;flex-wrap:wrap;gap:8px}
+.ct-case{display:flex;align-items:center;gap:4px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);text-decoration:none;min-height:44px}
+.ct-case img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.ct-case img+img{margin-left:-12px;border:2px solid var(--bg)}
+.ct-case span{margin-left:4px}
+.ct-case.cur{border:2px solid var(--sea);font-weight:700}
+.ct-done{font-size:12px;color:var(--sea)}
+.ct-casebox h3{margin-top:0}
+.ct-debate{display:grid;grid-template-columns:1fr 90px 1fr;gap:10px;align-items:center}
+@media (max-width:700px){.ct-debate{grid-template-columns:1fr}.ct-bridge{height:36px!important}}
+.ct-bub{margin:0;display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:12px}
+.ct-bub img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none}
+.ct-bub.ct-B{border-style:dashed}
+.ct-who{display:block;font-weight:700;margin-bottom:4px}
+.ct-bub q{display:block;font-size:18px;font-weight:500;quotes:"“" "”"}
+.ct-bc{display:block;margin-top:6px;color:var(--mute);font-size:14px}
+.ct-bridge{height:60px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:700 12px Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 16px);color:var(--mute);opacity:.75;filter:blur(.4px)}
+.ct-bridge.solid{background:var(--brass);color:var(--bg);opacity:1;filter:none}
+.ct-panel{margin-top:16px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.ct-step{margin:0 0 8px}
+.ct-verds,.ct-treaty{display:flex;flex-wrap:wrap;gap:8px}
+.ct-verds button[aria-pressed=true],.ct-treaty button[aria-pressed=true]{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+.ct-treaty button{text-align:left;flex:1 1 260px}
+.ct-var input{width:6em}
+.ct-rl{list-style:none;padding:0;margin:8px 0}
+.ct-r{padding:6px 10px;border-radius:10px;margin:4px 0;border:1px solid var(--line)}
+.ct-r.no{border:2px solid var(--ember)}.ct-r.ok{border:2px solid var(--sea)}
+.ct-ic{display:inline-block;width:1.4em;font-weight:900}
+.ct-st{color:var(--mute);font-size:13px}
+.ct-fb.ok{color:var(--sea);font-weight:600}.ct-fb.no{color:var(--ember);font-weight:600}
+.ct-own{display:block;margin-top:12px;font-size:14px}
+#ct-mine{width:100%;font:inherit}
 </style>
 </head>
 <body>
 
 <nav class="toc" aria-label="Game Room sections"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#board">Board games</a><a href="#juggling">Juggling</a><a href="#puzzles">Puzzles</a><a href="rooms.html">All rooms</a>
+<a class="brand" href="index.html">Modular Worlds</a><a href="#board">Board games</a><a href="#juggling">Juggling</a><a href="#puzzles">Puzzles</a><a href="#court">Creature Court</a><a href="rooms.html">All rooms</a>
 </div></nav>
 
 <header class="band hero"><div class="wrap two">
@@ -181,9 +215,9 @@
 <div class="kicker">Modular Worlds · The rooms</div>
 <h1>The Game Room</h1>
 <p class="lede">Below deck: a carved mancala board, a crew that never tires of hot potato, and Mateo juggling whatever is lying around. Win the games, land the throws, then explain why.</p>
-<div class="tabbar" role="tablist" aria-label="The Game Room"><button role="tab" id="tb-board" data-key="board" aria-controls="tab-board" aria-selected="false">Board games</button><button role="tab" id="tb-juggling" data-key="juggling" aria-controls="tab-juggling" aria-selected="false">Juggling</button><button role="tab" id="tb-puzzles" data-key="puzzles" aria-controls="tab-puzzles" aria-selected="false">Puzzles · Acertijos</button></div>
+<div class="tabbar" role="tablist" aria-label="The Game Room"><button role="tab" id="tb-board" data-key="board" aria-controls="tab-board" aria-selected="false">Board games</button><button role="tab" id="tb-juggling" data-key="juggling" aria-controls="tab-juggling" aria-selected="false">Juggling</button><button role="tab" id="tb-puzzles" data-key="puzzles" aria-controls="tab-puzzles" aria-selected="false">Puzzles · Acertijos</button><button role="tab" id="tb-court" data-key="court" aria-controls="tab-court" aria-selected="false">Creature Court · Tribunal</button></div>
 </div>
-<aside class="box thm"><h3>Three corners</h3><p style="margin:0"><b>Board games</b>: mancala against the computer, Tower Mancala on a muffin tin, and the hot potato circle. <b>Juggling</b>: read and test siteswaps, where odd throws cross and no two balls land together. <b>Puzzles</b> (English and Spanish): four kinds of Moduku, torus tic-tac-toe, queens and leapers on a doughnut, Factor Fog, Progression Four, peg solitaire, the every-remainder grid, the gota dice table, and four map-coloring games (two-color maps, strip tilings, seven countries on a doughnut, rainbow triangles).</p></aside>
+<aside class="box thm"><h3>Four corners</h3><p style="margin:0"><b>Board games</b>: mancala against the computer, Tower Mancala on a muffin tin, and the hot potato circle. <b>Juggling</b>: read and test siteswaps, where odd throws cross and no two balls land together. <b>Puzzles</b> (English and Spanish): four kinds of Moduku, torus tic-tac-toe, queens and leapers on a doughnut, Factor Fog, Progression Four, peg solitaire, the every-remainder grid, the gota dice table, and four map-coloring games (two-color maps, strip tilings, seven countries on a doughnut, rainbow triangles). <b>Creature Court</b> (English and Spanish): two island creatures disagree about a classic number theory trap; you test both claims, rule, and write the peace treaty.</p></aside>
 </div></header>
 
 <div class="tabpanel" role="tabpanel" id="tab-board" aria-labelledby="tb-board">
@@ -792,6 +826,33 @@
 </div></section>
 </div>
 
+<div class="tabpanel pz ct" role="tabpanel" id="tab-court" aria-labelledby="tb-court" data-lang="en">
+<section class="band hero panel-hero"><div class="wrap two">
+<div>
+<div class="kicker"><span lang="en">The Game Room · Creature Court</span><span lang="es">La Sala de Juegos · Tribunal de las Criaturas</span></div>
+<h2 class="ph"><span lang="en">The Creature Court</span><span lang="es">El Tribunal de las Criaturas</span></h2>
+<p class="lede"><span lang="en">Two island creatures disagree, and you are the judge. Sometimes one is right, sometimes both are, sometimes neither. Every wrong rule here is a true theorem that left home: it works in the creature's own habitat (primes, coprime pairs, signed moves) and breaks outside it. Find where each rule lives, then write the peace treaty both creatures can sign.</span><span lang="es">Dos criaturas de las islas no se ponen de acuerdo, y tú eres el juez. A veces una tiene razón, a veces ambas, a veces ninguna. Cada regla equivocada aquí es un teorema verdadero que salió de casa: funciona en el hábitat de su criatura (primos, parejas coprimas, movimientos con signo) y se rompe fuera de él. Descubre dónde vive cada regla y luego escribe el tratado de paz que ambas criaturas puedan firmar.</span></p>
+<div class="pz-lang" role="group" aria-label="Language / Idioma"><button type="button" class="lg" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" class="lg" data-lang="es" lang="es" aria-pressed="false">Español</button></div>
+</div>
+<aside class="box thm"><h3><span lang="en">How a case goes</span><span lang="es">Cómo va un caso</span></h3>
+<ol class="pz-list">
+<li><span lang="en"><b>Overheard.</b> Read both claims and their reasons.</span><span lang="es"><b>Se oyó.</b> Lee ambas afirmaciones y sus razones.</span></li>
+<li><span lang="en"><b>Hunch.</b> Stake 0 to 3 play gotas before testing.</span><span lang="es"><b>Corazonada.</b> Apuesta de 0 a 3 gotas de juego antes de probar.</span></li>
+<li><span lang="en"><b>Bench.</b> Try numbers. One counterexample sinks a claim; examples alone never prove one.</span><span lang="es"><b>Banco.</b> Prueba números. Un contraejemplo hunde una afirmación; los ejemplos solos nunca la prueban.</span></li>
+<li><span lang="en"><b>Ruling.</b> A right, B right, both right, or both wrong.</span><span lang="es"><b>Fallo.</b> A tiene razón, B tiene razón, ambos o ninguno.</span></li>
+<li><span lang="en"><b>Peace treaty.</b> Pick the repaired statement. It goes in your travel journal.</span><span lang="es"><b>Tratado de paz.</b> Elige el enunciado reparado. Va a tu diario de viaje.</span></li>
+</ol>
+<p class="small" id="ct-purse" aria-live="polite"></p></aside>
+</div></section>
+<section class="band alt" id="court"><div class="wrap">
+<h3><span lang="en">The docket: 24 cases</span><span lang="es">La lista de casos: 24</span></h3>
+<div id="ct-docket"><p class="small">The Creature Court needs JavaScript.</p></div>
+</div></section>
+<section class="band"><div class="wrap"><div id="ct-case" class="ct-casebox" hidden></div>
+<p class="small" style="margin-top:18px"><span lang="en">For classes: print the claims, give each pair one creature card, and let each side argue its creature's case for two minutes before switching. Ask "Where does this rule live?" instead of "Who is wrong?".</span><span lang="es">Para clases: imprime las afirmaciones, da a cada pareja una tarjeta de criatura y deja que cada lado defienda a su criatura dos minutos antes de cambiar. Pregunta "¿Dónde vive esta regla?" en vez de "¿Quién se equivoca?".</span></p>
+</div></section>
+</div>
+
 <section class="band alt"><div class="wrap pager"><a href="workshop.html">← The Workshop</a><a href="observatory.html">The Observatory →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · The Game Room · draft · UCI Math CEO</div></footer>
 
@@ -799,6 +860,8 @@
 <script src="rooms.js?v=dfbc8760ac"></script>
 <script src="tower-mancala.js?v=81a92069ba"></script>
 <script src="puzzles.js?v=23068c3482"></script>
+<script src="court-cases.js?v=8e61702cce"></script>
+<script src="court.js?v=df3f90e9e7"></script>
 <script>
 {
 const R=MWR,{$}=R;

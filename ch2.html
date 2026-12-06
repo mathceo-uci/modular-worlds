@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="book.css?v=01f786b7fd">
+<link rel="stylesheet" href="book.css?v=78c28d5a2b">
 <style>
 .bk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .bk .pan{display:flex;flex-direction:column;gap:6px}
@@ -75,6 +75,7 @@
 <div>
 <h2>Explore: when do two Books meet? <span class="path core">Core</span></h2>
 <p>Water's Book is 9, 13, 17, … (start 9, step 4). Ammonia's Book is 13, 19, 25, … (start 13, step 6), because 7 + 3<i class="v">h</i> grows by 6 when each hydrogen grows by 2.</p>
+<figure class="spot"><img src="art/spots/c2_ammonia.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of three ammonia molecules over a yellow, steamy bay: a blue N chip weighing 7 with three pink H chips. The hydrogens weigh 2, then 4, then 6, and the boards below read 13, 19 and 25."><figcaption><span lang="en">Three hydrogens, each 2 heavier: the ammonia Book grows by 6.</span> <span lang="es" class="es-cap">Tres hidrógenos, cada uno 2 más pesado: el Libro del amoníaco crece de 6 en 6.</span></figcaption></figure>
 <ol>
 <li>Find the first five weights in both Books. How far apart are they?</li>
 <li>Try 4<i class="v">n</i> + 1 against 4<i class="v">n</i> + 3. Can you explain what you see in one sentence?</li>
@@ -101,6 +102,7 @@
 <div>
 <p>A <b>Book</b> with start <i class="v">s</i> and step <i class="v">d</i> &gt; 0 is the arithmetic progression <i class="v">s</i>, <i class="v">s</i> + <i class="v">d</i>, <i class="v">s</i> + 2<i class="v">d</i>, …. A number <i class="v">x</i> is in it exactly when <i class="v">x</i> ≥ <i class="v">s</i> and <i class="v">d</i> | <i class="v">x</i> − <i class="v">s</i>.</p>
 <p>For positive integers <i class="v">a</i>, <i class="v">b</i>: gcd(<i class="v">a</i>, <i class="v">b</i>) is the largest integer dividing both, and lcm(<i class="v">a</i>, <i class="v">b</i>) is the smallest positive integer that both divide. For example gcd(4, 6) = 2 and lcm(4, 6) = 12.</p>
+<figure class="spot"><img src="art/spots/c2_ferries.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of a harbor calendar with days 1 to 24 over the sea. Teal flags fly on days 4, 8, 12, 16, 20 and 24; coral flags on 6, 12, 18 and 24. Days 12 and 24 carry both flags and are gold. A teal ferry with sail 4 and a coral ferry with sail 6 wait below."><figcaption><span lang="en">Ferry 4 and ferry 6 dock together every 12 days.</span> <span lang="es" class="es-cap">El ferry 4 y el ferry 6 atracan juntos cada 12 días.</span></figcaption></figure>
 <div class="box thm"><h3>Theorem 2.1 (common multiples)</h3>
 <p style="margin:0">Every common multiple of <i class="v">a</i> and <i class="v">b</i> is a multiple of lcm(<i class="v">a</i>, <i class="v">b</i>).</p></div>
 <div class="pf"><p><b>Proof.</b> Let <i class="v">L</i> = lcm(<i class="v">a</i>, <i class="v">b</i>) and let <i class="v">M</i> be a common multiple. Divide: <i class="v">M</i> = <i class="v">qL</i> + <i class="v">r</i> with 0 ≤ <i class="v">r</i> &lt; <i class="v">L</i> (Theorem 1.1). Both <i class="v">a</i> and <i class="v">b</i> divide <i class="v">M</i> and <i class="v">qL</i>, so they divide <i class="v">r</i>. If <i class="v">r</i> &gt; 0 it would be a positive common multiple smaller than <i class="v">L</i>. So <i class="v">r</i> = 0.</p></div>
@@ -113,6 +115,7 @@
 <p style="margin:0">If the Books with starts <i class="v">s</i>, <i class="v">t</i> and steps <i class="v">d</i>, <i class="v">e</i> share a weight, then gcd(<i class="v">d</i>, <i class="v">e</i>) divides <i class="v">s</i> − <i class="v">t</i>.</p></div>
 <div class="pf"><p><b>Proof.</b> If <i class="v">s</i> + <i class="v">id</i> = <i class="v">t</i> + <i class="v">je</i>, then <i class="v">s</i> − <i class="v">t</i> = <i class="v">je</i> − <i class="v">id</i>. Let <i class="v">g</i> = gcd(<i class="v">d</i>, <i class="v">e</i>). It divides <i class="v">d</i> and <i class="v">e</i>, so it divides <i class="v">je</i> − <i class="v">id</i>.</p></div>
 <p><b>Using it backwards (the contrapositive):</b> if gcd(<i class="v">d</i>, <i class="v">e</i>) does not divide <i class="v">s</i> − <i class="v">t</i>, the Books never meet. For 4<i class="v">n</i> + 1 and 4<i class="v">n</i> + 3: gcd(4, 4) = 4 does not divide 2. Vault card V2 is <b>broken</b>.</p>
+<figure class="spot"><img src="art/spots/c2_never.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of two rows of stepping stones in a teal bay. Teal stones are numbered 1, 5, 9, 13, 17, 21, 25 and coral stones 2, 8, 14, 20, 26. No number is in both rows. A board reads gcd(4, 6) = 2."><figcaption><span lang="en">Odd stones and even stones never meet: 2 does not divide 1 − 2.</span> <span lang="es" class="es-cap">Las piedras impares y las pares nunca coinciden: 2 no divide a 1 − 2.</span></figcaption></figure>
 <div class="box thm"><h3>Water meets ammonia</h3>
 <p style="margin:0">gcd(4, 6) = 2 divides 13 − 9 = 4, and 13 is in both Books. By Theorem 2.2 the shared weights are 13, 25, 37, 49, …: every 12, the weights that leave remainder 1 when divided by 12.</p></div>
 <p>The Keepers' question has an answer: their Books meet again every 12 pages of weight, forever. The converse of Theorem 2.3 (if the gcd divides the difference, the Books do meet) waits in the Vault for Chapter 3.</p>
@@ -151,6 +154,7 @@
 <div>
 <h2>Culture: cycles that meet, and what ammonia costs <span class="path core">Core</span></h2>
 <p><b>Calendars are Books.</b> A week repeats every 7 days and a month pattern repeats on its own cycle; asking when a date falls on the same weekday again is a collision question. The Maya Tzolk'in pairs 13 day numbers with 20 day names. Because 13 and 20 share no factor, every number meets every name, and the cycle closes after 13 × 20 = 260 days. In Chapter 7 you will meet its partner, the 365-day Haab', and a much harder collision.</p>
+<figure class="spot"><img src="art/spots/c2_runoff.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of rain over green farm fields. A river runs down from the fields into a teal bay, and green algae blooms where the river meets the sea."><figcaption><span lang="en">Rain carries extra fertilizer downstream, where it feeds algae.</span> <span lang="es" class="es-cap">La lluvia arrastra el fertilizante sobrante río abajo, donde alimenta a las algas.</span></figcaption></figure>
 <p><b>Ammonia feeds the world.</b> Since Fritz Haber and Carl Bosch learned to make ammonia from the air in the early 1900s, it has become the base of most nitrogen fertilizer, and by common estimates close to half of the world's people are fed by crops grown with it.</p>
 <p><b>And it travels.</b> Rain washes extra fertilizer into storm drains and rivers, such as the Santa Ana River, where it feeds algae that use up the water's oxygen.</p>
 </div>
@@ -216,6 +220,9 @@
 <p>Spiral snails of Ammonia Bay. Each new chamber of the shell weighs as much as the next ammonia molecule: 13, then 19, 25, 31, … (each one 6 more). The Keepers use empty shells as paperweights.</p>
 <ol><li>What does a shell with <i class="v">n</i> chambers weigh?<details><summary>Answer</summary>13 + 19 + … + (6<i class="v">n</i> + 7) = 3<i class="v">n</i>² + 10<i class="v">n</i>. Check: 3 chambers weigh 13 + 19 + 25 = 57 = 27 + 30.</details></li><li>The Keeper of Water only keeps shells whose weight is in the Book of Water. Which shells does he keep?<details><summary>Answer</summary>Those with an odd number of chambers. If <i class="v">n</i> = 2<i class="v">j</i> + 1, the weight is 12<i class="v">j</i>² + 32<i class="v">j</i> + 13, which is 1 more than a multiple of 4. If <i class="v">n</i> is even, 3<i class="v">n</i>² + 10<i class="v">n</i> is a multiple of 4.</details></li></ol>
 <details class="es" lang="es"><summary>En español: Guía de campo</summary><h4>Guía de campo: Amonitas <span class="small">(caracoles de amoníaco)</span></h4><p>Caracoles en espiral de Bahía Amoníaco. Cada cámara nueva de la concha pesa lo mismo que la siguiente molécula de amoníaco: 13, luego 19, 25, 31, … (cada una 6 más). Los Guardianes usan las conchas vacías como pisapapeles.</p><ol><li>¿Cuánto pesa una concha con <i class="v">n</i> cámaras?<details><summary>Respuesta</summary>13 + 19 + … + (6<i class="v">n</i> + 7) = 3<i class="v">n</i>² + 10<i class="v">n</i>. Comprueba: 3 cámaras pesan 13 + 19 + 25 = 57 = 27 + 30.</details></li><li>El Guardián del Agua solo guarda conchas cuyo peso está en el Libro del Agua. ¿Cuáles guarda?<details><summary>Respuesta</summary>Las que tienen un número impar de cámaras. Si <i class="v">n</i> = 2<i class="v">j</i> + 1, el peso es 12<i class="v">j</i>² + 32<i class="v">j</i> + 13, que es 1 más que un múltiplo de 4. Si <i class="v">n</i> es par, 3<i class="v">n</i>² + 10<i class="v">n</i> es múltiplo de 4.</details></li></ol></details>
+
+
+<!-- court:overheard --><div class="overheard"><p><b>Overheard on the island.</b> Espira: “4 | c and 6 | c, so 24 | c.” Concha: “Only lcm(4, 6) = 12 has to divide c.” Who is right? <a href="games.html#court-lcm">Settle it in the Creature Court →</a></p><p lang="es"><b>Se oyó en la isla.</b> Espira: «4 | c y 6 | c, así que 24 | c». Concha: «Solo mcm(4, 6) = 12 tiene que dividir a c». ¿Quién tiene razón? <a href="games.html#court-lcm">Resuélvelo en el Tribunal de las Criaturas →</a></p></div><!-- /court:overheard -->
 </aside>
 </div></section>
 <!-- /story:log -->
