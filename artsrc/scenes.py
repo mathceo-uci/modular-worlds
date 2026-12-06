@@ -1,10 +1,10 @@
-import sys, math, random
+import os, sys, math, random
 import numpy as np
-sys.path.insert(0, '/home/claude/modular-worlds/art')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from wc import Painting, jag, ROBOTO, MARKER
 
 W, H = 1600, 800
-OUT = '/home/claude/modular-worlds/book/art/'
+OUT = os.environ.get('MW_OUT', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'art')) + '/'
 
 
 def palm(p, x, y, h, lean=0.0, seed=0, colors=('#1d6fa5', '#2f8f6f', '#0c5f73')):
@@ -491,7 +491,7 @@ def ch4():
 
 
 # ---------------- The archipelago map ----------------
-NAMES = ['The Entrance Exam', 'Mojadito', 'Ammonia Bay', "Euclid's Forge", 'Diophantine Delta', 'Prime Peaks', 'Clockwork Isles', 'The Calendar Isles', "Fermat's Lighthouse", 'Secret Tides', 'Return to Earth']
+NAMES = ['The Entrance Exam', 'Mojadito', 'Ammonia Bay', "Euclid's Forge", 'Diophantine Delta', 'Prime Peaks', 'Clockwork Harbor', 'The Calendar Isles', "Fermat's Lighthouse", 'Secret Tides', 'Return to Earth']
 
 
 def blob(cx, cy, r, seed, n=40, sq=0.75):
@@ -527,7 +527,7 @@ def archipelago(unlocked=5):
             m = p.ellipse_mask(x, y, 5, 5)
             if i < unlocked - 1: p.wash(m, '#fff6e0', 0.0); p.lift(m, 0.95)
             else: p.lift(m, 0.5)
-    cols = ['#e7b97a', '#5aa86a', '#d4b06a', '#5b4a74', '#8aa848']
+    cols = ['#e7b97a', '#5aa86a', '#d4b06a', '#5b4a74', '#8aa848', '#a8b4d8', '#4fb3a8', '#e8c98a', '#7f93b8']
     for i, b in enumerate(isl):
         m = p.poly_mask(b); x, y = pts[i]
         if i < unlocked:
@@ -559,6 +559,34 @@ def archipelago(unlocked=5):
     x, y = pts[4]
     for k in range(3):
         p.wash(p.stroke_mask([(x - 90, y - 30 + k * 28), (x - 20, y - 20 + k * 30), (x + 40, y - 34 + k * 30), (x + 95, y - 22 + k * 28)], 7, 5), '#6fa8d8', 0.85, wobble=1)
+    # landmarks for Chapters 5-8 (only drawn once those islands are unlocked)
+    if unlocked > 5:   # Prime Peaks: three small peaks, a pennant on the tallest
+        x, y = pts[5]
+        for dx, h, c in ((-38, 52, '#6a76a8'), (0, 74, '#5a5f98'), (38, 48, '#7a86b4')):
+            quad(p, [(x + dx - 30, y + 26), (x + dx + 30, y + 26), (x + dx, y + 26 - h)], c, 0.85, lw=1.2)
+        p.ink([(x, y - 48), (x, y - 70)], 1.6, '#3a2a2a', 0.9, 0.3)
+        quad(p, [(x, y - 70), (x + 22, y - 64), (x, y - 58)], '#e8452a', 0.95, lw=0.8)
+    if unlocked > 6:   # Clockwork Harbor: a clock tower with a round face
+        x, y = pts[6]
+        quad(p, [(x - 16, y + 30), (x + 16, y + 30), (x + 14, y - 30), (x - 14, y - 30)], '#c8a87a', 0.85, lw=1.2)
+        quad(p, [(x - 18, y - 30), (x + 18, y - 30), (x, y - 58)], '#3a4fb0', 0.9, lw=1.0)
+        p.lift(p.ellipse_mask(x, y - 10, 13, 13), 1.0)
+        p.ink([(x + 13 * math.cos(t), y - 10 + 13 * math.sin(t)) for t in np.linspace(0, 6.3, 24)], 1.2, '#2a2a3a', 0.8)
+        p.ink([(x, y - 10), (x, y - 20)], 1.6, '#2a2a3a', 0.9, 0.2); p.ink([(x, y - 10), (x + 7, y - 6)], 1.6, '#c8401a', 0.9, 0.2)
+    if unlocked > 7:   # Calendar Isles: two dials side by side (260 and 365)
+        x, y = pts[7]
+        for dx in (-22, 22):
+            p.lift(p.ellipse_mask(x + dx, y - 8, 19, 19), 1.0)
+            p.wash(p.ellipse_mask(x + dx, y - 8, 19, 19), '#f6ecd0', 0.6, wobble=1, edge=0.9)
+            p.ink([(x + dx + 19 * math.cos(t), y - 8 + 19 * math.sin(t)) for t in np.linspace(0, 6.3, 28)], 1.4, '#3a2a1a', 0.85)
+            p.ink([(x + dx, y - 8), (x + dx + (8 if dx < 0 else -6), y - 20)], 1.5, '#c8401a', 0.9, 0.2)
+    if unlocked > 8:   # Fermat's Lighthouse: a little red-and-white tower
+        x, y = pts[8]
+        for k in range(4):
+            quad(p, [(x - 13 + k, y + 30 - k * 16), (x + 13 - k, y + 30 - k * 16), (x + 12 - k, y + 14 - k * 16), (x - 12 + k, y + 14 - k * 16)],
+                 '#e8452a' if k % 2 == 0 else '#f6f1e7', 0.85 if k % 2 == 0 else 0.25, lw=1.0)
+        quad(p, [(x - 11, y - 34), (x + 11, y - 34), (x, y - 50)], '#2a2a3a', 0.85, lw=1.0)
+        p.light(gaussian(p.ellipse_mask(x, y - 38, 9, 9), 3), '#ffd25a', 0.9)
     # fog over the locked lands
     for i in range(unlocked, 11):
         x, y = pts[i]
@@ -673,7 +701,7 @@ def ch5():
     return p.save(OUT + 'ch5.jpg')
 
 
-# ---------------- Chapter 6: Clockwork Isles ----------------
+# ---------------- Chapter 6: Clockwork Harbor ----------------
 def gear(cx, cy, r, teeth, depth=0.18, rot=0.0):
     """Gear outline polygon with square-ish teeth."""
     pts = []
@@ -771,7 +799,7 @@ def ch6():
         p.lift(p.stroke_mask([(x, 700), (x, 740)], 16), 1.0); p.wash(p.stroke_mask([(x, 700), (x, 740)], 14), '#5a3a24', 0.9, wobble=1)
     p.lift(signm, 1.0)
     quad(p, [(94, 564), (556, 564), (556, 706), (94, 706)], '#f4ead2', 0.5)
-    p.text((325, 610), 'CLOCKWORK ISLES', 44, MARKER, '#1d2433', 0.92)
+    p.text((325, 610), 'CLOCKWORK HARBOR', 37, MARKER, '#1d2433', 0.92)
     p.text((325, 668), 'every number comes back around', 22, ROBOTO + 'Roboto-Italic.ttf', '#5a3a24', 0.9)
     p.border(16)
     return p.save(OUT + 'ch6.jpg')

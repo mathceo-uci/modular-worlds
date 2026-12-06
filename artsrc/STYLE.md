@@ -54,3 +54,16 @@ Techniques seen up close, to add to the toolkit over time:
 - One prop tells the story (a sign with "2+1", a "?", a pocket watch, a worksheet with √3).
 - Background: a soft vertical wet-in-wet bleed behind the figure.
 - People in landscapes are tiny silhouettes (a boatman with a pole).
+
+## Version 3: hand-painted, never geometric (Dec 2026)
+All book art (9 openers, the map, 9 field-guide creatures) was repainted so that nothing reads as ruler-straight or compass-round.
+- `organic.py`: `bend` (every outline wobbles slowly and unevenly), `wet_sky` (wet-in-wet blotches and blooms, no stripes),
+  `wet_band` (fields, ground and sea with a wandering top edge and a faint back-run line), `hblock`/`hcone`/`hdome`
+  (patchwork shapes cut by hand), `brush` (tapered painted strokes for poles and masts), `negative`, `banner`
+  (torn lifted paper for lettering), `dry_lift` (sparkle on water), `Recorder` (silhouette of a busy group, to reserve it).
+- `scenes3.py`: hand-built v3 scenes for ch1 (Mojadito), ch5 (Prime Peaks) and creature5 (Stone goats).
+- `v3adapt.py`: runs the v1 scenes in scenes.py and creatures.py unchanged, with the primitives swapped for hand-painted ones,
+  so their math stays exactly as it was.
+- Lessons: reserve a busy group (a town) from the sky and hill washes; lift paint under a hull or sail before painting it;
+  keep back-run lines faint (strong ones look like a topographic map); mountain flanks need smooth ridgelines (a sawtooth reads digital).
+- Fonts and output: set `MW_FONTS` (folder with Roboto-*.ttf and PermanentMarker-Regular.ttf) and `MW_OUT`.
