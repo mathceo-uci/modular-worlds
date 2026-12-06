@@ -242,3 +242,8 @@ details.sched li{margin:4px 0}
 .spot figcaption{margin-top:.45em;font-size:15px;line-height:1.45;color:var(--mute);text-align:center;text-wrap:balance}
 .spot figcaption .es-cap{display:block;font-style:italic;font-size:14px}
 .box .spot{max-width:520px}
+
+/* "Overheard on the island": a Creature Court teaser in each field guide (tools/place_overheard.py) */
+.fguide .overheard{margin-top:14px;padding:10px 12px;border:2px dashed var(--brass);border-radius:12px;font-size:15px}
+.fguide .overheard p{margin:4px 0}
+.fguide .overheard p[lang=es]{font-style:italic}
