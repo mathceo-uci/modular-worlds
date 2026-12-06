@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>La Sala de Juegos</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=78c28d5a2b" rel="stylesheet">
+<link href="../rooms.css?v=a6db201cc2" rel="stylesheet">
+<link href="../whatif.css?v=8fc9ac9c04" rel="stylesheet">
+<style>
+.board{display:grid;grid-template-columns:minmax(52px,1fr) repeat(6,minmax(0,1fr)) minmax(52px,1fr);grid-template-rows:auto auto;gap:6px;background:#7a4f2a;padding:12px;border-radius:40px}
+.board .store{grid-row:1/3;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#5c3a1e;border-radius:30px;color:#f6f1e7;font-weight:700;font-size:22px;min-height:150px}
+.board .store small{font-size:12px;font-weight:400;opacity:.85}
+.board>div{display:flex;align-items:center;justify-content:center;min-width:0}
+.pit{width:100%;max-width:90px;aspect-ratio:1;border-radius:50%!important;background:#5c3a1e!important;border:none;color:#f6f1e7;font:700 20px Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding:0;cursor:pointer}
+.pit[disabled]{cursor:default;opacity:1!important;color:#f6f1e7!important}
+.pit small{font-size:clamp(8px,1.6vw,11px);font-weight:400;line-height:1.1;color:#e0b154}
+.pit.extra{box-shadow:0 0 0 3px #e0b154 inset}
+.pit.last{box-shadow:0 0 0 3px #9cd3c6 inset}
+.circle{display:flex;flex-wrap:wrap;gap:6px}
+
+.tmb{width:auto!important;border-collapse:separate;border-spacing:6px;margin:0 auto;background:#7a4f2a;border-radius:24px;padding:8px}
+.tmb th{color:#f6f1e7;font:500 12px Roboto,sans-serif;padding:0 4px}
+.tmc{width:clamp(56px,11vw,84px);height:clamp(56px,11vw,84px);border-radius:50%!important;background:#5c3a1e!important;color:#f6f1e7!important;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;border:3px solid #e0b154!important;line-height:1.1}
+.tmc.p2{border:3px dashed #9cd3c6!important}
+.tmc b{font:700 20px Roboto,sans-serif}
+.tmc small{font-size:clamp(9px,1.6vw,11px);color:#e0b154;white-space:nowrap}
+.tmc.last{box-shadow:0 0 0 4px #f6f1e7}
+.tmc[aria-disabled=true]{cursor:default}
+.tabbar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.tabbar button{min-height:44px;font-weight:700}
+.tabbar button[aria-selected=true]{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+.panel-hero h2.ph{font-size:clamp(26px,3.4vw,36px);margin-top:0}
+.tabpanel[hidden]{display:none}
+.tabpanel .panel-hero{background:var(--bg);border-top:1px solid var(--line)}
+/* ---- Puzzles tab ---- */
+.pz-broke{margin:1rem auto;max-width:60rem;padding:.75rem 1rem;border:2px solid #b3261e;border-radius:.6rem;background:#fff4f2;color:#410e0b;font-weight:600}
+/* more moduku, queens, leapers */
+.mm .mk-c.thin{border:1px solid var(--mute)}
+.mm .mk-k{font-size:13px;font-weight:700;color:var(--brass)}
+.mm .mk-c.diag{background:var(--sea-soft)}
+.mm .mk-c.diag::before{content:"";position:absolute;inset:3px;border:2px dotted var(--sea);border-radius:4px;pointer-events:none}
+.mk-c input.given{color:var(--sea);font-weight:900}
+.mk-c .dot{position:absolute;z-index:2;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);pointer-events:none}
+.mk-c .dot.B{background:var(--ink)}.mk-c .dot.W{background:var(--bg)}
+.mk-c .dot.r{right:-9px;top:calc(50% - 7px)}.mk-c .dot.d{bottom:-9px;left:calc(50% - 7px)}
+.qn{display:grid;gap:0;width:min(100%,calc(var(--n)*58px));border:3px solid var(--ink)}
+.qn [role=gridcell]{display:flex}
+.qn-row{display:grid;grid-template-columns:repeat(var(--n),1fr)}
+.qn-c{width:100%;aspect-ratio:1;border-radius:0;border:0;padding:0;min-height:0;font-size:30px;line-height:1;background:var(--bg);color:var(--ink)}
+.qn-c.dk{background:var(--panel)}
+.qn-c.hit{color:var(--ember);font-size:34px;background-image:repeating-linear-gradient(45deg,transparent 0 6px,var(--ember-soft) 6px 9px)}
+.qn-c.bad{box-shadow:inset 0 0 0 4px var(--ember)}
+.lp{display:grid;grid-template-columns:repeat(var(--n),1fr);width:min(100%,calc(var(--n)*34px));border:2px solid var(--ink);margin:8px 0}
+.lp span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font:500 12px "Roboto Mono",monospace;color:var(--mute);background:var(--bg)}
+.lp span.dk{background:var(--panel)}
+.lp span.on{color:var(--ink);font-weight:700;box-shadow:inset 0 0 0 2px var(--sea)}
+.lp span.home{background:var(--brass-soft);color:var(--brass);font-size:16px}
+
+.pz:not([data-lang=es]) [lang=es]:not(.lg),.pz[data-lang=es] [lang=en]:not(.lg){display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.pz-lang{display:flex;gap:6px;margin-top:12px}
+.pz-lang button[aria-pressed=true]{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+.pz-tag{display:inline-block;font:700 12px Roboto,sans-serif;letter-spacing:.04em;padding:2px 8px;border-radius:99px;border:1px solid var(--brass);color:var(--brass);vertical-align:middle}
+.pz-list{margin:0;padding-left:1.1em}.pz-list li{margin:.2em 0}
+.pz-ctl{margin:10px 0;gap:10px;align-items:flex-end}
+.pz-tbl{border-collapse:collapse;margin:8px 0;font-size:15px}
+.pz-tbl caption{text-align:left;font-weight:700;padding-bottom:4px}
+.pz-tbl th,.pz-tbl td{border:1px solid var(--line);padding:4px 8px;text-align:center}
+.pz-big{font:700 20px "Roboto Flex",Roboto,sans-serif;margin:8px 0}
+/* Lamp Moduku */
+.pz-mod-wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.mk{display:grid;grid-template-rows:repeat(var(--n),auto);border:3px solid var(--ink);width:min(100%,calc(var(--n)*64px))}
+.mk-row{display:grid;grid-template-columns:repeat(var(--n),1fr)}
+.mk-c{position:relative;aspect-ratio:1;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center}
+.mk-c.shade{background:var(--panel)}
+.mk-c.bt{border-top:3px solid var(--ink)}.mk-c.bb{border-bottom:3px solid var(--ink)}.mk-c.bl{border-left:3px solid var(--ink)}.mk-c.br{border-right:3px solid var(--ink)}
+.mk-c input{width:100%;height:100%;border:0;background:transparent;text-align:center;font:700 clamp(18px,4vw,26px) Roboto,sans-serif;color:var(--ink);padding:0;min-height:0}
+.mk-c input.bad{text-decoration:underline wavy var(--ember);background:var(--ember-soft)}
+.mk-k{position:absolute;top:2px;left:3px;font:500 11px/1.1 "Roboto Mono",monospace;color:var(--mute);pointer-events:none}
+.mk-pw{position:absolute;bottom:2px;right:4px;font:500 11px Roboto,sans-serif;color:var(--sea);pointer-events:none}
+/* torus tic-tac-toe */
+.pz-tt-wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.tt{display:grid;gap:6px;width:min(100%,270px)}
+.tt-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tt-c{width:100%;aspect-ratio:1;font:700 40px Roboto,sans-serif;min-height:0;padding:0}
+.tt-c.win,.tt-wall .win{outline:4px solid var(--brass);outline-offset:-4px;background:var(--brass-soft)}
+.tt-wall{display:grid;grid-template-columns:repeat(9,22px);grid-auto-rows:22px;gap:1px;font:700 13px "Roboto Mono",monospace;color:var(--mute)}
+.tt-wall span{display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.tt-wall span.mid{color:var(--ink);border-color:var(--sea)}
+/* factor fog */
+.fg-lamps{display:flex;gap:8px;margin:6px 0}
+.fg-lamps .glass{fill:var(--bg);stroke:var(--ink);stroke-width:2}.fg-lamps .frame{fill:var(--ink)}
+.fg-lamps .lit .glass{fill:var(--brass-soft)}.fg-lamps .flame{fill:var(--brass)}
+.fg-lamps .out{opacity:.45}
+.fg-h{margin:14px 0 4px;font-size:18px}
+.fg-board{display:flex;flex-wrap:wrap;gap:5px}
+.fg-n{width:46px;height:40px;padding:0;min-height:0;font:700 15px Roboto,sans-serif}
+.fg-n.gone{color:var(--mute);background:var(--panel);text-decoration:line-through;font-weight:400;opacity:.6}
+.fg-n.sec{background:var(--brass);color:var(--bg);border-color:var(--brass);opacity:1;text-decoration:none}
+/* progression four */
+.pg-line{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pg-n{width:52px;height:52px;padding:0;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;min-height:0}
+.pg-n small{font-size:12px;font-weight:700}
+.pg-n.p1{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+.pg-n.p2{background:var(--bg);border:3px double var(--ember);color:var(--ember)}
+.pg-n.win{outline:4px solid var(--brass);outline-offset:2px}
+.seg button[hidden],.pg-line[hidden],.pg-ring[hidden]{display:none}
+.pg-ring{position:relative;aspect-ratio:1;margin:10px auto}
+.pg-ring .pg-n{position:absolute;transform:translate(-50%,-50%);height:auto;aspect-ratio:1;font-size:clamp(11px,2.2vw,15px)}
+.pg-ring svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pg-ring .mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:var(--mute);font-size:14px;max-width:50%}
+/* peg solitaire */
+.pz-peg-wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.peg{display:grid;gap:4px;width:min(100%,380px)}
+.pe-row{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.pe-h{width:100%;aspect-ratio:1;border-radius:50%;padding:0;min-height:0;background:var(--panel);border:2px solid var(--line);position:relative}
+.pe-h.peg::after{content:"";position:absolute;inset:18%;border-radius:50%;background:var(--sea)}
+.pe-h.sel{outline:4px solid var(--brass);outline-offset:1px}
+.pe-h.dst{border:3px dashed var(--brass)}
+.pe-h small{position:absolute;z-index:1;left:0;right:0;bottom:-2px;font:700 10px "Roboto Mono",monospace;color:var(--ink);text-shadow:0 0 3px var(--bg)}
+.pe-count{text-align:left;min-width:16em}
+/* every-remainder grid */
+.sm{display:grid;gap:4px;width:min(100%,calc(var(--n)*62px))}
+.sm-row{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px}
+.sm input{width:100%;aspect-ratio:1;text-align:center;font:700 22px Roboto,sans-serif;border:2px solid var(--line);border-radius:8px;padding:0;min-height:0;background:var(--bg);color:var(--ink)}
+.sm-sum{display:flex;align-items:center;justify-content:center;font:500 15px "Roboto Mono",monospace;color:var(--mute)}
+.sm-sum.dup{color:var(--ember);font-weight:700}
+/* dice */
+.pz-dice{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+/* map coloring: two-color map, strip tiler, hex doughnut, rainbow triangles */
+.pc-wrap{max-width:720px}
+.pc-cv{width:100%;aspect-ratio:3/2;display:block;border:3px solid var(--ink);touch-action:none;cursor:crosshair}
+.st{display:grid;gap:0;width:min(100%,464px);border:3px solid var(--ink)}
+.st [role=gridcell]{display:flex}
+.st-row{display:grid;grid-template-columns:repeat(var(--n),1fr)}
+.st-c{width:100%;aspect-ratio:1;border-radius:0;border:1px solid var(--line);padding:0;min-height:0;font:700 18px "Roboto Mono",monospace;background:var(--bg);color:var(--ink)}
+.st-c.dk{background:var(--panel)}
+.st-c.g1{background-image:repeating-linear-gradient(45deg,transparent 0 7px,var(--brass-soft) 7px 11px)}
+.st-c.g2{background-image:radial-gradient(var(--sea-soft) 2.5px,transparent 3px);background-size:9px 9px}
+.st-c.cov{background-color:var(--sea-soft)}
+.st-c.hole{background:var(--ink);color:var(--bg);font-size:20px}
+.st-c.sel{outline:4px solid var(--brass);outline-offset:-6px}
+.pz-brush{display:flex;flex-wrap:wrap;gap:6px}
+.pz-brush button{min-width:46px;font-size:20px;font-weight:700}
+.pz-brush button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.hx{width:100%;max-width:720px;display:block;margin:8px 0}
+.hx .hx-h{cursor:pointer}
+.hx .hx-n{font:700 13px "Roboto Mono",monospace}
+.hx .hx-s{font:700 20px Roboto,sans-serif}
+.rb{width:100%;max-width:560px;display:block;margin:8px 0}
+.rb .rb-t{fill:none;stroke:var(--mute);stroke-width:1.5}
+.rb .rb-t.rain{fill:var(--brass-soft);stroke:var(--brass);stroke-width:3}
+.rb .rb-star{font:700 20px Roboto,sans-serif;fill:var(--brass)}
+.rb .rb-v circle{stroke:var(--ink);stroke-width:2}
+.rb .rb-v circle.edge{stroke-dasharray:4 3}
+.rb .rb-v[role=button]{cursor:pointer}
+.rb .rb-v:focus{outline:none}.rb .rb-v:focus circle{stroke-width:5;stroke:var(--sea)}
+.rb .rb-v.last circle{stroke-width:4}
+.rb .rb-s{font:700 17px Roboto,sans-serif;pointer-events:none}
+.dc-dice{display:flex;gap:10px}
+.dc-dice .die{fill:var(--bg);stroke:var(--ink);stroke-width:3}.dc-dice .pip{fill:var(--ink)}
+.dc-t td:nth-child(3){text-align:left;min-width:8em}
+#dc-tally,#dc-fair,#lm-table{max-width:100%;overflow-x:auto}
+.peg [role=gridcell],.tt [role=gridcell],.sm [role=gridcell]{display:flex}
+.mk-c input{padding-top:8px}
+.dc-t .bar{display:inline-block;height:12px;background:var(--sea);vertical-align:middle;max-width:8em}
+/* ---- Creature Court tab ---- */
+.ct-ch h4{margin:14px 0 6px}
+.ct-cases{display:flex;flex-wrap:wrap;gap:8px}
+.ct-case{display:flex;align-items:center;gap:4px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);text-decoration:none;min-height:44px}
+.ct-case img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.ct-case img+img{margin-left:-12px;border:2px solid var(--bg)}
+.ct-case span{margin-left:4px}
+.ct-case.cur{border:2px solid var(--sea);font-weight:700}
+.ct-done{font-size:12px;color:var(--sea)}
+.ct-casebox h3{margin-top:0}
+.ct-debate{display:grid;grid-template-columns:1fr 90px 1fr;gap:10px;align-items:center}
+@media (max-width:700px){.ct-debate{grid-template-columns:1fr}.ct-bridge{height:36px!important}}
+.ct-bub{margin:0;display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:12px}
+.ct-bub img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none}
+.ct-bub.ct-B{border-style:dashed}
+.ct-who{display:block;font-weight:700;margin-bottom:4px}
+.ct-bub q{display:block;font-size:18px;font-weight:500;quotes:"“" "”"}
+.ct-bc{display:block;margin-top:6px;color:var(--mute);font-size:14px}
+.ct-bridge{height:60px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:700 12px Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 16px);color:var(--mute);opacity:.75;filter:blur(.4px)}
+.ct-bridge.solid{background:var(--brass);color:var(--bg);opacity:1;filter:none}
+.ct-panel{margin-top:16px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.ct-step{margin:0 0 8px}
+.ct-verds,.ct-treaty{display:flex;flex-wrap:wrap;gap:8px}
+.ct-verds button[aria-pressed=true],.ct-treaty button[aria-pressed=true]{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+.ct-treaty button{text-align:left;flex:1 1 260px}
+.ct-var input{width:6em}
+.ct-rl{list-style:none;padding:0;margin:8px 0}
+.ct-r{padding:6px 10px;border-radius:10px;margin:4px 0;border:1px solid var(--line)}
+.ct-r.no{border:2px solid var(--ember)}.ct-r.ok{border:2px solid var(--sea)}
+.ct-ic{display:inline-block;width:1.4em;font-weight:900}
+.ct-st{color:var(--mute);font-size:13px}
+.ct-fb.ok{color:var(--sea);font-weight:600}.ct-fb.no{color:var(--ember);font-weight:600}
+.ct-own{display:block;margin-top:12px;font-size:14px}
+#ct-mine{width:100%;font:inherit}
+</style>
+</head>
+<body>
+<nav aria-label="Secciones de la Sala de Juegos" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#board">Juegos de mesa</a><a href="#juggling">Malabares</a><a href="#puzzles">Acertijos</a><a href="#court">Tribunal de las Criaturas</a><a href="rooms.html">Todas las salas</a>
+</div></nav>
+<header class="band hero"><div class="wrap two">
+<div>
+<div class="kicker">Las salas</div>
+<h1>La Sala de Juegos</h1>
+<p class="lede">Bajo cubierta: un tablero de mancala tallado, una tripulación que nunca se cansa de la papa caliente y Mateo haciendo malabares con lo que encuentre por ahí. Gana los juegos, atina los lanzamientos y luego explica por qué.</p>
+<div aria-label="La Sala de Juegos" class="tabbar" role="tablist"><button aria-controls="tab-board" aria-selected="false" data-key="board" id="tb-board" role="tab">Juegos de mesa</button><button aria-controls="tab-juggling" aria-selected="false" data-key="juggling" id="tb-juggling" role="tab">Malabares</button><button aria-controls="tab-puzzles" aria-selected="false" data-key="puzzles" id="tb-puzzles" role="tab">Acertijos</button><button aria-controls="tab-court" aria-selected="false" data-key="court" id="tb-court" role="tab">Tribunal de las Criaturas</button></div>
+</div>
+<aside class="box thm"><h3>Cuatro rincones</h3><p style="margin:0"><b>Juegos de mesa</b>: mancala contra la computadora, Mancala de la Torre en un molde de panquecitos y el círculo de la papa caliente. <b>Malabares</b>: lee y prueba siteswaps, donde los lanzamientos impares cruzan y nunca caen dos pelotas a la vez. <b>Acertijos</b> (en inglés y en español): cuatro tipos de Moduku, gato en un toro, reinas y saltadores en una dona, Niebla de Factores, Progresión Cuatro, solitario de clavijas, la cuadrícula de todos los residuos, la mesa de dados de gotas y cuatro juegos de colorear mapas (mapas de dos colores, embaldosados en tiras, siete países en una dona, triángulos arcoíris). <b>Tribunal de las Criaturas</b> (en inglés y en español): dos criaturas de la isla discuten sobre una trampa clásica de la teoría de números; tú pruebas ambas afirmaciones, dictas sentencia y escribes el tratado de paz.</p></aside>
+</div></header>
+<div aria-labelledby="tb-board" class="tabpanel" id="tab-board" role="tabpanel">
+<section class="band hero panel-hero"><div class="wrap two">
+<div>
+<div class="kicker">La Sala de Juegos · Juegos de mesa</div>
+<h2 class="ph">Juegos de mesa</h2>
+<p class="lede">Algunos de los juegos más antiguos del mundo se juegan alrededor de un círculo, y los círculos quieren decir sobrantes. Bajo cubierta hay un tablero de mancala tallado y una tripulación que nunca se cansa de la papa caliente. Gánalos y luego explica por qué ganaste.</p>
+</div>
+<aside class="box thm"><h3>Juegos de muchos lugares</h3>
+<p style="margin:0">Los juegos de mancala (el oware en Ghana, el bao en África oriental y muchos más por África, Medio Oriente y el sur de Asia) están entre los juegos de mesa más antiguos que se siguen jugando. La versión de aquí es Kalah, una variante moderna sencilla y fácil de aprender.</p></aside>
+</div></section>
+<section class="band" id="mancala"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2>Mancala</h2>
+<p class="note">Elige uno de tus hoyos (fila de abajo). Sus semillas se siembran una por una en sentido contrario a las manecillas del reloj, también en tu almacén, pero nunca en el almacén de la computadora. Si la última semilla cae en tu almacén: vuelves a tirar. Si la última semilla cae en un hoyo vacío de tu lado: te la quedas junto con las semillas del hoyo de enfrente. Gana quien tenga más semillas en su almacén cuando a un lado se le acaben.</p>
+</div>
+<aside class="box tool"><h3>El truco del sobrante</h3>
+<p style="margin:0">Dando la vuelta hay 13 hoyos (12 hoyos y tu almacén). Desde un hoyo que está a <i class="v">d</i> pasos de tu almacén, un montón de <i class="v">s</i> semillas termina en tu almacén exactamente cuando <i class="v">s</i> ≡ <i class="v">d</i> (mod 13). Activa las marcas de Lucía para ver dónde terminará cada montón: “¡almacén!” quiere decir un turno extra.</p></aside>
+</div>
+<div aria-label="Tablero de mancala" class="board" id="board"></div>
+<div class="row" style="margin-top:12px">
+<div class="field"><label class="lbl" for="seeds">Semillas por hoyo</label><select id="seeds"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div>
+<button class="primary" id="mnew">Juego nuevo</button>
+<button aria-pressed="false" id="marks">Marcas de Lucía</button>
+</div>
+<p aria-live="polite" class="status" id="mstat" style="margin-top:10px"></p>
+</div></section>
+<section class="band alt" id="tower"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2>Mancala de la Torre</h2>
+<p class="note">Un mancala nuevo de las Islas del Calendario, que se juega en un molde de panquecitos. Elige una de tus tazas (lado izquierdo): sus fichas se siembran una por una en <b>diagonal</b>, una fila hacia abajo y una columna a la derecha, dando la vuelta por ambos bordes. Si la última ficha cae en una taza del rival que ahora tiene 2 o 3: te las llevas. Gana quien capture más fichas.</p>
+</div>
+<aside class="box tool"><h3>Dos relojes, un tablero (Capítulo 7)</h3>
+<p style="margin:0">Un montón de <i class="v">s</i> fichas avanza <i class="v">s</i> filas en el reloj de filas y <i class="v">s</i> columnas en el reloj de columnas. En un molde de 3 × 4 todas las tazas están en un solo anillo de 12 (el Teorema Chino del Resto); en un molde de 4 × 6 hay dos anillos que nunca se tocan. Activa "Mostrar los anillos" para verlos.</p></aside>
+</div>
+<div id="tower-mancala"><p class="small">El Mancala de la Torre necesita JavaScript.</p></div>
+</div></section>
+<section class="band alt piece" id="potato"><div class="wrap">
+<div><div class="easel"><canvas aria-label="Jugadores en círculo" id="cv-p" role="img"></canvas></div></div>
+<div class="panel">
+<h2>La papa caliente</h2>
+<p class="note"><i class="v">n</i> jugadores se paran en círculo. Se empieza a contar en el jugador 1; cada <i class="v">k</i>-ésimo jugador sale, y se sigue contando desde el siguiente. ¿Quién queda al final?</p>
+<div class="field"><label class="lbl" for="pn">Jugadores n<output id="pn-o"></output></label><input id="pn" max="41" min="2" type="range" value="10"></div>
+<div class="field"><label class="lbl" for="pk">Sale cada k-ésimo<output id="pk-o"></output></label><input id="pk" max="9" min="2" type="range" value="2"></div>
+<div class="row"><label class="note" for="guess">Tu apuesta para quien sobrevive</label><input id="guess" max="41" min="1" style="width:5em" type="number" value="1"><button class="primary" id="pgo">Jugarlo completo</button><button id="pstep">Un paso</button><button id="preset">Reiniciar</button></div>
+<p aria-live="polite" class="status" id="pstat"></p>
+<div class="box tool" style="margin:0"><h3>Encuentra el patrón (Capítulo 1)</h3>
+<p>Con <i class="v">k</i> = 2, haz la lista de quién sobrevive para <i class="v">n</i> = 1, 2, …, 16. Deberías ver rachas que vuelven a empezar en 1 cada vez que <i class="v">n</i> es una potencia de 2. Escribe <i class="v">n</i> = 2<sup><i class="v">m</i></sup> + <i class="v">L</i> y adivina quién sobrevive en términos de <i class="v">L</i>. Luego demuéstralo por inducción fuerte.</p>
+<p style="margin:0">Historia: este es el problema de Josefo, llamado así por un relato del historiador Flavio Josefo en el siglo I.</p></div>
+</div>
+</div></section>
+</div>
+<div aria-labelledby="tb-juggling" class="tabpanel" id="tab-juggling" role="tabpanel">
+<section class="band hero panel-hero"><div class="wrap two">
+<div>
+<div class="kicker">La Sala de Juegos · Malabares</div>
+<h2 class="ph">El Patio de Malabares</h2>
+<p class="lede">Todas las tardes en cubierta, Mateo hace malabares con lo que encuentre por ahí: limones, corchos, de vez en cuando un frasco de cobre. Los malabaristas escriben sus trucos como cadenas de números llamadas <b>siteswaps</b>, y que un truco funcione o no es una pregunta sobre sobrantes.</p>
+<p>¿Eres nuevo en esto? Empieza con <a href="#learn">tres ejemplos</a>. Un siteswap como <span class="mono">441</span> quiere decir: en cada tiempo, lanza la pelota que tienes en la mano para que caiga esa cantidad de tiempos después. Las manos se turnan: derecha, izquierda, derecha, izquierda. El patrón se repite para siempre.</p>
+</div>
+<aside class="box thm"><h3>Las dos reglas del patio</h3>
+<p><b>Los lanzamientos impares cruzan, los pares regresan.</b> Una pelota lanzada en el tiempo <i class="v">i</i> cae en el tiempo <i class="v">i</i> + <i class="v">t</i>, en la mano de ese tiempo, así que cambia de mano exactamente cuando <i class="v">t</i> es impar. Paridad, del Capítulo 0.</p>
+<p style="margin:0"><b>Nunca caen dos pelotas a la vez.</b> En un patrón de longitud <i class="v">p</i>, los tiempos de caída <i class="v">i</i> + <i class="v">t<sub>i</sub></i> deben ser todos distintos módulo <i class="v">p</i>. Congruencias, del Capítulo 6.</p></aside>
+</div></section>
+<section class="band" id="learn"><div class="wrap">
+<h2>Cómo leer un siteswap</h2>
+<div class="two">
+<div>
+<p>Imagina un metrónomo marcando el ritmo. En cada tic (un <b>tiempo</b>) una mano lanza, y las manos se turnan: derecha, izquierda, derecha, izquierda. Un siteswap es solo una lista de números, uno por tiempo, que se repite para siempre. Cada número dice <b>cuántos tiempos después baja la pelota</b>.</p>
+<ul>
+<li>Los números <b>impares</b> caen en un tiempo de la otra mano, así que la pelota <b>cruza</b>.</li>
+<li>Los números <b>pares</b> caen de vuelta en la <b>misma mano</b>.</li>
+<li>Números más grandes significan lanzamientos más altos: la pelota necesita más tiempo en el aire.</li>
+<li>0 quiere decir que la mano está vacía en ese tiempo; 2 quiere decir que la mano solo sostiene su pelota un momento.</li>
+</ul>
+</div>
+<aside class="box tool"><h3>Cómo leer los dibujos</h3><p style="margin:0">En cada <b>diagrama de escalera</b> de abajo, la fila de puntos de arriba es la mano derecha y la de abajo es la mano izquierda. Los numeritos junto a los puntos cuentan los tiempos 0, 1, 2, … Cada arco es un lanzamiento, desde el tiempo en que sale hasta el tiempo en que cae. Los arcos que cambian de fila cruzan de mano. Los arcos punteados caen más allá del borde del dibujo.</p></aside>
+</div>
+<article class="box thm" style="margin:18px 0 0">
+<h3>Ejemplo 1: <span class="mono">3</span>, la cascada</h3>
+<p>El primer patrón que aprende todo malabarista. En cada tiempo, la mano a la que le toca lanza su pelota 3 tiempos hacia el futuro. 3 es impar, así que cada pelota cae en la otra mano.</p>
+<svg aria-label="Diagrama de escalera del 3: tiempo 0, la mano derecha lanza 3; tiempo 1, la mano izquierda lanza 3; tiempo 2, la mano derecha lanza 3; tiempo 3, la mano izquierda lanza 3; tiempo 4, la mano derecha lanza 3; tiempo 5, la mano izquierda lanza 3, y así sucesivamente." role="img" style="max-width:504px;display:block" viewbox="0 0 504 210" width="100%"><text style="font:12px Roboto,sans-serif;fill:var(--mute)" x="2" y="65">D</text><text style="font:12px Roboto,sans-serif;fill:var(--mute)" x="2" y="155">I</text><path d="M28,60 C50.400000000000006,60 173.6,150 196,150" style="fill:none;stroke:var(--sea);stroke-width:2;"></path><path d="M84,150 C106.4,150 229.6,60 252,60" style="fill:none;stroke:var(--sea);stroke-width:2;"></path><path d="M140,60 C162.4,60 285.6,150 308,150" style="fill:none;stroke:var(--sea);stroke-width:2;"></path><path d="M196,150 C218.4,150 341.6,60 364,60" style="fill:none;stroke:var(--sea);stroke-width:2;"></path><path d="M252,60 C274.4,60 397.6,150 420,150" style="fill:none;stroke:var(--sea);stroke-width:2;"></path><path d="M308,150 C330.4,150 453.6,60 476,60" style="fill:none;stroke:var(--sea);stroke-width:2;"></path><path d="M364,60 C386.4,60 509.6,150 532,150" style="fill:none;stroke:var(--sea);stroke-width:2;stroke-dasharray:4 3;"></path><path d="M420,150 C442.4,150 565.6,60 588,60" style="fill:none;stroke:var(--sea);stroke-width:2;stroke-dasharray:4 3;"></path><path d="M476,60 C498.4,60 621.6,150 644,150" style="fill:none;stroke:var(--sea);stroke-width:2;stroke-dasharray:4 3;"></path><circle cx="28" cy="60" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="28" y="64">3</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="28" y="84">tiempo 0</text><circle cx="84" cy="150" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="84" y="154">3</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="84" y="135">tiempo 1</text><circle cx="140" cy="60" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="140" y="64">3</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="140" y="84">2</text><circle cx="196" cy="150" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="196" y="154">3</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="196" y="135">3</text><circle cx="252" cy="60" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="252" y="64">3</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="252" y="84">4</text><circle cx="308" cy="150" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="308" y="154">3</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="308" y="135">5</text><circle cx="364" cy="60" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="364" y="64">3</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="364" y="84">6</text><circle cx="420" cy="150" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="420" y="154">3</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="420" y="135">7</text><circle cx="476" cy="60" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="476" y="64">3</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="476" y="84">8</text></svg>
+<details style="margin:8px 0"><summary>Tiempo por tiempo</summary><div style="overflow-x:auto"><table><thead><tr><th scope="col">Tiempo</th><th scope="col">Mano</th><th scope="col">Lanzamiento</th><th scope="col">Cae en el tiempo</th><th scope="col">La atrapa</th></tr></thead><tbody><tr><td>0</td><td>Derecha</td><td class="mono">3</td><td>3</td><td>Izquierda (cruza)</td></tr><tr><td>1</td><td>Izquierda</td><td class="mono">3</td><td>4</td><td>Derecha (cruza)</td></tr><tr><td>2</td><td>Derecha</td><td class="mono">3</td><td>5</td><td>Izquierda (cruza)</td></tr><tr><td>3</td><td>Izquierda</td><td class="mono">3</td><td>6</td><td>Derecha (cruza)</td></tr><tr><td>4</td><td>Derecha</td><td class="mono">3</td><td>7</td><td>Izquierda (cruza)</td></tr><tr><td>5</td><td>Izquierda</td><td class="mono">3</td><td>8</td><td>Derecha (cruza)</td></tr></tbody></table></div></details>
+<p style="margin:6px 0 0">La pelota lanzada en el tiempo 0 baja en el tiempo 3, justo a tiempo para volver a lanzarse. Cuenta las pelotas en el aire en cualquier momento: siempre 3. <b>3 pelotas.</b></p>
+<p style="margin:10px 0 0"><button class="watch" data-ss="3">Ver el 3 en el patio</button></p>
+</article>
+<article class="box thm" style="margin:18px 0 0">
+<h3>Ejemplo 2: <span class="mono">4</span>, la fuente</h3>
+<p>Todos los lanzamientos son 4: par, así que cada pelota regresa a la mano que la lanzó. La mano derecha hace malabares con sus dos pelotas y la izquierda con las suyas, sin intercambiar nunca.</p>
+<svg aria-label="Diagrama de escalera del 4: tiempo 0, la mano derecha lanza 4; tiempo 1, la mano izquierda lanza 4; tiempo 2, la mano derecha lanza 4; tiempo 3, la mano izquierda lanza 4; tiempo 4, la mano derecha lanza 4; tiempo 5, la mano izquierda lanza 4, y así sucesivamente." role="img" style="max-width:504px;display:block" viewbox="0 0 504 210" width="100%"><text style="font:12px Roboto,sans-serif;fill:var(--mute)" x="2" y="65">D</text><text style="font:12px Roboto,sans-serif;fill:var(--mute)" x="2" y="155">I</text><path d="M28,60 Q140.0,16 252,60" style="fill:none;stroke:var(--sea);stroke-width:2;"></path><path d="M84,150 Q196.0,194 308,150" style="fill:none;stroke:var(--sea);stroke-width:2;"></path><path d="M140,60 Q252.0,16 364,60" style="fill:none;stroke:var(--sea);stroke-width:2;"></path><path d="M196,150 Q308.0,194 420,150" style="fill:none;stroke:var(--sea);stroke-width:2;"></path><path d="M252,60 Q364.0,16 476,60" style="fill:none;stroke:var(--sea);stroke-width:2;"></path><path d="M308,150 Q420.0,194 532,150" style="fill:none;stroke:var(--sea);stroke-width:2;stroke-dasharray:4 3;"></path><path d="M364,60 Q476.0,16 588,60" style="fill:none;stroke:var(--sea);stroke-width:2;stroke-dasharray:4 3;"></path><path d="M420,150 Q532.0,194 644,150" style="fill:none;stroke:var(--sea);stroke-width:2;stroke-dasharray:4 3;"></path><path d="M476,60 Q588.0,16 700,60" style="fill:none;stroke:var(--sea);stroke-width:2;stroke-dasharray:4 3;"></path><circle cx="28" cy="60" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="28" y="64">4</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="28" y="84">tiempo 0</text><circle cx="84" cy="150" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="84" y="154">4</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="84" y="135">tiempo 1</text><circle cx="140" cy="60" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="140" y="64">4</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="140" y="84">2</text><circle cx="196" cy="150" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="196" y="154">4</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="196" y="135">3</text><circle cx="252" cy="60" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="252" y="64">4</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="252" y="84">4</text><circle cx="308" cy="150" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="308" y="154">4</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="308" y="135">5</text><circle cx="364" cy="60" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="364" y="64">4</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="364" y="84">6</text><circle cx="420" cy="150" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="420" y="154">4</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="420" y="135">7</text><circle cx="476" cy="60" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="476" y="64">4</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="476" y="84">8</text></svg>
+<details style="margin:8px 0"><summary>Tiempo por tiempo</summary><div style="overflow-x:auto"><table><thead><tr><th scope="col">Tiempo</th><th scope="col">Mano</th><th scope="col">Lanzamiento</th><th scope="col">Cae en el tiempo</th><th scope="col">La atrapa</th></tr></thead><tbody><tr><td>0</td><td>Derecha</td><td class="mono">4</td><td>4</td><td>Derecha (misma mano)</td></tr><tr><td>1</td><td>Izquierda</td><td class="mono">4</td><td>5</td><td>Izquierda (misma mano)</td></tr><tr><td>2</td><td>Derecha</td><td class="mono">4</td><td>6</td><td>Derecha (misma mano)</td></tr><tr><td>3</td><td>Izquierda</td><td class="mono">4</td><td>7</td><td>Izquierda (misma mano)</td></tr><tr><td>4</td><td>Derecha</td><td class="mono">4</td><td>8</td><td>Derecha (misma mano)</td></tr><tr><td>5</td><td>Izquierda</td><td class="mono">4</td><td>9</td><td>Izquierda (misma mano)</td></tr></tbody></table></div></details>
+<p style="margin:6px 0 0">La mano derecha lanza en los tiempos 0, 2, 4, … y atrapa en los tiempos 4, 6, 8, … <b>4 pelotas</b>, dos por mano.</p>
+<p style="margin:10px 0 0"><button class="watch" data-ss="4">Ver el 4 en el patio</button></p>
+</article>
+<article class="box thm" style="margin:18px 0 0">
+<h3>Ejemplo 3: <span class="mono">441</span>, dos altas, una cruzada</h3>
+<p>Ahora los números cambian: dos lanzamientos altos que regresan a la misma mano (4, 4) y luego un pase rápido directo al otro lado (1). El patrón 4, 4, 1 se repite.</p>
+<svg aria-label="Diagrama de escalera del 441: tiempo 0, la mano derecha lanza 4; tiempo 1, la mano izquierda lanza 4; tiempo 2, la mano derecha lanza 1; tiempo 3, la mano izquierda lanza 4; tiempo 4, la mano derecha lanza 4; tiempo 5, la mano izquierda lanza 1, y así sucesivamente." role="img" style="max-width:504px;display:block" viewbox="0 0 504 210" width="100%"><text style="font:12px Roboto,sans-serif;fill:var(--mute)" x="2" y="65">D</text><text style="font:12px Roboto,sans-serif;fill:var(--mute)" x="2" y="155">I</text><path d="M28,60 Q140.0,16 252,60" style="fill:none;stroke:var(--sea);stroke-width:2;"></path><path d="M84,150 Q196.0,194 308,150" style="fill:none;stroke:var(--sea);stroke-width:2;"></path><path d="M140,60 C162.4,60 173.6,150 196,150" style="fill:none;stroke:var(--sea);stroke-width:2;"></path><path d="M196,150 Q308.0,194 420,150" style="fill:none;stroke:var(--sea);stroke-width:2;"></path><path d="M252,60 Q364.0,16 476,60" style="fill:none;stroke:var(--sea);stroke-width:2;"></path><path d="M308,150 C330.4,150 341.6,60 364,60" style="fill:none;stroke:var(--sea);stroke-width:2;"></path><path d="M364,60 Q476.0,16 588,60" style="fill:none;stroke:var(--sea);stroke-width:2;stroke-dasharray:4 3;"></path><path d="M420,150 Q532.0,194 644,150" style="fill:none;stroke:var(--sea);stroke-width:2;stroke-dasharray:4 3;"></path><path d="M476,60 C498.4,60 509.6,150 532,150" style="fill:none;stroke:var(--sea);stroke-width:2;stroke-dasharray:4 3;"></path><circle cx="28" cy="60" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="28" y="64">4</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="28" y="84">tiempo 0</text><circle cx="84" cy="150" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="84" y="154">4</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="84" y="135">tiempo 1</text><circle cx="140" cy="60" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="140" y="64">1</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="140" y="84">2</text><circle cx="196" cy="150" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="196" y="154">4</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="196" y="135">3</text><circle cx="252" cy="60" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="252" y="64">4</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="252" y="84">4</text><circle cx="308" cy="150" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="308" y="154">1</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="308" y="135">5</text><circle cx="364" cy="60" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="364" y="64">4</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="364" y="84">6</text><circle cx="420" cy="150" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="420" y="154">4</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="420" y="135">7</text><circle cx="476" cy="60" r="9" style="fill:var(--brass-soft);stroke:var(--brass);stroke-width:2"></circle><text style="font:700 11px Roboto Mono,monospace;fill:var(--ink)" text-anchor="middle" x="476" y="64">1</text><text style="font:10px Roboto,sans-serif;fill:var(--mute)" text-anchor="middle" x="476" y="84">8</text></svg>
+<details style="margin:8px 0"><summary>Tiempo por tiempo</summary><div style="overflow-x:auto"><table><thead><tr><th scope="col">Tiempo</th><th scope="col">Mano</th><th scope="col">Lanzamiento</th><th scope="col">Cae en el tiempo</th><th scope="col">La atrapa</th></tr></thead><tbody><tr><td>0</td><td>Derecha</td><td class="mono">4</td><td>4</td><td>Derecha (misma mano)</td></tr><tr><td>1</td><td>Izquierda</td><td class="mono">4</td><td>5</td><td>Izquierda (misma mano)</td></tr><tr><td>2</td><td>Derecha</td><td class="mono">1</td><td>3</td><td>Izquierda (cruza)</td></tr><tr><td>3</td><td>Izquierda</td><td class="mono">4</td><td>7</td><td>Izquierda (misma mano)</td></tr><tr><td>4</td><td>Derecha</td><td class="mono">4</td><td>8</td><td>Derecha (misma mano)</td></tr><tr><td>5</td><td>Izquierda</td><td class="mono">1</td><td>6</td><td>Derecha (cruza)</td></tr></tbody></table></div></details>
+<p style="margin:6px 0 0">La revisión: los lanzamientos de los tiempos 0, 1, 2 caen en los tiempos 0 + 4 = 4, 1 + 4 = 5 y 2 + 1 = 3. Divide entre la longitud 3: los sobrantes son 1, 2 y 0, todos distintos, así que nunca bajan dos pelotas en el mismo tiempo. El promedio (4 + 4 + 1) ÷ 3 = 3 te dice que necesita <b>3 pelotas</b>.</p>
+<p style="margin:10px 0 0"><button class="watch" data-ss="441">Ver el 441 en el patio</button></p>
+</article>
+<div class="box lab" style="margin-top:18px"><h3>Te toca: predice y luego observa</h3>
+<p style="margin:0">Antes de presionar nada, predice para cada patrón: ¿funciona, y con cuántas pelotas? <span class="mono">51</span> (un cruce alto y un pase rápido) · <span class="mono">531</span> · <span class="mono">432</span> (cuidado). Luego escríbelo en el patio de abajo y compruébalo. La sección del diagrama de escalera explica las dos revisiones: el promedio y los sobrantes.</p></div>
+</div></section>
+<section class="band piece" id="yard"><div class="wrap">
+<div><div class="easel"><canvas aria-label="Un malabarista" id="cv-j" role="img"></canvas></div></div>
+<div class="panel">
+<div><h2>Prueba un siteswap</h2><p class="note">Escribe dígitos (del 0 al 9). El lanzamiento 0 es una mano vacía, el 1 pasa directo al otro lado, el 2 es un saltito en la misma mano y el 3 es el lanzamiento básico de tres pelotas.</p></div>
+<div class="row" style="align-items:end"><div class="field" style="flex:1"><label class="lbl" for="ss">Siteswap</label><input autocomplete="off" class="mono" id="ss" inputmode="numeric" style="font-size:22px;letter-spacing:.1em" type="text" value="441"></div><button class="primary" id="go">Hacer malabares</button></div>
+<div class="field"><span class="lbl">Patrones famosos</span><div class="seg" id="pre"></div></div>
+<div class="field"><label class="lbl" for="sp">Velocidad (tiempos por segundo)<output id="sp-o"></output></label><input id="sp" max="6" min="1" step="0.5" type="range" value="3"></div>
+<div class="row"><button aria-pressed="false" id="pause">Pausa</button><button id="j-still">Hacer una imagen fija</button></div>
+<p aria-live="polite" class="status" id="info"></p>
+<div class="still" id="j-out"></div>
+</div>
+</div></section>
+<section class="band alt piece" id="ladder"><div class="wrap">
+<div><div class="easel wide"><canvas aria-label="Diagrama de escalera" id="cv-l" role="img"></canvas></div>
+<p class="note">El diagrama de escalera: los puntos son tiempos (mano derecha arriba, mano izquierda abajo) y cada arco es un lanzamiento. Un malabarista lo lee como una partitura.</p></div>
+<div class="panel">
+<h2>Por qué el promedio es el número de pelotas</h2>
+<p>En <span class="mono">441</span> el promedio es (4 + 4 + 1) ÷ 3 = 3, y el truco usa 3 pelotas. En <span class="mono">5551</span> es 16 ÷ 4 = 4 pelotas. Esto siempre funciona, y un patrón cuyo promedio no es un número entero nunca se puede hacer.</p>
+<div class="box tool" style="margin:0"><h3>Demuéstralo (Navegante)</h3>
+<p style="margin:0">Una vez que el patrón está andando, cada pelota está siempre en exactamente un arco de la escalera: el tramo desde su último lanzamiento hasta el siguiente. Cuenta las parejas (pelota, tiempo) en un periodo de <i class="v">p</i> tiempos de dos maneras. Por tiempos: en cada tiempo las <i class="v">n</i> pelotas están en arcos, lo que da <i class="v">p</i> × <i class="v">n</i>. Por lanzamientos: el lanzamiento <i class="v">t<sub>i</sub></i> cubre <i class="v">t<sub>i</sub></i> tiempos, lo que da <i class="v">t</i><sub>1</sub> + … + <i class="v">t<sub>p</sub></i>. Así que la suma es <i class="v">p</i> × <i class="v">n</i>.</p></div>
+<div class="box thm" style="margin:0"><h3>El promedio no basta</h3>
+<p style="margin:0">Prueba <span class="mono">432</span>: su promedio es 3, pero los tiempos de caída 0 + 4, 1 + 3, 2 + 2 son 4, 4, 4. Módulo 3, las tres pelotas caen en el mismo tiempo. Choque.</p></div>
+</div>
+</div></section>
+<section class="band" id="finder"><div class="wrap two">
+<div>
+<h2>Buscador de patrones</h2>
+<p>¿Cuántos siteswaps hay? Elige una longitud y un lanzamiento máximo, y el buscador hace la lista de todos los válidos, agrupados por número de pelotas.</p>
+<div class="row" style="align-items:end">
+<div class="field"><label class="lbl" for="fp">Longitud p<output id="fp-o"></output></label><input id="fp" max="5" min="1" type="range" value="3"></div>
+<div class="field"><label class="lbl" for="fb">Menos de b pelotas<output id="fb-o"></output></label><input id="fb" max="6" min="1" type="range" value="3"></div>
+</div>
+<p aria-live="polite" class="status" id="fres"></p>
+</div>
+<aside class="box tool"><h3>Un teorema de 1994 (Cartógrafo)</h3>
+<p>Cuenta los siteswaps de longitud <i class="v">p</i> que usan menos de <i class="v">b</i> pelotas (contando por separado las rotaciones como 441, 414 y 144). Usa el buscador con varios <i class="v">p</i> y <i class="v">b</i>, y adivina la fórmula antes de abrir la pista.</p>
+<details><summary>Pista</summary><p style="margin:0">La respuesta es una potencia. Buhler, Eisenbud, Graham y Wright lo demostraron en "Juggling drops and descents" (1994). El matemático Ron Graham también era un malabarista serio.</p></details>
+<p style="margin:12px 0 0">Haz clic en cualquier patrón de la lista para hacer malabares con él.</p></aside>
+</div></section>
+</div>
+<div aria-labelledby="tb-puzzles" class="tabpanel pz" data-lang="en" id="tab-puzzles" role="tabpanel">
+<section class="band hero panel-hero"><div class="wrap two">
+<div>
+<div class="kicker"><span lang="es">La Sala de Juegos · Acertijos</span></div>
+<h2 class="ph"><span lang="es">Acertijos y juegos de mesa</span></h2>
+<p class="lede"><span lang="es">Juegos viejos con un giro modular: sudokus cuyas pistas son residuos, puntos y sombras, piezas de ajedrez en una dona, tres en raya sobre una dona, un juego de adivinar con el mcd en la niebla, Conecta Cuatro en la recta numérica, el solitario con un código escondido, una cuadrícula cuyas sumas deben ser todas distintas, una mesa de dados que paga en gotas y cuatro juegos de colorear mapas donde la paridad y los residuos deciden los colores. Primero juega. Cada juego esconde un teorema; los recuadros dicen qué capítulo lo resuelve.</span></p>
+<div aria-label="Language / Idioma" class="pz-lang" role="group"><button aria-pressed="true" class="lg" data-lang="en" lang="en" type="button">English</button><button aria-pressed="false" class="lg" data-lang="es" lang="es" type="button">Español</button></div>
+</div>
+<aside class="box thm"><h3><span lang="es">Catorce mesas</span></h3>
+<ul class="pz-list">
+<li><a href="#lamp"><span lang="es">Moduku de faroles</span></a> <span class="pz-tag">Ch 8</span></li>
+<li><a href="#moduku"><span lang="es">Moduku del reloj, de sombras y de la dona</span></a> <span class="pz-tag">Ch 6, 7</span></li>
+<li><a href="#torus"><span lang="es">Tres en raya en la dona</span></a> <span class="pz-tag">Ch 6</span></li>
+<li><a href="#queens"><span lang="es">Reinas en la dona</span></a> <span class="pz-tag">Ch 6</span></li>
+<li><a href="#leaper"><span lang="es">El laboratorio de saltadores</span></a> <span class="pz-tag">Ch 3</span></li>
+<li><a href="#fog"><span lang="es">Niebla de factores</span></a> <span class="pz-tag">Ch 2, 5</span></li>
+<li><a href="#prog"><span lang="es">Cuatro en progresión</span></a> <span class="pz-tag">Ch 1</span></li>
+<li><a href="#peg"><span lang="es">El secreto del solitario</span></a> <span class="pz-tag">Ch 6</span></li>
+<li><a href="#sums"><span lang="es">La cuadrícula de todos los residuos</span></a> <span class="pz-tag">Ch 0</span></li>
+<li><a href="#dice"><span lang="es">La mesa de dados de gotas</span></a> <span class="pz-tag">Ch 0, 6, 7</span></li>
+<li><a href="#parity"><span lang="es">El mapa de dos colores</span></a> <span class="pz-tag">Ch 0</span></li>
+<li><a href="#strips"><span lang="es">El embaldosador de tiras</span></a> <span class="pz-tag">Ch 1</span></li>
+<li><a href="#hexmap"><span lang="es">Siete países en una dona</span></a> <span class="pz-tag">Ch 6</span></li>
+<li><a href="#rainbow"><span lang="es">Triángulos arcoíris</span></a> <span class="pz-tag">Ch 0</span></li>
+</ul></aside>
+</div></section>
+<!-- ============ LAMP MODUKU ============ -->
+<section class="band alt" id="lamp"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="es">Moduku de faroles</span> <span class="pz-tag">Ch 8</span></h2>
+<p class="note"><span lang="es">Llena la cuadrícula de modo que cada fila, cada columna y cada caja sombreada tenga cada dígito una vez. Cada jaula (borde grueso) muestra el <b>producto</b> de sus casillas, como residuo. No hay dígitos dados: solo las jaulas.</span></p>
+</div>
+<aside class="box tool"><h3><span lang="es">La tabla de los faroles</span></h3>
+<p style="margin:0"><span lang="es">Enciende las gafas de farol para ver cada dígito que escribas como una potencia. Módulo 7, cada dígito del 1 al 6 es una potencia de 3; módulo 5, cada dígito del 1 al 4 es una potencia de 2.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div aria-label="Acertijo" class="seg" id="lm-pick" role="group"></div>
+<button aria-pressed="false" id="lm-glass" type="button"><span lang="es">Gafas de farol</span></button>
+<button class="primary" id="lm-check" type="button"><span lang="es">Revisar</span></button>
+<button id="lm-clear" type="button"><span lang="es">Borrar</span></button>
+</div>
+<div class="pz-mod-wrap"><div class="mk" id="lm-grid" role="grid"></div><div aria-live="polite" class="pz-ltab" id="lm-table"></div></div>
+<p aria-live="polite" class="status" id="lm-stat"></p>
+<details class="box lab"><summary><span lang="es">Explícalo (después de resolver uno)</span></summary>
+<ol>
+<li><span lang="es">Haz la tabla de faroles: escribe 3<sup>0</sup>, 3<sup>1</sup>, …, 3<sup>5</sup> módulo 7. ¿Por qué aparece cada dígito del 1 al 6 exactamente una vez?</span></li>
+<li><span lang="es">Cambia cada dígito por su exponente. Muestra que una jaula con producto ≡ <i class="v">c</i> (mód 7) se convierte en una jaula cuyos exponentes suman el exponente de <i class="v">c</i>, módulo 6. (¿Por qué 6 y no 7? Usa Fermat: 3<sup>6</sup> ≡ 1.)</span></li>
+<li><span lang="es">¿Y si la cuadrícula usara módulo 6 y dígitos 0–5? Muestra que una jaula con producto 0 podría esconder muchos pares distintos. ¿Qué propiedad del 7 hace funcionar el truco de los faroles?</span></li>
+</ol>
+<p style="margin:0"><span lang="es">Los exponentes que convierten productos en sumas son <b>logaritmos discretos</b>. El capítulo 9 guarda secretos con ellos.</span></p>
+</details>
+</div></section>
+<!-- ============ MORE MODUKU ============ -->
+<section class="band" id="moduku"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="es">Tres Modukus más</span> <span class="pz-tag">Ch 6, 7</span></h2>
+<p class="note" id="mm-rules"></p>
+</div>
+<aside class="box tool"><h3><span lang="es">La misma cuadrícula, otras pistas</span></h3>
+<p style="margin:0"><span lang="es">Cada dígito una vez por fila y por columna (y por caja sombreada, cuando hay cajas). Lo que cambia es el tipo de pista: puntos sobre inversos, sombras sobre residuos o diagonales que dan la vuelta.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div aria-label="Acertijo" class="seg" id="mm-pick" role="group"></div>
+<button class="primary" id="mm-check" type="button"><span lang="es">Revisar</span></button>
+<button id="mm-clear" type="button"><span lang="es">Borrar</span></button>
+</div>
+<div class="mk mm" id="mm-grid" role="grid"></div>
+<p aria-live="polite" class="status" id="mm-stat"></p>
+<details class="box lab"><summary><span lang="es">Explícalo</span></summary>
+<h3><span lang="es">Moduku del reloj</span></h3>
+<ol>
+<li><span lang="es">Haz la lista de los pares con punto negro (producto ≡ 1 mód 7) y con punto blanco (suma ≡ 0 mód 7). ¿Por qué el 6 nunca puede tener un punto negro con una vecina de su fila?</span></li>
+<li><span lang="es">¿Podrían dos vecinas necesitar ambos puntos? Entonces <i class="v">x</i> · (−<i class="v">x</i>) ≡ 1, o sea <i class="v">x</i>² ≡ −1 (mód 7). Muestra que no tiene solución. Luego rehaz los puntos módulo 5, con dígitos 1–4: ¿qué pares chocan y por qué? (El capítulo 10 pregunta cuándo −1 es un cuadrado.)</span></li>
+</ol>
+<h3><span lang="es">Moduku de sombras</span></h3>
+<ol>
+<li><span lang="es">Haz una tabla de los dígitos 0–5 con sus dos sombras (par o impar, y el residuo módulo 3). ¿Por qué cada par de sombras corresponde a exactamente un dígito? Es el teorema chino del residuo para 6 = 2 × 3 (capítulo 7).</span></li>
+<li><span lang="es">En una fila, ¿cuántos dígitos son pares? ¿Cuántos dejan residuo 1 módulo 3? Usa estas cuentas como herramienta para resolver.</span></li>
+</ol>
+<h3><span lang="es">Moduku de la dona</span></h3>
+<ol>
+<li><span lang="es">Resuelve uno y compara cada fila con la de arriba. ¿Qué notas? (Toda solución, de 5 × 5 o 7 × 7, es un reloj con paso: la fila <i class="v">r</i> + 1 es la fila <i class="v">r</i> corrida la misma cantidad <i class="v">s</i>.)</span></li>
+<li><span lang="es">Para que el patrón funcione, los pasos <i class="v">s</i>, <i class="v">s</i> + 1 y <i class="v">s</i> − 1 deben ser invertibles módulo <i class="v">n</i>. Muestra que eso es posible exactamente cuando mcd(<i class="v">n</i>, 6) = 1. Intenta llenar a mano una dona de 4 × 4 o 6 × 6 y mira cómo falla.</span></li>
+<li><span lang="es">¿Por qué un Moduku de la dona necesita al menos <i class="v">n</i> − 1 dígitos dados? (Si dos dígitos nunca aparecen entre los dados, intercámbialos en todas partes.) Estos acertijos dan exactamente <i class="v">n</i> − 1.</span></li>
+</ol>
+</details>
+</div></section>
+<!-- ============ TORUS TIC-TAC-TOE ============ -->
+<section class="band alt" id="torus"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="es">Tres en raya en la dona</span> <span class="pz-tag">Ch 6</span></h2>
+<p class="note"><span lang="es">El tablero está enrollado en una dona: si sales por el borde derecho vuelves por el izquierdo, si sales por arriba vuelves por abajo. Así que las diagonales también dan la vuelta, y hay 12 líneas en lugar de 8. Tres en línea gana. Juega contra la computadora.</span></p>
+</div>
+<aside class="box tool"><h3><span lang="es">La vista de papel tapiz</span></h3>
+<p style="margin:0"><span lang="es">El dibujo pequeño repite el tablero en todas direcciones, como baldosas en el piso. Allí una línea que da la vuelta se ve recta.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div aria-label="Tablero" class="seg" id="tt-shape" role="group"></div>
+<div aria-label="Quién empieza" class="seg" id="tt-first" role="group"></div>
+<button class="primary" id="tt-new" type="button"><span lang="es">Nuevo juego</span></button>
+</div>
+<div class="pz-tt-wrap"><div class="tt" id="tt-board" role="grid"></div><div aria-hidden="true" class="tt-wall" id="tt-wall"></div></div>
+<p aria-live="polite" class="status" id="tt-stat"></p>
+<p class="note" id="tt-score"></p>
+<details class="box lab"><summary><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="es">Nombra cada casilla por (fila, columna) con números 0, 1, 2. Muestra que tres casillas distintas forman una línea en la dona exactamente cuando sus filas suman un múltiplo de 3 y sus columnas también.</span></li>
+<li><span lang="es">Muestra que dos casillas cualesquiera están en exactamente una línea. (Dadas dos casillas, la tercera queda forzada. ¿Por qué?)</span></li>
+<li><span lang="es">Encuentra 4 casillas sin ninguna línea entre ellas. Luego muestra que cualesquiera 5 casillas contienen una línea. Concluye que este juego nunca puede terminar en empate. (Una búsqueda por computadora muestra además que quien empieza siempre puede forzar la victoria.)</span></li>
+<li><span lang="es">¿Y si el tablero es de 4 × 4 en una dona y se gana con cuatro en línea? Una búsqueda completa por computadora dice que con buen juego es empate. En ese tablero, (0, 0) y (2, 2) comparten dos líneas, y (0, 0) y (1, 2) ninguna. ¿Qué falla módulo 4 que no fallaba módulo 3?</span></li>
+</ol>
+<p style="margin:0"><span lang="es">El juego de cartas SET es este mismo juego en cuatro dimensiones: tres cartas forman un set cuando cada característica suma 0 módulo 3.</span></p>
+</details>
+</div></section>
+<!-- ============ TORUS QUEENS ============ -->
+<section class="band" id="queens"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="es">Reinas en la dona</span> <span class="pz-tag">Ch 6</span></h2>
+<p class="note"><span lang="es">Coloca <i class="v">n</i> reinas en un tablero de <i class="v">n</i> × <i class="v">n</i> sin que dos se ataquen. El tablero da la vuelta como la dona del tres en raya, así que las diagonales de una reina siguen de un borde al borde opuesto. Prueba todos los tamaños del 4 al 8.</span></p>
+</div>
+<aside class="box tool"><h3><span lang="es">Un teorema de 1918</span></h3>
+<p style="margin:0"><span lang="es">George Pólya demostró exactamente qué tamaños funcionan. Primero encuentra el patrón; el recuadro Explícalo tiene su respuesta, y coincide con el Moduku de la dona.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div aria-label="Tamaño" class="seg" id="qn-n" role="group"></div>
+<button aria-pressed="false" id="qn-show" type="button"><span lang="es">Mostrar casillas atacadas</span></button>
+<button id="qn-clear" type="button"><span lang="es">Borrar</span></button>
+</div>
+<div class="qn" id="qn-board" role="grid"></div>
+<p aria-live="polite" class="status" id="qn-stat"></p>
+<details class="box lab"><summary><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="es">Pon una reina en la fila <i class="v">r</i>, columna <i class="v">s</i> · <i class="v">r</i> mód <i class="v">n</i>, para cada fila <i class="v">r</i>. Dos reinas comparten diagonal cuando sus (columna − fila) o (columna + fila) coinciden módulo <i class="v">n</i>. Muestra que esta colocación funciona exactamente cuando <i class="v">s</i>, <i class="v">s</i> − 1 y <i class="v">s</i> + 1 son invertibles módulo <i class="v">n</i>.</span></li>
+<li><span lang="es">Teorema de Pólya (1918): caben <i class="v">n</i> reinas sin atacarse en la dona de <i class="v">n</i> × <i class="v">n</i> exactamente cuando mcd(<i class="v">n</i>, 6) = 1. Demuestra la mitad fácil: si 2 o 3 divide a <i class="v">n</i>, ningún paso <i class="v">s</i> funciona. (La demostración completa también descarta colocaciones que no son de paso. Una computadora confirma el patrón hasta <i class="v">n</i> = 13.)</span></li>
+<li><span lang="es">En un Moduku de la dona resuelto, mira dónde están todos los 1. ¿Por qué son una solución de este acertijo?</span></li>
+</ol>
+</details>
+</div></section>
+<!-- ============ LEAPER LAB ============ -->
+<section class="band alt" id="leaper"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="es">El laboratorio de saltadores</span> <span class="pz-tag">Ch 3</span></h2>
+<p class="note"><span lang="es">El caballo del ajedrez salta 1 casilla en una dirección y 2 en la otra. Inventa tu propio saltador: se mueve <i class="v">a</i> casillas en una dirección y <i class="v">b</i> en la otra, en cualquier sentido. Desde el centro, ¿a qué casillas puede llegar alguna vez? Los números dicen cuántos saltos necesita cada casilla.</span></p>
+</div>
+<aside class="box tool"><h3><span lang="es">Haz una profecía</span></h3>
+<p style="margin:0"><span lang="es">Prueba (1, 2), (1, 3), (2, 3), (2, 4), (0, 1) y (1, 1). Algunos saltadores llegan a todo, otros solo a la mitad, otros a menos. Adivina una regla en términos de <i class="v">a</i> y <i class="v">b</i> antes de abrir el recuadro Explícalo.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div class="field"><label class="lbl" for="lp-a"><span lang="es">a</span> <output id="lp-a-o"></output></label><input id="lp-a" max="6" min="0" type="range" value="1"></div>
+<div class="field"><label class="lbl" for="lp-b"><span lang="es">b</span> <output id="lp-b-o"></output></label><input id="lp-b" max="6" min="1" type="range" value="2"></div>
+<div aria-label="Tablero" class="seg" id="lp-board" role="group"></div>
+</div>
+<div class="lp" id="lp-grid" role="img"></div>
+<p aria-live="polite" class="status" id="lp-stat"></p>
+<details class="box lab"><summary><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="es">Si <i class="v">d</i> = mcd(<i class="v">a</i>, <i class="v">b</i>) es mayor que 1, muestra que toda casilla que alcanza el saltador tiene ambas coordenadas divisibles entre <i class="v">d</i>.</span></li>
+<li><span lang="es">Si <i class="v">a</i> + <i class="v">b</i> es par, muestra que (fila + columna) nunca cambia de paridad: el saltador queda atrapado en un color, como un alfil.</span></li>
+<li><span lang="es">Al revés, si mcd(<i class="v">a</i>, <i class="v">b</i>) = 1 y <i class="v">a</i> + <i class="v">b</i> es impar, usa Bézout (capítulo 3) para armar una sucesión de saltos que avance una casilla a la derecha. Concluye que el saltador llega a todas las casillas. (Una computadora lo confirma para todos los <i class="v">a</i>, <i class="v">b</i> hasta 6.)</span></li>
+<li><span lang="es">Cambia a un tablero en dona de 7 × 7. ¿Por qué el saltador (1, 3) ahora escapa de su color? ¿Escapa en una dona de 6 × 6?</span></li>
+</ol>
+</details>
+</div></section>
+<!-- ============ FACTOR FOG ============ -->
+<section class="band" id="fog"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="es">Niebla de factores</span> <span class="pz-tag">Ch 2, 5</span></h2>
+<p class="note"><span lang="es">Un número secreto se esconde en la niebla. Enciende un farol diciendo cualquier número: el farol muestra su <b>mcd</b> con el secreto. Si dices 30, sabes de una vez si 2, 3 y 5 lo dividen. Cada número que no encaja con la respuesta sale del tablero. Di el secreto antes de que se acaben tus faroles.</span></p>
+</div>
+<aside class="box tool"><h3><span lang="es">La letra pequeña</span></h3>
+<p style="margin:0"><span lang="es">Los secretos se arman solo con los primos indicados, y cada intento debe estar dentro del rango. <b>Muelle</b>: del 2 al 100, primos 2, 3, 5, 7, seis faroles. <b>Mar abierto</b>: del 2 al 200, primos hasta el 13, siete faroles. La lupa de Lucía sugiere un buen intento, gratis.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div aria-label="Mesa" class="seg" id="fg-lvl" role="group"></div>
+<button class="primary" id="fg-new" type="button"><span lang="es">Nuevo secreto</span></button>
+<div class="field"><label class="lbl" for="fg-own"><span lang="es">Secreto de alguien</span></label><input autocomplete="off" id="fg-own" inputmode="numeric" style="width:7em" type="password"></div>
+<button id="fg-use" type="button"><span lang="es">Usarlo</span></button>
+</div>
+<div class="pz-fog">
+<div class="fg-lamps" id="fg-lamps" role="img"></div>
+<div class="row"><label class="lbl" for="fg-g"><span lang="es">Tu intento</span></label><input id="fg-g" max="200" min="2" style="width:6em" type="number"><button class="primary" id="fg-go" type="button"><span lang="es">Encender un farol</span></button><button id="fg-hint" type="button"><span lang="es">La lupa de Lucía</span></button></div>
+<p aria-live="polite" class="status" id="fg-stat"></p>
+<div id="fg-log"></div>
+<h3 class="fg-h" id="fg-ch"></h3>
+<p class="note" style="margin-top:0"><span lang="es">Toca un número del tablero para adivinarlo.</span></p>
+<div aria-labelledby="fg-ch" class="fg-board" id="fg-board" role="group"></div>
+</div>
+<details class="box lab"><summary><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="es">El secreto es 2<sup><i class="v">a</i></sup> 3<sup><i class="v">b</i></sup> 5<sup><i class="v">c</i></sup> 7<sup><i class="v">d</i></sup>. Con la factorización única (capítulo 5), explica por qué mcd(secreto, 60) = 2<sup>mín(<i class="v">a</i>, 2)</sup> 3<sup>mín(<i class="v">b</i>, 1)</sup> 5<sup>mín(<i class="v">c</i>, 1)</sup>. ¿Cuántas respuestas distintas puede dar el intento 60? ¿Por qué es la cantidad de divisores de 60?</span></li>
+<li><span lang="es">¿Qué es mejor para empezar, 64 o 60? Cuenta cuántos secretos podrían quedar después de cada uno, en el peor caso. ¿Qué hace fuerte a un intento?</span></li>
+<li><span lang="es">Supón que el farol dice mcd(secreto, <i class="v">g</i>) = <i class="v">d</i>. Muestra que los secretos todavía posibles son exactamente los números <i class="v">n</i> con <i class="v">d</i> | <i class="v">n</i> y mcd(<i class="v">n</i>/<i class="v">d</i>, <i class="v">g</i>/<i class="v">d</i>) = 1.</span></li>
+<li><span lang="es">¿Y si cualquier número del 2 al 100 pudiera ser el secreto? ¿Por qué sería tan difícil encontrar un secreto como 89? (Una búsqueda por computadora dice que el Muelle siempre se gana con 4 faroles si juegas bien, pero si se permitiera cualquier número, los diez primos entre 50 y 100 responderían 1 a casi todos los intentos.)</span></li>
+</ol>
+</details>
+</div></section>
+<!-- ============ PROGRESSION FOUR ============ -->
+<section class="band alt" id="prog"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="es">Cuatro en progresión: el Camino de Baldosas</span> <span class="pz-tag">Ch 1</span> <span class="pz-tag">Ch 6</span></h2>
+<p class="note"><span lang="es">En Mojadito están pavimentando el camino que sube desde el muelle, una casilla numerada a la vez. Dos cuadrillas ponen baldosas por turnos, una ✕ y otra ◯. Los cangrejos reloj cruzan un camino solo con saltos iguales, y solo sobre baldosas de un mismo tipo. Gana el camino la primera cuadrilla cuyas baldosas le den a un cangrejo cuatro saltos iguales (como 3, 10, 17, 24: saltos de 7). En el camino pequeño bastan tres, del 1 al 9.</span></p>
+<p class="note"><span lang="es"><b>Camino circular.</b> En el Puerto del Reloj el camino rodea la isla, con casillas de 0 a <i class="v">n</i> − 1 como un reloj. Los saltos del cangrejo dan la vuelta: en un anillo de 12, las casillas 7, 10, 1, 4 son cuatro saltos iguales de 3. Es una progresión módulo <i class="v">n</i>.</span></p>
+</div>
+<aside class="box tool"><h3><span lang="es">¿Puede terminar en empate?</span></h3>
+<p style="margin:0"><span lang="es">Camino recto: prueba 1–8 y 1–9 (tres), luego 1–34 y 1–35 (cuatro). En uno de cada par es posible empatar; en el otro, nunca. Camino circular: prueba anillos de 7 y 8 (tres), luego 13 y 14 (cuatro), luego 34. Primero haz una profecía: ¿un anillo más grande siempre hace más difícil empatar?</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div aria-label="Camino" class="seg" id="pg-road" role="group"></div>
+<div aria-label="Mesa" class="seg" id="pg-size" role="group"></div>
+<div aria-label="Rival" class="seg" id="pg-opp" role="group"></div>
+<button class="primary" id="pg-new" type="button"><span lang="es">Nuevo juego</span></button>
+</div>
+<div aria-label="Números" class="pg-line" id="pg-line" role="group"></div>
+<div aria-label="Camino circular" class="pg-ring" hidden id="pg-ring" role="group"></div>
+<p aria-live="polite" class="status" id="pg-stat"></p>
+<details class="box lab"><summary><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="es">Colorea 1–8 con dos colores sin que un color tenga tres números en progresión (juega una partida de dos personas que termine en empate). Luego demuestra que 1–9 es imposible. Pista: mira dónde van 4, 5 y 6.</span></li>
+<li><span lang="es">El teorema de Van der Waerden (1927) dice que, para cualquier largo, una fila de números suficientemente larga siempre tiene una progresión de un solo color. Para cuatro en progresión y dos colores el largo exacto es 35: en 1–34 se puede empatar, en 1–35 no (lo encontró una computadora en 1979; lo volvimos a comprobar para este libro).</span></li>
+<li><span lang="es">Camino circular, tres en progresión: muestra que en un anillo de 8 es posible empatar (prueba ✕✕◯◯✕✕◯◯ alrededor del anillo), pero en uno de 7 no. Pista para 7: dos casillas cualesquiera <i class="v">x</i>, <i class="v">y</i> son los extremos de una progresión <i class="v">x</i>, <i class="v">m</i>, <i class="v">y</i>; ¿qué casilla es <i class="v">m</i> módulo 7?</span></li>
+<li><span lang="es">Camino circular, cuatro en progresión. Una búsqueda por computadora para este libro (dos programas distintos coinciden) encontró que se puede empatar en anillos de 4 a 12, 14, 15, 18, 21, 22 y 33, y en ningún otro. Así que 13 no tiene empate pero 14 sí: un anillo más grande no siempre es más difícil. ¿Por qué ningún anillo de 35 o más puede tener empate? (Pista: las casillas 0 a 34 contienen un camino recto.) El anillo de 34 tampoco tiene empate, aunque el camino recto 1–34 sí: la vuelta agrega progresiones. No conocemos una razón corta para la lista completa; es un buen lugar para explorar.</span></li>
+</ol>
+</details>
+</div></section>
+<!-- ============ PEG SOLITAIRE ============ -->
+<section class="band" id="peg"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="es">El secreto del solitario</span> <span class="pz-tag">Ch 6</span></h2>
+<p class="note"><span lang="es">Salta una ficha sobre una vecina (arriba, abajo, izquierda o derecha) hacia un hueco vacío; la ficha saltada se retira. Elige una ficha y luego su hueco de llegada. Meta: que quede una sola ficha. Antes de empezar, adivina en qué huecos podría terminar la última ficha.</span></p>
+</div>
+<aside class="box tool"><h3><span lang="es">Las etiquetas de Lucía</span></h3>
+<p style="margin:0"><span lang="es">Etiqueta cada hueco con a, b o c según (fila + columna) mód 3, y otra vez según (fila − columna) mód 3. Observa cuántas fichas hay en cada etiqueta mientras saltas.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<button aria-pressed="false" id="pe-lab" type="button"><span lang="es">Etiquetas de Lucía</span></button>
+<button id="pe-undo" type="button"><span lang="es">Deshacer</span></button>
+<button class="primary" id="pe-new" type="button"><span lang="es">Empezar de nuevo</span></button>
+</div>
+<div class="pz-peg-wrap"><div class="peg" id="pe-board" role="grid"></div><div aria-live="polite" class="status pe-count" id="pe-count"></div></div>
+<p aria-live="polite" class="status" id="pe-stat"></p>
+<details class="box lab"><summary><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="es">Un salto cambia tres huecos en fila. Muestra que, para las etiquetas de (fila + columna), cambia cada una de las cantidades de a, b y c en uno: dos bajan y una sube. Así que las tres cantidades pasan de par a impar al mismo tiempo.</span></li>
+<li><span lang="es">Al principio las cantidades son 10, 11, 11 en ambas etiquetas. Úsalo para mostrar que una última ficha sola solo puede quedar en 5 huecos: el centro o uno de los cuatro huecos a tres pasos de él. (Los cinco pueden ocurrir.)</span></li>
+<li><span lang="es">¿Y si las fichas están en un anillo de <i class="v">n</i> huecos con uno vacío? Una computadora encuentra que puede quedar una sola ficha exactamente cuando <i class="v">n</i> es par o <i class="v">n</i> = 3 (comprobado hasta 18). Prueba a mano con <i class="v">n</i> = 5 y 6.</span></li>
+</ol>
+</details>
+</div></section>
+<!-- ============ EVERY-REMAINDER GRID ============ -->
+<section class="band alt" id="sums"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="es">La cuadrícula de todos los residuos</span> <span class="pz-tag">Ch 0</span></h2>
+<p class="note"><span lang="es">Llena una cuadrícula de <i class="v">n</i> × <i class="v">n</i> con los dígitos del 0 al <i class="v">n</i> − 1, usando cada dígito exactamente <i class="v">n</i> veces. Meta: que las sumas de las filas dejen residuos <b>todos distintos</b> módulo <i class="v">n</i>, y lo mismo las sumas de las columnas. Empieza con 3 × 3. Luego intenta 4 × 4.</span></p>
+</div>
+<aside class="box tool"><h3><span lang="es">No es un sudoku</span></h3>
+<p style="margin:0"><span lang="es">En un sudoku cada fila tiene cada dígito una vez, así que todas las filas suman lo mismo. Aquí los dígitos pueden repetirse en una fila; solo está fija la cantidad total de cada dígito.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div aria-label="Tamaño" class="seg" id="sm-n" role="group"></div>
+<button id="sm-clear" type="button"><span lang="es">Borrar</span></button>
+</div>
+<div class="sm" id="sm-grid" role="grid"></div>
+<p aria-live="polite" class="status" id="sm-stat"></p>
+<details class="box lab"><summary><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="es">Si las <i class="v">n</i> sumas de las filas dejan residuos todos distintos, esos residuos son 0, 1, …, <i class="v">n</i> − 1 en algún orden. ¿Cuánto suman, módulo <i class="v">n</i>? Compara con el total de toda la cuadrícula. Concluye que ninguna cuadrícula de 2 × 2 o 4 × 4 funciona, y de hecho ninguna con <i class="v">n</i> par.</span></li>
+<li><span lang="es">Una receta para <i class="v">n</i> impar: llena la columna <i class="v">c</i> con 2<i class="v">c</i> mód <i class="v">n</i>, pero pon <i class="v">c</i> en la diagonal. Comprueba que cada dígito aparece <i class="v">n</i> veces, que la fila <i class="v">r</i> suma −<i class="v">r</i> y la columna <i class="v">c</i> suma −<i class="v">c</i>, módulo <i class="v">n</i>. ¿Dónde usaste que <i class="v">n</i> es impar?</span></li>
+<li><span lang="es">¿Y si quitas la regla «cada dígito exactamente <i class="v">n</i> veces»? Encuentra una cuadrícula de 2 × 2 que funcione. ¿Qué paso de la demostración de la pregunta 1 falla?</span></li>
+</ol>
+</details>
+</div></section>
+<!-- ============ DICE ============ -->
+<section class="band" id="dice"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="es">La mesa de dados de gotas</span> <span class="pz-tag">Ch 0, 6, 7</span></h2>
+<p class="note"><span lang="es">En Mojadito las monedas son <b>gotas</b>, y aquí nadie gasta dinero de verdad. Lanza los dados y multiplica los números. Antes de cada tirada, apuesta algunas gotas a cómo será el producto: par o impar, o su residuo módulo 3. Si aciertas ganas lo que apostaste; si fallas, lo pierdes. Empieza con 20 gotas y juega muchas rondas.</span></p>
+</div>
+<aside class="box tool"><h3><span lang="es">¿Es justa la mesa?</span></h3>
+<p style="margin:0"><span lang="es">Fíjate en el conteo. Luego cambia de producto a suma, o de 2 dados a 3, y mira si el conteo cambia de forma. Al final, diseña pagos que hagan justa cada apuesta.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div aria-label="Dados" class="seg" id="dc-n" role="group"></div>
+<div aria-label="Operación" class="seg" id="dc-op" role="group"></div>
+<div aria-label="Apostar a" class="seg" id="dc-m" role="group"></div>
+</div>
+<div class="row pz-ctl">
+<div aria-label="Tu apuesta" class="seg" id="dc-pick" role="group"></div>
+<div class="field"><label class="lbl" for="dc-bet"><span lang="es">Apuesta (gotas)</span></label><input id="dc-bet" max="20" min="1" style="width:5em" type="number" value="2"></div>
+<button class="primary" id="dc-roll" type="button"><span lang="es">Lanzar</span></button>
+<button id="dc-reset" type="button"><span lang="es">Bolsa nueva</span></button>
+</div>
+<div class="pz-dice"><div aria-live="polite" class="dc-dice" id="dc-dice"></div><p class="pz-big" id="dc-purse"></p></div>
+<p aria-live="polite" class="status" id="dc-stat"></p>
+<div class="dc-tally" id="dc-tally"></div>
+<div class="box cy">
+<h3><span lang="es">Diseña una mesa justa</span></h3>
+<p class="note" style="margin-top:0"><span lang="es">Elige cuánto paga cada apuesta ganadora por cada gota apostada. La tabla de abajo usa las probabilidades exactas (de todas las tiradas igualmente probables) para hallar tu ganancia promedio por gota, y luego juega 1000 rondas para comparar.</span></p>
+<div id="dc-fair"></div>
+<button id="dc-sim" type="button"><span lang="es">Jugar 1000 rondas de cada apuesta</span></button>
+<p aria-live="polite" class="status" id="dc-simout"></p>
+</div>
+<details class="box lab"><summary><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="es">Un producto de enteros es impar solo cuando todos los factores son impares. Muestra que con 2 dados el producto es impar 1/4 de las veces, y con <i class="v">k</i> dados (1/2)<sup><i class="v">k</i></sup> de las veces. ¿Qué pago hace justa una apuesta a impar con 2 dados? ¿Y con 3?</span></li>
+<li><span lang="es">Módulo 3, el producto es 0 con probabilidad 1 − (2/3)<sup><i class="v">k</i></sup> (5/9 con dos dados). ¿Por qué los residuos 1 y 2 siempre empatan exactamente, con cualquier cantidad de dados? (Piensa en 2 como −1.)</span></li>
+<li><span lang="es">Cambia a sumas. ¿Por qué una apuesta a la paridad de la suma, o a su residuo módulo 3, siempre es justa, sin importar cuántos dados lances?</span></li>
+<li><span lang="es">Apuesta a que el producto sea múltiplo de 6. Con dos dados la probabilidad es 3/4 × 5/9 = 5/12. ¿Por qué se pueden multiplicar las probabilidades módulo 2 y módulo 3? (Los residuos de un dado módulo 2 y módulo 3 son independientes: capítulo 7.)</span></li>
+</ol>
+</details>
+</div></section>
+<!-- ============ MAP COLORING: LINES AND CIRCLES ============ -->
+<section class="band alt" id="parity"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="es">El mapa de dos colores</span> <span class="pz-tag">Ch 0</span></h2>
+<p class="note"><span lang="es">Dibuja un mapa con rectas y círculos. Las rectas siguen para siempre; los círculos se cierran. Luego intenta colorear los países con solo dos colores, de modo que dos países con frontera común nunca coincidan. El pintor colorea cada punto contando: ¿dentro de cuántos círculos está, y del lado marcado de cuántas rectas? Par o impar decide el color. ¿Puedes dibujar un mapa que le gane a la regla?</span></p>
+</div>
+<aside class="box tool"><h3><span lang="es">Cómo dibujar</span></h3>
+<p style="margin:0"><span lang="es">Elige una herramienta y arrastra sobre el mapa: una recta pasa por los dos puntos, un círculo va del centro hasta el borde. La herramienta <b>Contar</b> te dice la cuenta en cualquier punto. Los botones agregan figuras al azar si prefieres no arrastrar. Los países impares están rayados, así que nunca necesitas el color para distinguirlos.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div aria-label="Herramienta" class="seg" id="pc-tool" role="group"></div>
+<button id="pc-rl" type="button"><span lang="es">Recta al azar</span></button>
+<button id="pc-rc" type="button"><span lang="es">Círculo al azar</span></button>
+<button id="pc-rs" type="button"><span lang="es">¿Y si…? Un segmento</span></button>
+<button aria-pressed="true" id="pc-paint" type="button"><span lang="es">Pintar por paridad</span></button>
+<button id="pc-undo" type="button"><span lang="es">Deshacer</span></button>
+<button id="pc-clear" type="button"><span lang="es">Borrar</span></button>
+</div>
+<div class="pc-wrap"><canvas class="pc-cv" id="pc-cv" role="img"></canvas></div>
+<p aria-live="polite" class="status" id="pc-stat"></p>
+<details class="box lab"><summary><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="es">Camina de un país a su vecino. Cruzas exactamente una recta o un círculo. ¿Qué le pasa a tu cuenta? ¿Y a su paridad? Explica por qué la regla de paridad nunca les da el mismo color a dos vecinos.</span></li>
+<li><span lang="es">¿Y si…? Agrega un segmento cuyos dos extremos estén sobre círculos o rectas (el botón dibuja uno que atraviesa un círculo). En cada extremo se juntan tres fronteras, como en una T. Da una vuelta alrededor de ese punto: cruzas 3 fronteras y el color cambia 3 veces. ¿Por qué no puedes volver al color con el que empezaste? Entonces dos colores no alcanzan.</span></li>
+<li><span lang="es">El teorema general: un mapa se puede colorear con dos colores exactamente cuando en cada esquina se junta un número par de fronteras. Comprueba que las rectas y los círculos solo forman esquinas donde se juntan 4 fronteras (o 2 × el número de curvas que pasan por el punto).</span></li>
+<li><span lang="es">Un paso más: un mapa hecho de triángulos, en el que cada esquina toca un número par de triángulos, siempre se puede colorear en sus esquinas con 3 colores de modo que cada triángulo tenga los tres (Heawood, 1898). Dibuja un hexágono cortado en 6 triángulos desde su centro y pruébalo. Luego corta un cuadrado en 4 triángulos y mira cómo falla la regla par.</span></li>
+</ol>
+</details>
+</div></section>
+<!-- ============ STRIP TILER ============ -->
+<section class="band" id="strips"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="es">El embaldosador de tiras</span> <span class="pz-tag">Ch 1</span></h2>
+<p class="note" id="st-rules"></p>
+</div>
+<aside class="box tool"><h3><span lang="es">Gafas de residuos</span></h3>
+<p style="margin:0"><span lang="es">Ponte las gafas para marcar la casilla (fila <i class="v">i</i>, columna <i class="v">j</i>) con <i class="v">i</i> + <i class="v">j</i> o <i class="v">i</i> − <i class="v">j</i>, módulo el largo de la tira. Cada marca tiene además su propio diseño. El contador bajo el tablero dice cuántas casillas libres llevan cada marca. Míralo antes de rendirte con un tablero.</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div aria-label="Tablero" class="seg" id="st-mode" role="group"></div>
+<div aria-label="Gafas" class="seg" id="st-glass" role="group"></div>
+<button id="st-clear" type="button"><span lang="es">Quitar todas las tiras</span></button>
+<button id="st-reset" type="button"><span lang="es">Tablero nuevo</span></button>
+</div>
+<div class="st" id="st-board" role="grid"></div>
+<p aria-live="polite" class="note" id="st-count"></p>
+<p aria-live="polite" class="status" id="st-stat"></p>
+<details class="box lab"><summary><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="es">Tablero de ajedrez: un dominó siempre cubre una casilla con <i class="v">i</i> + <i class="v">j</i> par y otra con <i class="v">i</i> + <i class="v">j</i> impar. Las dos esquinas que faltan tienen la misma paridad. Cuenta y explica por qué 31 dominós nunca caben.</span></li>
+<li><span lang="es">Tus dos huecos: si las dos casillas que faltan tienen distinta paridad, el tablero siempre se puede embaldosar (teorema de Gomory). Prueba varios pares. ¿Ves un camino largo y cerrado por las 64 casillas que lo explique?</span></li>
+<li><span lang="es">Tiras de 3: una tira de 1 × 3 cubre una casilla de cada marca 0, 1, 2, con cualquiera de las gafas. En el tablero completo de 8 × 8, las marcas aparecen 21, 22 y 21 veces con <i class="v">i</i> + <i class="v">j</i>. ¿Qué marca debe tener la casilla que falta? Haz lo mismo con <i class="v">i</i> − <i class="v">j</i>. ¿Dónde coinciden las dos respuestas?</span></li>
+<li><span lang="es">Las dos gafas dejan exactamente 4 casillas candidatas, y una búsqueda por computadora confirma que las 4 sí funcionan y ninguna otra. Encuentra un embaldosado para una de ellas y luego usa la simetría del tablero para obtener las otras tres.</span></li>
+<li><span lang="es">¿Y si las tiras tienen largo <i class="v">n</i>? Muestra que un tablero solo se puede embaldosar con tiras de 1 × <i class="v">n</i> si cada marca <i class="v">i</i> + <i class="v">j</i> mód <i class="v">n</i> aparece la misma cantidad de veces. Úsalo para mostrar que un tablero de 6 × 6 no se puede cubrir con tiras de 1 × 4, aunque 36 = 9 × 4.</span></li>
+</ol>
+</details>
+</div></section>
+<!-- ============ SEVEN COUNTRIES ON A DOUGHNUT ============ -->
+<section class="band alt" id="hexmap"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="es">Siete países en una dona</span> <span class="pz-tag">Ch 6</span></h2>
+<p class="note"><span lang="es">Este panal es el papel tapiz de un planeta con forma de dona: los mismos pocos países se repiten sin fin. El hexágono de la fila <i class="v">j</i>, lugar <i class="v">i</i> pertenece al país <i class="v">i</i> + <i class="v">k</i> · <i class="v">j</i> mód <i class="v">m</i>, y todas las copias de un país son el mismo país. Pinta los países de modo que dos vecinos nunca coincidan, con la menor cantidad de colores que puedas.</span></p>
+</div>
+<aside class="box tool"><h3><span lang="es">Aquí no bastan cuatro colores</span></h3>
+<p style="margin:0"><span lang="es">Cualquier mapa sobre una hoja plana se puede colorear con 4 colores. Una dona es distinta. Empieza con <i class="v">m</i> = 7 y <i class="v">k</i> = 3. Luego cambia <i class="v">m</i> y <i class="v">k</i>: ¿qué elecciones hacen que cada país toque a todos los demás?</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div class="field"><label class="lbl" for="hx-m"><span lang="es">Países</span> <i class="v">m</i> <output id="hx-m-o"></output></label><input id="hx-m" max="9" min="3" type="range" value="7"></div>
+<div class="field"><label class="lbl" for="hx-k"><span lang="es">Giro</span> <i class="v">k</i> <output id="hx-k-o"></output></label><input id="hx-k" max="8" min="0" type="range" value="3"></div>
+<button id="hx-clear" type="button"><span lang="es">Borrar pintura</span></button>
+</div>
+<div class="field"><span class="lbl"><span lang="es">Pincel</span></span><div aria-label="Pincel" class="seg pz-brush" id="hx-brush" role="group"></div></div>
+<div class="field"><span class="lbl"><span lang="es">Pinta un país (o haz clic en un hexágono)</span></span><div aria-label="Países" class="pz-keys" id="hx-countries" role="group"></div></div>
+<svg class="hx" id="hx-svg" role="img" viewbox="0 0 640 380"></svg>
+<p aria-live="polite" class="status" id="hx-stat"></p>
+<details class="box lab"><summary><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="es">Pasar a un hexágono vecino cambia (<i class="v">i</i>, <i class="v">j</i>) en (±1, 0), (0, ±1) o ±(1, −1). Muestra que el número de país cambia en ±1, ±<i class="v">k</i> o ±(<i class="v">k</i> − 1) mód <i class="v">m</i>.</span></li>
+<li><span lang="es">Para <i class="v">m</i> = 7 y <i class="v">k</i> = 3 esos seis pasos son 1, 6, 3, 4, 2, 5: todos los residuos no nulos módulo 7. Así que cada país toca a los otros seis, y hacen falta 7 colores. ¿Qué otro <i class="v">k</i> logra esto con <i class="v">m</i> = 7?</span></li>
+<li><span lang="es">¿Por qué ninguna elección con <i class="v">m</i> ≥ 8 hace que cada país toque a todos los demás? (Cada hexágono tiene solo 6 vecinos.) Una computadora revisó cada <i class="v">m</i> del 3 al 12 y está de acuerdo: 7 es el récord. Heawood demostró en 1890 que en una dona 7 colores siempre alcanzan.</span></li>
+<li><span lang="es">¿Qué falla con <i class="v">k</i> = 0 o <i class="v">k</i> = 1? Encuentra todos los (<i class="v">m</i>, <i class="v">k</i>) donde bastan 3 colores. (Pista: un panal plano se puede colorear con <i class="v">i</i> − <i class="v">j</i> mód 3.)</span></li>
+</ol>
+</details>
+</div></section>
+<!-- ============ RAINBOW TRIANGLES (SPERNER) ============ -->
+<section class="band" id="rainbow"><div class="wrap">
+<div class="two" style="align-items:start">
+<div>
+<h2><span lang="es">Triángulos arcoíris</span> <span class="pz-tag">Ch 0</span></h2>
+<p class="note"><span lang="es">Dos jugadores colorean por turnos los puntos de una cuadrícula triangular. Las tres esquinas ya tienen los colores ●, ▲ y ■. Un punto sobre un lado solo puede usar los colores de las dos esquinas de ese lado; los puntos interiores pueden usar cualquier color. Un triangulito con los tres colores es un <b>arcoíris</b>. Quien haga el primer arcoíris pierde. ¿Puede terminar el juego sin ninguno?</span></p>
+</div>
+<aside class="box tool"><h3><span lang="es">Sigue después del juego</span></h3>
+<p style="margin:0"><span lang="es">Cuando alguien pierda, sigue llenando el tablero y mira el contador de arcoíris. Llénalo de muchas maneras distintas. ¿Qué es siempre cierto del número de arcoíris?</span></p></aside>
+</div>
+<div class="row pz-ctl">
+<div aria-label="Tamaño" class="seg" id="rb-size" role="group"></div>
+<div aria-label="Rival" class="seg" id="rb-who" role="group"></div>
+<button class="primary" id="rb-new" type="button"><span lang="es">Nuevo juego</span></button>
+</div>
+<div class="field"><span class="lbl"><span lang="es">Tu color</span></span><div aria-label="Color" class="seg pz-brush" id="rb-brush" role="group"></div></div>
+<svg class="rb" id="rb-svg" role="group" viewbox="0 0 520 470"></svg>
+<p aria-live="polite" class="status" id="rb-stat"></p>
+<details class="box lab"><summary><span lang="es">Explícalo</span></summary>
+<ol>
+<li><span lang="es">Llama <b>puerta</b> a una arista corta cuyos extremos sean ● y ▲. Recorre el lado de abajo desde la esquina ● hasta la esquina ▲. ¿Por qué pasas por un número impar de puertas? (Cada puerta te cambia entre ● y ▲, y terminas en el otro.)</span></li>
+<li><span lang="es">Cuenta las puertas de cada triangulito. Un arcoíris tiene exactamente 1. Cualquier otro triangulito tiene 0 o 2. Suma sobre todos los triangulitos: las puertas interiores se cuentan dos veces, las del borde una vez. Concluye, módulo 2, que el número de arcoíris es impar. Es el lema de Sperner (1928).</span></li>
+<li><span lang="es">Así que el juego nunca termina en empate. ¿Y si se quita la regla de los lados y los puntos del borde pueden usar cualquier color? Encuentra un tablero lleno sin ningún arcoíris.</span></li>
+<li><span lang="es">Sigue las puertas: empieza afuera, en una puerta del borde, y camina de triángulo en triángulo cruzando puertas. ¿Por qué el camino debe terminar dentro de un arcoíris? (Este camino es como las computadoras encuentran puntos fijos, y demuestra el teorema del punto fijo de Brouwer.)</span></li>
+</ol>
+</details>
+</div></section>
+</div>
+<div aria-labelledby="tb-court" class="tabpanel pz ct" data-lang="en" id="tab-court" role="tabpanel">
+<section class="band hero panel-hero"><div class="wrap two">
+<div>
+<div class="kicker"><span lang="es">La Sala de Juegos · Tribunal de las Criaturas</span></div>
+<h2 class="ph"><span lang="es">El Tribunal de las Criaturas</span></h2>
+<p class="lede"><span lang="es">Dos criaturas de las islas no se ponen de acuerdo, y tú eres el juez. A veces una tiene razón, a veces ambas, a veces ninguna. Cada regla equivocada aquí es un teorema verdadero que salió de casa: funciona en el hábitat de su criatura (primos, parejas coprimas, movimientos con signo) y se rompe fuera de él. Descubre dónde vive cada regla y luego escribe el tratado de paz que ambas criaturas puedan firmar.</span></p>
+<div aria-label="Language / Idioma" class="pz-lang" role="group"><button aria-pressed="true" class="lg" data-lang="en" lang="en" type="button">English</button><button aria-pressed="false" class="lg" data-lang="es" lang="es" type="button">Español</button></div>
+</div>
+<aside class="box thm"><h3><span lang="es">Cómo va un caso</span></h3>
+<ol class="pz-list">
+<li><span lang="es"><b>Se oyó.</b> Lee ambas afirmaciones y sus razones.</span></li>
+<li><span lang="es"><b>Corazonada.</b> Apuesta de 0 a 3 gotas de juego antes de probar.</span></li>
+<li><span lang="es"><b>Banco.</b> Prueba números. Un contraejemplo hunde una afirmación; los ejemplos solos nunca la prueban.</span></li>
+<li><span lang="es"><b>Fallo.</b> A tiene razón, B tiene razón, ambos o ninguno.</span></li>
+<li><span lang="es"><b>Tratado de paz.</b> Elige el enunciado reparado. Va a tu diario de viaje.</span></li>
+</ol>
+<p aria-live="polite" class="small" id="ct-purse"></p></aside>
+</div></section>
+<section class="band alt" id="court"><div class="wrap">
+<h3><span lang="es">La lista de casos: 24</span></h3>
+<div id="ct-docket"><p class="small">El Tribunal de las Criaturas necesita JavaScript.</p></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="ct-casebox" hidden id="ct-case"></div>
+<p class="small" style="margin-top:18px"><span lang="es">Para clases: imprime las afirmaciones, da a cada pareja una tarjeta de criatura y deja que cada lado defienda a su criatura dos minutos antes de cambiar. Pregunta "¿Dónde vive esta regla?" en vez de "¿Quién se equivoca?".</span></p>
+</div></section>
+</div>
+<section class="band alt"><div class="wrap pager"><a href="workshop.html">← El Taller</a><a href="observatory.html">El Observatorio →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · La Sala de Juegos · borrador · UCI Math CEO</div></footer>
+<script src="book.js?v=8c6c796db1"></script>
+<script src="rooms.js?v=dfbc8760ac"></script>
+<script src="tower-mancala.js?v=81a92069ba"></script>
+<script src="puzzles.js?v=23068c3482"></script>
+<script src="court-cases.js?v=8e61702cce"></script>
+<script src="court.js?v=df3f90e9e7"></script>
+<script>
+{
+const R=MWR,{$}=R;
+/* ---------- Kalah: 0-5 you, 6 your store, 7-12 computer, 13 its store ---------- */
+let B=[],turn=0,over=false,marks=false,lastHole=-1;
+function sow(b,p,who){b=b.slice();let s=b[p];b[p]=0;let i=p;const skip=who===0?13:6;while(s>0){i=(i+1)%14;if(i===skip)continue;b[i]++;s--}
+  let extra=false;const store=who===0?6:13;
+  if(i===store)extra=true;else{const mine=who===0?(i>=0&&i<=5):(i>=7&&i<=12);if(mine&&b[i]===1&&b[12-i]>0){b[store]+=b[12-i]+1;b[i]=0;b[12-i]=0}}
+  let end=false;const a=b.slice(0,6).reduce((x,y)=>x+y,0),c=b.slice(7,13).reduce((x,y)=>x+y,0);
+  if(a===0||c===0){b[6]+=a;b[13]+=c;for(let k=0;k<6;k++)b[k]=0;for(let k=7;k<13;k++)b[k]=0;end=true}
+  return {b,extra,end,last:i}}
+function moves(b,who){const r=[];for(let k=who===0?0:7;k<(who===0?6:13);k++)if(b[k]>0)r.push(k);return r}
+function search(b,who,depth,al,be){const ms=moves(b,who);if(depth===0||!ms.length)return [b[13]-b[6],null];
+  let best=who===1?-1e9:1e9,bm=ms[0];
+  for(const m of ms){const r=sow(b,m,who);let v;if(r.end)v=r.b[13]-r.b[6];else if(r.extra)v=search(r.b,who,depth-1,al,be)[0];else v=search(r.b,1-who,depth-1,al,be)[0];
+    if(who===1){if(v>best){best=v;bm=m}al=Math.max(al,v)}else{if(v<best){best=v;bm=m}be=Math.min(be,v)}if(be<=al)break}
+  return [best,bm]}
+function draw(){const bd=$('#board');const pit=i=>{const yours=i<6,d=6-i,s=B[i];const land=yours?((i+s)%13):0;const ex=marks&&yours&&s>0&&(s%13)===(d%13);
+    const lm=marks&&yours&&s>0?`<small>${ex?'¡almacén!':'→ '+(()=>{let j=i,k=s;while(k>0){j=(j+1)%14;if(j===13)continue;k--}return j<6?'pit '+(j+1):j===6?'store':'theirs'})()}</small>`:'';
+    return `<button class="pit${ex?' extra':''}${i===lastHole?' last':''}" data-i="${i}" ${(!yours||turn!==0||over||!s)?'disabled':''} aria-label="${yours?'Tu hoyo '+(i+1):'Hoyo de la computadora '+(13-i)}: ${s} seeds${ex?', cae en tu almacén':''}">${s}${lm}</button>`};
+  bd.innerHTML=`<div class="store" style="grid-column:1" aria-label="Computer store: ${B[13]} seeds"><small>computer</small>${B[13]}</div>`+
+    [12,11,10,9,8,7].map((i,c)=>`<div style="grid-column:${c+2};grid-row:1">${pit(i)}</div>`).join('')+
+    [0,1,2,3,4,5].map((i,c)=>`<div style="grid-column:${c+2};grid-row:2">${pit(i)}</div>`).join('')+
+    `<div class="store" style="grid-column:8" aria-label="Your store: ${B[6]} seeds"><small>you</small>${B[6]}</div>`}
+function status(t){$('#mstat').textContent=t}
+function finish(){over=true;draw();status(B[6]>B[13]?`Ganaste, ${B[6]} to ${B[13]}!`:B[6]<B[13]?`Gana la computadora, ${B[13]} to ${B[6]}. Vuelve a intentarlo con las marcas de Lucía.`:`Empate, ${B[6]} to ${B[13]}.`)}
+function cpu(){if(over)return;status('La computadora está pensando…');setTimeout(()=>{const[,m]=search(B,1,7,-1e9,1e9);const r=sow(B,m,1);B=r.b;lastHole=r.last;
+  if(r.end)return finish();if(r.extra){draw();status(`La computadora sembró el hoyo ${13-m} y cayó en su almacén: vuelve a tirar.`);return cpu()}turn=0;draw();status(`La computadora sembró su hoyo ${13-m}. Te toca.`)},500)}
+$('#board').addEventListener('click',e=>{const p=e.target.closest('.pit');if(!p||p.disabled||turn!==0||over)return;const i=+p.dataset.i;const r=sow(B,i,0);B=r.b;lastHole=r.last;
+  if(r.end)return finish();if(r.extra){draw();status('Tu última semilla cayó en tu almacén: ¡tira otra vez!');return}turn=1;draw();cpu()});
+function newGame(){const s=+$('#seeds').value;B=[s,s,s,s,s,s,0,s,s,s,s,s,s,0];turn=0;over=false;lastHole=-1;draw();status('Te toca: elige un hoyo de la fila de abajo.')}
+$('#mnew').onclick=newGame;$('#seeds').onchange=newGame;
+$('#marks').onclick=e=>{marks=!marks;e.target.setAttribute('aria-pressed',marks);draw()};
+newGame();
+
+/* ---------- Hot potato (Josephus) ---------- */
+let ring=[],out=[],pos=0,pn=10,pk=2,timer=0;
+function presetP(){clearInterval(timer);pn=+$('#pn').value;pk=+$('#pk').value;ring=Array.from({length:pn},(_,i)=>i+1);out=[];pos=0;$('#guess').max=pn;drawP();$('#pstat').textContent=`${pn} jugadores, cada ${pk === 2 ? 'second' : pk+'th'} queda fuera. Haz tu apuesta y luego juega.`}
+function stepP(){if(ring.length<=1)return false;pos=(pos+pk-1)%ring.length;out.push(ring.splice(pos,1)[0]);if(pos>=ring.length)pos=0;drawP();return ring.length>1}
+function drawP(){const cv=$('#cv-p'),[g,W,H]=R.ctx(cv),cx=W/2,cy=H/2,rad=Math.min(W,H)*0.4,r=Math.min(22,rad*Math.PI/pn*0.8);g.clearRect(0,0,W,H);
+  for(let i=1;i<=pn;i++){const a=-Math.PI/2+2*Math.PI*(i-1)/pn,x=cx+rad*Math.cos(a),y=cy+rad*Math.sin(a),alive=ring.includes(i),isNext=alive&&ring[pos]===i&&ring.length>1;
+    g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=alive?(ring.length===1?R.col('--brass'):R.col('--sea')):R.col('--panel');g.fill();g.lineWidth=isNext?3:1;g.strokeStyle=isNext?R.col('--ember'):R.col('--line');g.stroke();
+    g.fillStyle=alive?'#fff':R.col('--mute');g.font=`700 ${Math.max(10,r*0.8)}px Roboto, sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(i,x,y)}
+  if(out.length){g.fillStyle=R.col('--mute');g.font='13px Roboto, sans-serif';g.fillText('out: '+out.slice(-12).join(', ')+(out.length>12?' …':''),cx,cy)}
+  cv.setAttribute('aria-label',`Círculo de ${pn} jugadores; siguen dentro: ${ring.join(', ')}`)}
+function result(){const g=+$('#guess').value,s=ring[0];let msg=`Jugador ${s} survives. ${g===s?'¡Le atinaste!':'Tu apuesta fue '+g+'.'}`;
+  if(pk===2){let m=1;while(m*2<=pn)m*=2;const L=pn-m;msg+=`\n${pn} = ${m} + ${L}, y quien sobrevive es 2 × ${L} + 1 = ${2*L+1}.`}
+  $('#pstat').textContent=msg}
+$('#pgo').onclick=()=>{presetP();clearInterval(timer);if(R.reduce){while(stepP());result();return}timer=setInterval(()=>{if(!stepP()){clearInterval(timer);result()}},Math.max(120,1800/pn))};
+$('#pstep').onclick=()=>{if(!stepP())result();else $('#pstat').textContent=`Fuera hasta ahora: ${out.join(', ')}.`};
+$('#preset').onclick=presetP;R.range('pn',presetP);R.range('pk',presetP);
+presetP();new ResizeObserver(drawP).observe($('#cv-p'));MW.onTheme(drawP);
+}
+</script>
+<script>
+{
+const R=MWR,{$}=R;
+const val=c=>/[0-9]/.test(c)?+c:c.charCodeAt(0)-87;
+const COLS=['#c8401a','#0c5f73','#9a6b12','#7a4f9a','#2f7d4f','#d81159','#1d6fa5','#e0a019','#4b5563','#b4549a'];
+let P=[4,4,1],balls=[],T=0,last=0,paused=false,raf=0;
+function check(s){const p=s.length,sum=s.reduce((a,b)=>a+b,0),land=s.map((t,i)=>(i+t)%p);
+  const counts={};land.forEach(x=>counts[x]=(counts[x]||0)+1);
+  return {p,sum,avgOK:sum%p===0,n:sum/p,land,ok:sum%p===0&&new Set(land).size===p,dup:Object.keys(counts).filter(k=>counts[k]>1).map(Number)}}
+function simulate(s){const n=s.reduce((a,b)=>a+b,0)/s.length,landAt={},bs=[];
+  for(let i=0;i<400;i++){const t=s[i%s.length];if(t===0)continue;let b=landAt[i];if(b===undefined){b=bs.length;bs.push({segs:[],born:i})}delete landAt[i];bs[b].segs.push({i,t});landAt[i+t]=b}
+  return bs}
+function load(str){str=(str||'').toLowerCase().replace(/[^0-9a-z]/g,'');if(!str){$('#info').textContent='Escribe un siteswap, como 3 o 441.';return}
+  const s=[...str].map(val),c=check(s);P=s;
+  const landTxt=s.map((t,i)=>`${i}+${t}`).join(', ');
+  let msg=`Patrón ${str}, longitud ${c.p}. Suma ${c.sum}, promedio ${+(c.sum/c.p).toFixed(2)}.\n`;
+  if(!c.avgOK)msg+=`El promedio no es un número entero, así que ninguna cantidad de pelotas sirve.`;
+  else{msg+=`Tiempos de caída (${landTxt}) mod ${c.p} = ${c.land.join(', ')}.\n`;
+    const od=s.filter(t=>t%2).length;msg+=c.ok?`Todos distintos: funciona, con ${c.n} ball${c.n===1?'':'s'}. ${od} lanzamientos impares${od===1?' crosses':': cruzan'} de mano en cada vuelta.`:`${c.dup.length>1?'Los tiempos':'El tiempo'} ${c.dup.join(', ')} ${c.dup.length>1?'get':'gets'} dos pelotas a la vez: choque. El promedio dice ${c.n} pelotas, pero el truco no se puede hacer.`}
+  $('#info').textContent=msg;
+  balls=c.ok?simulate(s):[];T=0;drawLadder(s,c);
+  $('#cv-j').setAttribute('aria-label',c.ok?`Un malabarista haciendo ${str} with ${c.n} balls`:`Patrón ${str} no se puede hacer con malabares`);
+  if(!c.ok)drawJ()}
+const PRE=['3','4','5','441','531','51','423','534','633','55500','7441','432','543','45'];
+R.seg('pre',PRE.map(p=>[p,p]),'441',v=>{$('#ss').value=v;load(v)});
+$('#go').onclick=()=>{R.pressSeg('pre',$('#ss').value);load($('#ss').value)};
+$('#ss').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
+R.range('sp');
+$('#pause').onclick=e=>{paused=!paused;e.target.setAttribute('aria-pressed',paused);e.target.textContent=paused?'Reanudar':'Pausa'};
+$('#j-still').onclick=()=>R.still('#cv-j','#j-out','un patrón de malabares');
+
+function drawJ(){const cv=$('#cv-j'),[g,W,H]=R.ctx(cv);g.clearRect(0,0,W,H);
+  const hy=H*0.8,hx=W*0.2,cx=W/2,hand=k=>cx+(k?-1:1)*hx;
+  g.strokeStyle=R.col('--mute');g.lineWidth=5;g.lineCap='round';
+  g.beginPath();g.arc(cx,H*0.62,W*0.05,0,7);g.stroke();
+  g.beginPath();g.moveTo(cx,H*0.67);g.lineTo(cx,H*0.95);g.moveTo(cx,H*0.72);g.lineTo(hand(0),hy+6);g.moveTo(cx,H*0.72);g.lineTo(hand(1),hy+6);g.stroke();
+  [0,1].forEach(k=>{g.fillStyle=R.col('--brass');g.beginPath();g.ellipse(hand(k),hy+8,W*0.04,W*0.018,0,0,7);g.fill()});
+  if(!balls.length){g.fillStyle=R.col('--ember');g.font=`700 ${W*0.05}px Roboto, sans-serif`;g.textAlign='center';g.fillText('¡Choque!',cx,H*0.3);return}
+  const maxT=Math.max(...P),top=hy-H*0.08,scale=(H*0.68)/Math.pow(Math.max(maxT-0.5,1),2);
+  balls.forEach((b,bi)=>{let pos=null;
+    for(const sg of b.segs){const fl=sg.t===1?0.5:sg.t-0.5;
+      if(T>=sg.i&&T<sg.i+sg.t){const s=(T-sg.i)/fl,from=hand(sg.i%2),to=hand((sg.i+sg.t)%2);
+        if(s<=1){const x=from+(to-from)*s,h=sg.t<=1?H*0.02:scale*fl*fl/4*1.0;pos=[x,top-4*h*s*(1-s)]}else pos=[to,top];break}}
+    if(!pos&&T>=b.born-0.6&&T<b.born)pos=[hand(b.born%2),top];
+    if(pos){g.fillStyle=COLS[bi%COLS.length];g.beginPath();g.arc(pos[0],pos[1],W*0.025,0,7);g.fill();g.strokeStyle='rgba(0,0,0,.3)';g.lineWidth=1.5;g.stroke()}})}
+function loop(ts){const dt=last?(ts-last)/1000:0;last=ts;if(!paused&&balls.length&&!R.reduce)T+=dt*+$('#sp').value;if(T>380)T=0;drawJ();raf=requestAnimationFrame(loop)}
+if(R.reduce){$('#pause').textContent='Paso';$('#pause').onclick=()=>{T+=0.25;drawJ()}}
+raf=requestAnimationFrame(loop);
+
+function drawLadder(s,c){const cv=$('#cv-l'),[g,W,H]=R.ctx(cv);g.clearRect(0,0,W,H);
+  const beats=Math.max(12,s.length*3),dx=(W-40)/beats,x=i=>20+i*dx+dx/2,yR=H*0.3,yL=H*0.75,y=i=>i%2?yL:yR;
+  g.fillStyle=R.col('--mute');g.font='13px Roboto, sans-serif';g.fillText('right',4,yR-14);g.fillText('left',4,yL+24);
+  const landCount={};
+  for(let i=0;i<beats;i++){const t=s[i%s.length];if(!t)continue;const j=i+t;landCount[j]=(landCount[j]||0)+1;
+    const x1=x(i),x2=x(j),y1=y(i),y2=y(j);g.strokeStyle=COLS[(i%s.length)%COLS.length];g.lineWidth=2;g.beginPath();
+    const mx=(x1+x2)/2,lift=Math.min(H*0.25,dx*t*0.35)*(y1===y2?(y1===yR?-1:1):0);
+    g.moveTo(x1,y1);g.quadraticCurveTo(mx,(y1+y2)/2+lift,Math.min(x2,W-4),x2>W?y1+(y2-y1)*((W-4-x1)/(x2-x1)):y2);g.stroke()}
+  for(let i=0;i<beats;i++){const bad=(landCount[i]||0)>1;g.beginPath();g.arc(x(i),y(i),bad?8:5,0,7);g.fillStyle=bad?R.col('--ember'):R.col('--ink');g.fill();
+    g.fillStyle=R.col('--mute');g.font='12px "Roboto Mono", monospace';g.textAlign='center';g.fillText(String(s[i%s.length]),x(i),y(i)+(i%2?-12:20))}
+  g.textAlign='left';
+  cv.setAttribute('aria-label',`Diagrama de escalera de ${s.join('')}: ${c.ok?'sin choques':'choques en los tiempos marcados en grande'}`)}
+
+function finder(){const p=+$('#fp').value,b=+$('#fb').value,maxT=p*b,found={};let total=0;
+  const rec=(arr)=>{if(arr.length===p){const c=check(arr);if(c.ok&&c.n<b){total++;(found[c.n]=found[c.n]||[]).push(arr.map(t=>t<10?t:String.fromCharCode(87+t)).join(''))}return}
+    for(let t=0;t<=maxT;t++){arr.push(t);rec(arr);arr.pop()}};
+  rec([]);
+  $('#fres').innerHTML=`Longitud ${p}, menos de ${b} balls: <b>${total}</b> patterns.\n`+Object.keys(found).map(n=>`${n} ball${n==='1'?'':'s'}: `+found[n].slice(0,60).map(s=>`<button type="button" class="ssb" data-s="${s}" style="min-height:32px;padding:2px 8px;margin:2px">${s}</button>`).join('')+(found[n].length>60?' …':'')).join('\n')}
+R.range('fp',finder);R.range('fb',finder);
+$('#fres').addEventListener('click',e=>{const b=e.target.closest('.ssb');if(!b)return;$('#ss').value=b.dataset.s;load(b.dataset.s);$('#yard').scrollIntoView({behavior:'smooth'})});
+load('441');finder();
+new ResizeObserver(()=>{drawLadder(P,check(P))}).observe($('#cv-l'));
+MW.onTheme(()=>{drawLadder(P,check(P))});
+}
+</script>
+<script>
+document.querySelectorAll('button.watch').forEach(b=>b.addEventListener('click',()=>{const ss=document.getElementById('ss');ss.value=b.dataset.ss;document.getElementById('go').click();document.getElementById('yard').scrollIntoView({behavior:(matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth')})}));
+</script>
+<script>
+{
+const tabs=[...document.querySelectorAll('.tabbar [role=tab]')],panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
+function show(i,focus){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1;panels[j].hidden=j!==i});if(focus)tabs[i].focus();
+  window.dispatchEvent(new Event('resize'))}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>{show(i);history.replaceState(null,'','#'+t.dataset.key)});
+  t.addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();show((i+(k==='ArrowRight'?1:tabs.length-1))%tabs.length,true)}})});
+function route(){const h=decodeURIComponent(location.hash.slice(1));let i=tabs.findIndex(t=>t.dataset.key===h);let el=null;
+  if(i<0&&h){el=document.getElementById(h);if(el)i=panels.findIndex(p=>p.contains(el))}
+  show(i<0?0:i);if(el)setTimeout(()=>el.scrollIntoView(),60);else if(h&&i>=0)setTimeout(()=>document.querySelector('.tabbar').scrollIntoView(),60)}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

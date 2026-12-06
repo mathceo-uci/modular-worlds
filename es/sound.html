@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>La Sala de Sonido</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=78c28d5a2b" rel="stylesheet">
+<style>
+.piece .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:860px){.piece .wrap{grid-template-columns:minmax(0,1fr)}}
+.easel{position:relative;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--panel)}
+.easel.wide{aspect-ratio:16/10}
+.easel canvas{position:absolute;inset:0;width:100%;height:100%}
+.panel{display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field .lbl{display:flex;justify-content:space-between;gap:8px;font-size:15px;color:var(--mute)}
+.field .lbl output{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--sea);height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:40px}
+.seg button[aria-pressed=true],button.on{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+.note{font-size:15px;color:var(--mute)}
+.keys{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.keys button{min-height:44px;padding:0;font-size:14px}
+.keys button.now{background:var(--brass);color:var(--bg);border-color:var(--brass)}
+fieldset.track{border:1px solid var(--line);border-radius:12px;padding:10px 14px 12px;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 14px}
+fieldset.track legend{font-weight:700;padding:0 6px;display:flex;gap:10px;align-items:center}
+fieldset.track .wide2{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+fieldset.track .pat{font-family:'Roboto Mono',monospace;font-size:15px;letter-spacing:.06em}
+@media(max-width:520px){fieldset.track{grid-template-columns:minmax(0,1fr)}}
+.status{text-align:left;white-space:pre-line;font-family:'Roboto Mono',monospace;font-size:15px;background:var(--code);border-radius:10px;padding:10px 12px;margin:0;overflow-wrap:anywhere}
+.mixer{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.mixer .field{min-width:220px;flex:1}
+</style>
+</head>
+<body>
+<nav aria-label="Secciones de la Sala de Sonido" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#multiples">Máquina de múltiplos</a><a href="#phase">Palmas en desfase</a><a href="#clock">Reloj de notas</a><a href="#drums">Círculo de tambores de Euclides</a><a href="#melody">Melodías de residuos</a><a href="studio.html">El Estudio</a>
+</div></nav>
+<header class="band hero"><div class="wrap two">
+<div>
+<div class="kicker">El Estudio</div>
+<h1>La Sala de Sonido</h1>
+<p class="lede">Detrás del Estudio hay un camarote más pequeño con un cajón, un cencerro y un teclado viejo. Mateo lo llama la Sala de Sonido. Aquí la aritmética del viaje es algo que se oye: las notas dan la vuelta a un reloj de 12 y el algoritmo de Euclides lleva el ritmo.</p>
+<p>Usa audífonos o baja un poco el volumen de tus bocinas antes de empezar. Nada suena hasta que presionas un botón.</p>
+</div>
+<aside class="box thm">
+<h3>Volumen</h3>
+<div class="mixer">
+<div class="field"><label class="lbl" for="vol">Volumen general<output id="vol-o">60%</output></label><input id="vol" max="1" min="0" step="0.05" type="range" value="0.6"></div>
+<button id="stopall">Detener todo el sonido</button>
+</div>
+<p class="note" style="margin:8px 0 0">Cada sonido de aquí lo produce tu navegador a partir de las reglas de la página: no hay grabaciones.</p>
+</aside>
+</div></header>
+<section class="band piece" id="multiples"><div class="wrap">
+<div><div class="easel wide"><canvas aria-label="Tiempos de cada voz" id="cv-mult" role="img"></canvas></div>
+<p class="note">Cada fila es una voz. Un punto significa que esa voz toca en ese tiempo. Columnas doradas: todas las voces activas tocan juntas.</p></div>
+<div class="panel">
+<div><div class="kicker">Capítulos 0, 1 y 2</div><h2>La máquina de múltiplos</h2>
+<p class="note">Cada voz toca cada <i class="v">a</i> tiempos, empezando en el tiempo <i class="v">b</i>: tiempos <i class="v">b</i>, <i class="v">b</i> + <i class="v">a</i>, <i class="v">b</i> + 2<i class="v">a</i>, … Eso es un Libro, convertido en ritmo. Empieza con tiempos pares e impares, y luego pregúntate: ¿cuándo tocan juntas dos voces?</p></div>
+<div class="field"><span class="lbl">Empieza con</span><div class="seg" id="mu-pre"></div></div>
+<div class="panel" id="mu-tracks" style="gap:10px"></div>
+<div class="field"><label class="lbl" for="mu-sp">Velocidad (tiempos por minuto)<output id="mu-sp-o"></output></label><input id="mu-sp" max="400" min="60" step="10" type="range" value="200"></div>
+<div class="row"><button class="primary" id="mu-play">Hacer sonar la máquina</button></div>
+<p aria-live="polite" class="status" id="mu-info"></p>
+</div>
+</div></section>
+<section class="band alt piece" id="phase"><div class="wrap">
+<div><div class="easel wide"><canvas aria-label="Dos pares de palmas" id="cv-phase" role="img"></canvas></div>
+<p class="note">Fila de arriba: las palmas A, que nunca cambian. Fila de abajo: las palmas B, que se adelantan un tiempo cada pocas rondas.</p></div>
+<div class="panel">
+<div><div class="kicker">Capítulos 1 y 2</div><h2>Palmas en desfase</h2>
+<p class="note">Dos personas aplauden el mismo ritmo de 12 tiempos. Cada pocas rondas, las palmas B saltan un tiempo hacia adelante. Los ritmos se enredan en patrones nuevos y, tras 12 saltos, vuelven a estar juntos. El compositor Steve Reich construyó una obra famosa, <i>Clapping Music</i> (1972), sobre esta idea; aquí haces la tuya.</p></div>
+<div class="field"><span class="lbl">Tu ritmo de 12 tiempos (presiona los tiempos para cambiarlo)</span><div aria-label="Tiempos del ritmo" class="seg" id="ph-pat" role="group"></div></div>
+<div class="field"><label class="lbl" for="ph-reps">Rondas antes de cada salto<output id="ph-reps-o"></output></label><input id="ph-reps" max="6" min="1" type="range" value="2"></div>
+<div class="field"><label class="lbl" for="ph-sp">Velocidad (tiempos por minuto)<output id="ph-sp-o"></output></label><input id="ph-sp" max="480" min="120" step="10" type="range" value="300"></div>
+<div class="row"><button class="primary" id="ph-play">Aplaudir</button></div>
+<p aria-live="polite" class="status" id="ph-info"></p>
+<div class="box tool" style="margin:0"><h3>Pregúntate por qué</h3><p style="margin:0">Tras <i class="v">s</i> saltos, las palmas B tocan el ritmo desplazado <i class="v">s</i> mod 12. ¿Por qué vuelven a estar juntas tras 12 saltos, y nunca antes (para la mayoría de los ritmos)? Encuentra un ritmo que vuelva a coincidir tras solo 4 saltos. ¿Qué tiene de especial?</p></div>
+</div>
+</div></section>
+<section class="band piece" id="clock"><div class="wrap">
+<div><div class="easel"><canvas aria-label="Un reloj de 12 notas musicales" id="cv-clock" role="img"></canvas></div></div>
+<div class="panel">
+<div><div class="kicker">El Puerto del Reloj</div><h2>El reloj de notas</h2>
+<p class="note">Un piano se repite cada 12 teclas, así que los músicos ya cuentan las notas mod 12: C (do) es 0, C♯ (do♯) es 1, y así hasta B (si), que es 11. Elige un paso <i class="v">s</i> y camina alrededor del reloj: 0, <i class="v">s</i>, 2<i class="v">s</i>, 3<i class="v">s</i>, … mod 12, hasta volver a casa.</p></div>
+<div class="field"><span class="lbl">Pasos famosos</span><div class="seg" id="clock-pre"></div></div>
+<div class="field"><label class="lbl" for="clock-s">Paso s<output id="clock-s-o"></output></label><input id="clock-s" max="11" min="1" type="range" value="7"></div>
+<div class="field"><label class="lbl" for="clock-sp">Velocidad (notas por minuto)<output id="clock-sp-o"></output></label><input id="clock-sp" max="400" min="60" step="10" type="range" value="180"></div>
+<div class="row"><button class="primary" id="clock-play">Tocar el recorrido</button></div>
+<p aria-live="polite" class="status" id="clock-info"></p>
+<div class="field"><span class="lbl">O toca una sola nota</span><div class="keys" id="clock-keys"></div></div>
+<div class="box tool" style="margin:0"><h3>Escucha y luego pregúntate por qué</h3>
+<p style="margin:0">¿Qué pasos visitan las 12 notas antes de volver a casa? ¿Cuáles se atoran en 6, 4 o 3 notas? Encuentra una regla con el mcd. Luego compara los pasos 5 y 7: las mismas notas, en orden opuesto. ¿Por qué? (Pista: 5 ≡ −7 mod 12.)</p></div>
+</div>
+</div></section>
+<section class="band alt piece" id="drums"><div class="wrap">
+<div><div class="easel"><canvas aria-label="Anillos de ritmo" id="cv-drums" role="img"></canvas></div>
+<p class="note">Cada anillo es una pista. Los puntos son pulsos; los puntos rellenos son golpes. Une los golpes y obtienes el polígono del ritmo.</p></div>
+<div class="panel">
+<div><div class="kicker">Capítulo 3, La Forja de Euclides</div><h2>El círculo de tambores de Euclides</h2>
+<p class="note">Reparte <i class="v">k</i> golpes de la forma más pareja posible entre <i class="v">n</i> pulsos. La receta para "lo más parejo posible" es el algoritmo de Euclides disfrazado, y los ritmos que produce, escritos E(<i class="v">k</i>, <i class="v">n</i>), se tocan en todo el mundo.</p></div>
+<div class="field"><span class="lbl">Ritmos de todo el mundo</span><div class="seg" id="drum-pre"></div></div>
+<div class="panel" id="tracks" style="gap:10px"></div>
+<div class="field"><label class="lbl" for="drum-sp">Velocidad (pulsos por minuto)<output id="drum-sp-o"></output></label><input id="drum-sp" max="600" min="120" step="10" type="range" value="320"></div>
+<div class="row"><button class="primary" id="drum-play">Tocar el círculo</button></div>
+<p aria-live="polite" class="status" id="drum-info"></p>
+<div class="box tool" style="margin:0"><h3>Escucha y luego pregúntate por qué</h3>
+<p style="margin:0">Prueba "3 contra 4": las pistas empiezan juntas, se separan y vuelven a encontrarse. ¿Tras cuántos pulsos? Cambia las longitudes y predice el punto de encuentro antes de presionar reproducir. Esto es el mcm, y es el corazón del Teorema Chino del Resto del Capítulo 8.</p></div>
+</div>
+</div></section>
+<section class="band piece" id="melody"><div class="wrap">
+<div><div class="easel wide"><canvas aria-label="Rollo de la melodía" id="cv-mel" role="img"></canvas></div></div>
+<div class="panel">
+<div><div class="kicker">El Puerto del Reloj y El Faro de Fermat</div><h2>Melodías de residuos</h2>
+<p class="note">Pon <i class="v">m</i> notas de una escala en fila, numeradas de 0 a <i class="v">m</i> − 1. La melodía toca la nota (<i class="v">a</i>·<i class="v">k</i> + <i class="v">b</i>) mod <i class="v">m</i> para <i class="v">k</i> = 0, 1, 2, … y se repite cuando los residuos empiezan a repetirse.</p></div>
+<div class="field"><span class="lbl">Escala</span><div class="seg" id="mel-scale"></div></div>
+<div class="field"><label class="lbl" for="mel-m">Notas en la fila m<output id="mel-m-o"></output></label><input id="mel-m" max="16" min="2" type="range" value="10"></div>
+<div class="field"><label class="lbl" for="mel-a">Multiplicador a<output id="mel-a-o"></output></label><input id="mel-a" max="15" min="0" type="range" value="3"></div>
+<div class="field"><label class="lbl" for="mel-b">Desplazamiento b<output id="mel-b-o"></output></label><input id="mel-b" max="15" min="0" type="range" value="0"></div>
+<div class="field"><label class="lbl" for="mel-sp">Velocidad (notas por minuto)<output id="mel-sp-o"></output></label><input id="mel-sp" max="480" min="60" step="10" type="range" value="240"></div>
+<div class="row"><button class="primary" id="mel-play">Tocar la melodía</button><button id="mel-rand">Sorpréndeme</button></div>
+<p aria-live="polite" class="status" id="mel-info"></p>
+<div class="box tool" style="margin:0"><h3>Escucha y luego pregúntate por qué</h3>
+<p style="margin:0">¿Cuándo usa la melodía todas las notas de la fila antes de repetirse? ¿Cuándo se atora en unas pocas? Compara <i class="v">a</i> con <i class="v">m</i> − <i class="v">a</i>: la segunda melodía es la primera puesta de cabeza. Demuéstralo.</p></div>
+</div>
+</div></section>
+<section class="band alt"><div class="wrap">
+<h2>De dónde vienen los ritmos</h2>
+<p>La relación entre el algoritmo de Euclides y los ritmos tradicionales la descubrió el científico de la computación Godfried Toussaint, en <a href="https://cgm.cs.mcgill.ca/~godfried/publications/banff.pdf">"The Euclidean Algorithm Generates Traditional Musical Rhythms"</a> (Bridges, 2005). Los nombres de los ritmos de arriba vienen de su artículo. Los ritmos son ciclos, así que un ritmo y sus rotaciones cuentan como el mismo "collar": los ajustes predefinidos empiezan cada uno donde suelen empezarlo los músicos.</p>
+</div></section>
+<section class="band"><div class="wrap pager"><a href="studio.html">← El Estudio de los Artistas</a><a href="poets.html">El Rincón de los Poetas →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · La Sala de Sonido · borrador · UCI Math CEO</div></footer>
+<script src="book.js?v=8c6c796db1"></script>
+<script>
+{
+const {$,gcd}=MW;
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const mod=(a,m)=>((a%m)+m)%m;
+/* colours from CSS (resolves light-dark) */
+const probe=document.createElement('span');probe.style.display='none';document.body.appendChild(probe);
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+/* ---------- audio ---------- */
+const A={c:null,out:null,noise:null};
+function audio(){
+  if(!A.c){const c=new (window.AudioContext||window.webkitAudioContext)();const comp=c.createDynamicsCompressor();const g=c.createGain();g.gain.value=+$('#vol').value;g.connect(comp);comp.connect(c.destination);A.c=c;A.out=g;
+    const b=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;A.noise=b}
+  if(A.c.state==='suspended')A.c.resume();return A.c}
+$('#vol').addEventListener('input',e=>{$('#vol-o').textContent=Math.round(e.target.value*100)+'%';if(A.out)A.out.gain.value=+e.target.value});
+function env(g,t,v,d){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t+d)}
+function tone(f,t,d=0.5,v=0.28){const c=A.c;
+  [[1,v,d,'triangle'],[2.01,v*0.18,d*0.5,'sine'],[3.99,v*0.12,0.09,'sine']].forEach(([m,vv,dd,ty])=>{const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.value=f*m;env(g,t,vv,dd);o.connect(g);g.connect(A.out);o.start(t);o.stop(t+dd+0.05)})}
+function noise(t,d,v,type,freq,q=1){const c=A.c,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=A.noise;f.type=type;f.frequency.value=freq;f.Q.value=q;env(g,t,v,d);s.connect(f);f.connect(g);g.connect(A.out);s.start(t);s.stop(t+d+0.05)}
+const VOICES={
+  low:{name:'Tambor grave',play:t=>{const c=A.c,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(48,t+0.14);env(g,t,0.7,0.32);o.connect(g);g.connect(A.out);o.start(t);o.stop(t+0.4)}},
+  clap:{name:'Palmada',play:t=>{noise(t,0.12,0.38,'bandpass',1300,0.9);noise(t+0.012,0.1,0.2,'bandpass',1100,0.9)}},
+  bell:{name:'Cencerro',play:t=>{const c=A.c;[562,845].forEach(f=>{const o=c.createOscillator(),g=c.createGain(),bp=c.createBiquadFilter();o.type='square';o.frequency.value=f;bp.type='bandpass';bp.frequency.value=900;env(g,t,0.12,0.22);o.connect(bp);bp.connect(g);g.connect(A.out);o.start(t);o.stop(t+0.3)})}},
+  wood:{name:'Bloque de madera',play:t=>{const c=A.c,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=1050;env(g,t,0.35,0.07);o.connect(g);g.connect(A.out);o.start(t);o.stop(t+0.1)}},
+  shaker:{name:'Maraca',play:t=>noise(t,0.07,0.18,'highpass',5500)}};
+/* one sequencer plays at a time */
+let current=null;
+function Seq(stepSec,onStep,onStop,btn,label){
+  const S={playing:false,i:0,timer:0,vis:[]};
+  S.start=()=>{if(current&&current!==S)current.stop();audio();current=S;S.playing=true;S.i=0;S.next=A.c.currentTime+0.08;btn.classList.add('on');btn.textContent='Detener';
+    S.timer=setInterval(()=>{while(S.playing&&S.next<A.c.currentTime+0.12){const i=S.i,t=S.next;const go=onStep(i,t);S.vis.push(setTimeout(()=>S.playing&&S.onVis&&S.onVis(i),Math.max(0,(t-A.c.currentTime)*1000)));S.next+=stepSec();S.i++;if(go===false){S.stopAt=t+stepSec();setTimeout(S.stop,Math.max(0,(S.stopAt-A.c.currentTime)*1000)+50);clearInterval(S.timer);break}}},25)};
+  S.stop=()=>{if(!S.playing)return;S.playing=false;clearInterval(S.timer);S.vis.forEach(clearTimeout);S.vis=[];btn.classList.remove('on');btn.textContent=label;if(current===S)current=null;onStop&&onStop()};
+  btn.addEventListener('click',()=>S.playing?S.stop():S.start());
+  return S}
+$('#stopall').addEventListener('click',()=>{current&&current.stop();if(A.c)A.c.suspend().then(()=>A.c.resume())});
+
+function ctx(cv){const d=window.devicePixelRatio||1,W=cv.clientWidth||500,H=cv.clientHeight||500;cv.width=Math.round(W*d);cv.height=Math.round(H*d);const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);return[g,W,H]}
+function range(id,fn){const el=$('#'+id),o=$('#'+id+'-o');const up=()=>{o.textContent=el.value;fn&&fn()};el.addEventListener('input',up);o.textContent=el.value;return el}
+function seg(id,items,init,fn){const box=$('#'+id);box.innerHTML=items.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===init}">${l}</button>`).join('');
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v)})}
+
+/* ---------- 1 note clock ---------- */
+const NAMES=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+const freq=p=>261.63*Math.pow(2,p/12);
+const CL={s:7,now:-1,played:0};
+const sEl=range('clock-s',()=>{CL.s=+sEl.value;syncPre();clockInfo();drawClock()});
+const spEl=range('clock-sp');
+const walk=()=>{const L=12/gcd(CL.s,12);return Array.from({length:L+1},(_,k)=>mod(k*CL.s,12))};
+const PRE=[[1,'1 · todas las teclas'],[7,'7 · círculo de quintas'],[5,'5 · círculo de cuartas'],[2,'2 · tonos enteros'],[3,'3'],[4,'4'],[6,'6']];
+seg('clock-pre',PRE.map(([v,l])=>[String(v),l]),'7',v=>{CL.s=+v;sEl.value=v;$('#clock-s-o').textContent=v;clockInfo();drawClock()});
+function syncPre(){$('#clock-pre').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===CL.s))}
+function clockInfo(){const w=walk(),g=gcd(CL.s,12);$('#clock-info').textContent=`Paso ${CL.s}: mcd(${CL.s}, 12) = ${g}, así que el recorrido visita ${12/g} note${12/g>1?'s':''} antes de volver a casa.\n${w.map(p=>NAMES[p]).join(' → ')}`}
+$('#clock-keys').innerHTML=NAMES.map((n,i)=>`<button data-p="${i}" aria-label="${n}, número ${i}">${n}<br><span class="small">${i}</span></button>`).join('');
+$('#clock-keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;audio();tone(freq(+b.dataset.p),A.c.currentTime+0.01,0.7);CL.now=+b.dataset.p;drawClock();markKey()});
+function markKey(){$('#clock-keys').querySelectorAll('button').forEach(b=>b.classList.toggle('now',+b.dataset.p===CL.now))}
+function drawClock(){const cv=$('#cv-clock'),[g,W,H]=ctx(cv),R=Math.min(W,H)*0.35,cx=W/2,cy=H/2;g.clearRect(0,0,W,H);
+  const P=p=>{const a=2*Math.PI*p/12-Math.PI/2;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]};
+  g.strokeStyle=col('--line');g.lineWidth=2;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
+  const w=walk(),n=CL.played;
+  g.lineWidth=2;g.strokeStyle=col('--sea');g.globalAlpha=0.22;g.beginPath();w.forEach((p,i)=>{const[x,y]=P(p);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();g.globalAlpha=1;
+  if(n>1){g.lineWidth=4;g.strokeStyle=col('--sea');g.beginPath();w.slice(0,n).forEach((p,i)=>{const[x,y]=P(p);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()}
+  const fs=Math.max(12,R*0.11);
+  for(let p=0;p<12;p++){const[x,y]=P(p),on=w.includes(p),cur=p===CL.now;g.beginPath();g.arc(x,y,fs*1.25,0,7);g.fillStyle=cur?col('--brass'):on?col('--sea'):col('--bg');g.fill();g.strokeStyle=on?col('--sea'):col('--line');g.lineWidth=2;g.stroke();
+    g.fillStyle=cur||on?col('--bg'):col('--mute');g.font=`700 ${fs}px Roboto, sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(NAMES[p],x,y-fs*0.25);g.font=`${fs*0.62}px Roboto, sans-serif`;g.fillText(p,x,y+fs*0.6)}
+  g.fillStyle=col('--ink');g.font=`700 ${fs*1.3}px "Roboto Flex", Roboto, sans-serif`;g.textAlign='center';g.fillText(`step ${CL.s}`,cx,cy-fs*0.5);g.font=`${fs*0.9}px Roboto, sans-serif`;g.fillStyle=col('--mute');g.fillText(`${12/gcd(CL.s,12)} notes`,cx,cy+fs*0.9);
+  cv.setAttribute('aria-label',`Reloj de 12 notas. Caminando con paso ${CL.s} visits ${w.slice(0,-1).map(p=>NAMES[p]).join(', ')}, y luego vuelve a C.`)}
+const clockSeq=Seq(()=>60/+spEl.value,(i,t)=>{const w=walk();tone(freq(w[i]+(i===w.length-1?12:0)),t,0.55);return i<w.length-1},()=>{CL.now=-1;CL.played=0;drawClock();markKey()},$('#clock-play'),'Tocar el recorrido');
+clockSeq.onVis=i=>{const w=walk();CL.now=w[i];CL.played=i+1;drawClock();markKey()};
+new ResizeObserver(drawClock).observe($('#cv-clock'));clockInfo();
+
+/* ---------- 2 Euclid's drum circle ---------- */
+function bj(k,n){if(k<=0)return Array(n).fill(0);if(k>=n)return Array(n).fill(1);let a=Array.from({length:k},()=>[1]),b=Array.from({length:n-k},()=>[0]);
+  while(b.length>1){const m=Math.min(a.length,b.length),na=[];for(let i=0;i<m;i++)na.push(a[i].concat(b[i]));const rest=a.length>m?a.slice(m):b.slice(m);a=na;b=rest}return a.flat().concat(b.flat())}
+const pattern=T=>{const p=bj(T.k,T.n);return p.map((_,i)=>p[(i+T.r)%T.n])};
+const gaps=p=>{const on=p.map((v,i)=>v?i:-1).filter(i=>i>=0);return on.map((x,j)=>(j+1<on.length?on[j+1]:on[0]+p.length)-x)};
+let TR=[];
+const PRESETS={
+ tresillo:{label:'Tresillo, Cuba · E(3, 8)',t:[[3,8,0,'low'],[8,8,0,'shaker'],[0,8,0,'clap']]},
+ cinquillo:{label:'Cinquillo, Cuba · E(5, 8)',t:[[5,8,0,'bell'],[2,8,0,'low'],[8,8,0,'shaker']]},
+ cumbia:{label:'Cumbia, Colombia · E(3, 4)',t:[[3,4,2,'shaker'],[1,4,0,'low'],[0,4,0,'clap']]},
+ ewe:{label:'Campana ewe, Ghana · E(7, 12)',t:[[7,12,0,'bell'],[4,12,0,'low'],[0,12,0,'clap']]},
+ bossa:{label:'Bossa nova, Brasil · E(5, 16)',t:[[5,16,0,'wood'],[4,16,0,'low'],[16,16,0,'shaker']]},
+ poly:{label:'3 contra 4',t:[[1,3,0,'low'],[1,4,0,'clap'],[0,12,0,'shaker']]}};
+seg('drum-pre',Object.entries(PRESETS).map(([k,v])=>[k,v.label]),'tresillo',v=>loadPreset(v));
+function loadPreset(key){TR=PRESETS[key].t.map(([k,n,r,voice])=>({k,n,r,voice,on:k>0}));buildTracks();drumInfo();drawDrums()}
+function buildTracks(){const box=$('#tracks');box.innerHTML=TR.map((T,i)=>`
+<fieldset class="track"><legend><label><input type="checkbox" data-i="${i}" data-f="on" ${T.on?'checked':''}> Pista ${i+1}</label></legend>
+<div class="field"><label class="lbl" for="tk${i}">Golpes k <output id="tk${i}-o">${T.k}</output></label><input type="range" id="tk${i}" data-i="${i}" data-f="k" min="0" max="${T.n}" value="${T.k}"></div>
+<div class="field"><label class="lbl" for="tn${i}">Pulsos n <output id="tn${i}-o">${T.n}</output></label><input type="range" id="tn${i}" data-i="${i}" data-f="n" min="2" max="16" value="${T.n}"></div>
+<div class="field"><label class="lbl" for="tr${i}">Rotar <output id="tr${i}-o">${T.r}</output></label><input type="range" id="tr${i}" data-i="${i}" data-f="r" min="0" max="${T.n-1}" value="${T.r}"></div>
+<div class="wide2"><label for="tv${i}" class="note">Sonido</label><select id="tv${i}" data-i="${i}" data-f="voice">${Object.entries(VOICES).map(([k,v])=>`<option value="${k}" ${k===T.voice?'selected':''}>${v.name}</option>`).join('')}</select>
+<span class="pat" id="tp${i}" aria-label="Pattern"></span></div></fieldset>`).join('');updatePats()}
+$('#tracks').addEventListener('input',e=>{const el=e.target,i=+el.dataset.i,f=el.dataset.f;if(!f)return;const T=TR[i];
+  if(f==='on')T.on=el.checked;else if(f==='voice')T.voice=el.value;else{T[f]=+el.value;$(`#${el.id}-o`).textContent=el.value}
+  if(f==='n'){T.k=Math.min(T.k,T.n);T.r=Math.min(T.r,T.n-1);const k=$('#tk'+i),r=$('#tr'+i);k.max=T.n;k.value=T.k;$('#tk'+i+'-o').textContent=T.k;r.max=T.n-1;r.value=T.r;$('#tr'+i+'-o').textContent=T.r}
+  if(f==='k'&&T.k>0&&!T.on){T.on=true;$(`#tracks input[data-i="${i}"][data-f="on"]`).checked=true}
+  updatePats();drumInfo();drawDrums()});
+function updatePats(){TR.forEach((T,i)=>{const p=pattern(T);$('#tp'+i).textContent=`E(${T.k}, ${T.n}) ${p.map(v=>v?'x':'·').join('')}`;$('#tp'+i).setAttribute('aria-label',`E(${T.k}, ${T.n}): ${p.map(v=>v?'beat':'rest').join(', ')}`)})}
+function cycleLen(){const act=TR.filter(T=>T.on&&T.k>0);return act.length?act.map(T=>T.n).reduce(lcm):0}
+function drumInfo(pulse){const act=TR.filter(T=>T.on&&T.k>0);if(!act.length){$('#drum-info').textContent='Todas las pistas están en silencio. Dale algunos golpes a una pista.';return}
+  const L=cycleLen();const lines=act.map(T=>`E(${T.k}, ${T.n}): huecos ${gaps(pattern(T)).join('-')}`);
+  lines.push(act.length>1?`Las pistas vuelven a alinearse cada mcm(${act.map(T=>T.n).join(', ')}) = ${L} pulses.`:`El ritmo se repite cada ${L} pulses.`);
+  if(pulse!==undefined)lines.push(`Pulso ${pulse%L+1} of ${L}`);$('#drum-info').textContent=lines.join('\n')}
+let DP=-1;
+function drawDrums(){const cv=$('#cv-drums'),[g,W,H]=ctx(cv),cx=W/2,cy=H/2,Rm=Math.min(W,H)*0.44;g.clearRect(0,0,W,H);
+  const cols=[col('--ember'),col('--sea'),col('--brass')];
+  TR.forEach((T,ti)=>{const R=Rm*(1-ti*0.3),p=pattern(T),c=cols[ti],on=T.on&&T.k>0,P=i=>{const a=2*Math.PI*i/T.n-Math.PI/2;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]};
+    g.globalAlpha=on?1:0.3;g.strokeStyle=col('--line');g.lineWidth=1.5;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
+    const hits=p.map((v,i)=>v?i:-1).filter(i=>i>=0);
+    if(hits.length>1){g.strokeStyle=c;g.lineWidth=2.5;g.beginPath();hits.forEach((i,j)=>{const[x,y]=P(i);j?g.lineTo(x,y):g.moveTo(x,y)});g.closePath();g.stroke();g.globalAlpha=on?0.12:0.05;g.fillStyle=c;g.fill();g.globalAlpha=on?1:0.3}
+    const cur=DP>=0?DP%T.n:-1,rr=Math.max(5,Math.min(14,R*0.09));
+    for(let i=0;i<T.n;i++){const[x,y]=P(i);g.beginPath();g.arc(x,y,i===cur?rr*1.5:rr,0,7);g.fillStyle=p[i]?c:col('--bg');g.fill();g.strokeStyle=i===cur?col('--ink'):c;g.lineWidth=i===cur?3:2;g.stroke()}
+    g.globalAlpha=1});
+  cv.setAttribute('aria-label','Anillos de ritmo: '+TR.filter(T=>T.on&&T.k>0).map(T=>`E(${T.k}, ${T.n}) ${pattern(T).map(v=>v?'x':'dot').join(' ')}`).join('; '))}
+const drumSeq=Seq(()=>60/+$('#drum-sp').value,(i,t)=>{TR.forEach(T=>{if(T.on&&T.k>0&&pattern(T)[i%T.n])VOICES[T.voice].play(t)})},()=>{DP=-1;drawDrums();drumInfo()},$('#drum-play'),'Tocar el círculo');
+drumSeq.onVis=i=>{DP=i;drawDrums();if(i%2===0)drumInfo(i)};
+range('drum-sp');loadPreset('tresillo');new ResizeObserver(drawDrums).observe($('#cv-drums'));
+
+/* ---------- 3 residue melodies ---------- */
+const SCALES={penta:['Pentatónica',[0,2,4,7,9]],major:['Mayor',[0,2,4,5,7,9,11]],minor:['Menor',[0,2,3,5,7,8,10]],chrom:['Las 12 teclas',[0,1,2,3,4,5,6,7,8,9,10,11]]};
+const M={scale:'penta',now:-1};
+seg('mel-scale',Object.entries(SCALES).map(([k,v])=>[k,v[0]]),'penta',v=>{M.scale=v;melInfo();drawMel()});
+const mEl=range('mel-m',()=>{bEl.max=+mEl.value-1;if(+bEl.value>+bEl.max){bEl.value=bEl.max;$('#mel-b-o').textContent=bEl.value}melInfo();drawMel()}),aEl=range('mel-a',()=>{melInfo();drawMel()}),bEl=range('mel-b',()=>{melInfo();drawMel()});bEl.max=+mEl.value-1;
+range('mel-sp');
+const melSeq_=()=>{const m=+mEl.value,a=+aEl.value,b=+bEl.value,L=m/gcd(a,m);return Array.from({length:L},(_,k)=>mod(a*k+b,m))};
+const degFreq=d=>{const s=SCALES[M.scale][1];return 196*Math.pow(2,(s[d%s.length]+12*Math.floor(d/s.length))/12)};
+function melInfo(){const m=+mEl.value,a=+aEl.value,s=melSeq_(),g=gcd(a,m),used=new Set(s).size;
+  $('#mel-info').textContent=`(${a}·k + ${bEl.value}) mod ${m}: ${s.join(', ')}\ngcd(${a}, ${m}) = ${g}, así que la melodía se repite tras ${s.length} note${s.length>1?'s':''} y usa ${used} de las ${m} notes.`}
+function drawMel(){const cv=$('#cv-mel'),[g,W,H]=ctx(cv),m=+mEl.value,s=melSeq_(),pad=16,cw=(W-2*pad)/Math.max(s.length,1),rh=(H-2*pad)/m;g.clearRect(0,0,W,H);
+  for(let r=0;r<m;r++){g.fillStyle=r%2?col('--panel'):col('--bg');g.fillRect(pad,H-pad-(r+1)*rh,W-2*pad,rh)}
+  g.fillStyle=col('--mute');g.font=`${Math.min(12,rh*0.7)}px Roboto, sans-serif`;g.textBaseline='middle';
+  s.forEach((d,k)=>{const x=pad+k*cw,y=H-pad-(d+1)*rh;g.fillStyle=k===M.now?col('--brass'):col('--sea');const rr=Math.min(6,rh/3,cw/3);g.beginPath();g.roundRect?g.roundRect(x+2,y+1,cw-4,rh-2,rr):g.rect(x+2,y+1,cw-4,rh-2);g.fill()});
+  if(s.length>1){g.strokeStyle=col('--ember');g.lineWidth=2;g.globalAlpha=0.6;g.beginPath();s.forEach((d,k)=>{const x=pad+k*cw+cw/2,y=H-pad-(d+0.5)*rh;k?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();g.globalAlpha=1}
+  cv.setAttribute('aria-label',`Rollo de la melodía: ${s.length} notas, alturas ${s.join(', ')} de ${m}`)}
+const melSeq=Seq(()=>60/+$('#mel-sp').value,(i,t)=>{const s=melSeq_();tone(degFreq(s[i%s.length]),t,0.45,0.24)},()=>{M.now=-1;drawMel()},$('#mel-play'),'Tocar la melodía');
+melSeq.onVis=i=>{M.now=i%melSeq_().length;drawMel()};
+$('#mel-rand').addEventListener('click',()=>{const m=2+Math.floor(Math.random()*15),a=Math.floor(Math.random()*16),b=Math.floor(Math.random()*m);mEl.value=m;aEl.value=a;bEl.max=m-1;bEl.value=b;['mel-m','mel-a','mel-b'].forEach(id=>$('#'+id+'-o').textContent=$('#'+id).value);melInfo();drawMel()});
+melInfo();new ResizeObserver(drawMel).observe($('#cv-mel'));
+MW.onTheme(()=>{drawClock();drawDrums();drawMel()});
+/* ---------- multiples machine ---------- */
+let MU=[];
+const MPRE={evenodd:{label:'Pares e impares',t:[[2,0,'low'],[2,1,'clap'],[3,0,'bell',false]]},
+ twothree:{label:'Cada 2 y cada 3',t:[[2,0,'low'],[3,0,'clap'],[5,0,'bell',false]]},
+ fizz:{label:'Cada 3 y cada 5',t:[[3,0,'clap'],[5,0,'low'],[2,0,'shaker',false]]},
+ three:{label:'2, 3 y 5 juntos',t:[[2,0,'low'],[3,0,'clap'],[5,0,'bell']]},
+ books:{label:'Libros del agua y del amoníaco',t:[[4,1,'bell'],[6,1,'wood'],[2,0,'shaker',false]]},
+ never:{label:'Libros que nunca se encuentran',t:[[4,1,'bell'],[6,2,'wood'],[2,0,'shaker',false]]}};
+seg('mu-pre',Object.entries(MPRE).map(([k,v])=>[k,v.label]),'evenodd',v=>muLoad(v));
+function muLoad(k){MU=MPRE[k].t.map(([a,b,voice,on])=>({a,b,voice,on:on!==false}));muBuild();muInfo();drawMu()}
+function muBuild(){$('#mu-tracks').innerHTML=MU.map((T,i)=>`<fieldset class="track"><legend><label><input type="checkbox" data-i="${i}" data-f="on" ${T.on?'checked':''}> Voz ${i+1}</label></legend>
+<div class="field"><label class="lbl" for="ma${i}">Cada a tiempos <output id="ma${i}-o">${T.a}</output></label><input type="range" id="ma${i}" data-i="${i}" data-f="a" min="1" max="12" value="${T.a}"></div>
+<div class="field"><label class="lbl" for="mb${i}">Empezando en el tiempo b <output id="mb${i}-o">${T.b}</output></label><input type="range" id="mb${i}" data-i="${i}" data-f="b" min="0" max="${T.a-1}" value="${T.b}"></div>
+<div class="field"><label class="lbl" for="mv${i}">Sonido</label><select id="mv${i}" data-i="${i}" data-f="voice">${Object.entries(VOICES).map(([k,v])=>`<option value="${k}" ${k===T.voice?'selected':''}>${v.name}</option>`).join('')}</select></div></fieldset>`).join('')}
+$('#mu-tracks').addEventListener('input',e=>{const el=e.target,i=+el.dataset.i,f=el.dataset.f;if(!f)return;const T=MU[i];
+  if(f==='on')T.on=el.checked;else if(f==='voice')T.voice=el.value;else{T[f]=+el.value;$('#'+el.id+'-o').textContent=el.value}
+  if(f==='a'){T.b=Math.min(T.b,T.a-1);const b=$('#mb'+i);b.max=T.a-1;b.value=T.b;$('#mb'+i+'-o').textContent=T.b}
+  muInfo();drawMu()});
+const plays=(T,t)=>T.on&&t>=T.b&&(t-T.b)%T.a===0;
+const muAct=()=>MU.filter(T=>T.on);
+function muCycle(){const act=muAct();return act.length?act.map(T=>T.a).reduce((x,y)=>x/MW.gcd(x,y)*y):1}
+function muInfo(){const act=muAct(),lines=[];
+  act.forEach(T=>lines.push(`Voz ${MU.indexOf(T)+1}: tiempos ${T.b}, ${T.b+T.a}, ${T.b+2*T.a}, … (${T.a === 1 ? 'cada tiempo' : T.a + 'n + ' + T.b})`));
+  for(let i=0;i<act.length;i++)for(let j=i+1;j<act.length;j++){const P=act[i],Q=act[j],g=MW.gcd(P.a,Q.a),L=P.a/g*Q.a;let first=null;for(let t=Math.max(P.b,Q.b);t<Math.max(P.b,Q.b)+L;t++)if(plays(P,t)&&plays(Q,t)){first=t;break}
+    lines.push(first===null?`Las voces ${MU.indexOf(P)+1} and ${MU.indexOf(Q)+1} nunca tocan juntas: mcd(${P.a}, ${Q.a}) = ${g} no divide a ${Q.b} − ${P.b} = ${Q.b-P.b}.`:`Las voces ${MU.indexOf(P)+1} and ${MU.indexOf(Q)+1} tocan juntas en el tiempo ${first}, y luego cada mcm(${P.a}, ${Q.a}) = ${L} beats.`)}
+  lines.push(`Toda la máquina se repite cada ${muCycle()} beats.`);$('#mu-info').textContent=lines.join('\n')}
+let muT=-1;
+function drawMu(){const cv=$('#cv-mult'),[g,W,H]=ctx(cv),N=Math.min(48,Math.max(24,muCycle()+1)),bw=(W-30)/N,rows=MU.length,rh=(H-30)/rows,cols=[col('--ember'),col('--sea'),col('--brass')];g.clearRect(0,0,W,H);
+  for(let t=0;t<N;t++){const on=muAct(),all=on.length>1&&on.every(T=>plays(T,t));if(all){g.fillStyle=col('--brass-soft');g.fillRect(24+t*bw,4,bw,H-26)}
+    if(t===muT%Math.max(1,muCycle())){g.fillStyle=col('--line');g.fillRect(24+t*bw,4,bw,H-26)}
+    g.fillStyle=col('--mute');g.font=`${Math.min(11,bw*0.8)}px Roboto, sans-serif`;g.textAlign='center';if(bw>14||t%2===0)g.fillText(t,24+t*bw+bw/2,H-8)}
+  MU.forEach((T,i)=>{g.globalAlpha=T.on?1:0.25;for(let t=0;t<N;t++){const y=8+i*rh+rh/2,x=24+t*bw+bw/2;g.beginPath();g.arc(x,y,Math.min(bw,rh)*0.3,0,7);if(plays(Object.assign({},T,{on:true}),t)){g.fillStyle=cols[i];g.fill()}else{g.strokeStyle=col('--line');g.lineWidth=1;g.stroke()}}g.globalAlpha=1;
+    g.fillStyle=cols[i];g.font='700 12px Roboto, sans-serif';g.textAlign='left';g.fillText(i+1,6,8+i*rh+rh/2+4)});
+  cv.setAttribute('aria-label','Máquina de múltiplos: '+muAct().map(T=>`every ${T.a} from ${T.b}`).join('; '))}
+const muSeq=Seq(()=>60/+$('#mu-sp').value,(i,t)=>{const L=muCycle(),b=i%L;MU.forEach(T=>{if(plays(T,b)||(b<T.b?false:false))VOICES[T.voice].play(t)})},()=>{muT=-1;drawMu()},$('#mu-play'),'Hacer sonar la máquina');
+muSeq.onVis=i=>{muT=i;drawMu()};
+range('mu-sp');muLoad('evenodd');new ResizeObserver(drawMu).observe($('#cv-mult'));
+
+/* ---------- phase clapping ---------- */
+let PH=[1,0,1,1,0,1,0,1,1,0,1,0],phShift=0,phPos=-1;
+function phBuild(){$('#ph-pat').innerHTML=PH.map((v,i)=>`<button type="button" data-i="${i}" aria-pressed="${!!v}" aria-label="Beat ${i+1}: ${v?'clap':'rest'}">${i+1}</button>`).join('')}
+$('#ph-pat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;PH[i]=PH[i]?0:1;phBuild();phInfo();drawPh()});
+function phBack(){for(let s=1;s<=12;s++){if(PH.every((v,i)=>v===PH[(i+s)%12]))return s}return 12}
+function phInfo(){const both=PH.filter((v,i)=>v&&PH[(i+phShift)%12]).length;$('#ph-info').textContent=`Las palmas B van ${phShift} beat${phShift===1?'':'s'} adelante (desplazamiento ${phShift} mod 12). Palmadas juntas en esta ronda: ${both} of ${PH.filter(v=>v).length}.\nEste ritmo vuelve a alinearse consigo mismo tras ${phBack()} jump${phBack()===1?'':'s'}.`}
+function drawPh(){const cv=$('#cv-phase'),[g,W,H]=ctx(cv),bw=(W-20)/12,rh=(H-20)/2;g.clearRect(0,0,W,H);
+  [0,1].forEach(r=>{for(let i=0;i<12;i++){const v=r===0?PH[i]:PH[(i+phShift)%12],x=10+i*bw,y=10+r*rh;g.fillStyle=i===phPos?col('--line'):col('--bg');g.fillRect(x+2,y+2,bw-4,rh-4);
+    if(v){g.fillStyle=r===0?col('--ember'):col('--sea');g.beginPath();g.arc(x+bw/2,y+rh/2,Math.min(bw,rh)*0.32,0,7);g.fill()}
+    if(PH[i]&&PH[(i+phShift)%12]&&r===1){g.strokeStyle=col('--brass');g.lineWidth=3;g.strokeRect(x+3,10+3,bw-6,2*rh-6)}}});
+  cv.setAttribute('aria-label',`Palmas A y palmas B, B desplazadas ${phShift}`)}
+const phSeq=Seq(()=>60/+$('#ph-sp').value,(i,t)=>{const reps=+$('#ph-reps').value,round=Math.floor(i/12),s=Math.floor(round/reps)%12,b=i%12;
+    if(PH[b])VOICES.clap.play(t);if(PH[(b+s)%12])VOICES.wood.play(t+0.004);
+    return round<reps*13},()=>{phPos=-1;phShift=0;drawPh();phInfo()},$('#ph-play'),'Palmada');
+phSeq.onVis=i=>{const reps=+$('#ph-reps').value;phPos=i%12;const s=Math.floor(Math.floor(i/12)/reps)%12;if(s!==phShift){phShift=s;phInfo()}drawPh()};
+range('ph-reps');range('ph-sp');phBuild();phInfo();new ResizeObserver(drawPh).observe($('#cv-phase'));
+MW.onTheme(()=>{drawMu();drawPh()});
+
+}
+</script>
+</body>
+</html>

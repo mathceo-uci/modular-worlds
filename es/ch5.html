@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Los Picos Primos</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=78c28d5a2b" rel="stylesheet">
+<style>
+.sieve{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:10px 0}
+.sieve span{display:flex;align-items:center;justify-content:center;min-height:34px;font-family:"Roboto Mono",monospace;font-size:14px;border-radius:7px;border:1px solid var(--line,#ccc);background:var(--panel)}
+.sieve span.pr{background:var(--brass-soft);border:2px solid var(--brass);font-weight:700}
+.sieve span.x{background:var(--bg);border-style:dashed;color:var(--mute);text-decoration:line-through}
+.sieve span.now{border:2.5px solid var(--ember);color:var(--ember);font-weight:700}
+.sieve span.one{background:var(--bg);color:var(--mute)}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:4px 0 0}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:18px;height:14px;border-radius:4px;border:1px solid var(--mute);background:var(--panel)}
+.legend2 i.pr{background:var(--brass-soft);border:2px solid var(--brass)}
+.legend2 i.x{background:var(--bg);border-style:dashed}
+.legend2 i.now{background:var(--bg);border:2.5px solid var(--ember)}
+.status.st2{white-space:pre-line;text-align:left;font-family:"Roboto Mono",monospace;font-size:15px;font-weight:400;background:var(--code);border-radius:10px;padding:10px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;min-height:52px}
+.chip2{min-width:60px;min-height:46px;font-family:"Roboto Mono",monospace;font-size:17px;font-weight:700;border-radius:999px}
+.chip2.hp{background:var(--brass-soft);border:2px solid var(--brass);cursor:default}
+.splits{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.splits button{font-family:"Roboto Mono",monospace}
+.found{list-style:none;padding:0;margin:6px 0}
+.found li{font-family:"Roboto Mono",monospace;background:var(--sea-soft);border:1px solid var(--sea);border-radius:8px;padding:4px 10px;margin:4px 0}
+.plot{width:100%;aspect-ratio:4/3;background:var(--panel);border-radius:12px;display:block}
+#hstat{font-size:16px;font-weight:500}
+.dv{font-family:"Roboto Mono",monospace;font-size:14px;line-height:1.7;word-break:break-word}
+</style>
+</head>
+<body>
+<nav aria-label="Secciones del capítulo" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Desembarco</a><a href="#explore">Explora</a><a href="#prophecies">Profecías</a><a href="#theory">Primos para siempre</a><a href="#fta">De una sola manera</a><a href="#arena">Mercado de Hilbert</a><a href="#doors">Puertas y números perfectos</a><a href="#count">¿Cuántos?</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#code">Misión de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Bitácora del barco</a><!-- /story:nav -->
+</div></nav>
+<figure class="opener"><img alt="Acuarela de los Picos Primos al amanecer: un anillo de seis montañas azul violeta, cada cumbre con un poco de nieve y un banderín numerado 2, 3, 5, 7, 11 y 13, bajo un suave cielo de amanecer durazno y rosa con un sol amarillo. En los campos verdes en terrazas, abajo, una cuadrícula de parcelas numeradas del 1 al 30 está marcada con cruces, salvo por piedras redondas en los primos. Un letrero junto al sendero dice: PICOS PRIMOS, MERCADO DE HILBERT 1, 5, 9, 13, …, cada piedra irrompible." height="800" src="../art/ch5.jpg" width="1600"></figure>
+<header class="band hero" id="landing"><div class="wrap">
+<div>
+<div class="kicker">Capítulo 5</div>
+<h1>Los Picos Primos</h1>
+<p class="lede">Un anillo de montañas donde cada piedra es irrompible, y un mercado en las nubes donde una piedra se rompe de dos maneras distintas.</p>
+<!-- story:recap -->
+<p class="recap">La vez pasada: el barquero conocía el error de Mateo. Alguien a bordo le vende el cuaderno de la tripulación al Mercado de Hilbert.</p>
+<!-- /story:recap -->
+<div aria-label="Escena inicial del Episodio 5" class="episode">
+<p class="stage">Los canales del Delta terminan en un sendero junto al acantilado. Arriba, seis picos, cada uno con una bandera: 2, 3, 5, 7, 11, 13. Abajo, campos en terrazas llenos de parcelas numeradas, casi todas tachadas.</p>
+<p><span class="who">Mateo:</span> ¿Quién tachó los campos?</p>
+<p><span class="who">El Gran Pesado</span> <span class="stage">(sentado en una roca, partiendo nueces sobre la rodilla)</span>: Todo número que se rompe. El cuatro es dos doses. El seis es un dos y un tres. Aquí arriba solo guardamos las piedras que no se pueden partir. Les decimos primos, y todos los demás números están construidos con ellos.</p>
+<p><span class="who">Kevin:</span> ¿Construidos de cuántas maneras?</p>
+<p><span class="who">El Gran Pesado:</span> Una. Siempre una. Esa es la ley de la montaña.</p>
+<p><span class="who">Lucía</span> <span class="stage">(señalando un mercado en la terraza más alta)</span>: ¿Y entonces qué es ese letrero? "Mercado de Hilbert: solo pesos del Libro." En un puesto venden 441 como 9 por 49, y en el de al lado como 21 por 21.</p>
+<p><span class="who">El Gran Pesado</span> <span class="stage">(la nuez se detiene a medio camino de su boca)</span>: …El Mercado no es la montaña.</p>
+<p><span class="who">Diego:</span> ¿Y cuando se acaben los picos? Hay seis banderas.</p>
+<p><span class="who">Sofía:</span> Hay seis banderas que podemos <i>ver</i>.</p>
+</div>
+</div>
+<section aria-labelledby="sv-h" class="forge">
+<h3 id="sv-h" style="margin:0 0 4px">Los campos de la criba</h3>
+<p class="small" style="margin:0">Encuentra el siguiente número que nadie ha tachado. Es primo. Luego tacha todos sus múltiplos. Repite.</p>
+<div class="ctrl" style="margin-top:8px">
+<div><label for="sN">Campos</label><select id="sN"><option value="100">1 a 100</option><option selected value="120">1 a 120</option><option value="200">1 a 200</option></select></div>
+<button class="primary" id="sstep">Cribar con el siguiente primo</button>
+<button id="sall">Terminar</button>
+<button id="sreset">Reiniciar</button>
+</div>
+<div aria-label="Campos de la criba" class="sieve" id="sieve" role="group"></div>
+<div class="legend2"><span><i class="pr"></i>primo</span><span><i class="now"></i>recién tachado</span><span><i class="x"></i>tachado (compuesto)</span></div>
+<div aria-live="polite" class="status st2" id="sstat" style="margin-top:10px"></div>
+</section>
+</div></header>
+<section class="band"><div class="wrap"><details class="box sched"><summary>Dos calendarios: trimestre (3 sesiones) o semestre (5 sesiones)</summary>
+<p class="small" style="margin:8px 0 0">Las secciones marcadas <span class="path core">Esencial</span> se enseñan en ambos calendarios. Las secciones <span class="path ext">Semestre</span> se enseñan en clase en el calendario semestral y quedan como lectura en el trimestral. Las misiones de código <span class="path opt">Opcional</span> pueden reemplazar los problemas de Navegante en cualquiera de los dos. En el calendario trimestral, las notas de laboratorio, las notas de paradoja, los acertijos, los rincones del Estudio, las preguntas de estrategia y los problemas de Navegante o Cartógrafo son extensiones que eligen los estudiantes.</p>
+<div class="two"><div><h3 style="margin:0">Trimestre (10 semanas)</h3><ol><li>Campos de la criba, Explora 1–3, profecías, del Lema 5.1 a la Proposición 5.3</li><li>Lema 5.4 y el Teorema Fundamental, dónde hace trampa el Mercado</li><li>Duelo de factores (20 min), cultura (10 min), registro</li></ol></div>
+<div><h3 style="margin:0">Semestre (15–16 semanas)</h3><ol><li>Campos de la criba y Explora, profecías</li><li>Primos para siempre (5.1–5.3), nota de laboratorio sobre números de fórmula</li><li>El Teorema Fundamental (5.4–5.5), dónde hace trampa el Mercado</li><li>Duelo de factores y sus preguntas de estrategia</li><li>Regresan las Cien Puertas, números perfectos, cuántos primos hay, discusión de cultura (primos gemelos)</li></ol></div></div>
+<p class="small" style="margin:10px 0 0">Cada sesión dura 50 minutos. <a href="index.html#instructors">Los dos calendarios completos</a></p>
+</details></div></section>
+<section class="band" id="explore"><div class="wrap two">
+<div>
+<h2>Explora: corre la criba <span class="path core">Esencial</span></h2>
+<p>Un <b>primo</b> es un número entero mayor que 1 cuyos únicos divisores positivos son 1 y él mismo. Un número mayor que 1 que no es primo es <b>compuesto</b>. El 1 no es ninguna de las dos cosas: es la piedra "vacía".</p>
+<ol>
+<li>Corre la criba del 1 al 120 de primo en primo. Cuando cribas con el 7, ¿cuál es el primer múltiplo de 7 que <b>no</b> estaba tachado ya? ¿Por qué ese?</li>
+<li>¿Después de qué primo la criba deja de tachar algo nuevo? ¿Cómo se compara ese primo con √120 ≈ 10.95?</li>
+<li>Cuenta los primos en cada fila de diez. ¿Las filas se van vaciando a medida que bajas? Cambia a 1 a 200.</li>
+<li>Encuentra pares de primos que estén a distancia dos (como 11 y 13). ¿Se acaban alguna vez? Nadie lo sabe: mira Cultura.</li>
+<li>Multiplica los primeros primos y suma 1: 2·3 + 1, 2·3·5 + 1, 2·3·5·7 + 1. ¿Son primos? Sigue hasta 2·3·5·7·11·13 + 1.</li>
+</ol>
+</div>
+<aside class="box tool">
+<h3>Caja de herramientas de demostración: el más pequeño</h3>
+<p>Para mostrar que algo existe, mira el candidato <b>más pequeño</b> y pregúntate cómo tiene que ser. Todo conjunto no vacío de enteros positivos tiene un elemento mínimo (el principio del buen orden del Capítulo 1).</p>
+<p style="margin:0">Hoy: el menor divisor de <i class="v">n</i> mayor que 1 siempre es primo. Si se rompiera en pedazos más pequeños, cada pedazo sería un divisor más pequeño. Esa sola idea mueve la mitad de este capítulo.</p>
+</aside>
+</div></section>
+<section class="band alt" id="prophecies"><div class="wrap">
+<h2>Profecías para sellar <span class="path core">Esencial</span></h2>
+<p>Elige un nivel de confianza para cada carta antes de seguir leyendo. Tus elecciones se quedan solo en este navegador. Cada carta indica la sección que la resuelve.</p>
+<div class="cards" id="cards"></div>
+</div></section>
+<section class="band" id="theory"><div class="wrap two">
+<div>
+<h2>Primos para siempre <span class="path core">Esencial</span></h2>
+<div class="box thm"><h3>Lema 5.1 (todo número tiene un divisor primo)</h3>
+<p style="margin:0">Todo entero <i class="v">n</i> &gt; 1 es divisible por algún primo.</p></div>
+<div class="pf"><p><b>Demostración.</b> El conjunto de los divisores de <i class="v">n</i> mayores que 1 no es vacío (contiene a <i class="v">n</i>), así que tiene un elemento mínimo <i class="v">q</i>. Si <i class="v">q</i> fuera compuesto, <i class="v">q</i> = <i class="v">ab</i> con 1 &lt; <i class="v">a</i> &lt; <i class="v">q</i>, y <i class="v">a</i> también dividiría a <i class="v">n</i>: un divisor mayor que 1 y más pequeño. Eso es imposible, así que <i class="v">q</i> es primo.</p></div>
+<figure class="spot"><img alt="Acuarela de seis picos violetas con banderines rojos 2, 3, 5, 7, 11 y 13, y más allá dos picos azules más altos con banderines dorados 59 y 509. Un letrero dice 2 · 3 · 5 · 7 · 11 · 13 + 1 = 30031 = 59 · 509." height="600" loading="lazy" src="../art/spots/c5_euclid.jpg" width="1200"><figcaption>Multiplica los picos conocidos, suma 1, y aparecen primos nuevos.</figcaption></figure>
+<div class="box thm"><h3>Teorema 5.2 (Euclides: los picos nunca se acaban)</h3>
+<p style="margin:0">Hay infinitos números primos.</p></div>
+<div class="pf"><p><b>Demostración.</b> Toma cualquier lista finita de primos <i class="v">p</i><sub>1</sub>, …, <i class="v">p</i><sub>k</sub>, y sea <i class="v">N</i> = <i class="v">p</i><sub>1</sub><i class="v">p</i><sub>2</sub>⋯<i class="v">p</i><sub>k</sub> + 1. Por el Lema 5.1, algún primo <i class="v">q</i> divide a <i class="v">N</i>. Si <i class="v">q</i> estuviera en la lista, dividiría tanto a <i class="v">N</i> como al producto, así que dividiría a su diferencia, 1. Ningún primo divide a 1. Así que <i class="v">q</i> es un primo que falta en la lista. Ninguna lista finita contiene a todos los primos.</p></div>
+<p><b>Cuidado:</b> la demostración no dice que <i class="v">N</i> sea primo. 2·3·5·7·11·13 + 1 = 30031 = 59 · 509. Solo dice que los divisores primos de <i class="v">N</i> son nuevos.</p>
+</div>
+<div>
+<figure class="spot"><img alt="Acuarela de piedras que suben por una ladera violeta, numeradas con los primos 2, 3, 5, 7, 11, 13, 17 y 19; la piedra 19 es dorada. Una cuerda roja cerca de la cima marca √437. Un letrero dice 437 = 19 · 23." height="600" loading="lazy" src="../art/spots/c5_sqrt.jpg" width="1200"><figcaption>Para probar 437, sube solo hasta √437 ≈ 20.9. La piedra 19 lo parte.</figcaption></figure>
+<div class="box thm"><h3>Proposición 5.3 (por qué la criba puede parar antes)</h3>
+<p style="margin:0">Un número compuesto <i class="v">n</i> tiene un divisor primo <i class="v">p</i> ≤ √<i class="v">n</i>.</p></div>
+<div class="pf"><p><b>Demostración.</b> Escribe <i class="v">n</i> = <i class="v">ab</i> con 1 &lt; <i class="v">a</i> ≤ <i class="v">b</i>. Entonces <i class="v">a</i>² ≤ <i class="v">ab</i> = <i class="v">n</i>, así que <i class="v">a</i> ≤ √<i class="v">n</i>. Cualquier divisor primo de <i class="v">a</i> (Lema 5.1) divide a <i class="v">n</i> y es a lo sumo <i class="v">a</i>.</p></div>
+<p>Así que para cribar hasta 120 solo necesitas los primos 2, 3, 5 y 7: todo compuesto hasta 120 tiene a uno de ellos como divisor. El mismo hecho dice que la criba puede empezar a tachar los múltiplos de <i class="v">p</i> en <i class="v">p</i>²: los múltiplos menores <i class="v">kp</i> tienen <i class="v">k</i> &lt; <i class="v">p</i>, y un divisor primo de <i class="v">k</i> ya los tachó.</p>
+<div class="box lab"><h3>Nota de laboratorio: números de fórmula</h3>
+<p>Dale a cada elemento un primo: H → 2, C → 3, O → 5, N → 7. (Los químicos de Mojadito lo aprueban: oxígeno 5, nitrógeno 7, hidrógeno par.) El <b>número de fórmula</b> de una molécula es el producto de los primos de sus átomos: el agua H<sub>2</sub>O es 2²·5 = 20, el metano CH<sub>4</sub> es 3·2⁴ = 48, el dióxido de carbono es 3·5² = 75.</p>
+<p>Ahora una reacción balanceada tiene <b>productos iguales en ambos lados</b>. CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O se vuelve 48 · 25² = 30000 = 75 · 20².</p>
+<p style="margin:0">Volver de 30000 a los átomos funciona solo porque un número se rompe en primos de una sola manera (Teorema 5.5). Pero la fórmula no es la molécula: el etanol y el éter dimetílico son ambos C<sub>2</sub>H<sub>6</sub>O, número de fórmula 2880, con sus átomos unidos de maneras distintas.</p></div>
+</div>
+</div></section>
+<section class="band"><div class="wrap"><h2>Ejemplo resuelto y ponte a prueba: ¿es primo?</h2><div class="exgrid"><div class="ex"><h3>Ejemplo 5.1: ¿es primo 437?</h3><p><b>Solución.</b> √437 ≈ 20.9, así que por la Proposición 5.3 solo probamos los primos 2, 3, 5, 7, 11, 13, 17, 19. El último funciona: 437 = 19 · 23. Compuesto.</p></div></div><div class="box cy"><h3>Ponte a prueba</h3><p class="small" style="margin:0 0 4px">Escribe una respuesta y presiona Comprobar. Si todavía no es correcta, aparece una pista.</p><div class="cyq" data-a="17" data-hint="Prueba los primos hasta √391 ≈ 19.8." data-kind="num" data-show="17 (391 = 17 · 23)"><label for="cy26">¿Cuál es el menor factor primo de 391?</label><div class="row2"><input autocomplete="off" id="cy26"><button class="ck">Comprobar</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="sí" data-hint="Prueba los primos hasta 31, ya que 31² = 961 y 37² = 1369." data-kind="word" data-show="sí"><label for="cy27">¿Es primo 997? (sí o no)</label><div class="row2"><input autocomplete="off" id="cy27"><button class="ck">Comprobar</button></div><div aria-live="polite" class="fb"></div></div></div></div></section>
+<section class="band alt" id="fta"><div class="wrap two">
+<div>
+<h2>De una sola manera: la ley de la montaña <span class="path core">Esencial</span></h2>
+<p>En el Examen de Entrada rompiste la profecía "si <i class="v">a</i> | <i class="v">bc</i> entonces <i class="v">a</i> | <i class="v">b</i> o <i class="v">a</i> | <i class="v">c</i>" (6 divide a 4 · 9 pero ni a 4 ni a 9). Aquí está su reparación.</p>
+<div class="box thm"><h3>Lema 5.4 (lema de Euclides para primos)</h3>
+<p style="margin:0">Si un primo <i class="v">p</i> divide a <i class="v">ab</i>, entonces <i class="v">p</i> | <i class="v">a</i> o <i class="v">p</i> | <i class="v">b</i>. Más en general, si <i class="v">p</i> divide a un producto de varios números, divide a alguno de ellos.</p></div>
+<div class="pf"><p><b>Demostración.</b> Supón que <i class="v">p</i> ∤ <i class="v">a</i>. Los únicos divisores positivos de <i class="v">p</i> son 1 y <i class="v">p</i>, así que mcd(<i class="v">p</i>, <i class="v">a</i>) = 1. Por el lema de Euclides (Lema 4.1, que salió de Bézout), <i class="v">p</i> | <i class="v">b</i>. Para varios factores, usa inducción sobre cuántos son.</p></div>
+<figure class="spot"><img alt="Acuarela de dos árboles de factores hechos de piedras para 360. El de la izquierda parte 360 en 8 y 45, el de la derecha en 10 y 36. Los dos terminan en las mismas seis piedras doradas: 2, 2, 2, 3, 3 y 5." height="600" loading="lazy" src="../art/spots/c5_trees.jpg" width="1200"><figcaption>Parte 360 como quieras: salen los mismos seis primos.</figcaption></figure>
+<div class="box thm"><h3>Teorema 5.5 (Teorema Fundamental de la Aritmética)</h3>
+<p style="margin:0">Todo entero <i class="v">n</i> &gt; 1 es un producto de primos, y ese producto es único salvo por el orden de los factores.</p></div>
+<div class="pf"><p><b>Existencia.</b> Inducción fuerte. Si <i class="v">n</i> es primo, terminamos. Si no, <i class="v">n</i> = <i class="v">ab</i> con 1 &lt; <i class="v">a</i>, <i class="v">b</i> &lt; <i class="v">n</i>; ambos son productos de primos por la hipótesis de inducción, así que <i class="v">n</i> también lo es.</p>
+<p><b>Unicidad.</b> Supón que algún número tiene dos factorizaciones en primos distintas, y sea <i class="v">n</i> el menor de esos números: <i class="v">n</i> = <i class="v">p</i><sub>1</sub>⋯<i class="v">p</i><sub>r</sub> = <i class="v">q</i><sub>1</sub>⋯<i class="v">q</i><sub>s</sub>. El primo <i class="v">p</i><sub>1</sub> divide al producto de las <i class="v">q</i>, así que por el Lema 5.4 divide a algún <i class="v">q</i><sub>j</sub>. Como <i class="v">q</i><sub>j</sub> es primo, <i class="v">p</i><sub>1</sub> = <i class="v">q</i><sub>j</sub>. Cancélalo en ambos lados: <i class="v">n</i>/<i class="v">p</i><sub>1</sub> es menor que <i class="v">n</i> y todavía tiene dos factorizaciones distintas. Eso contradice la elección de <i class="v">n</i>.</p></div>
+</div>
+<div>
+<h3>Dónde hace trampa el Mercado</h3>
+<p>El Mercado de Hilbert solo comercia con <b>pesos del Libro</b>, los números 1, 5, 9, 13, 17, 21, … que dejan residuo 1 al dividirlos entre 4. El producto de dos pesos del Libro es otra vez un peso del Libro, así que el Mercado puede multiplicar. Llama <b>primo del Libro</b> a un peso del Libro mayor que 1 que no es producto de dos pesos del Libro más pequeños.</p>
+<figure class="spot"><img alt="Acuarela de un puesto de mercado con un toldo a rayas. Una piedra con la etiqueta 441 está sobre dos canastas: una tiene las piedras doradas 9 y 49, la otra las piedras doradas 21 y 21." height="600" loading="lazy" src="../art/spots/c5_market.jpg" width="1200"><figcaption>En el Mercado de Hilbert, 441 se rompe de dos maneras: 9 · 49 y 21 · 21.</figcaption></figure>
+<p>Entonces 9, 21 y 49 son todos primos del Libro (3 y 7 no son pesos del Libro), y</p>
+<div class="math">441 = 9 · 49 = 21 · 21</div>
+<p>Dos maneras distintas de romperlo. ¿Qué paso de la demostración de arriba falla? La existencia sigue funcionando: la inducción fuerte nunca se sale del Libro. La unicidad usó el Lema 5.4, y en el Libro es falso: 9 divide a 21 · 21 pero no divide a 21. El Lema 5.4 salió de Bézout, y Bézout necesita la resta, que te saca del Libro.</p>
+<div class="box tool"><h3>Los verdaderos átomos</h3>
+<p style="margin:0">En los enteros completos, 441 = 3 · 3 · 7 · 7, de una sola manera. Los verdaderos átomos 3 y 7 dejan residuo 3 módulo 4, así que el Mercado nunca los ve solos, solo en parejas: 3·3 = 9, 3·7 = 21, 7·7 = 49. Emparejar los mismos cuatro átomos de dos maneras es exactamente lo que da dos maneras de romperlo.</p></div>
+</div>
+</div></section>
+<section class="band alt"><div class="wrap"><h2>Ejemplos resueltos y ponte a prueba: factorizar</h2><div class="exgrid"><div class="ex"><h3>Ejemplo 5.2: factoriza y cuenta divisores</h3><p><b>Pregunta.</b> Factoriza 1960 y cuenta sus divisores.</p><p><b>Solución.</b> 1960 = 2³ · 5 · 7². Por el Corolario 5.6 tiene (3 + 1)(1 + 1)(2 + 1) = 24 divisores.</p></div><div class="ex"><h3>Ejemplo 5.3: mcd y mcm a partir de los primos</h3><p><b>Pregunta.</b> Encuentra mcd(360, 84) y mcm(360, 84).</p><p><b>Solución.</b> 360 = 2³ · 3² · 5 y 84 = 2² · 3 · 7. Toma la menor potencia de cada primo para el mcd, 2² · 3 = 12, y la mayor potencia para el mcm, 2³ · 3² · 5 · 7 = 2520.</p></div></div><div class="box cy"><h3>Ponte a prueba</h3><p class="small" style="margin:0 0 4px">Escribe una respuesta y presiona Comprobar. Si todavía no es correcta, aparece una pista.</p><div class="cyq" data-a="24" data-hint="360 = 2³ · 3² · 5." data-kind="num" data-show="24 = 4 · 3 · 2"><label for="cy28">¿Cuántos divisores tiene 360?</label><div class="row2"><input autocomplete="off" id="cy28"><button class="ck">Comprobar</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="no" data-hint="Prueba dividir entre 23." data-kind="word" data-show="no: 2047 = 23 · 89"><label for="cy29">¿Es primo 2¹¹ − 1 = 2047? (sí o no)</label><div class="row2"><input autocomplete="off" id="cy29"><button class="ck">Comprobar</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="33" data-hint="693 ÷ 21." data-kind="num" data-show="33"><label for="cy30">En el Mercado de Hilbert, 693 = 9 · 77 = 21 · ?</label><div class="row2"><input autocomplete="off" id="cy30"><button class="ck">Comprobar</button></div><div aria-live="polite" class="fb"></div></div></div></div></section>
+<section class="band alt"><div class="wrap"><aside aria-labelledby="n-zero" class="box note"><span class="nk">Nota de paradoja</span><h3 id="n-zero">Dos números distintos de cero cuyo producto es cero</h3><p>Si un producto es 0, uno de los factores tiene que ser 0. Todo el mundo lo aprende en la escuela.</p><div class="guess" data-for="rv-zero" data-right="b"><span class="q">En un reloj de 10 horas (donde 10 cuenta como 0), ¿pueden dos horas distintas de cero multiplicarse y dar 0?</span><button aria-pressed="false" data-g="a">Nunca</button><button aria-pressed="false" data-g="b">Sí</button></div><div class="reveal" hidden id="rv-zero"><p class="verdict" data-msg="2 × 5 = 10 cae en 0. Y el problema se contagia: 2 × 3 y 2 × 8 caen los dos en 6, así que no puedes cancelar el 2."></p><div class="ctrl"><div><label for="zpn">Tamaño del reloj</label><input id="zpn" max="60" min="2" type="number" value="10"></div><button id="zpgo">Buscar productos cero</button></div><div aria-live="polite" class="nout" id="zpout"></div><p style="margin-top:10px"><b>Por qué.</b> <i class="v">a</i> × <i class="v">b</i> cae en 0 exactamente cuando <i class="v">n</i> divide a <i class="v">ab</i>. Si <i class="v">n</i> es primo, el lema de Euclides (Lema 5.4) dice que <i class="v">n</i> divide a <i class="v">a</i> o a <i class="v">b</i>, así que uno de los factores ya era 0: la regla de la escuela se cumple. Si <i class="v">n</i> = <i class="v">ab</i> es compuesto, falla. Prueba con relojes de tamaño 7, 11, 12 y 13. La regla de la escuela es en realidad un hecho sobre los primos.</p></div></aside></div></section>
+<section class="band" id="arena"><div class="wrap game">
+<div>
+<h2>Arena: el duelo de factores <span class="path core">Esencial</span></h2>
+<p>El Gran Pesado lleva un peso del Libro al Mercado de Hilbert. Rómpelo en primos del Libro: presiona una piedra para ver cómo se parte en dos pesos del Libro, y elige una manera. Las piedras que no se pueden partir se vuelven doradas. Cuando todo es dorado, tienes una manera de romperlo.</p>
+<p>Luego <b>empieza de nuevo</b> y encuentra otra distinta. El Gran Pesado dice cuántas maneras existen. Encuéntralas todas para ganar la ronda.</p>
+<div class="ctrl" style="margin-top:6px">
+<div><label for="hround">Ronda</label><select id="hround"></select></div>
+<button id="hagain">Empezar de nuevo</button>
+<button id="hhint">Pregúntale a Lucía</button>
+</div>
+<div class="box tool" style="margin-top:18px">
+<h3>Preguntas de estrategia (Cartógrafo)</h3>
+<p style="margin:0">¿Qué primos del Libro no son primos de verdad? Muestra que son exactamente los productos de dos primos de verdad que dejan residuo 3 módulo 4 cada uno. Luego predice, sin el duelo, de cuántas maneras se rompe 3 · 7 · 11 · 19 = 4389.</p>
+</div>
+</div>
+<div>
+<p class="small" id="hgoal" style="margin:0"></p>
+<div aria-label="Piedras actuales" class="chips" id="hchips"></div>
+<div aria-live="polite" class="splits" id="hsplits"></div>
+<div aria-live="polite" class="status" id="hstat"></div>
+<p class="small" style="margin:10px 0 0">Maneras de romperlo encontradas en esta ronda:</p>
+<ul aria-label="Maneras encontradas" class="found" id="hfound"></ul>
+</div>
+</div></section>
+<section class="band alt" id="doors"><div class="wrap two">
+<div>
+<h2>Misión secundaria: regresan las Cien Puertas <span class="path ext">Semestre</span></h2>
+<p>Una vez que conoces los primos de <i class="v">n</i>, conoces todos sus divisores.</p>
+<div class="box thm"><h3>Corolario 5.6 (divisores a partir de los primos)</h3>
+<p style="margin:0">Si <i class="v">n</i> = <i class="v">p</i><sub>1</sub><sup><i class="v">e</i>₁</sup> ⋯ <i class="v">p</i><sub>k</sub><sup><i class="v">e</i><sub>k</sub></sup>, los divisores positivos de <i class="v">n</i> son los números <i class="v">p</i><sub>1</sub><sup><i class="v">f</i>₁</sup> ⋯ <i class="v">p</i><sub>k</sub><sup><i class="v">f</i><sub>k</sub></sup> con 0 ≤ <i class="v">f</i><sub>i</sub> ≤ <i class="v">e</i><sub>i</sub>. Así que <i class="v">n</i> tiene τ(<i class="v">n</i>) = (<i class="v">e</i>₁ + 1)⋯(<i class="v">e</i><sub>k</sub> + 1) divisores.</p></div>
+<div class="pf"><p><b>Demostración.</b> Si <i class="v">d</i> | <i class="v">n</i>, entonces <i class="v">n</i> = <i class="v">dm</i>, y juntar las factorizaciones de <i class="v">d</i> y <i class="v">m</i> da la factorización de <i class="v">n</i>. Por la unicidad, <i class="v">d</i> usa solo los primos de <i class="v">n</i>, cada uno a lo sumo tantas veces. Recíprocamente, todo producto así divide a <i class="v">n</i>. Cada exponente <i class="v">f</i><sub>i</sub> tiene <i class="v">e</i><sub>i</sub> + 1 opciones.</p></div>
+<p><b>Las puertas, resueltas de una vez.</b> τ(<i class="v">n</i>) es impar exactamente cuando todo <i class="v">e</i><sub>i</sub> es par, es decir, cuando <i class="v">n</i> es un cuadrado perfecto. En el Salón de las Cien Puertas, la puerta <i class="v">n</i> se mueve τ(<i class="v">n</i>) veces, así que termina abierta exactamente cuando <i class="v">n</i> es un cuadrado.</p>
+<figure class="spot"><img alt="Acuarela de una balanza nivelada. El platillo izquierdo tiene una piedra dorada 28; el derecho tiene piedras grises 1, 2, 4, 7 y 14. Un letrero dice 1 + 2 + 4 + 7 + 14." height="600" loading="lazy" src="../art/spots/c5_perfect.jpg" width="1200"><figcaption>28 equilibra a sus divisores propios: es perfecto.</figcaption></figure>
+<h3>Números perfectos</h3>
+<p>Un número es <b>perfecto</b> si es igual a la suma de sus divisores menores que él: 6 = 1 + 2 + 3, y 28 = 1 + 2 + 4 + 7 + 14.</p>
+<div class="box thm"><h3>Teorema 5.7 (Euclides, Elementos IX.36)</h3>
+<p style="margin:0">Si <i class="v">q</i> = 2<sup><i class="v">k</i>+1</sup> − 1 es primo, entonces <i class="v">n</i> = 2<sup><i class="v">k</i></sup><i class="v">q</i> es perfecto.</p></div>
+<div class="pf"><p><b>Demostración.</b> Por el Corolario 5.6, los divisores de <i class="v">n</i> son 2<sup><i class="v">i</i></sup> y 2<sup><i class="v">i</i></sup><i class="v">q</i> para 0 ≤ <i class="v">i</i> ≤ <i class="v">k</i>. Suman (1 + 2 + ⋯ + 2<sup><i class="v">k</i></sup>)(1 + <i class="v">q</i>) = (2<sup><i class="v">k</i>+1</sup> − 1) · 2<sup><i class="v">k</i>+1</sup> = <i class="v">q</i> · 2<sup><i class="v">k</i>+1</sup> = 2<i class="v">n</i>. Quitando a <i class="v">n</i> mismo queda <i class="v">n</i>.</p></div>
+<p>Euler demostró el recíproco: todo número perfecto <b>par</b> tiene esta forma. Los primos 2<sup><i class="v">p</i></sup> − 1 se llaman <b>primos de Mersenne</b>. Si existe un número perfecto impar es una de las preguntas abiertas más antiguas de las matemáticas.</p>
+</div>
+<div>
+<h3>Pruébalo: el cortador de piedras</h3>
+<div class="ctrl" style="margin-top:0">
+<div><label for="fn">n</label><input id="fn" max="999999999" min="1" type="number" value="360"></div>
+<button class="primary" id="frun">Cortar</button>
+<button id="f28">Prueba 28</button>
+<button id="f100">Prueba 100</button>
+</div>
+<div aria-live="polite" class="status st2" id="fres"></div>
+<p class="small" style="margin:10px 0 4px">Divisores:</p>
+<div class="dv" id="fdiv"></div>
+<div class="box lab" style="margin-top:16px"><h3>Nota de naturaleza: cigarras primas</h3>
+<p style="margin:0">Las cigarras periódicas del este de Norteamérica salen de la tierra todas a la vez cada 13 o 17 años. Una hipótesis: un ciclo primo casi nunca coincide con los ciclos más cortos de los depredadores o de otras camadas (¿cuándo se encuentran un ciclo de 17 años y uno de 3? El Capítulo 2 lo sabe). Los biólogos todavía debaten cuánto explica esto, así que tómalo como una pregunta, no como un hecho.</p></div>
+<div class="box tool" style="margin-top:16px"><h3>Rincón del Estudio</h3><p style="margin:0">Pinta los primos de un mundo con <i class="v">i</i>, donde 5 = (2 + <i class="v">i</i>)(2 − <i class="v">i</i>) se rompe pero 3 no. Volvemos allí en el Capítulo 10. <a class="btn" href="studio.html#gauss">Abre el Estudio</a></p></div>
+</div>
+</div></section>
+<section class="band" id="count"><div class="wrap two">
+<div>
+<h2>¿Cuántos primos hay por debajo de <i class="v">x</i>? <span class="path ext">Semestre</span></h2>
+<p>Escribe π(<i class="v">x</i>) para la cantidad de primos hasta <i class="v">x</i> (nada que ver con 3.14…). La criba mostró filas cada vez más vacías. ¿Qué tanto más vacías?</p>
+<div class="box thm"><h3>El Teorema de los Números Primos (enunciado, sin demostración)</h3>
+<p style="margin:0">A medida que <i class="v">x</i> crece, π(<i class="v">x</i>) dividido entre <i class="v">x</i> / ln <i class="v">x</i> se acerca cada vez más a 1.</p></div>
+<p>A grandes rasgos: cerca de un número grande <i class="v">x</i>, aproximadamente uno de cada ln <i class="v">x</i> números es primo. Cerca de un millón, ln <i class="v">x</i> ≈ 13.8, así que más o menos uno de cada 14. La demostración necesita análisis complejo y llegó un siglo después de que Gauss lo adivinara (mira Cultura).</p>
+<table><thead><tr><th scope="col"><i class="v">x</i></th><th scope="col">π(<i class="v">x</i>)</th><th scope="col"><i class="v">x</i> / ln <i class="v">x</i></th></tr></thead>
+<tbody><tr><td>100</td><td>25</td><td>22</td></tr><tr><td>1,000</td><td>168</td><td>145</td></tr><tr><td>10,000</td><td>1,229</td><td>1,086</td></tr><tr><td>100,000</td><td>9,592</td><td>8,686</td></tr></tbody></table>
+</div>
+<div>
+<h3>Pruébalo: cuenta los picos</h3>
+<div class="ctrl" style="margin-top:0">
+<div><label for="px">x hasta</label><select id="px"><option value="100">100</option><option value="1000">1,000</option><option selected value="10000">10,000</option><option value="100000">100,000</option></select></div>
+</div>
+<canvas aria-label="Gráfica del conteo de primos" class="plot" id="pplot" role="img"></canvas>
+<p class="small">La escalera es π(<i class="v">x</i>), que sube un escalón en cada primo. La curva suave es <i class="v">x</i> / ln <i class="v">x</i>. Las dos siguen creciendo, y su cociente se va acercando lentamente a 1.</p>
+<div aria-live="polite" class="status st2" id="pres"></div>
+</div>
+</div></section>
+<section class="band alt" id="culture"><div class="wrap two">
+<div>
+<h2>Cultura: las personas que escalaron <span class="path core">Esencial</span></h2>
+<p><b>Alejandría, hacia el 300 a. C.</b> Los <i>Elementos</i> de Euclides, Libro IX, demuestran que los primos superan cualquier lista finita (Proposición 20) y construyen números perfectos a partir de primos de la forma 2<sup><i class="v">k</i>+1</sup> − 1 (Proposición 36).</p>
+<p><b>Cirene y Alejandría, siglo III a. C.</b> A Eratóstenes, que también estimó el tamaño de la Tierra, se le atribuye la criba. El método nos llega a través de Nicómaco de Gerasa, que escribía hacia el 100 d. C.</p>
+<p><b>Bagdad, siglo IX.</b> Thābit ibn Qurra encontró una regla que construye pares de números <b>amigos</b>, dos números en los que cada uno es la suma de los divisores propios del otro, como 220 y 284.</p>
+<p><b>París y Berlín, de 1644 a 1849.</b> Marin Mersenne hizo una lista de exponentes <i class="v">p</i> que, según él, hacen primo a 2<sup><i class="v">p</i></sup> − 1, con algunos errores. Leonhard Euler demostró que todo número perfecto par viene de un primo de Mersenne; la demostración se publicó después de su muerte.</p>
+<p><b>Gotinga, de 1792 a 1896.</b> Siendo adolescente, Carl Friedrich Gauss contó primos en tablas y adivinó el Teorema de los Números Primos. Jacques Hadamard y Charles de la Vallée Poussin lo demostraron, cada uno por su lado, en 1896.</p>
+<p><b>Hoy.</b> En noviembre de 2026, el mayor primo conocido es 2<sup>136,279,841</sup> − 1, con 41,024,320 dígitos. Luke Durant lo encontró en octubre de 2024 a través de GIMPS, un proyecto de voluntarios que busca primos de Mersenne.</p>
+</div>
+<aside class="box thm">
+<h3>Discútelo con tu tripulación</h3>
+<p>Los <b>primos gemelos</b> (como 11 y 13, o 101 y 103) parecen no acabarse nunca, pero nadie lo ha demostrado. En 2013 Yitang Zhang, entonces un profesor que había pasado años fuera de los puestos académicos, demostró que hay infinitos pares de primos a menos de 70 millones de distancia. En menos de un año, James Maynard y una gran colaboración en línea (Polymath) bajaron la cota a 246.</p>
+<p style="margin:0">Grandes descubrimientos vinieron de un profesor trabajando solo y de una multitud trabajando en público. ¿Qué dice eso sobre quién puede hacer matemáticas? ¿Y por qué un proyecto de voluntarios dedica años de tiempo de computadora a un solo primo?</p>
+</aside>
+</div></section>
+<section class="band" id="problems"><div class="wrap">
+<h2>Problemas <span class="path core">Esencial</span></h2>
+<p>Los problemas de Grumete son para todos. Los de Navegante y Cartógrafo son para estirarse.</p>
+<p class="small">Las respuestas cortas de todos los problemas de Grumete y las pistas de los de Navegante se abren con un clic. Para práctica ilimitada con revisión instantánea, usa el <a href="practice.html#ch5">Mazo de Práctica</a>.</p><div class="tiers full"><div class="tier"><h3>Grumete</h3><ol><li>Factoriza en primos 360, 1001 y 2310. ¿Cuántos divisores tiene cada uno?<details><summary>Respuesta</summary>360 = 2³·3²·5, 24 divisores. 1001 = 7·11·13, 8 divisores. 2310 = 2·3·5·7·11, 32 divisores.</details></li><li>¿Qué primos tienes que probar para decidir si 391 es primo? Decídelo.<details><summary>Respuesta</summary>Los primos hasta 19 (ya que 19² = 361 ≤ 391 &lt; 23²). 391 = 17 · 23, así que es compuesto.</details></li><li>Encuentra los dos pesos del Libro más pequeños que se rompen de dos maneras distintas en primos del Libro.<details><summary>Respuesta</summary>441 = 9·49 = 21·21 y 693 = 9·77 = 21·33.</details></li><li>Comprueba que 496 es perfecto y escríbelo en la forma del Teorema 5.7.<details><summary>Respuesta</summary>496 = 2⁴ · 31, y 31 = 2⁵ − 1 es primo.</details></li><li>¿Es primo 221? ¿Qué primos tuviste que probar?<details><summary>Respuesta</summary>221 = 13 · 17. Bastan los primos hasta 14 (√221 ≈ 14.9).</details></li><li>Factoriza 2026 y 9999.<details><summary>Respuesta</summary>2026 = 2 · 1013 (1013 es primo) y 9999 = 3² · 11 · 101.</details></li><li>¿Cuántos divisores tiene 720?<details><summary>Respuesta</summary>720 = 2⁴ · 3² · 5, así que 5 · 3 · 2 = 30.</details></li><li>Encuentra el menor número con exactamente 6 divisores.<details><summary>Respuesta</summary>12 = 2² · 3, con (2 + 1)(1 + 1) = 6 divisores.</details></li><li>¿Es primo 2⁷ − 1? ¿Y 2⁹ − 1?<details><summary>Respuesta</summary>127 es primo. 511 = 7 · 73 no lo es (9 no es primo).</details></li><li>Haz la lista de los primos del Libro menores que 50 (pesos del Libro 5, 9, 13, … que no son productos de dos pesos del Libro más pequeños).<details><summary>Respuesta</summary>5, 9, 13, 17, 21, 29, 33, 37, 41, 49. Solo 25 = 5 · 5 y 45 = 5 · 9 se rompen.</details></li><li>¿Es perfecto 8128? Usa el Teorema 5.7.<details><summary>Respuesta</summary>Sí: 8128 = 2⁶ · 127, y 127 = 2⁷ − 1 es primo.</details></li><li>Encuentra el mcd y el mcm de 2² · 3⁵ · 7 y 2⁴ · 3 · 11 sin multiplicar primero.<details><summary>Respuesta</summary>mcd = 2² · 3 = 12 y mcm = 2⁴ · 3⁵ · 7 · 11.</details></li></ol></div><div class="tier"><h3>Navegante</h3><ol><li>Demuestra que si 2<sup><i class="v">m</i></sup> − 1 es primo, entonces <i class="v">m</i> es primo. ¿Es cierto el recíproco?<details><summary>Pista</summary>Si m = ab, entonces 2^a − 1 divide a 2^(ab) − 1. El recíproco falla: 2¹¹ − 1 = 2047 = 23 · 89.</details></li><li>Demuestra que hay infinitos primos que dejan residuo 3 al dividirlos entre 4.<details><summary>Pista</summary>Usa N = 4·p₁⋯p_k − 1. Un producto de números que dejan residuo 1 cada uno también deja residuo 1.</details></li><li>Demuestra, usando la factorización única, que √<i class="v">n</i> es irracional a menos que <i class="v">n</i> sea un cuadrado perfecto.<details><summary>Pista</summary>Si √<i class="v">n</i> = <i class="v">p</i>/<i class="v">q</i>, entonces <i class="v">n</i><i class="v">q</i>² = <i class="v">p</i>². En <i class="v">p</i>² y <i class="v">q</i>² cada primo aparece un número par de veces, así que lo mismo vale para <i class="v">n</i>.</details></li><li>Muestra que para cualquier <i class="v">k</i> hay <i class="v">k</i> números compuestos consecutivos. (Mira (<i class="v">k</i> + 1)! + 2, …, (<i class="v">k</i> + 1)! + <i class="v">k</i> + 1.)</li><li>Demuestra que si un primo <i class="v">p</i> divide a <i class="v">a</i>², entonces <i class="v">p</i> divide a <i class="v">a</i>.<details><summary>Pista</summary>El Lema 5.4 con <i class="v">b</i> = <i class="v">a</i>.</details></li><li>Demuestra que todo primo mayor que 3 tiene la forma 6<i class="v">k</i> + 1 o 6<i class="v">k</i> − 1.<details><summary>Pista</summary>Escribe el primo como 6<i class="v">k</i> + <i class="v">r</i> con <i class="v">r</i> = 0, …, 5, y descarta 0, 2, 3, 4.</details></li><li>Demuestra que si 2<sup><i class="v">n</i></sup> + 1 es primo, entonces <i class="v">n</i> es una potencia de 2.<details><summary>Pista</summary>Si <i class="v">n</i> tiene un factor impar <i class="v">m</i> &gt; 1, entonces <i class="v">x</i><sup><i class="v">m</i></sup> + 1 es divisible entre <i class="v">x</i> + 1.</details></li></ol></div><div class="tier"><h3>Cartógrafo</h3><ol><li>"<i class="v">n</i>² + <i class="v">n</i> + 41 siempre es primo": ponlo a prueba con la misión de código, encuentra dónde se rompe y explica por qué <i>tiene</i> que romperse en esa <i class="v">n</i>. ¿Puede algún polinomio con coeficientes enteros dar solo primos?</li><li>Encuentra todos los pesos del Libro menores que 10,000 que se rompen de tres o más maneras. ¿Qué tienen en común sus factorizaciones en primos de verdad?</li><li>Explora qué tan separados pueden estar dos primos consecutivos por debajo de 100,000 (misión de código, celda 4). ¿Dónde están los huecos récord?</li></ol></div></div>
+<!-- story:problem -->
+<div class="box storyp">
+<h3>Problema de la historia: los sellos de la montaña <span class="small">(Grumete)</span></h3>
+<p>En los Picos Primos cada carta se cierra con cera, y cada persona que la sella presiona en la cera el número de su pico. La cera guarda el producto. Los picos de la tripulación son: Ana 2, Diego 3, Kevin 5, Lucía 7, Mateo 11 y Sofía 13. Anoche Mateo sacó cuatro cartas de la bolsa de correo del Mercado, todas copiando las demostraciones de la tripulación. Sus sellos dicen 78, 195, 231 y 429.</p>
+<ol><li>¿Quién selló cada carta?<details><summary>Respuesta</summary>78 = 2·3·13: Ana, Diego, Sofía. 195 = 3·5·13: Diego, Kevin, Sofía. 231 = 3·7·11: Diego, Lucía, Mateo. 429 = 3·11·13: Diego, Mateo, Sofía.</details></li><li>Kevin dice que la espía es Sofía. ¿Qué carta, por sí sola, la libra de sospecha?<details><summary>Respuesta</summary>231, que no es múltiplo de 13.</details></li><li>¿Quién selló las cuatro? Explica por qué nadie más pudo haberlo hecho.<details><summary>Respuesta</summary>mcd(78, 195, 231, 429) = 3, así que solo el 3 de Diego divide todos los sellos. Por la factorización única (Teorema 5.5) ningún sello puede ser también el producto de otro grupo de picos.</details></li><li>¿Por qué fallaría este argumento en el Mercado de Hilbert, donde 441 = 9·49 = 21·21?<details><summary>Respuesta</summary>Con primos del Libro un sello podría factorizarse de dos maneras distintas, así que quien selló siempre podría señalar la otra factorización y negarlo.</details></li></ol>
+<p class="small">Opcional. La respuesta es parte de la historia del próximo capítulo, así que saltártelo no te cuesta nada.</p>
+</div>
+<!-- /story:problem -->
+<aside class="box tool" style="margin-top:20px"><h3>Pausa de acertijos</h3><p style="margin:0"><a href="games.html#fog">Niebla de Factores</a>: encuentra un número secreto preguntando su mcd con números que tú eliges. ¿Por qué mcd(secreto, 60) revela tanto? La factorización única lo explica. Todos los acertijos de la Sala de Juegos están en inglés y en español.</p></aside>
+</div></section>
+<section class="band alt" id="code"><div class="wrap">
+<h2>Misión de código: la montaña en Python <span class="path opt">Opcional</span></h2>
+<p>Estas celdas corren Python de verdad en tu navegador. La primera ejecución carga Python (unos 10 MB, una sola vez). Edita lo que quieras y vuelve a correrlo.</p>
+<div id="cells"></div>
+<p aria-live="polite" class="small" id="pystat"></p>
+</div></section>
+<section class="band"><div class="wrap"><div class="box tool"><h3>Estación de Campo</h3><p style="margin:0">Dónde se usan los primos: tablas hash, la brecha entre multiplicar y factorizar que protege internet, y las cigarras de años primos. <a class="btn" href="field.html#ch5">Abre la Estación de Campo</a></p></div></div></section>
+<section class="band alt"><div class="wrap"><div class="box thm"><h3>Laboratorio de Pruebas</h3><p style="margin:0">Produce renglón por renglón en el cuaderno los siete resultados de este capítulo: un divisor primo para cada número, los infinitos primos de Euclides, la criba que para antes, el lema de Euclides para primos, el Teorema Fundamental de la Aritmética, los divisores a partir de los primos y los números perfectos de Euclides. Cada receta termina con un informe. <a class="btn" href="lab.html#ch5">Abre las recetas de este capítulo</a></p></div></div></section>
+<section class="band" id="logbook"><div class="wrap two">
+<div>
+<h2>Registro <span class="path core">Esencial</span></h2>
+<ul class="log2">
+<li><b>Divisor primo (5.1):</b> todo <i class="v">n</i> &gt; 1 tiene un divisor primo; el menor divisor mayor que 1 es primo.</li>
+<li><b>Euclides (5.2):</b> hay infinitos primos.</li>
+<li><b>Criba (5.3):</b> un compuesto <i class="v">n</i> tiene un divisor primo ≤ √<i class="v">n</i>.</li>
+<li><b>Lema de Euclides para primos (5.4):</b> <i class="v">p</i> | <i class="v">ab</i> ⇒ <i class="v">p</i> | <i class="v">a</i> o <i class="v">p</i> | <i class="v">b</i>.</li>
+<li><b>Teorema Fundamental (5.5):</b> todo <i class="v">n</i> &gt; 1 se factoriza en primos de exactamente una manera. Falla en el Mercado de Hilbert: 441 = 9·49 = 21·21.</li>
+<li><b>Divisores (5.6):</b> τ(<i class="v">n</i>) = ∏(<i class="v">e</i><sub>i</sub> + 1), impar exactamente para los cuadrados.</li>
+<li><b>Números perfectos (5.7):</b> 2<sup><i class="v">k</i></sup>(2<sup><i class="v">k</i>+1</sup> − 1) es perfecto cuando 2<sup><i class="v">k</i>+1</sup> − 1 es primo.</li>
+</ul>
+</div>
+<div>
+<h3>Profecías abiertas en este capítulo</h3>
+<ul class="log2">
+<li>"Hay un primo más grande que todos": <b>rota</b> (Teorema 5.2).</li>
+<li>"<i class="v">n</i>² + <i class="v">n</i> + 41 es primo para todo <i class="v">n</i> ≥ 0": <b>rota</b> en <i class="v">n</i> = 40, donde vale 1681 = 41².</li>
+<li>"Todo peso del Libro se rompe en primos del Libro de una sola manera": <b>rota</b> (441 = 9·49 = 21·21). Reparada: en los enteros completos, la factorización es única (Teorema 5.5).</li>
+<li>"Una puerta del Salón de las Cien Puertas termina abierta exactamente cuando su número es un cuadrado perfecto": <b>cumplida</b> (Corolario 5.6).</li>
+</ul>
+<p class="stage" style="margin-top:16px">El Gran Pesado paga sus nueces con una sola moneda de 441. "Nueve por cuarenta y nueve", dice el comerciante. "Veintiuno al cuadrado", dice Kevin. El Gran Pesado se encoge de hombros: "En la montaña, tres, tres, siete, siete." Bajo los picos, al otro lado del agua, algo hace tic tac: un mar lleno de relojes.</p>
+</div>
+</div></section>
+<!-- story:log -->
+<section aria-labelledby="shiplog-h" class="band story" id="shiplog"><div class="wrap two">
+<div class="shiplog">
+<h2 id="shiplog-h">Bitácora del barco <span class="path story">Historia</span></h2>
+<p class="logby">Kevin · noche en los Picos Primos</p>
+<figure class="epvideo logvideo"><video aria-label="Bitácora del barco, Capítulo 5, narrada por Kevin. Narración sobre las acuarelas del capítulo; subtítulos en pantalla y el texto completo aquí abajo." controls playsinline poster="../video/log5-es.jpg" preload="none"><source src="../video/log5-es.mp4" type="video/mp4"></video><figcaption>▶ Mira la bitácora (77 s, narra Kevin, subtítulos en pantalla).</figcaption></figure>
+<p>Dije Sofía. Lo dije en voz alta, delante de todos, porque nunca deja de escribir y tres de los cuatro sellos tenían su 13. No discutió. Solo giró su cuaderno: página tras página de nuestras demostraciones, copiadas a mano por si perdíamos las originales.</p><p>Entonces Lucía puso la cuarta carta sobre la mesa. 231. Tres, siete, once. Ningún trece.</p><p>Nadie dijo el nombre. No hacía falta. Había un número en todos los sellos, y en esta montaña un número se rompe de una sola manera.</p><p>Diego no huyó. Puso sobre la mesa un papel doblado, con el sello del Mercado: UN PASAJERO. A CASA. “Me dijeron que era una demostración de la última carta”, dijo. “Yo solo quería volver a casa.”</p><p>Pensé que El Gran Pesado lo iba a lanzar de la montaña. En cambio, levantó el boleto hacia la lámpara un largo rato y preguntó, muy bajito:</p><p>“¿Cuánto te pidieron?”</p>
+</div>
+<aside aria-labelledby="fg-h" class="fguide">
+<h3 id="fg-h">Guía de campo: Piedritas <span class="small">(cabras primas)</span></h3>
+<img alt="Acuarela de una roca agrietada con la etiqueta 64 en una terraza de montaña, con seis pequeñas cabras de piedra, cada una con la etiqueta 2, saliendo de la grieta." height="800" loading="lazy" src="../art/creature5.jpg" width="1200">
+<p>Cabras de piedra viva en las terrazas de los Picos Primos. Una cabra no se puede partir. Una roca de peso <i class="v">n</i> se agrieta en un rebaño de cabras cuyos pesos multiplicados dan <i class="v">n</i>, y cada roca siempre se agrieta en el mismo rebaño.</p>
+<ol><li>¿Qué rocas menores que 100 se agrietan en el rebaño más grande?<details><summary>Respuesta</summary>64 = 2⁶ y 96 = 2⁵·3, seis cabras cada una. Una roca con siete cabras pesa al menos 2⁷ = 128.</details></li><li>En el Mercado de Hilbert, las rocas pesan números del Libro y solo se permiten cabras del Libro (primos del Libro). Encuentra una roca que allí se agriete en dos rebaños distintos.<details><summary>Respuesta</summary>441 = 9·49 = 21·21, y 9, 49 y 21 son primos del Libro. En la montaña es 3·3·7·7, un solo rebaño (Teorema 5.5).</details></li></ol>
+<!-- court:overheard --><div class="overheard"><p><b>Se oyó en la isla.</b> Roca: «Si a divide a bc, entonces a divide a b o a c». Guijarro: «Solo cuando a es primo». ¿Quién tiene razón? <a href="games.html#court-euclid">Resuélvelo en el Tribunal de las Criaturas →</a></p></div><!-- /court:overheard -->
+</aside>
+</div></section>
+<!-- /story:log -->
+<section class="band"><div class="wrap pager"><a href="ch4.html">← Capítulo 4: El Delta Diofántico</a><a href="index.html">Contenido</a><a href="ch6.html">Capítulo 6: El Puerto del Reloj →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds, Capítulo 5 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
+<script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="book.js?v=8c6c796db1"></script>
+<script>
+{
+const {$,esc}=MW;
+const probe=document.createElement('span');probe.style.display='none';document.body.appendChild(probe);
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+const isPrime=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
+const factor=n=>{const f=[];for(let p=2;p*p<=n;p++){let e=0;while(n%p===0){n/=p;e++}if(e)f.push([p,e])}if(n>1)f.push([n,1]);return f};
+const sup=e=>String(e).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');
+const fstr=f=>f.map(([p,e])=>e>1?p+sup(e):String(p)).join(' · ');
+
+/* ---------- sieve ---------- */
+const S={N:120,st:[],p:1,done:false,now:new Set()};
+function resetS(){S.N=+$('#sN').value;S.st=new Array(S.N+1).fill(0);S.st[1]=3;S.p=1;S.done=false;S.now=new Set();drawS();
+  $('#sstat').textContent='Todavía no hay nada tachado. El 1 no es primo, así que queda aparte. Presiona "Cribar con el siguiente primo".'}
+function drawS(){let h='';for(let n=1;n<=S.N;n++){const s=S.st[n];const c=n===1?'one':s===2?'pr':s===1?(S.now.has(n)?'x now':'x'):'';
+  const lab=n===1?'1, ni primo ni compuesto':s===2?`${n}, primo`:s===1?`${n}, tachado`:`${n}, todavía sin decidir`;
+  h+=`<span class="${c}" role="img" aria-label="${lab}">${n}</span>`}$('#sieve').innerHTML=h}
+function stepS(){if(S.done)return;
+  let p=S.p+1;while(p<=S.N&&S.st[p])p++;
+  if(p>S.N||p*p>S.N){for(let n=2;n<=S.N;n++)if(!S.st[n])S.st[n]=2;S.done=true;S.now=new Set();drawS();
+    const cnt=S.st.filter(v=>v===2).length;
+    $('#sstat').textContent=`El siguiente número sin tachar es ${p<=S.N?p:'después del final'}, y ${p<=S.N?p+'² = '+p*p:'su cuadrado'} es mayor que ${S.N}.\nAsí que todo número que sigue en pie es primo (Proposición 5.3).\nHay ${cnt} primos del 1 al ${S.N}.`;return}
+  S.st[p]=2;S.now=new Set();const first=p*p;let k=0;for(let m=first;m<=S.N;m+=p){if(!S.st[m]){S.st[m]=1;S.now.add(m);k++}}
+  S.p=p;drawS();
+  const already=[];for(let m=2*p;m<first&&m<=S.N;m+=p)already.push(m);
+  $('#sstat').textContent=`${p} no está tachado, así que ${p} es primo.\nSe tacharon ${k} múltiplos nuevos de ${p}, empezando en ${p}² = ${first}.`+(already.length?`\nLos múltiplos más pequeños (${already.slice(0,6).join(', ')}${already.length>6?', …':''}) ya habían sido tachados por primos más pequeños.`:'')}
+$('#sstep').addEventListener('click',stepS);
+$('#sall').addEventListener('click',()=>{let g=0;while(!S.done&&g++<100)stepS()});
+$('#sreset').addEventListener('click',resetS);$('#sN').addEventListener('change',resetS);resetS();
+
+/* ---------- prophecies ---------- */
+MW.cards($('#cards'),[
+ {id:'p51',t:'Hay un primo más grande que todos.',s:'Se resuelve en el Teorema 5.2'},
+ {id:'p52',t:'n² + n + 41 es primo para todo n ≥ 0.',s:'Se resuelve en los problemas de Cartógrafo y la misión de código'},
+ {id:'p53',t:'Todo peso del Libro se rompe en primos del Libro de una sola manera.',s:'Se resuelve en "Dónde hace trampa el Mercado"'},
+ {id:'p54',t:'Una puerta del Salón de las Cien Puertas termina abierta exactamente cuando su número es un cuadrado perfecto.',s:'Se resuelve en el Corolario 5.6'}],'mw-ch5',i=>'Profecía 5.'+(i+1));
+
+/* ---------- Hilbert Market factor duel ---------- */
+const book=n=>n%4===1;
+const splits=n=>{const o=[];for(let d=5;d*d<=n;d+=4)if(n%d===0&&book(n/d))o.push([d,n/d]);return o};
+const hprime=n=>n>1&&book(n)&&splits(n).length===0;
+const memo=new Map();
+function allF(n){if(memo.has(n))return memo.get(n);let r;if(hprime(n))r=[[n]];else{const set=new Map();
+  for(const [a,b] of splits(n))for(const x of allF(a))for(const y of allF(b)){const t=x.concat(y).sort((u,v)=>u-v);set.set(t.join('·'),t)}r=[...set.values()]}
+  memo.set(n,r);return r}
+const ROUNDS=[45,441,693,1617,2205,4389];
+$('#hround').innerHTML=ROUNDS.map((n,i)=>`<option value="${n}">Ronda ${i+1}: ${n}</option>`).join('');
+const Hs={n:45,stones:[],sel:-1,found:new Set()};
+function hNew(){Hs.n=+$('#hround').value;Hs.found=new Set();$('#hfound').innerHTML='';hAgain()}
+function hAgain(){Hs.stones=[Hs.n];Hs.sel=-1;$('#hsplits').innerHTML='';drawH();
+  const tot=allF(Hs.n).length;$('#hgoal').textContent=`El Gran Pesado: "${Hs.n} se rompe en primos del Libro de esta cantidad de maneras: ${tot} way${tot>1?'s':''}. Encuentra ${tot>1?'todas':'it'}."`;
+  $('#hstat').textContent='Presiona una piedra para partirla.'}
+function drawH(){$('#hchips').innerHTML=Hs.stones.map((s,i)=>hprime(s)?`<button class="chip2 hp" aria-label="${s}, a Book prime" aria-disabled="true">${s}</button>`:`<button class="chip2" data-i="${i}" aria-pressed="${i===Hs.sel}" aria-label="Split ${s}">${s}</button>`).join('')}
+$('#hchips').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;Hs.sel=+b.dataset.i;const s=Hs.stones[Hs.sel];drawH();
+  $('#hsplits').innerHTML=`<span class="small" style="align-self:center">${s} = </span>`+splits(s).map(([a,c])=>`<button data-a="${a}" data-c="${c}">${a} × ${c}</button>`).join('<span class="small" style="align-self:center">or</span>');
+  $('#hstat').textContent=`Elige cómo partir ${s} en dos pesos del Libro.`});
+$('#hsplits').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||Hs.sel<0)return;
+  Hs.stones.splice(Hs.sel,1,+b.dataset.a,+b.dataset.c);Hs.stones.sort((u,v)=>u-v);Hs.sel=-1;$('#hsplits').innerHTML='';drawH();
+  if(Hs.stones.every(hprime)){const key=Hs.stones.join(' · ');const tot=allF(Hs.n).length;
+    if(Hs.found.has(key)){$('#hstat').textContent=`${Hs.n} = ${key}. Ya encontraste esta manera. Empieza de nuevo y pártelo de otra forma.`}
+    else{Hs.found.add(key);const li=document.createElement('li');li.textContent=`${Hs.n} = ${key}`;$('#hfound').appendChild(li);
+      $('#hstat').textContent=Hs.found.size===tot?(tot>1?`¡Encontraste las ${tot} maneras! La ley de la montaña no se cumple en el Mercado.`:`Solo hay una manera de romper ${Hs.n}. En esta ronda el Mercado se porta como la montaña. Prueba la siguiente ronda.`):`¡Una manera! ${tot-Hs.found.size} por encontrar. Presiona "Empezar de nuevo".`}}
+  else $('#hstat').textContent='Sigue partiendo las piedras blancas.'});
+$('#hagain').addEventListener('click',hAgain);$('#hround').addEventListener('change',hNew);
+$('#hhint').addEventListener('click',()=>{const real=fstr(factor(Hs.n));$('#hstat').textContent=`Lucía: "En la montaña, ${Hs.n} = ${real}. El Mercado solo puede vender los átomos 3 mod 4 en parejas. ¿De cuántas maneras puedes emparejarlos?"`});
+hNew();
+
+/* ---------- stone cutter ---------- */
+function cut(){const n=parseInt($('#fn').value,10);
+  if(!(n>=1&&n<=999999999)){$('#fres').textContent='Escribe un número entero del 1 al 999,999,999.';$('#fdiv').textContent='';return}
+  if(n===1){$('#fres').textContent='1 no tiene factores primos: es el producto vacío.\nτ(1) = 1, así que la puerta 1 termina abierta (1 es un cuadrado).';$('#fdiv').textContent='1';return}
+  const f=factor(n);let tau=1,sigma=1;f.forEach(([p,e])=>{tau*=e+1;sigma*=(Math.pow(p,e+1)-1)/(p-1)});
+  const divs=[1];f.forEach(([p,e])=>{const cur=divs.slice();let pw=1;for(let k=1;k<=e;k++){pw*=p;cur.forEach(d=>divs.push(d*pw))}});divs.sort((a,b)=>a-b);
+  const prop=sigma-n,kind=prop===n?'perfect':prop>n?'abundante (sus divisores propios suman más)':'deficiente (sus divisores propios suman menos)';
+  const sq=f.every(([,e])=>e%2===0);
+  $('#fres').textContent=`${n} = ${fstr(f)}${f.length===1&&f[0][1]===1?'  (prime)':''}\nτ(${n}) = ${f.map(([,e])=>'('+e+' + 1)').join('')} = ${tau} divisors: ${tau%2?'impar, así que '+n+' es un cuadrado y la puerta '+n+' termina abierta':'par, así que la puerta '+n+' termina cerrada'}.\nLos divisores propios suman ${prop}: ${n} is ${kind}.`;
+  $('#fdiv').textContent=divs.length>240?divs.slice(0,240).join(', ')+', … ('+divs.length+' en total)':divs.join(', ')}
+$('#frun').addEventListener('click',cut);$('#fn').addEventListener('keydown',e=>{if(e.key==='Enter')cut()});
+$('#f28').addEventListener('click',()=>{$('#fn').value=28;cut()});$('#f100').addEventListener('click',()=>{$('#fn').value=100;cut()});cut();
+
+/* ---------- prime counting plot ---------- */
+const MAXP=100000,sv=new Uint8Array(MAXP+1);sv[0]=sv[1]=1;for(let i=2;i*i<=MAXP;i++)if(!sv[i])for(let j=i*i;j<=MAXP;j+=i)sv[j]=1;
+const PI=new Uint32Array(MAXP+1);for(let i=1;i<=MAXP;i++)PI[i]=PI[i-1]+(sv[i]?0:1);
+function plotP(){const X=+$('#px').value,cv=$('#pplot');
+  const W=cv.clientWidth||480,H=cv.clientHeight||360,dpr=window.devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  const L=46,B=28,T=14,R=14,Y=PI[X]*1.08;const sx=x=>L+(x/X)*(W-L-R),sy=y=>H-B-(y/Y)*(H-B-T);
+  g.strokeStyle=col('--mute');g.lineWidth=1;g.beginPath();g.moveTo(L,T);g.lineTo(L,H-B);g.lineTo(W-R,H-B);g.stroke();
+  g.fillStyle=col('--mute');g.font='12px Roboto, sans-serif';g.textAlign='right';g.fillText(String(PI[X]),L-6,sy(PI[X])+4);g.fillText('0',L-6,H-B+4);g.textAlign='center';g.fillText(X.toLocaleString('en-US'),W-R-14,H-B+18);g.fillText('x',(L+W-R)/2,H-B+18);
+  g.strokeStyle=col('--brass');g.lineWidth=2;g.beginPath();g.moveTo(sx(0),sy(0));const step=Math.max(1,Math.floor(X/1500));for(let x=2;x<=X;x+=step){g.lineTo(sx(x),sy(PI[x-1]));g.lineTo(sx(x),sy(PI[x]))}g.stroke();
+  g.strokeStyle=col('--sea');g.setLineDash([6,4]);g.beginPath();for(let k=0;k<=300;k++){const x=3+(X-3)*k/300;const y=x/Math.log(x);k?g.lineTo(sx(x),sy(y)):g.moveTo(sx(x),sy(y))}g.stroke();g.setLineDash([]);
+  g.textAlign='left';g.font='13px Roboto, sans-serif';g.fillStyle=col('--brass');g.fillText('π(x), continua',L+10,T+14);g.fillStyle=col('--sea');g.fillText('x / ln x, punteada',L+10,T+32);
+  const est=X/Math.log(X);$('#pres').textContent=`π(${X.toLocaleString('en-US')}) = ${PI[X].toLocaleString('en-US')}\nx / ln x ≈ ${Math.round(est).toLocaleString('en-US')}\ncociente = ${(PI[X]/est).toFixed(3)}`;
+  cv.setAttribute('aria-label',`Gráfica hasta x = ${X}: el conteo de primos llega a ${PI[X]}, mientras que x sobre ln x llega a unos ${Math.round(est)}; cociente ${(PI[X]/est).toFixed(3)}.`)}
+$('#px').addEventListener('change',plotP);new ResizeObserver(plotP).observe($('#pplot'));MW.onTheme(plotP);
+
+/* ---------- Python cells ---------- */
+const CELLS=[
+{t:'Celda 1 · la criba de Eratóstenes',c:`def sieve(n):
+    alive = [True] * (n + 1)
+    alive[0] = alive[1] = False
+    p = 2
+    while p * p <= n:
+        if alive[p]:
+            for m in range(p * p, n + 1, p):
+                alive[m] = False
+        p += 1
+    return [k for k in range(n + 1) if alive[k]]
+
+P = sieve(200)
+print(len(P), "primes up to 200")
+print(P)`},
+{t:'Celda 2 · factoriza, cuenta divisores, pon a prueba una profecía',c:`def factor(n):
+    f, p = {}, 2
+    while p * p <= n:
+        while n % p == 0:
+            f[p] = f.get(p, 0) + 1
+            n //= p
+        p += 1
+    if n > 1:
+        f[n] = f.get(n, 0) + 1
+    return f
+
+def tau(n):
+    t = 1
+    for e in factor(n).values():
+        t *= e + 1
+    return t
+
+print(factor(360), tau(360))
+print("open doors:", [n for n in range(1, 101) if tau(n) % 2 == 1])
+
+# Prophecy 5.2: is n*n + n + 41 always prime?
+for n in range(0, 50):
+    v = n * n + n + 41
+    if len(factor(v)) > 1 or list(factor(v).values()) != [1]:
+        print("breaks at n =", n, ":", v, "=", factor(v))
+        break`},
+{t:'Celda 3 · el Mercado de Hilbert',c:`def book(n): return n % 4 == 1
+
+def splits(n):
+    return [(d, n // d) for d in range(5, int(n**0.5) + 1, 4) if n % d == 0 and book(n // d)]
+
+def breakings(n, memo={}):
+    if n in memo: return memo[n]
+    s = splits(n)
+    if not s:
+        out = {(n,)}
+    else:
+        out = set()
+        for a, b in s:
+            for x in breakings(a):
+                for y in breakings(b):
+                    out.add(tuple(sorted(x + y)))
+    memo[n] = out
+    return out
+
+print([n for n in range(5, 120, 4) if not splits(n)], "<- the first Book primes")
+many = [n for n in range(5, 3000, 4) if len(breakings(n)) > 1]
+print(many[:10])
+print(4389, breakings(4389))`},
+{t:'Celda 4 · huecos entre primos y el teorema de los números primos',c:`import math
+P = sieve(100000)
+record = 0
+for a, b in zip(P, P[1:]):
+    if b - a > record:
+        record = b - a
+        print("new record gap", record, "after", a)
+
+for x in [10**2, 10**3, 10**4, 10**5]:
+    pi = sum(1 for p in P if p <= x)
+    print(x, pi, round(x / math.log(x)), round(pi / (x / math.log(x)), 3))`},
+{t:'Celda 5 · números perfectos a partir de primos de Mersenne',c:`def is_prime(n):
+    return n > 1 and all(n % d for d in range(2, int(n**0.5) + 1))
+
+for k in range(1, 20):
+    q = 2**(k + 1) - 1
+    if is_prime(q):
+        n = 2**k * q
+        print(n, "is perfect:", sum(d for d in range(1, n) if n % d == 0) == n if n < 10**6 else "(too big to check by brute force)")`}];
+const SETUP=`def sieve(n):
+    alive = [True] * (n + 1)
+    alive[0] = alive[1] = False
+    p = 2
+    while p * p <= n:
+        if alive[p]:
+            for m in range(p * p, n + 1, p):
+                alive[m] = False
+        p += 1
+    return [k for k in range(n + 1) if alive[k]]
+`;
+MW.cells($('#cells'),CELLS,{setup:SETUP,status:$('#pystat')});
+}
+</script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
+</body>
+</html>

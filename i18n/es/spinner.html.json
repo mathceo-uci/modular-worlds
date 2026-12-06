@@ -1,15 +1,15 @@
 [
-{"en": "The Spinner Calculator · La ruleta calculadora", "tr": null, "k": "seg"},
-{"en": "English", "tr": null, "k": "seg"},
-{"en": "Español", "tr": null, "k": "seg"},
-{"en": "<i class=\"v\">b</i><input id=\"in-b\" max=\"999\" min=\"-999\" type=\"number\" value=\"9\">", "tr": null, "k": "seg"},
-{"en": "Modular Worlds · The Spinner Calculator · draft · UCI Math CEO", "tr": null, "k": "seg"},
-{"en": "Spinner sections", "tr": null, "k": "attr"},
-{"en": "Language / Idioma", "tr": null, "k": "attr"},
-{"en": "n − 1", "tr": null, "k": "attr"},
-{"en": "n + 1", "tr": null, "k": "attr"},
-{"en": "Operation", "tr": null, "k": "attr"},
-{"en": "Speed", "tr": null, "k": "attr"},
-{"en": "Spinner", "tr": null, "k": "attr"},
-{"en": "Spinner, reduced first", "tr": null, "k": "attr"}
+{"en": "The Spinner Calculator · La ruleta calculadora", "tr": "La ruleta calculadora · The Spinner Calculator", "k": "seg"},
+{"en": "English", "tr": "English", "k": "seg"},
+{"en": "Español", "tr": "Español", "k": "seg"},
+{"en": "<i class=\"v\">b</i><input id=\"in-b\" max=\"999\" min=\"-999\" type=\"number\" value=\"9\">", "tr": "<i class=\"v\">b</i><input id=\"in-b\" max=\"999\" min=\"-999\" type=\"number\" value=\"9\">", "k": "seg"},
+{"en": "Modular Worlds · The Spinner Calculator · draft · UCI Math CEO", "tr": "Modular Worlds · La ruleta calculadora · borrador · UCI Math CEO", "k": "seg"},
+{"en": "Spinner sections", "tr": "Secciones de la ruleta", "k": "attr"},
+{"en": "Language / Idioma", "tr": "Language / Idioma", "k": "attr"},
+{"en": "n − 1", "tr": "n − 1", "k": "attr"},
+{"en": "n + 1", "tr": "n + 1", "k": "attr"},
+{"en": "Operation", "tr": "Operación", "k": "attr"},
+{"en": "Speed", "tr": "Velocidad", "k": "attr"},
+{"en": "Spinner", "tr": "Ruleta", "k": "attr"},
+{"en": "Spinner, reduced first", "tr": "Ruleta, reducida primero", "k": "attr"}
 ]

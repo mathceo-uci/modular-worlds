@@ -151,3 +151,17 @@ Lamp moths = Polillas del faro / Falene del faro / Mariposas do farol.
 | perfect number / Mersenne prime | número perfecto / primo de Mersenne | numero perfetto / primo di Mersenne | número perfeito / primo de Mersenne |
 | sieve of Eratosthenes | criba de Eratóstenes | crivello di Eratostene | crivo de Eratóstenes |
 | muffin tin | molde de panquecitos | teglia per muffin | forma de cupcake |
+
+## Added after the first pass
+| English | es | it | pt |
+|---|---|---|---|
+| Make a still (button) | Hacer una imagen fija | Fai uno scatto | Fazer um still |
+| Casebook (Creature Court) | Expediente | Fascicolo | Dossiê |
+| flask / crate / loose atom | matraz / caja / átomo suelto | ampolla / cassa / atomo libero | frasco / caixa / átomo solto |
+| trio (of numbers) | trío | terna | trio |
+| Distillate (Proof Lab) | Destilado | Distillato | Destilado |
+| Statement / Reason | Afirmación / Razón | Enunciato / Motivazione | Afirmação / Justificativa |
+| toll / bead / pan (of a balance) | peaje / cuenta / platillo | pedaggio / perlina / piatto | pedágio / conta / prato |
+| Calendar Round | Rueda Calendárica | Ruota calendariale | Roda Calendárica |
+| beat / throw / ladder diagram (juggling) | tiempo / lanzamiento / diagrama de escalera | battuta / lancio / diagramma a scala | tempo / lançamento / diagrama em escada |
+Keep Tzolk'in, Haab', siteswap, Moduku as they are. Inside formulas write the gcd/lcm abbreviation of the language too: mcd(4, 6), MCD(4, 6), mdc(4, 6).

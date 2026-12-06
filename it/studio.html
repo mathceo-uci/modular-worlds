@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Lo Studio degli Artisti</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=78c28d5a2b" rel="stylesheet">
+<link href="../rooms.css?v=a6db201cc2" rel="stylesheet">
+<style>
+.piece .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:860px){.piece .wrap{grid-template-columns:minmax(0,1fr)}}
+.easel{position:relative;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--panel);box-shadow:0 1px 0 var(--line)}
+.easel canvas{position:absolute;inset:0;width:100%;height:100%}
+.panel{display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field .lbl{display:flex;justify-content:space-between;gap:8px;font-size:15px;color:var(--mute)}
+.field .lbl output{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--sea);height:32px}
+.swatches{display:flex;flex-wrap:wrap;gap:6px}
+.swatches label{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--mute);gap:2px}
+input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--bg);cursor:pointer}
+.still{margin-top:14px}
+.still img{display:block;width:100%;max-width:520px;border-radius:10px;border:1px solid var(--line)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:40px}
+.seg button[aria-pressed=true]{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+.note{font-size:15px;color:var(--mute)}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.ideas div{border-top:4px solid var(--brass);padding-top:10px}
+
+#cv{image-rendering:pixelated}
+.tabbar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.tabbar button{min-height:44px;font-weight:700}
+.tabbar button[aria-selected=true]{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+.panel-hero h2.ph{font-size:clamp(26px,3.4vw,36px);margin-top:0}
+.tabpanel[hidden]{display:none}
+.tabpanel .panel-hero{background:var(--bg);border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<nav aria-label="Sezioni dello studio" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#canvases">Tele</a><a href="#pixels">Pixel</a><a href="#gallery">Galleria</a><a href="rooms.html">Tutte le sale</a>
+</div></nav>
+<header class="band hero"><div class="wrap two">
+<div>
+<div class="kicker">Le sale</div>
+<h1>Lo Studio degli Artisti</h1>
+<p class="lede">Lucía ha trasformato una stiva vuota in uno studio di pittura. Dipingi con le regole del viaggio, rimescola le immagini finché non tornano com'erano, poi appendi il tuo pezzo migliore alla mostra dell'equipaggio.</p>
+<div aria-label="Lo Studio degli Artisti" class="tabbar" role="tablist"><button aria-controls="tab-canvases" aria-selected="false" data-key="canvases" id="tb-canvases" role="tab">Tele</button><button aria-controls="tab-pixels" aria-selected="false" data-key="pixels" id="tb-pixels" role="tab">Pixel</button><button aria-controls="tab-gallery" aria-selected="false" data-key="gallery" id="tb-gallery" role="tab">Galleria</button></div>
+</div>
+<aside class="box thm"><h3>Tre angoli dello Studio degli Artisti</h3><p style="margin:0"><b>Tele</b>: sette dipinti fatti con l'aritmetica. <b>Pixel</b>: la mappa del gatto di Arnold. <b>Galleria</b>: trasforma un pezzo in una carta per la mostra del tuo equipaggio.</p></aside>
+</div></header>
+<div aria-labelledby="tb-canvases" class="tabpanel" id="tab-canvases" role="tabpanel">
+<section class="band hero panel-hero"><div class="wrap two">
+<div>
+<div class="kicker">Lo Studio degli Artisti · Tele</div>
+<h2 class="ph">Le tele</h2>
+<p class="lede">Sul ponte inferiore della nave, Lucía ha trasformato una stiva vuota in uno studio di pittura. Ogni tela qui è dipinta da una regola del viaggio. Tu scegli i colori e giri le manopole; le pennellate le dà l'aritmetica.</p>
+<p>Nello Studio degli Artisti non ci sono risposte giuste. Gioca finché qualcosa non ti sorprende, poi fatti la domanda preferita dell'equipaggio: <i>perché</i> viene così?</p>
+</div>
+<aside class="box thm">
+<h3>Come tenere un dipinto</h3>
+<p style="margin:0">Premi <b>Fai uno scatto</b> sotto una tela qualsiasi. L'immagine compare sotto i comandi: cliccaci col tasto destro (o tieni premuto sul telefono) per salvarla. Condividi le migliori con il tuo equipaggio, insieme alle impostazioni che le hanno create.</p>
+</aside>
+</div></section>
+<section class="band piece" id="weave"><div class="wrap">
+<div><div class="easel"><canvas id="cv-weave" role="img"></canvas></div></div>
+<div class="panel">
+<div><div class="kicker">Capitolo 0 e il Porto dell'Orologio</div><h2>Trama dei resti</h2>
+<p class="note">Ogni tessera (riga <i class="v">i</i>, colonna <i class="v">j</i>) prende il colore del suo resto quando una regola viene divisa per <i class="v">m</i>. Comincia con <i class="v">i</i> + <i class="v">j</i> e <i class="v">m</i> = 2: pari e dispari, una scacchiera. Poi prova <i class="v">m</i> = 3, le tre famiglie di Doña Trina.</p></div>
+<div class="field"><span class="lbl">Regola</span><div class="seg" id="weave-rule"></div></div>
+<div class="field"><label class="lbl" for="weave-m">Modulo m<output id="weave-m-o"></output></label><input id="weave-m" max="12" min="2" type="range" value="2"></div>
+<div class="field"><label class="lbl" for="weave-n">Tessere per lato<output id="weave-n-o"></output></label><input id="weave-n" max="96" min="6" type="range" value="24"></div>
+<div class="field"><span class="lbl">Forma delle tessere</span><div class="seg" id="weave-shape"></div></div>
+<div class="field"><span class="lbl">Colori, uno per resto</span><div class="swatches" id="weave-sw"></div></div>
+<div class="field"><label class="lbl" for="weave-pal">Tavolozza</label><select id="weave-pal"></select></div>
+<div class="row"><button id="weave-rand">Sorprendimi</button><button class="primary" id="weave-still">Fai uno scatto</button></div>
+<div class="still" id="weave-out"></div>
+</div>
+</div></section>
+<section class="band alt piece" id="pascal"><div class="wrap">
+<div><div class="easel"><canvas id="cv-pascal" role="img"></canvas></div></div>
+<div class="panel">
+<div><div class="kicker">I primi, più avanti nel Capitolo 5</div><h2>Il tappeto di Pascal</h2>
+<p class="note">Il triangolo di Pascal, con ogni numero sostituito dal suo resto mod <i class="v">m</i>. Con <i class="v">m</i> = 2 compare un frattale famoso: il triangolo di Sierpiński. Confronta un modulo primo (3, 5, 7) con uno non primo (4, 6, 9). Che cosa cambia?</p></div>
+<div class="field"><label class="lbl" for="pascal-m">Modulo m<output id="pascal-m-o"></output></label><input id="pascal-m" max="12" min="2" type="range" value="2"></div>
+<div class="field"><label class="lbl" for="pascal-r">Righe<output id="pascal-r-o"></output></label><input id="pascal-r" max="256" min="8" type="range" value="64"></div>
+<div class="field"><span class="lbl">Multipli di m</span><div class="seg" id="pascal-zero"></div></div>
+<div class="field"><span class="lbl">Colori, uno per resto</span><div class="swatches" id="pascal-sw"></div></div>
+<div class="field"><label class="lbl" for="pascal-pal">Tavolozza</label><select id="pascal-pal"></select></div>
+<div class="row"><button id="pascal-rand">Sorprendimi</button><button class="primary" id="pascal-still">Fai uno scatto</button></div>
+<div class="still" id="pascal-out"></div>
+</div>
+</div></section>
+<section class="band piece" id="circle"><div class="wrap">
+<div><div class="easel"><canvas id="cv-circle" role="img"></canvas></div></div>
+<div class="panel">
+<div><div class="kicker">Il Porto dell'Orologio</div><h2>Il cerchio delle tabelline</h2>
+<p class="note">Metti <i class="v">n</i> punti intorno a un orologio. Unisci ogni punto <i class="v">k</i> al punto <i class="v">a</i>·<i class="v">k</i> mod <i class="v">n</i>. Per 2 disegna una cardioide a forma di cuore; per 3 una curva a tre petali. Prova 21, 34, 51 e 99 con 200 punti.</p></div>
+<div class="field"><label class="lbl" for="circle-n">Punti n<output id="circle-n-o"></output></label><input id="circle-n" max="400" min="6" type="range" value="200"></div>
+<div class="field"><label class="lbl" for="circle-a">Moltiplicatore a<output id="circle-a-o"></output></label><input id="circle-a" max="100" min="1" step="0.01" type="range" value="2"></div>
+<div class="field"><label class="lbl" for="circle-w">Spessore delle linee<output id="circle-w-o"></output></label><input id="circle-w" max="3" min="0.3" step="0.1" type="range" value="0.8"></div>
+<div class="field"><span class="lbl">Colori: prima linea, ultima linea, sfondo</span><div class="swatches" id="circle-sw"></div></div>
+<div class="field"><label class="lbl" for="circle-pal">Tavolozza</label><select id="circle-pal"></select></div>
+<div class="row"><button aria-pressed="false" id="circle-play">Fai scorrere il moltiplicatore</button><button class="primary" id="circle-still">Fai uno scatto</button></div>
+<div class="still" id="circle-out"></div>
+</div>
+</div></section>
+<section class="band alt piece" id="quilt"><div class="wrap">
+<div><div class="easel"><canvas id="cv-quilt" role="img"></canvas></div></div>
+<div class="panel">
+<div><div class="kicker">Capitolo 3, La Forgia di Euclide</div><h2>La trapunta di Euclide</h2>
+<p class="note">Ritaglia i quadrati più grandi che puoi da una stoffa <i class="v">a</i> × <i class="v">b</i>, poi ripeti su quello che avanza. È l'algoritmo di Euclide, cucito: ogni colore è un passo, il numero di quadrati di un colore è un quoziente, e il quadrato più piccolo è il MCD. Prova due numeri di Fibonacci vicini (89 × 55).</p></div>
+<div class="field"><label class="lbl" for="quilt-a">Larghezza a<output id="quilt-a-o"></output></label><input id="quilt-a" max="400" min="1" type="range" value="89"></div>
+<div class="field"><label class="lbl" for="quilt-b">Altezza b<output id="quilt-b-o"></output></label><input id="quilt-b" max="400" min="1" type="range" value="55"></div>
+<div class="field"><span class="lbl">Cuciture</span><div class="seg" id="quilt-arc"></div></div>
+<div class="field"><span class="lbl">Colori, uno per passo</span><div class="swatches" id="quilt-sw"></div></div>
+<div class="field"><label class="lbl" for="quilt-pal">Tavolozza</label><select id="quilt-pal"></select></div>
+<p aria-live="polite" class="note" id="quilt-info"></p>
+<div class="row"><button id="quilt-rand">Sorprendimi</button><button class="primary" id="quilt-still">Fai uno scatto</button></div>
+<div class="still" id="quilt-out"></div>
+</div>
+</div></section>
+<section class="band piece" id="spiral"><div class="wrap">
+<div><div class="easel"><canvas id="cv-spiral" role="img"></canvas></div></div>
+<div class="panel">
+<div><div class="kicker">Libri, famiglie e primi</div><h2>La spirale dei numeri</h2>
+<p class="note">Scrivi 1, 2, 3, … in una spirale quadrata, e colora ogni numero secondo il suo resto mod <i class="v">m</i>. Compaiono strisce e diagonali. Poi illumina un Libro del viaggio, o i primi, e cerca le linee che preferiscono.</p></div>
+<div class="field"><label class="lbl" for="spiral-m">Modulo m<output id="spiral-m-o"></output></label><input id="spiral-m" max="12" min="2" type="range" value="4"></div>
+<div class="field"><label class="lbl" for="spiral-s">Dimensione della spirale<output id="spiral-s-o"></output></label><input id="spiral-s" max="151" min="9" step="2" type="range" value="61"></div>
+<div class="field"><span class="lbl">Illumina</span><div class="seg" id="spiral-hi"></div></div>
+<div class="field"><span class="lbl">Colori, uno per resto</span><div class="swatches" id="spiral-sw"></div></div>
+<div class="field"><label class="lbl" for="spiral-pal">Tavolozza</label><select id="spiral-pal"></select></div>
+<div class="row"><button id="spiral-rand">Sorprendimi</button><button class="primary" id="spiral-still">Fai uno scatto</button></div>
+<div class="still" id="spiral-out"></div>
+</div>
+</div></section>
+<section class="band piece" id="power"><div class="wrap">
+<div><div class="easel"><canvas id="cv-power" role="img"></canvas></div></div>
+<div class="panel">
+<div><div class="kicker">Capitolo 8, Il Faro di Fermat</div><h2>Tabelle delle potenze</h2>
+<p class="note">Riga <i class="v">a</i>, colonna <i class="v">k</i>: il colore di <i class="v">a</i><sup><i class="v">k</i></sup> mod <i class="v">n</i>. Ogni riga è un ciclo. Quando <i class="v">n</i> è primo, guarda l'ultima colonna; poi cerca le righe che usano tutti i colori prima di ripetersi.</p></div>
+<div class="field"><label class="lbl" for="pw-n">Modulo n<output id="pw-n-o"></output></label><input id="pw-n" max="41" min="3" type="range" value="11"></div>
+<div class="field"><span class="lbl">Colorazione</span><div class="seg" id="pw-mode"></div></div>
+<div class="row"><button class="primary" id="pw-still">Fai uno scatto</button></div>
+<p aria-live="polite" class="status" id="pw-info"></p>
+<div class="still" id="pw-out"></div>
+</div>
+</div></section>
+<section class="band alt piece" id="gauss"><div class="wrap">
+<div><div class="easel"><canvas id="cv-gauss" role="img"></canvas></div></div>
+<div class="panel">
+<div><div class="kicker">Capitolo 10, Ritorno sulla Terra</div><h2>I primi di Gauss</h2>
+<p class="note">Ogni punto <i class="v">a</i> + <i class="v">b</i>i è un intero di Gauss. I punti illuminati sono i primi di Gauss: non si possono spezzare in interi di Gauss più piccoli. Un primo come 13 = (3 + 2i)(3 − 2i) si spezza; 7 no. Quali primi si spezzano? Quelli del Libro dell'Acqua.</p></div>
+<div class="field"><label class="lbl" for="gs-r">Raggio<output id="gs-r-o"></output></label><input id="gs-r" max="90" min="5" type="range" value="30"></div>
+<div class="field"><span class="lbl">Colori</span><div class="swatches">
+<label>primi<input aria-label="Colore dei primi di Gauss" id="gs-c1" type="color" value="#0c5f73"></label>
+<label>sugli assi<input aria-label="Colore dei primi sugli assi" id="gs-c2" type="color" value="#c8401a"></label>
+<label>carta<input aria-label="Colore della carta" id="gs-c3" type="color" value="#fffaf0"></label></div></div>
+<div class="field"><span class="lbl">Forma</span><div class="seg" id="gs-shape"></div></div>
+<div class="row"><button class="primary" id="gs-still">Fai uno scatto</button></div>
+<p aria-live="polite" class="status" id="gs-info"></p>
+<div class="still" id="gs-out"></div>
+</div>
+</div></section>
+</div>
+<div aria-labelledby="tb-pixels" class="tabpanel" id="tab-pixels" role="tabpanel">
+<section class="band hero panel-hero"><div class="wrap two">
+<div>
+<div class="kicker">Lo Studio degli Artisti · Pixel · Capitolo 8</div>
+<h2 class="ph">La Sala dei Pixel</h2>
+<p class="lede">Kevin giura di poter distruggere qualsiasi immagine con una sola regola semplice, ripetuta: sposta il pixel in (<i class="v">x</i>, <i class="v">y</i>) in (<i class="v">x</i> + <i class="v">y</i>, <i class="v">x</i> + 2<i class="v">y</i>), facendo il giro dei bordi mod <i class="v">N</i>. Dopo pochi passi l'immagine è puro rumore. Continua, e succede qualcosa di impossibile.</p>
+</div>
+<aside class="box thm"><h3>La mappa del gatto di Arnold</h3>
+<p style="margin:0">Il matematico Vladimir Arnold rese famosa questa regola negli anni Sessanta rimescolando il disegno di un gatto. Ogni passo è un rimescolamento di un numero finito di pixel, quindi una qualche potenza del rimescolamento deve essere l'identità: l'immagine deve tornare. La domanda è quando.</p></aside>
+</div></section>
+<section class="band piece" id="scramble"><div class="wrap">
+<div><div class="easel"><canvas aria-label="Immagine che viene rimescolata" id="cv" role="img"></canvas></div></div>
+<div class="panel">
+<div class="field"><span class="lbl">Immagine</span><div class="seg" id="pic"></div></div>
+<div class="field"><label class="lbl" for="up">Oppure usa la tua (resta sul tuo dispositivo)</label><input accept="image/*" id="up" type="file"></div>
+<div class="field"><label class="lbl" for="N">Dimensione N × N<output id="N-o"></output></label><input id="N" max="200" min="10" type="range" value="124"></div>
+<div class="field"><span class="lbl">Regola: (x, y) → (a·x + b·y, c·x + d·y) mod N</span>
+<div class="row"><label>a <input id="ma" style="width:4.5em" type="number" value="1"></label><label>b <input id="mb" style="width:4.5em" type="number" value="1"></label><label>c <input id="mc" style="width:4.5em" type="number" value="1"></label><label>d <input id="md" style="width:4.5em" type="number" value="2"></label></div></div>
+<div class="field"><span class="lbl">Regole da provare</span><div class="seg" id="rules"></div></div>
+<div class="row"><button class="primary" id="step">Un passo</button><button aria-pressed="false" id="play">Avvia</button><button id="reset">Ricomincia</button><button id="still">Fai uno scatto</button></div>
+<p aria-live="polite" class="status" id="info"></p>
+<div class="still" id="out"></div>
+</div>
+</div></section>
+<section class="band alt" id="why"><div class="wrap two">
+<div>
+<h2>Perché torna, e quando</h2>
+<p>La regola è una matrice che agisce sulle coppie mod <i class="v">N</i>. Applicarla <i class="v">k</i> volte equivale alla matrice elevata alla <i class="v">k</i>, e l'immagine torna esattamente quando quella potenza è l'identità mod <i class="v">N</i>. Quel <i class="v">k</i> è l'<b>ordine</b> della matrice, la stessa idea dell'ordine di un numero nel Capitolo 8.</p>
+<p>La matrice della mappa del gatto, [[1, 1], [1, 2]], è il passo di Fibonacci [[0, 1], [1, 1]] fatto due volte. Quindi il suo periodo è la metà della lunghezza della marea di Fibonacci dell'Angolo dei Poeti: per <i class="v">N</i> = 124 i numeri di Fibonacci mod 124 si ripetono dopo 30 passi, e il gatto torna dopo 15.</p>
+<p class="status" id="ptable"></p>
+</div>
+<aside class="box tool"><h3>Sfide</h3>
+<ol style="margin:0">
+<li>Prevedi: per <i class="v">N</i> = 101, dopo quanti passi? (Controlla la tabella.) Perché un <i class="v">N</i> grande non è sempre più lento?</li>
+<li>Prova la regola a = 2, b = 0, c = 0, d = 2 con <i class="v">N</i> = 124. L'immagine perde pixel e non torna mai. Perché? (Guarda MCD(<i class="v">ad</i> − <i class="v">bc</i>, <i class="v">N</i>).)</li>
+<li>Il quarto di giro torna dopo 4 passi per ogni <i class="v">N</i>. Trova una regola che torni sempre dopo esattamente 6. (Suggerimento: a = 0, b = −1, e prova c e d piccoli.)</li>
+<li>Cartografo: la mappa del gatto stira in una direzione e schiaccia in un'altra. Perché questo la fa sembrare così casuale nel mezzo?</li>
+</ol></aside>
+</div></section>
+</div>
+<div aria-labelledby="tb-gallery" class="tabpanel" id="tab-gallery" role="tabpanel">
+<section class="band hero panel-hero"><div class="wrap two">
+<div>
+<div class="kicker">Lo Studio degli Artisti · Galleria</div>
+<h2 class="ph">La Galleria</h2>
+<p class="lede">L'ultima sera del viaggio, l'equipaggio appende i suoi lavori migliori lungo il ponte: dipinti, poesie, ritmi, stoffe, cifrari. Ogni pezzo ha una targhetta che dice che cos'è, chi l'ha fatto e la matematica che l'ha creato.</p>
+</div>
+<aside class="box thm"><h3>L'unica regola</h3><p style="margin:0">Una targhetta della galleria deve spiegare la matematica in una o due frasi che un compagno di un altro equipaggio possa seguire. L'arte è tua; la frase è la prova che la capisci.</p></aside>
+</div></section>
+<section class="band" id="card"><div class="wrap two">
+<div>
+<h2>Crea una targhetta</h2>
+<div class="field"><label class="lbl" for="groom">Sala</label><select id="groom"></select></div>
+<div class="field"><label class="lbl" for="gtitle">Titolo dell'opera</label><input id="gtitle" type="text" value="Eight Petals for gcd(96, 36)"></div>
+<div class="field"><label class="lbl" for="gcrew">Opera di</label><input id="gcrew" type="text" value="Sofía and the Lighthouse Crew"></div>
+<div class="field"><label class="lbl" for="gset">Impostazioni (così altri possono rifarla)</label><input id="gset" type="text" value="Ring 96, wheel 36, pen hole 80%"></div>
+<div class="field"><label class="lbl" for="gmath">La matematica dietro l'opera (una o due frasi)</label><textarea id="gmath">The gcd of 96 and 36 is 12, so the wheel draws 96 ÷ 12 = 8 petals and comes home after 36 ÷ 12 = 3 trips around the ring.</textarea></div>
+<div class="field"><label class="lbl" for="gimg">Immagine (uno scatto salvato da una sala; resta sul tuo dispositivo)</label><input accept="image/*" id="gimg" type="file"></div>
+<div class="field"><label class="lbl" for="galt">Descrivi l'immagine per chi non può vederla</label><input id="galt" type="text" value="A coral and teal spirograph flower with eight petals."></div>
+<div class="row"><button class="primary" id="gmake">Crea la targhetta</button></div>
+</div>
+<div class="still" id="gout"><p class="note">Qui compare la tua targhetta. Salvala e pubblicala dove il tuo docente raccoglie la galleria (per esempio, un forum del corso).</p></div>
+</div></section>
+<section class="band alt" id="prompts"><div class="wrap">
+<h2>Idee per sala</h2>
+<div class="rooms" id="ideas"></div>
+</div></section>
+<section class="band" id="show"><div class="wrap two">
+<div>
+<h2>La mostra della galleria</h2>
+<p>Per i docenti: la galleria si adatta alla Festa della Spedizione della settimana 10, o a una breve mostra alla fine di qualsiasi settimana. Gli equipaggi appendono o proiettano le loro targhette; tutti girano per la sala con dei foglietti adesivi e lasciano su ogni targhetta una domanda o un «Ho notato che». Gli equipaggi rispondono alle domande nel loro registro.</p>
+<p>Una targhetta della galleria può sostituire un problema da Navigatore, o contare per l'opzione cultura e arte del progetto di spedizione.</p>
+</div>
+<aside class="box tool"><h3>Che cosa rende forte una targhetta</h3>
+<ul style="margin:0">
+<li>Le impostazioni permettono a qualcun altro di ricostruire l'opera.</li>
+<li>La frase di matematica nomina l'idea (MCD, mcm, un resto, un ordine) e i numeri.</li>
+<li>La descrizione dell'immagine è abbastanza precisa da poterla immaginare.</li>
+</ul></aside>
+</div></section>
+</div>
+<section class="band alt"><div class="wrap pager"><a href="rooms.html">← Tutte le sale</a><a href="sound.html">La Sala del Suono →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · Lo Studio degli Artisti · bozza · UCI Math CEO</div></footer>
+<script>if(location.hash==='#rooms')location.replace('rooms.html')</script>
+<script src="book.js?v=8c6c796db1"></script>
+<script src="rooms.js?v=dfbc8760ac"></script>
+<script>
+{
+const {$}=MW;
+const PAL={
+ 'Mojadito':['#0c5f73','#e5484d','#f6b8d6','#e0b154','#4fb3c8','#1d3b45','#c8401a','#9cd3c6','#7a4f9a','#f2e8cf','#2f7d4f','#151a1d'],
+ 'Calendula':['#f28c28','#7b2d8b','#f9d342','#e94f64','#3c1642','#ffb7c5','#2a9d8f','#fefae0','#c1121f','#6a4c93','#ffd6a5','#264653'],
+ 'Papel picado':['#e63946','#ffbe0b','#3a86ff','#8338ec','#06d6a0','#ff006e','#fb5607','#118ab2','#ffd166','#073b4c','#ef476f','#f1faee'],
+ 'Mare di notte':['#0b132b','#1c2541','#3a506b','#5bc0be','#6fffe9','#c5e1e5','#fca311','#e5e5e5','#14213d','#7b9e89','#f4d35e','#ee964b'],
+ 'Inchiostro':['#111111','#f5f5f5','#777777','#bbbbbb','#333333','#dddddd','#555555','#999999','#222222','#eeeeee','#444444','#aaaaaa'],
+ 'Barriera corallina':['#ff6f59','#254441','#43aa8b','#b2b09b','#ef3054','#f6f1d1','#ffbc42','#0496ff','#d81159','#8f2d56','#218380','#73d2de']};
+const pieces={};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+
+function setup(id,opt){
+  const P={id,cv:$('#cv-'+id),colors:PAL[opt.pal].slice(),pal:opt.pal,draw:opt.draw,count:opt.count,vals:{}};
+  pieces[id]=P;
+  const sel=$('#'+id+'-pal');sel.innerHTML=Object.keys(PAL).map(k=>`<option ${k===opt.pal?'selected':''}>${k}</option>`).join('');
+  sel.addEventListener('change',()=>{P.colors=PAL[sel.value].slice();if(opt.palHook)opt.palHook(P);swatches(P);render(P)});
+  (opt.ranges||[]).forEach(r=>{const el=$('#'+id+'-'+r),o=$('#'+id+'-'+r+'-o');const up=()=>{P.vals[r]=+el.value;o.textContent=el.value;swatches(P);render(P)};el.addEventListener('input',up);P.vals[r]=+el.value;o.textContent=el.value});
+  (opt.segs||[]).forEach(([name,items,init])=>{const box=$('#'+id+'-'+name);P.vals[name]=init;
+    box.innerHTML=items.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===init}">${l}</button>`).join('');
+    box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;P.vals[name]=b.dataset.v;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(P)})});
+  $('#'+id+'-still').addEventListener('click',()=>{const url=P.cv.toDataURL('image/png');$('#'+id+'-out').innerHTML=`<img alt="A still of the ${P.cv.getAttribute('aria-label')||id}" src="${url}"><p class="note">Clicca col tasto destro o tieni premuta l'immagine per salvarla.</p>`});
+  const rb=$('#'+id+'-rand');if(rb&&opt.rand)rb.addEventListener('click',()=>{opt.rand(P);swatches(P);render(P)});
+  const ro=new ResizeObserver(()=>render(P));ro.observe(P.cv);
+  swatches(P);
+}
+function swatches(P){
+  const n=P.count(P),box=$('#'+P.id+'-sw');
+  box.innerHTML=Array.from({length:n},(_,i)=>`<label>${P.labels?P.labels[i]:i}<input type="color" data-i="${i}" value="${P.colors[i%P.colors.length]}" aria-label="Colour for ${P.labels?P.labels[i]:'leftover '+i}"></label>`).join('');
+  box.oninput=e=>{const i=+e.target.dataset.i;P.colors[i]=e.target.value;render(P)};
+}
+function ctx(P){const c=P.cv,d=window.devicePixelRatio||1,W=c.clientWidth||500,H=c.clientHeight||500;c.width=Math.round(W*d);c.height=Math.round(H*d);const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return[g,W,H]}
+function render(P){P.draw(P)}
+const mod=(a,m)=>((a%m)+m)%m;
+
+/* 1 residue weave */
+const RULES={sum:(i,j)=>i+j,prod:(i,j)=>i*j,sq:(i,j)=>i*i+j*j,sqj:(i,j)=>i*i+j,cube:(i,j)=>i*i*i+j*j*j};
+setup('weave',{pal:'Mojadito',ranges:['m','n'],
+ segs:[['rule',[['sum','i + j'],['prod','i × j'],['sq','i² + j²'],['sqj','i² + j'],['cube','i³ + j³']],'sum'],['shape',[['sq','Quadrati'],['dot','Punti'],['dia','Rombi']],'sq']],
+ count:P=>P.vals.m,
+ rand:P=>{const m=rnd(2,12),n=rnd(12,72);$('#weave-m').value=m;$('#weave-n').value=n;P.vals.m=m;P.vals.n=n;$('#weave-m-o').textContent=m;$('#weave-n-o').textContent=n;P.colors=PAL[Object.keys(PAL)[rnd(0,5)]].slice();
+   const rs=Object.keys(RULES),r=rs[rnd(0,rs.length-1)];P.vals.rule=r;$('#weave-rule').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===r))},
+ draw:P=>{const[g,W]=ctx(P),{m,n,rule,shape}=P.vals,s=W/n,f=RULES[rule];g.fillStyle=P.colors[0];g.fillRect(0,0,W,W);
+   if(shape!=='sq'){g.fillStyle=getComputedStyle(document.body).backgroundColor;g.fillRect(0,0,W,W)}
+   for(let i=0;i<n;i++)for(let j=0;j<n;j++){g.fillStyle=P.colors[mod(f(i,j),m)];
+     if(shape==='sq')g.fillRect(j*s,i*s,s+0.5,s+0.5);
+     else if(shape==='dot'){g.beginPath();g.arc(j*s+s/2,i*s+s/2,s*0.42,0,7);g.fill()}
+     else{g.beginPath();g.moveTo(j*s+s/2,i*s+1);g.lineTo(j*s+s-1,i*s+s/2);g.lineTo(j*s+s/2,i*s+s-1);g.lineTo(j*s+1,i*s+s/2);g.fill()}}
+   P.cv.setAttribute('aria-label',`Trama dei resti: ${n} by ${n} tessere colorate secondo (${$('#weave-rule [aria-pressed=true]').textContent}) mod ${m}`)}});
+
+/* 2 Pascal */
+setup('pascal',{pal:'Calendula',ranges:['m','r'],segs:[['zero',[['show','Colorali'],['blank','Lasciali vuoti']],'blank']],
+ count:P=>P.vals.m,
+ rand:P=>{const m=rnd(2,12),r=[32,64,81,128,243,256][rnd(0,5)];$('#pascal-m').value=m;$('#pascal-r').value=r;P.vals.m=m;P.vals.r=r;$('#pascal-m-o').textContent=m;$('#pascal-r-o').textContent=r;P.colors=PAL[Object.keys(PAL)[rnd(0,5)]].slice()},
+ draw:P=>{const[g,W,H]=ctx(P),{m,r,zero}=P.vals;g.clearRect(0,0,W,H);
+   const s=Math.min(W/r,H/(r*0.866)),top=(H-s*r*0.866)/2;let row=[1];
+   for(let i=0;i<r;i++){const x0=W/2-(i+1)*s/2,y=top+i*s*0.866;
+     for(let k=0;k<=i;k++){const v=row[k];if(v===0&&zero==='blank')continue;g.fillStyle=P.colors[v];g.fillRect(x0+k*s,y,s+0.4,s*0.866+0.4)}
+     const nx=[1];for(let k=1;k<=i;k++)nx.push((row[k-1]+row[k])%m);nx.push(1);row=nx}
+   P.cv.setAttribute('aria-label',`Triangolo di Pascal con ${r} righe, colorate secondo i resti mod ${m}`)}});
+
+/* 3 times-table circle */
+let playing=false,raf=0;
+setup('circle',{pal:'Mare di notte',ranges:['n','a','w'],count:()=>3,
+ palHook:P=>{P.colors=[P.colors[4],P.colors[10],P.colors[0]]},
+ draw:P=>{const[g,W,H]=ctx(P),{n,a,w}=P.vals,c=P.colors;g.fillStyle=c[2];g.fillRect(0,0,W,H);
+   const R=Math.min(W,H)*0.46,cx=W/2,cy=H/2,pt=k=>{const t=2*Math.PI*k/n-Math.PI/2;return[cx+R*Math.cos(t),cy+R*Math.sin(t)]};
+   const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=hx(c[0]),B=hx(c[1]);g.lineWidth=w;
+   for(let k=0;k<n;k++){const t=k/n,col=A.map((v,i)=>Math.round(v+(B[i]-v)*t));g.strokeStyle=`rgba(${col.join(',')},0.85)`;
+     const[x1,y1]=pt(k),[x2,y2]=pt(a*k);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+   g.strokeStyle=`rgba(${A.join(',')},0.5)`;g.lineWidth=1;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
+   P.cv.setAttribute('aria-label',`Cerchio delle tabelline: ${n} punti, ciascuno unito a ${a} volte sé stesso mod ${n}`)}});
+pieces.circle.colors=[PAL['Mare di notte'][4],PAL['Mare di notte'][10],PAL['Mare di notte'][0]];pieces.circle.labels=['first','last','paper'];swatches(pieces.circle);
+$('#circle-play').addEventListener('click',e=>{playing=!playing;e.target.setAttribute('aria-pressed',playing);e.target.textContent=playing?'Smetti di far scorrere':'Fai scorrere il moltiplicatore';
+  const P=pieces.circle,el=$('#circle-a');cancelAnimationFrame(raf);
+  const tick=()=>{if(!playing)return;let v=+el.value+0.01;if(v>100)v=1;el.value=v.toFixed(2);P.vals.a=+el.value;$('#circle-a-o').textContent=el.value;render(P);raf=requestAnimationFrame(tick)};
+  if(playing)raf=requestAnimationFrame(tick)});
+
+/* 4 Euclid's quilt */
+setup('quilt',{pal:'Papel picado',ranges:['a','b'],segs:[['arc',[['plain','Quadrati semplici'],['arc','Cuciture a quarto di cerchio']],'arc']],
+ count:P=>{let a=P.vals.a,b=P.vals.b,k=0;while(a&&b){if(a>=b)a%=b;else b%=a;k++}return Math.min(Math.max(k,1),12)},
+ rand:P=>{const a=rnd(20,400),b=rnd(20,400);$('#quilt-a').value=a;$('#quilt-b').value=b;P.vals.a=a;P.vals.b=b;$('#quilt-a-o').textContent=a;$('#quilt-b-o').textContent=b;P.colors=PAL[Object.keys(PAL)[rnd(0,5)]].slice()},
+ draw:P=>{const[g,W,H]=ctx(P),{a,b,arc}=P.vals;g.clearRect(0,0,W,H);
+   const sc=Math.min((W-16)/a,(H-16)/b),ox=(W-a*sc)/2,oy=(H-b*sc)/2;let x=0,y=0,w=a,h=b,step=0;const qs=[];
+   while(w>0&&h>0){const col=P.colors[step%P.colors.length];let q=0;
+     if(w>=h){while(w>=h){draw1(x,y,h,col,step);x+=h;w-=h;q++}}else{while(h>=w){draw1(x,y,w,col,step);y+=w;h-=w;q++}}
+     qs.push(q);step++}
+   function draw1(x,y,s,col,st){const X=ox+x*sc,Y=oy+y*sc,S=s*sc;g.fillStyle=col;g.fillRect(X,Y,S,S);g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=Math.max(0.5,Math.min(2,S/40));g.strokeRect(X,Y,S,S);
+     if(arc==='arc'&&S>3){g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=Math.max(0.8,Math.min(3,S/30));g.beginPath();const c=[[X+S,Y+S,Math.PI,1.5*Math.PI],[X,Y+S,1.5*Math.PI,2*Math.PI],[X,Y,0,0.5*Math.PI],[X+S,Y,0.5*Math.PI,Math.PI]][st%4];g.arc(c[0],c[1],S,c[2],c[3]);g.stroke()}}
+   const gg=MW.gcd(a,b);$('#quilt-info').textContent=`${a} × ${b}: ${qs.length} step${qs.length>1?'s':''}, quadrati per passo ${qs.join(', ')}. Il quadrato più piccolo è ${gg} × ${gg}, quindi MCD(${a}, ${b}) = ${gg}.`;
+   P.cv.setAttribute('aria-label',`La trapunta di Euclide per ${a} by ${b}: ${qs.length} colori di quadrati, quadrato più piccolo ${gg}`)}});
+
+/* 5 number spiral */
+const isP=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
+setup('spiral',{pal:'Barriera corallina',ranges:['m','s'],segs:[['hi',[['none','Niente'],['water','Libro dell\'Acqua (4k + 1)'],['amm','Libro dell\'Ammoniaca (6k + 7)'],['prime','Primi']],'none']],
+ count:P=>P.vals.m,
+ rand:P=>{const m=rnd(2,12);$('#spiral-m').value=m;P.vals.m=m;$('#spiral-m-o').textContent=m;P.colors=PAL[Object.keys(PAL)[rnd(0,5)]].slice()},
+ draw:P=>{const[g,W]=ctx(P),{m,s,hi}=P.vals,c=W/s;g.clearRect(0,0,W,W);
+   let x=(s-1)/2,y=(s-1)/2,dx=1,dy=0,len=1,n=1;const test={none:()=>true,water:k=>k>=9&&k%4===1,amm:k=>k>=13&&(k-13)%6===0,prime:isP}[hi];
+   const put=()=>{if(x>=0&&y>=0&&x<s&&y<s){const lit=test(n);g.globalAlpha=hi==='none'||lit?1:0.18;g.fillStyle=P.colors[n%m];g.fillRect(x*c,y*c,c+0.4,c+0.4)}n++};
+   put();
+   while(n<=s*s){for(let t=0;t<2;t++){for(let i=0;i<len;i++){x+=dx;y+=dy;put()}[dx,dy]=[dy,-dx]}len++}
+   g.globalAlpha=1;
+   P.cv.setAttribute('aria-label',`Spirale di ${s*s} numeri colorati mod ${m}${hi==='none'?'':', con in evidenza '+$('#spiral-hi [aria-pressed=true]').textContent}`)}});
+MW.onTheme(()=>Object.values(pieces).forEach(render));
+}
+</script>
+<script>
+{
+const R=MWR,{$}=R,gcd=MW.gcd;
+let pwMode='value';
+R.seg('pw-mode',[['value','Per valore'],['order','Segna le radici primitive']],'value',v=>{pwMode=v;drawPow()});
+R.range('pw-n',drawPow);
+const hue=(v,n)=>`hsl(${Math.round(360*v/n)},62%,${v===1?38:56}%)`;
+function drawPow(){const cv=$('#cv-power'),[g,W,H]=R.ctx(cv),n=+$('#pw-n').value,m=n-1,c=Math.min((W-30)/m,(H-30)/m),ox=26,oy=22;g.clearRect(0,0,W,H);
+  const orders=[],prims=[];let phi=0;
+  for(let a=1;a<n;a++){let x=1,ord=null;for(let k=1;k<=m;k++){x=x*a%n;if(x===1&&ord===null)ord=k;g.fillStyle=x===0?'#14181b':hue(x,n);g.fillRect(ox+(k-1)*c,oy+(a-1)*c,c+0.5,c+0.5)}
+    if(gcd(a,n)===1){phi++;orders.push([a,ord])}}
+  orders.forEach(([a,o])=>{if(o===phi)prims.push(a)});
+  if(pwMode==='order')prims.forEach(a=>{g.strokeStyle=R.col('--ink');g.lineWidth=2.5;g.strokeRect(ox,oy+(a-1)*c,m*c,c)});
+  g.fillStyle=R.col('--mute');g.font=`${Math.max(9,Math.min(12,c*0.7))}px Roboto, sans-serif`;g.textAlign='right';g.textBaseline='middle';
+  for(let a=1;a<n;a++)if(m<=24||a%5===0||a===1)g.fillText(a,ox-4,oy+(a-0.5)*c);
+  g.textAlign='center';for(let k=1;k<=m;k++)if(m<=24||k%5===0||k===1)g.fillText(k,ox+(k-0.5)*c,oy-9);
+  const isPrime=phi===m;
+  $('#pw-info').textContent=`n = ${n}${isPrime?' (prime)':''}. Righe coprime con ${n}: ${phi}.\n`+(isPrime?`Ultima colonna: lì ogni riga vale 1, perché a^${m} ≡ 1 (mod ${n}) (Fermat).\n`:'')+(prims.length?`Radici primitive (righe che usano tutti i ${phi} valori prima di ripetersi): ${prims.join(', ')}.`:`Nessuna radice primitiva mod ${n}: nessuna riga raggiunge tutti i ${phi} values.`);
+  cv.setAttribute('aria-label',`Tabella delle potenze mod ${n}: righe a da 1 a ${m}, colonne k da 1 a ${m}, colorate secondo a alla k mod ${n}. Radici primitive: ${prims.join(', ')||'none'}`)}
+$('#pw-still').onclick=()=>R.still('#cv-power','#pw-out','una tabella delle potenze');
+
+let shape='disc';
+R.seg('gs-shape',[['disc','Disco'],['square','Quadrato']],'disc',v=>{shape=v;drawGauss()});
+R.range('gs-r',drawGauss);['gs-c1','gs-c2','gs-c3'].forEach(id=>$('#'+id).addEventListener('input',drawGauss));
+const isP=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
+const gp=(a,b)=>{a=Math.abs(a);b=Math.abs(b);if(a&&b)return isP(a*a+b*b);const c=a||b;return isP(c)&&c%4===3};
+function drawGauss(){const cv=$('#cv-gauss'),[g,W,H]=R.ctx(cv),r=+$('#gs-r').value,s=Math.min(W,H)/(2*r+2),cx=W/2,cy=H/2;g.fillStyle=$('#gs-c3').value;g.fillRect(0,0,W,H);
+  let count=0;for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++){if(shape==='disc'&&a*a+b*b>r*r)continue;if(!gp(a,b))continue;count++;
+    g.fillStyle=(a===0||b===0)?$('#gs-c2').value:$('#gs-c1').value;g.fillRect(cx+a*s-s*0.42,cy-b*s-s*0.42,s*0.84,s*0.84)}
+  const split=[5,13,17,29,37,41].map(p=>{for(let x=1;x*x<p;x++){const y=Math.round(Math.sqrt(p-x*x));if(x*x+y*y===p)return `${p} = (${x} + ${y}i)(${x} − ${y}i)`}}).join('\n');
+  $('#gs-info').textContent=`${count} primi di Gauss mostrati.\nI primi del Libro dell'Acqua si spezzano in due primi di Gauss:\n${split}\nI primi 3, 7, 11, 19, … restano primi: stanno sugli assi.`;
+  cv.setAttribute('aria-label',`Primi di Gauss entro il raggio ${r}: ${count} punti, con simmetria di ordine otto`)}
+$('#gs-still').onclick=()=>R.still('#cv-gauss','#gs-out','Primi di Gauss');
+drawPow();drawGauss();new ResizeObserver(()=>{drawPow();drawGauss()}).observe($('#cv-power'));MW.onTheme(()=>{drawPow();drawGauss()});
+}
+</script>
+<script>
+{
+const R=MWR,{$}=R,gcd=MW.gcd,mod=(a,m)=>((a%m)+m)%m;
+let N=124,orig=null,cur=null,steps=0,playing=false,raf=0,pic='harbor',userImg=null;
+function scene(n,kind){const c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');
+  if(kind==='photo'&&userImg){const s=Math.min(userImg.width,userImg.height);g.drawImage(userImg,(userImg.width-s)/2,(userImg.height-s)/2,s,s,0,0,n,n)}
+  else if(kind==='harbor'){g.fillStyle='#9cd3e0';g.fillRect(0,0,n,n*0.6);g.fillStyle='#0c5f73';g.fillRect(0,n*0.6,n,n*0.4);
+    g.fillStyle='#f2b134';g.beginPath();g.arc(n*0.72,n*0.28,n*0.13,0,7);g.fill();
+    g.fillStyle='#7a3b1a';g.beginPath();g.moveTo(n*0.18,n*0.62);g.lineTo(n*0.62,n*0.62);g.lineTo(n*0.54,n*0.74);g.lineTo(n*0.26,n*0.74);g.fill();
+    g.fillStyle='#f6f1e7';g.beginPath();g.moveTo(n*0.4,n*0.18);g.lineTo(n*0.4,n*0.6);g.lineTo(n*0.2,n*0.6);g.fill();g.fillStyle='#c8401a';g.beginPath();g.moveTo(n*0.42,n*0.22);g.lineTo(n*0.42,n*0.6);g.lineTo(n*0.58,n*0.6);g.fill()}
+  else{const k=Math.max(2,Math.round(n/8));for(let y=0;y<n;y++)for(let x=0;x<n;x++){g.fillStyle=((Math.floor(x/k)+Math.floor(y/k))%2)?'#14181b':'#e0b154';g.fillRect(x,y,1,1)}
+    g.fillStyle='#c8401a';g.font=`900 ${n*0.42}px Roboto, sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('MW',n/2,n/2)}
+  return g.getImageData(0,0,n,n)}
+function M(){return [+$('#ma').value,+$('#mb').value,+$('#mc').value,+$('#md').value].map(v=>isNaN(v)?0:v)}
+function order(m,n){const[a,b,c,d]=m;let x=[mod(a,n),mod(b,n),mod(c,n),mod(d,n)];const id=[1%n,0,0,1%n];for(let k=1;k<=20000;k++){if(x.every((v,i)=>v===id[i]))return k;const[p,q,r,s]=x;x=[mod(p*a+q*c,n),mod(p*b+q*d,n),mod(r*a+s*c,n),mod(r*b+s*d,n)]}return null}
+function stepOnce(){const[a,b,c,d]=M(),src=cur.data,img=new ImageData(N,N),dst=img.data;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const nx=mod(a*x+b*y,N),ny=mod(c*x+d*y,N),i=(y*N+x)*4,j=(ny*N+nx)*4;dst[j]=src[i];dst[j+1]=src[i+1];dst[j+2]=src[i+2];dst[j+3]=255}
+  cur=img;steps++}
+function same(){const a=cur.data,b=orig.data;for(let i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true}
+function show(){const cv=$('#cv'),[g,W,H]=R.ctx(cv),o=document.createElement('canvas');o.width=o.height=N;o.getContext('2d').putImageData(cur,0,0);g.imageSmoothingEnabled=false;g.clearRect(0,0,W,H);g.drawImage(o,0,0,W,H);
+  const m=M(),det=m[0]*m[3]-m[1]*m[2],gd=gcd(Math.abs(det),N),ord=gd===1?order(m,N):null;
+  $('#info').textContent=`N = ${N}. Regola (x, y) → (${m[0]}x + ${m[1]}y, ${m[2]}x + ${m[3]}y) mod ${N}.\nDeterminante ad − bc = ${det}; MCD(${det}, ${N}) = ${gd}. `+(gd===1?`La regola è un vero rimescolamento, e torna dopo ${ord===null?'più di 20.000':ord} steps.`:`Non è un rimescolamento: pixel diversi finiscono nello stesso posto, quindi l'immagine perde informazione e non può mai tornare.`)+`\nPassi fatti: ${steps}.`+(steps>0&&gd===1&&same()?' L\'originale è tornato!':'');
+  cv.setAttribute('aria-label',`L'immagine dopo ${steps} steps${steps>0&&same()?', tornata all\'originale':''}`)}
+function reset(){N=+$('#N').value;orig=scene(N,pic);cur=new ImageData(new Uint8ClampedArray(orig.data),N,N);steps=0;show()}
+R.range('N',reset);
+R.seg('pic',[['harbor','Porto'],['letters','Scacchiera'],['photo','La mia foto']],'harbor',v=>{if(v==='photo'&&!userImg){$('#up').click();return}pic=v;reset()});
+$('#up').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{userImg=im;pic='photo';R.pressSeg('pic','photo');reset()};im.src=URL.createObjectURL(f)});
+const RULES=[['1,1,1,2','Mappa del gatto'],['2,1,1,1','Gatto, al contrario'],['1,1,0,1','Taglio'],['0,-1,1,0','Quarto di giro'],['2,0,0,2','Doppio (rotto)'],['3,1,1,2','3, 1, 1, 2']];
+R.seg('rules',RULES,'1,1,1,2',v=>{const[a,b,c,d]=v.split(',');$('#ma').value=a;$('#mb').value=b;$('#mc').value=c;$('#md').value=d;reset()});
+['ma','mb','mc','md'].forEach(id=>$('#'+id).addEventListener('change',reset));
+$('#step').onclick=()=>{stepOnce();show()};
+$('#reset').onclick=reset;
+$('#still').onclick=()=>R.still('#cv','#out','un\'immagine rimescolata');
+$('#play').onclick=e=>{playing=!playing;e.target.setAttribute('aria-pressed',playing);e.target.textContent=playing?'Ferma':'Avvia';cancelAnimationFrame(raf);let lt=0;
+  const tick=ts=>{if(!playing)return;if(ts-lt>(R.reduce?900:320)){stepOnce();show();lt=ts;if(same()){playing=false;e.target.setAttribute('aria-pressed','false');e.target.textContent='Avvia';return}}raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
+$('#ptable').textContent='Periodo della mappa del gatto per ogni N:\n'+[10,50,61,64,100,101,124,128,150,199].map(n=>`N = ${n}: ${order([1,1,1,2],n)} steps`).join('\n');
+reset();new ResizeObserver(show).observe($('#cv'));
+}
+</script>
+<script>
+{
+const R=MWR,{$}=R,{esc}=MW;
+const ROOMS=[['Lo Studio degli Artisti','studio.html#canvases','Dipingi la trama dei resti per m = 3 e spiega perché i colori corrono in diagonale.'],['La Sala del Suono','sound.html','Costruisci un ritmo con la macchina dei multipli in cui due voci non si incontrano mai, e spiega perché con un MCD.'],['L\'Angolo dei Poeti','poets.html','Scrivi una poesia a tre voci di 25 versi, e di\' chi legge l\'ultimo verso e perché.'],['L\'Officina','workshop.html#weaving','Progetta un braccialetto in cui ogni posto indossa ogni colore, e spiega il numero di giri con un mcm.'],['La Sala Giochi','games.html#juggling','Trova uno schema a 3 palline di lunghezza 4 che non sia una rotazione di uno famoso, e mostra i suoi battiti di atterraggio mod 4.'],['L\'Officina','workshop.html#gears','Fai un fiore a 5 petali in tre modi diversi e spiega ciascuno con un MCD.'],['L\'Osservatorio','observatory.html','Trova una coppia Tzolk’in e Haab’ che non può mai capitare, e spiega perché con mod 5.'],['La Sala dei Cifrari','cipher.html','Crea una carta di cifrario affine per lo spagnolo con una chiave che funziona, e spiega perché a = 3 non andrebbe bene.'],['Lo Studio degli Artisti','studio.html#pixels','Rimescola un\'immagine e indica il passo esatto in cui torna, con il motivo.'],['La Sala Giochi','games.html#board','Descrivi una mossa di mancala che dà un turno in più e la congruenza che c\'è dietro.']];
+$('#groom').innerHTML=[...new Set(ROOMS.map(r=>r[0]))].map(n=>`<option>${n}</option>`).join('');$('#groom').value='Lo Studio degli Artisti';
+$('#ideas').innerHTML=ROOMS.map(([t,h,p])=>`<a class="room" href="${h}"><h3>${t}</h3><p>${esc(p)}</p></a>`).join('');
+let img=null;
+$('#gimg').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{img=im};im.src=URL.createObjectURL(f)});
+$('#gmake').onclick=()=>{const cv=document.createElement('canvas'),W=1100,pad=56,g=cv.getContext('2d');
+  const wrap=(t,w,font)=>{g.font=font;const out=[];let line='';t.split(' ').forEach(wd=>{const tr=line?line+' '+wd:wd;if(g.measureText(tr).width>w&&line){out.push(line);line=wd}else line=tr});out.push(line);return out};
+  const IW=img?Math.min(W-2*pad,img.width):0,IH=img?IW*img.height/img.width:0,ih=Math.min(IH,620),iw=img?IW*ih/IH:0;
+  const fm='italic 26px "Roboto Serif", Georgia, serif',ml=wrap($('#gmath').value,W-2*pad,fm);
+  const H=pad+(img?ih+34:0)+50+36+40+ml.length*38+30+40+pad;cv.width=W;cv.height=H;
+  g.fillStyle='#fffdf8';g.fillRect(0,0,W,H);g.fillStyle='#0c5f73';g.fillRect(0,0,W,10);
+  let y=pad;if(img){g.drawImage(img,(W-iw)/2,y,iw,ih);y+=ih+34}
+  g.fillStyle='#14181b';g.font='700 38px "Roboto Flex", Roboto, sans-serif';g.fillText($('#gtitle').value,pad,y+30);y+=50;
+  g.fillStyle='#5b6168';g.font='20px Roboto, sans-serif';g.fillText(`${$('#gcrew').value}  ·  ${$('#groom').value}`,pad,y+24);y+=36;
+  g.fillText('Impostazioni: '+$('#gset').value,pad,y+24);y+=40;
+  g.fillStyle='#14181b';g.font=fm;ml.forEach(t=>{y+=38;g.fillText(t,pad,y)});
+  g.fillStyle='#9a6b12';g.font='600 16px Roboto, sans-serif';g.fillText('Modular Worlds · La Galleria',pad,H-pad/2);
+  const alt=`Targhetta della galleria: ${$('#gtitle').value}, di ${$('#gcrew').value}. ${$('#galt').value} ${$('#gmath').value}`.replace(/"/g,'');
+  $('#gout').innerHTML=`<img alt="${alt}" src="${cv.toDataURL('image/png')}"><p class="note">Clicca col tasto destro o tieni premuta la targhetta per salvarla. Quando la pubblichi, incolla anche la descrizione dell'immagine come testo alternativo.</p>`};
+}
+</script>
+<script>
+{
+const tabs=[...document.querySelectorAll('.tabbar [role=tab]')],panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
+function show(i,focus){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1;panels[j].hidden=j!==i});if(focus)tabs[i].focus();
+  window.dispatchEvent(new Event('resize'))}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>{show(i);history.replaceState(null,'','#'+t.dataset.key)});
+  t.addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();show((i+(k==='ArrowRight'?1:tabs.length-1))%tabs.length,true)}})});
+function route(){const h=decodeURIComponent(location.hash.slice(1));let i=tabs.findIndex(t=>t.dataset.key===h);let el=null;
+  if(i<0&&h){el=document.getElementById(h);if(el)i=panels.findIndex(p=>p.contains(el))}
+  show(i<0?0:i);if(el)setTimeout(()=>el.scrollIntoView(),60);else if(h&&i>=0)setTimeout(()=>document.querySelector('.tabbar').scrollIntoView(),60)}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

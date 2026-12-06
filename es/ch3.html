@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>La Forja de Euclides</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=78c28d5a2b" rel="stylesheet">
+</head>
+<body>
+<nav aria-label="Secciones del capítulo" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Desembarco</a><a href="#explore">Explora</a><a href="#prophecies">Profecías</a><a href="#theory">Teoría</a><a href="#arena">Arena</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#studio">Estudio</a><a href="#code">Misión de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Bitácora del barco</a><!-- /story:nav -->
+</div></nav>
+<figure class="opener"><img alt="Acuarela de la Forja de Euclides de noche: un cielo morado estrellado y luna llena sobre una playa de arena negra. Un marco de madera sostiene una balanza de dos platillos: una pequeña cuenta dorada está sola en el platillo izquierdo, que cuelga bajo, y el platillo derecho está vacío. Debajo, pesas O rojas y pesas N azules esperan en la arena, todavía sin colocar. En el acantilado de la derecha, una forja brilla naranja y lanza chispas." height="800" src="../art/ch3.jpg" width="1600"></figure>
+<header class="band hero" id="landing"><div class="wrap">
+<div>
+<div class="kicker">Capítulo 3</div>
+<h1>La Forja de Euclides</h1>
+<p class="lede">Donde los herreros lo pesan todo con dos tipos de pesas, y una leyenda dice que cualquier peso se puede equilibrar.</p>
+<!-- story:recap -->
+<p class="recap">La vez pasada: los Libros de los Guardianes volvieron a encontrarse, y su vieja bitácora estaba firmada TRIPULACIÓN DEL 74, con un nombre arrancado.</p>
+<!-- /story:recap -->
+<figure class="epvideo"><video aria-label="Episodio 3: La Forja de Euclides. Escena animada en acuarela con voces; los subtítulos aparecen en pantalla. El guion completo está escrito abajo." controls playsinline poster="../video/ep3.jpg" preload="none"><source src="../video/ep3.mp4" type="video/mp4"></video><figcaption>▶ Mira el Episodio 3: La Forja de Euclides (61 s, con voces en inglés, subtítulos en pantalla). El guion está aquí abajo.</figcaption></figure>
+<div aria-label="Escena inicial del Episodio 3" class="episode">
+<p class="stage">De noche. El bote de la tripulación raspa la arena negra. Las chispas suben desde una forja construida en el acantilado.</p>
+<p><span class="who">Kevin:</span> Dos días desde Bahía Amoníaco y todavía no hemos demostrado nada. Solo seguimos adivinando.</p>
+<p><span class="who">Ana:</span> Adivinar es como empiezan las profecías. Demostrar es como terminan.</p>
+<p class="stage">Una figura enmascarada sale del humo. El Gran Pesado, con las mangas arremangadas, sostiene una sola cuenta de hierro.</p>
+<p><span class="who">El Gran Pesado:</span> En esta isla los herreros solo tienen pesas de oxígeno, de cinco cada una, y pesas de nitrógeno, de siete cada una. Esta cuenta pesa <b>uno</b>. Equilíbrenla, o su bote se queda en mi arena.</p>
+<p><span class="who">Mateo</span> <span class="stage">(en voz baja)</span>: ¿Uno? ¿Con cincos y sietes? Eso es imposible.</p>
+<p><span class="who">Lucía:</span> ¿Lo es? Nadie dijo que todas las pesas van en el mismo platillo.</p>
+<p><span class="who">Diego:</span> ¿Pesas del lado de la cuenta? Eso es trampa.</p>
+<p><span class="who">El Gran Pesado:</span> En mi isla, a eso le llamamos pensar.</p>
+<p><span class="who">Sofía:</span> Cinco de un lado. Siete del otro. Luego dos cincos más…</p>
+</div>
+</div>
+<section aria-labelledby="forge-h" class="forge">
+<h3 id="forge-h" style="margin:0 0 4px">La balanza de los herreros</h3>
+<p class="small" style="margin:0">Pon pesas en cualquiera de los dos platillos. La cuenta está a la izquierda.</p>
+<div class="fig"><svg aria-label="Balanza de dos platillos" id="bal" role="img"></svg></div>
+<div aria-live="polite" class="status" id="bstat"></div>
+<div class="pans">
+<div class="pan"><h3>Platillo izquierdo (con la cuenta)</h3><div class="row">
+<button aria-label="Agrega una pesa de oxígeno al platillo izquierdo" class="o" data-k="a" data-p="L">+ O</button>
+<button aria-label="Agrega una pesa de nitrógeno al platillo izquierdo" class="n" data-k="b" data-p="L">+ N</button>
+<button aria-label="Quita la última pesa del platillo izquierdo" data-k="u" data-p="L">Deshacer</button></div></div>
+<div class="pan"><h3>Platillo derecho</h3><div class="row">
+<button aria-label="Agrega una pesa de oxígeno al platillo derecho" class="o" data-k="a" data-p="R">+ O</button>
+<button aria-label="Agrega una pesa de nitrógeno al platillo derecho" class="n" data-k="b" data-p="R">+ N</button>
+<button aria-label="Quita la última pesa del platillo derecho" data-k="u" data-p="R">Deshacer</button></div></div>
+</div>
+<div class="ctrl">
+<div><label for="bead">La cuenta pesa</label><input id="bead" max="99" min="1" type="number" value="1"></div>
+<div><label for="wset">Pesas</label><select id="wset"><option value="5,7">O = 5, N = 7</option><option value="6,9">6 y 9</option><option value="12,18">12 y 18</option><option value="8,13">8 y 13</option></select></div>
+<button id="clear">Vaciar platillos</button>
+</div>
+</section>
+</div></header>
+<section class="band"><div class="wrap"><details class="box sched"><summary>Dos calendarios: trimestre (3 sesiones) o semestre (3 sesiones)</summary>
+<p class="small" style="margin:8px 0 0">Las secciones marcadas <span class="path core">Esencial</span> se enseñan en ambos calendarios. Las secciones <span class="path ext">Semestre</span> se enseñan en clase en el calendario semestral y quedan como lectura en el trimestral. Las misiones de código <span class="path opt">Opcional</span> pueden reemplazar los problemas de Navegante en cualquiera de los dos. En el calendario trimestral, las notas de laboratorio, las notas de paradoja, los acertijos, los rincones del Estudio, las preguntas de estrategia y los problemas de Navegante o Cartógrafo son extensiones que eligen los estudiantes.</p>
+<div class="two"><div><h3 style="margin:0">Trimestre (10 semanas)</h3><ol><li>La balanza de los herreros, profecías, el algoritmo de Euclides a mano</li><li>Lema 3.1, Euclides al revés, Bézout (3.2–3.3)</li><li>El Juego de Euclides (20 min), cultura (8 min), registro</li></ol></div>
+<div><h3 style="margin:0">Semestre (15–16 semanas)</h3><ol><li>La balanza de los herreros, profecías, Euclides a mano</li><li>Lema 3.1, Bézout, ambas demostraciones; problemas de Navegante en equipos</li><li>El Juego de Euclides con su pregunta de estrategia, colcha del Estudio, discusión de cultura</li></ol></div></div>
+<p class="small" style="margin:10px 0 0">Cada sesión dura 50 minutos. <a href="index.html#instructors">Los dos calendarios completos</a></p>
+</details></div></section>
+<section class="band" id="explore"><div class="wrap two">
+<div>
+<h2>Explora: ¿qué pueden equilibrar los herreros? <span class="path core">Esencial</span></h2>
+<p>Una pesa en el mismo platillo que la cuenta cuenta en su contra; una pesa en el otro platillo cuenta a su favor. Así que un equilibrio con <i class="v">x</i> pesas de oxígeno y <i class="v">y</i> pesas de nitrógeno es una solución de</p>
+<div class="math">cuenta = 5x + 7y, donde x, y pueden ser negativos</div>
+<p>(negativo significa "en el platillo de la cuenta").</p>
+<ol>
+<li>Equilibra una cuenta de 1. Luego 2, 3 y cada peso hasta 12. Anota cada receta.</li>
+<li>Cambia las pesas a 6 y 9. ¿Qué cuentas puedes equilibrar ahora? ¿Cuáles no podrás equilibrar nunca, por más que lo intentes?</li>
+<li>Prueba con 12 y 18, luego con 8 y 13. Haz una conjetura: ¿qué cuentas se pueden equilibrar con pesas <i class="v">a</i> y <i class="v">b</i>?</li>
+<li>Una vez que puedes equilibrar 1 con cincos y sietes, ¿cómo consigues 37 gratis?</li>
+</ol>
+</div>
+<figure class="spot"><img alt="Acuarela de una balanza de dos platillos nivelada en una playa de noche. El platillo izquierdo tiene dos pesas O rojas marcadas 5; el derecho tiene una pesa N azul marcada 7 y una cuenta dorada marcada 3. Unos letreros dicen 5 + 5 y 7 + 3." height="600" loading="lazy" src="../art/spots/c3_balance.jpg" width="1200"><figcaption>Una cuenta de 3, equilibrada: 2 · 5 − 1 · 7 = 3.</figcaption></figure>
+<aside class="box tool">
+<h3>Caja de herramientas de demostración: dos maneras de decir "no se puede"</h3>
+<p>Para mostrar que una cuenta <b>sí</b> se puede equilibrar, basta una receta: muéstrala.</p>
+<p>Para mostrar que una cuenta <b>no</b> se puede equilibrar, los ejemplos nunca terminan el trabajo. Necesitas una razón que cubra todas las recetas posibles. Con pesas 6 y 9: todo total 6x + 9y es múltiplo de 3, porque 6x + 9y = 3(2x + 3y). Así que una cuenta de 1, 2, 4 o 5 nunca se puede equilibrar.</p>
+<p style="margin:0">Guarda esta jugada en el bolsillo: <b>busca algo que todas las recetas tengan en común</b>.</p>
+</aside>
+</div></section>
+<section class="band alt" id="prophecies"><div class="wrap">
+<h2>Profecías para sellar <span class="path core">Esencial</span></h2>
+<p>Elige un nivel de confianza para cada carta antes de leer la teoría. Tus elecciones se quedan solo en este navegador. Cada carta indica la sección que la resuelve.</p>
+<div class="cards" id="cards"></div>
+</div></section>
+<section class="band" id="theory"><div class="wrap">
+<h2>Teoría: máximo común divisor <span class="path core">Esencial</span></h2>
+<div class="two">
+<div>
+<p>Escribe <i class="v">d</i> | <i class="v">a</i> ("<i class="v">d</i> divide a <i class="v">a</i>") cuando <i class="v">a</i> = <i class="v">dk</i> para algún entero <i class="v">k</i>. Para enteros <i class="v">a</i>, <i class="v">b</i> que no sean ambos 0, el <b>máximo común divisor</b> mcd(<i class="v">a</i>, <i class="v">b</i>) es el mayor entero que divide a ambos.</p>
+<figure class="spot"><img alt="Acuarela de tres varas de medir. La vara de 18 está hecha de tres segmentos dorados de 6, la vara de 12 de dos segmentos de 6, y la vara de 6 es un solo segmento." height="600" loading="lazy" src="../art/spots/c3_rods.jpg" width="1200"><figcaption>Una vara de 6 mide a 18 y a 12, y ninguna vara más larga lo hace.</figcaption></figure>
+<p>Hacer la lista de divisores funciona con números pequeños y falla rápido con los grandes. El truco de los herreros es achicar el problema sin cambiar la respuesta.</p>
+<div class="box thm"><h3>Lema 3.1 (el lema de la forja)</h3>
+<p style="margin:0">Si <i class="v">a</i> = <i class="v">qb</i> + <i class="v">r</i>, entonces mcd(<i class="v">a</i>, <i class="v">b</i>) = mcd(<i class="v">b</i>, <i class="v">r</i>).</p></div>
+<div class="pf"><p><b>Demostración.</b> Mostramos que los dos pares tienen exactamente los mismos divisores comunes; entonces sus mayores coinciden. Si <i class="v">d</i> | <i class="v">a</i> y <i class="v">d</i> | <i class="v">b</i>, entonces <i class="v">d</i> divide a <i class="v">a</i> − <i class="v">qb</i> = <i class="v">r</i>. Recíprocamente, si <i class="v">d</i> | <i class="v">b</i> y <i class="v">d</i> | <i class="v">r</i>, entonces <i class="v">d</i> divide a <i class="v">qb</i> + <i class="v">r</i> = <i class="v">a</i>.</p></div>
+<figure class="spot"><img alt="Acuarela de un rectángulo de baldosas de 21 por 8 cortado en cuadrados: dos cuadrados rojos de lado 8, uno naranja de 5, uno amarillo de 3, uno verde azulado de 2 y dos cuadrados azules de lado 1. Un letrero dice mcd(21, 8) = 1." height="600" loading="lazy" src="../art/spots/c3_quilt.jpg" width="1200"><figcaption>Corta el cuadrado más grande que quepa, una y otra vez. El último cuadrado es el mcd.</figcaption></figure>
+<div class="box thm"><h3>El algoritmo de Euclides</h3>
+<p style="margin:0">Divide, quédate con el divisor y el residuo, repite. El último residuo distinto de cero es el mcd.</p></div>
+<div class="math">252 = 1·198 + 54 198 = 3·54 + 36 54 = 1·36 + 18 36 = 2·18 + 0 así que mcd(252, 198) = 18</div>
+<p><b>Por qué se detiene:</b> los residuos decrecen estrictamente (0 ≤ <i class="v">r</i> &lt; <i class="v">b</i>) y siguen siendo no negativos, y una lista decreciente de enteros no negativos no puede seguir para siempre (el principio del buen orden). Por el Lema 3.1, cada renglón tiene el mismo mcd que el primero, y el último par (18, 0) tiene mcd 18.</p>
+</div>
+<div>
+<h3>Euclides al revés</h3>
+<p>Cada residuo es una combinación de los dos números de arriba. Sustituye hacia arriba:</p>
+<div class="math">18 = 54 − 1·36
+   = 54 − (198 − 3·54)  = 4·54 − 198
+   = 4·(252 − 198) − 198 = 4·252 − 5·198</div>
+<div class="box thm"><h3>Teorema 3.2 (identidad de Bézout)</h3>
+<p style="margin:0">Para enteros <i class="v">a</i>, <i class="v">b</i> que no sean ambos 0, existen enteros <i class="v">x</i>, <i class="v">y</i> con <i class="v">ax</i> + <i class="v">by</i> = mcd(<i class="v">a</i>, <i class="v">b</i>). De hecho, mcd(<i class="v">a</i>, <i class="v">b</i>) es el <b>menor número positivo</b> de la forma <i class="v">ax</i> + <i class="v">by</i>.</p></div>
+<div class="pf"><p><b>Demostración.</b> Sea <i class="v">s</i> el menor valor positivo de <i class="v">ax</i> + <i class="v">by</i> (existe por el buen orden). Divide: <i class="v">a</i> = <i class="v">qs</i> + <i class="v">r</i> con 0 ≤ <i class="v">r</i> &lt; <i class="v">s</i>. Entonces <i class="v">r</i> = <i class="v">a</i> − <i class="v">qs</i> también es de la forma <i class="v">ax</i> + <i class="v">by</i>, y menor que <i class="v">s</i>, así que <i class="v">r</i> = 0 y <i class="v">s</i> | <i class="v">a</i>. Del mismo modo <i class="v">s</i> | <i class="v">b</i>, así que <i class="v">s</i> ≤ mcd(<i class="v">a</i>, <i class="v">b</i>). Y todo divisor común de <i class="v">a</i> y <i class="v">b</i> divide a <i class="v">ax</i> + <i class="v">by</i> = <i class="v">s</i>, así que mcd(<i class="v">a</i>, <i class="v">b</i>) ≤ <i class="v">s</i>.</p></div>
+<div class="box thm"><h3>Corolario 3.3 (la leyenda de los herreros)</h3>
+<p style="margin:0">Una cuenta de peso <i class="v">t</i> se puede equilibrar con pesas <i class="v">a</i> y <i class="v">b</i> si y solo si mcd(<i class="v">a</i>, <i class="v">b</i>) | <i class="v">t</i>. Como mcd(5, 7) = 1 y 1 = 3·5 − 2·7, toda cuenta se puede equilibrar: multiplica la receta para 1 por <i class="v">t</i>.</p></div>
+</div>
+</div>
+<h3 style="margin-top:20px">Pruébalo: Euclides, hacia adelante y al revés</h3>
+<div class="ctrl" style="margin-top:0">
+<div><label for="ea">a</label><input id="ea" min="1" type="number" value="391"></div>
+<div><label for="eb">b</label><input id="eb" min="1" type="number" value="299"></div>
+<button class="primary" id="erun">Correr Euclides</button>
+</div>
+<div class="scroll" style="margin-top:12px"><table aria-label="Pasos del algoritmo de Euclides" id="etab"></table></div>
+<p aria-live="polite" id="eres" style="margin-top:10px"></p>
+</div></section>
+<section class="band"><div class="wrap"><h2>Ejemplos resueltos y ponte a prueba</h2><div class="exgrid"><div class="ex"><h3>Ejemplo 3.1: el algoritmo de Euclides</h3><p><b>Pregunta.</b> Encuentra mcd(252, 198).</p><p><b>Solución.</b> 252 = 1 · 198 + 54; 198 = 3 · 54 + 36; 54 = 1 · 36 + 18; 36 = 2 · 18 + 0. El último residuo distinto de cero es el mcd: <b>18</b>.</p></div><div class="ex"><h3>Ejemplo 3.2: Euclides al revés</h3><p><b>Pregunta.</b> Escribe 18 como 252<i class="v">x</i> + 198<i class="v">y</i>.</p><p><b>Solución.</b> De los pasos de arriba: 18 = 54 − 36 = 54 − (198 − 3 · 54) = 4 · 54 − 198 = 4(252 − 198) − 198 = <b>4 · 252 − 5 · 198</b>. Comprobación: 1008 − 990 = 18.</p></div><div class="ex"><h3>Ejemplo 3.3: la cuenta de 1 de los herreros</h3><p><b>Pregunta.</b> Equilibra una cuenta de 1 con pesas 5 y 7.</p><p><b>Solución.</b> 3 · 5 − 2 · 7 = 1: tres 5 en un platillo; la cuenta y dos 7 en el otro. Multiplica por <i class="v">c</i> para equilibrar cualquier cuenta <i class="v">c</i>.</p></div></div><div class="box cy"><h3>Ponte a prueba</h3><p class="small" style="margin:0 0 4px">Escribe una respuesta y presiona Comprobar. Si todavía no es correcta, aparece una pista.</p><div class="cyq" data-a="23" data-hint="391 = 1 · 299 + 92. Sigue." data-kind="num" data-show="23 (391 = 299 + 92, 299 = 3 · 92 + 23, 92 = 4 · 23)"><label for="cy18">mcd(391, 299) = ?</label><div class="row2"><input autocomplete="off" id="cy18"><button class="ck">Comprobar</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="391,299,23" data-hint="Corre Euclides al revés: 23 = 299 − 3 · 92, y 92 = 391 − 299." data-kind="lin" data-show="x = −3, y = 4 (otras respuestas también sirven)"><label for="cy19">Encuentra enteros con 391<i class="v">x</i> + 299<i class="v">y</i> = 23.</label><div class="row2"><span>x =</span><input aria-label="x" id="cy19" inputmode="numeric"><span>y =</span><input aria-label="y" id="cy19b" inputmode="numeric"><button class="ck">Comprobar</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="9" data-hint="Todos los cocientes son 1 menos el último: son números de Fibonacci." data-kind="num" data-show="9"><label for="cy20">¿Cuántas divisiones necesita el algoritmo de Euclides para 89 y 55?</label><div class="row2"><input autocomplete="off" id="cy20"><button class="ck">Comprobar</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="no" data-hint="Solo se pueden equilibrar los múltiplos de mcd(12, 18)." data-kind="word" data-show="no: mcd(12, 18) = 6 no divide a 50"><label for="cy21">¿Se puede equilibrar una cuenta de 50 con pesas 12 y 18? (sí o no)</label><div class="row2"><input autocomplete="off" id="cy21"><button class="ck">Comprobar</button></div><div aria-live="polite" class="fb"></div></div></div></div></section>
+<section class="band"><div class="wrap"><aside aria-labelledby="n-half" class="box note"><span class="nk">Nota de paradoja</span><h3 id="n-half">En un reloj de 7 horas, la mitad de 1 es 4</h3><p>Las mitades son fracciones, y un reloj solo tiene horas enteras. Así que no puedes partir la 1 a la mitad.</p><div class="guess" data-for="rv-half" data-right="b"><span class="q">En un reloj de 7 horas, ¿hay alguna hora que al duplicarse dé 1?</span><button aria-pressed="false" data-g="a">Imposible</button><button aria-pressed="false" data-g="b">Tal vez</button></div><div class="reveal" hidden id="rv-half"><p class="verdict" data-msg="4 + 4 = 8, una vuelta completa más 1. En un reloj de 7 horas, duplicar 4 cae en 1."></p><div class="ctrl"><div><label for="hfn">Tamaño del reloj</label><input id="hfn" max="999" min="2" type="number" value="7"></div><div><label for="hfa">Divide 1 entre</label><input id="hfa" max="998" min="1" type="number" value="2"></div><button id="hfgo">Encuéntrala</button></div><div aria-live="polite" class="nout" id="hfout"></div><p style="margin-top:10px"><b>Por qué.</b> Una hora <i class="v">x</i> tal que <i class="v">a</i> · <i class="v">x</i> cae en 1 significa <i class="v">a</i><i class="v">x</i> = 1 + <i class="v">n</i><i class="v">k</i>, que es la identidad de Bézout <i class="v">a</i><i class="v">x</i> + <i class="v">n</i><i class="v">y</i> = 1 (Teorema 3.2). Tiene solución exactamente cuando mcd(<i class="v">a</i>, <i class="v">n</i>) = 1. En un reloj de 10 horas, 2 no tiene "mitad de 1": 2<i class="v">x</i> siempre es par, pero todo número que cae en 1 (11, 21, 31, …) es impar. El Capítulo 6 llama a esto un <b>inverso</b>.</p></div></aside></div></section>
+<section class="band alt" id="arena"><div class="wrap game">
+<div>
+<h2>Arena: el Juego de Euclides <span class="path core">Esencial</span></h2>
+<p>Dos números en el tablero. En tu turno, resta cualquier múltiplo positivo del número menor al mayor, sin bajar de 0. Quien haga un 0 gana.</p>
+<p>Tú mueves primero contra El Gran Pesado. Él nunca se equivoca. Algunos pares iniciales se pueden ganar; otros no. Juega varias veces y luego responde la pregunta de estrategia debajo del tablero.</p>
+<div class="ctrl" style="margin-top:6px">
+<div><label for="gstart">Par inicial</label><select id="gstart"><option value="30,7">30 y 7</option><option value="40,25">40 y 25</option><option value="21,8">21 y 8</option><option value="55,34">55 y 34</option><option value="r">Al azar</option></select></div>
+<button class="primary" id="gnew">Nuevo juego</button>
+</div>
+<div class="box tool" style="margin-top:18px">
+<h3>Pregunta de estrategia (Cartógrafo)</h3>
+<p style="margin:0">Llama a los números <i class="v">a</i> ≥ <i class="v">b</i>. Si <i class="v">a</i> ≥ 2<i class="v">b</i>, quien mueve siempre puede ganar. ¿Por qué? Cuando <i class="v">b</i> &lt; <i class="v">a</i> &lt; 2<i class="v">b</i> hay una sola jugada legal. Encuentra la regla exacta de quién gana; involucra la razón <i class="v">a</i>/<i class="v">b</i> y un número famoso.</p>
+</div>
+</div>
+<div>
+<div aria-label="Tablero de juego" class="piles" id="piles" role="img"></div>
+<div aria-live="polite" class="status" id="gstat"></div>
+<div aria-label="Tus jugadas posibles" class="moves" id="moves"></div>
+<ol aria-label="Historial de jugadas" class="log" id="glog"></ol>
+</div>
+</div></section>
+<section class="band" id="culture"><div class="wrap two">
+<div>
+<h2>Cultura: un algoritmo, muchas forjas <span class="path core">Esencial</span></h2>
+<p><b>Grecia, hacia el 300 a. C.</b> Los <i>Elementos</i> de Euclides, Libro VII, empiezan con exactamente este procedimiento: restar repetidamente el número menor del mayor para hallar la mayor medida común de dos números.</p>
+<figure class="spot"><img alt="Acuarela de un escritorio a la luz de una lámpara con un rollo griego en dos varillas de madera, tiras de bambú atadas con cordel, varillas de conteo rojas y negras, y un largo manuscrito en hojas de palma." height="600" loading="lazy" src="../art/spots/c3_scrolls.jpg" width="1200"><figcaption>Un algoritmo, escrito en rollos, bambú y hojas de palma.</figcaption></figure>
+<p><b>China, los <i>Nueve capítulos sobre el arte matemático</i>.</b> Un método llamado "resta mutua" encuentra el mismo divisor común, que allí se usa para simplificar fracciones.</p>
+<p><b>India, 499 d. C.</b> El <i>kuṭṭaka</i> ("el pulverizador") de Āryabhaṭa hace las mismas divisiones y las recorre al revés para resolver ecuaciones como 5<i class="v">x</i> + 7<i class="v">y</i> = <i class="v">c</i>. Esa es la tierra de la próxima semana.</p>
+<p><b>Francia, 1844.</b> Gabriel Lamé demostró que el algoritmo de Euclides da a lo sumo unas cinco veces tantos pasos como dígitos tiene el número menor, uno de los primeros análisis de qué tan rápido corre un algoritmo. Las entradas más lentas son números de Fibonacci vecinos.</p>
+</div>
+<aside class="box thm">
+<h3>Discútelo con tu tripulación</h3>
+<p>El algoritmo lleva el nombre de Euclides, pero varias culturas lo encontraron. ¿Quién decide qué nombre lleva una idea?</p>
+<p style="margin:0">¿Qué versión habrías encontrado primero: la lenta de "seguir restando" o la rápida de "dividir y quedarse con el residuo"? ¿Qué dice eso sobre cómo mejoran los algoritmos?</p>
+</aside>
+</div></section>
+<section class="band alt" id="problems"><div class="wrap">
+<h2>Problemas <span class="path core">Esencial</span></h2>
+<p>Los problemas de Grumete son para todos. Los de Navegante y Cartógrafo son para estirarse.</p>
+<p class="small">Las respuestas cortas de todos los problemas de Grumete y las pistas de los de Navegante se abren con un clic. Para práctica ilimitada con revisión instantánea, usa el <a href="practice.html#ch3">Mazo de Práctica</a>.</p><div class="tiers full"><div class="tier"><h3>Grumete</h3><ol><li>Encuentra mcd(1071, 462) con el algoritmo de Euclides y luego escríbelo como 1071<i class="v">x</i> + 462<i class="v">y</i>.<details><summary>Respuesta</summary>mcd = 21, y 21 = −3·1071 + 7·462.</details></li><li>Da una receta que equilibre una cuenta de 4 con pesas 5 y 7.<details><summary>Respuesta</summary>4 veces la receta para 1: x = 12, y = −8. Más corta: x = −2, y = 2 (7 + 7 = 5 + 5 + 4).</details></li><li>Demuestra que mcd(<i class="v">a</i>, <i class="v">b</i>) divide a <i class="v">a</i> − <i class="v">b</i>.<details><summary>Respuesta</summary>Si <i class="v">g</i> divide a ambos, <i class="v">a</i> = <i class="v">g</i><i class="v">s</i> y <i class="v">b</i> = <i class="v">g</i><i class="v">t</i>, así que <i class="v">a</i> − <i class="v">b</i> = <i class="v">g</i>(<i class="v">s</i> − <i class="v">t</i>).</details></li><li>¿Se puede equilibrar una cuenta de 50 con pesas 12 y 18? Explica.<details><summary>Respuesta</summary>No: mcd(12, 18) = 6 y 6 no divide a 50.</details></li><li>Encuentra mcd(1001, 770) con el algoritmo de Euclides.<details><summary>Respuesta</summary>1001 = 1 · 770 + 231; 770 = 3 · 231 + 77; 231 = 3 · 77. Así que 77.</details></li><li>Escribe mcd(1001, 770) como 1001<i class="v">x</i> + 770<i class="v">y</i>.<details><summary>Respuesta</summary>77 = 770 − 3 · 231 = 4 · 770 − 3 · 1001.</details></li><li>Encuentra mcd(144, 89) y cuenta las divisiones.<details><summary>Respuesta</summary>mcd = 1, en 10 divisiones (números de Fibonacci consecutivos).</details></li><li>Encuentra enteros con 17<i class="v">x</i> + 12<i class="v">y</i> = 1.<details><summary>Respuesta</summary>17 = 12 + 5, 12 = 2 · 5 + 2, 5 = 2 · 2 + 1, así que 1 = 5 · 17 − 7 · 12.</details></li><li>¿Qué cuentas se pueden equilibrar con pesas 9 y 15?<details><summary>Respuesta</summary>Exactamente los múltiplos de mcd(9, 15) = 3.</details></li><li>¿Cuánto es mcd(<i class="v">a</i>, <i class="v">a</i> + 1)? Explícalo con un paso de Euclides.<details><summary>Respuesta</summary>1: <i class="v">a</i> + 1 = 1 · <i class="v">a</i> + 1, y mcd(<i class="v">a</i>, 1) = 1.</details></li><li>Encuentra mcd(1023, 63), es decir, mcd(2¹⁰ − 1, 2⁶ − 1).<details><summary>Respuesta</summary>1023 = 16 · 63 + 15; 63 = 4 · 15 + 3; 15 = 5 · 3. Así que 3 = 2² − 1. Observa que mcd(10, 6) = 2.</details></li><li>Equilibra una cuenta de 2 con pesas 5 y 7, usando la menor cantidad de pesas posible.<details><summary>Respuesta</summary>7 = 5 + 2: un 7 en un platillo; un 5 y la cuenta en el otro.</details></li></ol></div><div class="tier"><h3>Navegante</h3><ol><li>Demuestra que <i class="v">a</i> y <i class="v">b</i> son coprimos (mcd 1) si y solo si <i class="v">ax</i> + <i class="v">by</i> = 1 tiene una solución entera.<details><summary>Pista</summary>Una dirección es Bézout. Para la otra, un divisor común de <i class="v">a</i> y <i class="v">b</i> divide a <i class="v">a</i><i class="v">x</i> + <i class="v">b</i><i class="v">y</i> = 1.</details></li><li>Demuestra que los números de Fibonacci consecutivos son coprimos: mcd(<i class="v">F</i><sub><i class="v">n</i>+1</sub>, <i class="v">F</i><sub><i class="v">n</i></sub>) = 1.<details><summary>Pista</summary>F<sub><i class="v">n</i>+1</sub> = F<sub><i class="v">n</i></sub> + F<sub><i class="v">n</i>−1</sub>, así que el lema de la forja da mcd(F<sub><i class="v">n</i>+1</sub>, F<sub><i class="v">n</i></sub>) = mcd(F<sub><i class="v">n</i></sub>, F<sub><i class="v">n</i>−1</sub>). Inducción.</details></li><li>Demuestra: si <i class="v">d</i> | <i class="v">a</i> y <i class="v">d</i> | <i class="v">b</i>, entonces <i class="v">d</i> | mcd(<i class="v">a</i>, <i class="v">b</i>).<details><summary>Pista</summary>Bézout: mcd(<i class="v">a</i>, <i class="v">b</i>) = <i class="v">a</i><i class="v">x</i> + <i class="v">b</i><i class="v">y</i>, y <i class="v">d</i> divide ambos términos.</details></li><li>Rompe o demuestra: "Si <i class="v">d</i> divide a <i class="v">ax</i> + <i class="v">by</i> para algunos enteros <i class="v">x</i>, <i class="v">y</i>, entonces <i class="v">d</i> = mcd(<i class="v">a</i>, <i class="v">b</i>)."<details><summary>Pista</summary>Prueba con x = y = 0.</details></li><li>Demuestra que mcd(<i class="v">a</i>, <i class="v">b</i>) = mcd(<i class="v">a</i> − <i class="v">b</i>, <i class="v">b</i>).<details><summary>Pista</summary>Muestra que ambos pares tienen exactamente los mismos divisores comunes.</details></li><li>Demuestra: si mcd(<i class="v">a</i>, <i class="v">b</i>) = 1, <i class="v">a</i> | <i class="v">c</i> y <i class="v">b</i> | <i class="v">c</i>, entonces <i class="v">a</i><i class="v">b</i> | <i class="v">c</i>. (Esta es la reparación del Capítulo 0.)<details><summary>Pista</summary><i class="v">c</i> = <i class="v">c</i>(<i class="v">a</i><i class="v">x</i> + <i class="v">b</i><i class="v">y</i>) = <i class="v">a</i><i class="v">c</i><i class="v">x</i> + <i class="v">b</i><i class="v">c</i><i class="v">y</i>, y <i class="v">a</i><i class="v">b</i> divide ambos términos.</details></li><li>Demuestra que mcd(<i class="v">k</i><i class="v">a</i>, <i class="v">k</i><i class="v">b</i>) = <i class="v">k</i> · mcd(<i class="v">a</i>, <i class="v">b</i>) para <i class="v">k</i> &gt; 0.<details><summary>Pista</summary>Con <i class="v">g</i> = mcd(<i class="v">a</i>, <i class="v">b</i>) = <i class="v">a</i><i class="v">x</i> + <i class="v">b</i><i class="v">y</i>: <i class="v">k</i><i class="v">g</i> divide a ambos números, y <i class="v">k</i><i class="v">g</i> = <i class="v">k</i><i class="v">a</i><i class="v">x</i> + <i class="v">k</i><i class="v">b</i><i class="v">y</i>.</details></li></ol></div><div class="tier"><h3>Cartógrafo</h3><ol><li>¿Qué pares de números hasta 1000 hacen que el algoritmo de Euclides tome más pasos? Conjetura, pon a prueba con la misión de código y luego intenta demostrar tu conjetura.</li><li>Resuelve el Juego de Euclides: encuentra la regla exacta de con qué pares iniciales gana el primer jugador, y demuéstrala.</li><li>Los herreros consiguen una tercera pesa. Con pesas 6, 10 y 15 (ningún par de ellas es coprimo), ¿qué cuentas se pueden equilibrar? Generaliza Bézout a tres pesas.</li></ol></div></div>
+<aside class="box tool" style="margin-top:20px"><h3>Pausa de acertijos</h3><p style="margin:0"><a href="games.html#leaper">El laboratorio del saltador</a>: inventa una pieza de ajedrez que salta <i class="v">a</i> casillas en una dirección y <i class="v">b</i> en la otra. ¿A qué casillas puede llegar? El mcd lo decide, y Bézout construye la ruta. Todos los acertijos de la Sala de Juegos están en inglés y en español.</p></aside>
+</div></section>
+<section class="band alt" id="studio"><div class="wrap">
+<div class="box tool"><h3>Rincón del Estudio</h3><p style="margin:0">Cose el algoritmo de Euclides en una colcha: cada color es un paso, y el cuadrado más pequeño es el mcd. Prueba con dos números de Fibonacci vecinos. <a class="btn" href="studio.html#quilt">Abre el Estudio</a></p></div>
+</div></section>
+<section class="band" id="code"><div class="wrap">
+<h2>Misión de código: construye la forja en Python <span class="path opt">Opcional</span></h2>
+<p>Estas celdas corren Python de verdad en tu navegador. La primera ejecución carga Python (unos 10 MB, una sola vez). Edita lo que quieras y vuelve a correrlo.</p>
+<div id="cells"></div>
+<p aria-live="polite" class="small" id="pystat"></p>
+</div></section>
+<section class="band"><div class="wrap"><div class="box thm"><h3>Laboratorio de Pruebas</h3><p style="margin:0">Produce la mitad del lema de la forja en la mesa, y luego el lema de la forja completo, la identidad de Bézout y la leyenda de los herreros en el cuaderno. Cada receta termina con un informe. <a class="btn" href="lab.html#ch3">Abre las recetas de este capítulo</a></p></div></div></section>
+<section class="band"><div class="wrap"><div class="box tool"><h3>Estación de Campo</h3><p style="margin:0">Dónde se usa el algoritmo de Euclides: formatos de pantalla, años bisiestos a partir de fracciones continuas y la primera prueba de velocidad de un algoritmo. <a class="btn" href="field.html#ch3">Abre la Estación de Campo</a></p></div></div></section>
+<section class="band alt" id="logbook"><div class="wrap two">
+<div>
+<h2>Registro <span class="path core">Esencial</span></h2>
+<ul class="log2">
+<li><b>Lema 3.1:</b> si <i class="v">a</i> = <i class="v">qb</i> + <i class="v">r</i>, entonces mcd(<i class="v">a</i>, <i class="v">b</i>) = mcd(<i class="v">b</i>, <i class="v">r</i>).</li>
+<li><b>Algoritmo de Euclides:</b> divide y quédate con el residuo; el último residuo distinto de cero es el mcd. Siempre se detiene.</li>
+<li><b>Bézout (3.2):</b> mcd(<i class="v">a</i>, <i class="v">b</i>) = <i class="v">ax</i> + <i class="v">by</i> para ciertos enteros, y es el menor número positivo de esa forma.</li>
+<li><b>La leyenda de los herreros (3.3):</b> una cuenta <i class="v">t</i> se equilibra con pesas <i class="v">a</i>, <i class="v">b</i> exactamente cuando mcd(<i class="v">a</i>, <i class="v">b</i>) | <i class="v">t</i>.</li>
+</ul>
+</div>
+<div>
+<h3>Profecías abiertas en este capítulo</h3>
+<ul class="log2">
+<li>"Todo peso se puede equilibrar con pesas O y N": <b>cumplida</b> (Corolario 3.3).</li>
+<li>"Con pesas 6 y 9, la cuenta más pequeña que puedes equilibrar es 3": <b>cumplida</b> (mcd = 3).</li>
+<li>"Todo par de números menores que 1000 toma a lo sumo 15 pasos de Euclides": <b>cumplida</b> (el peor es 987 y 610, con 14 pasos; compruébalo en la misión de código).</li>
+</ul>
+<p class="stage" style="margin-top:16px">El Gran Pesado deja caer la cuenta en el platillo derecho, con tres pesas de oxígeno al lado, y dos pesas de nitrógeno en el izquierdo. La barra se queda nivelada. Asiente una vez y señala el mar: "Próxima isla. Allí, las pesas no pueden ir en el platillo de la cuenta."</p>
+</div>
+</div></section>
+<!-- story:log -->
+<section aria-labelledby="shiplog-h" class="band story" id="shiplog"><div class="wrap two">
+<div class="shiplog">
+<h2 id="shiplog-h">Bitácora del barco <span class="path story">Historia</span></h2>
+<p class="logby">Sofía · la Forja de Euclides, después de la cuenta</p>
+<figure class="epvideo logvideo"><video aria-label="Bitácora del barco, Capítulo 3, narrada por Sofía. Narración sobre las acuarelas del capítulo; subtítulos en pantalla y el texto completo aquí abajo." controls playsinline poster="../video/log3-es.jpg" preload="none"><source src="../video/log3-es.mp4" type="video/mp4"></video><figcaption>▶ Mira la bitácora (67 s, narra Sofía, subtítulos en pantalla).</figcaption></figure>
+<p>Yo anoto todo. A Kevin le parece raro. Es mi manera de saber qué es verdad.</p><p>Entonces, lo que es verdad esta noche. En la chatarra de los herreros hay una calculadora de bolsillo: dígitos rojos, batería muerta, funda de cuero. Grabado atrás: E.P. El herrero mayor dice que un muchacho la cambió por un juego de pesas “hace mucho tiempo, antes de la máscara”.</p><p>También es verdad: al amanecer pasó un comerciante del Mercado de Hilbert vendiendo “el equilibrio del uno”. Tres cincos en un platillo, dos sietes en el otro. Nuestro equilibrio, con la flecha de Lucía dibujada exactamente como ella la dibuja. Lo resolvimos anoche, en esta playa, y no había nadie más.</p><p>Nadie de este barco ha ido al Mercado. Revisé mis notas tres veces.</p><p>Alguien ha estado hablando con él.</p>
+</div>
+<aside aria-labelledby="fg-h" class="fguide">
+<h3 id="fg-h">Guía de campo: Escarabajos chispa <span class="small">(escarabajos de la forja)</span></h3>
+<img alt="Acuarela de un nido de escarabajos en ceniza de la forja: tres escarabajos naranjas llevan cada uno un saco marcado 5 hacia el nido, y dos escarabajos azules llevan cada uno un saco marcado 7 hacia afuera. Un letrero dice NETO 1." height="800" loading="lazy" src="../art/creature3.jpg" width="1200">
+<p>Escarabajos que viven en la ceniza tibia de la Forja. Los escarabajos de oxígeno cargan 5 granos y los de nitrógeno 7, y cualquiera puede llevar su carga hacia el nido o fuera de él. Los herreros cuentan la ganancia neta del nido.</p>
+<ol><li>¿Cuál es el menor número de viajes de escarabajos que deja exactamente 1 grano más en el nido?<details><summary>Respuesta</summary>5 viajes: tres cargas de 5 hacia adentro y dos de 7 hacia afuera (15 − 14 = 1). Toda solución de 5<i class="v">x</i> + 7<i class="v">y</i> = 1 es <i class="v">x</i> = 3 + 7<i class="v">t</i>, <i class="v">y</i> = −2 − 5<i class="v">t</i>, y |<i class="v">x</i>| + |<i class="v">y</i>| es mínimo en <i class="v">t</i> = 0.</details></li><li>En el valle vecino los escarabajos cargan 6 y 9. ¿Qué ganancias netas son posibles allí?<details><summary>Respuesta</summary>Exactamente los múltiplos de 3 = mcd(6, 9) (Corolario 3.3).</details></li></ol>
+<!-- court:overheard --><div class="overheard"><p><b>Se oyó en la isla.</b> Chispa: «5x + 7y = 1 tiene exactamente una solución». Brasa: «Y 6x + 9y = 1 también tiene una». ¿Quién tiene razón? <a href="games.html#court-bezout">Resuélvelo en el Tribunal de las Criaturas →</a></p></div><!-- /court:overheard -->
+</aside>
+</div></section>
+<!-- /story:log -->
+<section class="band"><div class="wrap pager"><a href="ch2.html">← Capítulo 2: Bahía Amoníaco</a><a href="index.html">Contenido</a><a href="guide-w3.html">Guía para docentes, Semana 3</a><a href="ch4.html">Capítulo 4: El Delta Diofántico →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds, Capítulo 3 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
+<script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="book.js?v=8c6c796db1"></script>
+<script>
+{
+const {$,esc,css,egcd}=MW;
+
+/* ---------- balance ---------- */
+const B={L:[],R:[],w:[5,7],bead:1};
+const svg=$('#bal');
+function drawBal(){
+  const W=svg.clientWidth||520,H=svg.clientHeight||300;
+  const wt=k=>B.w[k==='a'?0:1];
+  const sumL=B.bead+B.L.reduce((s,k)=>s+wt(k),0), sumR=B.R.reduce((s,k)=>s+wt(k),0);
+  const diff=sumR-sumL, ang=Math.max(-14,Math.min(14,diff*1.6));
+  const cx=W/2, top=48, arm=Math.min(W*0.36,230), rad=ang*Math.PI/180;
+  const lx=cx-arm*Math.cos(rad), ly=top-arm*Math.sin(rad), rx=cx+arm*Math.cos(rad), ry=top+arm*Math.sin(rad);
+  const pan=(x,y,items,label,bead)=>{
+    const py=y+110, pw=Math.min(arm*0.9,170);
+    let s=`<line x1="${x}" y1="${y}" x2="${x-pw/2+8}" y2="${py}" stroke="${css('--mute')}" stroke-width="1.5"/><line x1="${x}" y1="${y}" x2="${x+pw/2-8}" y2="${py}" stroke="${css('--mute')}" stroke-width="1.5"/>`;
+    s+=`<path d="M${x-pw/2} ${py} Q${x} ${py+26} ${x+pw/2} ${py} Z" fill="${css('--brass')}"/>`;
+    const tokens=(bead?[{t:'bead'}]:[]).concat(items.map(k=>({t:k})));
+    const per=Math.max(1,Math.floor(pw/30));
+    tokens.forEach((tk,i)=>{
+      const col=i%per,row=Math.floor(i/per);
+      const tx=x-((Math.min(tokens.length,per)-1)*15)+col*30, ty=py-14-row*26;
+      if(tk.t==='bead') s+=`<circle cx="${tx}" cy="${ty+4}" r="9" fill="${css('--ink')}"/><text x="${tx}" y="${ty-10}" text-anchor="middle" font-size="12" fill="${css('--ink')}">${B.bead}</text>`;
+      else{const o=tk.t==='a';s+=`<rect x="${tx-12}" y="${ty-10}" width="24" height="22" rx="5" fill="${o?css('--ember'):css('--sea')}"/><text x="${tx}" y="${ty+5}" text-anchor="middle" font-size="12" font-weight="700" fill="${css('--bg')}">${B.w[o?0:1]}</text>`}
+    });
+    s+=`<text x="${x}" y="${py+44}" text-anchor="middle" font-size="15" fill="${css('--ink')}">${label}</text>`;
+    return s;
+  };
+  let s=`<rect x="${cx-5}" y="${top}" width="10" height="${H-top-16}" fill="${css('--line')}"/><rect x="${cx-46}" y="${H-18}" width="92" height="10" rx="4" fill="${css('--line')}"/>`;
+  s+=`<line x1="${lx}" y1="${ly}" x2="${rx}" y2="${ry}" stroke="${css('--ink')}" stroke-width="6" stroke-linecap="round"/><circle cx="${cx}" cy="${top}" r="8" fill="${css('--ember')}"/>`;
+  s+=pan(lx,ly,B.L,'Izquierda: '+sumL,true)+pan(rx,ry,B.R,'Derecha: '+sumR,false);
+  svg.innerHTML=s;
+  svg.setAttribute('aria-label',`Balanza. El platillo izquierdo tiene la cuenta de ${B.bead} plus ${B.L.length} pesas, total ${sumL}. Total del platillo derecho ${sumR}. ${diff===0?'Equilibrada.':diff>0?'El lado derecho pesa más.':'El lado izquierdo pesa más.'}`);
+  const st=$('#bstat');
+  if(diff===0){const x=B.R.filter(k=>k==='a').length-B.L.filter(k=>k==='a').length,y=B.R.filter(k=>k==='b').length-B.L.filter(k=>k==='b').length;
+    st.textContent=`¡Equilibrada! ${B.bead} = ${B.w[0]}·(${x}) + ${B.w[1]}·(${y})`;st.className='status ok'}
+  else{st.textContent=diff>0?`El platillo derecho pesa más por ${diff}`:`El platillo izquierdo pesa más por ${-diff}`;st.className='status'}
+}
+const roBal=new ResizeObserver(drawBal);roBal.observe(svg);
+document.querySelectorAll('.pan button').forEach(b=>b.addEventListener('click',()=>{
+  const p=B[b.dataset.p];if(b.dataset.k==='u')p.pop();else if(p.length<14)p.push(b.dataset.k);drawBal()}));
+$('#clear').addEventListener('click',()=>{B.L=[];B.R=[];drawBal()});
+$('#bead').addEventListener('input',e=>{const v=parseInt(e.target.value,10);if(v>=1&&v<=99){B.bead=v;drawBal()}});
+$('#wset').addEventListener('change',e=>{B.w=e.target.value.split(',').map(Number);B.L=[];B.R=[];drawBal()});
+MW.onTheme(drawBal);
+
+/* ---------- prophecies ---------- */
+const P=[
+ {id:'p31',t:'Todo peso se puede equilibrar con pesas O (5) y N (7).',s:'Se resuelve en el Corolario 3.3'},
+ {id:'p32',t:'Con pesas 6 y 9, la cuenta más pequeña que puedes equilibrar es 3.',s:'Se resuelve en el Teorema 3.2'},
+ {id:'p33',t:'Todo par de números menores que 1000 toma a lo sumo 15 pasos del algoritmo de Euclides.',s:'Se resuelve en la misión de código (celda 2)'},
+ {id:'p34',t:'Si mcd(a, b) = 1, entonces mcd(a + b, b) = 1 también.',s:'Se resuelve con el Lema 3.1 (inténtalo tú)'}];
+MW.cards($('#cards'),P,'mw-ch3',i=>'Profecía 3.'+(i+1));
+
+/* ---------- Euclid stepper ---------- */
+function runE(){
+  let a=parseInt($('#ea').value,10),b=parseInt($('#eb').value,10);
+  if(!(a>0&&b>0)){$('#eres').textContent='Escribe dos números enteros positivos.';return}
+  if(a<b)[a,b]=[b,a];
+  const rows=[];let x=a,y=b;
+  while(y){const q=Math.floor(x/y),r=x%y;rows.push([x,q,y,r]);[x,y]=[y,r]}
+  $('#etab').innerHTML='<thead><tr><th>Paso</th><th>a</th><th class="l"></th><th>q</th><th class="l"></th><th>b</th><th class="l"></th><th>r</th></tr></thead><tbody>'+
+   rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td class="l">=</td><td>${r[1]}</td><td class="l">×</td><td>${r[2]}</td><td class="l">+</td><td>${r[3]}</td></tr>`).join('')+'</tbody>';
+  const[g,u,v]=egcd(a,b);
+  $('#eres').innerHTML=`gcd(${a}, ${b}) = <b>${g}</b> after ${rows.length} step${rows.length>1?'s':''}. Bézout: ${g} = ${a}·(${u}) + ${b}·(${v}).`;
+}
+$('#erun').addEventListener('click',runE);runE();
+
+/* ---------- Euclid's game ---------- */
+const memo=new Map();
+function wins(a,b){if(a<b)[a,b]=[b,a];const k=a+','+b;if(memo.has(k))return memo.get(k);
+  let w=false;for(let m=1;m*b<=a;m++){const r=a-m*b;if(r===0||!wins(b,r)){w=true;break}}memo.set(k,w);return w}
+const G={a:30,b:7,over:false};
+function drawG(){
+  const mx=Math.max(G.a,G.b,1);
+  $('#piles').innerHTML=[G.a,G.b].map(n=>`<div class="pile"><div class="bar" style="height:${Math.max(4,Math.round(130*n/mx))}px"></div><div class="num">${n}</div></div>`).join('');
+  $('#piles').setAttribute('aria-label',`El tablero muestra ${G.a} and ${G.b}`);
+  const big=Math.max(G.a,G.b),sm=Math.min(G.a,G.b),mv=$('#moves');
+  if(G.over||sm===0){mv.innerHTML='';return}
+  mv.innerHTML=Array.from({length:Math.floor(big/sm)},(_,i)=>i+1).map(m=>`<button class="o" data-m="${m}">− ${m}×${sm} → ${big-m*sm}</button>`).join('');
+}
+function logG(t){const li=document.createElement('li');li.textContent=t;$('#glog').appendChild(li);$('#glog').scrollTop=1e6}
+function move(m,who){const big=Math.max(G.a,G.b),sm=Math.min(G.a,G.b),r=big-m*sm;logG(`${who}: ${big} − ${m}×${sm} = ${r}`);G.a=sm;G.b=r;return r===0}
+$('#moves').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||G.over)return;
+  if(move(+b.dataset.m,'Tú')){G.over=true;$('#gstat').textContent='Hiciste un 0. ¡Ganaste la forja!';drawG();return}
+  drawG();$('#gstat').textContent='El Gran Pesado está pensando…';
+  setTimeout(()=>{const big=Math.max(G.a,G.b),sm=Math.min(G.a,G.b);let pick=1;
+    for(let m=Math.floor(big/sm);m>=1;m--){const r=big-m*sm;if(r===0||!wins(sm,r)){pick=m;break}}
+    if(move(pick,'El Gran Pesado')){G.over=true;$('#gstat').textContent='El Gran Pesado hizo un 0. Gana esta ronda.'}
+    else $('#gstat').textContent='Tu turno.';drawG()},450)});
+function newG(){let v=$('#gstart').value;
+  if(v==='r'){const b=5+Math.floor(Math.random()*30),a=b+1+Math.floor(Math.random()*60);v=a+','+b}
+  [G.a,G.b]=v.split(',').map(Number);G.over=false;$('#glog').innerHTML='';$('#gstat').textContent='Tu turno.';drawG()}
+$('#gnew').addEventListener('click',newG);newG();
+
+/* ---------- Python cells ---------- */
+const CELLS=[
+{t:'Celda 1 · mcd y Euclides extendido',c:`def gcd(a, b):
+    while b:
+        a, b = b, a % b
+    return abs(a)
+
+def ext_gcd(a, b):
+    """Return (g, x, y) with a*x + b*y == g == gcd(a, b)."""
+    if b == 0:
+        return (a, 1, 0)
+    g, x, y = ext_gcd(b, a % b)
+    return (g, y, x - (a // b) * y)
+
+for a, b in [(252, 198), (391, 299), (5, 7), (1071, 462)]:
+    g, x, y = ext_gcd(a, b)
+    assert a*x + b*y == g == gcd(a, b)
+    print(f"gcd({a}, {b}) = {g} = {a}*({x}) + {b}*({y})")`},
+{t:'Celda 2 · los pares más lentos (Profecía 3.3)',c:`def steps(a, b):
+    n = 0
+    while b:
+        a, b = b, a % b
+        n += 1
+    return n
+
+N = 1000   # try 300 first if your laptop is slow
+best = max((steps(a, b), a, b) for a in range(1, N + 1) for b in range(1, a + 1))
+print("most steps for numbers up to", N, ":", best)
+
+fib = [1, 1]
+while fib[-1] < N:
+    fib.append(fib[-1] + fib[-2])
+print("Fibonacci numbers:", fib)`},
+{t:'Celda 3 · una receta para cualquier cuenta',c:`def recipe(a, b, bead):
+    """Return (x, y) with a*x + b*y == bead, or None if impossible."""
+    g, x, y = ext_gcd(a, b)
+    if bead % g:
+        return None
+    k = bead // g
+    return (x * k, y * k)
+
+for bead in range(1, 13):
+    print(bead, recipe(5, 7, bead))
+print("6 and 9, bead 4:", recipe(6, 9, 4))
+# Quest: change recipe() so it returns the recipe with the fewest weights in total.`}];
+const SETUP=`def gcd(a, b):
+    while b:
+        a, b = b, a % b
+    return abs(a)
+
+def ext_gcd(a, b):
+    if b == 0:
+        return (a, 1, 0)
+    g, x, y = ext_gcd(b, a % b)
+    return (g, y, x - (a // b) * y)
+`;
+MW.cells($('#cells'),CELLS,{setup:SETUP,status:$('#pystat')});
+}
+</script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
+</body>
+</html>

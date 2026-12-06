@@ -1,11 +1,12 @@
 [
-{"en": "Type a whole number in each box.", "tr": null, "k": "js"},
-{"en": "Type an answer first.", "tr": null, "k": "js"},
-{"en": "fb ok", "tr": null, "k": "js"},
-{"en": "✓ Correct. ", "tr": null, "k": "js"},
-{"en": "fb no", "tr": null, "k": "js"},
-{"en": "✗ Not yet. ", "tr": null, "k": "js"},
-{"en": "Try again.", "tr": null, "k": "js"},
-{"en": "Show the answer", "tr": null, "k": "js"},
-{"en": "Answer: ", "tr": null, "k": "js"}
+{"en": "Type a whole number in each box.", "tr": "Digite um número inteiro em cada caixa.", "k": "js"},
+{"en": "Type an answer first.", "tr": "Digite uma resposta primeiro.", "k": "js"},
+{"en": "fb ok", "tr": "fb ok", "k": "js"},
+{"en": "✓ Correct. ", "tr": "✓ Correto. ", "k": "js"},
+{"en": "fb no", "tr": "fb no", "k": "js"},
+{"en": "✗ Not yet. ", "tr": "✗ Ainda não. ", "k": "js"},
+{"en": "Try again.", "tr": "Tente de novo.", "k": "js"},
+{"en": "button", "tr": null, "k": "js"},
+{"en": "Show the answer", "tr": "Mostrar a resposta", "k": "js"},
+{"en": "Answer: ", "tr": "Resposta: ", "k": "js"}
 ]

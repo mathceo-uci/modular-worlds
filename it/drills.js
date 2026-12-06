@@ -1,0 +1,88 @@
+/* Practice Deck drills (Modular Worlds) */
+(function(){
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+const egcd=(a,b)=>{if(b===0)return[a,1,0];const[g,x,y]=egcd(b,a%b);return[g,y,x-Math.floor(a/b)*y]};
+const isP=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
+const fac=n=>{const f=[];for(let p=2;p*p<=n;p++){let e=0;while(n%p===0){n/=p;e++}if(e)f.push([p,e])}if(n>1)f.push([n,1]);return f};
+const sup=e=>String(e).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');
+const fstr=f=>f.map(([p,e])=>e>1?p+sup(e):String(p)).join(' · ');
+const divs=n=>{const d=[];for(let k=1;k<=n;k++)if(n%k===0)d.push(k);return d};
+const SYN={'sí':'yes',si:'yes','sì':'yes',sim:'yes','não':'no',nao:'no',par:'even',pari:'even',impar:'odd','ímpar':'odd',dispari:'odd',nunca:'never',mai:'never',jamás:'never'}; // i18n:skip (answers typed in any edition)
+const norm=s=>{const t=String(s).trim().toLowerCase().replace(/[−–]/g,'-');return SYN[t]||t;};
+const PW=n=>(n%2?'Odd':'Even').toLowerCase();
+const N=s=>{const t=norm(s).replace(/,/g,'');return t===''?NaN:Number(t)};
+const par=n=>n%2?'odd':'even';
+const euclidSteps=(a,b)=>{const L=[];while(b){L.push(`${a} = ${Math.floor(a/b)} · ${b} + ${a%b}`);[a,b]=[b,a%b]}return [a,L]};
+
+const SK=[
+{ch:'ch0',t:'Pari o dispari?',gen(){const a=R(11,999),b=R(11,999),c=R(11,999);const v=a*b+c;
+  return {q:`Il numero ${a} · ${b} + ${c} è pari o dispari? Decidi senza moltiplicare. Rispondi in inglese: even (pari) o odd (dispari).`,f:[['even (pari) o odd (dispari)','',1]],ok:x=>norm(x[0])===par(v),
+  sol:`${a} is ${PW(a)}, ${b} is ${PW(b)}, quindi il prodotto è ${PW(a*b)}.\n${PW(a*b)} + ${PW(c)} = ${PW(v)}.\n(Verifica: ${v.toLocaleString('en-US')}.)`}}},
+{ch:'ch0',t:'Conta i divisori',gen(){const n=pick([R(12,150),R(12,150),pick([16,25,36,49,64,81,100,121,144])]);const d=divs(n);
+  return {q:`Quanti divisori positivi ha ${n} in tutto?`,f:[['divisors','']],ok:x=>N(x[0])===d.length,
+  sol:`Coppie d · (${n}/d): ${d.filter(k=>k*k<=n).map(k=>k*k===n?`${k} · ${k}`:`${k} · ${n/k}`).join(', ')}\n${d.length} divisors${d.length%2?`, odd: ${n} è un quadrato`:''}.`}}},
+{ch:'ch1',t:'L\'algoritmo della divisione',gen(){const b=R(3,12),a=R(-150,150);const q=Math.floor(a/b),r=a-q*b;
+  return {q:`Dividi ${a} by ${b}: trova q e r con ${a} = q · ${b} + r e 0 ≤ r < ${b}.`,f:[['q',''],['r','']],ok:x=>N(x[0])===q&&N(x[1])===r,
+  sol:`${a} = ${q<0?'('+q+')':q} · ${b} + ${r}${a<0?'\n(Per un numero negativo, scendi al multiplo di '+b+' precedente, così r non è negativo.)':''}`}}},
+{ch:'ch1',t:'È un peso d\'acqua?',gen(){const n=R(9,400);const yes=n%4===1;
+  return {q:`Il numero ${n} è un peso d'acqua a Mojadito (nel Libro 9, 13, 17, …)? Rispondi in inglese: yes (sì) o no.`,f:[['yes (sì) o no','',1]],ok:x=>norm(x[0])===(yes?'yes':'no'),
+  sol:`${n} = 4 · ${Math.floor(n/4)} + ${n%4}: resto ${n%4}.\n`+(yes?`Sì. Ogni idrogeno pesa (${n} − 5)/2 = ${(n-5)/2}.`:`No: i pesi d'acqua danno resto 1.`)}}},
+{ch:'ch2',t:'MCD e mcm',gen(){const g=pick([1,2,3,4,6,5]);const a=g*R(2,15),b=g*R(2,15);
+  return {q:`Trova MCD(${a}, ${b}) e mcm(${a}, ${b}).`,f:[['gcd',''],['lcm','']],ok:x=>N(x[0])===gcd(a,b)&&N(x[1])===a*b/gcd(a,b),
+  sol:`gcd(${a}, ${b}) = ${gcd(a,b)}\nmcm = ${a} · ${b} / ${gcd(a,b)} = ${a*b/gcd(a,b)}`}}},
+{ch:'ch2',t:'I Libri si incontrano?',gen(){const d=R(2,12),e=R(2,12),s=R(1,12),t=R(1,12);const l=d*e/gcd(d,e);let first=null;
+  for(let w=Math.max(s,t);w<Math.max(s,t)+l+1;w++)if(w>=s&&w>=t&&(w-s)%d===0&&(w-t)%e===0){first=w;break}
+  return {q:`Libri (inizio ${s}, passo ${d}) e (inizio ${t}, passo ${e}): scrivi il loro primo peso in comune, oppure never (mai).`,f:[['primo peso in comune o never (mai)','',1]],ok:x=>first===null?norm(x[0])==='never':N(x[0])===first,
+  sol:`gcd(${d}, ${e}) = ${gcd(d,e)} e gli inizi differiscono di ${Math.abs(s-t)}.\n`+(first===null?`${gcd(d,e)} non divide ${Math.abs(s-t)}: never, mai (Teorema 2.3).`:`Si incontrano a ${first}, poi ogni mcm = ${l}: ${first}, ${first+l}, ${first+2*l}, …`)}}},
+{ch:'ch3',t:"L'algoritmo di Euclide",gen(){const g=pick([1,1,2,3,7,11,13]);let a=g*R(10,90),b=g*R(10,90);if(a<b)[a,b]=[b,a];if(a===b)a+=g;
+  const [G,L]=euclidSteps(a,b);return {q:`Usa l'algoritmo di Euclide per trovare MCD(${a}, ${b}).`,f:[['gcd','']],ok:x=>N(x[0])===G,sol:L.join('\n')+`\nMCD = ${G}`}}},
+{ch:'ch3',t:'Coefficienti di Bézout',gen(){let a=R(20,300),b=R(20,300);if(a===b)b++;const [g,x,y]=egcd(a,b);
+  return {q:`Trova interi x e y con ${a}x + ${b}y = MCD(${a}, ${b}) = ${g}.`,f:[['x',''],['y','']],ok:v=>Number.isInteger(N(v[0]))&&Number.isInteger(N(v[1]))&&a*N(v[0])+b*N(v[1])===g,
+  sol:euclidSteps(Math.max(a,b),Math.min(a,b))[1].join('\n')+`\nPercorrilo all'indietro: ${a} · (${x}) + ${b} · (${y}) = ${g}.\nAltre risposte: x + ${b/g}t, y − ${a/g}t.`}}},
+{ch:'ch4',t:'Soluzioni non negative',gen(){let a=R(2,9),b=R(2,11);while(gcd(a,b)>1)b++;const c=R(a*b,4*a*b);const sols=[];for(let y=0;y*b<=c;y++)if((c-y*b)%a===0)sols.push([(c-y*b)/a,y]);
+  return {q:`Quante soluzioni ha ${a}x + ${b}y = ${c} con x, y ≥ 0?`,f:[['quante','']],ok:v=>N(v[0])===sols.length,
+  sol:sols.length?`Le soluzioni: ${sols.map(([x,y])=>`(${x}, ${y})`).join(', ')}.\nQuelle consecutive differiscono di (${b}, −${a}) (Teorema 4.2).`:'Nessuna.'}}},
+{ch:'ch4',t:'Il più grande pedaggio non pagabile',gen(){let a=R(3,12),b=R(3,15);while(gcd(a,b)>1||a===b)b++;
+  return {q:`Con monete da ${a} and ${b} e basta, qual è il pedaggio più grande che non puoi pagare?`,f:[['pedaggio più grande','']],ok:v=>N(v[0])===a*b-a-b,
+  sol:`gcd(${a}, ${b}) = 1, quindi il Corollario 4.4 dà ${a} · ${b} − ${a} − ${b} = ${a*b-a-b}.\nIn tutto ci sono (${a} − 1)(${b} − 1)/2 = ${(a-1)*(b-1)/2} pedaggi non pagabili.`}}},
+{ch:'ch5',t:'Il più piccolo fattore primo',gen(){const n=pick([R(100,999),R(100,999)*1,pick([7,11,13,17,19,23,29,31])*pick([11,13,17,19,23,29,31,37])]);const p=fac(n)[0][0];
+  return {q:`Qual è il più piccolo fattore primo di ${n}? (Se ${n} è primo, scrivi ${n}.)`,f:[['prime','']],ok:v=>N(v[0])===p,
+  sol:`Testa i primi fino a √${n} ≈ ${Math.sqrt(n).toFixed(1)}.\n`+(p===n?`Nessuno lo divide: ${n} è primo.`:`${p} lo divide: ${n} = ${p} · ${n/p}.`)}}},
+{ch:'ch5',t:'Fattorizza',gen(){let n=1;const ps=[2,2,2,3,3,5,7,11,13];const k=R(3,5);for(let i=0;i<k;i++)n*=pick(ps);if(n<20)n*=pick([3,5,7]);const f=fac(n);
+  return {q:`Fattorizza ${n} in primi. Scrivilo così: 2^3 * 3 * 5 (oppure 2 2 2 3 5).`,f:[['factorization','',1]],ok:v=>{const t=norm(v[0]).replace(/[·×x]/g,'*');let prod=1;const parts=t.split(/[*\s]+/).filter(Boolean);if(!parts.length)return false;
+    for(const p of parts){const m=p.match(/^(\d+)(?:\^(\d+))?$/);if(!m)return false;const b=+m[1],e=m[2]?+m[2]:1;if(!isP(b))return false;prod*=Math.pow(b,e)}return prod===n},
+  sol:`${n} = ${fstr(f)}\nHa ${f.reduce((a,[,e])=>a*(e+1),1)} divisori (Corollario 5.6).`}}},
+{ch:'ch7',t:'Leggi due orologi',gen(){const ps=[[3,5],[4,7],[5,6],[3,8],[7,9],[4,9],[5,8],[4,6],[6,10],[6,9],[8,12]];const [m,n]=pick(ps);const a=R(0,m-1),b=R(0,n-1);const g=gcd(m,n),L=m*n/g;let x=null;for(let t=0;t<L;t++)if(t%m===a&&t%n===b){x=t;break}
+  return {q:`Trova il più piccolo x ≥ 0 con x ≡ ${a} (mod ${m}) e x ≡ ${b} (mod ${n}), oppure scrivi never (mai).`,f:[['x o never (mai)','',1]],ok:v=>x===null?norm(v[0])==='never':N(v[0])===x,
+  sol:`gcd(${m}, ${n}) = ${g}`+(x===null?`, e ${g} non divide ${a} − ${b}: never, mai (Teorema 7.3).`:`, che divide ${a} − ${b}.\nElenca x ≡ ${b} (mod ${n}): ${Array.from({length:Math.min(8,L/n)},(_,i)=>b+i*n).join(', ')}, …\nIl primo ≡ ${a} (mod ${m}) è ${x}. Tutte le soluzioni: x ≡ ${x} (mod ${L}).`)}}},
+{ch:'ch7',t:'Quante coppie compaiono?',gen(){const m=pick([4,6,8,9,10,12,14,15]),n=pick([6,9,10,12,15,20,21]);const g=gcd(m,n);
+  return {q:`Una torre ha un quadrante da ${m} e un quadrante da ${n}, entrambi partono da 0 e avanzano di una tacca al giorno. Quante delle ${m*n} coppie di tacche compaiono prima o poi?`,f:[['pairs','']],ok:v=>N(v[0])===m*n/g,
+  sol:`Possono comparire solo le coppie che concordano modulo MCD(${m}, ${n}) = ${g} e compaiono tutte (Teorema 7.3).\n${m} · ${n} / ${g} = ${m*n/g} = mcm(${m}, ${n}).`}}},
+{ch:'ch8',t:'Rimpicciolisci l\'esponente',gen(){const p=pick([5,7,11,13,17,19,23]);let a=R(2,p-1);const k=R(100,9999);const r=k%(p-1);let v=1;for(let i=0;i<r;i++)v=v*a%p;
+  return {q:`Trova ${a}^${k} mod ${p}.`,f:[['answer','']],ok:x=>N(x[0])===v,
+  sol:`${p} è primo e non divide ${a}, quindi gli esponenti vivono sull'orologio da ${p-1} (Corollario 8.4).\n${k} = ${Math.floor(k/(p-1))} · ${p-1} + ${r}, quindi ${a}^${k} ≡ ${a}^${r} ≡ ${v} (mod ${p}).`}}},
+{ch:'ch8',t:'Trova l\'ordine',gen(){const p=pick([7,11,13,17,19]);const a=R(2,p-1);let k=1,v=a%p;const L=[v];while(v!==1){v=v*a%p;k++;L.push(v)}
+  return {q:`Trova ord_${p}(${a}): il più piccolo k ≥ 1 con ${a}^k ≡ 1 (mod ${p}).`,f:[['order','']],ok:x=>N(x[0])===k,
+  sol:`Potenze di ${a} mod ${p}: ${L.join(', ')}\nQuindi l'ordine è ${k}, un divisore di ${p} − 1 = ${p-1}.`}}},
+{ch:'ch8',t:'Conta le unità',gen(){const m=pick([R(10,99),pick([36,45,60,72,84,96,100,120,144])]);const f=fac(m);const ph=f.reduce((t,[p,e])=>t*(p-1)*Math.pow(p,e-1),1);
+  return {q:`Calcola φ(${m}).`,f:[['φ','']],ok:x=>N(x[0])===ph,
+  sol:`${m} = ${fstr(f)}\nφ(${m}) = ${f.map(([p,e])=>e>1?`(${p}${sup(e)} − ${p}${sup(e-1)})`:`(${p} − 1)`).join(' · ')} = ${ph} (Teorema 8.6)`}}}];
+
+document.querySelectorAll('.skills').forEach(box=>{
+  SK.filter(s=>s.ch===box.dataset.ch).forEach((s,si)=>{
+    const id=s.ch+'-'+si,card=document.createElement('article');card.className='skill';card.setAttribute('aria-labelledby',id+'-h');
+    card.innerHTML=`<h3 id="${id}-h">${s.t}</h3><p class="pq" aria-live="polite"></p><div class="flds"></div><div class="btns"><button class="primary ck">Verifica</button><button class="nw">Nuovo problema</button><button class="sh">Mostra la soluzione</button></div><div class="fb" aria-live="polite"></div><div class="sol" hidden></div><div class="streak"></div>`;
+    box.appendChild(card);let P=null,streak=0,shown=false;
+    const $=sel=>card.querySelector(sel);
+    const fresh=()=>{P=s.gen();shown=false;$('.pq').textContent=P.q;$('.flds').innerHTML=P.f.map(([l,,w],i)=>`<label>${l}<input class="${w?'wide':''}" id="${id}-i${i}" autocomplete="off"></label>`).join('');
+      $('.fb').textContent='';$('.fb').className='fb';$('.sol').hidden=true;$('.sol').textContent='';
+      card.querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')check()}))};
+    const check=()=>{const vals=[...card.querySelectorAll('.flds input')].map(i=>i.value);if(vals.some(v=>v.trim()==='')){$('.fb').className='fb';$('.fb').textContent='Prima riempi tutte le caselle.';return}
+      if(P.ok(vals)){if(!shown)streak++;$('.fb').className='fb ok';$('.fb').textContent='✓ Giusto! Premi Nuovo problema per un altro.'}
+      else{streak=0;$('.fb').className='fb no';$('.fb').textContent='✗ Non ancora. Riprova, oppure mostra la soluzione.'}
+      $('.streak').textContent=streak?`Serie: ${streak}`+(streak>=5?' · pronto per la prossima carta':''):''};
+    $('.ck').onclick=check;$('.nw').onclick=fresh;$('.sh').onclick=()=>{shown=true;$('.sol').hidden=false;$('.sol').textContent=P.sol};
+    fresh()})});
+})();

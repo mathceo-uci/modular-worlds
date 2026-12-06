@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>El Taller</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=78c28d5a2b" rel="stylesheet">
+<link href="../rooms.css?v=a6db201cc2" rel="stylesheet">
+<style>
+.piece .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:860px){.piece .wrap{grid-template-columns:minmax(0,1fr)}}
+.easel{position:relative;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--panel)}
+.easel canvas{position:absolute;inset:0;width:100%;height:100%}
+.panel{display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field .lbl{display:flex;justify-content:space-between;gap:8px;font-size:15px;color:var(--mute)}
+.field .lbl output{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--sea);height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:40px}
+.seg button[aria-pressed=true]{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+.swatches{display:flex;flex-wrap:wrap;gap:6px}
+.swatches label{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--mute);gap:2px}
+input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--bg);cursor:pointer}
+.note{font-size:15px;color:var(--mute)}
+.status{white-space:pre-line;text-align:left;font-family:'Roboto Mono',monospace;font-size:15px;background:var(--code);border-radius:10px;padding:10px 12px;margin:0}
+.still img{display:block;width:100%;max-width:480px;border-radius:10px;border:1px solid var(--line)}
+
+.tabbar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.tabbar button{min-height:44px;font-weight:700}
+.tabbar button[aria-selected=true]{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+.panel-hero h2.ph{font-size:clamp(26px,3.4vw,36px);margin-top:0}
+.tabpanel[hidden]{display:none}
+.tabpanel .panel-hero{background:var(--bg);border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<nav aria-label="Secciones del taller" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#weaving">Tejido</a><a href="#gears">Engranes</a><a href="rooms.html">Todas las salas</a>
+</div></nav>
+<header class="band hero"><div class="wrap two">
+<div>
+<div class="kicker">Las salas</div>
+<h1>El Taller</h1>
+<p class="lede">Las chaquiras y el telar de Diego comparten mesa con los engranes de un viejo relojero. Pulseras, telas, cordones anudados y espirógrafos se repiten alrededor de un ciclo, y las matemáticas deciden cuándo se cierra un patrón.</p>
+<div aria-label="El Taller" class="tabbar" role="tablist"><button aria-controls="tab-weaving" aria-selected="false" data-key="weaving" id="tb-weaving" role="tab">Tejido</button><button aria-controls="tab-gears" aria-selected="false" data-key="gears" id="tb-gears" role="tab">Engranes</button></div>
+</div>
+<aside class="box thm"><h3>Dos mesas</h3><p style="margin:0"><b>Tejido</b>: pulseras de chaquira, el telar y los tejidos satén, y el khipu andino. <b>Engranes</b>: espirógrafos, donde los pétalos son un mcd y el viaje de regreso es un mcm.</p></aside>
+</div></header>
+<div aria-labelledby="tb-weaving" class="tabpanel" id="tab-weaving" role="tabpanel">
+<section class="band hero panel-hero"><div class="wrap two">
+<div>
+<div class="kicker">El Taller · Tejido</div>
+<h2 class="ph">El Telar</h2>
+<p class="lede">La abuela de Diego le enseñó a trabajar la chaquira y a tejer, y él empacó un telar pequeño para el viaje. Los patrones que dan vueltas y vueltas son ciclos, y los ciclos son aritmética modular. Aquí las matemáticas deciden si una pulsera cierra limpiamente y si una tela se sostiene o no.</p>
+</div>
+<aside class="box thm">
+<h3>Cómo guardar una pieza</h3>
+<p style="margin:0">Presiona <b>Hacer una captura</b> y luego haz clic derecho sobre la imagen (o mantenla presionada en el celular) para guardarla. Las tradiciones de chaquira, desde el trabajo wixárika (huichol) en México hasta la chaquira emberá en Colombia, y los tejedores de Oaxaca a los Andes resuelven estos mismos acertijos a mano.</p>
+</aside>
+</div></section>
+<section class="band piece" id="beads"><div class="wrap">
+<div><div class="easel"><canvas id="cv-beads" role="img"></canvas></div>
+<p class="note">El anillo exterior es la primera vuelta a la pulsera. Cada anillo hacia adentro es una vuelta más, ensartando el mismo patrón.</p></div>
+<div class="panel">
+<div><div class="kicker">Islas del Calendario · mcm y el Teorema Chino del Resto</div><h2>Pulseras de chaquira</h2>
+<p class="note">Una pulsera tiene <i class="v">n</i> lugares. Ensartas un patrón de colores de longitud <i class="v">p</i> una y otra vez: la cuenta número <i class="v">k</i> recibe el color <i class="v">k</i> mod <i class="v">p</i> y cae en el lugar <i class="v">k</i> mod <i class="v">n</i>. Si <i class="v">p</i> no divide a <i class="v">n</i>, la primera vuelta tiene una costura. Sigue dando vueltas: ¿cuándo cierra el patrón a la perfección?</p></div>
+<div class="field"><label class="lbl" for="bn">Lugares en la pulsera n<output id="bn-o"></output></label><input id="bn" max="30" min="3" type="range" value="12"></div>
+<div class="field"><label class="lbl" for="bp">Longitud del patrón p<output id="bp-o"></output></label><input id="bp" max="8" min="1" type="range" value="5"></div>
+<div class="field"><span class="lbl">Colores del patrón</span><div class="swatches" id="bsw"></div></div>
+<div class="row"><button id="b-rand">Sorpréndeme</button><button class="primary" id="b-still">Hacer una captura</button></div>
+<p aria-live="polite" class="status" id="b-info"></p>
+<div class="still" id="b-out"></div>
+<div class="box tool" style="margin:0"><h3>Pregúntate por qué</h3>
+<p style="margin:0">Con 12 lugares y un patrón de 5 cuentas, cada lugar termina llevando cada color exactamente una vez. Con 12 lugares y un patrón de 4 cuentas, cada lugar solo ve un color. Predice, para cualquier <i class="v">n</i> y <i class="v">p</i>, cuántos colores ve cada lugar. Este es un primer vistazo al Teorema Chino del Resto.</p></div>
+</div>
+</div></section>
+<section class="band alt piece" id="loom"><div class="wrap">
+<div><div class="easel"><canvas id="cv-loom" role="img"></canvas></div>
+<p class="note">Los hilos verticales son la urdimbre; los horizontales, la trama. Cada cuadro muestra el hilo que queda encima.</p></div>
+<div class="panel">
+<div><div class="kicker">El Puerto del Reloj · mcd y unidades</div><h2>El telar</h2>
+<p class="note">En un tejido <b>satén</b>, cada fila de trama levanta un hilo de urdimbre de cada <i class="v">n</i>, y cada fila nueva corre el levantamiento <i class="v">s</i> hilos: la fila <i class="v">j</i> levanta el hilo <i class="v">s</i>·<i class="v">j</i> mod <i class="v">n</i>. El satén se siente liso porque los levantamientos están dispersos y nunca se tocan. Regla de los tejedores: <i class="v">s</i> no debe tener ningún factor en común con <i class="v">n</i>, y no debe ser 1 ni <i class="v">n</i> − 1. Intenta ver por qué.</p></div>
+<div class="field"><span class="lbl">Tejido</span><div class="seg" id="lw"></div></div>
+<div class="field" id="f-n"><label class="lbl" for="ln">Repetición n<output id="ln-o"></output></label><input id="ln" max="12" min="2" type="range" value="5"></div>
+<div class="field" id="f-s"><label class="lbl" for="ls">Paso s<output id="ls-o"></output></label><input id="ls" max="11" min="1" type="range" value="2"></div>
+<div class="field"><label class="lbl" for="lt">Hilos por lado<output id="lt-o"></output></label><input id="lt" max="72" min="10" type="range" value="30"></div>
+<div class="field"><label class="lbl" for="lsw">Ancho de las franjas<output id="lsw-o"></output></label><input id="lsw" max="12" min="1" type="range" value="5"></div>
+<div class="field"><span class="lbl">Colores de urdimbre (verticales) · colores de trama (horizontales)</span><div class="swatches" id="lsw-c"></div></div>
+<div class="row"><button id="l-rand">Sorpréndeme</button><button class="primary" id="l-still">Hacer una captura</button></div>
+<p aria-live="polite" class="status" id="l-info"></p>
+<div class="still" id="l-out"></div>
+<div class="box tool" style="margin:0"><h3>Pregúntate por qué</h3>
+<p style="margin:0">No existe un satén verdadero con <i class="v">n</i> = 4 ni con <i class="v">n</i> = 6. Demuéstralo. Luego explica qué sale mal cuando mcd(<i class="v">s</i>, <i class="v">n</i>) &gt; 1: busca hilos de urdimbre que nunca se levantan e imagina que jalas de ellos.</p></div>
+</div>
+</div></section>
+<section class="band piece" id="khipu"><div class="wrap">
+<div><div class="easel wide"><canvas aria-label="Un khipu" id="cv-k" role="img"></canvas></div>
+<p class="note">Los cordones cuelgan de un cordón principal. La posición más baja: unidades. Arriba: decenas, centenas, millares. Un grupo de nudos simples indica un dígito; en el lugar de las unidades se usa en cambio un nudo largo con ese número de vueltas, y un nudo en forma de ocho significa 1. Una posición vacía significa 0.</p></div>
+<div class="panel">
+<div><div class="kicker">Capítulos 0 y 1 · el valor posicional es el algoritmo de la división</div><h2>El khipu</h2>
+<p class="note">En el Imperio inca, los encargados de los registros, llamados <i>khipukamayuq</i>, guardaban números en cordones anudados. Cada dígito es un residuo: el dígito de las unidades de <i class="v">n</i> es <i class="v">n</i> mod 10, el de las decenas es (<i class="v">n</i> div 10) mod 10, y así sucesivamente. Anuda tu propio khipu y luego lee uno.</p></div>
+<div class="field"><label class="lbl" for="kn">Números para anudar (hasta 6, separados por comas)</label><input class="mono" id="kn" type="text" value="352, 1206, 47, 9"></div>
+<div class="row"><button class="primary" id="ktie">Anudar el khipu</button><button id="kquiz">Lee un khipu misterioso</button></div>
+<div class="row" id="kq" style="align-items:end"></div>
+<p aria-live="polite" class="status" id="kinfo"></p>
+<div class="row"><button id="kstill">Hacer una captura</button></div>
+<div class="still" id="kout"></div>
+</div>
+</div></section>
+</div>
+<div aria-labelledby="tb-gears" class="tabpanel" id="tab-gears" role="tabpanel">
+<section class="band hero panel-hero"><div class="wrap two">
+<div>
+<div class="kicker">El Taller · Engranes · Capítulo 3</div>
+<h2 class="ph">La Tienda de Engranes</h2>
+<p class="lede">En el barrio de los herreros de La Forja de Euclides, un viejo relojero vende anillos y ruedas dentados. Mete una pluma por un agujero de una rueda pequeña, hazla rodar dentro de un anillo grande, y aparece una flor. ¿Cuántos pétalos? ¿Cuándo vuelve la pluma a casa? Las respuestas son un mcd y un mcm.</p>
+</div>
+<aside class="box thm"><h3>La regla de los engranes</h3>
+<p style="margin:0">Una rueda con <i class="v">r</i> dientes que rueda dentro de un anillo con <i class="v">R</i> dientes dibuja una figura con <b><i class="v">R</i> ÷ mcd(<i class="v">R</i>, <i class="v">r</i>)</b> pétalos, y se cierra tras <b><i class="v">r</i> ÷ mcd(<i class="v">R</i>, <i class="v">r</i>)</b> vueltas alrededor del anillo.</p></aside>
+</div></section>
+<section class="band piece" id="bench"><div class="wrap">
+<div><div class="easel"><canvas aria-label="Un dibujo de espirógrafo" id="cv" role="img"></canvas></div></div>
+<div class="panel">
+<div class="field"><span class="lbl">Los favoritos del relojero</span><div class="seg" id="pre"></div></div>
+<div class="field"><label class="lbl" for="R">Dientes del anillo R<output id="R-o"></output></label><input id="R" max="150" min="20" type="range" value="96"></div>
+<div class="field"><label class="lbl" for="r">Dientes de la rueda r<output id="r-o"></output></label><input id="r" max="149" min="5" type="range" value="36"></div>
+<div class="field"><label class="lbl" for="d">Agujero de la pluma (qué tan lejos del centro de la rueda)<output id="d-o"></output></label><input id="d" max="100" min="0" type="range" value="80"></div>
+<div class="field"><span class="lbl">La rueda rueda</span><div class="seg" id="side"></div></div>
+<div class="field"><span class="lbl">Colores: primera vuelta, última vuelta, papel</span><div class="swatches">
+<label>primera<input aria-label="Color de la primera vuelta" id="c1" type="color" value="#c8401a"></label>
+<label>última<input aria-label="Color de la última vuelta" id="c2" type="color" value="#0c5f73"></label>
+<label>papel<input aria-label="Color del papel" id="c3" type="color" value="#fffaf0"></label></div></div>
+<div class="field"><label class="lbl" for="w">Grosor de la pluma<output id="w-o"></output></label><input id="w" max="4" min="0.5" step="0.5" type="range" value="1.5"></div>
+<div class="row"><button class="primary" id="draw">Dibujar despacio</button><button aria-pressed="false" id="layer">Conservar capas</button><button id="clear">Limpiar el papel</button><button id="still">Hacer una captura</button></div>
+<p aria-live="polite" class="status" id="info"></p>
+<div class="still" id="out"></div>
+</div>
+</div></section>
+<section class="band alt" id="why"><div class="wrap two">
+<div>
+<h2>Por qué se cierra: cuenta dientes</h2>
+<p>Cada vez que la rueda avanza un diente, se ha usado un diente del anillo. La pluma está de vuelta donde empezó justo cuando la rueda ha dado un número entero de vueltas <b>y</b> el punto de contacto está de vuelta al inicio del anillo. Así que el número de dientes recorridos tiene que ser múltiplo de <i class="v">r</i> y de <i class="v">R</i>: la primera vez es mcm(<i class="v">R</i>, <i class="v">r</i>) dientes.</p>
+<p>Esa cantidad de dientes son mcm ÷ <i class="v">R</i> vueltas alrededor del anillo, y mcm ÷ <i class="v">r</i> giros de la rueda. Cada giro de la rueda dibuja un pétalo. Como mcm(<i class="v">R</i>, <i class="v">r</i>) = <i class="v">R</i><i class="v">r</i> ÷ mcd(<i class="v">R</i>, <i class="v">r</i>), obtienes la regla de los engranes.</p>
+</div>
+<aside class="box tool"><h3>Retos</h3>
+<ol style="margin:0">
+<li>Encuentra un anillo y una rueda que formen exactamente 5 pétalos. Luego encuentra otras tres parejas que también formen 5.</li>
+<li>¿Qué rueda da más pétalos para un anillo de 96? ¿Cuál da menos (aparte de una rueda del mismo tamaño)?</li>
+<li>Con R = 105 y r = 64, ¿cuántas vueltas antes de que la pluma vuelva a casa? Predice y luego presiona Dibujar despacio.</li>
+<li>Navegante: demuestra que los pétalos para (R, r) y para (R, R − r) son el mismo número.</li>
+</ol></aside>
+</div></section>
+</div>
+<section class="band alt"><div class="wrap pager"><a href="poets.html">← El Rincón de los Poetas</a><a href="games.html">La Sala de Juegos →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · El Taller · borrador · UCI Math CEO</div></footer>
+<script src="book.js?v=8c6c796db1"></script>
+<script src="rooms.js?v=dfbc8760ac"></script>
+<script>
+{
+const {$,gcd}=MW;const lcm=(a,b)=>a/gcd(a,b)*b;const mod=(a,m)=>((a%m)+m)%m;
+const probe=document.createElement('span');probe.style.display='none';document.body.appendChild(probe);
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+function ctx(cv){const d=window.devicePixelRatio||1,W=cv.clientWidth||500,H=cv.clientHeight||500;cv.width=Math.round(W*d);cv.height=Math.round(H*d);const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);return[g,W,H]}
+function range(id,fn){const el=$('#'+id),o=$('#'+id+'-o');el.addEventListener('input',()=>{o.textContent=el.value;fn()});o.textContent=el.value;return el}
+function setR(id,v){$('#'+id).value=v;$('#'+id+'-o').textContent=v}
+function seg(id,items,init,fn){const box=$('#'+id);box.innerHTML=items.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===init}">${l}</button>`).join('');
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v)})}
+function still(cv,out,what){$(out).innerHTML=`<img alt="A still of ${what}" src="${$(cv).toDataURL('image/png')}"><p class="note">Haz clic derecho sobre la imagen, o mantenla presionada, para guardarla.</p>`}
+const PALS=[['#c8401a','#f2b134','#0c5f73','#f6f1e7','#7a4f9a','#2f7d4f','#d81159','#151a1d'],['#e63946','#ffbe0b','#3a86ff','#8338ec','#06d6a0','#ff006e','#fb5607','#073b4c'],['#9c2c1c','#e8b04a','#1f4e5f','#e9e1cf','#5b8c5a','#b5651d','#2b2d42','#d4a5a5']];
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+
+/* ---------- beads ---------- */
+const B={cols:PALS[0].slice()};
+const bn=range('bn',drawB),bp=range('bp',()=>{swB();drawB()});
+function swB(){const p=+bp.value;$('#bsw').innerHTML=Array.from({length:p},(_,i)=>`<label>${i}<input type="color" data-i="${i}" value="${B.cols[i]}" aria-label="Colour ${i} of the pattern"></label>`).join('')}
+$('#bsw').addEventListener('input',e=>{B.cols[+e.target.dataset.i]=e.target.value;drawB()});
+$('#b-rand').addEventListener('click',()=>{setR('bn',rnd(5,24));setR('bp',rnd(2,7));B.cols=PALS[rnd(0,2)].slice().sort(()=>Math.random()-0.5);swB();drawB()});
+$('#b-still').addEventListener('click',()=>still('#cv-beads','#b-out','una pulsera de chaquira'));
+function drawB(){const cv=$('#cv-beads'),[g,W,H]=ctx(cv),n=+bn.value,p=+bp.value,L=lcm(n,p),laps=L/n,cx=W/2,cy=H/2,R0=Math.min(W,H)*0.45;g.clearRect(0,0,W,H);
+  const shown=Math.min(laps,8),gap=R0*0.62/Math.max(shown,1),br=Math.min(gap*0.42,R0*Math.PI/n*0.42);
+  for(let lap=0;lap<shown;lap++){const R=R0-lap*gap;g.strokeStyle=col('--line');g.lineWidth=1;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
+    for(let s=0;s<n;s++){const k=lap*n+s,a=2*Math.PI*s/n-Math.PI/2,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);g.beginPath();g.arc(x,y,br,0,7);g.fillStyle=B.cols[k%p];g.fill();g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=1;g.stroke()}}
+  if(n%p){const a=-Math.PI/2-Math.PI/n;g.strokeStyle=col('--ember');g.lineWidth=3;g.setLineDash([6,5]);g.beginPath();g.moveTo(cx+(R0+br*1.8)*Math.cos(a),cy+(R0+br*1.8)*Math.sin(a));g.lineTo(cx+(R0-br*1.8)*Math.cos(a),cy+(R0-br*1.8)*Math.sin(a));g.stroke();g.setLineDash([])}
+  g.fillStyle=col('--ink');g.font=`700 ${Math.max(14,R0*0.09)}px "Roboto Flex",Roboto,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(`${laps} lap${laps>1?'s':''}`,cx,cy);
+  const d=gcd(n,p);
+  $('#b-info').textContent=`n = ${n}, p = ${p}, mcd = ${d}.\n${n%p?`Primera vuelta: una costura, porque ${p} no divide a ${n}.`:`${p} divides ${n}: el patrón cierra en la primera vuelta.`}\nEl patrón cierra a la perfección tras mcm(${n}, ${p}) = ${L} beads, ${laps} lap${laps>1?'s':''}.${laps>8?' (La imagen muestra las primeras 8.)':''}\nCada lugar lleva ${p/d} de los ${p} colours.`;
+  cv.setAttribute('aria-label',`Pulsera con ${n} lugares y un patrón de ${p} colores, dibujada como ${shown} anillos. Cierra tras ${laps} vueltas; cada lugar ve ${p/d} colours.`)}
+swB();new ResizeObserver(drawB).observe($('#cv-beads'));
+
+/* ---------- loom ---------- */
+const Lm={w:'satin',warp:['#0c5f73','#f2b134'],weft:['#f6f1e7','#c8401a']};
+seg('lw',[['plain','Tafetán'],['twill','Sarga'],['satin','Satén']],'satin',v=>{Lm.w=v;$('#f-s').style.display=v==='satin'?'':'none';$('#ln').min=v==='plain'?2:v==='twill'?3:2;drawL()});
+const ln=range('ln',()=>{$('#ls').max=Math.max(1,+ln.value-1);if(+$('#ls').value>+$('#ls').max)setR('ls',$('#ls').max);drawL()}),ls=range('ls',drawL),lt=range('lt',drawL),lsw=range('lsw',drawL);
+function swL(){$('#lsw-c').innerHTML=Lm.warp.map((c,i)=>`<label>warp ${i+1}<input type="color" data-k="warp" data-i="${i}" value="${c}" aria-label="Warp colour ${i+1}"></label>`).join('')+Lm.weft.map((c,i)=>`<label>weft ${i+1}<input type="color" data-k="weft" data-i="${i}" value="${c}" aria-label="Weft colour ${i+1}"></label>`).join('')}
+$('#lsw-c').addEventListener('input',e=>{Lm[e.target.dataset.k][+e.target.dataset.i]=e.target.value;drawL()});
+$('#l-rand').addEventListener('click',()=>{const P=PALS[rnd(0,2)].slice().sort(()=>Math.random()-0.5);Lm.warp=[P[0],P[1]];Lm.weft=[P[2],P[3]];setR('lsw',rnd(1,8));if(Lm.w==='satin'){const n=rnd(5,12);setR('ln',n);$('#ls').max=n-1;let s;do{s=rnd(2,n-2)}while(gcd(s,n)!==1&&n>4);setR('ls',s)}else setR('ln',rnd(3,8));swL();drawL()});
+$('#l-still').addEventListener('click',()=>still('#cv-loom','#l-out','una tela tejida'));
+function up(i,j){const n=+ln.value,s=+ls.value;if(Lm.w==='plain')return (i+j)%2===0;if(Lm.w==='twill')return mod(i+j,n)<Math.ceil(n/2);return mod(s*j-i,n)===0}
+function drawL(){const cv=$('#cv-loom'),[g,W]=ctx(cv),T=+lt.value,sw=+lsw.value,c=W/T,n=+ln.value,s=+ls.value;g.clearRect(0,0,W,W);
+  for(let j=0;j<T;j++)for(let i=0;i<T;i++){const u=up(i,j),x=i*c,y=j*c;g.fillStyle=u?Lm.warp[Math.floor(i/sw)%2]:Lm.weft[Math.floor(j/sw)%2];g.fillRect(x,y,c+0.5,c+0.5);
+    if(c>7){g.fillStyle='rgba(0,0,0,.14)';if(u)g.fillRect(x+c-1.5,y,1.5,c);else g.fillRect(x,y+c-1.5,c,1.5)}}
+  let msg;
+  if(Lm.w==='plain')msg='Tafetán: por encima de uno, por debajo de uno. El hilo i está arriba en la fila j cuando i + j es par.';
+  else if(Lm.w==='twill')msg=`Sarga: el hilo i está arriba en la fila j cuando (i + j) mod ${n} < ${Math.ceil(n/2)}. Cada fila se corre uno, así que aparecen diagonales.`;
+  else{const d=gcd(s,n),lifted=new Set();for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(up(i,j))lifted.add(i);
+    msg=`Satén: la fila j levanta los hilos i con i ≡ ${s}·j (mod ${n}).\n`+(d>1?`gcd(${s}, ${n}) = ${d}: solo ${lifted.size} de cada ${n} hilos de urdimbre se levantan alguna vez. Los demás flotan sueltos y nunca quedan amarrados a la tela.`:s===1||s===n-1?`gcd(${s}, ${n}) = 1, así que se levantan todos los hilos, pero el paso ${s} pone cada levantamiento justo al lado del anterior: una línea de sarga, no un satén.`:`gcd(${s}, ${n}) = 1 y ${s} no es 1 ni ${n-1}: un verdadero satén de ${n} hilos. Todos los hilos quedan amarrados y ningún par de levantamientos se toca.`)}
+  $('#l-info').textContent=msg;cv.setAttribute('aria-label',`Tela tejida, ${T} by ${T} threads, ${Lm.w} weave${Lm.w==='satin'?` con repetición ${n} y paso ${s}`:Lm.w==='twill'?` que se repite cada ${n} threads`:''}, franjas de ${sw} hilos de ancho`)}
+swL();new ResizeObserver(drawL).observe($('#cv-loom'));
+MW.onTheme(()=>{drawB();drawL()});
+}
+</script>
+<script>
+{
+const R=MWR,{$}=R;
+const CC=['#9c2c1c','#e0a019','#0c5f73','#2f7d4f','#7a4f9a','#b5651d','#14181b'];
+let K=[352,1206,47,9],quiz=null;
+function parse(t){return t.split(/[,\s]+/).map(x=>parseInt(x,10)).filter(x=>!isNaN(x)&&x>=0&&x<10000).slice(0,6)}
+function drawK(nums,showSum,labels){const cv=$('#cv-k'),[g,W,H]=R.ctx(cv);g.fillStyle=R.col('--panel');g.fillRect(0,0,W,H);
+  const cords=nums.concat(showSum?[nums.reduce((a,b)=>a+b,0)]:[]),n=cords.length,top=H*0.1,levels=[0.3,0.47,0.64,0.83].map(f=>H*f),dx=W/(n+1),kr=Math.max(4,Math.min(7,W/120));
+  g.strokeStyle='#5c3a1e';g.lineWidth=6;g.lineCap='round';g.beginPath();g.moveTo(W*0.04,top);g.lineTo(W*0.96,top);g.stroke();
+  cords.forEach((v,ci)=>{const x=dx*(ci+1),c=showSum&&ci===n-1?'#14181b':CC[ci%CC.length];
+    g.strokeStyle=c;g.lineWidth=4;g.beginPath();g.moveTo(x,top);g.bezierCurveTo(x-6,H*0.4,x+6,H*0.7,x,H*0.95);g.stroke();
+    const d=[Math.floor(v/1000)%10,Math.floor(v/100)%10,Math.floor(v/10)%10,v%10];
+    d.forEach((k,li)=>{const y=levels[li];if(!k)return;g.fillStyle=c;g.strokeStyle=c;
+      if(li<3){const h=(k-1)*kr*1.9;for(let j=0;j<k;j++){g.beginPath();g.arc(x,y-h/2+j*kr*1.9,kr,0,7);g.fill()}}
+      else if(k===1){g.lineWidth=3;g.beginPath();g.arc(x,y-kr,kr,0,7);g.stroke();g.beginPath();g.arc(x,y+kr,kr,0,7);g.stroke()}
+      else{const h=k*kr*1.15;g.beginPath();g.ellipse(x,y,kr*1.2,h/2+kr*0.4,0,0,7);g.fill();g.strokeStyle=R.col('--panel');g.lineWidth=1.5;for(let j=1;j<k;j++){const yy=y-h/2+j*h/k;g.beginPath();g.moveTo(x-kr*1.1,yy);g.lineTo(x+kr*1.1,yy);g.stroke()}}});
+    if(labels){g.fillStyle=R.col('--ink');g.font='700 14px "Roboto Mono", monospace';g.textAlign='center';g.fillText(showSum&&ci===n-1?`sum ${v}`:String(v),x,H*0.99)}});
+  ['thousands','hundreds','tens','units'].forEach((t,i)=>{g.fillStyle=R.col('--mute');g.font='12px Roboto, sans-serif';g.textAlign='left';g.fillText(t,4,levels[i]+4)});
+  cv.setAttribute('aria-label',labels?`Khipu con cordones para ${nums.join(', ')}${showSum?' y un cordón de suma':''}`:`Un khipu misterioso con ${nums.length} cords`)}
+function tie(){K=parse($('#kn').value);if(!K.length){$('#kinfo').textContent='Escribe números enteros del 0 al 9999.';return}quiz=null;$('#kq').innerHTML='';drawK(K,true,true);
+  $('#kinfo').textContent=K.map(v=>`${v}: `+[1000,100,10,1].map(p=>Math.floor(v/p)%10).join(' | ')).join('\n')+`\nEl cordón negro de la derecha registra la suma, ${K.reduce((a,b)=>a+b,0)}. Algunos khipus reales registran totales así.`}
+$('#ktie').onclick=tie;
+$('#kquiz').onclick=()=>{quiz=Array.from({length:3},()=>Math.floor(Math.random()*(Math.random()<0.5?999:9999)));drawK(quiz,false,false);
+  $('#kq').innerHTML=quiz.map((_,i)=>`<div class="field"><label class="lbl" for="kq${i}">Cordón ${i+1}</label><input type="number" id="kq${i}" style="width:6.5em"></div>`).join('')+'<button class="primary" id="kcheck">Revisar</button>';
+  $('#kinfo').textContent='Lee cada cordón de arriba hacia abajo: millares, centenas, decenas, unidades.';
+  $('#kcheck').onclick=()=>{const ok=quiz.map((v,i)=>+$('#kq'+i).value===v);$('#kinfo').textContent=ok.every(Boolean)?`Los tres están bien: ${quiz.join(', ')}. Todo un khipukamayuq.`:quiz.map((v,i)=>`Cordón ${i+1}: ${ok[i]?'right':'todavía no'}`).join('\n')+'\nCuenta de nuevo los nudos de cada nivel; un nivel vacío es 0.';if(ok.every(Boolean))drawK(quiz,false,true)}};
+$('#kstill').onclick=()=>R.still('#cv-k','#kout','un khipu');
+tie();new ResizeObserver(()=>quiz?drawK(quiz,false,false):drawK(K,true,true)).observe($('#cv-k'));
+}
+</script>
+<script>
+{
+const R=MWR,{$}=R,{gcd}=MW;
+let side='in',keep=false,anim=0,layers=[];
+const Rr=R.range('R',()=>{if(+$('#r').value>=+$('#R').value)R.setR('r',+$('#R').value-1);redraw()}),rr=R.range('r',()=>{if(+$('#r').value>=+$('#R').value&&side==='in')R.setR('r',+$('#R').value-1);redraw()});
+R.range('d',redraw);R.range('w',redraw);['c1','c2','c3'].forEach(id=>$('#'+id).addEventListener('input',redraw));
+R.seg('side',[['in','Dentro del anillo'],['out','Fuera del anillo']],'in',v=>{side=v;redraw()});
+const PRE=[[96,36],[105,64],[150,52],[120,100],[84,32],[100,99],[63,24],[144,90]];
+R.seg('pre',PRE.map(([a,b])=>[a+','+b,a+' and '+b]),'96,36',v=>{const[a,b]=v.split(',').map(Number);R.setR('R',a);R.setR('r',b);redraw()});
+$('#layer').onclick=e=>{keep=!keep;e.target.setAttribute('aria-pressed',keep);e.target.textContent=keep?'Capas activadas':'Conservar capas';if(!keep){layers=[];redraw()}};
+$('#clear').onclick=()=>{layers=[];redraw()};
+$('#still').onclick=()=>R.still('#cv','#out','un dibujo de engranes');
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function spec(){const Rv=+$('#R').value,rv=Math.min(+$('#r').value,side==='in'?Rv-1:999),g=gcd(Rv,rv);return {Rv,rv,g,d:+$('#d').value/100,side,petals:Rv/g,trips:rv/g,c1:$('#c1').value,c2:$('#c2').value,w:+$('#w').value}}
+function pts(s,steps){const {Rv,rv,d}=s,a=s.side==='in'?Rv-rv:Rv+rv,k=a/rv,D=d*rv,tmax=2*Math.PI*s.trips,out=[];
+  for(let i=0;i<=steps;i++){const t=tmax*i/steps;out.push(s.side==='in'?[a*Math.cos(t)+D*Math.cos(k*t),a*Math.sin(t)-D*Math.sin(k*t)]:[a*Math.cos(t)-D*Math.cos(k*t),a*Math.sin(t)-D*Math.sin(k*t)])}return out}
+function paint(s,upto,g,W,H){const steps=Math.min(24000,Math.max(1200,s.trips*600)),p=pts(s,steps),ext=s.side==='in'?s.Rv:s.Rv+2*s.rv,sc=(Math.min(W,H)*0.46)/ext,cx=W/2,cy=H/2;
+  const A=hex(s.c1),B=hex(s.c2),n=Math.floor(steps*(upto==null?1:upto));g.lineWidth=s.w;g.lineJoin='round';
+  for(let tr=0;tr<s.trips;tr++){const a=Math.floor(tr*steps/s.trips),b=Math.min(n,Math.floor((tr+1)*steps/s.trips));if(b<=a)break;
+    const f=s.trips>1?tr/(s.trips-1):0;g.strokeStyle=`rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*f)).join(',')})`;g.beginPath();
+    for(let i=a;i<=b;i++){const[x,y]=p[i];i===a?g.moveTo(cx+x*sc,cy+y*sc):g.lineTo(cx+x*sc,cy+y*sc)}g.stroke()}}
+function base(){const cv=$('#cv'),[g,W,H]=R.ctx(cv);g.fillStyle=$('#c3').value;g.fillRect(0,0,W,H);return[g,W,H]}
+function redraw(){cancelAnimationFrame(anim);const s=spec(),[g,W,H]=base();layers.forEach(L=>paint(L,1,g,W,H));paint(s,1,g,W,H);info(s)}
+function info(s){$('#info').textContent=`R = ${s.Rv}, r = ${s.rv}: mcd = ${s.g}.\nPétalos: ${s.Rv} ÷ ${s.g} = ${s.petals}.  Vueltas alrededor del anillo: ${s.rv} ÷ ${s.g} = ${s.trips}.\nmcm(${s.Rv}, ${s.rv}) = ${s.Rv*s.rv/s.g} dientes recorridos antes de que la pluma vuelva a casa.${layers.length?`\nCapas conservadas: ${layers.length}.`:''}`;
+  $('#cv').setAttribute('aria-label',`Espirógrafo con anillo ${s.Rv} y rueda ${s.rv}: ${s.petals} petals, ${s.trips} trips${layers.length?`, sobre ${layers.length} capas anteriores`:''}`)}
+$('#draw').onclick=()=>{const s=spec();if(keep)layers.push(s);cancelAnimationFrame(anim);
+  if(R.reduce){redraw();return}
+  const t0=performance.now(),dur=Math.min(12000,2500*s.trips);
+  const step=now=>{const u=Math.min(1,(now-t0)/dur),[g,W,H]=base();layers.forEach(L=>{if(L!==s)paint(L,1,g,W,H)});paint(s,u,g,W,H);info(s);if(u<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)};
+new ResizeObserver(redraw).observe($('#cv'));MW.onTheme(redraw);
+}
+</script>
+<script>
+{
+const tabs=[...document.querySelectorAll('.tabbar [role=tab]')],panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
+function show(i,focus){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1;panels[j].hidden=j!==i});if(focus)tabs[i].focus();
+  window.dispatchEvent(new Event('resize'))}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>{show(i);history.replaceState(null,'','#'+t.dataset.key)});
+  t.addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();show((i+(k==='ArrowRight'?1:tabs.length-1))%tabs.length,true)}})});
+function route(){const h=decodeURIComponent(location.hash.slice(1));let i=tabs.findIndex(t=>t.dataset.key===h);let el=null;
+  if(i<0&&h){el=document.getElementById(h);if(el)i=panels.findIndex(p=>p.contains(el))}
+  show(i<0?0:i);if(el)setTimeout(()=>el.scrollIntoView(),60);else if(h&&i>=0)setTimeout(()=>document.querySelector('.tabbar').scrollIntoView(),60)}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

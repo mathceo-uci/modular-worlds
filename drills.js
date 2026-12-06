@@ -9,7 +9,9 @@ const fac=n=>{const f=[];for(let p=2;p*p<=n;p++){let e=0;while(n%p===0){n/=p;e++
 const sup=e=>String(e).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');
 const fstr=f=>f.map(([p,e])=>e>1?p+sup(e):String(p)).join(' · ');
 const divs=n=>{const d=[];for(let k=1;k<=n;k++)if(n%k===0)d.push(k);return d};
-const norm=s=>String(s).trim().toLowerCase().replace(/[−–]/g,'-');
+const SYN={'sí':'yes',si:'yes','sì':'yes',sim:'yes','não':'no',nao:'no',par:'even',pari:'even',impar:'odd','ímpar':'odd',dispari:'odd',nunca:'never',mai:'never',jamás:'never'}; // i18n:skip (answers typed in any edition)
+const norm=s=>{const t=String(s).trim().toLowerCase().replace(/[−–]/g,'-');return SYN[t]||t;};
+const PW=n=>(n%2?'Odd':'Even').toLowerCase();
 const N=s=>{const t=norm(s).replace(/,/g,'');return t===''?NaN:Number(t)};
 const par=n=>n%2?'odd':'even';
 const euclidSteps=(a,b)=>{const L=[];while(b){L.push(`${a} = ${Math.floor(a/b)} · ${b} + ${a%b}`);[a,b]=[b,a%b]}return [a,L]};
@@ -17,7 +19,7 @@ const euclidSteps=(a,b)=>{const L=[];while(b){L.push(`${a} = ${Math.floor(a/b)} 
 const SK=[
 {ch:'ch0',t:'Even or odd?',gen(){const a=R(11,999),b=R(11,999),c=R(11,999);const v=a*b+c;
   return {q:`Is ${a} · ${b} + ${c} even or odd? Decide without multiplying.`,f:[['even or odd','',1]],ok:x=>norm(x[0])===par(v),
-  sol:`${a} is ${par(a)}, ${b} is ${par(b)}, so the product is ${par(a*b)}.\n${par(a*b)} + ${par(c)} = ${par(v)}.\n(Check: ${v.toLocaleString('en-US')}.)`}}},
+  sol:`${a} is ${PW(a)}, ${b} is ${PW(b)}, so the product is ${PW(a*b)}.\n${PW(a*b)} + ${PW(c)} = ${PW(v)}.\n(Check: ${v.toLocaleString('en-US')}.)`}}},
 {ch:'ch0',t:'Count the divisors',gen(){const n=pick([R(12,150),R(12,150),pick([16,25,36,49,64,81,100,121,144])]);const d=divs(n);
   return {q:`How many positive divisors does ${n} have?`,f:[['divisors','']],ok:x=>N(x[0])===d.length,
   sol:`Pairs d · (${n}/d): ${d.filter(k=>k*k<=n).map(k=>k*k===n?`${k} · ${k}`:`${k} · ${n/k}`).join(', ')}\n${d.length} divisors${d.length%2?`, odd: ${n} is a square`:''}.`}}},

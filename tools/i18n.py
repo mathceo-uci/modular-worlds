@@ -237,7 +237,7 @@ def js_literals(src):
 
 CSSY = re.compile(r'^[\s\S]*\{[^}]*:[^}]*\}|^\s*[\w-]+\s*:\s*[^ ]+;|^(#|\.|\[)[\w-]')
 IDENT = re.compile(r'^[a-z0-9_$.\-:/#\[\]=*,>+~()\s\'"]*$')
-SPANISH_HINT = re.compile(r'[áéíóúñ¿¡ÁÉÍÓÚÑ]')
+SPANISH_HINT = re.compile(r'[áíóúñ¿¡ÁÍÓÚÑ]|(?<!B)é')
 
 def literal_is_prose(text, src, start):
     t = text
@@ -255,9 +255,17 @@ def literal_is_prose(text, src, start):
     p = plain.strip()
     if re.search(r'minmax\(|repeat\(|rgba?\(|var\(--|\d px\b|\dpx|:checked|"\]|\[data-|^[;,]?\s*[a-z-]+:\s*$|^;[a-z-]+:', p):
         return False   # css / selectors
-    if re.search(r'[\w-]+\s*:\s*[^;]+;', t) and ('{' in t or ';' in t) and not re.search(r'[.!?]\s', p):
+    if re.search(r'[\w-]+\s*:\s*[^;]+;', plain) and ('{' in plain or ';' in plain) and not re.search(r'[.!?]\s', p):
         return False   # css
     if ' ' not in p:
+        q = src[start - 1] if start > 0 else ''
+        before2 = src[max(0, start - 12):start - 1].rstrip()
+        after2 = src[start + len(text) + 1:start + len(text) + 12].lstrip()
+        wordish = re.fullmatch(r"[a-z][a-z'’-]*[.,:;!?)]?|[(]?[a-z][a-z'’-]*", p) is not None and not re.search(r'-[a-z]+-|^-|-$', p)
+        spaced = text != text.strip() or q == '`'
+        joined = before2.endswith(('?', '+', '(')) or (before2.endswith(':') and not re.search(r'[\w$]\s*:$', before2)) or after2.startswith(('+', ':'))
+        if wordish and (spaced or joined) and p not in WORD_STOP:
+            return True    # a lone word inside a message: " of ", `s`, n === 1 ? 'way' : 'ways'
         if re.fullmatch(r'[a-z0-9_$.\-:/#\[\]=*,>+~()]+', p):
             return False   # identifiers, classes, keys, selectors
         if re.fullmatch(r'[a-z]+[A-Z0-9][\w]*', p) or re.fullmatch(r'[A-Z0-9_]{2,}', p) and not re.fullmatch(r'[A-Z]{2,4}', p):
@@ -278,6 +286,7 @@ def literal_is_prose(text, src, start):
         return False
     return True
 
+WORD_STOP = set('''px em rem auto none block flex inline hidden true false null undefined function object string number click input change keydown keyup load ok bad on off en es it pt''' .split())
 KEY_NAMES = set('''Escape Enter Tab Backspace Delete Home End PageUp PageDown ArrowDown ArrowUp ArrowLeft ArrowRight Space Shift Control Alt Meta
 IntersectionObserver MutationObserver ResizeObserver Roboto Mono'''.split())
 

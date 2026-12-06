@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>La ruleta calculadora · The Spinner Calculator</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=78c28d5a2b" rel="stylesheet">
+<style>
+.sp:not([data-lang=es]) [lang=es]:not(.lg),.sp[data-lang=es] [lang=en]:not(.lg){display:none!important}
+.sp-lang{display:flex;gap:6px;margin-top:12px}
+.sp-lang button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+.calc .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:860px){.calc .wrap{grid-template-columns:minmax(0,1fr)}}
+.wheel{width:100%;max-width:560px;aspect-ratio:1;display:block;margin:0 auto}
+.wheels figure{margin:0}
+body.simple [data-adv],body.num .needs-b{display:none!important}
+body:not(.simple) .simple-only{display:none!important}
+.wheels figcaption{font:700 17px "Roboto Mono",monospace;text-align:center;margin:0 0 4px}
+.wheels.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wheels.pair #wv2 figcaption{color:var(--sea)}
+.same{text-align:center;font:700 18px "Roboto",sans-serif;margin:6px 0 0;padding:6px 10px;border:2px solid var(--sea);border-radius:10px;background:var(--sea-soft)}
+.wheel .rim{fill:var(--panel);stroke:var(--line);stroke-width:2}
+.wheel .spot{fill:var(--bg);stroke:var(--mute);stroke-width:1.5}
+.wheel .spot.seen{fill:var(--brass-soft);stroke:var(--brass);stroke-width:3}
+.wheel .spot.here{fill:var(--ember-soft);stroke:var(--ember);stroke-width:4.5}
+.wheel .spot.home{stroke-dasharray:3 3}
+.wheel text{font-family:"Roboto Mono",monospace;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.wheel text.lbl.here{font-weight:700}
+.wheel .w1{fill:none;stroke:var(--sea);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.wheel .w2{fill:none;stroke:var(--ember);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:9 6}
+.wheel .w0{opacity:.35}
+.wheel .hop{fill:none;stroke:var(--brass);stroke-width:3.5;stroke-linecap:round}
+.wheel .hop.old{stroke-width:2.2;opacity:.45}
+.wheel .hop.now{stroke-width:6}
+.wheel .hb circle{fill:var(--bg);stroke:var(--brass);stroke-width:2}
+.wheel .hb text{font:700 13px "Roboto Mono",monospace;fill:var(--mute)}
+.wheel .hb.now circle{fill:var(--brass);stroke:var(--ink);stroke-width:2.5}
+.wheel .hb.now text{fill:var(--bg);font-size:14px}
+.hops{overflow-x:auto;margin:10px 0 0;padding-bottom:4px}
+.hops h3{font-size:16px;margin:0 0 6px}
+.hops ol{list-style:none;display:flex;gap:4px;margin:0;padding:0;width:max-content}
+.hops li{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:3px 4px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font-family:"Roboto Mono",monospace}
+.hops li small{font-size:11px;color:var(--mute)}
+.hops li b{font-size:20px}
+.hops li.done{border-color:var(--brass);background:var(--brass-soft)}
+.hops li.cur{border:3.5px solid var(--ember);background:var(--ember-soft)}
+.hops li.home{outline:2px dashed var(--ink);outline-offset:2px}
+.hops li.home .sub,.hops li.cur.home .sub{color:var(--ink);font-weight:700}
+.hops li.todo,.hops li.next{border-style:dashed;color:var(--mute)}
+.hops li.next{border-color:var(--ember)}
+.hops li.start{border-style:dotted}
+.hops li.more{justify-content:center;border:0;color:var(--mute)}
+.wheel .map{fill:none;stroke:var(--mute);stroke-width:1.6}
+.wheel .pin{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.wheel .pinhead{fill:var(--ink)}
+.wheel .hub{fill:var(--bg);stroke:var(--ink);stroke-width:3}
+.wheel .big{font-family:"Roboto Flex",sans-serif;font-weight:900;font-size:46px}
+.wheel .cap{font-family:"Roboto",sans-serif;font-size:14px;fill:var(--mute)}
+.wheel .next{font-family:"Roboto Flex",sans-serif;font-weight:900;font-size:30px;fill:var(--ember)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.row2{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.row2 label{display:flex;flex-direction:column;gap:3px;font-size:15px;color:var(--mute)}
+.row2 input[type=number]{width:6em;min-height:44px;font:700 20px "Roboto Mono",monospace;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-width:48px;font-size:20px;font-weight:700}
+.seg.small button{font-size:15px;font-weight:500}
+.nstep{display:flex;gap:6px;align-items:flex-end}
+.nstep button{width:44px;padding:0;font-size:22px}
+.expr{font-family:"Roboto Flex",sans-serif;font-weight:900;font-size:clamp(26px,3.6vw,34px);margin:0}
+.expr small{font-weight:400;font-size:.6em;color:var(--mute)}
+.say{white-space:pre-line;font-family:"Roboto Mono",monospace;font-size:15px;background:var(--code);border-radius:10px;padding:10px 12px;margin:0;min-height:5.2em}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:8px 0 0;justify-content:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:34px;height:14px}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--mute);background:var(--bg)}
+.legend i.seen{background:var(--brass-soft);border:3px solid var(--brass)}
+.legend i.here{background:var(--ember-soft);border:4px solid var(--ember)}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px}
+.chk input{width:22px;height:22px;accent-color:var(--sea)}
+.log{font-family:"Roboto Mono",monospace;font-size:15px;margin:0;padding:0;list-style:none;color:var(--mute)}
+.log li:first-child{color:var(--ink);font-weight:700}
+.tries li{margin:6px 0}
+.tries button{min-height:34px;font-size:14px;margin-left:6px}
+</style>
+</head>
+<body class="sp" data-lang="en">
+<nav aria-label="Secciones de la ruleta" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#calc"><span lang="es">Calculadora</span></a><a href="#try"><span lang="es">Prueba esto</span></a><a data-adv href="#times"><span lang="es">Multiplicar</span></a><a href="ch6.html">Clockwork Harbor</a><a href="rooms.html"><span lang="es">Todas las salas</span></a>
+</div></nav>
+<header class="band hero"><div class="wrap two">
+<div>
+<div class="kicker"><span lang="es">Los laboratorios</span></div>
+<h1 data-adv><span lang="es">La ruleta calculadora</span></h1><h1 class="simple-only"><span lang="es">La ruleta de residuos</span></h1>
+<p class="lede simple-only"><span lang="es">Elige un módulo <i class="v">n</i> y la ruleta tiene <i class="v">n</i> casillas, del 0 al <i class="v">n</i> − 1. Escribe un número entero y la aguja camina esa cantidad de pasos desde 0, dando todas las vueltas que necesite. Donde se detiene es el residuo: la casilla del número en la ruleta.</span></p>
+<p class="lede" data-adv><span lang="es">Elige un módulo <i class="v">n</i> y la ruleta tiene <i class="v">n</i> casillas, del 0 al <i class="v">n</i> − 1. Cada número es una caminata de la aguja que empieza en 0. Sumar camina hacia adelante, restar camina hacia atrás, y las vueltas completas nunca cambian dónde caes.</span></p>
+<div aria-label="Language / Idioma" class="sp-lang" role="group"><button aria-pressed="true" class="lg" data-lang="en" lang="en" type="button">English</button><button aria-pressed="false" class="lg" data-lang="es" lang="es" type="button">Español</button></div>
+</div>
+<aside class="box thm" data-adv><h3><span lang="es">Cómo se mueve la aguja</span></h3>
+<p style="margin:0"><span lang="es">Los números positivos caminan en el sentido del <b>reloj</b>, los negativos en <b>sentido contrario</b>. Para <b>a + b</b> la aguja camina <i class="v">a</i> pasos y luego <i class="v">b</i> más. Para <b>a − b</b> camina <i class="v">b</i> pasos hacia atrás. Para <b>a × b</b> da <i class="v">b</i> saltos, cada uno tan largo como <i class="v">a</i>. Es el Teorema 6.2 de el <a href="ch6.html#theory">Puerto del Reloj</a>, en movimiento.</span></p></aside>
+</div></header>
+<section class="band calc" id="calc"><div class="wrap">
+<div>
+<div class="wheels" id="wheels"><figure class="wv" id="wv1"><figcaption hidden id="cap1"></figcaption><svg aria-labelledby="wheel-t" class="wheel" id="wheel" role="img" viewbox="0 0 440 440"><title id="wheel-t">Ruleta</title><defs><marker id="arr-hop" markerheight="5" markerwidth="5" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--brass)"></path></marker><marker id="arr-old" markerheight="5" markerwidth="5" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--brass);opacity:.45"></path></marker><marker id="arr-map" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mute)"></path></marker></defs><g id="g-static"></g><g id="g-dyn"></g></svg></figure><figure class="wv" hidden id="wv2"><figcaption id="cap2"></figcaption><svg aria-labelledby="wheel2-t" class="wheel" id="wheel2" role="img" viewbox="0 0 440 440"><title id="wheel2-t">Ruleta, reducida primero</title><g id="g2-static"></g><g id="g2-dyn"></g></svg></figure></div>
+<p class="same" hidden id="same"></p>
+<div class="legend" id="legend"></div>
+<div class="hops" hidden id="hops"></div>
+</div>
+<div class="panel">
+<div class="row2">
+<label for="in-n"><span><span lang="es">Módulo</span> <i class="v">n</i></span>
+<span class="nstep"><button aria-label="n − 1" id="n-down" type="button">−</button><input id="in-n" max="36" min="2" type="number" value="6"><button aria-label="n + 1" id="n-up" type="button">+</button></span></label>
+</div>
+<div class="row2">
+<label for="in-a"><span data-adv><i class="v">a</i></span><span class="simple-only"><span lang="es">Tu número</span></span><input id="in-a" max="999" min="-999" type="number" value="8"></label>
+<div data-adv><div class="small" style="color:var(--mute);font-size:15px;margin-bottom:3px"><span lang="es">Operación</span></div><div aria-label="Operación" class="seg" id="seg-op" role="group"></div></div>
+<label class="needs-b" for="in-b"><i class="v">b</i><input id="in-b" max="999" min="-999" type="number" value="9"></label>
+</div>
+<p aria-hidden="true" class="expr" id="expr"></p>
+<p class="simple-only note" style="margin:0"><span lang="es">Escribe cualquier entero, positivo o negativo, y gira. ¿Listo para sumar y multiplicar? Abre la <a href="spinner.html">ruleta calculadora completa</a>.</span></p>
+<div class="row2">
+<button class="primary" id="go" type="button"><span lang="es">¡A girar!</span></button>
+<button aria-pressed="false" id="pause" type="button"><span lang="es">Pausa</span></button>
+<button id="step" type="button"><span lang="es">Un paso</span></button>
+<button id="skip" type="button"><span lang="es">Ver la respuesta</span></button>
+</div>
+<div class="row2">
+<div><div class="small" style="color:var(--mute);font-size:15px;margin-bottom:3px"><span lang="es">Velocidad</span></div><div aria-label="Velocidad" class="seg small" id="seg-speed" role="group"></div></div>
+</div>
+<label class="chk" data-adv><input id="compare" type="checkbox"> <span><span lang="es">Comparar: reduce primero <i class="v">a</i> y <i class="v">b</i>, en una segunda ruleta</span></span></label>
+<label class="chk needs-b" id="map-row"><input id="map" type="checkbox"> <span><span lang="es">Mostrar a dónde manda × <i class="v">a</i> cada casilla</span></span></label>
+<p aria-live="polite" class="say" id="say"></p>
+<div><h3 style="margin:4px 0"><span lang="es">Tus giros</span></h3><ul class="log" id="log"></ul></div>
+</div>
+</div></section>
+<section class="band alt" id="try"><div class="wrap two">
+<div>
+<h2><span lang="es">Prueba esto</span></h2>
+<ol class="tries" id="tries"></ol>
+</div>
+<aside class="box thm"><h3><span lang="es">Por qué las vueltas completas no importan</span></h3>
+<p><span lang="es">Caminar <i class="v">n</i> pasos regresa la aguja a donde empezó. Así que 8 pasos en la ruleta de 6 son una vuelta más 2 pasos: 8 = 1 · 6 + 2, y 8 ≡ 2 (mód 6). La casilla donde caes es el residuo.</span></p>
+<p style="margin:0"><span lang="es">Por eso puedes reducir primero y sumar después, o sumar primero y reducir después: 8 + 9 = 17 ≡ 5, y 2 + 3 = 5. Marca “Comparar” y una segunda ruleta gira los números reducidos junto a la primera: la misma casilla, con menos pasos.</span></p></aside>
+</div></section>
+<section class="band" data-adv id="times"><div class="wrap two">
+<div>
+<h2><span lang="es">Multiplicar en la ruleta</span></h2>
+<p><span lang="es"><b>Saltos.</b> 8 × 9 significa nueve saltos de tamaño 8. La aguja primero camina 8 pasos para medir el salto (8 ≡ 2 en la ruleta de 6), luego vuelve al 0 y da nueve saltos de 2. Los saltos dibujan una estrella, y las casillas marcadas son los únicos lugares donde la aguja puede caer.</span></p>
+<p><span lang="es"><b>De vuelta a casa.</b> Si la aguja regresa al 0 después de algunos saltos, el viaje se repite desde ahí. Con salto 2 en la ruleta de 6 pasa después de 3 saltos, que es 6 ÷ mcd(2, 6).</span></p>
+<p><span lang="es"><b>Toda la ruleta a la vez.</b> Marca “Mostrar a dónde manda × <i class="v">a</i> cada casilla” para dibujar una flecha de cada casilla <i class="v">k</i> a <i class="v">a</i> · <i class="v">k</i>. Cuando mcd(<i class="v">a</i>, <i class="v">n</i>) = 1 a cada casilla le llega exactamente una flecha: multiplicar solo baraja la ruleta, y se puede deshacer (un inverso). Si no, a algunas casillas no les llega ninguna flecha.</span></p>
+</div>
+<aside class="box thm"><h3><span lang="es">Problema (Navegante)</span></h3>
+<p style="margin:0"><span lang="es">Demuestra que los saltos de tamaño <i class="v">a</i> en la ruleta de <i class="v">n</i> caen exactamente en los múltiplos de mcd(<i class="v">a</i>, <i class="v">n</i>). ¿Qué teorema del Capítulo 3 hace el trabajo? Luego explica por qué las flechas de × <i class="v">a</i> nunca chocan cuando mcd(<i class="v">a</i>, <i class="v">n</i>) = 1 (Teorema 6.5).</span></p></aside>
+</div></section>
+<section class="band alt"><div class="wrap pager"><a href="ch6.html">← Clockwork Harbor</a><a href="rooms.html"><span lang="es">Todas las salas →</span></a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · La ruleta calculadora · borrador · UCI Math CEO</div></footer>
+<script src="book.js?v=8c6c796db1"></script>
+<script src="spinner.js?v=69c1088da7"></script>
+</body>
+</html>
