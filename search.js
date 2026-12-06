@@ -22,7 +22,7 @@
       count: (n, m) => n === 1 ? '1 resultado' : (m > n ? `Mostrando los ${n} mejores de ${m} resultados` : `${n} resultados`),
       kinds: { Chapter: 'Capítulo', Lab: 'Laboratorio', Room: 'Sala', Contents: 'Índice', Instructors: 'Docentes' },
       paths: { Core: 'Esencial', Semester: 'Semestre', Optional: 'Opcional', Story: 'Historia' },
-      tips: 'Consejos: cada palabra debe aparecer en el resultado. Los acentos no importan (Bezout encuentra Bézout). Pon una frase entre comillas. Pulsa / o Ctrl+K para buscar desde cualquier página; usa las flechas para moverte por los resultados. El texto del libro está en inglés: prueba también palabras en inglés.'
+      tips: 'Consejos: cada palabra debe aparecer en el resultado. Los acentos no importan (Bezout encuentra Bézout). Pon una frase entre comillas. Pulsa / o Ctrl+K para buscar desde cualquier página; usa las flechas para moverte por los resultados.'
     }
   };
   const MAX = 60;
@@ -46,7 +46,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   /* Lower case, no accents: "Bézout" and "bezout" match, so do "Diofántico" and "diofantico". */
   const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
-  const getLang = () => { try { return localStorage.getItem('mw-lang') === 'es' ? 'es' : 'en'; } catch (e) { return 'en'; } };
+  const getLang = () => { try { return document.documentElement.lang.slice(0, 2) === 'es' ? 'es' : 'en'; } catch (e) { return 'en'; } };
   const setLangPref = l => { try { localStorage.setItem('mw-lang', l); } catch (e) {} };
 
   let lang = getLang(), filter = 'all', docs = null, dlg, input, list, status, opener = null;

@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>La Stazione sul Campo</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=78c28d5a2b" rel="stylesheet">
+<style>
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;margin-top:12px}
+.fcard{background:var(--panel);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line,#ddd)}
+.fcard h3{margin:0;font-size:19px}
+.fcard p{margin:0}
+.ftag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--sea);background:var(--sea-soft);border-radius:999px;padding:3px 10px}
+.demo{background:var(--bg);border-radius:12px;padding:10px 12px;border:1px dashed var(--line,#ccc)}
+.demo .ctrl{margin:0;flex-wrap:wrap}
+.demo input[type=number]{width:7.5em}
+.out{white-space:pre-line;font-family:"Roboto Mono",monospace;font-size:14px;margin-top:8px;line-height:1.55}
+.back{font-size:15px;border-left:4px solid var(--brass);padding-left:10px}
+.fq{font-size:15px;color:var(--ink)}
+.bits{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.bits button{min-width:38px;min-height:38px;padding:0;font-family:"Roboto Mono",monospace;font-size:16px;font-weight:700}
+.bits button.pb{border:2.5px solid var(--brass)}
+.bits button.flip{background:var(--ember-soft);border-color:var(--ember)}
+.bits .lbl{font-size:12px;color:var(--mute);align-self:center;margin-left:4px}
+.buckets{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px}
+.buckets span{min-width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:5px;font-family:"Roboto Mono",monospace;font-size:12px;border:1px solid var(--mute);background:var(--panel)}
+.buckets span.used{background:var(--sea-soft);border:2px solid var(--sea);font-weight:700}
+.chjump{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+</style>
+</head>
+<body>
+<nav aria-label="Sezioni della Stazione sul Campo" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#about">La stazione</a><a href="#ch0">Cap 0</a><a href="#ch1">Cap 1</a><a href="#ch2">Cap 2</a><a href="#ch3">Cap 3</a><a href="#ch4">Cap 4</a><a href="#ch5">Cap 5</a><a href="#ch6">Cap 6</a><a href="#ch7">Cap 7</a><a href="#ch8">Cap 8</a>
+</div></nav>
+<header class="band hero" id="about"><div class="wrap">
+<div>
+<div class="kicker">La Stazione sul Campo</div>
+<h1>La Stazione sul Campo</h1>
+<p class="lede">A ogni approdo l'equipaggio monta una tenda, tira fuori gli strumenti e si fa una domanda: dove spunta questa matematica fuori dal libro?</p>
+<div aria-label="Scena della Stazione sul Campo" class="episode">
+<p><span class="who">Diego:</span> Abbiamo dimostrato che dispari più dispari fa pari. Bello. Ma a chi serve?</p>
+<p><span class="who">Ana</span> <span class="stage">(alzando il telefono)</span>: A questo. Ogni messaggio che mandi viene controllato per trovare errori prima che qualcuno lo legga, e il controllo più semplice è la parità.</p>
+<p><span class="who">Kevin:</span> Dimostralo.</p>
+<p><span class="who">Ana:</span> Meglio ancora: te lo faccio vedere. Prendete gli strumenti.</p>
+</div>
+</div>
+<aside class="box tool">
+<h3>Come funziona la stazione</h3>
+<p>Ogni capitolo ha delle schede sul campo. Ogni scheda ha:</p>
+<ul style="margin:6px 0">
+<li>un <b>campo</b> in cui l'idea si usa (informatica, ingegneria, biologia, astronomia, chimica, giochi);</li>
+<li>un piccolo <b>strumento</b> da provare;</li>
+<li><b>Ritorno alla matematica</b>: il teorema del capitolo che lo fa funzionare;</li>
+<li>una <b>domanda sul campo</b> per il tuo equipaggio.</li>
+</ul>
+<p style="margin:0">Il Laboratorio delle Dimostrazioni chiede <i>perché</i> una cosa è vera. Lo Studio degli Artisti chiede che aspetto e che suono ha. La Stazione sul Campo chiede <i>dove si usa</i>.</p>
+<div class="chjump"><a class="btn" href="lab.html">Laboratorio delle Dimostrazioni</a><a class="btn" href="rooms.html">Studio</a></div>
+</aside>
+</div></header>
+<!-- ============ Chapter 0 ============ -->
+<section class="band" id="ch0"><div class="wrap">
+<h2>Capitolo 0 · L'Esame d'Ingresso: pari e dispari</h2>
+<div class="fgrid">
+<article class="fcard" id="parity">
+<span class="ftag">Informatica</span>
+<h3>Il bit di parità</h3>
+<p>I computer inviano le lettere come stringhe di 0 e 1. Un semplice controllo di sicurezza aggiunge un <b>bit di parità</b> in più, in modo che il numero totale di 1 sia pari. Se un bit si inverte durante il viaggio, il conteggio diventa dispari e chi riceve sa che qualcosa è andato storto.</p>
+<div class="demo">
+<p class="small" style="margin:0">Premi i bit per cambiare il messaggio. L'ultimo bit (bordo dorato) è il bit di parità, impostato in automatico.</p>
+<div aria-label="Bit del messaggio" class="bits" id="pbits" role="group"></div>
+<div class="ctrl"><button id="psend">Invia con rumore</button><button id="pclean">Invia pulito</button></div>
+<div aria-live="polite" class="out" id="pout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> aggiungere un 1 trasforma pari in dispari e dispari in pari (<a href="ch0.html#t1">le regole della piazza, Teorema 0.1</a>).</p>
+<p class="fq"><b>Domanda sul campo:</b> che succede se si invertono <i>due</i> bit? La parità se ne accorge? Cosa aggiungeresti per accorgertene?</p>
+</article>
+<article class="fcard" id="handshake">
+<span class="ftag">Reti</span>
+<h3>Cavi tra computer</h3>
+<p>Immagina una rete: computer collegati da cavi. Conta, per ogni computer, quanti cavi ci sono attaccati. Alcuni conteggi sono dispari. Comunque sia costruita la rete, il numero di computer con un conteggio <b>dispari</b> è sempre pari.</p>
+<div class="demo"><p style="margin:0">Ogni cavo ha due estremità, quindi i conteggi sommati danno il doppio del numero di cavi, un numero pari. Una somma di numeri è pari solo quando ha un numero pari di termini dispari.</p></div>
+<p class="back"><b>Ritorno alla matematica:</b> la regola delle strette di mano (<a href="ch0.html#t1">Teorema 0.1′</a>), la stessa regola che dice ai chimici quali molecole possono chiudersi.</p>
+<p class="fq"><b>Domanda sul campo:</b> qualcuno sostiene di aver costruito una rete di 7 router, ognuno collegato esattamente ad altri 3. Perché si sbaglia?</p>
+</article>
+<article class="fcard" id="fifteen">
+<span class="ftag">Giochi</span>
+<h3>Il gioco del 15 impossibile</h3>
+<p>Nel gioco del 15 a tessere scorrevoli, scambia le tessere 14 e 15 e prova a rimettere tutto a posto. Non ci riuscirai, mai. Nel 1879 William Johnson e William Story dimostrarono che esattamente metà delle disposizioni si può risolvere e metà no.</p>
+<div class="demo"><p style="margin:0">Conta le coppie di tessere nell'ordine sbagliato e aggiungi la riga della casella vuota. Uno spostamento laterale non cambia nessuno dei due. Uno spostamento in su o in giù sposta la casella vuota di una riga e cambia il conteggio delle coppie sbagliate di 1 o di 3. Quindi la parità del totale non cambia mai, ma scambiare 14 e 15 la cambia di 1.</p></div>
+<p class="back"><b>Ritorno alla matematica:</b> un <b>invariante</b>, lo stesso ragionamento del <a href="ch0.html#t2">Pavimento Rotto</a>.</p>
+<p class="fq"><b>Domanda sul campo:</b> anche un cubo di Rubik con un angolo ruotato non si può risolvere. Cerca il perché. È anche quello un ragionamento sulla parità?</p>
+</article>
+</div>
+</div></section>
+<!-- ============ Chapter 1 ============ -->
+<section class="band alt" id="ch1"><div class="wrap">
+<h2>Capitolo 1 · Mojadito: divisione e induzione</h2>
+<div class="fgrid">
+<article class="fcard" id="clock">
+<span class="ftag">Informatica</span>
+<h3>Dai secondi ai giorni</h3>
+<p>Il tuo telefono memorizza il tempo come un enorme conteggio di secondi. Per mostrarti "3 giorni, 4 ore", esegue l'algoritmo della divisione più e più volte: divide per 60, tiene il resto, divide il quoziente per 60, poi per 24.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="secs">Secondi</label><input id="secs" max="9999999999" min="0" type="number" value="1000000"></div><button id="secgo">Converti</button></div>
+<div aria-live="polite" class="out" id="secout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> ogni passo è <i class="v">n</i> = <i class="v">q</i>·<i class="v">d</i> + <i class="v">r</i> con 0 ≤ <i class="v">r</i> &lt; <i class="v">d</i> (<a href="ch1.html#theory">Teorema 1.1</a>). I resti sono le cifre dell'orologio.</p>
+<p class="fq"><b>Domanda sul campo:</b> un miliardo di secondi sono circa quanti anni? Prima fai una stima, poi converti.</p>
+</article>
+<article class="fcard" id="leap">
+<span class="ftag">Astronomia</span>
+<h3>La regola degli anni bisestili</h3>
+<p>Un anno (da equinozio a equinozio) dura circa 365,2422 giorni. Il calendario gregoriano (1582) aggiunge un giorno bisestile negli anni divisibili per 4, tranne quelli divisibili per 100, tranne quelli divisibili per 400. In media fa 365,2425 giorni.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="ly">Anno</label><input id="ly" max="99999" min="1583" type="number" value="2100"></div><button id="lygo">Verifica</button></div>
+<div aria-live="polite" class="out" id="lyout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> "divisibile per" significa resto 0 nell'algoritmo della divisione (<a href="ch1.html#theory">Teorema 1.1</a>).</p>
+<p class="fq"><b>Domanda sul campo:</b> la regola sbaglia di circa 0,0003 giorni all'anno. Più o meno quando il calendario sarà indietro di un giorno intero?</p>
+</article>
+<article class="fcard" id="hanoi">
+<span class="ftag">Informatica</span>
+<h3>La ricorsione è induzione</h3>
+<p>Per spostare una torre di <i class="v">n</i> dischi (la Torre di Hanoi, Édouard Lucas, 1883): togli di mezzo gli <i class="v">n</i> − 1 dischi in alto, sposta il disco grande, rimetti gli <i class="v">n</i> − 1 sopra. I programmatori la chiamano <b>ricorsione</b>: un programma che chiama sé stesso su un caso più piccolo.</p>
+<div class="demo"><p style="margin:0">Mosse necessarie: 1, 3, 7, 15, … L'induzione dimostra lo schema 2<sup><i class="v">n</i></sup> − 1: se <i class="v">n</i> − 1 dischi richiedono 2<sup><i class="v">n</i>−1</sup> − 1 mosse, allora <i class="v">n</i> dischi ne richiedono 2(2<sup><i class="v">n</i>−1</sup> − 1) + 1 = 2<sup><i class="v">n</i></sup> − 1.</p></div>
+<p class="back"><b>Ritorno alla matematica:</b> un programma ricorsivo è corretto per lo stesso motivo per cui funziona una <a href="ch1.html#theory">dimostrazione per induzione</a>: il caso base, poi il passo.</p>
+<p class="fq"><b>Domanda sul campo:</b> la leggenda dice che dei monaci spostano 64 dischi, uno al secondo. Quanto tempo ci vorrebbe?</p>
+</article>
+</div>
+</div></section>
+<!-- ============ Chapter 2 ============ -->
+<section class="band" id="ch2"><div class="wrap">
+<h2>Capitolo 2 · Baia dell'Ammoniaca: MCD e mcm</h2>
+<div class="fgrid">
+<article class="fcard" id="broods">
+<span class="ftag">Biologia</span>
+<h3>Quando due covate di cicale si incontrano</h3>
+<p>Alcune cicale periodiche emergono ogni 13 anni, altre ogni 17. Due covate vicine emergono insieme solo ogni mcm(13, 17) = 221 anni. Nel 2024 la Covata XIII (17 anni) e la Covata XIX (13 anni) sono uscite insieme in Illinois, per la prima volta dal 1803.</p>
+<div class="demo"><p style="margin:0">1803 + 221 = 2024. Con cicli di 12 e 18 anni, due covate si incontrerebbero invece ogni mcm(12, 18) = 36 anni.</p></div>
+<p class="back"><b>Ritorno alla matematica:</b> due Libri si incontrano ogni mcm dei loro passi (<a href="ch2.html#theory">Teorema 2.1</a>).</p>
+<p class="fq"><b>Domanda sul campo:</b> quando emergeranno di nuovo insieme queste due covate?</p>
+</article>
+<article class="fcard" id="gears">
+<span class="ftag">Ingegneria</span>
+<h3>Il dente cacciatore</h3>
+<p>Quando due ingranaggi girano, le stesse coppie di denti continuano a incontrarsi. Se un dente è danneggiato, consuma sempre gli stessi compagni. Gli ingegneri scelgono numeri di denti con MCD 1, così ogni dente incontra tutti gli altri e l'usura si distribuisce (il dente in più si chiama <b>dente cacciatore</b>).</p>
+<div class="demo">
+<div class="ctrl"><div><label for="ga">Denti A</label><input id="ga" max="500" min="2" type="number" value="12"></div><div><label for="gb">Denti B</label><input id="gb" max="500" min="2" type="number" value="18"></div><button id="ggo">Gira</button></div>
+<div aria-live="polite" class="out" id="gout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> gli ingranaggi tornano alla posizione iniziale dopo mcm(<i class="v">a</i>, <i class="v">b</i>) scatti, e ogni dente di A incontra <i class="v">b</i> / MCD(<i class="v">a</i>, <i class="v">b</i>) denti di B (<a href="ch2.html#theory">Capitolo 2</a>). Guardali girare nel <a href="workshop.html#gears">Negozio degli Ingranaggi</a>.</p>
+<p class="fq"><b>Domanda sul campo:</b> una bici ha 48 denti davanti e 16 dietro. È una buona scelta per l'usura? Cosa cambia con 17?</p>
+</article>
+<article class="fcard" id="lights">
+<span class="ftag">Ingegneria</span>
+<h3>Luci che lampeggiano insieme</h3>
+<p>Un faro lampeggia ogni 12 secondi e una boa ogni 20. Quando lampeggiano insieme? Gli ingegneri del traffico si fanno la stessa domanda per sincronizzare i semafori lungo una strada.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="la">Ogni (s)</label><input id="la" max="9999" min="1" type="number" value="12"></div><div><label for="lb">Ogni (s)</label><input id="lb" max="9999" min="1" type="number" value="20"></div><button id="lgo">Sincronizza</button></div>
+<div aria-live="polite" class="out" id="lout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> mcm(<i class="v">a</i>, <i class="v">b</i>) = <i class="v">ab</i> / MCD(<i class="v">a</i>, <i class="v">b</i>) (<a href="ch2.html#theory">Capitolo 2</a>).</p>
+<p class="fq"><b>Domanda sul campo:</b> se la boa parte 4 secondi dopo il faro, lampeggeranno mai insieme? (Il Capitolo 2 ha un test per il "mai".)</p>
+</article>
+</div>
+</div></section>
+<!-- ============ Chapter 3 ============ -->
+<section class="band alt" id="ch3"><div class="wrap">
+<h2>Capitolo 3 · La Forgia di Euclide: Euclide e Bézout</h2>
+<div class="fgrid">
+<article class="fcard" id="screens">
+<span class="ftag">Informatica</span>
+<h3>Forme degli schermi</h3>
+<p>Uno schermo di 1920 × 1080 pixel si dice "16:9". Per arrivarci, dividi entrambi per il loro MCD, 120. Le app di foto e video riducono i rapporti così ogni volta che ritagliano.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="sw">Larghezza</label><input id="sw" max="99999" min="1" type="number" value="1920"></div><div><label for="sh">Altezza</label><input id="sh" max="99999" min="1" type="number" value="1080"></div><button id="sgo">Riduci</button></div>
+<div aria-live="polite" class="out" id="sout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> l'<a href="ch3.html#theory">algoritmo di Euclide</a> trova l'MCD in poche divisioni, anche per numeri enormi.</p>
+<p class="fq"><b>Domanda sul campo:</b> lo schermo di un telefono è 2532 × 1170. Qual è il suo rapporto? Perché non è "carino"?</p>
+</article>
+<article class="fcard" id="calendar">
+<span class="ftag">Astronomia</span>
+<h3>Anni bisestili da Euclide</h3>
+<p>Gli 0,2422 giorni in più dell'anno vanno sistemati in giorni bisestili interi. Applicando l'algoritmo di Euclide a 2422 e 10.000 si ottengono le scelte semplici migliori: 1 giorno bisestile ogni 4 anni, 7 ogni 29, 8 ogni 33, 31 ogni 128. I calendari associati a Omar Khayyam usano 8 anni bisestili ogni 33.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="cf">Decimale</label><input id="cf" max="0.9999" min="0.0001" step="0.0001" type="number" value="0.2422"></div><button id="cfgo">Esegui Euclide</button></div>
+<div aria-live="polite" class="out" id="cfout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> i quozienti dell'<a href="ch3.html#theory">algoritmo di Euclide</a> costruiscono queste frazioni, chiamate <b>ridotte della frazione continua</b>.</p>
+<p class="fq"><b>Domanda sul campo:</b> un mese (da luna nuova a luna nuova) dura circa 29,5306 giorni. Trova una buona frazione per 0,5306 e inventa un calendario lunare.</p>
+</article>
+<article class="fcard" id="lame">
+<span class="ftag">Informatica</span>
+<h3>Il primo test di velocità di un algoritmo</h3>
+<p>Nel 1844 Gabriel Lamé dimostrò che l'algoritmo di Euclide richiede al massimo circa cinque passi per ogni cifra decimale del numero più piccolo. È una delle prime dimostrazioni su quanto è <i>veloce</i> un algoritmo, una domanda che oggi è al cuore dell'informatica.</p>
+<div class="demo"><p style="margin:0">Gli input più lenti sono numeri di Fibonacci consecutivi: 89 e 55 richiedono 9 divisioni, perché quasi tutti i quozienti sono 1.</p></div>
+<p class="back"><b>Ritorno alla matematica:</b> ogni passo dell'<a href="ch3.html#theory">algoritmo di Euclide</a> rimpicciolisce la coppia almeno alla stessa velocità con cui crescono i numeri di Fibonacci.</p>
+<p class="fq"><b>Domanda sul campo:</b> durante una connessione sicura il tuo telefono esegue Euclide su numeri di 600 cifre. Al massimo, più o meno quanti passi può richiedere?</p>
+</article>
+</div>
+</div></section>
+<!-- ============ Chapter 4 ============ -->
+<section class="band" id="ch4"><div class="wrap">
+<h2>Capitolo 4 · Il Delta Diofanteo: equazioni tra numeri interi</h2>
+<div class="fgrid">
+<article class="fcard" id="jugs">
+<span class="ftag">Rompicapi e ingegneria</span>
+<h3>Misurare con due brocche</h3>
+<p>Hai una brocca da 3 litri e una da 5 litri, senza tacche, e un rubinetto. Riesci a misurare esattamente 4 litri? Riempire e travasare aggiunge e toglie le capacità delle brocche, quindi puoi misurare <i class="v">c</i> esattamente quando 3<i class="v">x</i> + 5<i class="v">y</i> = <i class="v">c</i> ha una soluzione.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="ja">Brocca A</label><input id="ja" max="999" min="1" type="number" value="3"></div><div><label for="jb">Brocca B</label><input id="jb" max="999" min="1" type="number" value="5"></div><div><label for="jc">Obiettivo</label><input id="jc" max="999" min="1" type="number" value="4"></div><button id="jgo">Versa</button></div>
+<div aria-live="polite" class="out" id="jout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> è possibile esattamente quando MCD(<i class="v">a</i>, <i class="v">b</i>) divide <i class="v">c</i> e <i class="v">c</i> sta nella brocca più grande (<a href="ch4.html#theory">Teorema 4.2</a> e Bézout).</p>
+<p class="fq"><b>Domanda sul campo:</b> con brocche da 4 e 6 litri, quali quantità non potrai mai misurare? Perché?</p>
+</article>
+<article class="fcard" id="reactions">
+<span class="ftag">Chimica</span>
+<h3>Bilanciare una reazione</h3>
+<p>Il propano brucia in un barbecue a gas: <i class="v">x</i> C<sub>3</sub>H<sub>8</sub> + <i class="v">y</i> O<sub>2</sub> → <i class="v">z</i> CO<sub>2</sub> + <i class="v">w</i> H<sub>2</sub>O. Gli atomi non si creano né si distruggono, quindi ogni elemento deve bilanciarsi, e non puoi usare un pezzo di molecola.</p>
+<div class="demo"><p style="margin:0">Carbonio: 3<i class="v">x</i> = <i class="v">z</i>. Idrogeno: 8<i class="v">x</i> = 2<i class="v">w</i>. Ossigeno: 2<i class="v">y</i> = 2<i class="v">z</i> + <i class="v">w</i>. La più piccola soluzione intera: C<sub>3</sub>H<sub>8</sub> + 5 O<sub>2</sub> → 3 CO<sub>2</sub> + 4 H<sub>2</sub>O.</p></div>
+<p class="back"><b>Ritorno alla matematica:</b> un sistema di equazioni diofantee lineari (<a href="ch4.html#theory">Capitolo 4</a>); ogni altra soluzione è un multiplo della più piccola.</p>
+<p class="fq"><b>Domanda sul campo:</b> bilancia la reazione che forma la ruggine: Fe + O<sub>2</sub> → Fe<sub>2</sub>O<sub>3</sub>.</p>
+</article>
+<article class="fcard" id="football">
+<span class="ftag">Sport</span>
+<h3>Punteggi impossibili</h3>
+<p>Immagina una squadra di football americano che segna solo field goal (3 punti) e touchdown con punto addizionale (7 punti). Alcuni totali non possono uscire: 1, 2, 4, 5, 8 e 11. Ogni totale sopra 11 invece sì.</p>
+<div class="demo"><p style="margin:0">3 · 7 − 3 − 7 = 11, e (3 − 1)(7 − 1)/2 = 6 totali impossibili. Il football vero ha anche le safety e le trasformazioni da 2 punti, e allora ogni totale tranne 1 è possibile.</p></div>
+<p class="back"><b>Ritorno alla matematica:</b> il teorema dei pedaggi di Sylvester (<a href="ch4.html#tolls">Corollario 4.4</a>).</p>
+<p class="fq"><b>Domanda sul campo:</b> nel rugby a 15, una meta trasformata vale 7, una meta da sola 5 e un calcio piazzato 3. Quali totali sono impossibili?</p>
+</article>
+</div>
+</div></section>
+<!-- ============ Chapter 5 ============ -->
+<section class="band alt" id="ch5"><div class="wrap">
+<h2>Capitolo 5 · Le Vette Prime: i numeri primi</h2>
+<div class="fgrid">
+<article class="fcard" id="hash">
+<span class="ftag">Informatica</span>
+<h3>Perché le tabelle hash amano i primi</h3>
+<p>I programmi salvano i dati in una tabella di <i class="v">m</i> caselle, mettendo la chiave <i class="v">k</i> nella casella <i class="v">k</i> mod <i class="v">m</i>. Le chiavi reali arrivano spesso a passi (prezzi a decine, ID a centinaia). Con una dimensione sbagliata, si ammucchiano in poche caselle e le ricerche rallentano.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="hm">Dimensione tabella</label><input id="hm" max="60" min="2" type="number" value="10"></div><div><label for="hs">Passo delle chiavi</label><input id="hs" max="999" min="1" type="number" value="10"></div><button id="hgo">Salva 60 chiavi</button></div>
+<div aria-hidden="true" class="buckets" id="hb"></div>
+<div aria-live="polite" class="out" id="hout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> chiavi a passi di <i class="v">s</i> usano solo <i class="v">m</i> / MCD(<i class="v">s</i>, <i class="v">m</i>) caselle. Una dimensione prima <i class="v">m</i> ha MCD 1 con ogni passo che non divide (<a href="ch5.html#theory">Capitolo 5</a>).</p>
+<p class="fq"><b>Domanda sul campo:</b> prova la dimensione 10 e poi 11 con passi di 10. Che dimensione sceglieresti per prezzi in centesimi?</p>
+</article>
+<article class="fcard" id="factorhard">
+<span class="ftag">Crittografia</span>
+<h3>Facile da moltiplicare, difficile da disfare</h3>
+<p>Moltiplicare due primi richiede un attimo. Disfare il prodotto, cioè trovare i primi a partire dal loro prodotto, può richiedere un'eternità. La sicurezza di internet (Capitolo 9) si basa su questo divario.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="fp">Coppia di primi</label><select id="fp"><option value="101,103">101 e 103</option><option value="10007,10009">10007 e 10009</option><option selected value="1000003,1000033">1000003 e 1000033</option></select></div><button id="fgo">Moltiplica, poi fattorizza</button></div>
+<div aria-live="polite" class="out" id="fout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> la fattorizzazione unica (<a href="ch5.html#fta">Teorema 5.5</a>) dice che i due primi sono l'unica risposta, e il limite del crivello (<a href="ch5.html#theory">Proposizione 5.3</a>) dice fin dove deve cercare la divisione per tentativi.</p>
+<p class="fq"><b>Domanda sul campo:</b> le chiavi vere usano primi di circa 300 cifre. Se la divisione per tentativi controllasse mille miliardi di numeri al secondo, più o meno quanto ci metterebbe?</p>
+</article>
+<article class="fcard" id="cicadas">
+<span class="ftag">Biologia</span>
+<h3>Cicale dagli anni primi</h3>
+<p>Le cicale periodiche emergono ogni 13 o 17 anni, entrambi primi. Un'ipotesi: un predatore con un ciclo di 2, 3, 4 o 6 anni si allineerebbe di rado con un ciclo primo, ma spesso con uno di 12 anni. I biologi ne discutono ancora.</p>
+<div class="demo"><p style="margin:0">Una cicala da 12 anni incontra un predatore da 4 anni ogni mcm(12, 4) = 12 anni, a ogni singola emersione. Una cicala da 13 anni lo incontra ogni mcm(13, 4) = 52 anni.</p></div>
+<p class="back"><b>Ritorno alla matematica:</b> un primo <i class="v">p</i> non ha fattori in comune con i cicli più piccoli, quindi mcm(<i class="v">p</i>, <i class="v">k</i>) = <i class="v">pk</i> per 1 &lt; <i class="v">k</i> &lt; <i class="v">p</i> (<a href="ch5.html#theory">primi</a> e <a href="ch2.html#theory">mcm</a>).</p>
+<p class="fq"><b>Domanda sul campo:</b> quale durata del ciclo tra 10 e 20 anni incontrerebbe meno spesso i predatori con cicli da 2 a 6? Fai una tabella.</p>
+</article>
+</div>
+</div></section>
+<!-- ============ Chapter 6 ============ -->
+<section class="band" id="ch6"><div class="wrap">
+<h2>Capitolo 6 · Il Porto dell'Orologio: congruenze e cifre di controllo</h2>
+<div class="fgrid">
+<article class="fcard" id="isbn13">
+<span class="ftag">Editoria</span>
+<h3>Dall'ISBN-10 al codice a barre di un libro</h3>
+<p>Dal 1° gennaio 2007 i libri hanno ISBN a 13 cifre, che fanno anche da codice a barre. Un vecchio ISBN a 10 cifre diventa uno nuovo mettendo 978 davanti, togliendo la vecchia cifra di controllo e calcolandone una nuova sull'orologio da 10 con pesi 1, 3, 1, 3, …</p>
+<div class="demo">
+<div class="ctrl"><div><label for="i10">ISBN-10</label><input autocomplete="off" class="code" id="i10" spellcheck="false" style="width:11em" type="text" value="0-306-40615-2"></div><button id="i10go">Converti</button></div>
+<div aria-live="polite" class="out" id="i10out"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> il vecchio controllo lavora sull'orologio da 11 e cattura ogni scambio (<a href="ch6.html#digits">Teorema 6.8</a>); quello nuovo lavora sull'orologio da 10 e ne perde qualcuno (<a href="ch6.html#digits">Teorema 6.9</a>). Gli editori hanno barattato robustezza con la compatibilità con gli scanner dei supermercati.</p>
+<p class="fq"><b>Domanda sul campo:</b> perché non si può semplicemente tenere la vecchia cifra di controllo? Trova un ISBN-10 le cui due cifre di controllo sono diverse.</p>
+</article>
+<article class="fcard" id="luhncard">
+<span class="ftag">Finanza</span>
+<h3>Questo numero di carta è possibile?</h3>
+<p>Prima ancora che un pagamento parta, un sito controlla il numero della carta con la regola di Luhn (un brevetto del 1960). Un errore di battitura viene scoperto sul tuo schermo, non in banca. Il controllo non dice niente sul fatto che la carta esista o abbia soldi.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="lc">Numero</label><input autocomplete="off" class="code" id="lc" spellcheck="false" style="width:13em" type="text" value="4111 1111 1111 1111"></div><button id="lcgo">Verifica</button></div>
+<div aria-live="polite" class="out" id="lcout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> raddoppiare e sommare manda le dieci cifre in dieci cifre diverse, quindi ogni errore di battitura sposta la somma da 0 (<a href="ch6.html#luhn">il trucco del raddoppio di Luhn</a>).</p>
+<p class="fq"><b>Domanda sul campo:</b> 4111 1111 1111 1111 è un noto numero di prova che passa il controllo. Cambia una cifra: riesci a trovare una modifica che passi ancora? Perché no?</p>
+</article>
+<article class="fcard" id="cas">
+<span class="ftag">Chimica</span>
+<h3>Numeri di identificazione chimici</h3>
+<p>Ogni sostanza del Registro CAS ha un numero come 7732-18-5 (l'acqua). Lo usano laboratori, fornitori e schede di sicurezza, perché i nomi sono ambigui. L'ultima cifra è una cifra di controllo: pesi 1, 2, 3, … da destra, sull'orologio da 10.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="casn">Numero CAS</label><select id="casn"><option value="7732-18-5">acqua, 7732-18-5</option><option value="64-17-5">etanolo, 64-17-5</option><option value="7664-41-7">ammoniaca, 7664-41-7</option><option value="124-38-9">anidride carbonica, 124-38-9</option><option value="7732-81-5">acqua con uno scambio, 7732-81-5</option></select></div><button id="casgo">Verifica</button></div>
+<div aria-live="polite" class="out" id="casout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> un errore di ampiezza <i class="v">e</i> con peso <i class="v">w</i> passa inosservato esattamente quando 10 | <i class="v">we</i>, quindi solo i pesi che sono unità modulo 10 sono del tutto sicuri (<a href="ch6.html#inverse">Teorema 6.5</a>).</p>
+<p class="fq"><b>Domanda sul campo:</b> lo scambio 18 → 81 qui sopra viene scoperto. Quali scambi di cifre vicine può perdersi un controllo CAS?</p>
+</article>
+<article class="fcard" id="y2038">
+<span class="ftag">Informatica</span>
+<h3>L'orologio del computer che si esaurisce nel 2038</h3>
+<p>Molti sistemi memorizzano il tempo come un conteggio con segno a 32 bit dei secondi trascorsi dal 1° gennaio 1970. Quel conteggio vive su un orologio di 2<sup>32</sup> tacche, da −2<sup>31</sup> a 2<sup>31</sup> − 1. Un secondo dopo l'ultima tacca, ricomincia dalla più negativa, che si legge come dicembre 1901.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="ys">Secondi dopo l'ultima tacca</label><input id="ys" max="100000000" min="-100000000" type="number" value="1"></div><button id="ysgo">Leggi l'orologio</button></div>
+<div aria-live="polite" class="out" id="ysout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> l'aritmetica a 32 bit è aritmetica mod 2<sup>32</sup>; aggiungere 1 alla tacca più grande porta sulla più piccola (<a href="ch6.html#theory">Teorema 6.1</a>). I sistemi stanno passando a conteggi a 64 bit.</p>
+<p class="fq"><b>Domanda sul campo:</b> un conteggio di secondi a 64 bit ricomincia dopo 2<sup>63</sup> secondi. Più o meno quanti anni sono?</p>
+</article>
+</div>
+</div></section>
+<!-- ============ Chapter 7 ============ -->
+<section class="band alt" id="ch7"><div class="wrap">
+<h2>Capitolo 7 · Le Isole del Calendario: il Teorema cinese del resto</h2>
+<div class="fgrid">
+<article class="fcard" id="rns">
+<span class="ftag">Informatica</span>
+<h3>Dividi il lavoro</h3>
+<p>Alcuni processori e librerie crittografiche fanno i conti su diversi orologi piccoli contemporaneamente invece che su un unico numero enorme, perché gli orologi piccoli possono lavorare in parallelo e non si passano mai riporti. Qui gli orologi sono 999, 1000 e 1001, che non hanno fattori in comune. Il loro prodotto è quasi un miliardo.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="rnsa">a</label><input id="rnsa" max="31600" min="0" style="width:7em" type="number" value="12345"></div><div><label for="rnsb">b</label><input id="rnsb" max="31600" min="0" style="width:7em" type="number" value="6789"></div><button id="rnsgo">Moltiplica su tre orologi</button></div>
+<div aria-live="polite" class="out" id="rnsout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> ogni orologio piccolo moltiplica per conto suo (Teorema 6.2), e il Teorema cinese del resto incolla le tre risposte in un solo numero sotto 999 · 1000 · 1001 (<a href="ch7.html#general">Corollario 7.4</a>).</p>
+<p class="fq"><b>Domanda sul campo:</b> perché a e b devono restare sotto circa 31.600? Cosa va storto se il prodotto è più grande di 999 · 1000 · 1001?</p>
+</article>
+<article class="fcard" id="share">
+<span class="ftag">Sicurezza</span>
+<h3>Condividere un segreto, due su tre</h3>
+<p>Il codice di un caveau è diviso tra tre custodi in modo che due qualsiasi possano aprirlo, ma nessuno da solo. Ogni custode riceve il codice su un orologio primo diverso: 11, 13 o 17. Questa idea, basata sui resti, è nota come schema di Mignotte (1983).</p>
+<div class="demo">
+<div class="ctrl"><div><label for="shs">Segreto (da 18 a 142)</label><input id="shs" max="142" min="18" style="width:6em" type="number" value="100"></div><div><label for="shp">Custodi che si incontrano</label><select id="shp"><option value="0,1">1 e 2</option><option value="0,2">1 e 3</option><option value="1,2">2 e 3</option><option value="0">solo il custode 1</option><option value="2">solo il custode 3</option></select></div><button id="shgo">Apri il caveau</button></div>
+<div aria-live="polite" class="out" id="shout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> due quote fissano il segreto mod 11 · 13 = 143 o più, e il segreto è più piccolo (<a href="ch7.html#theory">Teorema 7.2</a>). Una quota da sola lo fissa al massimo mod 17, e restano parecchi candidati.</p>
+<p class="fq"><b>Domanda sul campo:</b> perché il segreto deve essere più grande di 17 e più piccolo di 143? Progetta uno schema in cui tre custodi qualsiasi su quattro possano aprire il caveau.</p>
+</article>
+<article class="fcard" id="ganzhi">
+<span class="ftag">Calendari</span>
+<h3>Il ciclo di 60 anni</h3>
+<p>Il calendario cinese tradizionale dà un nome agli anni con uno dei 10 tronchi celesti e uno dei 12 rami terrestri (gli animali dello zodiaco), che avanzano entrambi ogni anno. La coppia si ripete dopo 60 anni, non 120. L'anno iniziato a febbraio 2026 è <i>bǐngwǔ</i>, l'anno del Cavallo di Fuoco.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="gzy">Anno</label><input id="gzy" max="3000" min="-2000" style="width:6em" type="number" value="2026"></div><button id="gzgo">Dai un nome all'anno</button></div>
+<div aria-live="polite" class="out" id="gzout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> MCD(10, 12) = 2, quindi capitano solo le coppie tronco–ramo le cui posizioni coincidono mod 2, e il ciclo è mcm(10, 12) = 60 (<a href="ch7.html#general">Teorema 7.3</a>), proprio come la Ruota calendariale maya è mcm(260, 365).</p>
+<p class="fq"><b>Domanda sul campo:</b> può mai esserci un anno del Cavallo di Legno? Quali animali possono andare con i tronchi del Fuoco?</p>
+</article>
+</div>
+</div></section>
+<!-- ============ Chapter 8 ============ -->
+<section class="band" id="ch8"><div class="wrap">
+<h2>Capitolo 8 · Il Faro di Fermat: ordini e potenze</h2>
+<div class="fgrid">
+<article class="fcard" id="lehmer">
+<span class="ftag">Informatica</span>
+<h3>Numeri casuali da una lanterna</h3>
+<p>Un computer non sa tirare i dadi. Un modo classico per ottenere numeri che sembrano casuali è una lanterna: moltiplicare per 16807 sull'orologio del primo 2<sup>31</sup> − 1 = 2.147.483.647, ancora e ancora. Park e Miller la raccomandarono nel 1988 come "standard minimo". La mappa sulla copertina di questo libro usa proprio questa lanterna per spargere le sue onde.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="lgs">Seme</label><input id="lgs" max="2147483646" min="1" style="width:9em" type="number" value="7"></div><button id="lggo">Lampeggia 8 volte</button></div>
+<div aria-live="polite" class="out" id="lgout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> 16807 = 7<sup>5</sup> è una radice primitiva mod 2<sup>31</sup> − 1, quindi la lanterna visita ogni tacca diversa da zero prima di ripetersi: un periodo di 2<sup>31</sup> − 2 (<a href="ch8.html#theory">ordini, Teorema 8.2</a>). Numeri così vanno bene per giochi e mappe, ma sono troppo prevedibili per i segreti.</p>
+<p class="fq"><b>Domanda sul campo:</b> se conosci un'uscita, puoi prevedere la successiva? Perché conta per le password?</p>
+</article>
+<article class="fcard" id="shuffle">
+<span class="ftag">Magia</span>
+<h3>Otto mescolate perfette</h3>
+<p>Una mescolata perfetta "out" taglia un mazzo esattamente a metà e intercala le carte una a una, lasciando la prima carta in cima. I prestigiatori che la sanno fare sanno che 8 mescolate "out" riportano un mazzo da 52 carte all'ordine iniziale.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="shn">Carte (numero pari)</label><input id="shn" max="1000" min="4" step="2" style="width:6em" type="number" value="52"></div><button id="shfgo">Mescola finché torna a casa</button></div>
+<div aria-live="polite" class="out" id="shfout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> con posizioni da 0 a <i class="v">n</i> − 1, una mescolata "out" manda la posizione <i class="v">i</i> in 2<i class="v">i</i> mod (<i class="v">n</i> − 1) e lascia l'ultima carta al suo posto, quindi il numero di mescolate è ord<sub><i class="v">n</i>−1</sub>(2) (<a href="ch8.html#theory">Teorema 8.2</a>).</p>
+<p class="fq"><b>Domanda sul campo:</b> quali dimensioni del mazzo fino a 100 richiedono più mescolate? Cosa hanno in comune quegli <i class="v">n</i> − 1?</p>
+</article>
+<article class="fcard" id="keyprime">
+<span class="ftag">Sicurezza</span>
+<h3>A caccia di un primo per una chiave</h3>
+<p>Ogni sito sicuro ha bisogno di primi nuovi con centinaia di cifre (Capitolo 9). Nessuno ne ha una lista. Un computer sceglie a caso numeri dispari della dimensione giusta e li verifica uno per uno con il controllo della radice quadrata, finché uno supera molti turni.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="kpd">Cifre</label><input id="kpd" max="200" min="5" style="width:5em" type="number" value="100"></div><button id="kpgo">Caccia</button></div>
+<div aria-live="polite" class="out" id="kpout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> le potenze veloci rendono rapido ogni test (<a href="ch8.html#fast">Proposizione 8.8</a>), e un numero composto fallisce il controllo della radice quadrata per la maggior parte delle basi (<a href="ch8.html#liars">Proposizione 8.10</a>). I primi sono abbastanza comuni: vicino a 10<sup><i class="v">d</i></sup> circa un numero su 2,3 · <i class="v">d</i> è primo.</p>
+<p class="fq"><b>Domanda sul campo:</b> quanti candidati dispari ha richiesto la caccia per 100 cifre? Confronta con 2,3 · 100 / 2 ≈ 115.</p>
+</article>
+</div>
+<p class="small" style="margin-top:16px">Arrivano altre schede con ogni capitolo: siti sicuri (Capitolo 9) e triangoli rettangoli (Capitolo 10).</p>
+</div></section>
+<section class="band"><div class="wrap pager"><a href="index.html">← Indice</a><a href="lab.html">Il Laboratorio delle Dimostrazioni</a><a href="rooms.html">Lo Studio →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · La Stazione sul Campo · bozza · UCI Math CEO</div></footer>
+<script src="book.js?v=d7b4d98c94"></script>
+<script>
+{
+const {$,gcd}=MW;
+const fmt=n=>n.toLocaleString('en-US');
+const egcd=(a,b)=>{if(b===0)return[a,1,0];const[g,x,y]=egcd(b,a%b);return[g,y,x-Math.floor(a/b)*y]};
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:NaN};
+
+/* parity bit */
+const P={bits:[1,0,0,0,0,0,1],flip:-1};
+function drawP(){const par=P.bits.reduce((a,b)=>a+b,0)%2;const all=P.bits.concat([par]);
+  $('#pbits').innerHTML=all.map((b,i)=>i<7?`<button data-i="${i}" class="${P.flip===i?'flip':''}" aria-label="Bit ${i+1}: ${b}. Press to change">${b}</button>`:`<button class="pb ${P.flip===7?'flip':''}" disabled aria-label="Parity bit: ${b}">${b}</button>`).join('')+'<span class="lbl">← parità</span>';
+  return all}
+$('#pbits').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;P.bits[+b.dataset.i]^=1;P.flip=-1;drawP();$('#pout').textContent=''});
+function send(noise){P.flip=-1;const all=drawP().slice();if(noise){P.flip=Math.floor(Math.random()*8);all[P.flip]^=1}
+  const ones=all.reduce((a,b)=>a+b,0);
+  if(noise){$('#pbits').querySelectorAll('button')[P.flip].classList.add('flip')}
+  $('#pout').textContent=`Ricevuto: ${all.join('')}\nNumero di 1: ${ones}, ${ones%2?'dispari':'pari'}.\n`+(ones%2?`Errore rilevato! (il bit ${P.flip+1} si è invertito durante il viaggio, in rosso)`:'Sembra tutto a posto: numero pari di 1.')}
+$('#psend').addEventListener('click',()=>send(true));$('#pclean').addEventListener('click',()=>send(false));drawP();
+
+/* seconds */
+function secs(){let s=Math.floor(num('#secs'));if(!(s>=0)){$('#secout').textContent='Inserisci un numero intero di secondi.';return}
+  const s0=s;const sec=s%60;s=Math.floor(s/60);const min=s%60;s=Math.floor(s/60);const hr=s%24;const d=Math.floor(s/24);
+  $('#secout').textContent=`${fmt(s0)} = ${fmt(Math.floor(s0/60))}·60 + ${sec}\n${fmt(Math.floor(s0/60))} = ${fmt(Math.floor(s0/3600))}·60 + ${min}\n${fmt(Math.floor(s0/3600))} = ${fmt(d)}·24 + ${hr}\nQuindi: ${fmt(d)} giorni, ${hr} ore, ${min} minuti, ${sec} secondi.`}
+$('#secgo').addEventListener('click',secs);secs();
+
+/* leap */
+function leap(){const y=Math.floor(num('#ly'));if(!(y>0)){$('#lyout').textContent='Inserisci un anno.';return}
+  const r4=y%4,r100=y%100,r400=y%400;const L=r4===0&&(r100!==0||r400===0);
+  $('#lyout').textContent=`${y} mod 4 = ${r4}, mod 100 = ${r100}, mod 400 = ${r400}\n${y} ${L?'È':'NON è'} un anno bisestile`+(r4===0&&!L?' (divisibile per 100 ma non per 400).':r400===0?' (divisibile per 400).':'.')}
+$('#lygo').addEventListener('click',leap);leap();
+
+/* gears */
+function gears(){const a=Math.floor(num('#ga')),b=Math.floor(num('#gb'));if(!(a>1&&b>1)){$('#gout').textContent='Inserisci numeri di denti pari a 2 o più.';return}
+  const g=gcd(a,b),l=a*b/g;
+  $('#gout').textContent=`gcd(${a}, ${b}) = ${g}, mcm = ${l}\nDi nuovo all'inizio dopo ${l} scatti.\nOgni dente di A incontra ${b/g} dei ${b} denti di B.\n`+(g===1?'✓ Ogni dente incontra ogni dente: l\'usura si distribuisce in modo uniforme.':`✗ Ogni dente incontra solo 1 su ${g} dei denti dell'altro ingranaggio. Prova con ${b+1} denti per B.`)}
+$('#ggo').addEventListener('click',gears);gears();
+
+/* lights */
+function lights(){const a=Math.floor(num('#la')),b=Math.floor(num('#lb'));if(!(a>0&&b>0)){$('#lout').textContent='Inserisci due periodi positivi.';return}
+  const g=gcd(a,b),l=a*b/g;const list=[];for(let t=l;t<=l*4;t+=l)list.push(t);
+  $('#lout').textContent=`MCD = ${g}, quindi mcm = ${a}·${b} / ${g} = ${l}\nInsieme a ${list.join(', ')}, … secondi`}
+$('#lgo').addEventListener('click',lights);lights();
+
+/* screens */
+function screens(){const w=Math.floor(num('#sw')),h=Math.floor(num('#sh'));if(!(w>0&&h>0)){$('#sout').textContent='Inserisci larghezza e altezza.';return}
+  let a=w,b=h;const steps=[];while(b){steps.push(`${a} = ${Math.floor(a/b)}·${b} + ${a%b}`);[a,b]=[b,a%b]}
+  $('#sout').textContent=steps.slice(0,6).join('\n')+(steps.length>6?'\n…':'')+`\nMCD = ${a}, quindi ${w} × ${h} è ${w/a}:${h/a}`}
+$('#sgo').addEventListener('click',screens);screens();
+
+/* continued fraction */
+function cfr(){let x=num('#cf');if(!(x>0&&x<1)){$('#cfout').textContent='Inserisci un decimale tra 0 e 1.';return}
+  const s=String($('#cf').value);const dec=(s.split('.')[1]||'').length||4;const D=Math.pow(10,Math.min(dec,8));let a=Math.round(x*D),b=D;
+  const g0=gcd(a,b);const qs=[];let A=b,B=a;while(B&&qs.length<10){qs.push(Math.floor(A/B));[A,B]=[B,A%B]}
+  let h1=1,h2=0,k1=0,k2=1;const conv=[];for(const q of qs){const h=q*h1+h2,k=q*k1+k2;h2=h1;h1=h;k2=k1;k1=k;conv.push([h,k])}
+  /* x = a/b < 1: x = 1/(q0 + ...), convergents are k/h */
+  $('#cfout').textContent=`Euclide su ${b} e ${a}: quozienti ${qs.join(', ')}\nLe migliori frazioni semplici:\n`+conv.slice(0,6).map(([h,k])=>`${k}/${h} = ${(k/h).toFixed(5)}  (${k} dì in più${k>1?'':''} ogni ${h} anni)`).join('\n')}
+$('#cfgo').addEventListener('click',cfr);cfr();
+
+/* jugs */
+function jugs(){const a=Math.floor(num('#ja')),b=Math.floor(num('#jb')),c=Math.floor(num('#jc'));if(!(a>0&&b>0&&c>0)){$('#jout').textContent='Inserisci capacità e obiettivo positivi.';return}
+  const g=gcd(a,b);
+  if(c%g){$('#jout').textContent=`gcd(${a}, ${b}) = ${g} non divide ${c}: impossibile.`;return}
+  if(c>Math.max(a,b)){$('#jout').textContent=`${c} non sta in nessuna delle due brocche (ma ${c} litri in totale, divisi tra le due brocche, potrebbero essere possibili).`;return}
+  /* simulate: fill A, pour into B, empty B when full */
+  const big=Math.max(a,b),small=Math.min(a,b),Sn=a===small?'A':'B',Bn=a===small?'B':'A';
+  let s=0,t=0;const log=[];const seen=new Set();
+  for(let i=0;i<60;i++){if(s===c||t===c)break;const key=s+','+t;if(seen.has(key))break;seen.add(key);
+    if(s===0){s=small;log.push(`riempi ${Sn} (${small})`)}
+    else if(t===big){t=0;log.push(`svuota ${Bn}`)}
+    else{const m=Math.min(s,big-t);s-=m;t+=m;log.push(`versa ${Sn} → ${Bn}: ${Sn} ha ${s}, ${Bn} ha ${t}`)}}
+  const ok=s===c||t===c;
+  $('#jout').textContent=`gcd(${a}, ${b}) = ${g} divide ${c}: possibile.\n`+(ok?log.join('\n')+`\n✓ ${c} litri misurati in ${log.length} passi.`:'(Prova a versare nell\'altro verso.)')}
+$('#jgo').addEventListener('click',jugs);jugs();
+
+/* hash */
+function hash(){const m=Math.floor(num('#hm')),s=Math.floor(num('#hs'));if(!(m>=2&&m<=60&&s>=1)){$('#hout').textContent='Dimensione della tabella da 2 a 60, passo almeno 1.';return}
+  const cnt=new Array(m).fill(0);for(let k=0;k<60;k++)cnt[(k*s)%m]++;const used=cnt.filter(x=>x).length;
+  $('#hb').innerHTML=cnt.map(x=>`<span class="${x?'used':''}">${x||''}</span>`).join('');
+  $('#hout').textContent=`Chiavi 0, ${s}, ${2*s}, … finiscono in ${used} su ${m} caselle (m / MCD(${s}, ${m}) = ${m}/${gcd(s,m)} = ${m/gcd(s,m)}).\nLa casella più piena contiene ${Math.max(...cnt)} chiavi.`+(used===m?' ✓ Distribuite su tutte le caselle.':' ✗ Ingorgo.')}
+$('#hgo').addEventListener('click',hash);hash();
+
+/* factor */
+function fact(){const [p,q]=$('#fp').value.split(',').map(Number);const n=p*q;
+  let d=2,tries=0;const t0=performance.now();while(n%d){d++;tries++}const ms=performance.now()-t0;
+  $('#fout').textContent=`Moltiplica: ${fmt(p)} × ${fmt(q)} = ${fmt(n)}  (un passo)\nFattorizza per tentativi: provati ${fmt(tries+1)} divisori prima di trovare ${fmt(d)} (${ms<1?'meno di 1':Math.round(ms)} ms qui).\nOgni cifra in più nei primi moltiplica il lavoro per circa 10.`}
+$('#fgo').addEventListener('click',fact);
+$('#fout').textContent='Scegli una coppia e premi il pulsante.';
+/* ISBN-10 to ISBN-13 */
+function i10(){const raw=$('#i10').value.replace(/[\s-]/g,'');if(!/^[0-9]{9}[0-9Xx]$/.test(raw)){$('#i10out').textContent='Scrivi 9 cifre e un\'ultima cifra o X.';return}
+  const d=raw.split('').map(c=>/[xX]/.test(c)?10:+c);const s10=d.reduce((t,x,i)=>t+(10-i)*x,0);
+  const b=[9,7,8].concat(d.slice(0,9));const s=b.reduce((t,x,i)=>t+(i%2?3:1)*x,0);const c=(10-s%10)%10;
+  $('#i10out').textContent=`Controllo ISBN-10: somma pesata ${s10} ≡ ${s10%11} (mod 11): ${s10%11===0?'valido ✓':'NON VALIDO ✗'}\nISBN-13: ${b.join('')}${c}\n(pesi 1, 3, 1, 3, …: somma ${s} richiede ${c} per arrivare a 0 mod 10)`}
+$('#i10go').addEventListener('click',i10);i10();
+
+/* Luhn */
+function luhnF(){const raw=$('#lc').value.replace(/[\s-]/g,'');if(!/^[0-9]{2,30}$/.test(raw)){$('#lcout').textContent='Scrivi da 2 a 30 cifre.';return}
+  let s=0;raw.split('').reverse().forEach((c,i)=>{let x=+c;if(i%2){x*=2;if(x>9)x-=9}s+=x});
+  $('#lcout').textContent=`Somma di Luhn: ${s} ≡ ${s%10} (mod 10)\n${s%10===0?'Supera il controllo ✓ (potrebbe essere un numero di carta)':'Non lo supera ✗ (c\'è un errore di battitura da qualche parte)'}`}
+$('#lcgo').addEventListener('click',luhnF);luhnF();
+
+/* CAS */
+function casF(){const v=$('#casn').value,ds=v.replace(/-/g,'').split('').map(Number),chk=ds.pop();
+  const terms=ds.slice().reverse().map((d,i)=>`${d}·${i+1}`);const s=ds.slice().reverse().reduce((t,d,i)=>t+d*(i+1),0);
+  $('#casout').textContent=`${terms.join(' + ')} = ${s}\n${s} ≡ ${s%10} (mod 10); la cifra di controllo è ${chk}: ${s%10===chk?'valido ✓':'NON VALIDO ✗, un errore di copiatura'}`}
+$('#casgo').addEventListener('click',casF);casF();
+
+/* 2038 */
+function y38(){const k=Math.floor(num('#ys'));if(!Number.isFinite(k)){$('#ysout').textContent='Inserisci un numero intero.';return}
+  const M=2**32,top=2**31-1,raw=top+k,wr=((raw+2**31)%M+M)%M-2**31;
+  const iso=t=>new Date(t*1000).toISOString().replace('T',' ').replace('.000Z',' UTC');
+  $('#ysout').textContent=`Conteggio vero: ${fmt(raw)} s → ${iso(raw)}\nSull'orologio da 2^32 finisce su ${fmt(wr)}\nche il computer legge come ${iso(wr)}`+(raw!==wr?'\n✗ Ha fatto il giro.':'\n✓ Ci sta ancora.')}
+$('#ysgo').addEventListener('click',y38);y38();
+/* Ch7: residue arithmetic */
+function rnsF(){const a=Math.floor(num('#rnsa')),b=Math.floor(num('#rnsb'));if(!(a>=0&&b>=0&&a<=31600&&b<=31600)){$('#rnsout').textContent='Usa numeri interi da 0 a 31.600.';return}
+  const M=[999,1000,1001],N=999*1000*1001,r=M.map(m=>(a%m)*(b%m)%m);
+  const inv=(x,m)=>{let [o,t]=[x%m,m],[u,v]=[1,0];while(t){const q=Math.floor(o/t);[o,t]=[t,o-q*t];[u,v]=[v,u-q*v]}return ((u%m)+m)%m};
+  let x=0n;M.forEach((m,i)=>{const Mi=N/m;x+=BigInt(r[i])*BigInt(Mi)*BigInt(inv(Mi%m,m))});x%=BigInt(N);
+  $('#rnsout').textContent=M.map((m,i)=>`mod ${m}: ${a%m} × ${b%m} ≡ ${r[i]}`).join('\n')+`\nIncollato dal TCR: ${fmt(Number(x))}\nProdotto diretto:  ${fmt(a*b)} ${Number(x)===a*b?'✓':'✗'}`}
+$('#rnsgo').addEventListener('click',rnsF);rnsF();
+
+/* Ch7: secret sharing */
+function shF(){const S=Math.floor(num('#shs'));if(!(S>=18&&S<=142)){$('#shout').textContent='Scegli un segreto da 18 a 142.';return}
+  const P=[11,13,17],who=$('#shp').value.split(',').map(Number);
+  let t=`Quote: il custode 1 riceve ${S%11} (mod 11), il custode 2 riceve ${S%13} (mod 13), il custode 3 riceve ${S%17} (mod 17).\n`;
+  const L=[];for(let x=18;x<=142;x++)if(who.every(i=>x%P[i]===S%P[i]))L.push(x);
+  t+=`${who.length>1?'Custodi':'Custode'} ${who.map(i=>i+1).join(' e ')} ${who.length>1?'conoscono':'conosce'} x mod ${who.map(i=>P[i]).join(' · ')}.\n`;
+  t+=L.length===1?`Un solo codice possibile da 18 a 142: ${L[0]} ✓ Il caveau si apre.`:`${L.length} codici possibili da 18 a 142: ${L.join(', ')}. Il caveau resta chiuso.`;
+  $('#shout').textContent=t}
+$('#shgo').addEventListener('click',shF);shF();
+
+/* Ch7: sexagenary cycle */
+function gzF(){const y=Math.floor(num('#gzy'));if(!Number.isFinite(y)){$('#gzout').textContent='Scrivi un anno.';return}
+  const ST=['jiǎ','yǐ','bǐng','dīng','wù','jǐ','gēng','xīn','rén','guǐ'],EL=['Legno','Legno','Fuoco','Fuoco','Terra','Terra','Metallo','Metallo','Acqua','Water'];
+  const BR=['zǐ (Topo)','chǒu (Bue)','yín (Tiger)','mǎo (Coniglio)','chén (Dragon)','sì (Serpente)','wǔ (Cavallo)','wèi (Capra)','shēn (Scimmia)','yǒu (Rooster)','xū (Cane)','hài (Pig)'];
+  const md=(a,m)=>((a%m)+m)%m,s=md(y-4,10),b=md(y-4,12),c=md(y-4,60);
+  $('#gzout').textContent=`${y}: tronco ${s+1} su 10, ${ST[s]} (${EL[s]}); ramo ${b+1} su 12, ${BR[b]}\nAnno ${c+1} del ciclo di 60 anni (contando il 1984 come anno 1).\n${y} − 4 = ${y-4} ≡ ${s} (mod 10) e ≡ ${b} (mod 12); sono entrambi ${s%2?'dispari':'pari'}, come devono essere.\nLa stessa coppia ritorna nel ${y+60}.`}
+$('#gzgo').addEventListener('click',gzF);gzF();
+
+/* Ch8: Lehmer lamp */
+function lgF(){let x=Math.floor(num('#lgs'));const M=2147483647;if(!(x>=1&&x<M)){$('#lgout').textContent='Seme da 1 a 2.147.483.646.';return}
+  const out=[];for(let i=0;i<8;i++){x=x*16807%M;out.push(x)}
+  $('#lgout').textContent=out.map((v,i)=>`lampo ${i+1}: ${fmt(v)}   → ${(v/M).toFixed(6)}`).join('\n')}
+$('#lggo').addEventListener('click',lgF);lgF();
+
+/* Ch8: perfect shuffles */
+function shfF(){let n=Math.floor(num('#shn'));if(!(n>=4&&n<=1000)||n%2){$('#shfout').textContent='Usa un numero pari di carte da 4 a 1000.';return}
+  let deck=[...Array(n).keys()],k=0;const start=deck.join();
+  do{const top=deck.slice(0,n/2),bot=deck.slice(n/2);deck=[];for(let i=0;i<n/2;i++)deck.push(top[i],bot[i]);k++}while(deck.join()!==start&&k<2000);
+  let o=1,p=2%(n-1);while(p!==1%(n-1)){p=p*2%(n-1);o++}
+  $('#shfout').textContent=`Mescolo ${n} carte: di nuovo in ordine dopo ${k} out-shuffle${k===1?'':''}.\nord_${n-1}(2) = ${o} ${o===k?'✓':''}`}
+$('#shfgo').addEventListener('click',shfF);shfF();
+
+/* Ch8: prime hunt */
+function kpF(){const d=Math.floor(num('#kpd'));if(!(d>=5&&d<=200)){$('#kpout').textContent='Scegli da 5 a 200 cifre.';return}
+  $('#kpout').textContent='Caccia in corso…';setTimeout(()=>{
+  const rnd=()=>{let s=String(1+Math.floor(Math.random()*9));for(let i=1;i<d;i++)s+=Math.floor(Math.random()*10);return BigInt(s)};
+  const pm=(b,e,m)=>{let r=1n;b%=m;while(e>0n){if(e&1n)r=r*b%m;b=b*b%m;e>>=1n}return r};
+  const SP=[3n,5n,7n,11n,13n,17n,19n,23n,29n,31n,37n,41n,43n,47n];
+  const mr=(n,a)=>{let d0=n-1n,s=0;while(!(d0&1n)){d0>>=1n;s++}let x=pm(a,d0,n);if(x===1n||x===n-1n)return true;for(let i=1;i<s;i++){x=x*x%n;if(x===n-1n)return true}return false};
+  let n=rnd();if(!(n&1n))n+=1n;let tries=0,smallOut=0;const t0=performance.now();
+  for(;;n+=2n){tries++;if(SP.some(p=>n%p===0n&&n!==p)){smallOut++;continue}
+    if([2n,3n,5n,7n,11n,13n,17n,19n,23n,29n].every(a=>mr(n,a)))break}
+  $('#kpout').textContent=`Trovato (probabilmente primo, ha superato 10 basi):\n${n}\nCandidati dispari provati: ${tries} (${smallOut} rimossi subito dai piccoli primi)\nTempo: ${Math.round(performance.now()-t0)} ms`},30)}
+$('#kpgo').addEventListener('click',kpF);
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,532 @@
+/* Modular Worlds · Proof Lab notebook recipes.
+   One recipe per theorem of Chapters 0–8 that the flask bench does not already produce.
+   Each step: [statement, reason, [[wrong statement, Kevin's feedback], ...]].
+   kevin: [question, right answer, [[wrong answer, feedback], ...]]: one inspection question after the last step.
+   dist: the Distillate (the proof in plain words). Wrong reasons are drawn from the other steps of the same proof. */
+window.MW_NB=[
+/* ---------- Chapter 0 ---------- */
+{id:"n0h",chn:0,ref:"Teorema 0.1′",title:"La regola delle strette di mano",method:"Dimostrazione diretta, con un doppio conteggio",
+ stmt:"In una molecola completa, il numero totale di mani è pari, quindi gli atomi con un numero dispari di mani sono in numero pari.",
+ given:"Una molecola completa: ogni mano di ogni atomo tiene esattamente un legame",
+ steps:[
+  ["Ogni legame unisce esattamente due mani.","Definizione di molecola completa: un legame è una mano di un atomo che tiene una mano di un altro",[["Ogni atomo ha un numero pari di mani.","Non è vero: H ha 1 mano e N ne ha 3. La dimostrazione deve funzionare anche con gli atomi dal numero dispari di mani."],["Ogni legame unisce due atomi dello stesso tipo.","I legami dell’acqua uniscono O a H. I legami possono unire atomi diversi."]]],
+  ["Mani totali = 2 × (numero di legami).","Conta ogni mano una volta: ogni mano sta in esattamente un legame, e ogni legame ha due mani",[["Mani totali = numero di legami.","Ogni legame usa due mani, quindi così ne conti solo la metà."],["Mani totali = 2 × (numero di atomi).","Gli atomi hanno 1, 2, 3 o 4 mani, non sempre 2."]]],
+  ["Quindi il numero totale di mani è pari.","Definizione di pari: 2 per un intero",[["Quindi il numero di atomi è pari.","L’acqua ha 3 atomi. Il conteggio riguarda le mani, non gli atomi."],["Quindi ogni atomo ha un numero pari di mani.","Un totale pari può venire da parti dispari: 1 + 2 + 1 = 4."]]],
+  ["Totale = (mani degli atomi con mani pari) + (mani degli atomi con mani dispari). La prima parte è pari, quindi anche la seconda è pari.","Pari + pari = pari e pari + dispari = dispari (Teorema 0.1): se la seconda parte fosse dispari, il totale sarebbe dispari",[["La seconda parte è dispari.","Allora il totale sarebbe pari + dispari = dispari, ma la riga prima dice che è pari."],["Entrambe le parti sono dispari.","La prima parte è una somma di numeri pari, quindi è pari (Teorema 0.1)."]]],
+  ["Una somma di numeri dispari è pari solo quando sono in numero pari. Quindi gli atomi con mani dispari sono in numero pari.","Accoppia i termini dispari: ogni coppia è dispari + dispari = pari, e un termine dispari avanzato renderebbe dispari la somma (Teorema 0.1)",[["Quindi ci sono esattamente due atomi con mani dispari.","L’ammoniaca ne ha quattro: N e tre H. Un numero pari, non esattamente due."],["Quindi non ci sono atomi con mani dispari.","L’acqua ha due atomi H con una mano ciascuno."]]]],
+ kevin:["Un azoto e un idrogeno hanno 3 + 1 = 4 mani, un totale pari. Il teorema dice che questa molecola si può completare?","No. Un totale pari è necessario ma non basta: il teorema esclude solo i totali dispari.",[["Sì: il totale è pari, quindi si può completare.","Questo è l’inverso. Il teorema dice completa ⇒ pari, non pari ⇒ completa. N–H lascia a N due mani libere e niente da tenere."]]],
+ dist:"Ogni legame usa esattamente due mani, quindi le mani vanno sempre a coppie. Gli atomi con un numero pari di mani aggiungono una quantità pari, quindi anche gli atomi con mani dispari devono dare insieme una quantità pari, e questo succede solo quando sono in numero pari."},
+
+{id:"n0s",chn:0,ref:"Teorema 0.2",title:"Quadrati pari",method:"Dimostrazione per assurdo",
+ stmt:"Se n² è pari, allora n è pari.",given:"n è un intero e n² è pari",
+ steps:[
+  ["Supponiamo che n² sia pari e n sia dispari.","Dimostrazione per assurdo: supponi che la conclusione sia falsa",[["Supponiamo che n² sia pari e n sia pari.","Questa è la conclusione stessa. Supporla non dimostra niente."],["Supponiamo che n² sia dispari e n sia dispari.","Il dato è che n² è pari. Tieni il dato e nega solo la conclusione."]]],
+  ["Allora n² = n × n è dispari.","Dispari × dispari = dispari (Teorema 0.1)",[["Allora n² = n × n è pari.","Dispari × dispari è dispari: (2k + 1)(2k + 1) = 2(2k² + 2k) + 1."],["Allora n² = 2n è pari.","n² vuol dire n × n, non 2 × n."]]],
+  ["Quindi n² è sia pari sia dispari, il che è impossibile.","Ogni intero lascia esattamente un resto, 0 o 1, quando lo dividi per 2 (algoritmo della divisione)",[["Quindi n è sia pari sia dispari.","Lo scontro riguarda n², che è dato pari ed è appena risultato dispari."],["Quindi n² non è un intero.","n² è un intero. Lo scontro è che sarebbe sia pari sia dispari."]]],
+  ["Quindi n è pari.","L’ipotesi che n sia dispari ha portato a una contraddizione",[["Quindi n² è dispari.","n² è pari: era un dato. È l’ipotesi «n è dispari» che deve cadere."],["Quindi n = 2.","La dimostrazione mostra che n è pari, non quale numero pari sia."]]]],
+ kevin:["Su quale risultato precedente si è appoggiata la dimostrazione?","Dispari × dispari = dispari, dal Capitolo 0 (la ricetta Dispari × dispari in questo laboratorio).",[["Pari × qualsiasi = pari.","Quella regola parla di un fattore pari. Qui entrambi i fattori sono l’n dispari."],["Nessuno: la dimostrazione usa solo definizioni.","La seconda riga ha bisogno di dispari × dispari = dispari."]]],
+ dist:"Se n fosse dispari, anche n per n sarebbe dispari. Ma n² è pari, e nessun numero è entrambe le cose. Quindi n dev’essere pari."},
+
+{id:"n0d",chn:0,ref:"Teorema 0.3",title:"La diagonale",method:"Dimostrazione per assurdo",
+ stmt:"Non esistono numeri interi p, q con (p/q)² = 2: √2 non è una frazione.",given:"L’affermazione da confutare: √2 = p/q",
+ steps:[
+  ["Supponiamo √2 = p/q con p, q numeri interi, ridotta ai minimi termini (p e q non entrambi pari).","Dimostrazione per assurdo; ogni frazione si può ridurre ai minimi termini",[["Supponiamo √2 = p/q con p, q numeri interi.","Senza «minimi termini», trovare p e q entrambi pari non è una contraddizione: 4/2 li ha entrambi pari (vedi il fascicolo di Kevin)."],["Supponiamo che √2 sia un numero intero.","Così escludi solo i numeri interi. L’affermazione riguarda ogni frazione p/q."]]],
+  ["Allora p² = 2q².","Eleva al quadrato entrambi i membri di √2 = p/q e moltiplica per q²",[["Allora p = 2q.","Elevando al quadrato ottieni p²/q² = 2, quindi p² = 2q², non p = 2q."],["Allora p² = q² + 2.","p²/q² = 2 vuol dire p² = 2q²: moltiplica, non sommare."]]],
+  ["Quindi p² è pari, e quindi p è pari: p = 2m per un certo intero m.","p² è 2 per un intero; poi il Teorema 0.2 (quadrati pari)",[["Quindi p è pari, per il Teorema 0.1.","Il Teorema 0.1 va da n a n². Tornare da p² a p è il Teorema 0.2."],["Quindi p = 2.","p pari vuol dire p = 2m per un certo intero m, non p = 2."]]],
+  ["Allora 4m² = 2q², quindi q² = 2m², e anche q è pari.","Sostituisci p = 2m, dividi per 2, poi di nuovo il Teorema 0.2",[["Allora q² = 4m², quindi q = 2m.","2q² = 4m² dà q² = 2m², non 4m²."],["Allora q è dispari, perché p è pari.","Niente dice che p e q abbiano parità opposta. Calcola: q² = 2m²."]]],
+  ["p e q sono entrambi pari, il che contraddice i minimi termini. Quindi √2 non è una frazione.","L’ipotesi ha portato a una contraddizione",[["Sono entrambi pari, quindi dividi per 2 e ricomincia.","Andrebbe avanti per sempre, ed è proprio l’idea, ma la dimostrazione pulita si ferma qui: i minimi termini vietano già che siano entrambi pari."],["Quindi √2 = 2m/q.","Questa è di nuovo solo l’ipotesi. Il punto è la contraddizione."]]]],
+ kevin:["Dove esattamente la dimostrazione ha usato «minimi termini»?","Nell’ultima riga: «entrambi pari» è una contraddizione solo perché abbiamo supposto i minimi termini.",[["Nella seconda riga, per elevare al quadrato entrambi i membri.","Elevare al quadrato funziona con qualsiasi frazione. I minimi termini contano alla fine."]]],
+ dist:"Se √2 fosse una frazione ridotta ai minimi termini, elevando al quadrato il numeratore dovrebbe essere pari, e poi anche il denominatore. Una frazione ai minimi termini non può averli entrambi pari, quindi √2 non è una frazione."},
+
+{id:"n0o",chn:0,ref:"Teorema 0.6",title:"Le porte aperte",method:"Dimostrazione diretta, per accoppiamento",
+ stmt:"Un intero positivo ha un numero dispari di divisori se e solo se è un quadrato perfetto.",given:"n è un intero positivo; contiamo i suoi divisori positivi",
+ steps:[
+  ["Per ogni divisore d di n, anche n/d è un divisore di n.","n = d · (n/d), quindi n/d è un numero intero che divide n",[["Per ogni divisore d di n, anche d + 1 è un divisore.","3 divide 6, ma 4 no."],["Per ogni divisore d di n, anche n − d è un divisore.","2 divide 10, ma 8 no."]]],
+  ["Accoppia d con n/d. L’accoppiamento è reciproco: il compagno di n/d è di nuovo d.","n/(n/d) = d",[["Accoppia d con 2d.","2d non deve per forza dividere n: 3 divide 9, ma 6 no."],["Accoppia ogni divisore con il divisore successivo più grande.","Allora il compagno del compagno non è di nuovo d, e il divisore più grande resta senza compagno."]]],
+  ["Un divisore è il compagno di sé stesso esattamente quando d = n/d, cioè quando d² = n.","Moltiplica entrambi i membri di d = n/d per d",[["Nessun divisore è mai il compagno di sé stesso.","Per n = 9, il divisore 3 ha come compagno 9/3 = 3."],["Il divisore 1 è il compagno di sé stesso.","1 è accoppiato con n, che è diverso da 1 a meno che n = 1."]]],
+  ["Se n non è un quadrato perfetto, ogni divisore ha un compagno diverso da sé, quindi i divisori vanno a coppie e il loro numero è pari.","Nessun divisore soddisfa d² = n",[["Se n non è un quadrato, il numero di divisori è dispari.","Ogni divisore ha un compagno diverso da sé, quindi vanno a due a due: pari."],["Se n non è un quadrato, ha esattamente 2 divisori.","12 non è un quadrato e ha 6 divisori. Pari, ma non 2."]]],
+  ["Se n = s², allora s è il compagno di sé stesso e ogni altro divisore va in coppia, quindi il numero di divisori è dispari.","d = s è l’unica soluzione positiva di d² = n",[["Se n = s², allora s e −s sono entrambi compagni di sé stessi.","Contiamo solo i divisori positivi, e −s non è uno di questi."],["Se n = s², ogni divisore è il compagno di sé stesso.","Solo s lo è. 16 ha 1 e 16, 2 e 8, e 4 da solo."]]]],
+ kevin:["Perché un solo divisore può essere il compagno di sé stesso?","d² = n ha esattamente una soluzione positiva, d = √n.",[["Perché i quadrati hanno esattamente tre divisori.","16 ha 1, 2, 4, 8 e 16: cinque divisori. Il numero non è fisso."]]],
+ dist:"I divisori vanno in coppie di compagni, d e n diviso d. L’unico divisore che può essere il compagno di sé stesso è la radice quadrata, quindi il numero è dispari esattamente quando n è un quadrato perfetto."},
+
+{id:"n0t",chn:0,ref:"Teorema 0.7",title:"Quadrati in terne",method:"Dimostrazione per casi",
+ stmt:"Il quadrato di qualsiasi intero lascia 0 o 1 quando lo metti in terne, mai 2. In particolare, se 3 | n², allora 3 | n.",given:"n è un intero",
+ steps:[
+  ["n = 3k, n = 3k + 1 oppure n = 3k + 2 per un certo intero k.","Algoritmo della divisione con b = 3: il resto è 0, 1 o 2",[["n = 3k oppure n = 3k + 1.","Così mancano 2, 5, 8, …: anche il resto 2 è possibile."],["n = 3k + 1 oppure n = 3k − 1.","Così mancano i multipli di 3."]]],
+  ["Se n = 3k, allora n² = 9k² = 3(3k²): avanzo 0.","Algebra; 3k² è un intero",[["Se n = 3k, allora n² = 3k²: avanzo 0.","(3k)² = 9k², non 3k². L’avanzo per caso coincide, ma l’algebra è sbagliata."],["Se n = 3k, allora n² lascia 1.","9k² è 3 per 3k²: non avanza niente."]]],
+  ["Se n = 3k + 1, allora n² = 9k² + 6k + 1 = 3(3k² + 2k) + 1: avanzo 1.","Sviluppa (3k + 1)²",[["Se n = 3k + 1, allora n² = 9k² + 1.","(3k + 1)² ha anche il termine centrale 6k."],["Se n = 3k + 1, allora n² lascia 2.","9k² + 6k è un multiplo di 3, quindi l’avanzo è l’1."]]],
+  ["Se n = 3k + 2, allora n² = 9k² + 12k + 4 = 3(3k² + 4k + 1) + 1: avanzo 1.","Sviluppa (3k + 2)², e 4 = 3 + 1",[["Se n = 3k + 2, allora n² lascia 4.","4 è più di 3: ci sta un’altra terna, e avanza 1."],["Se n = 3k + 2, allora n² lascia 2.","Expand: 9k² + 12k + 4 = 3(3k² + 4k + 1) + 1."]]],
+  ["Quindi ogni quadrato lascia 0 o 1, mai 2. E se 3 | n², è possibile solo il caso n = 3k, quindi 3 | n.","I tre casi coprono ogni intero",[["Quindi se 3 | n, allora 3 | n².","Vero, ma è la direzione facile. L’affermazione è che 3 | n² obbliga 3 | n."],["Quindi ogni quadrato è un multiplo di 3.","4 = 2² leaves 1."]]]],
+ kevin:["Perché basta controllare tre casi?","Ogni intero lascia esattamente uno dei resti 0, 1, 2 quando lo dividi per 3.",[["Perché abbiamo controllato n = 1, 2, 3 e ha funzionato.","Tre esempi non dimostrano niente. I casi 3k, 3k + 1 e 3k + 2 coprono ciascuno infiniti numeri."]]],
+ dist:"Ogni numero è terne complete più 0, 1 o 2 in più. Eleva al quadrato ogni tipo: le terne complete restano complete, e uno o due in più lasciano entrambi esattamente uno in più. Quindi nessun quadrato lascia due, e un quadrato multiplo di 3 viene da un multiplo di 3."},
+
+/* ---------- Chapter 1 ---------- */
+{id:"n1d",chn:1,ref:"Teorema 1.1",title:"L’algoritmo della divisione",method:"Buon ordinamento, poi unicità",
+ stmt:"Per ogni intero a e ogni intero b > 0, esistono e sono unici due interi q e r con a = qb + r e 0 ≤ r < b.",given:"a è un intero e b > 0 è un intero",
+ steps:[
+  ["Sia S l’insieme dei numeri a − kb (k intero) che sono ≥ 0. S non è vuoto.","Prendi k = −|a|: allora a − kb = a + |a|b ≥ a + |a| ≥ 0, perché b ≥ 1",[["S non è vuoto perché a ≥ 0.","a può essere negativo, come −7. Serve una scelta di k che funzioni per ogni a."],["S non è vuoto perché contiene b.","b sta in S solo se b = a − kb per un certo k, e non è detto che succeda."]]],
+  ["S ha un elemento minimo r = a − qb, e r ≥ 0.","Principio del buon ordinamento: ogni insieme non vuoto di interi non negativi ha un elemento minimo",[["S ha un elemento massimo.","S non ha un elemento massimo: rendi k sempre più negativo. Il buon ordinamento dà un minimo."],["r = 0, perché 0 è il più piccolo intero non negativo.","Non è detto che 0 stia in S: per a = 7, b = 3, S = {1, 4, 7, …}."]]],
+  ["Se r ≥ b, allora r − b = a − (q + 1)b sta in S ed è più piccolo di r. Quindi r < b.","Contraddirebbe la scelta di r come elemento minimo di S",[["Se r ≥ b, allora r + b sta in S ed è più grande.","Gli elementi più grandi non sono un problema. Uno più piccolo lo sarebbe."],["r < b because r is a remainder.","È proprio quello che stiamo dimostrando. Dirlo è circolare."]]],
+  ["Quindi a = qb + r con 0 ≤ r < b. Questo dimostra l’esistenza.","Riordina r = a − qb",[["Quindi a = qb + r con 0 < r < b.","r può essere 0: per a = 6 e b = 3, r = 0."],["Quindi a = qb + r con 0 ≤ r ≤ b.","La riga prima ha mostrato r < b, in senso stretto."]]],
+  ["Se anche a = q′b + r′ con 0 ≤ r′ < b, allora r − r′ = (q′ − q)b, quindi b | r − r′, e |r − r′| < b.","Sottrai le due equazioni; entrambi i resti stanno in 0, …, b − 1",[["Se anche a = q′b + r′, allora r = r′ perché sono entrambi resti.","Questa è l’affermazione. Mostrala: sottrai le due equazioni."],["Allora r − r′ = b.","|r − r′| è minore di b, quindi non può essere b."]]],
+  ["L’unico multiplo di b strettamente tra −b e b è 0. Quindi r = r′, poi qb = q′b, quindi q = q′. Questo dimostra l’unicità.","b ≠ 0, quindi b si può semplificare",[["Quindi r = r′, ma q e q′ possono essere diversi.","qb + r = q′b + r dà qb = q′b, e b ≠ 0, quindi q = q′."],["Quindi r − r′ = 1.","1 non è un multiplo di b a meno che b = 1, e allora comunque r = r′ = 0."]]]],
+ kevin:["Where does the proof use b > 0?","Per rendere S non vuoto, per rendere r − b più piccolo di r, e per semplificare b alla fine.",[["Da nessuna parte: funziona anche per b = 0.","Con b = 0 non c’è nessun r con 0 ≤ r < 0. Il teorema ha bisogno di b > 0."]]],
+ dist:"Togli da a casse da b finché quello che resta è il più piccolo possibile senza diventare negativo. Se fosse b o più, ci starebbe un’altra cassa. Due avanzi diversi differirebbero di meno di una cassa, eppure di un numero intero di casse, quindi sono uguali."},
+
+{id:"n1b",chn:1,ref:"Teorema 1.2",title:"Che cosa contiene il Libro",method:"Due direzioni",
+ stmt:"Un numero W sta nel Libro dell’Acqua se e solo se W = 4m + 1 per un certo intero m ≥ 2.",given:"L’acqua pesa 2h + 5: due idrogeni di peso pari h ≥ 2 e un ossigeno di peso 5",
+ steps:[
+  ["Se W sta nel Libro, allora W = 2h + 5 con h = 2k per un certo intero k ≥ 1.","L’acqua è H₂O, e i pesi dell’idrogeno sono pari e almeno 2",[["W = h + 5 con h pari.","L’acqua ha due idrogeni: 2h + 5."],["W = 2h + 5 con h = 2k + 1.","I pesi dell’idrogeno sono pari."]]],
+  ["Allora W = 4k + 5 = 4(k + 1) + 1, con m = k + 1 ≥ 2.","Algebra: 4k + 5 = 4k + 4 + 1",[["Allora W = 4k + 5: quattro per qualcosa più 5, non più 1.","4k + 5 = 4(k + 1) + 1: sposta un 4 dentro le casse."],["Allora W = 4(k + 1) + 1 con m = k + 1 ≥ 1.","k ≥ 1 dà m ≥ 2, il limite più preciso che il teorema enuncia."]]],
+  ["Viceversa, sia W = 4m + 1 con m ≥ 2, e prendi h = 2(m − 1).","Risolvi 2h + 5 = 4m + 1 rispetto a h",[["Viceversa, prendi h = 2m.","Allora 2h + 5 = 4m + 5, non 4m + 1."],["Viceversa, ogni W dispari sta nel Libro.","7 = 4 · 1 + 3 è dispari, e 2h + 5 = 7 dà h = 1, che non è pari."]]],
+  ["h = 2(m − 1) è pari, h ≥ 2 perché m ≥ 2, e 2h + 5 = 4m − 4 + 5 = 4m + 1 = W. Quindi W sta nel Libro.","Verifica la ricetta",[["h è pari, quindi abbiamo finito.","Dobbiamo anche verificare che h ≥ 2 e che dia davvero W."],["h = 2(m − 1) ≥ 0, e va bene.","h = 0 sarebbe un idrogeno senza peso. m ≥ 2 dà h ≥ 2."]]]],
+ kevin:["Perché il Libro comincia da 9 e non da 5?","Perché h ≥ 2: l’acqua più leggera pesa 2 · 2 + 5 = 9, quindi m ≥ 2.",[["Perché 5 è primo.","Essere primo non c’entra: h = 0 non è permesso."]]],
+ dist:"Due idrogeni di peso pari aggiungono un multiplo di 4, e l’ossigeno aggiunge 5, cioè 4 più 1. Al contrario, ogni numero che è uno in più di un multiplo di 4, da 9 in su, si divide in un ossigeno e due idrogeni pari uguali."},
+
+{id:"n1v",chn:1,ref:"Teorema 1.3",title:"Carta del Caveau V1",method:"Dimostrazione diretta",
+ stmt:"Il prodotto di due pesi del Libro è un peso del Libro.",given:"Due pesi nel Libro dell’Acqua",
+ steps:[
+  ["Siano i pesi 4m + 1 e 4n + 1 con m, n ≥ 2.","Teorema 1.2",[["Siano entrambi i pesi 4m + 1.","La stessa lettera due volte copre solo un peso per sé stesso, come 9 × 9."],["Siano i pesi 4m e 4n.","I pesi del Libro sono uno in più di un multiplo di 4."]]],
+  ["(4m + 1)(4n + 1) = 16mn + 4m + 4n + 1 = 4(4mn + m + n) + 1.","Sviluppa il prodotto (proprietà distributiva)",[["(4m + 1)(4n + 1) = 16mn + 1.","Mancano i termini misti 4m e 4n."],["(4m + 1)(4n + 1) = 4mn + 1.","Expand fully: 16mn + 4m + 4n + 1."]]],
+  ["4mn + m + n ≥ 16 + 2 + 2 ≥ 2.","m, n ≥ 2",[["4mn + m + n è un intero, e questo basta.","Il Teorema 1.2 vuole anche che sia almeno 2."],["4mn + m + n ≥ 2 perché è positivo.","Positive only means ≥ 1. Use m, n ≥ 2."]]],
+  ["Quindi il prodotto sta nel Libro.","Teorema 1.2 con 4mn + m + n al posto di m",[["Quindi il prodotto è un multiplo di 4.","È uno in più di un multiplo di 4."],["Quindi il prodotto è un primo del Libro.","9 × 13 = 117 sta nel Libro, ma è un prodotto di due pesi del Libro."]]]],
+ kevin:["Sembra Dispari × dispari del Capitolo 0. Che cosa è cambiato?","Casse da 4 invece di coppie, e un controllo che il risultato sia almeno 9.",[["Niente: un prodotto di numeri dispari è dispari, quindi sta nel Libro.","Dispari non basta: 3 è dispari ma non sta nel Libro. Il Libro vuole avanzo 1 in casse da 4."]]],
+ dist:"Ogni peso è una pila di quattro più uno. Quando moltiplichi, ogni parte che tocca un quattro è ancora fatta di quattro, e si incontrano solo i due uno, che danno uno. Quindi il prodotto è una pila di quattro più uno, e abbastanza grande da stare nel Libro."},
+
+/* ---------- Chapter 2 ---------- */
+{id:"n2c",chn:2,ref:"Teorema 2.1",title:"Multipli comuni",method:"Algoritmo della divisione e minimalità",
+ stmt:"Ogni multiplo comune di a e b è un multiplo di mcm(a, b).",given:"a, b sono interi positivi; L = mcm(a, b) è il loro minimo multiplo comune positivo",
+ steps:[
+  ["Sia M un multiplo comune qualsiasi di a e b.","Impostazione",[["Sia M = L.","Allora non c’è niente da dimostrare. M deve essere un multiplo comune qualsiasi."],["Sia M = ab.","ab è un multiplo comune. L’affermazione riguarda tutti."]]],
+  ["Dividi: M = qL + r con 0 ≤ r < L.","Algoritmo della divisione (Teorema 1.1)",[["Dividi: L = qM + r.","Vogliamo far stare copie di L dentro M, quindi dividi M per L."],["M = qL, perché L divide ogni multiplo comune.","Questa è l’affermazione stessa: circolare."]]],
+  ["a e b dividono entrambi M e qL, quindi dividono entrambi r = M − qL.","Un divisore comune di due numeri divide la loro differenza (le casse si sommano)",[["a e b dividono r perché r < L.","Being small says nothing about divisibility."],["Solo a divide r.","Lo stesso ragionamento funziona per b."]]],
+  ["Quindi r è un multiplo comune di a e b con 0 ≤ r < L. Se r > 0, sarebbe un multiplo comune positivo più piccolo di L.","L è il minimo multiplo comune positivo (definizione di mcm)",[["Quindi r = L.","r < L, strictly."],["Quindi r è negativo.","L’algoritmo della divisione dà r ≥ 0."]]],
+  ["Quindi r = 0, e M = qL: L divide M.","Definizione di divide",[["Quindi M = L.","M = qL, e q può essere qualsiasi: M = 3L va benissimo."],["Quindi L divide r ma forse non M.","Con r = 0, M = qL è un multiplo di L."]]]],
+ kevin:["Perché usare L e non un altro multiplo comune?","Perché L è il più piccolo positivo: è questo che rende impossibile un avanzo positivo più piccolo.",[["Perché L = ab.","mcm(4, 6) = 12, non 24."]]],
+ dist:"Fai stare dentro M quante più copie possibile del minimo comune multiplo. L’avanzo è di nuovo un multiplo comune, ma più piccolo del minimo, quindi dev’essere nulla."},
+
+{id:"n2m",chn:2,ref:"Teorema 2.2",title:"Incontrati una volta, incontrati per sempre",method:"Dimostrazione diretta",
+ stmt:"Se x sta in due Libri di passo d ed e, allora i pesi in comune da x in poi sono esattamente x, x + L, x + 2L, …, dove L = mcm(d, e).",given:"x sta nel Libro di passo d e nel Libro di passo e",
+ steps:[
+  ["Sia y ≥ x. Allora y sta nel Libro-d esattamente quando d | y − x.","x sta nel Libro-d e y viene dopo, quindi da x in poi il Libro-d è x, x + d, x + 2d, …",[["y sta nel Libro-d esattamente quando d | y.","Il Libro non comincia da 0. Misura da x, un peso che ci sta già."],["y sta nel Libro-d esattamente quando y − x = d.","y − x può essere qualsiasi multiplo di d: d, 2d, 3d, …"]]],
+  ["Allo stesso modo, y sta nel Libro-e esattamente quando e | y − x.","Lo stesso motivo, per il Libro-e",[["y sta nel Libro-e esattamente quando d | y − x.","Il Libro-e avanza a passi di e."],["y sta nel Libro-e esattamente quando e | y.","Measure from x, as before."]]],
+  ["Quindi y sta in entrambi i Libri esattamente quando y − x è un multiplo comune di d ed e.","Definizione di multiplo comune",[["…esattamente quando y − x = de.","de è un multiplo comune; ce ne sono altri, anche più piccoli."],["…esattamente quando y − x = d + e.","Multipli comuni, non somme."]]],
+  ["Questo succede esattamente quando L | y − x, cioè quando y è x, x + L, x + 2L, …","Teorema 2.1 per una direzione; d | L ed e | L per l’altra",[["…esattamente quando y − x = L.","Funziona ogni multiplo di L: 2L, 3L, …"],["…esattamente quando de | y − x.","Per d = 4 ed e = 6, basta 12 | y − x. Non serve 24."]]]],
+ kevin:["L’ultima riga è un «esattamente quando». Quale direzione dà il Teorema 2.1, e da dove viene l’altra?","Teorema 2.1: un multiplo comune è un multiplo di L. Nell’altro verso: un multiplo di L è multiplo di d e di e, perché d | L ed e | L.",[["Il Teorema 2.1 dà entrambe le direzioni.","Dice solo che ogni multiplo comune è un multiplo di L. L’inverso è casse di casse."]]],
+ dist:"Da un peso in comune, ogni Libro avanza con i suoi passi, quindi un peso successivo è in comune esattamente quando la distanza è un numero intero di passi di entrambi i Libri. Quelle distanze sono esattamente i multipli del minimo comune multiplo."},
+
+{id:"n2n",chn:2,ref:"Teorema 2.3",title:"Un test per il «mai»",method:"Dimostrazione diretta, poi contronominale",
+ stmt:"Se i Libri con inizi s, t e passi d, e hanno un peso in comune, allora MCD(d, e) divide s − t.",given:"I Libri s, s + d, s + 2d, … e t, t + e, t + 2e, … hanno un peso in comune",
+ steps:[
+  ["s + id = t + je per certi interi i, j.","Ogni peso del primo Libro è s + id, ogni peso del secondo è t + je",[["s + id = t + id.","Libri diversi possono fare numeri di passi diversi: usa due lettere."],["s = t.","Avere un peso in comune non vuol dire avere lo stesso inizio."]]],
+  ["Quindi s − t = je − id.","Riordina",[["Quindi s − t = (j − i)(e − d).","Rearrange carefully: s − t = je − id."],["Quindi s − t = id − je.","Controlla il segno: s − t = je − id."]]],
+  ["Sia g = MCD(d, e). Allora g | d e g | e.","Definizione di MCD",[["Allora g | s e g | t.","g è costruito dai passi d ed e, non dagli inizi."],["Allora g = de.","MCD(4, 6) = 2, non 24."]]],
+  ["Quindi g divide je − id = s − t.","Casse mescolate (Teorema 0.5)",[["Quindi g = s − t.","g divide s − t; non deve per forza essere uguale. Dividere non è essere uguale."],["Quindi s − t divide g.","Backwards: g divides s − t."]]],
+  ["Contronominale: se MCD(d, e) non divide s − t, i Libri non si incontrano mai.","«P implica Q» equivale a «non Q implica non P»",[["Inverso: se MCD(d, e) divide s − t, i Libri si incontrano.","Questo è l’inverso. È vero (Teorema 7.3), ma questa dimostrazione non lo mostra."],["Se MCD(d, e) divide s − t, i Libri non si incontrano mai.","Al contrario. Il test rileva il «mai» quando g non divide."]]]],
+ kevin:["Perché i Libri 4n + 1 e 4n + 3 non si incontrano mai?","MCD(4, 4) = 4 non divide 1 − 3 = −2.",[["Perché 1 e 3 sono entrambi dispari.","Inizi dispari possono incontrarsi: 4n + 1 e 6n + 3 hanno in comune 9."]]],
+ dist:"Se due Libri hanno un peso in comune, la differenza dei loro inizi è fatta di passi dei due Libri. Tutto ciò che divide entrambi i passi divide quella differenza. Quindi se l’MCD dei passi non divide la differenza degli inizi, i Libri non possono mai incontrarsi."},
+
+/* ---------- Chapter 3 ---------- */
+{id:"n3f",chn:3,ref:"Lemma 3.1",title:"Il lemma della forgia, tutte e due le metà",method:"Stessi divisori, stesso massimo divisore",
+ stmt:"Se a = qb + r, allora MCD(a, b) = MCD(b, r).",given:"a, b, q, r sono interi con a = qb + r",
+ steps:[
+  ["Sia d un divisore comune qualsiasi di a e b.","Impostazione: confronta i divisori comuni delle due coppie",[["Sia d = MCD(a, b).","Comincia con un divisore comune qualsiasi; poi i massimi coincideranno."],["Sia d un divisore qualsiasi di a.","d must divide b too."]]],
+  ["Allora d divide a − qb = r.","Casse mescolate: d | a e d | b danno d | a · 1 + b · (−q)",[["Allora d divide a + b = r.","r = a − qb."],["Allora r divide d.","Backwards: d divides r."]]],
+  ["Viceversa, sia d un divisore comune qualsiasi di b e r. Allora d divide qb + r = a.","Di nuovo casse mescolate (la ricetta del lemma della forgia sul banco)",[["Viceversa, ogni divisore di r divide a.","d deve dividere anche b: 3 divide r = 3, ma non a = 7 = 2 · 2 + 3."],["Viceversa, d divide a perché d ≤ a.","Size says nothing about divisibility."]]],
+  ["Quindi le coppie (a, b) e (b, r) hanno esattamente gli stessi divisori comuni.","Le due righe precedenti",[["Quindi a = r.","Stessi divisori, non stessi numeri."],["Quindi MCD(a, b) divide MCD(b, r), ma forse non viceversa.","Both directions were shown."]]],
+  ["Gli stessi divisori comuni hanno lo stesso massimo: MCD(a, b) = MCD(b, r).","Definizione di MCD",[["Quindi MCD(a, b) = r.","MCD(b, r) non deve per forza essere r."],["Quindi MCD(a, b) = MCD(a, r).","Non è quello che abbiamo mostrato, ed è falso: 10 = 2 · 3 + 4, MCD(10, 3) = 1, ma MCD(10, 4) = 2."]]]],
+ kevin:["La dimostrazione ha bisogno di 0 ≤ r < b?","No. Funziona per interi qualsiasi con a = qb + r. Euclide usa il resto piccolo solo per far rimpicciolire i numeri.",[["Sì, altrimenti r non è un resto.","I passaggi sulla divisibilità non usano mai la grandezza di r."]]],
+ dist:"Tutto ciò che divide a e b divide anche quello che resta dopo aver tolto copie di b da a, e tutto ciò che divide b e l’avanzo divide di nuovo a. Quindi le due coppie hanno gli stessi divisori comuni, e quindi lo stesso massimo."},
+
+{id:"n3b",chn:3,ref:"Teorema 3.2",title:"L’identità di Bézout",method:"Buon ordinamento",
+ stmt:"Per interi a, b non entrambi 0, MCD(a, b) è il più piccolo numero positivo della forma ax + by. In particolare, ax + by = MCD(a, b) per certi interi x, y.",given:"a, b sono interi, non entrambi 0",
+ steps:[
+  ["Sia S l’insieme dei numeri positivi della forma ax + by. S non è vuoto.","a · a + b · b = a² + b² > 0, perché a, b non sono entrambi 0",[["S non è vuoto perché contiene MCD(a, b).","È proprio quello che stiamo dimostrando: circolare."],["S non è vuoto perché contiene 1.","1 = ax + by solo quando MCD(a, b) = 1."]]],
+  ["Sia s = ax₀ + by₀ l’elemento minimo di S.","Principio del buon ordinamento",[["Sia s l’elemento massimo di S.","S has no largest member: multiply x and y by 10."],["Sia s = a + b.","a + b sta in S se è positivo, ma non è detto che sia il minimo."]]],
+  ["Dividi: a = qs + r con 0 ≤ r < s. Allora r = a − q(ax₀ + by₀) = a(1 − qx₀) + b(−qy₀).","Algoritmo della divisione, poi sostituisci s = ax₀ + by₀",[["Dividi: s = qa + r.","Vogliamo verificare se s divide a, quindi dividi a per s."],["r = a − qs, che non è della forma ax + by.","Sostituisci s = ax₀ + by₀: r = a(1 − qx₀) + b(−qy₀) è di quella forma."]]],
+  ["r ha la forma ax + by e r < s, quindi r non è positivo: r = 0, e s | a. Allo stesso modo s | b.","s è il più piccolo numero positivo di quella forma",[["r < s, so r is negative.","L’algoritmo della divisione dà r ≥ 0."],["Quindi s = a.","s divide a; non deve per forza essere uguale ad a."]]],
+  ["s è un divisore comune di a e b, quindi s ≤ MCD(a, b).","MCD(a, b) è il massimo comune divisore",[["s è un divisore comune, quindi s = MCD(a, b).","Un divisore comune non è per forza il massimo. La riga successiva finisce il lavoro."],["Quindi s ≥ MCD(a, b).","Essere un divisore comune dà l’altra disuguaglianza."]]],
+  ["MCD(a, b) divide a e b, quindi divide ax₀ + by₀ = s, quindi MCD(a, b) ≤ s. Perciò s = MCD(a, b).","Casse mescolate; un multiplo positivo di g è almeno g",[["MCD(a, b) ≤ s perché l’MCD è il più piccolo.","L’MCD è il massimo comune divisore. Usa casse mescolate: divide s."],["Quindi MCD(a, b) = 1.","Solo quando a e b sono coprimi."]]]],
+ kevin:["Dove è stato usato «a e b non entrambi 0»?","Nella prima riga, per sapere che S non è vuoto.",[["Nel passo della divisione, per dividere per s.","s > 0 perché sta in S. L’ipotesi serviva prima, per avere S non vuoto."]]],
+ dist:"Prendi il più piccolo mix positivo di a e b. Dividendo a per esso resta un altro mix ancora più piccolo, quindi non resta niente: divide a, e anche b. Ogni divisore comune divide qualsiasi mix, quindi questo mix minimo è il massimo comune divisore."},
+
+{id:"n3l",chn:3,ref:"Corollario 3.3",title:"La leggenda dei fabbri",method:"Due direzioni",
+ stmt:"Una perlina di peso t si può bilanciare con pesi a e b se e solo se MCD(a, b) | t.",given:"Pesi a e b, quanti ne servono, su entrambi i piatti",
+ steps:[
+  ["Una perlina di peso t si può bilanciare esattamente quando t = ax + by per certi interi x, y.","I pesi sul piatto della perlina contano come negativi, quelli sull’altro piatto come positivi",[["…esattamente quando t = ax + by con x, y ≥ 0.","I pesi possono andare su entrambi i piatti, quindi x e y possono essere negativi."],["…esattamente quando a | t oppure b | t.","3 · 5 − 2 · 7 = 1 bilancia 1 con pesi 5 e 7, e nessuno dei due divide 1."]]],
+  ["Se t = ax + by, allora g = MCD(a, b) divide t.","Casse mescolate (g | a e g | b)",[["Se t = ax + by, allora t = g.","Molti numeri sono mix. Sono tutti multipli di g, non uguali a g."],["Se t = ax + by, allora t divide g.","Backwards."]]],
+  ["Viceversa, Bézout dà g = ax₀ + by₀.","Teorema 3.2",[["Viceversa, g = a + b.","MCD(5, 7) = 1, non 12."],["Viceversa, g = ab.","L’MCD divide a, quindi è al massimo a."]]],
+  ["Se t = gk, allora t = a(kx₀) + b(ky₀): la perlina è bilanciata.","Moltiplica per k la ricetta per g",[["Se t = gk, allora t = a(x₀ + k) + b(y₀ + k).","Moltiplica, non sommare: t = a(kx₀) + b(ky₀)."],["Se t = gk, allora t = a(kx₀) + by₀.","Entrambi i termini vanno moltiplicati per k."]]]],
+ kevin:["Con pesi 5 e 7, come bilanci 4?","Moltiplica 1 = 3 · 5 − 2 · 7 per 4: 4 = 12 · 5 − 8 · 7.",[["4 = 5 − 1, quindi usa un 5 e togli un 1.","Non c’è nessun peso 1. Prima costruisci 1 con 5 e 7."]]],
+ dist:"Ogni bilanciamento è un mix dei due pesi, e ogni divisore comune dei pesi divide ogni mix. Al contrario, Bézout dà un mix uguale all’MCD, e ripetere quella ricetta abbastanza volte bilancia qualsiasi multiplo dell’MCD."},
+
+/* ---------- Chapter 4 ---------- */
+{id:"n4s",chn:4,ref:"Teorema 4.2",title:"Tutte le soluzioni",method:"Due direzioni, con il lemma di Euclide",
+ stmt:"Sia d = MCD(a, b) e supponiamo che (x₀, y₀) risolva ax + by = c. Allora le soluzioni sono esattamente x = x₀ + (b/d)t, y = y₀ − (a/d)t, con t intero qualsiasi.",given:"ax₀ + by₀ = c, d = MCD(a, b), a e b non nulli",
+ steps:[
+  ["Per ogni intero t, x = x₀ + (b/d)t, y = y₀ − (a/d)t è una soluzione.","a(b/d)t − b(a/d)t = (ab/d)t − (ab/d)t = 0, quindi il totale è ancora c",[["Per ogni t, x = x₀ + bt, y = y₀ + at è una soluzione.","Allora il totale cambia di 2abt. Le variazioni devono annullarsi, quindi y deve scendere."],["Per ogni t, x = x₀ + t, y = y₀ − t è una soluzione.","Allora il totale cambia di (a − b)t, che non è 0 a meno che a = b."]]],
+  ["Viceversa, sia (x, y) una soluzione qualsiasi. Sottraendo, a(x − x₀) = b(y₀ − y).","ax + by = c = ax₀ + by₀",[["Sottraendo, a(x − x₀) = b(y − y₀).","Move the b terms carefully: b(y₀ − y)."],["Allora x = x₀ e y = y₀.","Le soluzioni sono tante. Il punto è descriverle tutte."]]],
+  ["Dividi per d: (a/d)(x − x₀) = (b/d)(y₀ − y), dove a/d e b/d sono interi con MCD 1.","d = MCD(a, b); dividendo a e b per il loro MCD restano numeri coprimi",[["Dividi per ab.","Vogliamo interi da entrambe le parti, quindi dividi per l’MCD."],["a/d e b/d hanno ancora in comune il fattore d.","Dividere per l’MCD toglie ogni fattore comune: MCD(a/d, b/d) = 1."]]],
+  ["b/d divide (a/d)(x − x₀) e MCD(b/d, a/d) = 1, quindi b/d divide x − x₀: x − x₀ = (b/d)t per un certo intero t.","Lemma di Euclide (Lemma 4.1)",[["b/d divide x − x₀ solo perché divide il prodotto.","Senza MCD 1 non funziona: 6 divide 4 · 3, ma non 4. Il lemma di Euclide vuole numeri coprimi."],["a/d divide x − x₀.","Guarda quale numero divide il prodotto: è b/d."]]],
+  ["Sostituisci: (a/d)(b/d)t = (b/d)(y₀ − y), quindi y₀ − y = (a/d)t, cioè y = y₀ − (a/d)t.","Semplifica b/d, che non è 0",[["Quindi y = y₀ + (a/d)t.","Sign: y₀ − y = (a/d)t gives y = y₀ − (a/d)t."],["Quindi y = y₀ − at.","Semplifica b/d da entrambe le parti: resta (a/d)t."]]]],
+ kevin:["Perché dividere per d prima di usare il lemma di Euclide?","Il lemma di Euclide vuole numeri coprimi, e a/d e b/d sono coprimi mentre a e b potrebbero non esserlo.",[["Per rendere i numeri più piccoli.","La grandezza non c’entra. Senza coprimalità, il lemma di Euclide non si applica."]]],
+ dist:"Due soluzioni qualsiasi differiscono per una variazione che lascia il totale invariato. Togli il fattore comune, e le parti coprime obbligano la variazione di x a essere un numero intero di passi di b fratto d, il che fissa anche la variazione di y."},
+
+{id:"n4m",chn:4,ref:"Teorema 4.3",title:"Lo specchio",method:"Soluzioni standard",
+ stmt:"Per monete coprime a, b e N = ab − a − b: per ogni intero t, esattamente uno tra t e N − t è pagabile.",given:"MCD(a, b) = 1; un pedaggio t è pagabile quando t = ax + by con x, y ≥ 0",
+ steps:[
+  ["Tra le soluzioni di ax + by = t, esattamente una ha 0 ≤ x ≤ b − 1. Chiamala la soluzione standard.","Le soluzioni esistono per Bézout, e per il Teorema 4.2 con d = 1 i valori di x sono x₀ + bt: esattamente uno in ogni sequenza di b interi consecutivi",[["Esattamente una soluzione ha x ≥ 0.","Infinite hanno x ≥ 0: x₀ + bt per t grande."],["Ogni soluzione ha 0 ≤ x ≤ b − 1.","x si muove a passi di b, quindi un solo valore cade in 0, …, b − 1."]]],
+  ["t è pagabile esattamente quando la sua soluzione standard ha y ≥ 0.","Ogni altra soluzione ha x < 0, oppure x ≥ b con una y più piccola",[["t è pagabile esattamente quando qualche soluzione ha x ≥ 0.","Serve anche y ≥ 0. Tra le soluzioni con x ≥ 0, quella standard ha la y più grande."],["t è pagabile esattamente quando t ≥ 0.","Con monete da 5 e 7, il pedaggio 1 non è pagabile."]]],
+  ["Se (x, y) è la soluzione standard per t, allora N − t = a(b − 1 − x) + b(−1 − y).","N − t = ab − a − b − ax − by; raggruppa",[["N − t = a(b − x) + b(a − y).","Sviluppa: ab − ax + ab − by = 2ab − t, non N − t."],["N − t = a(−x) + b(−y).","Questo è −t. N aggiunge ab − a − b = a(b − 1) + b(−1)."]]],
+  ["0 ≤ b − 1 − x ≤ b − 1, quindi questa è la soluzione standard per N − t.","0 ≤ x ≤ b − 1",[["b − 1 − x potrebbe essere negativo.","x ≤ b − 1 gives b − 1 − x ≥ 0."],["È una soluzione, ma forse non quella standard.","Il suo valore di x sta in 0, …, b − 1, e solo la soluzione standard ce l’ha lì."]]],
+  ["Quindi N − t è pagabile esattamente quando −1 − y ≥ 0, cioè quando y < 0: esattamente quando t non è pagabile.","Test di pagabilità per N − t e per t (seconda riga)",[["N − t è pagabile esattamente quando y ≥ 0.","Its y-value is −1 − y, and −1 − y ≥ 0 means y ≤ −1."],["Possono essere pagabili entrambi quando y = −1/2.","y is an integer: either y ≥ 0 or y ≤ −1."]]]],
+ kevin:["Dove è stato usato MCD(a, b) = 1?","Nella prima riga: le soluzioni esistono, e x si muove a passi di b, quindi esattamente una x cade in 0, …, b − 1.",[["Da nessuna parte.","Con monete da 4 e 6, i pedaggi dispari non hanno proprio soluzioni."]]],
+ dist:"Ogni pedaggio ha un modo standard di scriverlo con poche monete da a. Il pedaggio specchio N − t ha il modo standard specchiato, e il suo numero di monete da b è meno uno meno il numero originale. Esattamente uno di questi due numeri non è negativo, quindi in ogni coppia specchio esattamente un pedaggio è pagabile."},
+
+{id:"n4t",chn:4,ref:"Corollario 4.4",title:"Il teorema dei pedaggi di Sylvester",method:"Usa lo specchio",
+ stmt:"Per monete coprime a, b, il più grande pedaggio non pagabile è N = ab − a − b, ed esattamente (a − 1)(b − 1)/2 pedaggi non sono pagabili.",given:"MCD(a, b) = 1 e lo specchio (Teorema 4.3)",
+ steps:[
+  ["I pedaggi negativi non sono mai pagabili.","ax + by ≥ 0 whenever x, y ≥ 0",[["0 non è pagabile.","0 = a · 0 + b · 0: non paghi niente."],["I pedaggi negativi si pagano con monete negative.","Paying means x, y ≥ 0."]]],
+  ["Se t > N, allora N − t < 0 non è pagabile, quindi t è pagabile.","Lo specchio (Teorema 4.3)",[["Se t > N, allora t non è pagabile.","Lo specchio dice il contrario: il suo compagno è negativo, quindi non pagabile, quindi t è pagabile."],["Se t > N, allora t è pagabile perché è grande.","La grandezza da sola non dimostra niente; lo specchio sì."]]],
+  ["N non è pagabile, perché il suo specchio N − N = 0 è pagabile.","Lo specchio (Teorema 4.3)",[["N è pagabile, perché N = ab − a − b.","−a − b vuol dire monete negative. Decide lo specchio: 0 è pagabile, quindi N no."],["N + 1 è il più grande pedaggio non pagabile.","Ogni pedaggio sopra N è pagabile."]]],
+  ["Quindi ogni pedaggio non pagabile sta in 0, 1, …, N, e N è il più grande.","Le tre righe precedenti",[["Quindi ogni numero fino a N non è pagabile.","0 è pagabile, e lo è anche a. I pedaggi non pagabili sono sparsi."],["Quindi ci sono N pedaggi non pagabili.","Solo metà di 0, …, N non sono pagabili, come mostra la riga successiva."]]],
+  ["Lo specchio accoppia t con N − t dentro 0, …, N. Ogni coppia ha un pedaggio pagabile e uno non pagabile, e nessun pedaggio è lo specchio di sé stesso.","Teorema 4.3; N è dispari per a, b coprimi, quindi t = N − t è impossibile",[["Qualche pedaggio potrebbe essere lo specchio di sé stesso.","Servirebbe N = 2t, ma N = ab − a − b è sempre dispari quando a e b sono coprimi."],["Ogni coppia ha due pedaggi non pagabili.","Lo specchio dice che in ogni coppia esattamente uno è pagabile."]]],
+  ["Quindi esattamente (N + 1)/2 = (a − 1)(b − 1)/2 pedaggi non sono pagabili.","N + 1 numeri, la metà; e ab − a − b + 1 = (a − 1)(b − 1)",[["Quindi esattamente N/2 non sono pagabili.","Da 0 a N ci sono N + 1 numeri."],["Quindi esattamente (a − 1)(b − 1) non sono pagabili.","Questo è quanti numeri ci sono da 0 a N; la metà non sono pagabili."]]]],
+ kevin:["Verifica il conto per monete da 5 e 7.","N = 23, e (4 · 6)/2 = 12 pedaggi non sono pagabili.",[["N = 23, quindi 23 pedaggi non sono pagabili.","Solo metà dei 24 numeri 0, …, 23 non sono pagabili: 12."]]],
+ dist:"Sopra N ogni pedaggio è pagabile, perché il suo specchio è negativo, e N stesso non lo è, perché il suo specchio è zero. Lo specchio divide i numeri da 0 a N in coppie con esattamente un pedaggio non pagabile ciascuna, quindi la metà non sono pagabili."},
+
+/* ---------- Chapter 5 ---------- */
+{id:"n5p",chn:5,ref:"Lemma 5.1",title:"Ogni numero ha un divisore primo",method:"Il più piccolo controesempio",
+ stmt:"Ogni intero n > 1 è divisibile per qualche primo.",given:"n > 1 è un intero",
+ steps:[
+  ["Sia D l’insieme dei divisori di n maggiori di 1. D non è vuoto.","n > 1 divide sé stesso",[["D non è vuoto perché contiene 2.","2 divide n solo quando n è pari."],["D non è vuoto perché contiene 1.","D only holds divisors bigger than 1."]]],
+  ["Sia q l’elemento minimo di D.","Principio del buon ordinamento",[["Sia q l’elemento massimo di D.","Il massimo è n stesso, che può essere composto."],["Sia q = 2.","Non è detto che 2 divida n."]]],
+  ["Se q fosse composto, allora q = ab con 1 < a < q.","Definizione di composto",[["Se q fosse composto, allora q = 1 · q.","Ogni numero è 1 · q. Composto vuol dire una fattorizzazione con entrambe le parti maggiori di 1."],["Se q fosse composto, q sarebbe pari.","9 è composto e dispari."]]],
+  ["Allora a | q e q | n, quindi a | n: a sta in D ed è più piccolo di q. È impossibile, quindi q è primo.","Casse di casse (Teorema 0.4); q è l’elemento minimo di D",[["Allora a | n perché a < n.","Più piccolo non vuol dire che divide. Usa a | q e q | n."],["Allora q è primo perché q < n.","Il motivo non è essere più piccolo di n; è essere il minimo in D."]]]],
+ kevin:["Perché scegliere il più piccolo divisore maggiore di 1?","Ogni suo fattore sarebbe un divisore maggiore di 1 ancora più piccolo, quindi non può averne.",[["Perché i numeri piccoli di solito sono primi.","«Di solito» non è una dimostrazione. Essere il minimo vieta un fattore più piccolo."]]],
+ dist:"Guarda il più piccolo divisore di n maggiore di 1. Se si potesse spezzare in fattori più piccoli, anche quei fattori dividerebbero n e sarebbero ancora più piccoli. Quindi non si può spezzare: è primo."},
+
+{id:"n5e",chn:5,ref:"Teorema 5.2",title:"Le vette non finiscono mai",method:"Costruzione",
+ stmt:"I numeri primi sono infiniti.",given:"Una lista finita qualsiasi di primi p₁, …, pₖ",
+ steps:[
+  ["Sia N = p₁p₂⋯pₖ + 1.","Costruzione",[["Sia N = p₁p₂⋯pₖ, che dev’essere primo.","N = p₁⋯pₖ è divisibile per ogni pᵢ, quindi non è primo. È il + 1 che aiuta."],["Sia N = p₁ + p₂ + ⋯ + pₖ + 1.","Una somma non aiuta: serve che ogni pᵢ divida la parte grande."]]],
+  ["N > 1, quindi qualche primo q divide N.","Lemma 5.1",[["N è primo.","Non sempre: 2 · 3 · 5 · 7 · 11 · 13 + 1 = 30.031 = 59 · 509."],["N non ha divisori primi.","Ogni intero maggiore di 1 ne ha uno (Lemma 5.1)."]]],
+  ["Se q fosse uno dei pᵢ, dividerebbe N e p₁⋯pₖ, quindi dividerebbe la loro differenza, 1.","Un divisore comune di due numeri divide la loro differenza",[["Se q fosse uno dei pᵢ, allora q = N.","q divide N; non deve per forza essere uguale."],["q non può stare nella lista perché q è maggiore di ogni pᵢ.","Niente dice che q sia maggiore. Mostra che non è nessuno di loro."]]],
+  ["Nessun primo divide 1, quindi q è un primo che non sta nella lista. Nessuna lista finita contiene tutti i primi.","I primi sono maggiori di 1",[["Quindi N è un nuovo primo.","N non è per forza primo. Il suo divisore primo q è nuovo."],["Quindi ci sono esattamente k + 1 primi.","Ricomincia da qualsiasi lista più lunga: nessuna lista è completa."]]]],
+ kevin:["2 · 3 · 5 · 7 · 11 · 13 + 1 = 30.031 = 59 · 509. Questo rompe la dimostrazione?","No. La dimostrazione non dice mai che N è primo, solo che i suoi divisori primi (qui 59 e 509) non sono nella lista.",[["Sì: N dovrebbe essere primo.","È un fraintendimento comune. Il nuovo primo è un divisore di N."]]],
+ dist:"Moltiplica tutti i primi di una lista e aggiungi uno. Quel numero ha un divisore primo, ma ogni primo della lista lascia resto uno, quindi il divisore è nuovo. Nessuna lista può contenere tutti i primi."},
+
+{id:"n5s",chn:5,ref:"Proposizione 5.3",title:"Perché il crivello può fermarsi presto",method:"Dimostrazione diretta",
+ stmt:"Un numero composto n ha un divisore primo p ≤ √n.",given:"n è composto",
+ steps:[
+  ["Scrivi n = ab con 1 < a ≤ b.","n è composto; chiama a il fattore più piccolo",[["Scrivi n = ab con 1 < a < b.","a = b è possibile: 49 = 7 · 7."],["Scrivi n = a².","La maggior parte dei composti non sono quadrati."]]],
+  ["Allora a² ≤ ab = n, quindi a ≤ √n.","Moltiplica a ≤ b per a > 0, poi prendi le radici quadrate",[["Allora a ≤ n/2, quindi a ≤ √n.","n/2 è maggiore di √n per n > 4. Usa a² ≤ ab."],["Allora b ≤ √n.","b è il fattore più grande: b ≥ √n."]]],
+  ["a > 1 ha un divisore primo p, e p ≤ a ≤ √n.","Lemma 5.1; un divisore positivo è al massimo il numero stesso",[["a stesso è primo.","a può essere composto: 16 = 4 · 4. Prendi un divisore primo di a."],["p ≤ √n perché p è primo.","I primi possono essere grandi. Il motivo è p ≤ a ≤ √n."]]],
+  ["p | a e a | n, quindi p | n.","Casse di casse (Teorema 0.4)",[["p | n perché p ≤ n.","Size says nothing about dividing."],["n | p.","Backwards: p divides n."]]]],
+ kevin:["Perché un crivello fino a 120 ha bisogno solo dei primi 2, 3, 5 e 7?","√120 < 11, so every composite up to 120 has a prime divisor of at most 7.",[["Perché 120 = 2 · 3 · 4 · 5.","Il motivo è √120 < 11, non una fattorizzazione di 120."]]],
+ dist:"Se un numero si spezza in due fattori, il più piccolo è al massimo la sua radice quadrata. Un divisore primo di quel fattore più piccolo è ancora più piccolo, e divide anche il numero di partenza."},
+
+{id:"n5l",chn:5,ref:"Lemma 5.4",title:"Il lemma di Euclide per i primi",method:"Casi, con il lemma di Euclide",
+ stmt:"Se un primo p divide ab, allora p | a oppure p | b. Più in generale, se p divide un prodotto di più numeri, ne divide uno.",given:"p è primo e p | ab",
+ steps:[
+  ["Supponiamo p ∤ a.","Per dimostrare «p | a oppure p | b», mostra che se la prima non vale, vale la seconda",[["Supponiamo p | a.","Allora non resta niente da dimostrare. Il caso interessante è p ∤ a."],["Supponiamo p ∤ ab.","L’ipotesi è p | ab."]]],
+  ["Allora MCD(p, a) = 1.","I divisori positivi di p sono solo 1 e p, e p ∤ a",[["Allora MCD(p, a) = p.","Vorrebbe dire p | a, che abbiamo supposto falso."],["Allora MCD(p, a) = a.","Vorrebbe dire a | p, vero solo per a = ±1 o ±p."]]],
+  ["Quindi p | b.","Lemma di Euclide (Lemma 4.1): p | ab e MCD(p, a) = 1",[["Quindi p = b.","Divide, non è uguale."],["Quindi p | a, dopotutto.","Abbiamo supposto p ∤ a. Il lemma di Euclide atterra su b."]]],
+  ["Per più fattori, usa l’induzione: p | a₁(a₂⋯aᵣ) dà p | a₁ oppure p | a₂⋯aᵣ, e il secondo prodotto ha un fattore in meno.","Induzione sul numero di fattori",[["Per più fattori, p li divide tutti.","Ne basta uno: 2 divide 3 · 4 · 5, ma non 3."],["Per più fattori, non funziona.","Funziona: raggruppa il prodotto come a₁ per il resto."]]]],
+ kevin:["Perché l’enunciato ha bisogno che p sia primo?","La seconda riga usa che p non ha divisori oltre a 1 e p. Con 6: 6 divide 4 · 9 = 36, ma non divide né 4 né 9.",[["Non ne ha bisogno: funziona per ogni numero.","See Kevin’s casebook: 6 divides 4 · 9 = 36, but neither 4 nor 9."]]],
+ dist:"Se un primo non divide a, non ha fattori in comune con a, perché i suoi unici fattori sono 1 e sé stesso. Allora il lemma di Euclide spinge il primo su b."},
+
+{id:"n5f",chn:5,ref:"Teorema 5.5",title:"Teorema fondamentale dell’aritmetica",method:"Induzione forte, poi il più piccolo controesempio",
+ stmt:"Ogni intero n > 1 è un prodotto di primi, e questo prodotto è unico a meno dell’ordine dei fattori.",given:"n > 1 è un intero",
+ steps:[
+  ["Esistenza, per induzione forte: se n è primo, è un prodotto di un solo primo.","Un singolo primo conta come prodotto di un solo primo",[["Se n è primo, n = 1 · n non è un prodotto di primi.","Un singolo primo conta come prodotto di un solo primo. 1 non è primo e non compare mai."],["Ogni n è primo.","Composites exist: 6 = 2 · 3."]]],
+  ["Altrimenti n = ab con 1 < a, b < n. Allora a e b sono prodotti di primi, quindi lo è anche n.","Ipotesi di induzione forte: ogni numero da 2 a n − 1 è un prodotto di primi",[["Altrimenti n = ab con 1 < a, b < n, e a e b sono primi.","Non è detto che lo siano: 24 = 4 · 6. Usa l’ipotesi di induzione."],["Altrimenti n = 1 · n, un prodotto di primi per induzione.","n non è più piccolo di n. I fattori devono essere strettamente più piccoli."]]],
+  ["Unicità: supponiamo che qualche numero abbia due diverse fattorizzazioni in primi, e sia n il più piccolo di questi numeri: n = p₁⋯pᵣ = q₁⋯qₛ.","Buon ordinamento: prendi il più piccolo controesempio",[["Supponiamo che 12 abbia due fattorizzazioni.","Dobbiamo escludere ogni numero, non provarne uno."],["Sia n = p₁⋯pᵣ = q₁⋯qₛ con ogni pᵢ = qᵢ.","Questo presuppone quello che vogliamo dimostrare."]]],
+  ["p₁ divide q₁⋯qₛ, quindi p₁ | qⱼ per un certo j, e quindi p₁ = qⱼ.","Lemma 5.4; l’unico divisore di un primo maggiore di 1 è il primo stesso",[["p₁ divide q₁⋯qₛ, quindi p₁ = q₁.","Il Lemma 5.4 dice che p₁ divide qualche qⱼ, non per forza il primo."],["p₁ < qⱼ.","Sono uguali: qⱼ è primo e p₁ > 1 lo divide."]]],
+  ["Semplifica p₁ = qⱼ: n/p₁ è più piccolo di n e ha ancora due fattorizzazioni diverse. Questo contraddice la scelta di n.","Togliere lo stesso primo da due liste diverse lascia due liste diverse",[["Semplifica p₁: ora n/p₁ è primo.","Non è detto che sia primo. Il punto è che è più piccolo e ha due fattorizzazioni."],["Semplifica p₁ = qⱼ: quindi le due fattorizzazioni erano uguali.","Non ancora: otteniamo un controesempio più piccolo, il che è impossibile."]]]],
+ kevin:["Nel Mercato di Hilbert, 693 = 9 · 77 = 21 · 33. Quale riga di questa dimostrazione lì non funziona?","La riga che usa il Lemma 5.4: nel Mercato, 9 divide 21 · 33 ma non divide né 21 né 33.",[["La parte dell’esistenza.","Anche nel Mercato l’esistenza funziona. È l’unicità a rompersi, perché il Lemma 5.4 non vale."]]],
+ dist:"Spezza un numero in fattori più piccoli finché restano solo primi. Per l’unicità, prendi il più piccolo numero con due fattorizzazioni: un primo da una parte deve dividere, e quindi essere uguale a, un primo dall’altra parte, e semplificarlo dà un numero così più piccolo, il che è impossibile."},
+
+{id:"n5d",chn:5,ref:"Corollario 5.6",title:"Divisori dai primi",method:"Unicità, poi conteggio",
+ stmt:"Se n = p₁^e₁ ⋯ pₖ^eₖ, i divisori positivi di n sono i numeri p₁^f₁ ⋯ pₖ^fₖ con 0 ≤ fᵢ ≤ eᵢ. Quindi n ha τ(n) = (e₁ + 1)⋯(eₖ + 1) divisori.",given:"n = p₁^e₁ ⋯ pₖ^eₖ, con primi pᵢ diversi",
+ steps:[
+  ["Se d | n, scrivi n = dm con m intero positivo.","Definizione di divide",[["Se d | n, allora d è uno dei primi pᵢ.","6 divide 12 = 2² · 3, e 6 non è primo."],["Se d | n, scrivi d = nm.","Backwards: n = dm."]]],
+  ["Mettendo insieme le fattorizzazioni di d e di m si ottiene una fattorizzazione di n.","Moltiplica i due prodotti di primi",[["La fattorizzazione di d è la fattorizzazione di n.","d è solo una parte di n; m fornisce il resto."],["Quindi d e m usano gli stessi primi.","Non serve, ed è falso: 12 = 4 · 3."]]],
+  ["Quindi d usa solo i primi p₁, …, pₖ, ogni pᵢ al massimo eᵢ volte: d = p₁^f₁ ⋯ pₖ^fₖ con 0 ≤ fᵢ ≤ eᵢ.","Unicità della fattorizzazione (Teorema 5.5)",[["Quindi d può usare un primo che n non usa.","Allora n avrebbe due fattorizzazioni, una con quel primo e una senza: impossibile per l’unicità."],["Quindi fᵢ = eᵢ per ogni i.","fᵢ può essere qualsiasi valore da 0 a eᵢ: 2 divide 12 con esponente 1 < 2."]]],
+  ["Viceversa, ogni prodotto di questo tipo divide n: n = d · p₁^(e₁−f₁) ⋯ pₖ^(eₖ−fₖ).","Tutti gli esponenti eᵢ − fᵢ sono ≥ 0",[["Viceversa, ogni prodotto dei pᵢ divide n.","Gli esponenti devono restare al massimo eᵢ: 2³ non divide 12."],["Viceversa, d divide n solo se d è primo.","1, 4 e 6 dividono 12."]]],
+  ["Ogni fᵢ ha eᵢ + 1 scelte, quindi τ(n) = (e₁ + 1)⋯(eₖ + 1).","Principio di moltiplicazione; liste di esponenti diverse danno numeri diversi (unicità)",[["Ogni fᵢ ha eᵢ scelte, quindi τ(n) = e₁⋯eₖ.","Anche fᵢ = 0 è una scelta: 0, 1, …, eᵢ."],["τ(n) = e₁ + ⋯ + eₖ + 1.","Choices multiply: 12 = 2² · 3 has 3 · 2 = 6 divisors."]]]],
+ kevin:["Perché due liste di esponenti diverse non possono mai dare lo stesso divisore?","Unicità della fattorizzazione (Teorema 5.5).",[["Perché i primi sono dispari.","2 è primo. Il motivo è l’unicità."]]],
+ dist:"Un divisore e il suo compagno moltiplicati danno n, quindi per l’unicità il divisore è costruito con i primi di n, senza mai usarne uno più volte di quante lo usi n. Ogni esponente si sceglie per conto suo, quindi i numeri di scelte si moltiplicano."},
+
+{id:"n5k",chn:5,ref:"Teorema 5.7",title:"I numeri perfetti di Euclide",method:"Calcolo diretto",
+ stmt:"Se q = 2ᵏ⁺¹ − 1 è primo, allora n = 2ᵏq è perfetto.",given:"k ≥ 1 e q = 2ᵏ⁺¹ − 1 è primo (quindi q è dispari)",
+ steps:[
+  ["I divisori di n = 2ᵏq sono 2ⁱ e 2ⁱq per 0 ≤ i ≤ k.","Corollario 5.6, perché n = 2ᵏ · q¹ con q primo dispari",[["I divisori di n sono 2ⁱ per 0 ≤ i ≤ k.","Anche q e i suoi multipli 2ⁱq dividono n."],["I divisori di n sono 1, 2, q e n.","28 = 4 · 7 ha anche i divisori 4 e 14."]]],
+  ["La loro somma è (1 + 2 + ⋯ + 2ᵏ)(1 + q).","Sviluppa: ogni 2ⁱ incontra 1 e q esattamente una volta",[["La loro somma è (1 + 2 + ⋯ + 2ᵏ) + q.","I divisori 2ⁱq sommati danno q(1 + ⋯ + 2ᵏ), non q."],["La loro somma è 2ᵏ(1 + q).","Compaiono tutte le potenze 1, 2, …, 2ᵏ, non solo 2ᵏ."]]],
+  ["1 + 2 + ⋯ + 2ᵏ = 2ᵏ⁺¹ − 1 = q, e 1 + q = 2ᵏ⁺¹.","Somma geometrica: se S = 1 + 2 + ⋯ + 2ᵏ, allora 2S − S = 2ᵏ⁺¹ − 1",[["1 + 2 + ⋯ + 2ᵏ = 2ᵏ⁺¹.","Sbagliato di uno: 1 + 2 + 4 = 7 = 2³ − 1."],["1 + 2 + ⋯ + 2ᵏ = k(k + 1)/2.","Questo è 1 + 2 + 3 + ⋯ + k, non le potenze di 2."]]],
+  ["Quindi i divisori sommati danno q · 2ᵏ⁺¹ = 2 · 2ᵏq = 2n, e senza n stesso danno n.","Definizione di perfetto: i divisori diversi da n sommati danno n",[["Quindi i divisori, n compreso, sommati danno n.","Con n compreso, la somma è 2n."],["Quindi n è primo.","n = 2ᵏq è pari e maggiore di 2, quindi è composto."]]]],
+ kevin:["Dove ha usato la dimostrazione che q è primo?","Nella prima riga: se q fosse composto, n avrebbe più divisori (Corollario 5.6).",[["Da nessuna parte.","Prova k = 3: q = 15 non è primo, e 8 · 15 = 120 non è perfetto."]]],
+ dist:"Quando q è primo, i divisori di 2ᵏq sono le potenze di 2 e quelle potenze per q. Sommandoli ottieni (2ᵏ⁺¹ − 1) per 2ᵏ⁺¹, cioè il doppio di n. Togli n, e resta n."},
+
+/* ---------- Chapter 6 ---------- */
+{id:"n6c",chn:6,ref:"Teorema 6.1",title:"Stessa tacca, stessa classe",method:"Due direzioni",
+ stmt:"a ≡ b (mod m) esattamente quando a e b lasciano lo stesso resto nella divisione per m. Quindi gli interi si dividono in esattamente m classi.",given:"m > 0; a ≡ b (mod m) vuol dire m | a − b",
+ steps:[
+  ["Scrivi a = qm + r e b = q′m + r′ con 0 ≤ r, r′ < m.","Algoritmo della divisione (Teorema 1.1)",[["Scrivi a = qm e b = q′m.","Non tutti i numeri sono multipli di m. Il punto sono i resti."],["Scrivi a = qm + r e b = qm + r.","Le stesse lettere obbligherebbero a = b."]]],
+  ["Allora a − b = (q − q′)m + (r − r′).","Sottrai",[["Allora a − b = (q − q′)m.","I resti spariscono solo quando sono uguali."],["Allora a − b = (q + q′)m + (r + r′).","Sottrai, non sommare."]]],
+  ["Se r = r′, allora a − b = (q − q′)m, quindi m | a − b: a ≡ b.","Definizione di congruenza",[["Se r = r′, allora a = b.","7 e 12 lasciano entrambi 2 modulo 5, ma 7 ≠ 12."],["Se r = r′, allora m | a + b.","La differenza, non la somma."]]],
+  ["Viceversa, se m | a − b, allora m | r − r′, e |r − r′| < m, quindi r = r′.","r − r′ = (a − b) − (q − q′)m, e l’unico multiplo di m strettamente tra −m e m è 0",[["Viceversa, se m | a − b, allora r − r′ = m.","|r − r′| < m, quindi non può essere m."],["Viceversa, se m | a − b, allora a = b.","Congruo non vuol dire uguale."]]],
+  ["Quindi ≡ vuol dire «stesso resto», che si comporta come l’uguaglianza. Ogni intero ha esattamente un resto, quindi le classi sono esattamente m.","L’uguaglianza dei resti è riflessiva, simmetrica e transitiva; i resti sono unici (Teorema 1.1)",[["Quindi ci sono m − 1 classi.","I resti sono 0, 1, …, m − 1: sono m."],["Quindi ci sono infinite classi.","Infinitely many numbers, but only m remainders."]]]],
+ kevin:["Dove si usa l’unicità del resto?","Nell’ultima riga: ogni intero sta in esattamente una classe.",[["Nella riga «se r = r′, allora m | a − b».","Quella riga ha bisogno solo che i resti esistano."]]],
+ dist:"Due numeri sulla stessa tacca dell’orologio da m differiscono di giri interi, e due numeri che differiscono di giri interi lasciano lo stesso resto. Quindi la congruenza è semplicemente «stesso resto», e c’è esattamente un resto per ogni tacca."},
+
+{id:"n6p",chn:6,ref:"Teorema 6.2",title:"Gli orologi sottraggono ed elevano a potenza",method:"Raggruppamento, poi induzione",
+ stmt:"Se a ≡ b e c ≡ d (mod m), allora a − c ≡ b − d, e aᵏ ≡ bᵏ (mod m) per ogni k ≥ 1.",given:"m | a − b e m | c − d",
+ steps:[
+  ["(a − c) − (b − d) = (a − b) − (c − d), una differenza di due multipli di m, quindi a − c ≡ b − d.","Raggruppa; una differenza di multipli di m è un multiplo di m",[["(a − c) − (b − d) = (a − b) + (c − d).","Sign: −c + d = −(c − d)."],["Sull’orologio non si possono fare differenze.","La sottrazione funziona come l’addizione: m divide la differenza raggruppata."]]],
+  ["Potenze: per k = 1, a¹ ≡ b¹ è il dato a ≡ b.","Caso base dell’induzione",[["Per k = 0, a⁰ ≡ b⁰ è il dato a ≡ b.","Per k = 0 dice 1 ≡ 1. Il dato a ≡ b è il caso k = 1."],["Per k = 2, a² ≡ b² perché ha funzionato per 2 ≡ 7 (mod 5).","Un esempio non è un caso base. k = 1 è esattamente l’ipotesi."]]],
+  ["Supponiamo aᵏ⁻¹ ≡ bᵏ⁻¹. Moltiplica per a ≡ b: aᵏ = aᵏ⁻¹ · a ≡ bᵏ⁻¹ · b = bᵏ.","Passo induttivo: la regola dell’orologio per i prodotti con c = aᵏ⁻¹ e d = bᵏ⁻¹ (ricetta da banco Gli orologi moltiplicano)",[["Supponiamo aᵏ ≡ bᵏ. Allora aᵏ ≡ bᵏ.","È circolare: supponi il caso k − 1, poi dimostra il caso k."],["aᵏ ≡ bᵏ perché a ≡ b vuol dire a = b.","Congruo non è uguale: 2 ≡ 7 (mod 5)."]]],
+  ["Quindi aᵏ ≡ bᵏ (mod m) per ogni k ≥ 1.","Induzione",[["Quindi aᵏ ≡ aˡ ogni volta che k ≡ l (mod m).","Falso: 2² = 4 ma 2⁷ = 128 ≡ 3 (mod 5). Gli esponenti vivono su un altro orologio (Capitolo 8)."],["Quindi kᵃ ≡ kᵇ.","La regola sposta la base, mai l’esponente."]]]],
+ kevin:["2 ≡ 7 (mod 5). È vero che 2² ≡ 2⁷ (mod 5)?","No: 4 contro 128 ≡ 3. Le regole cambiano le basi, mai gli esponenti.",[["Sì, per le regole dell’orologio.","Le regole dell’orologio sostituiscono una base con una base congrua. Non dicono niente sugli esponenti."]]],
+ dist:"La sottrazione è un raggruppamento, proprio come l’addizione. Per le potenze, sali un gradino alla volta: se le potenze coincidono sull’orologio, moltiplicarle entrambe per numeri che coincidono le lascia coincidenti."},
+
+{id:"n6n",chn:6,ref:"Corollario 6.3",title:"La prova del nove e dell’undici",method:"Regole dell’orologio",
+ stmt:"Se n ha cifre dₖ … d₁d₀, allora n ≡ d₀ + d₁ + ⋯ + dₖ (mod 9) e n ≡ d₀ − d₁ + d₂ − ⋯ (mod 11).",given:"n = dₖ … d₁d₀ in base 10",
+ steps:[
+  ["n = d₀ + d₁ · 10 + d₂ · 10² + ⋯ + dₖ · 10ᵏ.","Valore posizionale",[["n = d₀ + d₁ + ⋯ + dₖ.","Questa è la somma delle cifre, proprio la cosa che vogliamo confrontare con n."],["n = d₀ · d₁ ⋯ dₖ.","Il valore posizionale somma le cifre per le potenze di 10."]]],
+  ["10 ≡ 1 (mod 9), quindi 10ⁱ ≡ 1ⁱ = 1 (mod 9).","9 | 10 − 1; la regola dell’orologio per le potenze",[["10 ≡ 0 (mod 9).","10 − 0 = 10 non è un multiplo di 9; 10 − 1 = 9 sì."],["10ⁱ ≡ i (mod 9).","Le potenze di 1 sono 1: 100 = 99 + 1."]]],
+  ["Quindi n ≡ d₀ + d₁ + ⋯ + dₖ (mod 9).","Regole dell’orologio per somme e prodotti",[["Quindi n = d₀ + d₁ + ⋯ + dₖ.","Congrui modulo 9, non uguali: 47 e 4 + 7 = 11 differiscono di 36."],["Quindi 9 divide n.","Solo quando la somma delle cifre è un multiplo di 9."]]],
+  ["10 ≡ −1 (mod 11), quindi 10ⁱ ≡ (−1)ⁱ, e n ≡ d₀ − d₁ + d₂ − ⋯ (mod 11).","11 | 10 − (−1); regole dell’orologio",[["10 ≡ 1 (mod 11), quindi n ≡ la somma delle cifre.","10 − 1 = 9 non è un multiplo di 11. Usa 10 ≡ −1."],["10ⁱ ≡ −1 per ogni i.","(−1)ⁱ alternates: 100 = 99 + 1 ≡ +1."]]]],
+ kevin:["La prova del nove può scoprire lo scambio di due cifre?","No: uno scambio non cambia la somma delle cifre, quindi modulo 9 è invisibile.",[["Sì: il numero cambia, quindi cambia il suo resto.","La somma delle cifre, e con essa il resto modulo 9, resta la stessa."]]],
+ dist:"Dieci è uno più di nove, quindi ogni potenza di dieci è uno più di un multiplo di nove, e ogni cifra conta come sé stessa. Dieci è uno meno di undici, quindi le potenze di dieci alternano più uno e meno uno."},
+
+{id:"n6q",chn:6,ref:"Proposizione 6.4",title:"Quadrati sull’orologio",method:"Casi, poi numeri vicini",
+ stmt:"Ogni quadrato è ≡ 0 o 1 (mod 4). Ogni quadrato dispari è ≡ 1 (mod 8).",given:"n è un intero",
+ steps:[
+  ["n ≡ 0, 1, 2 o 3 (mod 4).","Teorema 6.1: modulo 4 ci sono quattro classi",[["n ≡ 1 o 3 (mod 4).","I numeri pari sono ≡ 0 o 2."],["n ≡ 0 o 1 (mod 4).","Questa è l’affermazione per i quadrati, non per tutti gli interi."]]],
+  ["I loro quadrati sono 0, 1, 4 ≡ 0 e 9 ≡ 1: ogni quadrato è ≡ 0 o 1 (mod 4).","Regole dell’orologio: n ≡ r dà n² ≡ r²",[["I loro quadrati sono 0, 1, 4, 9, quindi un quadrato può essere ≡ 2 o 3.","Mettili sull’orologio: 4 ≡ 0 e 9 ≡ 1."],["2² ≡ 2 (mod 4).","4 ≡ 0 (mod 4)."]]],
+  ["Per n = 2k + 1 dispari, n² = 4k² + 4k + 1 = 4k(k + 1) + 1.","Sviluppa",[["n² = 4k² + 1.","Manca il termine centrale 4k."],["n² = 2k² + 1.","(2k)² = 4k²."]]],
+  ["k(k + 1) è pari, quindi 8 | 4k(k + 1), e n² ≡ 1 (mod 8).","Di due numeri vicini, uno è pari (Capitolo 0); pari × qualsiasi = pari",[["k(k + 1) è dispari.","Uno tra k e k + 1 è pari, quindi il prodotto è pari."],["4k(k + 1) è un multiplo di 8 perché 4 · 2 = 8.","Solo perché k(k + 1) è pari. Di’ perché lo è."]]]],
+ kevin:["Perché nessun numero ≡ 3 (mod 4) è somma di due quadrati?","I quadrati sono ≡ 0 o 1, quindi due di loro sommati danno 0, 1 o 2.",[["Perché 3 è primo.","Anche 7 ≡ 3. Il punto è che i quadrati cadono solo su 0 e 1."]]],
+ dist:"Controlla le quattro tacche dell’orologio da 4: i loro quadrati cadono solo su 0 e 1. Un quadrato dispari è quattro volte il prodotto di due numeri vicini, più uno, e tra due numeri vicini ce n’è sempre uno pari, quindi è uno più di un multiplo di otto."},
+
+{id:"n6i",chn:6,ref:"Teorema 6.5",title:"Chi si può annullare",method:"Due direzioni, poi unicità",
+ stmt:"a ha un inverso modulo m se e solo se MCD(a, m) = 1. L’inverso è unico sull’orologio.",given:"Un inverso di a modulo m è un x con ax ≡ 1 (mod m)",
+ steps:[
+  ["Se MCD(a, m) = 1, Bézout dà ax + my = 1 per certi interi x, y.","Teorema 3.2",[["Se MCD(a, m) = 1, allora a · 1 ≡ 1.","a · 1 = a, che è ≡ 1 solo quando a ≡ 1."],["Se MCD(a, m) = 1, allora ax = 1 per un certo intero x.","Solo a = ±1 ha un inverso intero. Serve ax ≡ 1, non ax = 1."]]],
+  ["Allora ax − 1 = −my è un multiplo di m, quindi ax ≡ 1 (mod m).","Definizione di congruenza",[["Allora ax = 1.","ax = 1 − my, che è ≡ 1 modulo m, non uguale a 1."],["Allora my ≡ 1.","my è un multiplo di m, quindi my ≡ 0."]]],
+  ["Viceversa, se ax ≡ 1, allora ax − 1 = mk per un certo intero k.","Definizione di congruenza",[["Viceversa, se ax ≡ 1, allora a = 1/x.","Sull’orologio non ci sono frazioni. Scrivi ax − 1 = mk."],["Viceversa, se ax ≡ 1, allora m | a.","ax ≡ 1 says m | ax − 1."]]],
+  ["Ogni divisore comune di a e m divide ax − mk = 1, quindi MCD(a, m) = 1.","Casse mescolate",[["Ogni divisore comune di a e m divide ax, quindi è 1.","Divide ax e mk, quindi divide la loro differenza, 1."],["Quindi MCD(a, m) = x.","L’MCD divide 1, quindi è 1."]]],
+  ["Unicità: se ax ≡ 1 e ax′ ≡ 1, allora x′ ≡ (xa)x′ = x(ax′) ≡ x.","Moltiplica per x, raggruppa, regole dell’orologio",[["Se ax ≡ ax′, semplifica a.","Semplificare è proprio quello che stiamo costruendo. Moltiplica invece per l’inverso x."],["Allora x = x′ come interi.","Solo sull’orologio: 3 e 10 sono entrambi inversi di 5 modulo 7."]]]],
+ kevin:["Perché 2 non ha inverso sull’orologio da 4?","MCD(2, 4) = 2: 2x è sempre pari, quindi 2x − 1 è dispari e mai un multiplo di 4.",[["Perché 2 è primo.","2 è primo. Il problema è MCD(2, 4) = 2."]]],
+ dist:"Un numero si può annullare sull’orologio da m esattamente quando un suo multiplo è uno più di un certo numero di giri completi, e questo è esattamente un mix di Bézout uguale a 1. Due numeri che lo annullano coincidono sull’orologio, perché ciascuno è uguale a sé stesso per a per l’altro."},
+
+{id:"n6x",chn:6,ref:"Corollario 6.6",title:"Semplificare, riparato",method:"Usa gli inversi",
+ stmt:"(a) Se MCD(c, m) = 1 e ac ≡ bc (mod m), allora a ≡ b (mod m). (b) Se p è primo, ogni a ≢ 0 (mod p) ha un inverso modulo p.",given:"Teorema 6.5 e le regole dell’orologio",
+ steps:[
+  ["(a) MCD(c, m) = 1, quindi c ha un inverso c⁻¹ con cc⁻¹ ≡ 1 (mod m).","Teorema 6.5",[["(a) MCD(c, m) = 1, quindi c ≡ 1.","Coprimo non vuol dire ≡ 1: MCD(3, 7) = 1 e 3 ≢ 1."],["(a) Dividi ac ≡ bc per c.","La divisione è proprio ciò che può fallire su un orologio. Usa un inverso."]]],
+  ["Moltiplica ac ≡ bc per c⁻¹: a ≡ a(cc⁻¹) = (ac)c⁻¹ ≡ (bc)c⁻¹ = b(cc⁻¹) ≡ b.","Regole dell’orologio (Teorema 6.2) e raggruppamento",[["Allora a = b.","a ≡ b sull’orologio, non a = b."],["Allora ac⁻¹ ≡ bc⁻¹.","Moltiplica ac e bc per c⁻¹, così le c si semplificano."]]],
+  ["(b) Se p è primo e p ∤ a, allora MCD(a, p) = 1.","I divisori positivi di p sono solo 1 e p",[["(b) Se p è primo, MCD(a, p) = 1 per ogni a.","Non per a = p o a = 2p."],["(b) MCD(a, p) = a.","Solo se a | p."]]],
+  ["Quindi a ha un inverso modulo p.","Teorema 6.5",[["Quindi a ≡ 1 (mod p).","a ha un inverso; non è detto che sia 1."],["Quindi a è primo.","a può essere qualsiasi numero non divisibile per p."]]]],
+ kevin:["2 · 1 ≡ 2 · 3 (mod 4). Perché non possiamo semplificare il 2?","MCD(2, 4) = 2, quindi 2 non ha inverso sull’orologio da 4, e infatti 1 ≢ 3.",[["Possiamo: 1 ≡ 3 (mod 4).","4 non divide 3 − 1 = 2."]]],
+ dist:"Quando c non ha niente in comune con m, si può annullare sull’orologio da m, quindi moltiplicare per il numero che lo annulla lo semplifica. Su un orologio primo ogni tacca non nulla non ha niente in comune con p, quindi ognuna si può annullare."},
+
+{id:"n6g",chn:6,ref:"Teorema 6.7",title:"Il teorema del cancello",method:"Traduci nel Capitolo 4",
+ stmt:"Sia g = MCD(a, m). Allora ax ≡ b (mod m) ha una soluzione se e solo se g | b, e in quel caso ha esattamente g soluzioni sull’orologio da m.",given:"a, b e m > 0 sono interi",
+ steps:[
+  ["ax ≡ b (mod m) ha una soluzione esattamente quando ax − my = b per certi interi x, y.","Definizione di congruenza: m | ax − b",[["…esattamente quando ax = b.","Su un orologio ax deve solo cadere su b: ax − b è un multiplo di m."],["…esattamente quando a | b.","3x ≡ 4 (mod 7) ha una soluzione, anche se 3 non divide 4."]]],
+  ["Quell’equazione è risolubile esattamente quando g | b.","La leggenda dei fabbri (Corollario 3.3) con pesi a e −m",[["…esattamente quando MCD(a, b) = 1.","Il test riguarda MCD(a, m) e b."],["…esattamente quando m | b.","3x ≡ 4 (mod 7) è risolubile, e 7 non divide 4."]]],
+  ["Se x₀ è una soluzione, ogni soluzione è x = x₀ + t · m/g per un intero t.","Tutte le soluzioni (Teorema 4.2), con coefficienti a e −m",[["Ogni soluzione è x = x₀ + tm.","I passi sono m/g, più piccoli di m quando g > 1: 2x ≡ 0 (mod 4) ha x = 0 e x = 2."],["La soluzione è unica.","Con g > 1 sull’orologio ce ne sono g."]]],
+  ["x₀ + t · m/g e x₀ + t′ · m/g sono la stessa tacca esattamente quando m | (t − t′) · m/g, cioè quando g | t − t′.","Dividi sia m sia (t − t′) · m/g per m/g",[["…esattamente quando t = t′.","t = 0 e t = g danno la stessa tacca: differiscono di m."],["…esattamente quando m | t − t′.","Dividing by m/g leaves g | t − t′."]]],
+  ["Quindi t = 0, 1, …, g − 1 danno tutte le tacche diverse: esattamente g soluzioni.","Ogni t cade sulla stessa tacca del suo resto modulo g",[["Quindi ci sono esattamente m/g soluzioni.","Le tacche si ripetono ogni g valori di t: g soluzioni."],["Quindi c’è esattamente una soluzione.","Only when g = 1."]]]],
+ kevin:["Quante soluzioni ha 6x ≡ 4 (mod 10), e quali sono?","MCD(6, 10) = 2 divide 4: due soluzioni, x ≡ 4 e x ≡ 9.",[["Nessuna, perché 6 non ha inverso modulo 10.","Niente inverso vuol dire niente semplificazione, ma il cancello è g | b, e 2 | 4."]]],
+ dist:"Risolvere sull’orologio è risolvere un’equazione diofantea, quindi lo stesso test dell’MCD apre il cancello. Le soluzioni avanzano a passi di m fratto g, e dopo g passi tornano sulla stessa tacca, quindi sono esattamente g."},
+
+{id:"n6b",chn:6,ref:"Teorema 6.8",title:"L’ISBN-10 scopre ogni refuso e ogni scambio",method:"Il lemma di Euclide per il primo 11",
+ stmt:"Se in un ISBN-10 valido si cambia una cifra, o si scambiano due cifre diverse, il risultato non è valido.",given:"Valido vuol dire che la somma pesata (pesi da 1 a 10) è ≡ 0 (mod 11); le cifre sono 0–9 o X = 10",
+ steps:[
+  ["Un refuso cambia d in d′ ≠ d in una posizione di peso w, e cambia la somma di w(d′ − d).","Cambia un solo termine della somma pesata",[["Un refuso cambia la somma di d′ − d.","La cifra è moltiplicata per il suo peso: w(d′ − d)."],["Un refuso cambia la somma di w + d′ − d.","Weights multiply: w · d becomes w · d′."]]],
+  ["1 ≤ w ≤ 10 e 1 ≤ |d′ − d| ≤ 10, quindi 11 non divide nessuno dei due.","I pesi vanno da 1 a 10; le cifre da 0 a 10",[["11 potrebbe dividere d′ − d.","Le cifre vanno da 0 a 10, quindi la differenza sta tra −10 e 10 e non è 0."],["w potrebbe essere 11.","I pesi vanno da 1 a 10."]]],
+  ["11 è primo, quindi 11 ∤ w(d′ − d): la somma non è più ≡ 0.","Il lemma di Euclide per i primi (Lemma 5.4)",[["11 ∤ w(d′ − d) perché il prodotto è minore di 11.","Il prodotto può arrivare a 100. Usa il Lemma 5.4."],["11 potrebbe dividere il prodotto anche senza dividere nessuno dei due fattori.","Non per un primo: Lemma 5.4."]]],
+  ["Uno scambio delle cifre d ≠ e in posizioni di peso w ≠ v cambia la somma di (we + vd) − (wd + ve) = (w − v)(e − d).","Raccogli",[["Uno scambio cambia la somma di (w + v)(e − d).","Factor carefully: we − wd + vd − ve = (w − v)(e − d)."],["Uno scambio non cambia mai la somma.","Casting out nines misses swaps; weights make them visible."]]],
+  ["Entrambi i fattori stanno tra −10 e 10 e non sono 0, quindi 11 ∤ (w − v)(e − d): la somma si sposta da 0.","Di nuovo il Lemma 5.4",[["w − v potrebbe essere 11.","Pesi da 1 a 10 differiscono al massimo di 9."],["e − d potrebbe essere 0.","Le cifre scambiate sono diverse."]]]],
+ kevin:["Perché l’ISBN usa 11, al prezzo di un simbolo in più, la X?","11 è primo, quindi un prodotto di due numeri non nulli minori di 11 non è mai un multiplo di 11. X sta per il valore di controllo 10.",[["Perché 11 ha due cifre.","Quello che conta è essere primo: sull’orologio da 10, 2 · 5 ≡ 0."]]],
+ dist:"Un refuso o uno scambio cambiano la somma pesata di un prodotto di due numeri, ciascuno non nullo e minore di 11. Siccome 11 è primo, un prodotto così non è mai un multiplo di 11, quindi la somma non può più cadere su 0."},
+
+{id:"n6u",chn:6,ref:"Teorema 6.9",title:"Che cosa sfugge al codice a barre",method:"Unità sull’orologio da 10",
+ stmt:"L’UPC scopre ogni refuso su una singola cifra. Scopre lo scambio di due cifre vicine d ed e a meno che d − e = ±5.",given:"I pesi dell’UPC si alternano 3, 1, 3, 1, …; valido vuol dire che la somma pesata è ≡ 0 (mod 10)",
+ steps:[
+  ["Un refuso cambia la somma di w(d′ − d), con w = 1 o 3.","Cambia un solo termine, e i pesi sono 1 e 3",[["Un refuso cambia la somma di 10(d′ − d).","I pesi sono 1 e 3."],["Un refuso cambia la somma di d′ + d.","Change = new − old = w(d′ − d)."]]],
+  ["MCD(w, 10) = 1, quindi w(d′ − d) ≡ 0 obbliga d′ ≡ d (mod 10).","Semplificare, riparato (Corollario 6.6)",[["w(d′ − d) ≡ 0 obbliga d′ ≡ d per qualsiasi peso w.","Con w = 2: 2 · 5 ≡ 0. Per semplificare serve MCD(w, 10) = 1."],["3 è primo, quindi possiamo semplificarlo.","Il motivo è MCD(3, 10) = 1, non che 3 sia primo."]]],
+  ["Due cifre diverse da 0 a 9 non sono mai congrue modulo 10, quindi ogni refuso viene scoperto.","Due cifre differiscono al massimo di 9",[["Due cifre potrebbero differire di 10.","Le cifre vanno da 0 a 9."],["Ogni refuso cambia la somma di 10.","La cambia di w(d′ − d), che non è mai un multiplo di 10."]]],
+  ["Uno scambio di cifre vicine cambia la somma di (3 − 1)(e − d) = 2(e − d), oppure di −2(e − d).","La stessa scomposizione dell’ISBN, con pesi 3 e 1",[["Uno scambio cambia la somma di 4(e − d).","Il fattore è (3 − 1), non (3 + 1)."],["Uno scambio cambia la somma di 3(e − d).","Raccogli: (w − v)(e − d) con w − v = ±2."]]],
+  ["10 | 2(e − d) esattamente quando 5 | e − d. Per cifre diverse, vuol dire e − d = ±5.","Dividi per 2; le cifre differiscono al massimo di 9",[["10 | 2(e − d) esattamente quando 10 | e − d.","Il 2 fornisce un fattore di 10, quindi basta 5 | e − d."],["Quindi nessuno scambio sfugge mai.","Scambia 0 e 5: la variazione è ±10 ≡ 0."]]]],
+ kevin:["Trova uno scambio di cifre vicine che sfugge al codice a barre.","27 diventa 72: le cifre differiscono di 5.",[["12 diventa 21.","La variazione è ±2, che non è ≡ 0 modulo 10: scoperto."]]],
+ dist:"Un refuso moltiplica la variazione per 1 o 3, che non hanno niente in comune con 10, quindi la variazione non sparisce mai. Uno scambio di cifre vicine moltiplica la variazione per 2, che ha un fattore in comune con 10, quindi le cifre che differiscono di 5 passano inosservate."},
+
+/* ---------- Chapter 7 ---------- */
+{id:"n7c",chn:7,ref:"Teorema 7.2",title:"Teorema cinese del resto",method:"Costruiscilo con Bézout",
+ stmt:"Se MCD(m, n) = 1, allora per ogni a e b il sistema x ≡ a (mod m), x ≡ b (mod n) ha una soluzione, e due soluzioni qualsiasi sono congrue modulo mn.",given:"MCD(m, n) = 1",
+ steps:[
+  ["Bézout dà mu + nv = 1 per certi interi u, v.","Teorema 3.2, perché MCD(m, n) = 1",[["mu + nv = mn.","Bézout produce il MCD, che è 1."],["m + n = 1.","Bézout needs coefficients: 3 · 3 − 2 · 4 = 1."]]],
+  ["nv = 1 − mu è ≡ 1 (mod m) e ≡ 0 (mod n). E mu è ≡ 0 (mod m) e ≡ 1 (mod n).","Leggi mu + nv = 1 su ciascun orologio",[["nv ≡ 0 (mod m).","nv = 1 − mu, che è 1 più di un multiplo di m."],["mu ≡ 1 (mod m).","mu è un multiplo di m, quindi mu ≡ 0 (mod m)."]]],
+  ["x = a · nv + b · mu è ≡ a · 1 + b · 0 = a (mod m) e ≡ a · 0 + b · 1 = b (mod n).","Regole dell’orologio (Teorema 6.2)",[["x = a + b funziona.","Modulo m dà a + b, non a."],["x = ab funziona.","Modulo m dà ab, non a."]]],
+  ["Se x e x′ risolvono entrambi il sistema, allora m | x − x′ e n | x − x′, quindi mn | x − x′.","Lemma 7.1 (due orologi d’accordo)",[["…quindi x = x′.","Le soluzioni sono tante: aggiungi mn. Coincidono modulo mn."],["…quindi m + n | x − x′.","Lemma 7.1 gives mn."]]],
+  ["Quindi in 0, 1, …, mn − 1 c’è esattamente una soluzione.","Ogni classe modulo mn ha esattamente un elemento in 0, …, mn − 1 (Teorema 6.1)",[["Quindi in 0, …, mn − 1 ci sono esattamente mn soluzioni.","Tutte le soluzioni coincidono modulo mn: lì ce n’è esattamente una."],["Quindi sopra mn non ci sono soluzioni.","Aggiungi mn a una soluzione e ne ottieni un’altra."]]]],
+ kevin:["Dove ha contato MCD(m, n) = 1?","Due volte: in Bézout (prima riga) e nel Lemma 7.1 (quarta riga).",[["Solo nell’ultima riga.","L'ultima riga è un conteggio. La coprimalità è stata usata in Bézout e nel Lemma 7.1."]]],
+ dist:"Bézout costruisce due interruttori: uno che segna 1 sul primo orologio e 0 sul secondo, e uno al contrario. Mescolali con le tacche volute e ottieni una soluzione. Due soluzioni coincidono su entrambi gli orologi, quindi coincidono sull’orologio grande."},
+
+{id:"n7r",chn:7,ref:"Teorema 7.3",title:"Leggere due orologi",method:"Due direzioni, con Bézout",
+ stmt:"Siano g = MCD(m, n), L = mcm(m, n). Il sistema x ≡ a (mod m), x ≡ b (mod n) ha una soluzione se e solo se g | a − b, e in quel caso le sue soluzioni sono esattamente una classe modulo L.",given:"m, n > 0 e interi a, b",
+ steps:[
+  ["Se x risolve entrambe, allora g | x − a e g | x − b, quindi g | (x − b) − (x − a) = a − b.","g divide m e n; un divisore comune di due numeri divide la loro differenza",[["…quindi g = a − b.","Divide, non è uguale."],["…quindi g | a + b.","La differenza: (x − b) − (x − a) = a − b."]]],
+  ["Viceversa, supponiamo a − b = gk, e Bézout dà mu + nv = g.","Teorema 3.2",[["Viceversa, Bézout dà mu + nv = 1.","Solo quando g = 1. In generale Bézout produce g."],["Viceversa, supponiamo a = b.","Sappiamo solo che g | a − b."]]],
+  ["Poni x = a − muk. Allora x ≡ a (mod m).","muk è un multiplo di m",[["Poni x = a + b.","In generale non è una soluzione."],["Poni x = a − mu.","Moltiplica per k: x = a − muk."]]],
+  ["x − b = gk − muk = (g − mu)k = nvk, quindi x ≡ b (mod n).","a − b = gk e g − mu = nv",[["x − b = gk, quindi x ≡ b.","Non dimenticare il −muk."],["x − b = muk.","x − b = (a − b) − muk = gk − muk."]]],
+  ["Due soluzioni differiscono di un multiplo comune di m e n, quindi di un multiplo di L, e aggiungere un multiplo di L trasforma una soluzione in un’altra soluzione. Quindi le soluzioni sono una classe modulo L.","Teorema 2.1 (multipli comuni)",[["Due soluzioni differiscono di un multiplo di mn.","Solo quando g = 1. In generale di un multiplo di L = mcm(m, n)."],["La soluzione è unica.","Unica modulo L, non come intero."]]]],
+ kevin:["x ≡ 1 (mod 4), x ≡ 0 (mod 6) ha una soluzione?","No: MCD(4, 6) = 2 non divide 1 − 0.",[["Sì, per il Teorema cinese del resto.","Il Teorema cinese del resto vuole moduli coprimi, e 4 e 6 hanno in comune 2."]]],
+ dist:"Ogni divisore comune dei due orologi divide la distanza tra gli obiettivi, quindi quella distanza dev’essere un multiplo dell’MCD. Quando lo è, Bézout costruisce una soluzione, e le soluzioni si ripetono esattamente ogni minimo comune multiplo."},
+
+{id:"n7m",chn:7,ref:"Corollario 7.4",title:"Tanti orologi",method:"Induzione",
+ stmt:"Se m₁, …, mᵣ sono coprimi a due a due, il sistema x ≡ aᵢ (mod mᵢ), i = 1, …, r, ha esattamente una soluzione modulo m₁m₂⋯mᵣ.",given:"MCD(mᵢ, mⱼ) = 1 ogni volta che i ≠ j",
+ steps:[
+  ["Induzione su r (per r = 1 non c’è niente da dimostrare). Supponiamo che le prime r − 1 congruenze equivalgano a un’unica congruenza x ≡ c (mod M), con M = m₁⋯mᵣ₋₁.","Ipotesi di induzione",[["Supponiamo il risultato per ogni r.","È circolare: supponi r − 1, poi dimostra r."],["Supponiamo M = m₁ + ⋯ + mᵣ₋₁.","Il modulo combinato è il prodotto."]]],
+  ["MCD(M, mᵣ) = 1: un primo che li divide entrambi dividerebbe qualche mᵢ con i < r, e anche mᵣ.","Lemma 5.4, e i moduli sono coprimi a due a due",[["MCD(M, mᵣ) = 1 perché nessun primo divide tutti gli m₁, …, mᵣ.","Non basta: prova 4, 6, 9."],["MCD(M, mᵣ) = mᵣ.","mᵣ è coprimo con ogni mᵢ."]]],
+  ["Applica il Teorema 7.2 a x ≡ c (mod M) e x ≡ aᵣ (mod mᵣ): esattamente una soluzione modulo Mmᵣ = m₁⋯mᵣ.","Teorema cinese del resto",[["Applica il Teorema 7.2 a tutte le r congruenze insieme.","Il Teorema 7.2 ne tratta due alla volta; per questo usiamo l’induzione."],["Moltiplica tra loro le soluzioni.","Le soluzioni si combinano con il Teorema cinese del resto, non moltiplicando."]]]],
+ kevin:["Perché conta «a due a due»? Prova 4, 6, 9.","Nessun primo divide tutti e tre, eppure 4 e 6 hanno in comune 2: x ≡ 1 (mod 4), x ≡ 0 (mod 6) non ha soluzione.",[["Non conta.","4, 6, 9 mostra che il sistema può fallire."]]],
+ dist:"Combina gli orologi due alla volta. Orologi che non hanno primi in comune tra loro non ne hanno nemmeno con il prodotto degli altri, quindi il Teorema cinese del resto continua ad applicarsi finché resta un solo orologio grande."},
+
+{id:"n7p",chn:7,ref:"Proposizione 7.5",title:"Coppie di posizioni",method:"Applica il Teorema 7.3",
+ stmt:"Una posizione t dello Tzolk’in (da 0 a 259) e una posizione h dell’Haab’ (da 0 a 364) cadono prima o poi nello stesso giorno se e solo se t ≡ h (mod 5).",given:"Entrambi i conteggi partono dal giorno 0",
+ steps:[
+  ["Il giorno x mostra la coppia (x mod 260, x mod 365).","Entrambi i conteggi partono dallo stesso giorno 0",[["Solo il giorno 0 mostra entrambe le posizioni.","Ogni giorno x mostra una posizione su ciascun quadrante."],["Il giorno x mostra x mod 18980.","Questa è la Ruota calendariale combinata. Servono i due quadranti."]]],
+  ["t e h cadono nello stesso giorno esattamente quando il sistema x ≡ t (mod 260), x ≡ h (mod 365) ha una soluzione.","Riformula la domanda",[["…esattamente quando t = h.","Le posizioni possono essere diverse: il giorno 300 mostra (40, 300)."],["…esattamente quando 260 | h − t.","Usa entrambe le congruenze; il test coinvolge l’MCD."]]],
+  ["MCD(260, 365) = 5.","260 = 2² · 5 · 13 e 365 = 5 · 73",[["MCD(260, 365) = 1.","Finiscono entrambi per 0 o 5: 5 li divide entrambi."],["MCD(260, 365) = 65.","13 non divide 365 = 5 · 73."]]],
+  ["Per il Teorema 7.3, una soluzione esiste esattamente quando 5 | t − h, cioè t ≡ h (mod 5).","Leggere due orologi",[["Per il Teorema cinese del resto c’è sempre una soluzione.","Quel teorema vuole MCD 1; qui l’MCD è 5."],["…esattamente quando 5 | t + h.","Il test riguarda la differenza."]]]],
+ kevin:["Quante delle 260 × 365 coppie capitano prima o poi?","Una su cinque: 260 · 365 / 5 = 18.980 coppie, la Ruota calendariale.",[["Tutte le 94.900 coppie.","Solo le coppie con t ≡ h (mod 5)."]]],
+ dist:"Un giorno mostra una posizione su ciascun quadrante, quindi una coppia di posizioni capita esattamente quando due condizioni sugli orologi possono valere insieme. I due quadranti hanno in comune il fattore 5, quindi le posizioni devono coincidere sull’orologio da 5."},
+
+{id:"n7s",chn:7,ref:"Proposizione 7.6",title:"Le soluzioni si moltiplicano",method:"Dividi l’orologio",
+ stmt:"Sia MCD(m, n) = 1 e f(x) un polinomio a coefficienti interi. Se f(x) ≡ 0 ha s soluzioni sull’orologio da m e t sull’orologio da n, ha esattamente st soluzioni sull’orologio da mn.",given:"MCD(m, n) = 1",
+ steps:[
+  ["mn | f(x) esattamente quando m | f(x) e n | f(x).","Lemma 7.1 per una direzione, casse di casse per l’altra",[["mn | f(x) esattamente quando m | f(x).","Servono sia m sia n."],["mn | f(x) esattamente quando m + n | f(x).","Il prodotto mn."]]],
+  ["Se m | f(x) dipende solo da x mod m.","Regole dell’orologio: x ≡ x′ (mod m) dà f(x) ≡ f(x′) (mod m)",[["Dipende solo da x mod mn.","Vero ma più debole: basta x mod m."],["Dipende dal numero x per intero.","Le regole dell’orologio ci permettono di sostituire x con la sua tacca."]]],
+  ["Quindi x è una soluzione modulo mn esattamente quando la sua coppia di tacche (x mod m, x mod n) è (una soluzione modulo m, una soluzione modulo n).","Le due righe precedenti",[["…esattamente quando x mod m = x mod n.","Le tacche possono essere diverse; ciascuna dev’essere una soluzione sul proprio orologio."],["…esattamente quando x è una soluzione modulo m.","Both clocks."]]],
+  ["Ci sono s · t coppie così, e ogni coppia è esattamente una tacca dell’orologio da mn.","Teorema cinese del resto (Teorema 7.2)",[["Ci sono s + t coppie così.","Pairs multiply: s choices times t choices."],["Alcune coppie non sono nessuna tacca dell’orologio da mn.","Ogni coppia è esattamente una tacca (Teorema 7.2)."]]]],
+ kevin:["x² ≡ 1 ha 2 soluzioni modulo 3 e 2 modulo 5. Quante modulo 15?","2 · 2 = 4: sono 1, 4, 11 e 14.",[["2: solo 1 e 14.","Anche 4² = 16 ≡ 1 e 11² = 121 ≡ 1 (mod 15)."]]],
+ dist:"Un numero risolve l’equazione sull’orologio grande esattamente quando la risolve su ciascun orologio piccolo, e lì contano solo le sue tacche. Il Teorema cinese del resto abbina ogni coppia di tacche piccole a esattamente una tacca grande, quindi i conteggi si moltiplicano."},
+
+{id:"n7f",chn:7,ref:"Corollario 7.7",title:"Quattro radici quadrate di 1",method:"Conta con la Proposizione 7.6",
+ stmt:"Se p e q sono primi dispari diversi, allora x² ≡ 1 ha esattamente quattro soluzioni modulo pq.",given:"p ≠ q primi dispari",
+ steps:[
+  ["Sull’orologio da p, x² ≡ 1 vuol dire p | (x − 1)(x + 1), quindi x ≡ 1 oppure x ≡ −1.","Lemma 5.4 (Capitolo 6, problema Navigatore 3)",[["x² ≡ 1 vuol dire x ≡ 1.","x ≡ −1 works too: (−1)² = 1."],["x² ≡ 1 ha p soluzioni.","Il Lemma 5.4 ne lascia solo due."]]],
+  ["1 ≢ −1 (mod p), perché p ∤ 2.","p è dispari",[["1 ≡ −1 su ogni orologio.","Solo sull’orologio da 2."],["1 ≢ −1 just because p > 1.","Per p = 2 coincidono. Il motivo è che p è dispari."]]],
+  ["Quindi x² ≡ 1 ha esattamente due soluzioni modulo p, e allo stesso modo esattamente due modulo q.","Le due righe precedenti",[["…esattamente una soluzione.","Due: 1 e −1."],["…esattamente quattro soluzioni modulo p.","Il quattro viene dal combinare due orologi."]]],
+  ["Per la Proposizione 7.6, x² ≡ 1 ha 2 · 2 = 4 soluzioni modulo pq: le coppie (±1, ±1).","MCD(p, q) = 1 per primi diversi",[["Ha 2 soluzioni modulo pq: 1 e −1.","Le coppie miste (1, −1) e (−1, 1) ne danno altre due."],["Ha 4 soluzioni perché pq ha quattro divisori.","Il conteggio viene dalle coppie di soluzioni (Proposizione 7.6)."]]]],
+ kevin:["4² ≡ 1 (mod 15). Che cosa ti dà questa radice in più?","15 divide (4 − 1)(4 + 1) ma nessuno dei due fattori, quindi MCD(4 − 1, 15) = 3 è un fattore di 15.",[["Niente: è una coincidenza.","Una strana radice quadrata di 1 spacca il modulo."]]],
+ dist:"Su ogni orologio primo solo 1 e meno 1 hanno quadrato 1, e sono diversi perché il primo è dispari. Abbinando le scelte sui due orologi si ottengono quattro tacche sull’orologio grande."},
+
+/* ---------- Chapter 8 ---------- */
+{id:"n8h",chn:8,ref:"Lemma 8.1",title:"Ogni lampada torna a casa",method:"Principio dei cassetti",
+ stmt:"Se MCD(a, m) = 1, esiste un k ≥ 1 con aᵏ ≡ 1 (mod m).",given:"MCD(a, m) = 1",
+ steps:[
+  ["Le potenze a, a², …, aᵐ⁺¹ sono m + 1 numeri su un orologio con m tacche, quindi aⁱ ≡ aʲ per certi i < j.","Principio dei cassetti",[["…quindi cadono tutte su tacche diverse.","m + 1 numeri su m tacche: due devono condividerne una."],["…quindi aᵐ ≡ 1.","Il principio dei cassetti dà due potenze uguali, non questo."]]],
+  ["a ha un inverso modulo m, e anche aⁱ.","MCD(a, m) = 1 (Teorema 6.5)",[["a ha un inverso perché a ≢ 0.","Sull’orologio da 4, 2 ≢ 0 non ha inverso."],["a ≡ 1.","Non serve, e di solito è falso."]]],
+  ["Semplifica aⁱ in aⁱ · 1 ≡ aⁱ · aʲ⁻ⁱ: aʲ⁻ⁱ ≡ 1, con k = j − i ≥ 1.","Semplificare, riparato (Corollario 6.6)",[["Dividi: aʲ/aⁱ = 1.","Sull’orologio si semplifica con un inverso. aʲ ≡ aⁱ non vuol dire uguali."],["Sottrai: aʲ − aⁱ ≡ 0, quindi a ≡ 1.","Semplifica invece aⁱ."]]]],
+ kevin:["Perché deve essere MCD(a, m) = 1? Prova a = 2, m = 4.","2, 4 ≡ 0, 0, 0, …: nessuna potenza è 1. Senza inverso il passo di semplificazione non funziona.",[["Non conta.","Le potenze di 2 modulo 4 restano bloccate su 0."]]],
+ dist:"Fai lampeggiare la lampada più volte di quante tacche abbia l’orologio, e due lampi devono cadere sulla stessa tacca. Siccome a si può annullare, semplifica i lampi precedenti: lo scarto tra i due riporta la lampada a casa, su 1."},
+
+{id:"n8o",chn:8,ref:"Teorema 8.2",title:"A casa esattamente nei multipli dell’ordine",method:"Algoritmo della divisione e minimalità",
+ stmt:"Sia d = ordₘ(a). Allora aᵏ ≡ 1 (mod m) se e solo se d | k. Più in generale, aᵏ ≡ aˡ esattamente quando k ≡ l (mod d).",given:"MCD(a, m) = 1; d è il più piccolo k ≥ 1 con aᵏ ≡ 1",
+ steps:[
+  ["Se k = dq, allora aᵏ = (aᵈ)^q ≡ 1^q = 1.","Regola dell’orologio per le potenze (Teorema 6.2); ricetta da banco Una lampada a casa resta a casa",[["aᵏ = aᵈ · q ≡ q.","(aᵈ)^q è una potenza, non un prodotto per q."],["aᵏ ≡ 1 perché k è grande.","La grandezza non c’entra."]]],
+  ["Viceversa, supponiamo aᵏ ≡ 1, e dividi: k = dq + r con 0 ≤ r < d.","Algoritmo della divisione (Teorema 1.1)",[["Viceversa, k = d.","k può essere 2d, 3d, …: dividi."],["Viceversa, dividi d per k.","Divide k by d."]]],
+  ["1 ≡ aᵏ = (aᵈ)^q · aʳ ≡ aʳ.","Regole dell’orologio",[["1 ≡ aᵏ = aᵈ · aʳ.","aᵏ = (aᵈ)^q · aʳ, e (aᵈ)^q ≡ 1."],["aʳ ≡ 0.","aʳ è un’unità; è ≡ 1."]]],
+  ["aʳ ≡ 1 con 0 ≤ r < d, e d è il più piccolo esponente positivo con questa proprietà, quindi r = 0: d | k.","Definizione di ordine",[["Quindi r = 1.","a¹ ≡ 1 solo se a ≡ 1."],["Quindi d = r.","r < d."]]],
+  ["Per k ≥ l: aᵏ ≡ aˡ esattamente quando aᵏ⁻ˡ ≡ 1, esattamente quando d | k − l.","Semplifica aˡ (un’unità), poi la prima parte",[["aᵏ ≡ aˡ esattamente quando k = l.","Gli esponenti vivono sull’orologio da d: 2³ ≡ 2⁰ (mod 7)."],["aᵏ ≡ aˡ esattamente quando m | k − l.","L’orologio degli esponenti ha d tacche, non m."]]]],
+ kevin:["ord₇(2) = 3. È vero che 2²⁰²⁶ ≡ 1 (mod 7)?","No: 2026 = 3 · 675 + 1, quindi 2²⁰²⁶ ≡ 2.",[["Sì, perché 2026 è pari.","L’ordine è 3, non 2."]]],
+ dist:"Ogni multiplo dell’ordine riporta la lampada a casa, perché casa elevata a qualsiasi potenza resta casa. Ogni altro esponente lascia un resto più piccolo dell’ordine, e la lampada tornerebbe a casa prima, cosa che l’ordine vieta."},
+
+{id:"n8f",chn:8,ref:"Teorema 8.3",title:"Il piccolo teorema di Fermat",method:"Mescola le tacche",
+ stmt:"Se p è primo e p ∤ a, allora a^(p−1) ≡ 1 (mod p). Per ogni intero a, aᵖ ≡ a (mod p).",given:"p è primo",
+ steps:[
+  ["Supponiamo p ∤ a. Nessuno tra a, 2a, …, (p − 1)a è ≡ 0 (mod p).","Lemma 5.4: p non divide né i né a",[["Qualche ia è ≡ 0.","Allora p dividerebbe i oppure a."],["Sono ≡ 1, 2, …, p − 1 in quest’ordine.","L’ordine cambia: modulo 7, 3 · 1 = 3, 3 · 2 = 6, 3 · 3 ≡ 2, …"]]],
+  ["Non ce ne sono due congrui: ia ≡ ja dà i ≡ j.","Semplifica a (Corollario 6.6)",[["Due di loro potrebbero essere congrui.","Semplifica a: allora i ≡ j."],["ia ≡ ja dà a ≡ 1.","Semplifica a, non i."]]],
+  ["Quindi a, 2a, …, (p − 1)a cadono sulle tacche 1, 2, …, p − 1 in un certo ordine.","p − 1 tacche non nulle diverse, su p − 1",[["…cadono su 0, …, p − 1.","Nessuno di loro cade su 0."],["…cadono su alcune delle tacche.","p − 1 tacche diverse tra p − 1: tutte."]]],
+  ["Moltiplica tra loro gli elementi di ciascuna lista: a^(p−1) · (p − 1)! ≡ (p − 1)! (mod p).","Regole dell’orologio; gli stessi fattori in un ordine diverso",[["a · (p − 1)! ≡ (p − 1)!.","Ci sono p − 1 fattori a."],["a^(p−1) + (p − 1)! ≡ (p − 1)!.","Moltiplica le liste, non sommarle."]]],
+  ["p ∤ (p − 1)!, quindi semplificalo: a^(p−1) ≡ 1.","Lemma 5.4 e Corollario 6.6",[["Dividi per (p − 1)! perché non è 0.","Sull’orologio semplifichiamo perché MCD((p − 1)!, p) = 1."],["(p − 1)! ≡ 0.","Nessuno dei suoi fattori è un multiplo di p."]]],
+  ["Moltiplica per a: aᵖ ≡ a. Se p | a, entrambi i membri sono ≡ 0, quindi aᵖ ≡ a per ogni a.","Regole dell’orologio",[["aᵖ ≡ 1 per ogni a.","Per a = p, aᵖ ≡ 0."],["aᵖ ≡ a solo quando p ∤ a.","Quando p | a, entrambi i membri sono 0, quindi vale anche allora."]]]],
+ kevin:["Dove usa la dimostrazione che p è primo?","Nel Lemma 5.4 e nella semplificazione. Sull’orologio da 4, 3³ = 27 ≡ 3, non 1.",[["Solo nel nome.","Prova m = 4: 3³ ≢ 1."]]],
+ dist:"Moltiplicare per a ogni tacca non nulla si limita a mescolare le tacche. Quindi il prodotto di tutte è lo stesso prima e dopo, tranne p − 1 fattori a in più, che moltiplicati devono dare 1."},
+
+{id:"n8e",chn:8,ref:"Corollario 8.4",title:"L’orologio degli esponenti",method:"Combina Fermat e l’ordine",
+ stmt:"Se p ∤ a, allora ordₚ(a) divide p − 1, e aᵏ ≡ aʳ (mod p) ogni volta che k ≡ r (mod p − 1).",given:"p è primo e p ∤ a",
+ steps:[
+  ["a^(p−1) ≡ 1 (mod p).","Fermat (Teorema 8.3)",[["aᵖ ≡ 1.","aᵖ ≡ a."],["a^(p−1) ≡ 0.","p ∤ a."]]],
+  ["Quindi ordₚ(a) divide p − 1.","Teorema 8.2",[["Quindi ordₚ(a) = p − 1.","Divide, non è uguale: ord₇(2) = 3."],["Quindi p − 1 divide ordₚ(a).","Backwards."]]],
+  ["Se k ≡ r (mod p − 1), allora l’ordine divide p − 1, che divide k − r, quindi aᵏ ≡ aʳ.","Casse di casse; Teorema 8.2",[["Se k ≡ r (mod p), allora aᵏ ≡ aʳ.","Gli esponenti vivono sull’orologio da p − 1."],["Se k = r + 1, allora aᵏ ≡ aʳ.","Solo quando a ≡ 1."]]]],
+ kevin:["Calcola 2²⁰²⁶ modulo 13.","2026 ≡ 10 (mod 12), quindi 2²⁰²⁶ ≡ 2¹⁰ = 1024 ≡ 10.",[["2026 ≡ 11 (mod 13), quindi 2²⁰²⁶ ≡ 2¹¹.","Gli esponenti si riducono modulo p − 1 = 12, non modulo 13."]]],
+ dist:"Fermat riporta a casa ogni lampada dopo p − 1 lampi, quindi il suo ordine divide p − 1. Esponenti che differiscono di un multiplo di p − 1 differiscono di un multiplo dell’ordine, quindi cadono sulla stessa tacca."},
+
+{id:"n8m",chn:8,ref:"Proposizione 8.5",title:"−1 ha una radice quadrata solo nel Libro",method:"Ordini",
+ stmt:"Se p è un primo dispari e x² ≡ −1 (mod p) ha una soluzione, allora p ≡ 1 (mod 4).",given:"p è un primo dispari e x² ≡ −1 (mod p)",
+ steps:[
+  ["x⁴ = (x²)² ≡ (−1)² = 1, quindi ord(x) divide 4.","Regole dell’orologio; Teorema 8.2",[["x⁴ ≡ −1.","(−1)² = 1."],["ord(x) = 2.","x² ≡ −1, che non è 1 su un orologio primo dispari."]]],
+  ["ord(x) non è 1 né 2, perché x² ≡ −1 ≢ 1 (p ≠ 2).","Se ord(x) dividesse 2, allora x² ≡ 1",[["ord(x) potrebbe essere 2.","Allora x² ≡ 1, ma x² ≡ −1, e 1 ≢ −1 per p dispari."],["ord(x) = 3.","3 non divide 4."]]],
+  ["Quindi ord(x) = 4.","I divisori di 4 sono 1, 2 e 4",[["Quindi ord(x) = 8.","L’ordine divide 4."],["Quindi ord(x) = p − 1.","Non per forza: ord(x) = 4."]]],
+  ["4 | p − 1, quindi p ≡ 1 (mod 4).","Corollario 8.4: l’ordine divide p − 1",[["p − 1 | 4.","Backwards: 4 divides p − 1."],["p = 5.","Funzionano anche 13 e 17."]]]],
+ kevin:["Perché la dimostrazione ha bisogno di p dispari?","Sull’orologio da 2 −1 ≡ 1, quindi x = 1 risolve x² ≡ −1 e il suo ordine è 1, non 4.",[["Non ne ha bisogno.","Mod 2, 1² ≡ −1."]]],
+ dist:"Una radice quadrata di meno uno torna a casa dopo esattamente quattro lampi, mai meno, perché su un orologio dispari meno uno non è uno. Ogni ordine divide p − 1, quindi quattro divide p − 1."},
+
+{id:"n8p",chn:8,ref:"Teorema 8.6",title:"Contare le unità",method:"Conta, poi dividi l’orologio",
+ stmt:"(a) φ(pᵉ) = pᵉ − pᵉ⁻¹ per un primo p. (b) Se MCD(m, n) = 1, allora φ(mn) = φ(m)φ(n).",given:"φ(m) conta le tacche 1, …, m che sono unità modulo m (MCD 1 con m)",
+ steps:[
+  ["(a) MCD(x, pᵉ) > 1 esattamente quando p | x.","L’unico primo che divide pᵉ è p (Teorema 5.5)",[["MCD(x, pᵉ) > 1 esattamente quando pᵉ | x.","Basta p | x: MCD(3, 9) = 3."],["MCD(x, pᵉ) > 1 esattamente quando x è primo.","6 e 4 hanno in comune il fattore 2."]]],
+  ["Tra 1, …, pᵉ ci sono pᵉ/p = pᵉ⁻¹ multipli di p, quindi φ(pᵉ) = pᵉ − pᵉ⁻¹.","Un numero ogni p è un multiplo di p",[["…quindi φ(pᵉ) = pᵉ − p.","I multipli di p sono pᵉ⁻¹, non p: φ(8) = 8 − 4 = 4."],["…quindi φ(pᵉ) = pᵉ − 1.","Solo per e = 1."]]],
+  ["(b) MCD(m, n) = 1, quindi ogni tacca x dell’orologio da mn è esattamente una coppia (x mod m, x mod n).","Teorema cinese del resto",[["Ogni tacca x è esattamente una tacca x mod m.","Coppie di tacche: una su ciascun orologio."],["Mancano alcune coppie.","Ogni coppia è usata esattamente una volta (Teorema 7.2)."]]],
+  ["MCD(x, mn) = 1 esattamente quando MCD(x, m) = 1 e MCD(x, n) = 1.","Un primo divide mn esattamente quando divide m oppure n (Lemma 5.4)",[["…esattamente quando MCD(x, m) = 1 oppure MCD(x, n) = 1.","Servono entrambi: x = 2 sull’orologio da 6."],["…sempre.","Sull’orologio da 6, 3 non è un’unità."]]],
+  ["MCD(x, m) dipende solo da x mod m, quindi le unità dell’orologio da mn sono le coppie (unità modulo m, unità modulo n): sono φ(m)φ(n).","Forge lemma: gcd(x, m) = gcd(x − qm, m); counting pairs",[["…sono φ(m) + φ(n).","Pairs multiply."],["…quindi φ(mn) = mn − m − n.","Count pairs: φ(m)φ(n)."]]]],
+ kevin:["Perché non possiamo usare (b) per ottenere φ(4) = φ(2)φ(2)?","MCD(2, 2) ≠ 1. Infatti φ(4) = 2, ma φ(2)² = 1.",[["Possiamo.","φ(4) = 2 e φ(2)² = 1."]]],
+ dist:"Su un orologio potenza di un primo, le tacche che non vanno sono esattamente i multipli di p, una ogni p. Su un orologio diviso, una tacca è un’unità esattamente quando lo sono entrambe le sue tacche piccole, quindi i conteggi si moltiplicano."},
+
+{id:"n8u",chn:8,ref:"Teorema 8.7",title:"Il teorema di Euler",method:"Mescola le unità",
+ stmt:"Se MCD(a, m) = 1, allora a^φ(m) ≡ 1 (mod m). In particolare ordₘ(a) divide φ(m).",given:"MCD(a, m) = 1; u₁, …, u_φ sono le unità modulo m",
+ steps:[
+  ["Ogni auᵢ è un’unità.","Il suo inverso è uᵢ⁻¹a⁻¹, perché a è un’unità",[["Ogni auᵢ è ≡ uᵢ.","Moltiplicare per a sposta le tacche."],["auᵢ potrebbe essere ≡ 0.","Un prodotto di unità è un’unità, mai 0."]]],
+  ["Gli auᵢ sono tutti diversi: auᵢ ≡ auⱼ dà uᵢ ≡ uⱼ.","Semplifica a (Corollario 6.6)",[["Due di loro potrebbero coincidere.","Semplifica a."],["Vengono nello stesso ordine degli uᵢ.","L’ordine cambia."]]],
+  ["Quindi au₁, …, au_φ è la lista delle unità in un nuovo ordine.","φ unità diverse tra φ unità",[["…è la lista di tutte le tacche.","Solo le unità."],["…è metà delle unità.","Tutte e φ."]]],
+  ["Moltiplica tutto: a^φ · U ≡ U, dove U = u₁⋯u_φ.","Regole dell’orologio; gli stessi fattori in un nuovo ordine",[["a · U ≡ U.","Ci sono φ fattori a."],["a^φ + U ≡ U.","Moltiplica, non sommare."]]],
+  ["U è un’unità, quindi semplificala: a^φ(m) ≡ 1. Allora ordₘ(a) divide φ(m).","Corollario 6.6; Teorema 8.2",[["U ≡ 1, quindi a^φ ≡ 1.","Non è detto che U sia 1. Semplificala invece."],["Quindi ordₘ(a) = φ(m).","Divide, non è uguale: ord₁₅(2) = 4 e φ(15) = 8."]]]],
+ kevin:["È vero che 2¹⁴ ≡ 1 (mod 15)?","No: 2⁴ ≡ 1 e 14 = 4 · 3 + 2, quindi 2¹⁴ ≡ 4. L’esponente giusto è φ(15) = 8, non 14.",[["Sì, per Fermat.","Fermat vuole un modulo primo, e 15 non è primo."]]],
+ dist:"Moltiplicare per a ogni unità si limita a mescolare le unità. Confrontando i prodotti prima e dopo, i φ(m) fattori a in più moltiplicati devono dare 1."},
+
+{id:"n8q",chn:8,ref:"Proposizione 8.8",title:"Eleva al quadrato e moltiplica",method:"Sviluppo binario",
+ stmt:"Se 2ᴸ ≤ k < 2ᴸ⁺¹, allora aᵏ mod m si può calcolare con al massimo 2L moltiplicazioni di numeri minori di m.",given:"2ᴸ ≤ k < 2ᴸ⁺¹",
+ steps:[
+  ["Scrivi k in base 2: k = 2^i₁ + ⋯ + 2^iₛ con L = i₁ > ⋯ > iₛ ≥ 0, quindi s ≤ L + 1.","Sviluppo binario; 2ᴸ ≤ k < 2ᴸ⁺¹",[["s = L.","s può essere L + 1: 7 = 4 + 2 + 1 ha L = 2 e s = 3."],["Scrivi k in base 10.","Elevare al quadrato raddoppia gli esponenti, quindi la base giusta è 2."]]],
+  ["Calcolare a², a⁴, …, a^(2ᴸ) richiede L elevamenti al quadrato.","Ognuno è il quadrato del precedente",[["…richiede 2ᴸ moltiplicazioni.","Ogni quadrato è una moltiplicazione: sono L."],["…richiede L² moltiplicazioni.","Una per passo: L."]]],
+  ["aᵏ è il prodotto delle s potenze scelte: altre s − 1 ≤ L moltiplicazioni.","aᵏ = a^(2^i₁) ⋯ a^(2^iₛ)",[["…altre s moltiplicazioni.","s factors need s − 1 multiplications."],["…altre L² moltiplicazioni.","s − 1 ≤ L."]]],
+  ["In totale al massimo 2L, e riportarsi sull’orologio da m dopo ogni moltiplicazione non cambia il risultato.","Regole dell’orologio (Teorema 6.2)",[["Riportarsi sull’orologio cambia la risposta.","Le regole dell’orologio dicono di no."],["In totale al massimo k.","Far fewer: about 2 log₂ k."]]]],
+ kevin:["Quante moltiplicazioni per a¹³ (13 = 8 + 4 + 1)?","3 elevamenti al quadrato (a², a⁴, a⁸) e altre 2: 5 ≤ 2 · 3.",[["12.","Questo è il modo lento: a · a · ⋯ · a."]]],
+ dist:"Eleva al quadrato più e più volte per avere a elevato a ogni potenza di 2 fino a k, poi moltiplica tra loro quelle che compaiono nelle cifre binarie di k. Entrambe le liste hanno circa tanti elementi quante sono le cifre binarie di k."},
+
+{id:"n8c",chn:8,ref:"Proposizione 8.9",title:"Come mente 561",method:"Orologi primi, poi Lemma 7.1",
+ stmt:"Sia n = p₁p₂⋯pᵣ un prodotto di primi diversi con pᵢ − 1 | n − 1 per ogni i. Allora a^(n−1) ≡ 1 (mod n) per ogni a coprimo con n.",given:"n = p₁⋯pᵣ, primi diversi, pᵢ − 1 | n − 1; MCD(a, n) = 1",
+ steps:[
+  ["Fissa i. Siccome pᵢ ∤ a, a^(pᵢ−1) ≡ 1 (mod pᵢ).","MCD(a, n) = 1; Fermat (Teorema 8.3)",[["a^(n−1) ≡ 1 (mod pᵢ), direttamente per Fermat.","Fermat dà l’esponente pᵢ − 1, non n − 1."],["pᵢ potrebbe dividere a.","a è coprimo con n."]]],
+  ["pᵢ − 1 | n − 1, quindi a^(n−1) ≡ 1 (mod pᵢ).","Teorema 8.2: l’ordine divide pᵢ − 1, che divide n − 1",[["n − 1 | pᵢ − 1.","Backwards."],["a^(n−1) ≡ a (mod pᵢ).","Un esponente multiplo di pᵢ − 1 dà 1."]]],
+  ["Quindi ogni pᵢ divide a^(n−1) − 1.","La riga precedente, per ogni i",[["Solo p₁ lo divide.","Lo stesso ragionamento funziona per ogni i."],["Quindi n lo divide, perché lo divide ogni pᵢ.","Non ancora: serve che i primi siano coprimi a due a due."]]],
+  ["I pᵢ sono primi diversi, quindi coprimi a due a due, e il loro prodotto n divide a^(n−1) − 1.","Lemma 7.1, usato r − 1 volte",[["Il prodotto lo divide semplicemente perché lo divide ogni fattore.","Servono fattori coprimi: 4 | 12 e 6 | 12, ma 24 ∤ 12."],["Quindi a^(n−1) ≡ 0 (mod n).","≡ 1."]]]],
+ kevin:["Verifica 561 = 3 · 11 · 17.","2, 10 e 16 dividono tutti 560, quindi ogni a coprimo con 561 ha a⁵⁶⁰ ≡ 1 (mod 561).",[["561 è primo, perché supera il test di Fermat.","I numeri di Carmichael superano il test di Fermat ma sono composti."]]],
+ dist:"Fermat riporta a a casa su ogni orologio primo dopo p − 1 lampi, e n − 1 è un multiplo di ogni p − 1. Quindi a elevato a n − 1 è a casa su ogni orologio primo, e insieme gli orologi primi formano l’orologio da n."},
+
+{id:"n8r",chn:8,ref:"Proposizione 8.10",title:"La verifica delle radici quadrate",method:"Guarda il primo 1",
+ stmt:"Sia p un primo dispari, p − 1 = 2ˢd con d dispari, e p ∤ a. Nella lista aᵈ, a²ᵈ, a⁴ᵈ, …, a^(2ˢd) modulo p, o il primo elemento è 1, oppure −1 compare da qualche parte prima del primo 1.",given:"Ogni elemento è il quadrato del precedente",
+ steps:[
+  ["L’ultimo elemento a^(2ˢd) = a^(p−1) è ≡ 1.","Fermat (Teorema 8.3)",[["Il primo elemento è 1.","Non per forza."],["L’ultimo elemento è −1.","Fermat says 1."]]],
+  ["Supponiamo che il primo elemento non sia 1. Sia a^(2ʲd) il primo elemento ≡ 1; allora j ≥ 1.","La lista contiene un 1, e non è il primo elemento",[["Allora nessun elemento è 1.","L’ultimo lo è."],["Allora j = 0.","j = 0 è il primo elemento, che non è 1."]]],
+  ["L’elemento prima, y = a^(2ʲ⁻¹d), ha y² ≡ 1 e y ≢ 1.","Ogni elemento è il quadrato del precedente, e y viene prima del primo 1",[["y ≡ 1.","Allora il primo 1 arriverebbe prima."],["y² ≡ −1.","y² è l’elemento successivo, che è 1."]]],
+  ["Su un orologio primo le uniche radici quadrate di 1 sono 1 e −1, quindi y ≡ −1.","Lemma 5.4 (Capitolo 6, problema Navigatore 3)",[["y potrebbe essere un numero qualsiasi.","Su un orologio primo solo ±1 hanno quadrato 1."],["y ≡ 0.","0² = 0, non 1."]]]],
+ kevin:["Per 561 e a = 2 la lista è 263, 166, 67, 1. Che cosa mostra?","67² ≡ 1 ma 67 ≢ ±1, quindi 561 non è primo; e MCD(67 − 1, 561) = 33 è un fattore.",[["561 è primo, perché la lista finisce con 1.","Per un primo, un −1 deve venire subito prima del primo 1 (oppure la lista comincia da 1)."]]],
+ dist:"La lista finisce con 1 per Fermat. Se non comincia da 1, l’elemento subito prima del primo 1 è una radice quadrata di 1 che non è 1, e su un orologio primo può essere solo meno uno."}
+];

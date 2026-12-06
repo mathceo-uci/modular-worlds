@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>El Observatorio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=78c28d5a2b" rel="stylesheet">
+<link href="../rooms.css?v=a6db201cc2" rel="stylesheet">
+</head>
+<body>
+<nav aria-label="Secciones del observatorio" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#wheels">Las ruedas</a><a href="#birthday">Tu cumpleaños</a><a href="#meet">¿Se encuentran alguna vez?</a><a href="#week">La semana</a><a href="rooms.html">Todas las salas</a>
+</div></nav>
+<header class="band hero"><div class="wrap two">
+<div>
+<div class="kicker">Las salas del Estudio · Capítulo 7</div>
+<h1>El Observatorio</h1>
+<p class="lede">En las Islas del Calendario, un observatorio lleva el tiempo como lo hacían los mayas: con ruedas dentro de ruedas. Una cuenta de 13 días gira junto con 20 nombres de días para formar el <b>Tzolk'in</b> de 260 días. A su lado gira el <b>Haab'</b> de 365 días. Juntos forman la <b>Rueda Calendárica</b>, que se repite cada 52 años.</p>
+</div>
+<aside class="box thm"><h3>Tres ciclos, una pregunta</h3>
+<p style="margin:0">¿Cuánto falta para que todas las ruedas vuelvan a alinearse? Eso es un mcm. ¿Qué combinaciones pueden ocurrir siquiera? Eso es el Teorema Chino del Resto, y la respuesta depende de un mcd.</p></aside>
+</div></header>
+<section class="band piece" id="wheels"><div class="wrap">
+<div><div class="easel"><canvas aria-label="Ruedas del calendario maya" id="cv" role="img"></canvas></div>
+<p class="note">Anillo interior: los 13 números. Anillo del medio: los 20 nombres de días. Anillo exterior: los 365 días del Haab' (18 meses de 20 días y 5 días de Wayeb'). La marca de arriba es la posición de hoy.</p></div>
+<div class="panel">
+<h2>Gira las ruedas</h2>
+<p aria-live="polite" class="status" id="now"></p>
+<div class="row">
+<button data-step="-1">− 1 día</button><button data-step="1">+ 1 día</button><button data-step="13">+ 13</button><button data-step="20">+ 20</button><button data-step="260">+ 260</button><button data-step="365">+ 365</button><button class="primary" data-step="18980">+ 18,980</button>
+</div>
+<div class="row"><button id="today">Volver a hoy</button><button aria-pressed="false" id="play">Girar</button></div>
+<div class="box tool" style="margin:0"><h3>Predice antes de presionar</h3>
+<ol style="margin:0">
+<li>Tras 13 días, ¿qué anillo está de vuelta donde empezó? ¿Tras 20? ¿Tras 260?</li>
+<li>Tras 365 días, el Haab' está de vuelta. ¿Y el Tzolk'in? ¿Dónde cae en cambio, y por qué eso es 365 mod 260?</li>
+<li>¿Por qué la Rueda Calendárica dura 18,980 días y no 260 × 365 = 94,900?</li>
+</ol></div>
+</div>
+</div></section>
+<section class="band alt" id="birthday"><div class="wrap two">
+<div>
+<h2>Tu cumpleaños en el calendario maya</h2>
+<div class="row" style="align-items:end"><div class="field"><label class="lbl" for="bd">Una fecha (tu cumpleaños o cualquier día)</label><input id="bd" type="date" value="2007-07-04"></div><button class="primary" id="bgo">Buscarla</button></div>
+<p aria-live="polite" class="status" id="bres"></p>
+</div>
+<aside class="box thm"><h3>Cómo funciona la búsqueda</h3>
+<p>Cada fecha recibe un número de día, contado desde un día inicial fijo hace mucho tiempo. Entonces cada ciclo es solo un residuo: el día de la semana es el número de día mod 7, el Tzolk'in lo usa mod 13 y mod 20, y el Haab' lo usa mod 365.</p>
+<p style="margin:0">El vínculo entre la cuenta maya y nuestro calendario es la correlación GMT (día cero maya = número de día 584,283), la que usa la mayoría de los especialistas. La cuenta de 260 días la siguen llevando hoy los contadores de días k'iche' en las tierras altas de Guatemala.</p></aside>
+</div></section>
+<section class="band" id="meet"><div class="wrap two">
+<div>
+<h2>¿Se encuentran alguna vez?</h2>
+<p>Elige una fecha del Tzolk'in y una del Haab'. ¿Caerán alguna vez en el mismo día?</p>
+<div class="row" style="align-items:end">
+<div class="field"><label class="lbl" for="mn">Número</label><select id="mn"></select></div>
+<div class="field"><label class="lbl" for="ms">Nombre del día</label><select id="ms"></select></div>
+<div class="field"><label class="lbl" for="hd">Día del Haab'</label><select id="hd"></select></div>
+<div class="field"><label class="lbl" for="hm">Mes del Haab'</label><select id="hm"></select></div>
+<button class="primary" id="mgo">Revisar</button>
+</div>
+<p aria-live="polite" class="status" id="mres"></p>
+</div>
+<aside class="box tool"><h3>El TCR en acción</h3>
+<p>El Tzolk'in se repite cada 260 días y el Haab', cada 365. Una pareja solo puede ocurrir si las dos posiciones coinciden mod mcd(260, 365) = 5. Así que solo una de cada cinco parejas ocurre: 18,980 parejas de 94,900.</p>
+<p style="margin:0">Cartógrafo: los nombres de días que pueden acompañar el inicio de un año Haab' se llaman "cargadores del año". Demuestra que solo 4 de los 20 nombres de días pueden iniciar un año Haab'.</p></aside>
+</div></section>
+<section class="band alt" id="week"><div class="wrap two">
+<div>
+<h2>La semana también es una rueda</h2>
+<div class="row" style="align-items:end"><div class="field"><label class="lbl" for="wd">¿Cuántos días a partir de hoy?</label><input id="wd" max="1000000" min="-100000" type="number" value="1000"></div><button class="primary" id="wgo">¿Qué día de la semana?</button></div>
+<p aria-live="polite" class="status" id="wres"></p>
+</div>
+<aside class="box thm"><h3>Regla rápida</h3><p style="margin:0">Los días de la semana se repiten cada 7, así que solo importa <i class="v">n</i> mod 7. 1,000 días después de un miércoles: 1,000 = 7 × 142 + 6, así que seis días después del miércoles.</p></aside>
+</div></section>
+<section class="band"><div class="wrap pager"><a href="games.html">← La Sala de Juegos</a><a href="cipher.html">La Sala de Cifrados →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · El Observatorio · borrador · UCI Math CEO</div></footer>
+<script src="book.js?v=721738400a"></script>
+<script src="rooms.js?v=e39ddb51ca"></script>
+<script>
+{
+const R=MWR,{$}=R;
+const TZ=['Imix','Ik’','Ak’bal','K’an','Chikchan','Kimi','Manik’','Lamat','Muluk','Ok','Chuwen','Eb','Ben','Ix','Men','Kib','Kaban','Etz’nab','Kawak','Ajaw'];
+const HB=['Pop','Wo’','Sip','Sotz’','Sek','Xul','Yaxk’in','Mol','Ch’en','Yax','Sak’','Keh','Mak','K’ank’in','Muwan','Pax','K’ayab','Kumk’u','Wayeb’'];
+const WD=['domingo','lunes','martes','miércoles','jueves','viernes','Saturday'];
+const EPOCH=584283,mod=(a,m)=>((a%m)+m)%m;
+const jdn=(y,m,d)=>{const a=Math.floor((14-m)/12),Y=y+4800-a,M=m+12*a-3;return d+Math.floor((153*M+2)/5)+365*Y+Math.floor(Y/4)-Math.floor(Y/100)+Math.floor(Y/400)-32045};
+const toDate=J=>new Date((J-2440588)*86400000);
+const fmt=J=>toDate(J).toLocaleDateString('es-MX',{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'});
+const t0=new Date(),TODAY=jdn(t0.getFullYear(),t0.getMonth()+1,t0.getDate());
+function cr(J){const d=J-EPOCH,n=mod(d+3,13)+1,s=mod(d+19,20),h=mod(d+348,365);return {n,s,h,hm:Math.floor(h/20),hd:h%20,d}}
+const crTxt=c=>`${c.n} ${TZ[c.s]}  ${c.hd} ${HB[c.hm]}`;
+function lc(J){let d=J-EPOCH;const out=[];for(const u of [144000,7200,360,20,1]){out.push(Math.floor(d/u));d=mod(d,u)}return out.join('.')}
+let J=TODAY,shown=0,spin=false,raf=0;
+function draw(){const cv=$('#cv'),[g,W,H]=R.ctx(cv),c=cr(J),cx=W/2,cy=H/2,Rm=Math.min(W,H)/2;g.clearRect(0,0,W,H);
+  const ring=(count,r0,r1,cur,label,fill,rad)=>{for(let i=0;i<count;i++){const a0=-Math.PI/2+(i-cur-0.5)*2*Math.PI/count,a1=a0+2*Math.PI/count;
+      g.beginPath();g.arc(cx,cy,r1,a0,a1);g.arc(cx,cy,r0,a1,a0,true);g.closePath();g.fillStyle=fill(i,i===cur);g.fill();if(count<100){g.strokeStyle=R.col('--bg');g.lineWidth=1;g.stroke()}}
+    for(let i=0;i<count;i++){const a0=-Math.PI/2+(i-cur-0.5)*2*Math.PI/count,a1=a0+2*Math.PI/count;
+      const lb=label(i);if(lb){const am=(a0+a1)/2+(count===365?Math.PI*2*(i>=360?2:9.5)/365:0),rm=(r0+r1)/2,thick=r1-r0,arc=rm*2*Math.PI/(count===365?18.25:count);
+        const fs=rad?Math.max(9,Math.min(14,thick*1.6/Math.max(3,lb.length))):Math.max(9,Math.min(16,arc*0.55,thick*0.5));
+        g.save();g.translate(cx+rm*Math.cos(am),cy+rm*Math.sin(am));g.rotate(rad?(Math.cos(am)<0?am+Math.PI:am):am+Math.PI/2);
+        const on=count===365?Math.floor(i/20)===Math.floor(cur/20):i===cur;g.fillStyle=on&&count!==365?'#fff':R.col('--ink');g.font=`${on?700:400} ${fs}px Roboto, sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(lb,0,0);g.restore()}}};
+  ring(13,Rm*0.14,Rm*0.34,c.n-1,i=>String(i+1),(i,on)=>on?R.col('--ember'):(i%2?R.col('--ember-soft'):R.col('--panel')),false);
+  ring(20,Rm*0.36,Rm*0.64,c.s,i=>TZ[i],(i,on)=>on?R.col('--sea'):(i%2?R.col('--sea-soft'):R.col('--panel')),true);
+  ring(365,Rm*0.66,Rm*0.97,c.h,i=>i%20===0?HB[Math.floor(i/20)]:'',(i,on)=>on?R.col('--ink'):(Math.floor(i/20)%2?R.col('--brass-soft'):R.col('--panel')),true);
+  g.fillStyle=R.col('--ink');g.beginPath();g.moveTo(cx,cy-Rm*0.985);g.lineTo(cx-8,cy-Rm*1.0+ -2);g.lineTo(cx+8,cy-Rm*1.0-2);g.fill();
+  $('#now').textContent=`${fmt(J)} (${WD[mod(J+1,7)]})\nRueda Calendárica: ${crTxt(c)}\nCuenta Larga: ${lc(J)}\nDías avanzados: ${(J-TODAY).toLocaleString('en-US')}`;
+  cv.setAttribute('aria-label',`Ruedas del calendario que muestran ${crTxt(c)} para ${fmt(J)}`)}
+document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{J+=+b.dataset.step;draw()}));
+$('#today').onclick=()=>{J=TODAY;draw()};
+$('#play').onclick=e=>{spin=!spin;e.target.setAttribute('aria-pressed',spin);e.target.textContent=spin?'Detener':'Girar';cancelAnimationFrame(raf);let lastT=0;
+  const tick=ts=>{if(!spin)return;if(ts-lastT>140){J++;draw();lastT=ts}raf=requestAnimationFrame(tick)};if(spin)raf=requestAnimationFrame(tick)};
+new ResizeObserver(draw).observe($('#cv'));MW.onTheme(draw);
+
+$('#bgo').onclick=()=>{const v=$('#bd').value;if(!v){$('#bres').textContent='Elige primero una fecha.';return}const[y,m,d]=v.split('-').map(Number),B=jdn(y,m,d),c=cr(B);
+  $('#bres').textContent=`${fmt(B)} fue ${WD[mod(B+1,7)]}.\nRueda Calendárica: ${crTxt(c)}\nCuenta Larga: ${lc(B)}\nLa misma Rueda Calendárica regresa 18,980 días después: ${fmt(B+18980)} (unos 52 años).\nEl mismo día del Tzolk'in regresa cada 260 días: el próximo es el ${fmt(B+260)}.`;J=B;draw()};
+const opt=(n,f)=>Array.from({length:n},(_,i)=>`<option value="${i}">${f(i)}</option>`).join('');
+$('#mn').innerHTML=opt(13,i=>i+1);$('#ms').innerHTML=opt(20,i=>TZ[i]);$('#hd').innerHTML=opt(20,i=>i);$('#hm').innerHTML=opt(19,i=>HB[i]);
+$('#hm').addEventListener('change',()=>{const n=+$('#hm').value===18?5:20,cur=+$('#hd').value;$('#hd').innerHTML=opt(n,i=>i);$('#hd').value=Math.min(cur,n-1)});
+$('#mgo').onclick=()=>{const N=+$('#mn').value+1,s=+$('#ms').value,h=+$('#hm').value*20+ +$('#hd').value;
+  let found=null;for(let k=0;k<18980;k++){const c=cr(TODAY+k);if(c.n===N&&c.s===s&&c.h===h){found=TODAY+k;break}}
+  const tzPos=(()=>{for(let k=0;k<260;k++){const c=cr(EPOCH+k);if(c.n===N&&c.s===s)return k}})();
+  $('#mres').textContent=found!==null?`${N} ${TZ[s]} con ${h%20} ${HB[Math.floor(h/20)]}: sí. La próxima vez: ${fmt(found)}, y luego cada 18,980 días.`:
+   `${N} ${TZ[s]} con ${h%20} ${HB[Math.floor(h/20)]}: nunca.\nEl día del Tzolk'in está en la posición ${tzPos} de 260, y el día del Haab', en la posición ${mod(h-348,365)} de 365 (contando desde el mismo inicio). Estas difieren mod 5 (${mod(tzPos,5)} y ${mod(h-348,5)}), y cada día mueve ambas cuentas en 1, así que la diferencia mod 5 nunca cambia.`};
+$('#wgo').onclick=()=>{const n=parseInt($('#wd').value,10);if(isNaN(n)){$('#wres').textContent='Escribe un número entero de días.';return}
+  const q=Math.floor(n/7),r=mod(n,7);$('#wres').textContent=`Hoy es ${WD[mod(TODAY+1,7)]}. ${n.toLocaleString('en-US')} = 7 × ${q.toLocaleString('en-US')} + ${r}, así que en ${n.toLocaleString('en-US')} días será ${WD[mod(TODAY+1+n,7)]}, ${fmt(TODAY+n)}.`};
+draw();
+}
+</script>
+</body>
+</html>

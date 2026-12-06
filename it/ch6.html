@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Il Porto dell'Orologio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=78c28d5a2b" rel="stylesheet">
+<style>
+.dial{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:6px auto 0}
+.dial .rim{fill:var(--panel);stroke:var(--line);stroke-width:2}
+.dial .tick{fill:var(--bg);stroke:var(--mute);stroke-width:1.5}
+.dial .tick.seen{fill:var(--brass-soft);stroke:var(--brass);stroke-width:3}
+.dial .tick.here{fill:var(--ember-soft);stroke:var(--ember);stroke-width:4}
+.dial text{font-family:"Roboto Mono",monospace;font-size:15px;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.dial text.seen{font-weight:700}
+.dial .hop{fill:none;stroke:var(--sea);stroke-width:2;opacity:.75}
+.dial .hand{stroke:var(--ember);stroke-width:4;stroke-linecap:round}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:4px 0 0}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--mute);background:var(--bg)}
+.legend2 i.seen{background:var(--brass-soft);border:3px solid var(--brass)}
+.legend2 i.here{background:var(--ember-soft);border:4px solid var(--ember)}
+.status.st2{white-space:pre-line;text-align:left;font-family:"Roboto Mono",monospace;font-size:15px;font-weight:400;background:var(--code);border-radius:10px;padding:10px 12px}
+.mtab{border-collapse:collapse;font-family:"Roboto Mono",monospace;font-size:14px;width:auto;margin:8px 0}
+.mtab th,.mtab td{border:1px solid var(--line);padding:4px 7px;text-align:center;min-width:2.1em}
+.mtab th{background:var(--panel);color:var(--mute);font-weight:500}
+.mtab th.unit{color:var(--sea);font-weight:700}
+.mtab td.one{background:var(--sea-soft);font-weight:700;outline:2px solid var(--sea);outline-offset:-2px}
+.mtab td.zero{color:var(--mute);background:var(--bg)}
+.keys{list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}
+.keys li{font-family:"Roboto Mono",monospace;background:var(--sea-soft);border:1px solid var(--sea);border-radius:8px;padding:4px 10px}
+.lock{font-family:"Roboto Flex",sans-serif;font-size:clamp(26px,4vw,36px);font-weight:900;text-align:center;margin:8px 0;padding:12px;border-radius:12px;background:var(--panel)}
+.score{display:flex;justify-content:center;gap:24px;font-size:17px;margin:6px 0}
+.score b{font-family:"Roboto Flex",sans-serif;font-size:26px}
+.digits{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.digits span{display:inline-flex;flex-direction:column;align-items:center;min-width:34px;padding:4px 2px;border-radius:7px;border:1px solid var(--line);background:var(--bg);font-family:"Roboto Mono",monospace;font-size:18px;font-weight:700}
+.digits span small{font-size:11px;font-weight:400;color:var(--mute)}
+.digits span.chk{border:2.5px solid var(--brass);background:var(--brass-soft)}
+.digits span.bad{border:2.5px dashed var(--ember);background:var(--ember-soft)}
+input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+</style>
+</head>
+<body>
+<nav aria-label="Sezioni del capitolo" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Approdo</a><a href="#explore">Esplora</a><a href="#prophecies">Profezie</a><a href="#theory">Aritmetica dell'orologio</a><a href="#remember">Cosa ricorda l'orologio</a><a href="#inverse">Disfare l'orologio</a><a href="#arena">Il Lucchetto dell'Orologiaio</a><a href="#digits">Cifre di controllo</a><a href="#luhn">Luhn</a><a href="#culture">Cultura</a><a href="#problems">Problemi</a><a href="#code">Missione codice</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diario di bordo</a><!-- /story:nav -->
+</div></nav>
+<figure class="opener"><img alt="Acquerello del Porto dell'Orologio al tramonto: una catena di piccole isole rotonde in un mare verde acqua, ognuna sormontata da una torre dell'orologio il cui quadrante ha un numero diverso di tacche, 4, 7, 9, 10, 11 e 12. Ingranaggi d'ottone mezzi sommersi nelle secche fanno girare la marea. In primo piano, un cancello di pietra con una serratura a quadrante rotondo porta l'incisione: 3x ≡ 4 (mod 7). Un cartello sul molo dice: CLOCKWORK HARBOR, EVERY NUMBER COMES BACK AROUND (Porto dell'Orologio, ogni numero ritorna)." height="800" src="../art/ch6.jpg" width="1600"></figure>
+<header class="band hero" id="landing"><div class="wrap">
+<div>
+<div class="kicker">Capitolo 6</div>
+<h1>Il Porto dell'Orologio</h1>
+<p class="lede">Un arcipelago dove ogni isola ha il suo orologio, i numeri non diventano mai più grandi del quadrante e i cancelli si aprono solo per chi sa far scorrere il tempo all'indietro.</p>
+<!-- story:recap -->
+<p class="recap">La volta scorsa: i sigilli di cera indicavano Diego, che aveva scambiato le dimostrazioni dell'equipaggio con un biglietto del Mercato per tornare a casa. El Gran Pesado non l'ha buttato giù dalla montagna.</p>
+<!-- /story:recap -->
+<div aria-label="Scena d'apertura dell'Episodio 6" class="episode">
+<p class="stage">Traversata notturna. Il mare sotto le Vette Prime è pieno di ticchettii. Dal buio emergono isole, ognuna con una torre e un quadrante illuminato, e non ci sono due quadranti con lo stesso numero di tacche.</p>
+<p><span class="who">Ana</span> <span class="stage">(contando col binocolo)</span>: Quello ha sette tacche. Quello ne ha dodici. Quello piccolo ne ha quattro.</p>
+<p><span class="who">Diego:</span> Quattro ore al giorno. Finalmente avrei tempo per non fare niente.</p>
+<p class="stage">La nave struscia contro un molo. Sopra, un cancello di pietra. Al posto della serratura, un quadrante con sette tacche, e intorno parole incise: 3x ≡ 4.</p>
+<p><span class="who">El Gran Pesado</span> <span class="stage">(seduto sul cancello, dondolando gli stivali)</span>: Su queste isole un numero è solo il punto in cui cade sul quadrante. Venticinque è quattro sull'orologio da sette. Venticinque è uno sull'orologio da dodici. Ogni cancello qui vi chiede di girare il quadrante all'indietro. La maggior parte di voi non ci riuscirà mai.</p>
+<p><span class="who">Mateo:</span> E se un cancello non si può aprire?</p>
+<p><span class="who">El Gran Pesado:</span> Allora ditelo. Se avete ragione, crolla. Se sbagliate, restate su questo scoglio finché gli orologi non arrugginiscono.</p>
+<p><span class="who">Lucía</span> <span class="stage">(già girando il quadrante)</span>: Per tre, quattro volte… L'abbiamo già fatto. È di nuovo la Forgia, travestita da orologio.</p>
+</div>
+</div>
+<section aria-labelledby="cw-h" class="forge">
+<h3 id="cw-h" style="margin:0 0 4px">La ruota dell'orologio</h3>
+<p class="small" style="margin:0">Un orologio con <i class="v">m</i> tacche. Parti da un punto, poi salta in avanti sempre dello stesso passo. Su quali tacche atterri prima o poi?</p>
+<div class="ctrl" style="margin-top:8px">
+<div><label for="cm">Tacche (m)</label><input id="cm" max="24" min="2" type="number" value="12"></div>
+<div><label for="cs">Passo</label><input id="cs" max="99" min="-99" type="number" value="8"></div>
+<div><label for="c0">Partenza</label><input id="c0" max="999" min="-999" type="number" value="0"></div>
+</div>
+<div class="ctrl">
+<button class="primary" id="chop">Salta una volta</button>
+<button id="call">Salta finché si ripete</button>
+<button id="creset">Azzera</button>
+</div>
+<svg aria-label="Ruota dell'orologio" class="dial" id="dial" role="img" viewbox="0 0 400 400"></svg>
+<div class="legend2"><span><i class="here"></i>dove sei adesso</span><span><i class="seen"></i>visitata (numero in grassetto)</span><span><i></i>non visitata</span></div>
+<div aria-live="polite" class="status st2" id="cstat" style="margin-top:10px"></div>
+</section>
+</div></header>
+<section class="band"><div class="wrap"><details class="box sched"><summary>Due calendari: trimestre (3 lezioni) o semestre (4 lezioni)</summary>
+<p class="small" style="margin:8px 0 0">Le sezioni segnate <span class="path core">Essenziale</span> si fanno in entrambi i calendari. Le sezioni <span class="path ext">Semestre</span> si fanno in classe nel calendario semestrale e sono letture nel calendario trimestrale. Le missioni codice <span class="path opt">Facoltativo</span> possono sostituire i problemi Navigatore in entrambi i calendari. Nel calendario trimestrale, le note di laboratorio, gli angoli dello Studio, le domande di strategia e i problemi Navigatore o Cartografo sono approfondimenti che gli studenti scelgono.</p>
+<div class="two"><div><h3 style="margin:0">Trimestre (10 settimane)</h3><ol><li>Ruota dell'orologio, Esplora 1–4, profezie, Teoremi 6.1 e 6.2, il Libro nella lingua dell'orologio</li><li>Disfare l'orologio: Teorema 6.5, Corollario 6.6 e Teorema 6.7, poi il Lucchetto dell'Orologiaio (20 min)</li><li>Cifre di controllo: Teoremi 6.8 e 6.9 con l'ispettore di codici, cultura (10 min), registro</li></ol></div>
+<div><h3 style="margin:0">Semestre (15–16 settimane)</h3><ol><li>Ruota dell'orologio ed Esplora, profezie, Teoremi 6.1 e 6.2, il Libro nella lingua dell'orologio</li><li>Cosa ricorda l'orologio: la prova del nove e dell'undici (6.3), i quadrati sull'orologio (6.4), le note del Caveau</li><li>Disfare l'orologio (6.5–6.7), il Lucchetto dell'Orologiaio e la sua domanda di strategia</li><li>Cifre di controllo (6.8, 6.9) e la missione secondaria su Luhn, discussione di cultura (gli errori che fanno le persone)</li></ol></div></div>
+<p class="small" style="margin:10px 0 0">Ogni lezione dura 50 minuti. <a href="index.html#instructors">Entrambi i calendari completi</a></p>
+</details></div></section>
+<section class="band" id="explore"><div class="wrap two">
+<div>
+<h2>Esplora: salta intorno all'orologio <span class="path core">Essenziale</span></h2>
+<p>Su un orologio con <i class="v">m</i> tacche, numerate da 0 a <i class="v">m</i> − 1, un numero atterra sul suo <b>resto</b> nella divisione per <i class="v">m</i> (l'algoritmo della divisione, Teorema 1.1). Quindi 25 atterra su 1 sull'orologio da 12, perché 25 = 2 · 12 + 1. Un numero negativo atterra andando all'indietro: −1 atterra su 11.</p>
+<figure class="spot"><img alt="Acquerello di un orologio da 12 tacche. Un nastro corallo con 25 puntini di salto gira due volte intorno al centro e finisce sulla tacca 1, che è dorata. Una lavagnetta dice 25 = 2 · 12 + 1." height="600" loading="lazy" src="../art/spots/c6_wrap.jpg" width="1200"><figcaption>25 salti: due giri dell'orologio da 12, poi 1 in più.</figcaption></figure>
+<ol>
+<li>Sull'orologio da 12, salta di 8 partendo da 0. Quante tacche visiti prima di ripeterti? Prova i passi 1, 2, 3, …, 11. Quali passi visitano tutte le tacche? Che cosa hanno in comune quei passi con 12?</li>
+<li>Prevedi quante tacche visita il passo 6 sull'orologio da 20, poi controlla. Trova una formula in funzione di <i class="v">m</i> e del passo. (Sia il Capitolo 2 sia il Capitolo 3 conoscono questo numero.)</li>
+<li>Sull'orologio da 7, ogni passo da 1 a 6 visita tutte le tacche. Perché 7 sarà così generoso? Prova 11 e 13, poi 9 e 15.</li>
+<li>Trova un passo <i class="v">x</i> sull'orologio da 7 tale che tre salti di lunghezza <i class="v">x</i> partendo da 0 atterrino su 4. È il cancello sul molo: 3<i class="v">x</i> ≡ 4. C'è più di una risposta tra 0 e 6?</li>
+<li>Sull'orologio da 4, metti il Libro dell'Acqua: 9, 13, 17, 21, … Dove atterrano tutti? Dove atterrano i quadrati dispari 9, 25, 49?</li>
+</ol>
+</div>
+<aside class="box tool">
+<h3>Cassetta degli attrezzi per dimostrare: sostituisci con un vicino sull'orologio</h3>
+<p>Quando conta solo il resto, puoi scambiare qualsiasi numero con un altro che atterra sulla stessa tacca, quando vuoi e quante volte vuoi. I numeri grandi non devono mai comparire.</p>
+<p style="margin:0"><b>Esempio.</b> Qual è l'ultima cifra di 7<sup>2026</sup>? Sull'orologio da 10, 7² = 49 atterra su 9, quindi 7⁴ atterra dove atterra 9 · 9 = 81: su 1. Allora 7<sup>2024</sup> = (7⁴)<sup>506</sup> atterra su 1, e 7<sup>2026</sup> atterra su 1 · 49, cioè su 9. Il Teorema 6.2 spiega perché si può fare.</p>
+</aside>
+</div></section>
+<section class="band alt" id="prophecies"><div class="wrap">
+<h2>Profezie da sigillare <span class="path core">Essenziale</span></h2>
+<p>Scegli un livello di fiducia per ogni carta prima di andare avanti. Le tue scelte restano solo in questo browser. Ogni carta indica la sezione che la risolve. Questo capitolo riapre anche tre vecchie carte del Caveau in una lingua nuova; le trovi in «Il Libro nella lingua dell'orologio».</p>
+<div class="cards" id="cards"></div>
+</div></section>
+<section class="band" id="theory"><div class="wrap two">
+<div>
+<h2>Aritmetica dell'orologio <span class="path core">Essenziale</span></h2>
+<p>Sia <i class="v">m</i> ≥ 2 un intero, il <b>modulo</b>. Diciamo che <i class="v">a</i> è <b>congruo</b> a <i class="v">b</i> modulo <i class="v">m</i>, e scriviamo</p>
+<div class="math">a ≡ b (mod m) quando m | a − b.</div>
+<p>L'hai già incontrata nel Capitolo 0 per <i class="v">m</i> = 3, con le terne di Doña Trina, e il Capitolo 4 ha smistato i pedaggi in colonne secondo il resto. Ora le colonne hanno un nome: la <b>classe di congruenza</b> di <i class="v">a</i> è l'insieme di tutti gli interi congrui ad <i class="v">a</i>, una tacca sull'orologio.</p>
+<div class="box thm"><h3>Teorema 6.1 (stessa tacca, stessa classe)</h3>
+<p style="margin:0">(a) <i class="v">a</i> ≡ <i class="v">b</i> (mod <i class="v">m</i>) esattamente quando <i class="v">a</i> e <i class="v">b</i> danno lo stesso resto nella divisione per <i class="v">m</i>. (b) La congruenza si comporta come l'uguaglianza: <i class="v">a</i> ≡ <i class="v">a</i>; se <i class="v">a</i> ≡ <i class="v">b</i> allora <i class="v">b</i> ≡ <i class="v">a</i>; se <i class="v">a</i> ≡ <i class="v">b</i> e <i class="v">b</i> ≡ <i class="v">c</i> allora <i class="v">a</i> ≡ <i class="v">c</i>. Quindi gli interi si dividono in esattamente <i class="v">m</i> classi, una per ogni resto 0, 1, …, <i class="v">m</i> − 1.</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> (a) Scriviamo <i class="v">a</i> = <i class="v">qm</i> + <i class="v">r</i> e <i class="v">b</i> = <i class="v">q'm</i> + <i class="v">r'</i> con 0 ≤ <i class="v">r</i>, <i class="v">r'</i> &lt; <i class="v">m</i>. Allora <i class="v">a</i> − <i class="v">b</i> = (<i class="v">q</i> − <i class="v">q'</i>)<i class="v">m</i> + (<i class="v">r</i> − <i class="v">r'</i>). Se <i class="v">r</i> = <i class="v">r'</i>, questo è un multiplo di <i class="v">m</i>. Viceversa, se <i class="v">m</i> | <i class="v">a</i> − <i class="v">b</i>, allora <i class="v">m</i> | <i class="v">r</i> − <i class="v">r'</i>, e |<i class="v">r</i> − <i class="v">r'</i>| &lt; <i class="v">m</i>, quindi <i class="v">r</i> − <i class="v">r'</i> = 0.</p>
+<p>(b) Ogni proprietà ora è una proprietà di «stesso resto», e l'uguaglianza dei resti è riflessiva, simmetrica e transitiva. Per l'algoritmo della divisione, ogni intero ha esattamente un resto, quindi sta in esattamente una delle <i class="v">m</i> classi.</p></div>
+<div class="box thm"><h3>Teorema 6.2 (le regole dell'orologio)</h3>
+<p style="margin:0">Se <i class="v">a</i> ≡ <i class="v">b</i> e <i class="v">c</i> ≡ <i class="v">d</i> (mod <i class="v">m</i>), allora <i class="v">a</i> + <i class="v">c</i> ≡ <i class="v">b</i> + <i class="v">d</i>, <i class="v">a</i> − <i class="v">c</i> ≡ <i class="v">b</i> − <i class="v">d</i> e <i class="v">ac</i> ≡ <i class="v">bd</i> (mod <i class="v">m</i>). In particolare <i class="v">a</i><sup><i class="v">k</i></sup> ≡ <i class="v">b</i><sup><i class="v">k</i></sup> (mod <i class="v">m</i>) per ogni <i class="v">k</i> ≥ 1.</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> Sappiamo che <i class="v">m</i> | <i class="v">a</i> − <i class="v">b</i> e <i class="v">m</i> | <i class="v">c</i> − <i class="v">d</i>. Somme: (<i class="v">a</i> + <i class="v">c</i>) − (<i class="v">b</i> + <i class="v">d</i>) = (<i class="v">a</i> − <i class="v">b</i>) + (<i class="v">c</i> − <i class="v">d</i>), una somma di multipli di <i class="v">m</i> (Capitolo 1: le casse si sommano). Per le differenze è lo stesso. Prodotti, con un trucco: aggiungi e togli <i class="v">ad</i>,</p>
+<div class="math">ac − bd = a(c − d) + d(a − b),</div>
+<p>ed entrambi i termini sono multipli di <i class="v">m</i>. Le potenze seguono per induzione su <i class="v">k</i>, usando la regola del prodotto con <i class="v">c</i> = <i class="v">a</i><sup><i class="v">k</i>−1</sup> e <i class="v">d</i> = <i class="v">b</i><sup><i class="v">k</i>−1</sup>.</p></div>
+<p><b>Guardala girare.</b> La <a href="spinner.html?n=6&amp;a=8&amp;op=add&amp;b=9">Calcolatrice a Ruota</a> fa girare uno spillo intorno a una ruota da <i class="v">n</i>: 8 + 9 sulla ruota da 6 atterra su 5, e così anche 2 + 3. La moltiplicazione diventa salti che disegnano una stella.</p>
+<p><b>Attenzione:</b> le regole non dicono nulla sulla divisione né sugli esponenti. 2 ≡ 7 (mod 5), ma 2<sup>2</sup> = 4 e 2<sup>7</sup> = 128 ≡ 3. Gli esponenti vivono su un altro orologio, e <a href="ch8.html#theory">il Faro di Fermat</a> (Capitolo 8) scopre quale.</p>
+</div>
+<div>
+<div class="box thm" id="book"><h3>Il Libro nella lingua dell'orologio</h3>
+<p>Finora ogni pagina di questo viaggio è stata una congruenza travestita.</p>
+<ul class="log2" style="margin:0;padding-left:20px">
+<li><b>Il Libro dell'Acqua</b> (Teorema 1.2) è la classe di 1 mod 4, da 9 in su: <i class="v">W</i> ≡ 1 (mod 4).</li>
+<li><b>La carta del Caveau V1</b>, «il prodotto di due pesi del Libro sta nel Libro», ora richiede una riga: 1 · 1 ≡ 1 (mod 4). Il Mercato di Hilbert del Capitolo 5 può moltiplicare per lo stesso motivo.</li>
+<li><b>La carta del Caveau V2</b>, infranta nel Capitolo 2: i Libri 4<i class="v">n</i> + 1 e 4<i class="v">n</i> + 3 non si incontrano mai perché stanno su tacche diverse dell'orologio da 4, e le classi non si sovrappongono mai (Teorema 6.1).</li>
+<li><b>Il Libro dell'Ammoniaca</b> (13, 19, 25, …) è la classe di 1 mod 6. Un peso che sta in entrambi i Libri è ≡ 1 mod 4 e ≡ 1 mod 6, e il Capitolo 2 ha scoperto che questi sono i pesi ≡ 1 mod 12. Quali coppie di orologi si possono sempre leggere insieme è la domanda delle Isole del Calendario (Capitolo 7).</li>
+</ul>
+</div>
+<h3>Provalo: la calcolatrice dell'orologio</h3>
+<p class="small" style="margin-top:0">Calcola <i class="v">a</i><sup><i class="v">k</i></sup> sull'orologio da <i class="v">m</i> moltiplicando un passo alla volta e riportandoti sul quadrante dopo ogni passo. I numeri non superano mai <i class="v">m</i>².</p>
+<div class="ctrl" style="margin-top:0">
+<div><label for="pa">a</label><input id="pa" max="9999" min="-9999" type="number" value="7"></div>
+<div><label for="pk">k</label><input id="pk" max="100000" min="1" type="number" value="2026"></div>
+<div><label for="pm">m</label><input id="pm" max="100000" min="2" type="number" value="10"></div>
+<button class="primary" id="prun">Fallo atterrare</button>
+</div>
+<div aria-live="polite" class="status st2" id="pres"></div>
+<div class="box lab"><h3>Nota di laboratorio: un orologio nel nome di ogni molecola</h3>
+<p style="margin:0">Ogni sostanza chimica ha un numero di registro CAS, e la sua ultima cifra è una cifra di controllo calcolata sull'orologio da 10. L'acqua è 7732-18-5: prendi le altre cifre da destra, moltiplicale per 1, 2, 3, … e somma: 8·1 + 1·2 + 2·3 + 3·4 + 7·5 + 7·6 = 105, che atterra su 5. Anche l'etanolo, 64-17-5, atterra su 5. Le cifre di controllo hanno una sezione tutta loro più avanti.</p></div>
+</div>
+</div></section>
+<section class="band alt" id="remember"><div class="wrap two">
+<div>
+<h2>Missione secondaria: cosa ricorda l'orologio <span class="path ext">Semestre</span></h2>
+<p>Un numero scritto in base dieci è una somma di cifre per potenze di 10. Sull'orologio da 9, 10 ≡ 1, e sull'orologio da 11, 10 ≡ −1. Il resto lo fa il Teorema 6.2.</p>
+<figure class="spot"><img alt="Acquerello di un registro aperto. La pagina di sinistra mostra, scritto a mano, 1234 per 5678 uguale 7006652. La pagina di destra mostra la croce della prova del nove in rosso, con 1 e 8 ai lati e 8 sopra e sotto." height="600" loading="lazy" src="../art/spots/c6_nines.jpg" width="1200"><figcaption>La prova del nove: 1 × 8 = 8 sull'orologio da 9, e anche il risultato atterra su 8.</figcaption></figure>
+<div class="box thm"><h3>Corollario 6.3 (la prova del nove e dell'undici)</h3>
+<p style="margin:0">Se <i class="v">n</i> ha cifre <i class="v">d</i><sub>k</sub> … <i class="v">d</i><sub>1</sub><i class="v">d</i><sub>0</sub>, allora <i class="v">n</i> ≡ <i class="v">d</i><sub>0</sub> + <i class="v">d</i><sub>1</sub> + ⋯ + <i class="v">d</i><sub>k</sub> (mod 9), e <i class="v">n</i> ≡ <i class="v">d</i><sub>0</sub> − <i class="v">d</i><sub>1</sub> + <i class="v">d</i><sub>2</sub> − ⋯ (mod 11).</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> <i class="v">n</i> = Σ <i class="v">d</i><sub>i</sub> 10<sup><i class="v">i</i></sup>. Poiché 10 ≡ 1 (mod 9), ogni 10<sup><i class="v">i</i></sup> ≡ 1, quindi <i class="v">n</i> ≡ Σ <i class="v">d</i><sub>i</sub>. Poiché 10 ≡ −1 (mod 11), ogni 10<sup><i class="v">i</i></sup> ≡ (−1)<sup><i class="v">i</i></sup>.</p></div>
+<p><b>Controllare i conti.</b> Se 4.729 × 386 = 1.825.394 fosse giusto, le somme delle cifre andrebbero d'accordo mod 9: 4 + 7 + 2 + 9 = 22 ≡ 4 e 3 + 8 + 6 = 17 ≡ 8, quindi il prodotto dovrebbe essere ≡ 4 · 8 = 32 ≡ 5. E 1 + 8 + 2 + 5 + 3 + 9 + 4 = 32 ≡ 5. La prova passa, e infatti il prodotto è giusto. Ora scambia due cifre del risultato: la somma delle cifre non cambia, quindi <b>la prova del nove non può mai accorgersi di uno scambio</b>. Questa debolezza è tutta la storia delle cifre di controllo più avanti.</p>
+<div class="box thm"><h3>Proposizione 6.4 (i quadrati sull'orologio)</h3>
+<p style="margin:0">Ogni quadrato è ≡ 0 o 1 (mod 4). Ogni quadrato dispari è ≡ 1 (mod 8).</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> Mod 4, ogni intero è ≡ 0, 1, 2 o 3, e i loro quadrati sono 0, 1, 4 ≡ 0, 9 ≡ 1. Per <i class="v">n</i> = 2<i class="v">k</i> + 1 dispari, <i class="v">n</i>² = 4<i class="v">k</i>(<i class="v">k</i> + 1) + 1, e <i class="v">k</i>(<i class="v">k</i> + 1) è pari (di due vicini uno è pari, Capitolo 0), quindi 8 | <i class="v">n</i>² − 1.</p></div>
+</div>
+<div>
+<h3>Cosa apre</h3>
+<ul class="log2">
+<li><b>La Profezia 6.4 si avvera:</b> nessun quadrato atterra su 3 sull'orologio da 4.</li>
+<li><b>La leggenda del Capitolo 1</b> «ogni quadrato dispari da 9 in su sta nel Libro» ora è un teorema: i quadrati dispari sono ≡ 1 mod 8, quindi di sicuro ≡ 1 mod 4.</li>
+<li><b>Metà della carta del Caveau V7.</b> Una somma di due quadrati atterra su 0 + 0, 0 + 1 o 1 + 1 sull'orologio da 4, mai su 3. Quindi un primo che è somma di due quadrati (a parte 2 = 1 + 1) deve essere ≡ 1 mod 4: deve stare nel Libro dell'Acqua. La carta V7 afferma il viceversa, cioè che <i class="v">ogni</i> primo del Libro è somma di due quadrati. Quella metà aspetta il Capitolo 10.</li>
+<li><b>Tre quadrati:</b> con lo stesso conto mod 8, una somma di tre quadrati non atterra mai su 7. Quindi 7, 15, 23, … non sono mai somme di tre quadrati. (Legendre ha dimostrato che i numeri che non sono somme di tre quadrati sono esattamente quelli della forma 4<sup><i class="v">a</i></sup>(8<i class="v">b</i> + 7).)</li>
+</ul>
+<div class="box tool"><h3>Angolo dello Studio</h3><p style="margin:0">Collega ogni punto <i class="v">k</i> di un orologio da 200 punti a 2<i class="v">k</i> e appare un cuore: il <a href="studio.html#circle">cerchio delle tabelline</a>. Percorri l'orologio delle 12 note del pianoforte a passi di 7 (il circolo delle quinte) e senti ogni nota prima di tornare a casa, perché MCD(7, 12) = 1: <a href="sound.html#clock">l'orologio delle note</a>. Intreccia i resti dell'orologio in una stoffa: <a href="studio.html#weave">la trama dei resti</a>.</p></div>
+</div>
+</div></section>
+<section class="band" id="inverse"><div class="wrap two">
+<div>
+<h2>Disfare l'orologio: gli inversi <span class="path core">Essenziale</span></h2>
+<p>Su un orologio l'addizione si disfa facilmente: sottrai. La moltiplicazione no. Sull'orologio da 4,</p>
+<div class="math">2 · 1 = 2 e 2 · 3 = 6 ≡ 2 (mod 4),</div>
+<p>quindi non puoi semplificare il 2: la Profezia 6.1 è <b>infranta</b>. Peggio ancora, 2 · 2 ≡ 0 (mod 4): due tacche diverse da 0 moltiplicate danno 0. Per disfare «per <i class="v">a</i>» ci serve un numero che riporti <i class="v">a</i> a 1 moltiplicando.</p>
+<p>Un <b>inverso</b> di <i class="v">a</i> modulo <i class="v">m</i> è un intero <i class="v">x</i> con <i class="v">ax</i> ≡ 1 (mod <i class="v">m</i>). Scriviamo <i class="v">x</i> = <i class="v">a</i><sup>−1</sup> (mod <i class="v">m</i>); è un numero intero, non una frazione. Sull'orologio da 7, 3<sup>−1</sup> = 5, perché 3 · 5 = 15 ≡ 1.</p>
+<figure class="spot"><img alt="Acquerello di due orologi da 12 tacche. A sinistra, salti di 5 disegnano una stella a dodici punte che passa per tutte le tacche, tutte dorate. A destra, salti di 3 disegnano un quadrato che passa solo per 0, 3, 6 e 9." height="600" loading="lazy" src="../art/spots/c6_steps.jpg" width="1200"><figcaption>I salti di 5 raggiungono ogni tacca (MCD 1). I salti di 3 non raggiungono mai 1 (MCD 3).</figcaption></figure>
+<div class="box thm"><h3>Teorema 6.5 (chi si può disfare)</h3>
+<p style="margin:0"><i class="v">a</i> ha un inverso modulo <i class="v">m</i> se e solo se MCD(<i class="v">a</i>, <i class="v">m</i>) = 1. L'inverso è unico sull'orologio: due inversi qualsiasi sono congrui mod <i class="v">m</i>.</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> Se MCD(<i class="v">a</i>, <i class="v">m</i>) = 1, Bézout (Teorema 3.2) dà interi <i class="v">x</i>, <i class="v">y</i> con <i class="v">ax</i> + <i class="v">my</i> = 1. Allora <i class="v">ax</i> − 1 = −<i class="v">my</i> è un multiplo di <i class="v">m</i>, quindi <i class="v">ax</i> ≡ 1. Viceversa, se <i class="v">ax</i> ≡ 1, allora <i class="v">ax</i> − 1 = <i class="v">mk</i> per qualche <i class="v">k</i>, e ogni divisore comune di <i class="v">a</i> e <i class="v">m</i> divide <i class="v">ax</i> − <i class="v">mk</i> = 1.</p>
+<p>Unicità: se <i class="v">ax</i> ≡ 1 ≡ <i class="v">ax'</i>, moltiplica entrambi i membri per <i class="v">x</i>: <i class="v">x'</i> ≡ (<i class="v">xa</i>)<i class="v">x'</i> = <i class="v">x</i>(<i class="v">ax'</i>) ≡ <i class="v">x</i>.</p></div>
+<div class="box thm"><h3>Corollario 6.6 (semplificare, riparato)</h3>
+<p style="margin:0">(a) Se MCD(<i class="v">c</i>, <i class="v">m</i>) = 1 e <i class="v">ac</i> ≡ <i class="v">bc</i> (mod <i class="v">m</i>), allora <i class="v">a</i> ≡ <i class="v">b</i> (mod <i class="v">m</i>). (b) Se <i class="v">p</i> è primo, ogni <i class="v">a</i> ≢ 0 (mod <i class="v">p</i>) ha un inverso mod <i class="v">p</i>.</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> (a) Moltiplica entrambi i membri per <i class="v">c</i><sup>−1</sup> (Teorema 6.5 e Teorema 6.2). (b) Gli unici divisori positivi di <i class="v">p</i> sono 1 e <i class="v">p</i>, e <i class="v">p</i> ∤ <i class="v">a</i>, quindi MCD(<i class="v">a</i>, <i class="v">p</i>) = 1.</p></div>
+<p>Quindi la Profezia 6.2 è <b>infranta</b> sull'orologio da 4 (2 non ha inverso) ma <b>si avvera</b> su ogni orologio primo. Ecco perché l'orologio da 7 era così generoso in Esplora 3.</p>
+<div class="box thm"><h3>Teorema 6.7 (il teorema del cancello)</h3>
+<p style="margin:0">Sia <i class="v">g</i> = MCD(<i class="v">a</i>, <i class="v">m</i>). La congruenza <i class="v">ax</i> ≡ <i class="v">b</i> (mod <i class="v">m</i>) ha una soluzione se e solo se <i class="v">g</i> | <i class="v">b</i>. In tal caso ha esattamente <i class="v">g</i> soluzioni sull'orologio da <i class="v">m</i>: se <i class="v">x</i><sub>0</sub> è una di esse, sono <i class="v">x</i><sub>0</sub>, <i class="v">x</i><sub>0</sub> + <i class="v">m</i>/<i class="v">g</i>, <i class="v">x</i><sub>0</sub> + 2<i class="v">m</i>/<i class="v">g</i>, …, <i class="v">x</i><sub>0</sub> + (<i class="v">g</i> − 1)<i class="v">m</i>/<i class="v">g</i>.</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> <i class="v">ax</i> ≡ <i class="v">b</i> (mod <i class="v">m</i>) significa <i class="v">ax</i> − <i class="v">my</i> = <i class="v">b</i> per qualche intero <i class="v">y</i>: un'equazione diofantea lineare. Per il Capitolo 4 è risolubile esattamente quando <i class="v">g</i> | <i class="v">b</i>, e per il Teorema 4.2 ogni soluzione ha <i class="v">x</i> = <i class="v">x</i><sub>0</sub> + <i class="v">t</i> · <i class="v">m</i>/<i class="v">g</i> per un intero <i class="v">t</i>. Due di questi valori atterrano sulla stessa tacca esattamente quando <i class="v">m</i> divide (<i class="v">t</i> − <i class="v">t'</i>) · <i class="v">m</i>/<i class="v">g</i>, cioè quando <i class="v">g</i> | <i class="v">t</i> − <i class="v">t'</i>. Quindi <i class="v">t</i> = 0, 1, …, <i class="v">g</i> − 1 danno tutte le tacche diverse.</p></div>
+<p><b>Il cancello del molo:</b> 3<i class="v">x</i> ≡ 4 (mod 7). Qui MCD(3, 7) = 1, quindi c'è una sola soluzione: moltiplica per 3<sup>−1</sup> = 5 e ottieni <i class="v">x</i> ≡ 20 ≡ 6. Verifica: 3 · 6 = 18 ≡ 4.</p>
+</div>
+<div>
+<h3>Provalo: la tabellina di un orologio</h3>
+<div class="ctrl" style="margin-top:0">
+<div><label for="tm">Orologio (m)</label><select id="tm"></select></div>
+</div>
+<div class="scroll"><table class="mtab" id="mtab"></table></div>
+<p class="small">Le caselle che atterrano su 1 sono bordate e in grassetto. Una riga con un 1 appartiene a un numero che ha un inverso; la sua etichetta è segnata con ★. Le righe senza ★ non hanno nessun 1, e ognuna di queste righe ha anche uno 0 in una colonna diversa dalla colonna 0.</p>
+<div aria-live="polite" class="status st2" id="tstat"></div>
+<h3>Provalo: il cercatore di inversi</h3>
+<p class="small" style="margin-top:0">L'algoritmo di Euclide in avanti, poi Bézout all'indietro, come nella Forgia.</p>
+<div class="ctrl" style="margin-top:0">
+<div><label for="ia">a</label><input id="ia" max="99999" min="-99999" type="number" value="17"></div>
+<div><label for="im">m</label><input id="im" max="99999" min="2" type="number" value="60"></div>
+<button class="primary" id="irun">Trova a⁻¹</button>
+</div>
+<div aria-live="polite" class="status st2" id="ires"></div>
+</div>
+</div></section>
+<section class="band alt" id="arena"><div class="wrap game">
+<div>
+<h2>Arena: il Lucchetto dell'Orologiaio <span class="path core">Essenziale</span></h2>
+<p>El Gran Pesado sorveglia i cancelli del Porto. Ogni cancello ha un lucchetto <i class="v">ax</i> ≡ <i class="v">b</i> (mod <i class="v">m</i>) e un anello di serrature. Ogni tacca <i class="v">x</i> dell'orologio che risolve il lucchetto è una serratura. Tutta la classe gioca insieme, contro di lui:</p>
+<figure class="spot"><img alt="Acquerello di un cancello di pietra in riva al mare con un quadrante da 12 tacche. Le tacche 2, 5, 8 e 11 sono serrature dorate. Uno striscione dice 4x ≡ 8 (mod 12)." height="600" loading="lazy" src="../art/spots/c6_lock.jpg" width="1200"><figcaption>Il lucchetto 4x ≡ 8 (mod 12) ha quattro serrature: 2, 5, 8 e 11.</figcaption></figure>
+<ul class="log2">
+<li>Prova una chiave: scrivi un intero qualsiasi. Una chiave che apre una serratura fa vincere 1 punto alla classe. Una chiave che non funziona dà 1 punto a El Gran Pesado.</li>
+<li>Quando pensi di aver trovato tutte le serrature, premi <b>Trovate tutte le serrature</b>. Giusto: la classe fa 3 punti. Ne manca una: El Gran Pesado fa 3 punti.</li>
+<li>Se nessuna chiave può funzionare, grida <b>¡Imposible!</b> Giusto: la classe fa 3 punti e il cancello crolla. Sbagliato: El Gran Pesado fa 3 punti.</li>
+</ul>
+<p>Provare a caso tutte le tacche apre il cancello, ma ingrassa El Gran Pesado. Il Teorema 6.7 ti dice quante serrature ci sono prima ancora di provare una sola chiave.</p>
+<div class="ctrl" style="margin-top:6px">
+<div><label for="lround">Cancello</label><select id="lround"></select></div>
+<button id="lnew">Azzera questo cancello</button>
+<button id="lhint">Chiedi a Diego</button>
+</div>
+<div class="box tool" style="margin-top:18px">
+<h3>Domande di strategia (Cartografo)</h3>
+<p style="margin:0">Qual è il numero minimo di punti a cui si può limitare El Gran Pesado su ogni cancello, se la classe ragiona prima? Dimostralo. Poi costruisci un cancello sull'orologio da 30 con esattamente 6 serrature, e uno sull'orologio da 30 che sembra risolubile ma è ¡Imposible!</p>
+</div>
+</div>
+<div>
+<div aria-live="polite" class="score"><span>Classe <b id="sroom">0</b></span><span>El Gran Pesado <b id="segp">0</b></span></div>
+<div aria-live="polite" class="lock" id="lock"></div>
+<div class="ctrl" style="margin-top:0">
+<div><label for="lkey">Chiave x</label><input id="lkey" max="99999" min="-99999" type="number" value></div>
+<button class="primary" id="ltry">Prova questa chiave</button>
+<button class="o" id="limp">¡Imposible!</button>
+<button class="n" id="ldone">Trovate tutte le serrature</button>
+</div>
+<p class="small" style="margin:10px 0 0">Serrature aperte in questo cancello:</p>
+<ul aria-label="Serrature aperte" class="keys" id="lkeys"></ul>
+<div aria-live="polite" class="status" id="lstat"></div>
+<ol aria-label="Mosse a questo cancello" class="log" id="llog"></ol>
+</div>
+</div></section>
+<section class="band" id="digits"><div class="wrap two">
+<div>
+<h2>Cifre di controllo: l'orologio che scova gli errori <span class="path core">Essenziale</span></h2>
+<p>Le persone ricopiano numeri lunghi di continuo: codici dei libri, codici a barre, numeri di carta, identificativi chimici. Una <b>cifra di controllo</b> è una cifra in più scelta in modo che una somma pesata di tutte le cifre atterri su 0 su un certo orologio. Un errore di battitura quasi sempre sposta la somma da 0, e il computer rifiuta il numero prima che qualcosa vada storto.</p>
+<figure class="spot"><img alt="Acquerello di una pila di quattro libri colorati con l'etichetta 0-306-40615-2, accanto a un orologio da 11 tacche la cui lancetta indica la tacca dorata 0. Una lavagnetta dice 132 = 12 · 11." height="600" loading="lazy" src="../art/spots/c6_isbn.jpg" width="1200"><figcaption>Un ISBN-10 valido atterra su 0 sull'orologio da 11.</figcaption></figure>
+<h3>ISBN-10: l'orologio da 11</h3>
+<p>Un codice di libro a 10 cifre <i class="v">d</i><sub>1</sub><i class="v">d</i><sub>2</sub>…<i class="v">d</i><sub>10</sub> è valido quando</p>
+<div class="math">10·d1 + 9·d2 + 8·d3 + ⋯ + 2·d9 + 1·d10 ≡ 0 (mod 11).</div>
+<p>L'ultima cifra può richiedere il valore 10, scritto X. Esempio: 0-306-40615-2 dà 0 + 27 + 0 + 42 + 24 + 0 + 24 + 3 + 10 + 2 = 132 = 12 · 11.</p>
+<div class="box thm"><h3>Teorema 6.8 (l'ISBN-10 scova ogni errore di battitura e ogni scambio)</h3>
+<p style="margin:0">Se si cambia una cifra di un ISBN-10 valido, o se si scambiano due cifre diverse qualsiasi, il risultato non è valido.</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> Cambiare <i class="v">d</i> in <i class="v">d'</i> in una posizione di peso <i class="v">w</i> cambia la somma di <i class="v">w</i>(<i class="v">d'</i> − <i class="v">d</i>). Sia <i class="v">w</i> sia <i class="v">d'</i> − <i class="v">d</i> stanno tra −10 e 10 e non sono 0, quindi nessuno dei due è divisibile per il primo 11, e per il lemma di Euclide (Lemma 5.4) non lo è nemmeno il loro prodotto. Scambiare le cifre <i class="v">d</i> ≠ <i class="v">e</i> in posizioni di pesi <i class="v">w</i> ≠ <i class="v">v</i> cambia la somma di (<i class="v">w</i> − <i class="v">v</i>)(<i class="v">e</i> − <i class="v">d</i>), di nuovo un prodotto di due numeri che 11 non divide. In entrambi i casi la somma si sposta da 0.</p></div>
+<h3>UPC e ISBN-13: l'orologio da 10</h3>
+<p>Il codice a barre a 12 cifre dei prodotti al supermercato (UPC-A) pesa le cifre con 3, 1, 3, 1, …, 3, 1 e chiede una somma ≡ 0 (mod 10). Dal 2007 i libri hanno ISBN a 13 cifre che usano la stessa idea con pesi 1, 3, 1, 3, … Esempio: 0-36000-29145-2 dà 3·(0 + 6 + 0 + 2 + 1 + 5) + (3 + 0 + 0 + 9 + 4 + 2) = 42 + 18 = 60.</p>
+<div class="box thm"><h3>Teorema 6.9 (cosa sfugge al codice a barre)</h3>
+<p style="margin:0">L'UPC scova ogni errore su una singola cifra. Scova lo scambio di due cifre vicine <i class="v">d</i> ed <i class="v">e</i> a meno che <i class="v">d</i> − <i class="v">e</i> = ±5.</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> Un errore di battitura cambia la somma di <i class="v">w</i>(<i class="v">d'</i> − <i class="v">d</i>) con <i class="v">w</i> = 1 o 3. Entrambi sono unità sull'orologio da 10 (il MCD con 10 è 1), quindi per il Corollario 6.6 questo è ≡ 0 solo quando <i class="v">d'</i> ≡ <i class="v">d</i>, il che è impossibile per due cifre diverse. Uno scambio tra vicine cambia la somma di (3 − 1)(<i class="v">e</i> − <i class="v">d</i>) o (1 − 3)(<i class="v">e</i> − <i class="v">d</i>), cioè ±2(<i class="v">e</i> − <i class="v">d</i>). E 10 | 2(<i class="v">e</i> − <i class="v">d</i>) esattamente quando 5 | <i class="v">e</i> − <i class="v">d</i>. Per due cifre diverse, questo significa <i class="v">e</i> − <i class="v">d</i> = ±5.</p></div>
+<p>Quindi la Profezia 6.3 è <b>infranta</b>: scambia 0 e 5, oppure 2 e 7, e il codice a barre non dice niente. Il problema è che 2 non è un'unità mod 10. L'orologio da 11 non ha questo problema, perché 11 è primo: il prezzo da pagare è il simbolo in più X.</p>
+</div>
+<div>
+<h3>Provalo: l'ispettore di codici</h3>
+<p class="small" style="margin-top:0">Scrivi un codice senza la cifra di controllo e lascia che l'ispettore la aggiunga, oppure scrivi un codice completo per ispezionarlo. Poi lascia che El Gran Pesado lo manometta.</p>
+<div class="ctrl" style="margin-top:0">
+<div><label for="ksch">Codice</label><select id="ksch"><option value="isbn">ISBN-10 (mod 11)</option><option selected value="upc">Codice a barre UPC-A (mod 10)</option><option value="luhn">Numero di carta, Luhn (mod 10)</option></select></div>
+<div><label for="kin">Cifre</label><input autocomplete="off" class="code" id="kin" inputmode="numeric" spellcheck="false" type="text" value="03600029145"></div>
+</div>
+<div class="ctrl">
+<button class="primary" id="kadd">Aggiungi la cifra di controllo</button>
+<button id="kchk">Ispeziona come codice completo</button>
+</div>
+<div aria-label="Cifre del codice" class="digits" id="kdig"></div>
+<div aria-live="polite" class="status st2" id="kres"></div>
+<div class="ctrl">
+<button class="o" id="ktypo">El Gran Pesado sbava una cifra</button>
+<button class="o" id="kswap">Scambia due vicine</button>
+<button id="kall">Prova ogni scambio tra vicine</button>
+</div>
+<div aria-live="polite" class="status st2" id="ktam"></div>
+<p class="small">La cifra di controllo ha un bordo spesso. Una cifra manomessa ha un bordo tratteggiato ed è indicata nel resoconto, così niente dipende dal colore.</p>
+</div>
+</div></section>
+<section class="band alt" id="luhn"><div class="wrap two">
+<div>
+<h2>Missione secondaria: il trucco del raddoppio di Luhn <span class="path ext">Semestre</span></h2>
+<p>I numeri delle carte di credito e di debito, e molti numeri identificativi, finiscono con una cifra di controllo di <b>Luhn</b>. Partendo dalla cifra di controllo e andando verso sinistra, raddoppia una cifra sì e una no; se una cifra raddoppiata fa 10 o più, somma le sue due cifre (che è lo stesso che togliere 9). Il numero è valido quando il totale è ≡ 0 (mod 10).</p>
+<p>Esempio: 7992739871<b>3</b>. Da destra: 3, poi 1 raddoppiato fa 2, poi 7, poi 8 raddoppiato fa 16 → 7, poi 9, poi 3 raddoppiato fa 6, poi 7, poi 2 raddoppiato fa 4, poi 9, poi 9 raddoppiato fa 18 → 9, poi 7. Il totale è 70.</p>
+<p>Perché questo strano raddoppio? Per scovare gli errori di battitura i pesi devono essere unità mod 10, quindi il 2 da solo non funzionerebbe. Ma la mappa <i class="v">d</i> ↦ «raddoppia e somma le cifre» manda 0, 1, …, 9 in 0, 2, 4, 6, 8, 1, 3, 5, 7, 9: ogni cifra in una cifra diversa. Quindi ogni singolo errore di battitura viene ancora scovato. Anche gli scambi tra vicine vengono scovati, tranne 09 ↔ 90.</p>
+<div class="box tool"><h3>Cassetta degli attrezzi per dimostrare: controlla una lista finita</h3>
+<p style="margin:0">«Ogni errore di battitura viene scovato» è un'affermazione su tutti i numeri di carta, ma si riduce a un'affermazione sulle dieci cifre da 0 a 9: raddoppiare e sommare colpisce ogni valore una sola volta? Quando una dimostrazione riduce un'affermazione a un numero finito di casi, controllarli tutti è una dimostrazione completa. Prova lo stesso con gli scambi: ci sono 45 coppie di cifre diverse da controllare (problema Cartografo 2).</p></div>
+</div>
+<div>
+<div class="box lab"><h3>Nota di laboratorio: numeri identificativi in laboratorio</h3>
+<p style="margin:0">La cifra di controllo CAS usa i pesi 1, 2, 3, 4, … sull'orologio da 10. I pesi 2, 4, 5, 6 e 8 non sono unità mod 10, quindi alcuni errori passano inosservati: la quinta cifra a sinistra della cifra di controllo ha peso 5, quindi può sbagliare di 2 senza che nessuno se ne accorga. I chimici si affidano anche ad altri controlli, come la formula e il nome. Il problema Navigatore 5 trova tutti i punti ciechi.</p></div>
+<div class="box tool"><h3>Stazione sul Campo</h3><p style="margin:0">Dove si usano le cifre di controllo: codici a barre e libri, numeri di carta, identificativi chimici, e un orologio dei computer che si esaurisce nel 2038. <a class="btn" href="field.html#ch6">Apri la Stazione sul Campo</a></p></div>
+<div class="box tool"><h3>Angolo dello Studio</h3><p style="margin:0">Inversi in incognito: il <a href="cipher.html#affine">cifrario affine</a> moltiplica le lettere sull'orologio da 26, e una chiave si può disfare esattamente quando ha un inverso. Mescola un'immagine moltiplicando le posizioni dei pixel nella <a href="pixels.html#scramble">Sala dei Pixel</a>, e scopri perché solo alcuni moltiplicatori si possono rimettere in ordine.</p></div>
+</div>
+</div></section>
+<section class="band" id="culture"><div class="wrap two">
+<div>
+<h2>Cultura: i custodi degli orologi <span class="path core">Essenziale</span></h2>
+<p><b>In giro per il mondo, dal III al XIII secolo.</b> Ippolito di Roma (III secolo) descrisse le somme delle cifre, ma non come prova. Il primo uso giunto fino a noi della prova del nove per <i>verificare</i> un calcolo si trova nel <i>Mahāsiddhānta</i> dell'astronomo indiano Āryabhaṭa II, intorno al 950. Ibn Sīnā (Avicenna) ne diede tutti i dettagli intorno al 1020, e il <i>Liber Abaci</i> di Fibonacci (1202) insegnò la prova ai mercanti europei.</p>
+<p><b>Braunschweig, 1801.</b> Carl Friedrich Gauss, a 24 anni, pubblicò le <i>Disquisitiones Arithmeticae</i>. Le prime pagine definiscono la congruenza e introducono il simbolo ≡, la notazione di questo capitolo.</p>
+<p><b>Parigi, dal 1804 al 1809.</b> Sophie Germain, a cui non era permesso studiare all'École Polytechnique perché era una donna, lesse le <i>Disquisitiones</i> e scrisse a Gauss sotto un nome maschile, «Monsieur LeBlanc». Gauss scoprì chi fosse solo dopo l'occupazione francese della sua città nel 1806, quando lei chiese a un generale francese, amico di famiglia, di assicurarsi che Gauss fosse al sicuro. Lui le rispose con calorosa ammirazione. Il suo lavoro successivo sull'ultimo teorema di Fermat è studiato ancora oggi.</p>
+<p><b>Londra, dal 1965 al 1970.</b> Lo statistico Gordon Foster, su incarico della libreria W H Smith, ideò lo Standard Book Number a 9 cifre. Divenne l'ISBN a 10 cifre, standard internazionale (ISO 2108) dal 1970, e i libri passarono a 13 cifre il 1° gennaio 2007.</p>
+<p><b>New York e Troy, Ohio, dagli anni '50 al 1974.</b> All'IBM, Hans Peter Luhn ideò il suo controllo negli anni '50 e lo brevettò nel 1960. George Laurer, anche lui all'IBM, progettò il codice a barre scelto come UPC. Il primo UPC mai letto alla cassa di un negozio fu una confezione di gomme da masticare, in un supermercato di Troy, Ohio, il 26 giugno 1974.</p>
+</div>
+<aside class="box thm">
+<h3>Discutine con il tuo equipaggio</h3>
+<p>Nel 1969 il matematico olandese Jacobus Verhoeff studiò 12.112 errori di copiatura reali in numeri di sei cifre delle poste olandesi. Circa il 79% erano singole cifre sbagliate e circa il 10% scambi tra cifre vicine. Poi progettò una cifra di controllo decimale, costruita con le simmetrie di un pentagono invece che con un orologio, che scova ogni errore singolo e ogni scambio tra vicine, cosa che nessuna somma pesata sull'orologio da 10 può fare (problema Cartografo 2).</p>
+<p style="margin:0">Un buon controllo si progetta intorno agli errori che fanno le persone vere. Chi ci rimette quando un controllo è debole: un libro sbagliato spedito, un pagamento finito sul conto sbagliato, l'etichetta di un farmaco letta male? E Sophie Germain ha fatto matematica sotto il nome di qualcun altro pur di essere letta. Il lavoro di chi potremmo perderci ancora oggi, e cosa renderebbe più facile farlo ascoltare?</p>
+</aside>
+</div></section>
+<section class="band alt" id="problems"><div class="wrap">
+<h2>Problemi <span class="path core">Essenziale</span></h2>
+<p>I problemi Mozzo sono per tutti. I problemi Navigatore e Cartografo sono quelli in cui ti metti alla prova più a fondo.</p>
+<div class="tiers">
+<div class="tier"><h3>Mozzo</h3><ol>
+<li>Dove atterrano 2026, −17 e 10<sup>100</sup> rispettivamente sull'orologio da 7, da 5 e da 9?<details><summary>Risposta</summary>2026 = 289 · 7 + 3, quindi 3. −17 = −4 · 5 + 3, quindi 3. 10 ≡ 1 (mod 9), quindi 10¹⁰⁰ ≡ 1.</details></li>
+<li>Che giorno della settimana sarà 1000 giorni dopo un giovedì?<details><summary>Risposta</summary>1000 = 142 · 7 + 6, quindi sei giorni dopo giovedì: mercoledì.</details></li>
+<li>Trova 5<sup>−1</sup> mod 12 e 7<sup>−1</sup> mod 26. Spiega perché 4 non ha inverso mod 26.<details><summary>Risposta</summary>5 · 5 = 25 ≡ 1, quindi 5⁻¹ = 5. 7 · 15 = 105 = 4 · 26 + 1, quindi 7⁻¹ = 15. MCD(4, 26) = 2 ≠ 1 (Teorema 6.5).</details></li>
+<li>Risolvi 4<i class="v">x</i> ≡ 6 (mod 10) e 6<i class="v">x</i> ≡ 4 (mod 9). Quante soluzioni su ciascun orologio?<details><summary>Risposta</summary>MCD(4, 10) = 2 divide 6: due soluzioni, x ≡ 4 e x ≡ 9. MCD(6, 9) = 3 non divide 4: ¡Imposible!</details></li>
+<li>Trova la cifra di controllo dell'ISBN-10 che inizia con 1-56619-909.<details><summary>Risposta</summary>10·1 + 9·5 + 8·6 + 7·6 + 6·1 + 5·9 + 4·9 + 3·0 + 2·9 = 250 ≡ 8 (mod 11), quindi la cifra di controllo d deve soddisfare 8 + d ≡ 0: d = 3.</details></li>
+<li>Mostra che 2027 non è somma di due quadrati, senza provare nessun quadrato.<details><summary>Risposta</summary>2027 ≡ 3 (mod 4), e una somma di due quadrati è ≡ 0, 1 o 2 (Proposizione 6.4).</details></li>
+</ol></div>
+<div class="tier"><h3>Navigatore</h3><ol>
+<li>Dimostra che 6 divide <i class="v">n</i>³ − <i class="v">n</i> per ogni intero <i class="v">n</i>, controllando ogni tacca sull'orologio da 2 e sull'orologio da 3.<details><summary>Suggerimento</summary>n³ − n = (n − 1)n(n + 1). Sull'orologio da 3 uno dei tre fattori è ≡ 0. Poi usa il fatto che sia 2 sia 3 lo dividono, e che MCD(2, 3) = 1 (Capitolo 2 o lemma di Euclide).</details></li>
+<li>Dimostra che 11 | 10<sup><i class="v">n</i></sup> − (−1)<sup><i class="v">n</i></sup> per ogni <i class="v">n</i> ≥ 0, una volta per induzione e una volta con il Teorema 6.2.</li>
+<li>Dimostra che se <i class="v">p</i> è primo e <i class="v">x</i>² ≡ 1 (mod <i class="v">p</i>), allora <i class="v">x</i> ≡ 1 oppure <i class="v">x</i> ≡ −1. Mostra che l'orologio da 8 ha quattro radici quadrate di 1.<details><summary>Suggerimento</summary>p | (x − 1)(x + 1): usa il Lemma 5.4. Sull'orologio da 8, 1, 3, 5 e 7 al quadrato danno tutti 1.</details></li>
+<li>Dimostra che se <i class="v">a</i> ≡ <i class="v">b</i> (mod <i class="v">m</i>) allora MCD(<i class="v">a</i>, <i class="v">m</i>) = MCD(<i class="v">b</i>, <i class="v">m</i>). Perché questo rende «avere un inverso» una proprietà di un'intera tacca, e non di un singolo numero?</li>
+<li>Per i pesi CAS 1, 2, 3, …, elenca ogni posizione e ogni entità di errore di battitura che il controllo non vede.<details><summary>Suggerimento</summary>Un errore di entità e nella posizione di peso w passa inosservato quando 10 | we. I pesi ≡ 2, 4, 6 o 8 (mod 10) non vedono e = ±5; il peso ≡ 5 non vede e = ±2, ±4, ±6, ±8; il peso ≡ 0 non vede niente.</details></li>
+<li>Molti computer contano i secondi dal 1° gennaio 1970 in un numero a 32 bit con segno, che funziona sull'orologio da 2<sup>32</sup> tacche, con tacche da −2<sup>31</sup> a 2<sup>31</sup> − 1. In che anno il conteggio salta dalla tacca più grande a quella più negativa?<details><summary>Risposta</summary>2³¹ secondi ≈ 2.147.483.648 / 31.556.952 ≈ 68,05 anni dopo il 1970: a gennaio 2038.</details></li>
+</ol></div>
+<div class="tier"><h3>Cartografo</h3><ol>
+<li><b>L'orologio di Wilson.</b> Calcola (<i class="v">m</i> − 1)! mod <i class="v">m</i> per <i class="v">m</i> da 2 a 20 (missione codice, cella 5). Fai una congettura su cosa succede per i primi e per i composti, e dimostra il caso primo accoppiando ogni tacca con il suo inverso.</li>
+<li><b>Nessun codice a barre perfetto.</b> Dimostra che nessuna scelta di pesi <i class="v">w</i><sub>1</sub>, …, <i class="v">w</i><sub>n</sub> sull'orologio da 10 scova ogni errore di battitura e ogni scambio tra vicine. (Gli errori di battitura obbligano ogni peso a essere dispari. Che effetto ha su <i class="v">w</i><sub>i</sub> − <i class="v">w</i><sub>i+1</sub>?) Poi mostra, controllando tutte le 45 coppie, che a Luhn sfugge solo 09 ↔ 90.</li>
+<li><b>Radici quadrate di −1.</b> Per quali primi <i class="v">p</i> minori di 100 la congruenza <i class="v">x</i>² ≡ −1 (mod <i class="v">p</i>) ha soluzione? Confronta la tua lista con il Libro dell'Acqua e con la carta del Caveau V7. Fai una congettura; il Capitolo 10 la dimostra.</li>
+</ol></div>
+</div>
+<!-- story:problem -->
+<div class="box storyp">
+<h3>Problema della storia: il cancello di Diego <span class="small">(Mozzo)</span></h3>
+<figure class="epvideo probvideo"><video aria-label="Video del problema della storia, Capitolo 6: l'impostazione viene letta ad alta voce (in inglese) mentre i dati compaiono su una lavagna, poi le domande. Nessuna risposta. Sottotitoli sullo schermo e il testo completo qui sotto." controls playsinline poster="../video/prob6-en.jpg" preload="none"><source src="../video/prob6-en.mp4" type="video/mp4"></video><figcaption>▶ Guarda il problema (49 s, letto in inglese, sottotitoli sullo schermo, senza risposte).</figcaption></figure>
+<p>L'ultimo cancello del Porto dell'Orologio ha un quadrante da 12 tacche e l'incisione 7x ≡ 3 (mod 12). La mappa del Mercato mostra un secondo cancello segnato 4x ≡ 3 (mod 12) che «si apre per i coraggiosi».</p>
+<ol><li>Risolvi 7x ≡ 3 (mod 12).<details><summary>Risposta</summary>7·7 = 49 ≡ 1, quindi 7 è l'inverso di sé stesso e x ≡ 7·3 = 21 ≡ 9.</details></li><li>Mostra che il cancello del Mercato non si apre mai. Per quali b la congruenza 4x ≡ b (mod 12) ha soluzione?<details><summary>Risposta</summary>4x è sempre 0, 4 o 8 sull'orologio da 12, mai 3. Ha soluzione esattamente quando MCD(4, 12) = 4 divide b: b = 0, 4, 8 (il teorema del cancello, 6.7).</details></li></ol>
+<p class="small">Facoltativo. La risposta fa parte della storia nel prossimo capitolo, quindi saltarlo non costa niente.</p>
+</div>
+<!-- /story:problem --></div></section>
+<section class="band" id="code"><div class="wrap">
+<h2>Missione codice: gli ingranaggi in Python <span class="path opt">Facoltativo</span></h2>
+<p>Queste celle eseguono vero Python nel tuo browser. La prima esecuzione carica Python (circa 10 MB, una volta sola). Modifica quello che vuoi ed esegui di nuovo. In Python,<code>a % m</code>porta <i class="v">a</i> sull'orologio da <i class="v">m</i>, e<code>pow(a, k, m)</code>calcola le potenze sull'orologio.</p>
+<div id="cells"></div>
+<p aria-live="polite" class="small" id="pystat"></p>
+</div></section>
+<section class="band alt"><div class="wrap"><div class="box thm"><h3>Laboratorio delle Dimostrazioni</h3><p style="margin:0">Produci le regole dell'orologio per somme e prodotti sul banco, e ogni altro teorema di questo capitolo nel quaderno: stessa tacca stessa classe, differenze e potenze, la prova del nove, i quadrati sull'orologio, gli inversi, la semplificazione, il teorema del cancello, l'ISBN-10 e il codice a barre. Ogni ricetta finisce con una relazione. <a class="btn" href="lab.html#ch6">Apri le ricette di questo capitolo</a></p></div></div></section>
+<section class="band" id="logbook"><div class="wrap two">
+<div>
+<h2>Registro <span class="path core">Essenziale</span></h2>
+<ul class="log2">
+<li><b>Congruenza:</b> <i class="v">a</i> ≡ <i class="v">b</i> (mod <i class="v">m</i>) significa <i class="v">m</i> | <i class="v">a</i> − <i class="v">b</i>; è lo stesso che avere lo stesso resto (6.1). Ci sono esattamente <i class="v">m</i> classi.</li>
+<li><b>Regole dell'orologio (6.2):</b> le congruenze si possono sommare, sottrarre, moltiplicare ed elevare a potenza. Non dividere, e gli esponenti non si possono ridurre mod <i class="v">m</i>.</li>
+<li><b>Nove e undici (6.3):</b> <i class="v">n</i> ≡ somma delle cifre (mod 9), <i class="v">n</i> ≡ somma a segni alterni delle cifre (mod 11).</li>
+<li><b>Quadrati (6.4):</b> i quadrati sono ≡ 0 o 1 (mod 4); i quadrati dispari sono ≡ 1 (mod 8).</li>
+<li><b>Inversi (6.5):</b> <i class="v">a</i> ha un inverso mod <i class="v">m</i> esattamente quando MCD(<i class="v">a</i>, <i class="v">m</i>) = 1; lo trovi con Euclide e Bézout.</li>
+<li><b>Semplificare (6.6):</b> si può per i numeri coprimi con <i class="v">m</i>; su un orologio primo ogni tacca diversa da zero ha un inverso.</li>
+<li><b>Il teorema del cancello (6.7):</b> <i class="v">ax</i> ≡ <i class="v">b</i> (mod <i class="v">m</i>) è risolubile esattamente quando <i class="v">g</i> = MCD(<i class="v">a</i>, <i class="v">m</i>) divide <i class="v">b</i>, con <i class="v">g</i> soluzioni, distanti <i class="v">m</i>/<i class="v">g</i> l'una dall'altra.</li>
+<li><b>Cifre di controllo (6.8, 6.9):</b> l'orologio da 11 scova ogni errore di battitura e ogni scambio; il codice a barre sull'orologio da 10 non vede gli scambi tra vicine che differiscono di 5.</li>
+</ul>
+</div>
+<div>
+<h3>Profezie aperte in questo capitolo</h3>
+<ul class="log2">
+<li>«Se <i class="v">ac</i> ≡ <i class="v">bc</i> e <i class="v">c</i> ≢ 0, allora <i class="v">a</i> ≡ <i class="v">b</i>»: <b>infranta</b> (2 · 1 ≡ 2 · 3 mod 4). Riparata: vera quando MCD(<i class="v">c</i>, <i class="v">m</i>) = 1 (Corollario 6.6).</li>
+<li>«Su ogni orologio, ogni tacca diversa da zero ha un inverso»: <b>infranta</b> sull'orologio da 4. Riparata: vera su ogni orologio primo (Corollario 6.6).</li>
+<li>«Una cifra di controllo sull'orologio da 10 può scovare ogni scambio di due cifre vicine»: <b>infranta</b> per l'UPC (Teorema 6.9), e in realtà per ogni somma pesata (problema Cartografo 2).</li>
+<li>«Nessun quadrato perfetto atterra su 3 sull'orologio da 4»: <b>si avvera</b> (Proposizione 6.4).</li>
+<li>Le carte del Caveau V1 e V2, rilette: una riga ciascuna sull'orologio da 4. La carta del Caveau V7: metà ora segue dalla Proposizione 6.4; l'altra metà aspetta il Capitolo 10.</li>
+</ul>
+<p class="stage" style="margin-top:16px">L'ultimo cancello crolla con un rumore da chiave inglese caduta per terra. El Gran Pesado scende, per niente colpito, e dà un colpetto alla torre più grande. Il suo quadrante ha due ghiere, una con 260 tacche e una con 365. «Laggiù», dice, indicando a est, «leggono due orologi alla volta. Vediamo se ci riuscite.» Kevin sta già contando: «Tredici per venti… e trecentosessantacinque è cinque per settantatré…»</p>
+</div>
+</div></section>
+<!-- story:log -->
+<section aria-labelledby="shiplog-h" class="band story" id="shiplog"><div class="wrap two">
+<div class="shiplog">
+<h2 id="shiplog-h">Diario di bordo <span class="path story">Storia</span></h2>
+<p class="logby">Diego · Porto dell'Orologio, l'ultimo cancello</p>
+<figure class="epvideo logvideo"><video aria-label="Diario di bordo, Capitolo 6, letto da Diego in inglese. Narrato sopra gli acquerelli del capitolo; i sottotitoli sono sullo schermo e il testo completo è subito sotto." controls playsinline poster="../video/log6-en.jpg" preload="none"><source src="../video/log6-en.mp4" type="video/mp4"></video><figcaption>▶ Guarda il diario di bordo (67 s, letto da Diego in inglese, sottotitoli sullo schermo).</figcaption></figure>
+<p>Nessuno mi ha chiesto di scrivere questo. Lo scrivo lo stesso.</p><p>Per tre giorni nessuno mi ha lasciato tenere in mano una matita, ed è giusto. Poi l'ultimo cancello: 7x ≡ 3 su un quadrante da dodici. Tutti discutevano di un secondo cancello sulla mappa del Mercato, 4x ≡ 3, quello che «si apre per i coraggiosi». Ho fatto l'inverso a mente. Sette per sette fa quarantanove, che su questo orologio è uno, quindi x è nove. Ho girato il quadrante, il cancello è crollato, e la strada era lì davanti.</p><p>Non l'ho attraversato. Mi sono seduto sulla pietra e li ho aspettati. Nessuno passa da solo.</p><p>Il secondo cancello non si può aprire, comunque. Quattro per qualsiasi cosa atterra su 0, 4 o 8 su un orologio da dodici. Il Mercato ha venduto quella mappa a qualche coraggioso.</p><p>El Gran Pesado si è seduto accanto a me. Dopo un po' ha detto: «Bene. Una volta qualcuno non ha aspettato.»</p>
+</div>
+<aside aria-labelledby="fg-h" class="fguide">
+<h3 id="fg-h">Guida sul campo: Granchi orologio <span class="small">(camminatori di quadranti)</span></h3>
+<img alt="Acquerello di un piccolo granchio sul quadrante di un orologio con 12 tacche. Le sue impronte stanno solo sulle tacche 0, 4 e 8, unite da un triangolo tratteggiato." height="800" loading="lazy" src="../art/creature6.jpg" width="1200">
+<p>Granchi che vivono sui quadranti del Porto dell'Orologio. Un granchio su un quadrante di <i class="v">m</i> tacche avanza di <i class="v">s</i> tacche a ogni passo, per sempre, e fa clic ogni volta che passa per lo 0. L'equipaggio li prende in prestito come timer.</p>
+<ol><li>Un granchio su un quadrante da 12 con passo 8 parte da 0. Su quali tacche si ferma, prima o poi? Dopo quanti passi torna a 0?<details><summary>Risposta</summary>0, 4, 8, i multipli di MCD(12, 8) = 4. Torna dopo 12/4 = 3 passi.</details></li><li>Quali passi permettono a un granchio di visitare tutte le tacche del quadrante da 12?<details><summary>Risposta</summary>1, 5, 7 e 11: esattamente i passi con MCD(s, 12) = 1, le unità dell'orologio da 12.</details></li><li>Ana vuole una sveglia da 60 tic: due granchi con passo 1 su quadranti di dimensioni diverse, entrambi da 12 tacche o meno, partono insieme da 0; la sveglia suona la prima volta che sono di nuovo entrambi su 0. Quali coppie di quadranti funzionano?<details><summary>Risposta</summary>Un quadrante da 5 con uno da 12, oppure uno da 10 con uno da 12. La sveglia suona dopo mcm(m, n) tic, e queste sono le uniche coppie fino a 12 con mcm 60.</details></li></ol>
+<!-- court:overheard --><div class="overheard"><p><b>Sentito sull'isola.</b> Tic: «4 · 3 ≡ 4 · 0 (mod 12), quindi semplifico: 3 ≡ 0.» Tac: «Su un orologio non si può mai semplificare.» Chi ha ragione? <a href="games.html#court-cancel">Decidilo nel Tribunale delle Creature →</a></p></div><!-- /court:overheard -->
+</aside>
+</div></section>
+<!-- /story:log -->
+<section class="band"><div class="wrap pager"><a href="ch5.html">← Capitolo 5: Le Vette Prime</a><a href="index.html">Indice</a><a href="ch7.html">Capitolo 7: Le Isole del Calendario →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds, Capitolo 6 · bozza · UCI Math CEO<br><span class="credit">Stile ad acquerello ispirato alle illustrazioni di Roberto Forero per Math CEO.</span></div></footer>
+<script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="book.js?v=d7b4d98c94"></script>
+<script>
+{
+const {$,esc,gcd,egcd,mod}=MW;
+const int=(id,lo,hi,def)=>{let v=parseInt($(id).value,10);if(!Number.isFinite(v))v=def;v=Math.max(lo,Math.min(hi,v));$(id).value=v;return v};
+
+/* ---------- clock wheel ---------- */
+const CW={m:12,s:8,x:0,seen:[],hops:[]};
+function cwReset(){CW.m=int('#cm',2,24,12);CW.s=int('#cs',-99,99,8);const st=int('#c0',-999,999,0);CW.x=mod(st,CW.m);CW.seen=[CW.x];CW.hops=[];drawCW();
+  $('#cstat').textContent=`Partenza ${st} atterra su ${CW.x} sull'orologio da ${CW.m}-clock${st!==CW.x?` (${st} = ${Math.floor(st/CW.m)}·${CW.m} + ${CW.x})`:''}.\nPremi "Salta una volta".`}
+function cwHop(){const nx=mod(CW.x+CW.s,CW.m);CW.hops.push([CW.x,nx]);const rep=CW.seen.includes(nx);CW.x=nx;if(!rep)CW.seen.push(nx);drawCW();return rep}
+function cwReport(rep){const g=gcd(CW.s,CW.m),n=CW.seen.length;
+  let t=`Ora sei su ${CW.x}. Visitate ${n} su ${CW.m} marks: ${CW.seen.slice().sort((a,b)=>a-b).join(', ')}.`;
+  if(rep){t+=`\nSei tornato su una tacca già visitata: da qui i salti si ripetono per sempre.\nIl passo ${CW.s} visita ${CW.m} / MCD(${CW.s}, ${CW.m}) = ${CW.m} / ${g} = ${CW.m/g} tacche.`+(g===1?` Tutte le tacche: ${CW.s} e ${CW.m} non hanno fattori in comune.`:` Le tacche visitate distano ${g} l'una dall'altra.`)}
+  $('#cstat').textContent=t}
+function drawCW(){const m=CW.m,cx=200,cy=200,R=150;const P=k=>{const a=-Math.PI/2+2*Math.PI*k/m;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]};
+  let s=`<circle class="rim" cx="${cx}" cy="${cy}" r="${R+28}"/>`;
+  CW.hops.forEach(([a,b])=>{const [x1,y1]=P(a),[x2,y2]=P(b);s+=`<line class="hop" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`});
+  const [hx,hy]=P(CW.x);s+=`<line class="hand" x1="${cx}" y1="${cy}" x2="${cx+(hx-cx)*0.62}" y2="${cy+(hy-cy)*0.62}"/><circle cx="${cx}" cy="${cy}" r="6" fill="currentColor" style="color:var(--ember)"/>`;
+  const r=m>16?14:17;
+  for(let k=0;k<m;k++){const [x,y]=P(k),c=k===CW.x?'tick here':CW.seen.includes(k)?'tick seen':'tick';s+=`<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/><text x="${x}" y="${y}" class="${CW.seen.includes(k)?'seen':''}">${k}</text>`}
+  $('#dial').innerHTML=s;
+  $('#dial').setAttribute('aria-label',`Orologio con ${m} tacche, passo ${CW.s}. Lancetta su ${CW.x}. Tacche visitate: ${CW.seen.slice().sort((a,b)=>a-b).join(', ')}.`)}
+$('#chop').addEventListener('click',()=>cwReport(cwHop()));
+$('#call').addEventListener('click',()=>{let rep=false,g=0;while(!rep&&g++<60)rep=cwHop();cwReport(rep)});
+$('#creset').addEventListener('click',cwReset);['#cm','#cs','#c0'].forEach(id=>$(id).addEventListener('change',cwReset));cwReset();
+
+/* ---------- prophecies ---------- */
+MW.cards($('#cards'),[
+ {id:'p61',t:'Se ac ≡ bc (mod m) e c ≢ 0, allora a ≡ b (mod m): si può sempre semplificare.',s:'Si risolve in «Disfare l\'orologio»'},
+ {id:'p62',t:'Su ogni orologio, ogni tacca diversa da zero ha un inverso.',s:'Si risolve con il Teorema 6.5 e il Corollario 6.6'},
+ {id:'p63',t:'Una cifra di controllo sull\'orologio da 10 può scovare ogni scambio di due cifre vicine.',s:'Si risolve con il Teorema 6.9 e il problema Cartografo 2'},
+ {id:'p64',t:'Nessun quadrato perfetto atterra su 3 sull\'orologio da 4.',s:'Si risolve con la Proposizione 6.4'}],'mw-ch6',i=>'Profezia 6.'+(i+1));
+
+/* ---------- clock calculator ---------- */
+function powRun(){const a=int('#pa',-9999,9999,7),k=int('#pk',1,100000,2026),m=int('#pm',2,100000,10);
+  const b=mod(a,m);const seq=[1];let x=1,cyc=-1,start=-1;const first=new Map([[1,0]]);
+  for(let i=1;i<=k;i++){x=(x*b)%m;seq.push(x);if(first.has(x)&&cyc<0){start=first.get(x);cyc=i-start;break}first.set(x,i)}
+  let t=`${a} atterra su ${b} sull'orologio da ${m}.\nPotenze di ${b}, riportate sul quadrante dopo ogni passo:\n`;
+  const show=seq.slice(1,Math.min(seq.length,13)).map((v,i)=>`${b}^${i+1} ≡ ${v}`).join('\n');t+=show+(seq.length>13?'\n…':'');
+  let ans;if(cyc>0){const idx=k<start?k:start+((k-start)%cyc);ans=seq[idx];
+    t+=`\nLe potenze si ripetono: dall'esponente ${start} in poi, ogni ${cyc} passi.\n${k} = ${start} + ${cyc}·${Math.floor((k-start)/cyc)} + ${(k-start)%cyc}, quindi ${a}^${k} ≡ ${b}^${idx} ≡ ${ans} (mod ${m}).`}
+  else{ans=seq[k];t+=`\nQuindi ${a}^${k} ≡ ${ans} (mod ${m}).`}
+  $('#pres').textContent=t}
+$('#prun').addEventListener('click',powRun);['#pa','#pk','#pm'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')powRun()}));powRun();
+
+/* ---------- times table ---------- */
+$('#tm').innerHTML=Array.from({length:14},(_,i)=>i+2).map(m=>`<option value="${m}"${m===10?' selected':''}>${m}</option>`).join('');
+function drawT(){const m=+$('#tm').value;const unit=a=>gcd(a,m)===1;
+  let h=`<caption class="small" style="text-align:left;caption-side:top">Tabellina sull'orologio da ${m}: riga a, colonna b, casella a·b mod ${m}</caption><thead><tr><th scope="col">×</th>`;
+  for(let b=0;b<m;b++)h+=`<th scope="col">${b}</th>`;h+='</tr></thead><tbody>';
+  for(let a=0;a<m;a++){h+=`<tr><th scope="row" class="${unit(a)?'unit':''}">${unit(a)?'★ ':''}${a}</th>`;
+    for(let b=0;b<m;b++){const v=a*b%m;h+=`<td class="${v===1?'one':v===0?'zero':''}"${v===1?` aria-label="${a} per ${b} is 1"`:''}>${v}</td>`}h+='</tr>'}
+  $('#mtab').innerHTML=h+'</tbody>';
+  const U=[];for(let a=1;a<m;a++)if(unit(a))U.push(`${a}⁻¹ = ${mod(egcd(a,m)[1],m)}`);
+  const Z=[];for(let a=1;a<m;a++)if(!unit(a))Z.push(a);
+  $('#tstat').textContent=`${U.length} delle ${m-1} tacche diverse da zero hanno un inverso:\n${U.join(', ')}`+(Z.length?`\nSenza inverso: ${Z.join(', ')} (ognuna ha un fattore in comune con ${m}).`:`\n${m} è primo: ogni tacca diversa da zero ha un inverso.`)}
+$('#tm').addEventListener('change',drawT);drawT();
+
+/* ---------- inverse finder ---------- */
+function invRun(){const a0=int('#ia',-99999,99999,17),m=int('#im',2,99999,60);const a=mod(a0,m);
+  const rows=[];let x=m,y=a;while(y){rows.push(`${x} = ${Math.floor(x/y)}·${y} + ${x%y}`);[x,y]=[y,x%y]}
+  const g=x;let t=`${a0} atterra su ${a} sull'orologio da ${m}.\nEuclide:\n`+(rows.length>8?rows.slice(0,8).join('\n')+'\n…':rows.join('\n'))+`\ngcd(${a}, ${m}) = ${g}.\n`;
+  if(g!==1){t+=`Non è 1, quindi ${a0} non ha inverso mod ${m} (Teorema 6.5).\nOgni multiplo di ${a} atterra su un multiplo di ${g}, mai su 1.`}
+  else{const [,u,v]=egcd(a,m);const inv=mod(u,m);t+=`Bézout all'indietro: ${a}·(${u}) + ${m}·(${v}) = 1.\nQuindi ${a0}⁻¹ ≡ ${u} ≡ ${inv} (mod ${m}).\nVerifica: ${a}·${inv} = ${a*inv} = ${Math.floor(a*inv/m)}·${m} + 1.`}
+  $('#ires').textContent=t}
+$('#irun').addEventListener('click',invRun);['#ia','#im'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')invRun()}));invRun();
+
+/* ---------- Arena: the Clockmaker's Lock ---------- */
+const GATES=[[3,4,7],[4,6,10],[6,4,9],[7,3,12],[9,6,12],[5,10,15],[10,5,14],[8,12,20],[12,18,30],[14,21,35]];
+$('#lround').innerHTML=GATES.map(([a,b,m],i)=>`<option value="${i}">Cancello ${i+1}: ${a}x ≡ ${b} (mod ${m})</option>`).join('')+'<option value="r">Un cancello a caso</option>';
+const L={a:3,b:4,m:7,sols:[],open:[],done:false,room:0,egp:0,hint:0};
+const sols=(a,b,m)=>{const s=[];for(let x=0;x<m;x++)if(mod(a*x-b,m)===0)s.push(x);return s};
+function score(r,e){L.room+=r;L.egp+=e;$('#sroom').textContent=L.room;$('#segp').textContent=L.egp}
+function logL(t){const li=document.createElement('li');li.textContent=t;$('#llog').prepend(li)}
+function lNew(){const v=$('#lround').value;let a,b,m;
+  if(v==='r'){m=6+Math.floor(Math.random()*25);a=2+Math.floor(Math.random()*(m-2));b=1+Math.floor(Math.random()*(m-1))}else[a,b,m]=GATES[+v];
+  Object.assign(L,{a,b,m,sols:sols(a,b,m),open:[],done:false,hint:0});
+  $('#lock').textContent=`${a}x ≡ ${b} (mod ${m})`;$('#lkeys').innerHTML='';$('#llog').innerHTML='';$('#lkey').value='';
+  $('#lstat').textContent='Prova una chiave, dichiara ¡Imposible! oppure ragiona prima.';$('#lstat').className='status'}
+function lEnd(win,msg){L.done=true;$('#lstat').textContent=msg;$('#lstat').className='status'+(win?' ok':'')}
+$('#ltry').addEventListener('click',()=>{if(L.done){$('#lstat').textContent='Questo cancello è risolto. Scegline un altro o azzeralo.';return}
+  const raw=parseInt($('#lkey').value,10);if(!Number.isFinite(raw)){$('#lstat').textContent='Scrivi un numero intero come chiave.';return}
+  const x=mod(raw,L.m),land=mod(L.a*raw,L.m);const where=raw!==x?` (${raw} atterra su ${x})`:'';
+  if(L.sols.includes(x)){if(L.open.includes(x)){$('#lstat').textContent=`La serratura ${x} è già aperta${where}. Una chiave sulla stessa tacca apre la stessa serratura.`;return}
+    L.open.push(x);L.open.sort((p,q)=>p-q);$('#lkeys').innerHTML=L.open.map(k=>`<li>x ≡ ${k}</li>`).join('');score(1,0);
+    logL(`Chiave ${raw}: ${L.a}·${raw} ≡ ${land}. Apre la serratura ${x}. Classe +1.`);$('#lstat').textContent=`Clic. ${L.a}·${x} ≡ ${L.b}: la serratura ${x} si apre${where}.`;$('#lstat').className='status ok'}
+  else{score(0,1);logL(`Chiave ${raw}: ${L.a}·${raw} ≡ ${land}, non ${L.b}. El Gran Pesado +1.`);$('#lstat').textContent=`El Gran Pesado sogghigna: ${L.a}·${raw} atterra su ${land}, non ${L.b}.`;$('#lstat').className='status'}});
+$('#lkey').addEventListener('keydown',e=>{if(e.key==='Enter')$('#ltry').click()});
+$('#limp').addEventListener('click',()=>{if(L.done)return;const g=gcd(L.a,L.m);
+  if(!L.sols.length){score(3,0);logL('¡Imposible! Giusto. Classe +3.');lEnd(true,`¡Imposible! MCD(${L.a}, ${L.m}) = ${g} non divide ${L.b}. Il cancello crolla. Classe +3.`)}
+  else{score(0,3);logL('¡Imposible! Sbagliato. El Gran Pesado +3.');lEnd(false,`El Gran Pesado ride: x ≡ ${L.sols[0]} funziona, perché ${L.a}·${L.sols[0]} = ${L.a*L.sols[0]} ≡ ${L.b}. El Gran Pesado +3.`)}});
+$('#ldone').addEventListener('click',()=>{if(L.done)return;
+  if(!L.sols.length){score(0,3);logL('«Trovate tutte» su un cancello impossibile. El Gran Pesado +3.');lEnd(false,`Non c'era nessuna serratura: MCD(${L.a}, ${L.m}) = ${gcd(L.a,L.m)} non divide ${L.b}. Dovevate gridare ¡Imposible! El Gran Pesado +3.`);return}
+  const miss=L.sols.filter(x=>!L.open.includes(x));
+  if(!miss.length){score(3,0);logL('Trovate tutte le serrature. Classe +3.');lEnd(true,`Il cancello si spalanca! Serrature: ${L.sols.length} in tutto${L.sols.length>1?'':''}, ${L.sols.join(', ')}, distanti ${L.m/gcd(L.a,L.m)} l'una dall'altra. Classe +3.`)}
+  else{score(0,3);logL(`Mancate: ${miss.join(', ')}. El Gran Pesado +3.`);lEnd(false,`Non ancora: il cancello ha ${L.sols.length} serrature. Ancora chiuse: ${miss.join(', ')}. El Gran Pesado +3.`)}});
+$('#lhint').addEventListener('click',()=>{const g=gcd(L.a,L.m);L.hint++;
+  if(L.hint===1){$('#lstat').textContent=`Diego: "MCD(${L.a}, ${L.m}) = ${g}. ${g} divide ${L.b}? Il Teorema 6.7 dice che è questo a decidere tutto, perfino quante serrature ci sono."`}
+  else if(g>1&&L.b%g===0){$('#lstat').textContent=`Diego: "Dividi tutto per ${g}: ${L.a/g}x ≡ ${L.b/g} (mod ${L.m/g}). Ora ${L.a/g} ha un inverso mod ${L.m/g}."`}
+  else if(g===1){$('#lstat').textContent=`Diego: "${L.a} ha un inverso mod ${L.m}. Moltiplica entrambi i membri per lui. Il cercatore di inversi qui sopra può aiutarti."`}
+  else $('#lstat').textContent=`Diego: "Ogni ${L.a}x atterra su un multiplo di ${g} su questo orologio. ${L.b} lo è?"`;
+  $('#lstat').className='status'});
+$('#lround').addEventListener('change',lNew);$('#lnew').addEventListener('click',lNew);lNew();
+
+/* ---------- check digits ---------- */
+const SCH={
+ isbn:{n:10,name:'ISBN-10',sym:d=>d===10?'X':String(d),
+   w:(i,n)=>n-i, /* weight of position i (0-based) in a full code of length n */
+   sum:ds=>ds.reduce((s,d,i)=>s+(10-i)*d,0),ok:ds=>SCH.isbn.sum(ds)%11===0,
+   check:ds=>{const s=ds.reduce((t,d,i)=>t+(10-i)*d,0);return mod(-s,11)},mod:11,
+   expl:ds=>`${ds.map((d,i)=>`${10-i}·${d===10?'X':d}`).join(' + ')} = ${SCH.isbn.sum(ds)}`},
+ upc:{n:12,name:'UPC-A',sym:String,
+   sum:ds=>ds.reduce((s,d,i)=>s+(i%2===0?3:1)*d,0),ok:ds=>SCH.upc.sum(ds)%10===0,
+   check:ds=>mod(-ds.reduce((t,d,i)=>t+(i%2===0?3:1)*d,0),10),mod:10,
+   expl:ds=>`${ds.map((d,i)=>`${i%2===0?3:1}·${d}`).join(' + ')} = ${SCH.upc.sum(ds)}`},
+ luhn:{n:0,name:'Luhn',sym:String,
+   dbl:d=>d*2>9?d*2-9:d*2,
+   sum:ds=>ds.slice().reverse().reduce((s,d,i)=>s+(i%2===1?SCH.luhn.dbl(d):d),0),ok:ds=>SCH.luhn.sum(ds)%10===0,
+   check:ds=>{for(let c=0;c<10;c++)if(SCH.luhn.ok(ds.concat([c])))return c},mod:10,
+   expl:ds=>{const r=ds.slice().reverse().map((d,i)=>i%2===1?`${SCH.luhn.dbl(d)}${d*2>9?'*':''}`:String(d));return `da destra: ${r.join(' + ')} = ${SCH.luhn.sum(ds)} (* = raddoppiata, meno 9)`}}};
+const K={code:[],bad:[]};
+const parse=(s,allowX)=>{const out=[];for(const ch of s.replace(/[\s-]/g,'')){if(/[0-9]/.test(ch))out.push(+ch);else if(allowX&&/[xX]/.test(ch))out.push(10);else return null}return out};
+function drawK(){const S=SCH[$('#ksch').value];
+  $('#kdig').innerHTML=K.code.map((d,i)=>`<span class="${i===K.code.length-1?'chk':''}${K.bad.includes(i)?' bad':''}" aria-label="Digit ${i+1}: ${S.sym(d)}${i===K.code.length-1?', cifra di controllo':''}${K.bad.includes(i)?', manomessa':''}">${S.sym(d)}<small>${i+1}</small></span>`).join('')}
+function inspect(ds){const S=SCH[$('#ksch').value];const s=S.sum(ds);return {ok:S.ok(ds),txt:`${S.expl(ds)}\n${s} ≡ ${mod(s,S.mod)} (mod ${S.mod}): ${S.ok(ds)?'valido ✓':'NON VALIDO ✗'}`}}
+function kAdd(){const sc=$('#ksch').value,S=SCH[sc];const ds=parse($('#kin').value,false);$('#ktam').textContent='';
+  if(!ds||!ds.length){$('#kres').textContent='Scrivi solo cifre (spazi e trattini vanno bene).';return}
+  if(S.n&&ds.length!==S.n-1){$('#kres').textContent=`${S.name} richiede ${S.n-1} cifre prima della cifra di controllo. Ne hai scritte ${ds.length}.`;return}
+  if(ds.length>30){$('#kres').textContent='Al massimo 30 cifre, per favore.';return}
+  const c=S.check(ds);K.code=ds.concat([c]);K.bad=[];drawK();
+  $('#kres').textContent=`Cifra di controllo: ${S.sym(c)}${c===10?' (il valore 10)':''}.\nCodice completo: ${K.code.map(S.sym).join('')}\n`+inspect(K.code).txt}
+function kChk(){const sc=$('#ksch').value,S=SCH[sc];const ds=parse($('#kin').value,sc==='isbn');$('#ktam').textContent='';
+  if(!ds||ds.length<2){$('#kres').textContent='Scrivi il codice completo, solo cifre'+(sc==='isbn'?' (X ammessa alla fine)':'')+'.';return}
+  if(S.n&&ds.length!==S.n){$('#kres').textContent=`Un ${S.name} ha ${S.n} cifre. Ne hai scritte ${ds.length}.`;return}
+  if(ds.slice(0,-1).includes(10)){$('#kres').textContent='X può essere solo l\'ultimo simbolo di un ISBN-10.';return}
+  K.code=ds;K.bad=[];drawK();$('#kres').textContent=inspect(ds).txt}
+function needCode(){if(K.code.length<2){$('#ktam').textContent='Prima crea o ispeziona un codice.';return false}return true}
+$('#ktypo').addEventListener('click',()=>{if(!needCode())return;const S=SCH[$('#ksch').value];const i=Math.floor(Math.random()*K.code.length);
+  const maxd=$('#ksch').value==='isbn'&&i===K.code.length-1?10:9;let d;do{d=Math.floor(Math.random()*(maxd+1))}while(d===K.code[i]);
+  const t=K.code.slice();t[i]=d;const r=inspect(t);K.bad=[i];const save=K.code;K.code=t;drawK();K.code=save;
+  $('#ktam').textContent=`El Gran Pesado cambia la cifra ${i+1} da ${S.sym(save[i])} a ${S.sym(d)}.\n${r.txt}\n${r.ok?'L\'ha fatta franca!':'Preso! L\'ispettore rifiuta il codice.'}`});
+$('#kswap').addEventListener('click',()=>{if(!needCode())return;const S=SCH[$('#ksch').value];const pairs=[];for(let i=0;i+1<K.code.length;i++)if(K.code[i]!==K.code[i+1])pairs.push(i);
+  if(!pairs.length){$('#ktam').textContent='Tutte le coppie di vicine sono uguali, quindi gli scambi non cambiano niente.';return}
+  const i=pairs[Math.floor(Math.random()*pairs.length)];const t=K.code.slice();[t[i],t[i+1]]=[t[i+1],t[i]];const r=inspect(t);K.bad=[i,i+1];const save=K.code;K.code=t;drawK();K.code=save;
+  $('#ktam').textContent=`El Gran Pesado scambia le cifre ${i+1} e ${i+2} (${S.sym(save[i])} e ${S.sym(save[i+1])}).\n${r.txt}\n${r.ok?'L\'ha fatta franca!':'Preso! L\'ispettore rifiuta il codice.'}`});
+$('#kall').addEventListener('click',()=>{if(!needCode())return;const S=SCH[$('#ksch').value];let tot=0,caught=0;const missed=[];
+  for(let i=0;i+1<K.code.length;i++){if(K.code[i]===K.code[i+1])continue;tot++;const t=K.code.slice();[t[i],t[i+1]]=[t[i+1],t[i]];if(!S.ok(t))caught++;else missed.push(`${i+1}–${i+2} (${S.sym(K.code[i])}${S.sym(K.code[i+1])})`)}
+  K.bad=[];drawK();$('#ktam').textContent=`${tot} scambi tra vicine cambiano questo codice. Scovati: ${caught}.`+(missed.length?`\nMancati: ${missed.join(', ')}.`:'\nScovati tutti.')});
+$('#kadd').addEventListener('click',kAdd);$('#kchk').addEventListener('click',kChk);
+$('#ksch').addEventListener('change',()=>{const v=$('#ksch').value;$('#kin').value=v==='isbn'?'030640615':v==='upc'?'03600029145':'7992739871';kAdd()});
+$('#kin').addEventListener('keydown',e=>{if(e.key==='Enter')kAdd()});kAdd();
+
+/* ---------- Python cells ---------- */
+const CELLS=[
+{t:'Cella 1 · atterrare sull\'orologio',c:`# a % m lands a on the m-clock (always 0..m-1 in Python, even for negative a)
+print(25 % 12, 25 % 7, -1 % 12)
+
+# Theorem 6.2: reduce early, the answer is the same
+a, b, m = 123456789, 987654321, 97
+print((a * b) % m, ((a % m) * (b % m)) % m)
+
+# pow(a, k, m) lands the power without ever building the huge number
+print("last digit of 7^2026:", pow(7, 2026, 10))
+print("2^1000 on the 13-clock:", pow(2, 1000, 13))
+
+# the clock wheel: which marks does step s visit on the m-clock?
+def visited(s, m):
+    return sorted({(s * k) % m for k in range(m)})
+
+for s in range(1, 12):
+    print("step", s, "visits", len(visited(s, 12)), "of 12")`},
+{t:'Cella 2 · inversi con Euclide e Bézout',c:`def egcd(a, b):
+    if b == 0:
+        return a, 1, 0
+    g, x, y = egcd(b, a % b)
+    return g, y, x - (a // b) * y
+
+def inverse(a, m):
+    g, x, _ = egcd(a % m, m)
+    if g != 1:
+        return None          # Theorem 6.5: no inverse
+    return x % m
+
+for m in [7, 10, 12, 26]:
+    units = {a: inverse(a, m) for a in range(1, m) if inverse(a, m) is not None}
+    print(m, units)
+
+print(pow(17, -1, 60))       # Python can do it too (3.8 and later)`},
+{t:'Cella 3 · apri ogni cancello',c:`from math import gcd
+
+def gate(a, b, m):
+    g = gcd(a, m)
+    if b % g:
+        return "¡Imposible!"
+    return [x for x in range(m) if (a * x - b) % m == 0]
+
+for a, b, m in [(3, 4, 7), (4, 6, 10), (6, 4, 9), (12, 18, 30), (14, 21, 35)]:
+    print(f"{a}x ≡ {b} (mod {m}):", gate(a, b, m), " gcd =", gcd(a, m))
+
+# Theorem 6.7 says the number of keyholes is gcd(a, m) or 0. Test it on many gates.
+bad = [(a, b, m) for m in range(2, 40) for a in range(1, m) for b in range(m)
+       if gate(a, b, m) != "¡Imposible!" and len(gate(a, b, m)) != gcd(a, m)]
+print("counterexamples:", bad)`},
+{t:'Cella 4 · le cifre di controllo e i loro punti ciechi',c:`def isbn10_ok(d):  return sum((10 - i) * x for i, x in enumerate(d)) % 11 == 0
+def upc_ok(d):     return sum((3 if i % 2 == 0 else 1) * x for i, x in enumerate(d)) % 10 == 0
+def luhn_ok(d):
+    s = 0
+    for i, x in enumerate(reversed(d)):
+        if i % 2 == 1:
+            x = 2 * x - 9 if 2 * x > 9 else 2 * x
+        s += x
+    return s % 10 == 0
+
+print(isbn10_ok([0,3,0,6,4,0,6,1,5,2]), upc_ok([0,3,6,0,0,0,2,9,1,4,5,2]), luhn_ok([7,9,9,2,7,3,9,8,7,1,3]))
+
+# Which neighbour swaps "ab" -> "ba" does each check miss? Put a, b at places i, i+1,
+# make the code valid with the right last symbol, swap, and see if it still passes.
+def missed_swaps(ok, n, top=10):
+    miss = set()
+    for a in range(10):
+        for b in range(10):
+            if a == b: continue
+            for i in range(n - 2):          # keep the check symbol out of the swap
+                for c in range(top):
+                    code = [0] * n
+                    code[i], code[i + 1], code[-1] = a, b, c
+                    if ok(code):
+                        code[i], code[i + 1] = b, a
+                        if ok(code): miss.add((a, b))
+                        break
+    return sorted(miss)
+
+print("UPC misses:", missed_swaps(upc_ok, 12))
+print("Luhn misses:", missed_swaps(luhn_ok, 12))
+print("ISBN-10 misses:", missed_swaps(isbn10_ok, 10, top=11))`},
+{t:'Cella 5 · Wilson e le radici quadrate di −1',c:`from math import factorial
+
+for m in range(2, 21):
+    print(m, factorial(m - 1) % m)
+
+def is_prime(n):
+    return n > 1 and all(n % d for d in range(2, int(n**0.5) + 1))
+
+has_root = [p for p in range(3, 100) if is_prime(p) and any((x * x + 1) % p == 0 for x in range(p))]
+print("x^2 = -1 has a solution mod:", has_root)
+print("their remainders mod 4:", sorted({p % 4 for p in has_root}))`}];
+MW.cells($('#cells'),CELLS,{status:$('#pystat')});
+}
+</script>
+</body>
+</html>

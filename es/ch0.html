@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>El Examen de Entrada</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=78c28d5a2b" rel="stylesheet">
+<style>
+.dance{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;align-items:flex-start;min-height:110px;padding:16px;background:var(--panel);border-radius:12px}
+.pair{display:flex;flex-direction:column;gap:6px}
+.dot{width:30px;height:30px;border-radius:50%;background:var(--sea)}
+.dot.b{background:var(--brass)}
+.dot.odd{background:var(--ember);box-shadow:0 0 0 4px color-mix(in srgb,var(--ember) 30%,transparent)}
+.steppers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.stepper{display:flex;align-items:center;gap:8px;justify-content:center;background:var(--panel);border-radius:10px;padding:8px}
+.stepper output{font-family:"Roboto Flex",sans-serif;font-size:24px;font-weight:900;min-width:2.2em;text-align:center}
+.trial{border-top:1px solid var(--line)}
+.trial .kicker{margin-bottom:4px}
+.scene{border-left:3px solid var(--ember);padding:2px 0 2px 16px;margin:0 0 18px}
+.scene p{margin-bottom:.55em}
+.floor{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;max-width:420px;margin:0 auto;aspect-ratio:1}
+.floor button{min-height:0;padding:0;border-radius:4px;border:1px solid var(--line);background:var(--bg);font-size:12px}
+.floor button.gone{visibility:hidden}
+.floor.color button.dk{background:color-mix(in srgb,var(--ink) 18%,var(--bg))}
+.floor button.sel{outline:3px solid var(--ember);outline-offset:-3px}
+.floor button.dom{background:var(--brass)!important;border-color:var(--brass)}
+.floor button.dom.h0{border-top-right-radius:0;border-bottom-right-radius:0}
+.doors{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;max-width:460px;margin:0 auto}
+.door{aspect-ratio:3/4;border-radius:6px 6px 2px 2px;background:var(--line);display:flex;align-items:flex-end;justify-content:center;font-size:11px;padding-bottom:2px;color:var(--mute);font-variant-numeric:tabular-nums}
+.door.open{background:var(--sea);color:var(--bg);font-weight:700}
+.door.hit{box-shadow:0 0 0 2px var(--ember)}
+.crates{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;justify-content:center;padding:12px;background:var(--panel);border-radius:12px;min-height:90px}
+.crate{border:2px solid var(--brass);border-radius:4px;display:grid;gap:2px;padding:3px}
+.crate i{display:block;width:9px;height:9px;border-radius:50%;background:var(--sea)}
+.crate.bad{border-color:var(--ember);border-style:dashed}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Secciones del capítulo" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Desembarco</a><a href="#prophecies">Profecías</a><a href="#t1">Parejas</a><a href="#t2">Piso roto</a><a href="#t3">Diagonal</a><a href="#t4">Cajas</a><a href="#t5">Cien puertas</a><a href="#mod3">Tríos (mod 3)</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#studio">Estudio</a><a href="#code">Misión de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Bitácora del barco</a><!-- /story:nav -->
+</div></nav>
+<figure class="opener"><img alt="Acuarela del Salón de las Cien Puertas al atardecer: un largo muro de puertas en arco, numeradas y de colores vivos, se pierde a lo lejos; las puertas 1, 4 y 9 están abiertas, y al frente una plaza de cuadros como tablero de ajedrez tiene rotas dos baldosas de esquinas opuestas. Banderitas de papel picado cuelgan a lo ancho del cielo." height="800" src="../art/ch0.jpg" width="1600"></figure>
+<header class="band hero" id="landing"><div class="wrap">
+<div>
+<div class="kicker">Capítulo 0</div>
+<h1>El Examen de Entrada</h1>
+<p class="lede">Antes de que nadie zarpe, El Gran Pesado pone a prueba quién sabe pensar en parejas, quién puede demostrar lo "imposible" y quién sabe trabajar en tripulación.</p>
+<figure class="epvideo"><video aria-label="Episodio 0: El Examen de Entrada. Escena animada en acuarela con voces; los subtítulos se muestran en pantalla. El guion completo está escrito abajo." controls playsinline poster="../video/ep0.jpg" preload="none"><source src="../video/ep0.mp4" type="video/mp4"></video><figcaption>▶ Mira el Episodio 0: El Examen de Entrada (57 s, con voces en inglés, subtítulos en pantalla). El guion está justo abajo.</figcaption></figure>
+<div aria-label="Escena inicial del Episodio 0" class="episode">
+<p class="stage">Mojadito, la Noche de las Parejas. Los faroles cuelgan de dos en dos sobre cada calle; las parejas bailan en la plaza. Seis desconocidos esperan, cada quien por su lado, ante las puertas del Salón del Puerto, y cada uno tiene la misma carta.</p>
+<p><span class="who">Mateo</span> <span class="stage">(leyendo en voz alta)</span>: "Un barco. Cinco pruebas. Pásenlas y zarpan al amanecer." ¿Eso es todo?</p>
+<p><span class="who">Kevin:</span> Es una estafa. Nadie regala barcos.</p>
+<p><span class="who">Lucía:</span> ¿Entonces por qué viniste?</p>
+<p class="stage">Las puertas se abren de golpe. El Gran Pesado, con una máscara bordada de números plateados, mira a los seis de arriba abajo.</p>
+<p><span class="who">El Gran Pesado:</span> En Mojadito, todo va en parejas. Esta noche, ustedes también. Una regla: nadie pasa solo. Si uno de ustedes falla, los seis se quedan en el muelle.</p>
+<p><span class="who">Sofía</span> <span class="stage">(en voz baja, a Ana)</span>: Nos está contando. Seis. Par.</p>
+<p><span class="who">Ana:</span> Entonces que no sobre nadie.</p>
+</div>
+</div>
+<section aria-labelledby="dance-h" class="forge">
+<h3 id="dance-h" style="margin:0 0 4px">El Baile de las Parejas</h3>
+<p class="small" style="margin:0 0 10px">Dos grupos de bailarines llegan a la plaza. Todos se emparejan. ¿Sobra alguien?</p>
+<div aria-label="Bailarines en parejas" class="dance" id="dance" role="img"></div>
+<div class="steppers">
+<div class="stepper"><button aria-label="Un bailarín menos en el grupo verde azulado" data-d="-1" data-g="a">−</button><output aria-label="Grupo verde azulado" id="na">5</output><button aria-label="Un bailarín más en el grupo verde azulado" data-d="1" data-g="a">+</button></div>
+<div class="stepper"><button aria-label="Un bailarín menos en el grupo dorado" data-d="-1" data-g="b">−</button><output aria-label="Grupo dorado" id="nb">7</output><button aria-label="Un bailarín más en el grupo dorado" data-d="1" data-g="b">+</button></div>
+</div>
+<p aria-live="polite" class="verdict" id="dout" style="margin-top:10px"></p>
+</section>
+</div></header>
+<section class="band"><div class="wrap"><details class="box sched"><summary>Dos calendarios: trimestre (3 sesiones) o semestre (4 sesiones)</summary>
+<p class="small" style="margin:8px 0 0">Las secciones marcadas <span class="path core">Esencial</span> se enseñan en ambos calendarios. Las secciones de <span class="path ext">Semestre</span> se enseñan en clase en el calendario semestral y son lectura en el trimestral. Las misiones de código <span class="path opt">Opcional</span> pueden reemplazar a los problemas de Navegante en cualquiera de los dos. En el calendario trimestral, las notas de laboratorio, las notas de paradoja, los acertijos, los rincones del Estudio, las preguntas de estrategia y los problemas de Navegante o Cartógrafo son extensiones que eligen los estudiantes.</p>
+<div class="two"><div><h3 style="margin:0">Trimestre (10 semanas)</h3><ol><li>Baile de las Parejas, profecías, Piso Roto</li><li>Diagonal Inmedible, Mercado de Cajas</li><li>Salón de las Cien Puertas, cultura (10 min), registro</li></ol></div>
+<div><h3 style="margin:0">Semestre (15–16 semanas)</h3><ol><li>Baile de las Parejas (con la regla del apretón de manos), profecías</li><li>Piso Roto, Diagonal Inmedible</li><li>Mercado de Cajas con su nota de laboratorio y las leyendas del mercado, Salón de las Cien Puertas</li><li>Los Tríos de Doña Trina y el juego del Último Átomo, discusión de cultura, registro</li></ol></div></div>
+<p class="small" style="margin:10px 0 0">Cada sesión dura 50 minutos. <a href="index.html#instructors">Los dos calendarios completos</a></p>
+</details></div></section>
+<section class="band alt" id="prophecies"><div class="wrap">
+<h2>Profecías para sellar <span class="path core">Esencial</span></h2>
+<p>Cada prueba resuelve una carta. Marquen la confianza de su tripulación antes de empezar: un "se va a romper" correcto vale tanto como un "verdadero" correcto. Las elecciones se quedan en este navegador.</p>
+<div class="cards" id="cards"></div>
+</div></section>
+<section class="band trial" id="t1"><div class="wrap two">
+<div>
+<div class="kicker">Prueba 1</div>
+<h2>El Baile de las Parejas: par e impar <span class="path core">Esencial</span></h2>
+<div class="scene">
+<p><span class="who">El Gran Pesado:</span> Dos grupos entran a la plaza. A los dos les sobra alguien cuando se emparejan. ¿Y a la plaza?</p>
+<figure class="spot"><img alt="Acuarela de faroles en un cordón sobre una plaza de noche: siete faroles verde azulado se emparejan y sobra uno, cinco faroles coral se emparejan y sobra uno, y los dos que sobran se encuentran en medio como una pareja nueva. Los letreros de abajo dicen 7, 12 y 5." height="600" loading="lazy" src="../art/spots/c0_pairs.jpg" width="1200"><figcaption>Dos grupos impares, dos faroles solos, una pareja nueva: 7 + 5 = 12.</figcaption></figure>
+<p><span class="who">Mateo:</span> Impar más impar… ¿es impar? Obvio.</p>
+<p><span class="who">Lucía</span> <span class="stage">(señalando a los dos bailarines solos que se encuentran)</span>: Mira otra vez.</p>
+<p><span class="who">Diego</span> <span class="stage">(mirando el letrero del puerto, una molécula de agua dibujada con luces)</span>: Es lo mismo que con los átomos. En Mojadito cada mano tiene que tomar exactamente otra mano.</p>
+</div>
+<p>Un número es <b>par</b> si todos sus bailarines se emparejan: <i class="v">n</i> = 2<i class="v">k</i> para algún entero <i class="v">k</i>. Es <b>impar</b> si sobra exactamente uno: <i class="v">n</i> = 2<i class="v">k</i> + 1. Todo entero es uno u otro, nunca ambos (el algoritmo de la división del Capítulo 1 lo demuestra).</p>
+<div class="box thm"><h3>Teorema 0.1 (las reglas de la plaza)</h3>
+<p style="margin:0">par + par = par, impar + impar = par, par + impar = impar; impar × impar = impar, y par × lo que sea = par.</p></div>
+<div class="pf"><p><b>Demostración de impar + impar.</b> Escribe los dos números impares como 2<i class="v">j</i> + 1 y 2<i class="v">k</i> + 1, usando <b>letras distintas</b> (no tienen por qué ser iguales). Su suma es 2<i class="v">j</i> + 2<i class="v">k</i> + 2 = 2(<i class="v">j</i> + <i class="v">k</i> + 1), que es par: los dos bailarines que sobraban se emparejan entre sí.</p></div>
+<div class="pf"><p><b>Demostración de impar × impar.</b> (2<i class="v">j</i> + 1)(2<i class="v">k</i> + 1) = 4<i class="v">jk</i> + 2<i class="v">j</i> + 2<i class="v">k</i> + 1 = 2(2<i class="v">jk</i> + <i class="v">j</i> + <i class="v">k</i>) + 1.</p></div><p class="small" style="margin-top:6px">¿Prefieres dibujos? <a href="#picture">Empareja los puntos de una cuadrícula impar × impar</a> y mira cómo un punto se queda atrás.</p>
+</div>
+<aside>
+<div class="box tool"><h3>Caja de herramientas de demostración: una demostración directa</h3>
+<p>1. Escribe lo que sabes en símbolos (impar significa 2<i class="v">k</i> + 1).<br>2. Calcula.<br>3. Reacomoda hasta llegar a la forma que quieres (par significa 2 × un entero).<br>4. Di con palabras lo que demostraste.</p>
+<p style="margin:0"><b>Error clásico:</b> escribir los dos números impares como 2<i class="v">k</i> + 1 con la misma <i class="v">k</i>. Eso solo demuestra la afirmación para un número sumado consigo mismo.</p></div>
+<div class="box thm"><h3>Pruébalo</h3>
+<p style="margin:0">¿La suma de tres números impares es impar o par? ¿Y la de 25 números impares? ¿Y la de 100? Encuentra la regla y luego demuéstrala.</p></div>
+</aside>
+</div>
+<div class="wrap two" style="margin-top:8px">
+<div>
+<h3>Átomos que se toman de la mano</h3>
+<p>En la química de Mojadito, el hidrógeno tiene 1 mano, el oxígeno 2, el nitrógeno 3 y el carbono 4. Una molécula está terminada cuando cada mano toma exactamente otra mano. Cada enlace es un apretón de manos y usa dos manos, así que:</p>
+<div class="box thm"><h3>Teorema 0.1′ (la regla del apretón de manos)</h3>
+<p style="margin:0">En una molécula terminada, el número total de manos es par. Así que los átomos con un número impar de manos (H y N) siempre vienen en cantidad par.</p></div>
+<p>Agua: 1 + 2 + 1 = 4. Amoníaco: 3 + 1 + 1 + 1 = 6. Un nitrógeno con dos hidrógenos: 3 + 1 + 1 = 5, impar, así que esa molécula nunca se puede terminar, por más que lo intentes. Un total par es necesario pero no suficiente: un nitrógeno y un hidrógeno dan 4, y aun así no se pueden terminar. ¿Por qué no?</p>
+</div>
+<aside class="box lab"><h3>Nota de laboratorio: química de verdad</h3>
+<p style="margin:0">Los átomos reales se enlazan compartiendo electrones en pares. Una molécula con un número impar de electrones no puede emparejarlos todos: un electrón se queda solo. Los químicos llaman a esas moléculas <b>radicales</b>, y son inquietas y reactivas. El óxido nítrico, NO, tiene 7 + 8 = 15 electrones, y es un radical. Se forma en los motores de los autos y en los rayos, y ayuda a producir smog.</p></aside>
+</div></section>
+<section class="band alt" id="picture"><div class="wrap">
+<h2>Demostración con dibujos: impar × impar, sobra un punto</h2>
+<p style="max-width:72ch">Acomoda a × b como una cuadrícula de puntos, a a lo ancho y b hacia abajo. Enlaza puntos vecinos en parejas y trata de dejar los menos posibles. Cuando los dos lados son impares, siempre se queda algo atrás. Descubre qué, y por qué.</p>
+<div class="pg-wrap" id="pairgrid">
+<div aria-label="Cuadrícula de puntos. Usa las flechas para moverte entre los puntos y Enter para elegir uno." class="pg-board" role="group"><svg aria-hidden="true" class="pg-svg"></svg><div class="pg-grid"></div></div>
+<div class="pg-side">
+<div class="pg-size">
+<span class="step">Ancho<button aria-label="Más angosto" id="pgWm">−</button><b aria-live="polite" id="pgW">5</b><button aria-label="Más ancho" id="pgWp">+</button></span>
+<span class="step">Alto<button aria-label="Más bajo" id="pgHm">−</button><b aria-live="polite" id="pgH">3</b><button aria-label="Más alto" id="pgHp">+</button></span>
+</div>
+<div class="ctrl" style="margin:0;flex-wrap:wrap"><button class="primary" id="pgAuto">Muéstrame una forma</button><button id="pgUndo">Deshacer</button><button id="pgClear">Borrar</button></div>
+<p aria-live="polite" class="pg-count"></p>
+<p aria-live="polite" class="pg-msg"></p>
+</div>
+</div>
+<div class="two" style="margin-top:14px">
+<div class="box tool"><h3>Prueba estos</h3><ol style="margin:0"><li>Empareja tú la cuadrícula de 5 × 3. ¿Cuántos puntos sobran?</li><li>Cambia solo el ancho a 4. ¿Qué pasa? Ahora prueba 4 × 4, 3 × 7, 1 × 5.</li><li>¿Cuándo sobra siempre un punto? Haz una predicción antes de probarla.</li></ol></div>
+<div class="box thm"><h3>¿Podría un emparejamiento más astuto no dejar ninguno?</h3><p style="margin:0">"Muéstrame una forma" empareja todas las columnas menos la última a lo largo de las filas, luego la última columna desde arriba, y deja un punto: (2<i class="v">k</i> + 1)(2<i class="v">m</i> + 1) = 2<i class="v">k</i>(2<i class="v">m</i> + 1) + 2<i class="v">m</i> + 1.</p>
+<details style="margin-top:8px"><summary>Por qué ningún emparejamiento puede dejar cero</summary><p style="margin:6px 0 0">Si algún emparejamiento no dejara ningún punto, el número de puntos sería par. Pero el emparejamiento de arriba muestra que ese mismo número es parejas más uno, o sea impar. Ningún número es par e impar a la vez, así que todo emparejamiento deja al menos un punto.</p></details></div>
+</div>
+</div></section>
+<section class="band"><div class="wrap"><h2>Ejemplos resueltos y ponte a prueba: par e impar</h2><div class="exgrid"><div class="ex"><h3>Ejemplo 0.1: dos vecinos</h3><p><b>Afirmación.</b> El producto de dos enteros consecutivos es par.</p><p><b>Solución.</b> Llámalos <i class="v">n</i> y <i class="v">n</i> + 1. Si <i class="v">n</i> es par, entonces par × lo que sea es par. Si <i class="v">n</i> es impar, entonces <i class="v">n</i> + 1 es par, y otra vez el producto es par. De cualquier forma, <i class="v">n</i>(<i class="v">n</i> + 1) es par.</p></div><div class="ex"><h3>Ejemplo 0.2: decide sin calcular</h3><p><b>Pregunta.</b> ¿3 · 17 + 8 · 5 es par o impar?</p><p><b>Solución.</b> impar × impar = impar, par × impar = par, e impar + par = impar. Así que el total es impar. (Comprobación: 51 + 40 = 91.)</p></div></div><div class="box cy"><h3>Ponte a prueba</h3><p class="small" style="margin:0 0 4px">Escribe una respuesta y presiona Revisar. Si todavía no está bien, aparece una pista.</p><div class="cyq" data-a="impar" data-hint="Decide primero cada producto: impar × impar, luego par × impar." data-kind="word" data-show="impar (91 + 36 = 127)"><label for="cy1">¿7 · 13 + 4 · 9 es par o impar?</label><div class="row2"><input autocomplete="off" id="cy1"><button class="ck">Revisar</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="impar" data-hint="El Ejemplo 0.1 dice que n² + n = n(n + 1) siempre es par." data-kind="word" data-show="impar: n² + n es par, más 1"><label for="cy2">Supón que <i class="v">n</i> es impar. ¿<i class="v">n</i>² + <i class="v">n</i> + 1 es par o impar?</label><div class="row2"><input autocomplete="off" id="cy2"><button class="ck">Revisar</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="no" data-hint="Cuenta las manos: 7 × 3. Cada apretón usa dos manos." data-kind="word" data-show="no: 7 × 3 = 21 es impar, pero la cuenta de manos tiene que ser el doble del número de apretones"><label for="cy3">Siete personas le dan la mano cada una a exactamente otras 3. ¿Es posible? (sí o no)</label><div class="row2"><input autocomplete="off" id="cy3"><button class="ck">Revisar</button></div><div aria-live="polite" class="fb"></div></div></div></div></section>
+<section class="band"><div class="wrap"><aside aria-labelledby="n-sq8" class="box note"><span class="nk">Nota de paradoja</span><h3 id="n-sq8">El número 1 tiene cuatro raíces cuadradas</h3><p>Todo el mundo sabe que 1 tiene dos raíces cuadradas, 1 y −1. En un reloj de 8 horas, tiene cuatro.</p><div class="guess" data-for="rv-sq8" data-right="a"><span class="q">¿3 × 3, 5 × 5 y 7 × 7 caen todos en 1 en un reloj de 8 horas?</span><button aria-pressed="false" data-g="a">Creo que sí</button><button aria-pressed="false" data-g="b">Ni de broma</button></div><div class="reveal" hidden id="rv-sq8"><p class="verdict" data-msg="9, 25 y 49 son cada uno 1 más que un múltiplo de 8, así que las cuatro horas impares al cuadrado dan 1."></p><div class="ctrl"><div><label for="sq8n">Prueba cualquier número</label><input id="sq8n" max="99999" min="1" type="number" value="13"></div><button id="sq8go">Elévalo al cuadrado</button></div><div aria-live="polite" class="nout" id="sq8out"></div><p style="margin-top:10px"><b>Por qué.</b> Un número impar es 2<i class="v">k</i> + 1, y (2<i class="v">k</i> + 1)² = 4<i class="v">k</i>(<i class="v">k</i> + 1) + 1. Uno de los vecinos <i class="v">k</i> y <i class="v">k</i> + 1 es par, así que 4<i class="v">k</i>(<i class="v">k</i> + 1) es múltiplo de 8. Todo cuadrado impar es 1 más que un múltiplo de 8. La aritmética del reloj recibe su tratamiento completo en el Capítulo 6.</p></div></aside></div></section>
+<section class="band trial alt" id="t2"><div class="wrap two">
+<div>
+<div class="kicker">Prueba 2</div>
+<h2>El Piso Roto: demostrar lo "imposible" <span class="path core">Esencial</span></h2>
+<div class="scene">
+<p class="stage">Un patio con baldosas, de 8 por 8, con dos baldosas de esquinas opuestas rotas. Una pila de alfombras, cada una de exactamente dos baldosas de largo.</p>
+<figure class="spot"><img alt="Acuarela de un patio de 8 por 8 como tablero de ajedrez, en azul y crema, con las dos baldosas de esquinas opuestas rotas; las dos esquinas rotas eran azules. Una alfombra coral cubre una baldosa azul y una crema, y alfombras enrolladas esperan a ambos lados." height="600" loading="lazy" src="../art/spots/c0_floor.jpg" width="1200"><figcaption>Cada alfombra cubre una baldosa oscura y una clara. Las dos esquinas rotas eran oscuras.</figcaption></figure>
+<p><span class="who">El Gran Pesado:</span> Cubran todas las baldosas. Sin encimar alfombras y sin que ninguna cuelgue por el borde.</p>
+<p><span class="who">Diego</span> <span class="stage">(después de veinte minutos)</span>: Probé todas las formas que se me ocurren. Siempre faltan dos baldosas.</p>
+<p><span class="who">Kevin:</span> "Todas las formas que se te ocurren" no son todas las formas. Demuestra que no se puede, o sigue intentando.</p>
+<p><span class="who">Lucía:</span> Los químicos juegan este juego en serio: moléculas de dos átomos que se asientan sobre un cristal, cada una ocupando dos lugares vecinos.</p>
+</div>
+<p>Probar más alfombras nunca va a demostrar que la tarea es imposible. Necesitas algo que tengan en común todos los acomodos posibles: un <b>invariante</b>.</p>
+<p>Pinta el piso como un tablero de ajedrez. Cada alfombra cubre una baldosa oscura y una clara, la pongas donde la pongas. Las dos esquinas rotas son del mismo color, así que el piso tiene 32 baldosas de un color y 30 del otro. Treinta y una alfombras cubrirían 31 de cada uno. Imposible.</p>
+<div class="box tool"><h3>Caja de herramientas de demostración: demostración por contradicción</h3>
+<p style="margin:0">Para demostrar una afirmación, supón que es falsa y sigue la lógica hasta llegar a algo imposible (31 = 32, o "un número que es par e impar a la vez"). Entonces la suposición estaba mal. Aquí: <i>supón</i> que el piso se puede cubrir; cuenta colores; contradicción.</p></div>
+</div>
+<div class="forge">
+<h3 style="margin:0 0 4px">Intenta cubrir el piso</h3>
+<p class="small" style="margin:0 0 10px">Toca una baldosa y luego una vecina para poner una alfombra. Toca una alfombra para levantarla.</p>
+<div aria-label="Piso de 8 por 8" class="floor" id="floor"></div>
+<p aria-live="polite" class="verdict" id="fout" style="margin-top:10px"></p>
+<div class="ctrl" style="justify-content:center">
+<label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input id="fcol" type="checkbox"> Mostrar los colores</label>
+<div><label for="fmode">Baldosas rotas</label><select id="fmode"><option value="opp">Esquinas opuestas</option><option value="diff">Dos baldosas de colores distintos</option></select></div>
+<button id="fclear">Levantar todas las alfombras</button>
+</div>
+</div>
+</div></section>
+<section class="band trial" id="t3"><div class="wrap two">
+<div>
+<div class="kicker">Prueba 3</div>
+<h2>La Diagonal Inmedible <span class="path core">Esencial</span></h2>
+<div class="scene">
+<p class="stage">Un patio cuadrado, de un largo de cuerda por lado. El Gran Pesado le da a Sofía una cuerda de medir con nudos.</p>
+<figure class="spot"><img alt="Acuarela de un patio de cuatro baldosas cuadradas, cada una de lado 1. Un cuadrado dorado pasa por los puntos medios de los bordes exteriores; sus lados son las diagonales de las baldosas, una cuerda con nudos está tendida sobre uno de ellos, y el cuadrado dorado tiene la etiqueta 2." height="600" loading="lazy" src="../art/spots/c0_diagonal.jpg" width="1200"><figcaption>El cuadrado sobre la diagonal de una baldosa está hecho de cuatro medias baldosas: su área es 2.</figcaption></figure>
+<p><span class="who">El Gran Pesado:</span> Midan la diagonal como una fracción. Aten una cuerda de <i class="v">p</i> nudos y córtenla en <i class="v">q</i> partes iguales. Cualquier <i class="v">p</i>, cualquier <i class="v">q</i>.</p>
+<p><span class="who">Sofía</span> <span class="stage">(después de un largo silencio)</span>: No nos estás pidiendo que la midamos. Nos estás pidiendo que demostremos que no se puede.</p>
+</div>
+<div class="box thm"><h3>Teorema 0.2</h3>
+<p style="margin:0">Si <i class="v">n</i>² es par, entonces <i class="v">n</i> es par.</p></div>
+<div class="pf"><p><b>Demostración (por contradicción).</b> Supón que <i class="v">n</i>² es par pero <i class="v">n</i> es impar. Por el Teorema 0.1, impar × impar es impar, así que <i class="v">n</i>² = <i class="v">n</i> × <i class="v">n</i> es impar. Un número no puede ser par e impar a la vez. Así que <i class="v">n</i> es par.</p></div>
+<div class="box thm"><h3>Teorema 0.3 (la diagonal)</h3>
+<p style="margin:0">No existen números enteros <i class="v">p</i>, <i class="v">q</i> con (<i class="v">p</i>/<i class="v">q</i>)² = 2. Dicho de otro modo, √2 no es una fracción.</p></div>
+<div class="pf"><p><b>Demostración (por contradicción).</b> Supón que <i class="v">p</i>/<i class="v">q</i> = √2, escrita en su forma más simple (no ambos pares). Entonces <i class="v">p</i>² = 2<i class="v">q</i>², así que <i class="v">p</i>² es par, así que <i class="v">p</i> es par (Teorema 0.2): <i class="v">p</i> = 2<i class="v">m</i>. Entonces 4<i class="v">m</i>² = 2<i class="v">q</i>², así que <i class="v">q</i>² = 2<i class="v">m</i>² es par, y <i class="v">q</i> también es par. Ambos pares: contradicción con la forma más simple.</p></div>
+</div>
+<aside>
+<div class="box tool"><h3>Caja de herramientas de demostración: contradicción vs. contrarrecíproco</h3>
+<p>El Teorema 0.2 también se sigue de su contrarrecíproco: "si <i class="v">n</i> es impar, entonces <i class="v">n</i>² es impar", que es una demostración directa.</p>
+<p style="margin:0">La contradicción brilla cuando la conclusión es "no existe tal cosa", como en el Teorema 0.3: no puedes revisar todas las fracciones, pero sí puedes mostrar que la primera que elijas ya se rompe.</p></div>
+<div class="box thm"><h3>Pruébalo</h3>
+<p style="margin:0">¿Dónde se rompe la misma demostración si la intentas para √4? Encuentra la línea exacta que falla. Luego adapta la demostración a √3 (pista: trabaja con "divisible entre 3" en lugar de "par").</p></div>
+</aside>
+</div></section>
+<section class="band trial alt" id="t4"><div class="wrap two">
+<div>
+<div class="kicker">Prueba 4</div>
+<h2>El Mercado de Cajas: múltiplos y divisores <span class="path core">Esencial</span></h2>
+<div class="scene">
+<p class="stage">Ya casi amanece. El mercado del puerto: pilas de cajas de faroles. Cada tamaño de caja lleva un número exacto de faroles.</p>
+<figure class="spot"><img alt="Acuarela de tres pilas de cajas de faroles en un mercado al amanecer: nueve cajas con 4 faroles cada una, seis cajas con 6 y cuatro cajas con 9. Los letreros dicen 9 × 4, 6 × 6 y 4 × 9, y un cartel dice 36." height="600" loading="lazy" src="../art/spots/c0_crates.jpg" width="1200"><figcaption>Treinta y seis faroles, empacados de tres maneras: los tamaños de caja 4, 6 y 9 dividen a 36.</figcaption></figure>
+<p><span class="who">El Gran Pesado:</span> Empaquen 36 faroles. Cada caja llena, sin que sobre ninguno. ¿Qué tamaños de caja sirven?</p>
+<p><span class="who">Diego:</span> 1, 2, 3, 4, 6, 9, 12, 18, 36. Nueve tamaños.</p>
+<p><span class="who">Ana:</span> Y si una caja de 12 cabe exacta en la bodega del barco, y las cajas de 3 caben dentro de la de 12…</p>
+</div>
+<p>Escribe <i class="v">d</i> | <i class="v">a</i> ("<i class="v">d</i> divide a <i class="v">a</i>") cuando <i class="v">a</i> = <i class="v">dk</i> para algún entero <i class="v">k</i>: <i class="v">a</i> faroles llenan cajas de tamaño <i class="v">d</i> exactamente. Entonces <i class="v">a</i> es un <b>múltiplo</b> de <i class="v">d</i>, y <i class="v">d</i> es un <b>divisor</b> de <i class="v">a</i>. Ojo con los casos extremos: todo <i class="v">d</i> divide a 0 (cero cajas), y 0 solo divide a 0.</p>
+<div class="box thm"><h3>Teorema 0.4 (cajas dentro de cajas)</h3>
+<p style="margin:0">Si <i class="v">a</i> | <i class="v">b</i> y <i class="v">b</i> | <i class="v">c</i>, entonces <i class="v">a</i> | <i class="v">c</i>.</p></div>
+<div class="pf"><p><b>Demostración.</b> <i class="v">b</i> = <i class="v">aj</i> y <i class="v">c</i> = <i class="v">bk</i> para enteros <i class="v">j</i>, <i class="v">k</i>. Entonces <i class="v">c</i> = (<i class="v">aj</i>)<i class="v">k</i> = <i class="v">a</i>(<i class="v">jk</i>).</p></div>
+<div class="box thm"><h3>Teorema 0.5 (mezclar cargas)</h3>
+<p style="margin:0">Si <i class="v">d</i> | <i class="v">a</i> y <i class="v">d</i> | <i class="v">b</i>, entonces <i class="v">d</i> | <i class="v">ax</i> + <i class="v">by</i> para todos los enteros <i class="v">x</i>, <i class="v">y</i>.</p></div>
+<div class="pf"><p><b>Demostración.</b> <i class="v">a</i> = <i class="v">dj</i>, <i class="v">b</i> = <i class="v">dk</i>, así que <i class="v">ax</i> + <i class="v">by</i> = <i class="v">d</i>(<i class="v">jx</i> + <i class="v">ky</i>).</p></div>
+</div>
+<div>
+<div class="forge">
+<h3 style="margin:0 0 4px">Empaca los faroles</h3>
+<div class="ctrl" style="margin-top:0">
+<div><label for="cn">Faroles</label><input id="cn" max="120" min="1" type="number" value="36"></div>
+<div><label for="cd">Tamaño de caja</label><input id="cd" max="120" min="1" type="number" value="12"></div>
+</div>
+<div aria-label="Cajas" class="crates" id="crates" role="img" style="margin-top:12px"></div>
+<p aria-live="polite" class="verdict" id="cout" style="margin-top:10px"></p>
+<p class="small" id="clist" style="text-align:center;margin:0"></p>
+</div>
+<div class="box lab" style="margin-top:16px"><h3>Nota de laboratorio: la caja de azúcar</h3>
+<p>La última caja del mercado tiene el sello C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>: glucosa, azúcar de verdad, con 6 carbonos, 12 hidrógenos y 6 oxígenos. ¿En cuántos paquetes idénticos puedes repartir los átomos de una molécula? El número de paquetes tiene que dividir a 6, 12 y 6, así que es 1, 2, 3 o 6.</p>
+<p style="margin:0">Repartir en 6 da CH<sub>2</sub>O, la fórmula más simple que escriben los químicos para la glucosa. En 3 da C<sub>2</sub>H<sub>4</sub>O<sub>2</sub>, la fórmula del ácido acético (el vinagre). En 2 da C<sub>3</sub>H<sub>6</sub>O<sub>3</sub>, la fórmula del ácido láctico. Sustancias distintas, una misma fórmula más simple: los divisores comunes lo deciden. En el Capítulo 2 esto se convierte en el mcd.</p></div>
+<div class="box tool" style="margin-top:16px"><h3>Leyendas del mercado para romper</h3>
+<p style="margin:0">"Si <i class="v">a</i> | <i class="v">bc</i>, entonces <i class="v">a</i> | <i class="v">b</i> o <i class="v">a</i> | <i class="v">c</i>." Prueba con <i class="v">a</i> = 6, <i class="v">b</i> = 4, <i class="v">c</i> = 3.<br>"Si <i class="v">a</i> | <i class="v">c</i> y <i class="v">b</i> | <i class="v">c</i>, entonces <i class="v">ab</i> | <i class="v">c</i>." Prueba con 4, 6 y 12.<br>Las dos leyendas se pueden reparar. La primera reparación necesita primos (Capítulo 5); la segunda necesita el mcd (Capítulos 2 y 3).</p></div>
+</div>
+</div></section>
+<section class="band alt"><div class="wrap"><h2>Ejemplos resueltos y ponte a prueba: cajas y cargas</h2><div class="exgrid"><div class="ex"><h3>Ejemplo 0.3: cajas dentro de cajas</h3><p><b>Afirmación.</b> Si 6 | <i class="v">n</i>, entonces 3 | <i class="v">n</i>.</p><p><b>Solución.</b> 6 | <i class="v">n</i> significa <i class="v">n</i> = 6<i class="v">k</i> para algún entero <i class="v">k</i>. Entonces <i class="v">n</i> = 3(2<i class="v">k</i>), un múltiplo de 3. Es el Teorema 0.4 con 3 | 6.</p></div><div class="ex"><h3>Ejemplo 0.4: mezclar cargas</h3><p><b>Afirmación.</b> Si 7 | <i class="v">a</i> y 7 | <i class="v">b</i>, entonces 7 | 3<i class="v">a</i> − 2<i class="v">b</i>.</p><p><b>Solución.</b> Escribe <i class="v">a</i> = 7<i class="v">s</i> y <i class="v">b</i> = 7<i class="v">t</i>. Entonces 3<i class="v">a</i> − 2<i class="v">b</i> = 7(3<i class="v">s</i> − 2<i class="v">t</i>).</p></div></div><div class="box cy"><h3>Ponte a prueba</h3><p class="small" style="margin:0 0 4px">Escribe una respuesta y presiona Revisar. Si todavía no está bien, aparece una pista.</p><div class="cyq" data-a="no" data-hint="12 | 6 significaría 6 = 12k para un número entero k." data-kind="word" data-show="no: 6 = 12k no tiene solución entera"><label for="cy4">¿12 divide a 6? (sí o no)</label><div class="row2"><input autocomplete="off" id="cy4"><button class="ck">Revisar</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="7|13" data-hint="Prueba con primos pequeños: 2, 3, 5, 7, …" data-kind="num" data-show="7 o 13 (91 = 7 × 13)"><label for="cy5">Nombra un divisor de 91 distinto de 1 y de 91.</label><div class="row2"><input autocomplete="off" id="cy5"><button class="ck">Revisar</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="7" data-hint="a + b = 14k + 21m = 7(2k + 3m), y 2k + 3m puede ser cualquier entero." data-kind="num" data-show="7"><label for="cy6"><i class="v">a</i> es múltiplo de 14 y <i class="v">b</i> es múltiplo de 21. ¿Cuál es el número más grande que siempre divide a <i class="v">a</i> + <i class="v">b</i>?</label><div class="row2"><input autocomplete="off" id="cy6"><button class="ck">Revisar</button></div><div aria-live="polite" class="fb"></div></div></div></div></section>
+<section class="band trial" id="t5"><div class="wrap two">
+<div>
+<div class="kicker">Prueba 5, la última</div>
+<h2>El Salón de las Cien Puertas <span class="path core">Esencial</span></h2>
+<div class="scene">
+<p class="stage">Un pasillo con 100 puertas cerradas, numeradas del 1 al 100. Los 100 aprendices de El Gran Pesado esperan en fila.</p>
+<p><span class="who">El Gran Pesado:</span> El aprendiz 1 voltea todas las puertas. El aprendiz 2 voltea una de cada dos. El aprendiz 3, una de cada tres. Y así hasta el aprendiz 100. Antes de que empiecen: ¿qué puertas quedan abiertas? Respondan bien y el barco es suyo.</p>
+<p><span class="who">Kevin:</span> Podríamos simplemente mirar.</p>
+<p><span class="who">El Gran Pesado:</span> Podrían. Pero mañana habrá un millón de puertas.</p>
+</div>
+<p>La puerta <i class="v">n</i> se voltea una vez por cada divisor de <i class="v">n</i>. Queda abierta exactamente cuando <i class="v">n</i> tiene un número <b>impar</b> de divisores. Así que la pregunta es sobre paridad y divisores a la vez.</p>
+<p>Los divisores vienen en parejas: <i class="v">d</i> y <i class="v">n</i>/<i class="v">d</i>. Para 12 las parejas son 1·12, 2·6, 3·4. Un divisor se queda sin pareja solo cuando <i class="v">d</i> = <i class="v">n</i>/<i class="v">d</i>, es decir, <i class="v">d</i>² = <i class="v">n</i>.</p>
+<div class="box thm"><h3>Teorema 0.6 (las puertas abiertas)</h3>
+<p style="margin:0">Un entero positivo tiene un número impar de divisores si y solo si es un cuadrado perfecto. Después de 100 aprendices, las puertas abiertas son 1, 4, 9, 16, 25, 36, 49, 64, 81 y 100.</p></div>
+<div class="pf"><p><b>Demostración.</b> Empareja cada divisor <i class="v">d</i> con <i class="v">n</i>/<i class="v">d</i>, que también es divisor. Cada divisor cae en exactamente una pareja, y una pareja tiene dos miembros distintos salvo que <i class="v">d</i> = <i class="v">n</i>/<i class="v">d</i>. Si <i class="v">n</i> no es un cuadrado, cada divisor tiene una pareja distinta, así que la cuenta es par. Si <i class="v">n</i> = <i class="v">s</i>², el divisor <i class="v">s</i> es su propia pareja y todos los demás se emparejan, así que la cuenta es impar.</p></div>
+</div>
+<div class="forge">
+<h3 style="margin:0 0 4px">Pon a trabajar a los aprendices</h3>
+<p class="small" style="margin:0 0 10px">Primero predice. Luego mira.</p>
+<div aria-label="100 puertas" class="doors" id="doors"></div>
+<p aria-live="polite" class="verdict" id="dstat" style="margin-top:10px"></p>
+<div class="ctrl" style="justify-content:center">
+<button class="primary" id="dnext">Siguiente aprendiz</button>
+<button id="dall">Correr los 100</button>
+<button id="dreset">Cerrar todas las puertas</button>
+</div>
+</div>
+</div></section>
+<section class="band"><div class="wrap"><h2>Ponte a prueba: las puertas abiertas</h2><div class="box cy"><h3>Ponte a prueba</h3><p class="small" style="margin:0 0 4px">Escribe una respuesta y presiona Revisar. Si todavía no está bien, aparece una pista.</p><div class="cyq" data-a="9" data-hint="Emparéjalos: 1·36, 2·18, 3·12, 4·9, y 6·6 se empareja consigo mismo." data-kind="num" data-show="9: 1, 2, 3, 4, 6, 9, 12, 18, 36"><label for="cy7">¿Cuántos divisores tiene 36?</label><div class="row2"><input autocomplete="off" id="cy7"><button class="ck">Revisar</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="cerrada|cerrado" data-hint="Una puerta queda abierta exactamente cuando su número es un cuadrado perfecto." data-kind="word" data-show="cerrada: 50 no es un cuadrado, así que tiene un número par de divisores"><label for="cy8">Puerta 50: ¿abierta o cerrada al final?</label><div class="row2"><input autocomplete="off" id="cy8"><button class="ck">Revisar</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="4" data-hint="Exactamente 3 divisores: 1, p y p², para un primo p." data-kind="num" data-show="4: las puertas 4, 9, 25 y 49"><label for="cy9">¿Cuántos números de puerta del 1 al 100 tienen exactamente 3 divisores?</label><div class="row2"><input autocomplete="off" id="cy9"><button class="ck">Revisar</button></div><div aria-live="polite" class="fb"></div></div></div></div></section>
+<section class="band trial alt" id="mod3"><div class="wrap two">
+<div>
+<div class="kicker">Misión secundaria · antes de que zarpe el barco</div>
+<h2>Los Tríos de Doña Trina: dos maneras de fallar <span class="path ext">Semestre</span></h2>
+<div class="scene">
+<p class="stage">La fiesta se está acabando. En el último puesto, una vieja embotelladora llena matraces de vidrio que chisporrotean con luz azul. Su letrero dice: "Trina. Ozono. Solo tríos."</p>
+<figure class="spot"><img alt="Acuarela de tres repisas de matraces de vidrio brillantes de noche, cada matraz con tres fichas rojas de O. Cada repisa tiene cuatro matraces llenos. La repisa con la etiqueta 12 no tiene sobrante, la de 13 tiene una ficha de O suelta y la de 14 tiene dos." height="600" loading="lazy" src="../art/spots/c0_trios.jpg" width="1200"><figcaption>Al empacar de tres en tres se falla de dos maneras: sobra un átomo o sobran dos.</figcaption></figure>
+<p><span class="who">Doña Trina:</span> En este pueblo todos embotellan el oxígeno en parejas. O<sub>2</sub>, O<sub>2</sub>, O<sub>2</sub>. Yo lo embotello de tres en tres. Y cuando empacas de tres en tres, un montón de átomos puede fallar de dos maneras distintas.</p>
+<p><span class="who">Kevin:</span> Fallar es fallar.</p>
+<p><span class="who">Doña Trina</span> <span class="stage">(levantando un átomo suelto, luego dos)</span>: ¿Uno de más es lo mismo que uno de menos?</p>
+</div>
+<p>Empaca <i class="v">n</i> átomos de oxígeno en tríos. Lo que sobra es 0, 1 o 2, así que todo entero pertenece a exactamente una de tres familias:</p>
+<div class="math">3k        un múltiplo de 3      (no sobra nada)
+3k + 1    uno de más            (sobra un átomo)
+3k + 2    dos de más, o sea     uno de menos para un trío: 3k − 1</div>
+<p>Dos números son <b>congruentes módulo 3</b>, y se escribe <i class="v">a</i> ≡ <i class="v">b</i> (mod 3), cuando 3 | <i class="v">a</i> − <i class="v">b</i>: dejan el mismo sobrante. Así, 7 ≡ 1, 8 ≡ 2 ≡ −1 y 2027 ≡ 2 (mod 3). Es un primer vistazo a la idea que mueve todo el capítulo del Puerto del Reloj.</p>
+<p><b>Míralo en una rueda.</b> Pon 3 lugares en una rueda, 0, 1 y 2, y deja que un alfiler camine 7 pasos desde 0: da dos vueltas y cae en 1, así que 7 ≡ 1 (mod 3). Prueba cualquier número, incluso uno negativo, en la <a href="spinner.html?simple=1&amp;n=3&amp;a=7">Rueda de residuos</a>.</p>
+<div class="box thm"><h3>Teorema 0.7 (cuadrados en tríos)</h3>
+<p style="margin:0">El cuadrado de cualquier entero es congruente con 0 o 1 módulo 3, nunca con 2. En particular, si 3 | <i class="v">n</i>², entonces 3 | <i class="v">n</i>.</p></div>
+<div class="pf"><p><b>Demostración (por casos).</b> Si <i class="v">n</i> = 3<i class="v">k</i>, entonces <i class="v">n</i>² = 3(3<i class="v">k</i>²). Si <i class="v">n</i> = 3<i class="v">k</i> + 1, entonces <i class="v">n</i>² = 9<i class="v">k</i>² + 6<i class="v">k</i> + 1 = 3(3<i class="v">k</i>² + 2<i class="v">k</i>) + 1. Si <i class="v">n</i> = 3<i class="v">k</i> + 2, entonces <i class="v">n</i>² = 9<i class="v">k</i>² + 12<i class="v">k</i> + 4 = 3(3<i class="v">k</i>² + 4<i class="v">k</i> + 1) + 1. Las dos maneras de fallar un múltiplo de 3 dejan sobrante 1 al elevar al cuadrado, así que un cuadrado con sobrante 0 tiene que venir de <i class="v">n</i> = 3<i class="v">k</i>.</p></div>
+<div class="box tool"><h3>Caja de herramientas de demostración: demostración por casos</h3>
+<p style="margin:0">Cuando todos los números caen en unas pocas familias, demuestra la afirmación para cada familia por separado. Los casos tienen que cubrirlo todo: para mod 3, eso significa <b>tres</b> casos, no dos. El error más común en esta misión es revisar "múltiplo de 3" y "no múltiplo de 3" y olvidar que ese "no" esconde dos formas distintas.</p></div>
+<div class="box lab"><h3>Nota de laboratorio: oxígeno de tres en tres</h3>
+<p style="margin:0">El ozono, O<sub>3</sub>, es real: la luz del sol y los rayos separan el O<sub>2</sub>, y los átomos sueltos se unen a parejas para formar tríos. Muy arriba en el cielo, la capa de ozono bloquea la luz ultravioleta dañina. Cerca del suelo es un contaminante que hace más difícil respirar, y la cuenca atmosférica del sur de California tiene algunos de los niveles de ozono a nivel del suelo más altos de Estados Unidos.</p></div>
+</div>
+<div>
+<div class="forge">
+<h3 style="margin:0 0 4px">La mesa de embotellado de Trina</h3>
+<div class="ctrl" style="margin-top:0"><div><label for="tn">Átomos de oxígeno</label><input id="tn" max="60" min="0" type="number" value="14"></div>
+<button aria-label="Un átomo menos" id="tdown">− 1</button><button aria-label="Un átomo más" id="tup">+ 1</button></div>
+<div aria-label="Átomos de oxígeno en tríos" class="dance" id="trios" role="img" style="margin-top:12px"></div>
+<p aria-live="polite" class="verdict" id="tout" style="margin-top:10px"></p>
+</div>
+<div class="forge" style="margin-top:16px">
+<h3 style="margin:0 0 4px">Juego: el Último Átomo</h3>
+<p class="small" style="margin:0 0 8px">Toma 1 o 2 átomos de oxígeno de la bandeja. Quien tome el último átomo gana. Tú empiezas contra Doña Trina, que sabe perfectamente lo que hace.</p>
+<div class="big" id="lpile"></div>
+<div class="moves" style="justify-content:center"><button class="o" id="l1">Tomar 1</button><button class="o" id="l2">Tomar 2</button></div>
+<p aria-live="polite" class="verdict" id="lout"></p>
+<div class="ctrl" style="justify-content:center"><div><label for="lstart">Montón inicial</label><select id="lstart"><option>10</option><option>12</option><option>17</option><option>21</option><option value="r">Al azar</option></select></div><button id="lnew">Juego nuevo</button></div>
+<p class="small" style="margin:6px 0 0">Pregunta de estrategia: ¿desde qué montones puede ganar Trina siempre? ¿Cómo usa las dos maneras de fallar un múltiplo de 3?</p>
+</div>
+</div>
+</div>
+<div class="wrap" style="margin-top:22px">
+<h3>Los acertijos de Trina</h3>
+<ol>
+<li><b>Llena las tablas de familias.</b> Haz una tabla de 3 × 3: ¿en qué familia caes cuando <i>sumas</i> un número de una familia con uno de otra? Luego una tabla para <i>multiplicar</i>. ¿Qué casilla te sorprende?</li>
+<li><b>El detector de cuadrados.</b> ¿2027 es un cuadrado perfecto? Responde en una línea, sin calculadora.<details><summary>Respuesta</summary>No: 2027 = 3·675 + 2 está a uno de ser múltiplo de 3, y ningún cuadrado lo está (Teorema 0.7).</details></li>
+<li><b>Tres vecinos.</b> Demuestra que entre tres enteros consecutivos cualesquiera, exactamente uno es múltiplo de 3. Úsalo para demostrar que <i class="v">n</i>³ − <i class="v">n</i> siempre es múltiplo de 3 (y de 6).</li>
+<li><b>¿Dos fallos hacen un acierto?</b> ¿La suma de dos números que no son múltiplos de 3 puede ser múltiplo de 3? ¿Y su producto? Explica usando "uno de más" y "uno de menos".<details><summary>Respuesta</summary>La suma sí puede: uno de más más uno de menos es exactamente un trío (1 + 2 = 3). El producto no: (uno de más)(uno de más) y (uno de menos)(uno de menos) dan uno de más, y (uno de más)(uno de menos) da uno de menos.</details></li>
+<li><b>Primos en tríos.</b> Todo primo mayor que 3 está a uno de más o a uno de menos de un múltiplo de 3. Demuestra que entonces <i class="v">p</i>² − 1 es múltiplo de 3.</li>
+<li><b>De vuelta a la diagonal.</b> El problema de Navegante 1 te pide demostrar que √3 no es una fracción. ¿Qué línea del Teorema 0.7 necesitas?</li>
+</ol>
+</div>
+</section>
+<section class="band alt"><div class="wrap"><aside aria-labelledby="n-cham" class="box note"><span class="nk">Acertijo · va con los tríos de Doña Trina</span><h3 id="n-cham">Los camaleones de Isla Tres <span class="path ext">Semestre</span></h3><p>La isla de Doña Trina tiene 13 camaleones rojos, 15 verdes y 17 azules. Cuando se encuentran dos camaleones de colores distintos, los dos cambian al tercer color. ¿Puede la isla entera llegar a ser de un solo color?</p><div class="ctrl" style="flex-wrap:wrap"><button id="chrg">Rojo se encuentra con verde</button><button id="chrb">Rojo se encuentra con azul</button><button id="chgb">Verde se encuentra con azul</button></div><div aria-live="polite" class="nout" id="chout"></div><details style="margin-top:10px"><summary>Cambia la isla</summary><div class="ctrl" style="flex-wrap:wrap"><div><label for="chR">Rojo</label><input id="chR" max="99" min="0" type="number" value="13"></div><div><label for="chG">Verde</label><input id="chG" max="99" min="0" type="number" value="15"></div><div><label for="chB">Azul</label><input id="chB" max="99" min="0" type="number" value="17"></div><button id="chgo">Isla nueva</button></div></details><details style="margin-top:6px"><summary>Respuesta</summary><p style="margin:6px 0 0">Nunca. Un encuentro cambia las cantidades en −1, −1 y +2, así que cada diferencia entre dos cantidades cambia en 0 o en 3. Los residuos de las diferencias al dividir entre 3 son un <b>invariante</b>. Al principio ninguno es 0 (son 2, 2 y 1). Una isla de un solo color tiene dos cantidades iguales a 0, una diferencia de 0. ¿Qué islas iniciales <i>sí</i> pueden quedar de un solo color?</p></details></aside></div></section>
+<section class="band" id="culture"><div class="wrap two">
+<div>
+<h2>Cultura: parejas y una diagonal peligrosa <span class="path core">Esencial</span></h2>
+<p><b>La antigua Grecia.</b> Par e impar estuvieron entre las primeras ideas que estudiaron los pitagóricos. Una leyenda posterior dice que Hípaso, uno de ellos, murió ahogado por revelar que la diagonal de un cuadrado no se puede medir como una fracción de su lado. Los historiadores dudan de la historia, pero el teorema es real, y sacudió a una cultura que creía que todas las cosas están hechas de números enteros.</p>
+<p><b>Los Andes.</b> Muchas comunidades andinas, desde la época inca hasta hoy, se organizan en dos mitades emparejadas, hanan y hurin ("de arriba" y "de abajo"), que comparten trabajo, ritual y responsabilidad. Emparejar no es solo aritmética: es una manera de organizar a la gente.</p>
+<p><b>Acertijos viajeros.</b> El tablero de ajedrez roto y las cien puertas son acertijos clásicos, que se vuelven a contar en muchos países y en muchas versiones. Como las leyendas de Mojadito, perduran porque sorprenden.</p>
+</div>
+<aside class="box thm">
+<h3>Platícalo con tu tripulación</h3>
+<p>¿Qué tradiciones de tu familia o comunidad vienen en parejas: bailes, padrinos, los dos lados de una familia, llamado y respuesta?</p>
+<p style="margin:0">La regla de El Gran Pesado era "nadie pasa solo". ¿Cómo se aseguró tu tripulación de que nadie quedara sobrando durante las pruebas?</p>
+</aside>
+</div></section>
+<section class="band alt" id="problems"><div class="wrap">
+<h2>Problemas <span class="path core">Esencial</span></h2>
+<p class="small">Las respuestas cortas de cada problema de Grumete y las pistas de los problemas de Navegante se abren con un clic. Para práctica ilimitada con revisión instantánea, usa el <a href="practice.html#ch0">Mazo de Práctica</a>.</p><div class="tiers full"><div class="tier"><h3>Grumete</h3><ol><li>Demuestra que par + impar es impar, y que par × cualquier entero es par.<details><summary>Respuesta</summary>Par = 2<i class="v">a</i> e impar = 2<i class="v">b</i> + 1, así que su suma es 2(<i class="v">a</i> + <i class="v">b</i>) + 1, impar. Y 2<i class="v">a</i> · <i class="v">m</i> = 2(<i class="v">a</i><i class="v">m</i>) es par.</details></li><li>Haz la lista de todos los divisores de 60. ¿Cuántos son? ¿Esa cantidad es impar o par, y por qué lo predice el Teorema 0.6?<details><summary>Respuesta</summary>1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60: doce, un número par, porque 60 no es un cuadrado.</details></li><li>Verdadero o falso: si 4 | <i class="v">n</i>, entonces 2 | <i class="v">n</i>. Si 2 | <i class="v">n</i>, entonces 4 | <i class="v">n</i>. Demuéstralo o da un contraejemplo.<details><summary>Respuesta</summary>Verdadero (Teorema 0.4, ya que 2 | 4). Falso: 2 | 6 pero 4 no divide a 6.</details></li><li>Demuestra que si <i class="v">n</i> es impar, entonces <i class="v">n</i>² − 1 es divisible entre 4.<details><summary>Respuesta</summary><i class="v">n</i> = 2<i class="v">k</i> + 1 da <i class="v">n</i>² − 1 = 4<i class="v">k</i>² + 4<i class="v">k</i> = 4(<i class="v">k</i>² + <i class="v">k</i>).</details></li><li>Sin calcular, decide si 123 · 457 + 89 es par o impar.<details><summary>Respuesta</summary>impar × impar = impar, e impar + impar = par. Así que es par (56,300).</details></li><li>Demuestra que <i class="v">n</i>² + <i class="v">n</i> es par para todo entero <i class="v">n</i>.<details><summary>Respuesta</summary><i class="v">n</i>² + <i class="v">n</i> = <i class="v">n</i>(<i class="v">n</i> + 1), un producto de vecinos (Ejemplo 0.1).</details></li><li>Encuentra todos los divisores de 48 y empareja cada <i class="v">d</i> con 48/<i class="v">d</i>.<details><summary>Respuesta</summary>1·48, 2·24, 3·16, 4·12, 6·8: diez divisores.</details></li><li>¿Cuáles de 1, 16, 24, 49, 50, 81 tienen un número impar de divisores?<details><summary>Respuesta</summary>1, 16, 49 y 81: exactamente los cuadrados (Teorema 0.6).</details></li><li>Verdadero o falso: si 3 | <i class="v">a</i> y 3 | <i class="v">b</i>, entonces 3 | <i class="v">a</i> + <i class="v">b</i> y 3 | <i class="v">a</i><i class="v">b</i>.<details><summary>Respuesta</summary>Verdadero: <i class="v">a</i> = 3<i class="v">s</i>, <i class="v">b</i> = 3<i class="v">t</i> dan <i class="v">a</i> + <i class="v">b</i> = 3(<i class="v">s</i> + <i class="v">t</i>) y <i class="v">a</i><i class="v">b</i> = 3(3<i class="v">s</i><i class="v">t</i>).</details></li><li>Verdadero o falso: si 6 | <i class="v">a</i><i class="v">b</i>, entonces 6 | <i class="v">a</i> o 6 | <i class="v">b</i>.<details><summary>Respuesta</summary>Falso: 6 | 2 · 3, pero 6 no divide ni a 2 ni a 3.</details></li><li>Demuestra que la suma de tres números impares es impar.<details><summary>Respuesta</summary>impar + impar = par, y par + impar = impar (Teorema 0.1).</details></li><li>Nueve personas le dieron la mano cada una a exactamente 5 personas. ¿Es posible?<details><summary>Respuesta</summary>No: la cuenta de manos es 9 × 5 = 45, impar, pero tiene que ser el doble del número de apretones.</details></li></ol></div><div class="tier"><h3>Navegante</h3><ol><li>Demuestra que √3 no es una fracción.<details><summary>Pista</summary>Si √3 = <i class="v">p</i>/<i class="v">q</i> en su forma más simple, entonces <i class="v">p</i>² = 3<i class="v">q</i>², así que 3 | <i class="v">p</i>² y, por los tríos de Doña Trina, 3 | <i class="v">p</i>. Escribe <i class="v">p</i> = 3<i class="v">r</i>: entonces <i class="v">q</i>² = 3<i class="v">r</i>², así que también 3 | <i class="v">q</i>.</details></li><li>Siete personas en una fiesta se dan la mano. ¿Puede cada persona darle la mano a exactamente otras tres? Demuestra tu respuesta.<details><summary>Pista</summary>Cuenta los apretones dos veces: una por persona, otra por apretón.</details></li><li>Demuestra: si <i class="v">a</i> | <i class="v">b</i> y <i class="v">b</i> | <i class="v">a</i> para enteros positivos, entonces <i class="v">a</i> = <i class="v">b</i>.<details><summary>Pista</summary><i class="v">b</i> = <i class="v">a</i><i class="v">k</i> y <i class="v">a</i> = <i class="v">b</i><i class="v">m</i> dan <i class="v">a</i> = <i class="v">a</i><i class="v">k</i><i class="v">m</i>, así que <i class="v">k</i><i class="v">m</i> = 1. Con números positivos, <i class="v">k</i> = <i class="v">m</i> = 1.</details></li><li>Repara "si <i class="v">a</i> | <i class="v">c</i> y <i class="v">b</i> | <i class="v">c</i>, entonces <i class="v">ab</i> | <i class="v">c</i>" para el caso en que <i class="v">a</i> y <i class="v">b</i> no comparten ningún divisor común salvo el 1. Prueba tu reparación en diez ejemplos. (La vas a demostrar en el Capítulo 3.)<details><summary>Pista</summary>Primero mira por qué hace falta la condición: 4 | 12 y 6 | 12, pero 24 no divide a 12.</details></li><li>Demuéstralo por el contrarrecíproco: si <i class="v">n</i>² es par, entonces <i class="v">n</i> es par.<details><summary>Pista</summary>Demuestra en su lugar: si <i class="v">n</i> es impar, entonces <i class="v">n</i>² es impar.</details></li><li>Demuestra que √6 no es una fracción.<details><summary>Pista</summary>De <i class="v">p</i>² = 6<i class="v">q</i>², <i class="v">p</i> es par; escribe <i class="v">p</i> = 2<i class="v">r</i> para obtener 3<i class="v">q</i>² = 2<i class="v">r</i>², así que <i class="v">q</i> también es par.</details></li><li>Demuestra: si <i class="v">a</i> | <i class="v">b</i> y <i class="v">a</i> | <i class="v">b</i> + <i class="v">c</i>, entonces <i class="v">a</i> | <i class="v">c</i>.<details><summary>Pista</summary><i class="v">c</i> = (<i class="v">b</i> + <i class="v">c</i>) − <i class="v">b</i>. Usa el Teorema 0.5.</details></li></ol></div><div class="tier"><h3>Cartógrafo</h3><ol><li>En el Salón de las Cien Puertas, ¿qué puertas se voltean exactamente dos veces? ¿Exactamente tres veces? Descríbelas todas.</li><li>Quita dos baldosas de colores distintos de un piso de 8 × 8. ¿Siempre se puede cubrir el resto con alfombras? Explora con el piso de arriba y luego intenta demostrarlo.</li><li>¿Qué números son suma de dos cuadrados impares? ¿Y de dos cuadrados pares? Busca un patrón en los residuos al dividir entre 4 o entre 8.</li></ol></div></div>
+<aside class="box tool" style="margin-top:20px"><h3>Pausa de acertijos</h3><p style="margin:0"><a href="games.html#sums">La cuadrícula de todos los residuos</a>: llena una cuadrícula de modo que todas las sumas de las filas dejen residuos distintos, y también todas las de las columnas. Una de 3 × 3 sí se puede; prueba con 4 × 4 y luego demuestra por qué la paridad te detiene. O visita <a href="games.html#dice">la mesa de dados de gota</a>: ¿un producto impar de dos dados es tan probable como uno par? Todos los acertijos de la Sala de Juegos están en inglés y en español.</p></aside>
+</div></section>
+<section class="band alt" id="studio"><div class="wrap">
+<div class="box thm"><h3>Laboratorio de Pruebas</h3><p style="margin:0">Produce cada teorema de este capítulo: impar + impar, impar × impar y los tríos de Doña Trina en la mesa, y en el cuaderno la regla del apretón de manos, los cuadrados pares, la diagonal (√2 no es una fracción), las puertas abiertas y los cuadrados en tríos. Cada receta termina con un informe de laboratorio. <a class="btn" href="lab.html#ch0">Abre las recetas de este capítulo</a></p></div>
+<div class="box tool"><h3>Rincón del Estudio</h3><p style="margin:0">Pinta este capítulo: en el Tejido de residuos, la regla i + j con m = 2 es el tablero de ajedrez del Piso Roto. Escribe un <a href="poets.html#voices">poema para dos voces</a> (versos impares y versos pares), empaca un poema en <a href="poets.html#stanzas">cajas de estrofas</a>, toca ritmos pares e impares en la <a href="sound.html#multiples">máquina de múltiplos</a> o descubre por qué los lanzamientos impares se cruzan en el <a href="games.html#juggling">Patio de Malabares</a>. <a class="btn" href="studio.html#weave">Abre el Estudio</a></p></div>
+</div></section>
+<section class="band" id="code"><div class="wrap">
+<h2>Misión de código: el examen en Python <span class="path opt">Opcional</span></h2>
+<p>Estas celdas corren Python de verdad en tu navegador. La primera ejecución carga Python (unos 10 MB, una sola vez).</p>
+<div id="cells"></div>
+<p aria-live="polite" class="small" id="pystat"></p>
+</div></section>
+<section class="band"><div class="wrap"><div class="box tool"><h3>Estación de Campo</h3><p style="margin:0">Dónde se usan par e impar: bits de paridad que atrapan errores, cables en una red y el imposible rompecabezas del 15. <a class="btn" href="field.html#ch0">Abre la Estación de Campo</a></p></div></div></section>
+<section class="band alt" id="logbook"><div class="wrap two">
+<div>
+<h2>Registro <span class="path core">Esencial</span></h2>
+<ul class="log2">
+<li><b>Paridad (0.1):</b> impar + impar y par + par son pares; impar × impar es impar.</li>
+<li><b>Contradicción (0.2, 0.3):</b> si <i class="v">n</i>² es par, <i class="v">n</i> es par; √2 no es una fracción.</li>
+<li><b>Invariantes:</b> para demostrar lo "imposible", encuentra lo que todos los intentos tienen en común (los colores de las alfombras).</li>
+<li><b>Divisibilidad (0.4, 0.5):</b> es transitiva, y pasa a toda combinación <i class="v">ax</i> + <i class="v">by</i>.</li>
+<li><b>Parejas de divisores (0.6):</b> solo los cuadrados perfectos tienen un número impar de divisores.</li>
+<li><b>Mod 3 (0.7):</b> todo entero es 3<i class="v">k</i>, 3<i class="v">k</i> + 1 o 3<i class="v">k</i> + 2 (= 3<i class="v">k</i> − 1); los cuadrados nunca son 2 mod 3. La demostración por casos necesita las tres familias.</li>
+</ul>
+</div>
+<div>
+<h3>Profecías abiertas en este capítulo</h3>
+<ul class="log2" id="opened">
+<li>0.1, "la suma de tres números impares es impar": <b>cumplida</b>.</li>
+<li>0.2, "el piso roto se puede cubrir": <b>rota</b> (cuenta de colores).</li>
+<li>0.3, "si a | bc entonces a | b o a | c": <b>rota</b> (6 | 12 = 4 × 3).</li>
+<li>0.4, "exactamente 10 puertas quedan abiertas": <b>cumplida</b> (Teorema 0.6).</li>
+<li>0.5, "los cuadrados de los no múltiplos de 3 son uno más que un múltiplo de 3": <b>cumplida</b> (Teorema 0.7).</li>
+</ul>
+<p class="stage" style="margin-top:16px">La décima puerta se abre. Detrás, una oficina del puerto iluminada por una sola lámpara, y un libro más grueso que un brazo. El Gran Pesado se quita un guante. "Seis de ustedes llegaron solos. Los seis pasan juntos. El barco zarpa al amanecer."</p>
+</div>
+</div></section>
+<!-- story:log -->
+<section aria-labelledby="shiplog-h" class="band story" id="shiplog"><div class="wrap two">
+<div class="shiplog">
+<h2 id="shiplog-h">Bitácora del barco <span class="path story">Historia</span></h2>
+<p class="logby">Ana · Mojadito, la Noche de las Parejas</p>
+<figure class="epvideo logvideo"><video aria-label="Bitácora del barco, Capítulo 0, narrada por Ana. Narración sobre las acuarelas del capítulo; subtítulos en pantalla y el texto completo aquí abajo." controls playsinline poster="../video/log0-es.jpg" preload="none"><source src="../video/log0-es.mp4" type="video/mp4"></video><figcaption>▶ Mira la bitácora (69 s, narra Ana, subtítulos en pantalla).</figcaption></figure>
+<p>Pasamos. Los seis, y eso pareció importarle a El Gran Pesado más que las respuestas.</p><p>Algunos hechos, porque los hechos son lo que tenemos. Ninguno recuerda el muelle. Lo último que cada uno recuerda es lluvia en el campus y un charco más hondo de lo que parecía. Los teléfonos dicen Sin Servicio. La luna aquí tiene el tamaño equivocado.</p><p>En la plaza, las luciérnagas solo se encienden en parejas. Cuando una queda sola, se apaga y espera. Mateo las miró una hora y dice que nunca falla. Aquí nada falla, dice. Todo sigue una regla.</p><p>Entonces Sofía encontró algo en un cajón del Salón del Puerto: un carné de estudiante de nuestra universidad. No de plástico. De papel, suave como una hoja. La foto es de un muchacho de nuestra edad. El nombre está borroso. El año es 1974.</p>
+</div>
+<aside aria-labelledby="fg-h" class="fguide">
+<h3 id="fg-h">Guía de campo: Parejitos <span class="small">(luciérnagas de pareja)</span></h3>
+<img alt="Acuarela de una plaza de noche en Mojadito con quince luciérnagas: siete parejas brillando, cada pareja unida por una tenue línea de luz, y una luciérnaga sola, apagada, en la orilla." height="800" loading="lazy" src="../art/creature0.jpg" width="1200">
+<p>Luciérnagas de la plaza de Mojadito. Un parejito brilla solo mientras tiene pareja; el que sobra se apaga y espera. Cuando dos enjambres se juntan, todos vuelven a emparejarse desde cero.</p>
+<ol><li>Un enjambre de 37 parejitos se junta con uno de 51. ¿Cuántos se apagan?<details><summary>Respuesta</summary>Ninguno. 37 + 51 = 88 es par, así que todos encuentran pareja. (Dos enjambres impares siempre forman uno par.)</details></li><li>Un enjambre de 101 se divide en enjambres más pequeños de cualquier tamaño. Demuestra que un número impar de los enjambres pequeños tiene un parejito apagado.<details><summary>Respuesta</summary>Un enjambre pequeño tiene un parejito apagado exactamente cuando su tamaño es impar. Los tamaños suman 101. Los tamaños pares suman un número par, así que los impares suman un número impar, y una suma de impares es impar solo cuando hay una cantidad impar de ellos.</details></li></ol>
+<!-- court:overheard --><div class="overheard"><p><b>Se oyó en la isla.</b> Lumi: «Impar + impar es impar». Nox: «Impar × impar es impar». ¿Quién tiene razón? <a href="games.html#court-odd">Resuélvelo en el Tribunal de las Criaturas →</a></p></div><!-- /court:overheard -->
+</aside>
+</div></section>
+<!-- /story:log -->
+<section class="band"><div class="wrap pager"><a href="index.html">Contenido</a><a href="ch1.html">Capítulo 1: Mojadito, Puerto de Origen →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds, Capítulo 0 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
+<script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="book.js?v=721738400a"></script>
+<script>
+{
+const {$}=MW;
+
+/* Trial 1 hero: the dance */
+const D={a:5,b:7};
+function drawDance(){
+  const dancers=[...Array(D.a).fill('a'),...Array(D.b).fill('b')],pairs=[];
+  for(let i=0;i<dancers.length;i+=2)pairs.push(dancers.slice(i,i+2));
+  const odd=dancers.length%2===1;
+  $('#dance').innerHTML=pairs.map((p,i)=>`<div class="pair">${p.map(g=>`<span class="dot ${g==='b'?'b':''} ${odd&&i===pairs.length-1&&p.length===1?'odd':''}"></span>`).join('')}</div>`).join('');
+  $('#na').textContent=D.a;$('#nb').textContent=D.b;
+  const par=n=>n%2?'odd':'par',o=$('#dout');
+  o.textContent=`${D.a} (${par(D.a)}) + ${D.b} (${par(D.b)}) = ${D.a+D.b}: ${odd?'sobra un bailarín, impar':'todos emparejados, par'}`;
+  o.className='verdict '+(odd?'no':'ok');
+  $('#dance').setAttribute('aria-label',`${D.a} verde azulado y ${D.b} dorados, bailarines en ${Math.floor(dancers.length/2)} parejas${odd?', sobra uno':''}`);
+}
+document.querySelectorAll('.stepper button').forEach(b=>b.addEventListener('click',()=>{const g=b.dataset.g;D[g]=Math.max(0,Math.min(15,D[g]+(+b.dataset.d)));drawDance()}));
+drawDance();
+
+/* prophecies */
+MW.cards($('#cards'),[
+ {id:'p01',t:'La suma de tres números impares es impar.',s:'Se resuelve en la Prueba 1'},
+ {id:'p02',t:'Un piso de 8 × 8 al que le faltan dos esquinas opuestas se puede cubrir con 31 alfombras de dos baldosas.',s:'Se resuelve en la Prueba 2'},
+ {id:'p03',t:'Si a divide a bc, entonces a divide a b o a divide a c.',s:'Se resuelve en la Prueba 4'},
+ {id:'p04',t:'Después de que pasan los 100 aprendices, quedan exactamente 10 puertas abiertas.',s:'Se resuelve en la Prueba 5'},
+ {id:'p05',t:'Si un número no es múltiplo de 3, su cuadrado es uno más que un múltiplo de 3.',s:'Se resuelve en la misión secundaria (Teorema 0.7)'}],'mw-ch0',i=>'Profecía 0.'+(i+1));
+
+/* Trial 2: the floor */
+const F={gone:[[0,0],[7,7]],rug:{},sel:null,next:1};
+const key=(r,c)=>r*8+c;
+function drawFloor(){
+  const goneSet=new Set(F.gone.map(([r,c])=>key(r,c)));let h='';
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const k=key(r,c),g=goneSet.has(k),rg=F.rug[k];
+    h+=`<button data-k="${k}" class="${g?'gone':''} ${(r+c)%2?'dk':''} ${rg?'dom':''} ${F.sel===k?'sel':''}" aria-label="Row ${r+1}, columna ${c+1}${g?', rota':rg?', cubierta por la alfombra '+rg:''}" ${g?'tabindex="-1" aria-hidden="true"':''}>${rg||''}</button>`}
+  $('#floor').innerHTML=h;
+  const n=Object.keys(F.rug).length/2,dark=F.gone.filter(([r,c])=>(r+c)%2).length,o=$('#fout');
+  o.textContent=`${n} alfombra${n===1?'':'s'} puestas, se necesitan 31.`+(n===31?' ¡Cubierto!':'')+($('#fcol').checked?` Baldosas libres: ${32-(2-dark)} claras, ${32-dark} oscuras.`:'');
+  o.className='verdict'+(n===31?' ok':'');
+}
+$('#floor').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('gone'))return;const k=+b.dataset.k;
+  if(F.rug[k]){const id=F.rug[k];for(const x in F.rug)if(F.rug[x]===id)delete F.rug[x];F.sel=null;drawFloor();return}
+  if(F.sel===null){F.sel=k}else{const a=F.sel,dr=Math.abs(Math.floor(a/8)-Math.floor(k/8)),dc=Math.abs(a%8-k%8);
+    if(dr+dc===1&&!F.rug[a]){F.rug[a]=F.rug[k]=F.next++}F.sel=(dr+dc===1)?null:k}
+  drawFloor();const nb=$(`#floor button[data-k="${k}"]`);if(nb)nb.focus()});
+$('#fcol').addEventListener('change',e=>{$('#floor').classList.toggle('color',e.target.checked);drawFloor()});
+$('#fmode').addEventListener('change',e=>{F.gone=e.target.value==='opp'?[[0,0],[7,7]]:[[0,0],[7,0]];F.rug={};F.sel=null;drawFloor()});
+$('#fclear').addEventListener('click',()=>{F.rug={};F.sel=null;drawFloor()});
+drawFloor();
+
+/* Trial 4: crates */
+function drawCrates(){
+  const n=parseInt($('#cn').value,10),d=parseInt($('#cd').value,10),o=$('#cout');
+  if(!(n>=1&&n<=120&&d>=1&&d<=120)){o.textContent='Usa números enteros del 1 al 120.';return}
+  const full=Math.floor(n/d),left=n%d,cols=Math.ceil(Math.sqrt(d));
+  const crate=(k,bad)=>`<div class="crate ${bad?'bad':''}" style="grid-template-columns:repeat(${Math.min(cols,k||1)},9px)">${'<i></i>'.repeat(k)}</div>`;
+  $('#crates').innerHTML=Array.from({length:Math.min(full,40)},()=>crate(d,false)).join('')+(left?crate(left,true):'');
+  $('#crates').setAttribute('aria-label',`${full} cajas llenas de ${d}${left?' y una caja a medio llenar con '+left:''}`);
+  o.textContent=left?`${d} no divide a ${n}: ${full} cajas llenas y ${left} linterna${left>1?'s':''} de sobra.`:`${d} | ${n}: ${full} caja${full>1?'s':''}, sin que sobre nada.`;
+  o.className='verdict '+(left?'no':'ok');
+  const divs=[];for(let k=1;k<=n;k++)if(n%k===0)divs.push(k);
+  $('#clist').textContent=`Divisores de ${n}: ${divs.join(', ')} (${divs.length} en total).`;
+}
+['cn','cd'].forEach(id=>$('#'+id).addEventListener('input',drawCrates));drawCrates();
+
+/* Trial 5: doors */
+const R={open:Array(101).fill(false),k:0};
+function drawDoors(hit){
+  $('#doors').innerHTML=Array.from({length:100},(_,i)=>{const n=i+1;return `<div class="door ${R.open[n]?'open':''} ${hit&&n%hit===0?'hit':''}" aria-label="Door ${n} ${R.open[n]?'open':'cerrada'}">${n}</div>`}).join('');
+  const open=R.open.reduce((s,v,i)=>v&&i?s.concat(i):s,[]);
+  $('#dstat').textContent=R.k===0?'Las 100 puertas están cerradas.':`Después del aprendiz ${R.k}: ${open.length} puertas abiertas${open.length<=12?' ('+open.join(', ')+')':''}.`;
+  $('#dnext').disabled=R.k>=100;
+}
+function step(){if(R.k>=100)return;R.k++;for(let n=R.k;n<=100;n+=R.k)R.open[n]=!R.open[n]}
+$('#dnext').addEventListener('click',()=>{step();drawDoors(R.k)});
+$('#dall').addEventListener('click',()=>{while(R.k<100)step();drawDoors(0)});
+$('#dreset').addEventListener('click',()=>{R.open=Array(101).fill(false);R.k=0;drawDoors(0)});
+drawDoors(0);
+
+
+/* Side quest: trios and the Last Lantern */
+function drawTrios(){
+  let n=parseInt($('#tn').value,10);if(!(n>=0&&n<=60)){$('#tout').textContent='Usa de 0 a 60 átomos.';return}
+  const q=Math.floor(n/3),r=n%3;
+  let h='';for(let i=0;i<q;i++)h+='<div class="pair" style="flex-direction:row;gap:4px;padding:4px;border:2px solid var(--brass);border-radius:8px">'+'<span class="dot"></span>'.repeat(3)+'</div>';
+  if(r)h+='<div class="pair" style="flex-direction:row;gap:4px;padding:4px;border:2px dashed var(--ember);border-radius:8px">'+'<span class="dot odd"></span>'.repeat(r)+(r===2?'<span class="dot" style="background:transparent;border:2px dashed var(--ember)"></span>':'')+'</div>';
+  $('#trios').innerHTML=h||'<span class="small">No hay átomos.</span>';
+  const fam=['un múltiplo de 3: '+n+' = 3\u00b7'+q,'uno de más: '+n+' = 3\u00b7'+q+' + 1','uno de menos: '+n+' = 3\u00b7'+q+' + 2 = 3\u00b7'+(q+1)+' \u2212 1'][r];
+  $('#tout').textContent=`${n} \u2261 ${r} (mod 3), ${fam}`;$('#tout').className='verdict '+(r?'no':'ok');
+  $('#trios').setAttribute('aria-label',`${q} tríos de ozono${r?(r===1?' y un átomo de más':' y dos átomos, uno de menos para un trío'):''}`);
+}
+$('#tn').addEventListener('input',drawTrios);
+$('#tup').addEventListener('click',()=>{$('#tn').value=Math.min(60,(+$('#tn').value||0)+1);drawTrios()});
+$('#tdown').addEventListener('click',()=>{$('#tn').value=Math.max(0,(+$('#tn').value||0)-1);drawTrios()});
+drawTrios();
+const L={n:10,over:false};
+function drawL(){$('#lpile').textContent=L.n;$('#l1').disabled=L.over||L.n<1;$('#l2').disabled=L.over||L.n<2}
+function take(t){if(L.over||t>L.n)return;L.n-=t;
+  if(L.n===0){L.over=true;$('#lout').textContent='Tomaste el último átomo. ¡Le ganaste a Doña Trina!';$('#lout').className='verdict ok';drawL();return}
+  const r=L.n%3,m=r||1;L.n-=m;
+  if(L.n===0){L.over=true;$('#lout').textContent=`Trina toma ${m} y el último átomo. Ella gana.`;$('#lout').className='verdict no'}
+  else{$('#lout').textContent=`Trina toma ${m}. ${r?`Te dejó ${L.n}: un múltiplo de 3.`:'Ella se encoge de hombros: le dejaste un múltiplo de 3.'}`;$('#lout').className='verdict'}
+  drawL()}
+$('#l1').addEventListener('click',()=>take(1));$('#l2').addEventListener('click',()=>take(2));
+function newL(){const v=$('#lstart').value;L.n=v==='r'?7+Math.floor(Math.random()*20):+v;L.over=false;$('#lout').textContent='Tu turno.';$('#lout').className='verdict';drawL()}
+$('#lnew').addEventListener('click',newL);newL();
+/* code */
+MW.cells($('#cells'),[
+{t:'Celda 1 · revisa las reglas de la plaza (¡no es una demostración!)',c:`for a in range(-20, 21):
+    for b in range(-20, 21):
+        if a % 2 == 1 and b % 2 == 1:
+            assert (a + b) % 2 == 0      # impar + impar es par
+            assert (a * b) % 2 == 1      # impar * impar es impar
+print("No hay contraejemplo entre -20 y 20.")
+# Misión: ¿por qué revisar 1,681 parejas todavía no es una demostración? ¿Qué hace la demostración que el ciclo no puede?`},
+{t:'Celda 2 · divisores y las cien puertas',c:`def divisors(n):
+    return [d for d in range(1, n + 1) if n % d == 0]
+
+print("divisores de 36:", divisors(36))
+
+doors = [False] * 101
+for k in range(1, 101):
+    for n in range(k, 101, k):
+        doors[n] = not doors[n]
+print("abiertas:", [n for n in range(1, 101) if doors[n]])
+print("número impar de divisores:", [n for n in range(1, 101) if len(divisors(n)) % 2 == 1])`},
+{t:'Celda 3 · a la caza de contraejemplos en el mercado',c:`def first_break(claim, N=30):
+    for a in range(1, N):
+        for b in range(1, N):
+            for c in range(1, N):
+                if not claim(a, b, c):
+                    return (a, b, c)
+
+# "si a | bc entonces a | b o a | c"
+print(first_break(lambda a, b, c: (b * c) % a != 0 or b % a == 0 or c % a == 0))
+# "si a | b y b | c entonces a | c"  (Teorema 0.4: no debería encontrar nada)
+print(first_break(lambda a, b, c: not (b % a == 0 and c % b == 0) or c % a == 0))`},
+{t:'Celda 4 \u00b7 las familias de Trina',c:`# sobrantes mod 3 de sumas, productos y cuadrados
+for a in range(3):
+    print([ (a + b) % 3 for b in range(3)], "  ", [ (a * b) % 3 for b in range(3)])
+print("cuadrados mod 3:", sorted({(n * n) % 3 for n in range(1000)}))
+print("n^3 - n mod 6:", sorted({(n**3 - n) % 6 for n in range(1000)}))
+
+# El Último Átomo: ¿qué montones pierden para quien mueve?
+lose = [0]
+for n in range(1, 31):
+    win = any((n - t) in lose for t in (1, 2) if t <= n)
+    if not win:
+        lose.append(n)
+print("montones perdedores:", lose)`}],{status:$('#pystat')});
+}
+</script>
+<script src="notes.js?v=dfdd5812a1"></script>
+<script src="practice.js?v=abb284ee81"></script>
+<script src="pairgrid.js?v=8c0a9e360a"></script>
+</body>
+</html>

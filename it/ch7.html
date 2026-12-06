@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Le Isole del Calendario</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=78c28d5a2b" rel="stylesheet">
+<link href="../whatif.css?v=8fc9ac9c04" rel="stylesheet">
+<style>
+.tower{border-collapse:collapse;font-family:"Roboto Mono",monospace;font-size:13px;width:auto;margin:8px auto 0}
+.tower th,.tower td{border:1px solid var(--line);padding:0;width:2.5em;height:2.1em;text-align:center;white-space:nowrap}
+.tower th{background:var(--panel);color:var(--mute);font-weight:500}
+.tower td.seen{background:var(--brass-soft);font-weight:700}
+.tower td.here{background:var(--ember-soft);outline:3px solid var(--ember);outline-offset:-3px;font-weight:900}
+.tower td.never{color:var(--mute)}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:6px 0 0;justify-content:center}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:18px;height:16px;border:1px solid var(--line);background:var(--bg);font-style:normal;font-size:11px;text-align:center;line-height:16px}
+.legend2 i.seen{background:var(--brass-soft);font-weight:700}
+.legend2 i.here{background:var(--ember-soft);outline:3px solid var(--ember);outline-offset:-3px}
+.status.st2{white-space:pre-line;text-align:left;font-family:"Roboto Mono",monospace;font-size:15px;font-weight:400;background:var(--code);border-radius:10px;padding:10px 12px}
+.lock{font-family:"Roboto Flex",sans-serif;font-size:clamp(22px,3.4vw,30px);font-weight:900;text-align:center;margin:8px 0;padding:12px;border-radius:12px;background:var(--panel)}
+.score{display:flex;justify-content:center;gap:24px;font-size:17px;margin:6px 0}
+.score b{font-family:"Roboto Flex",sans-serif;font-size:26px}
+.crow{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:6px 0}
+.crow span{font-family:"Roboto Mono",monospace}
+.crow input{width:6.5em}
+.setbox{font-family:"Roboto Mono",monospace;font-size:16px;background:var(--panel);border-radius:10px;padding:10px 12px;margin:8px 0;word-break:break-word}
+</style>
+</head>
+<body>
+<nav aria-label="Sezioni del capitolo" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Approdo</a><a href="#explore">Esplora</a><a href="#prophecies">Profezie</a><a href="#theory">Due orologi insieme</a><a href="#whatif">E se…?</a><a href="#ledger">Il registro del porto</a><a href="#general">Quando gli orologi non vanno d'accordo</a><a href="#cicadas">La foresta delle cicale</a><a href="#round">La Ruota calendariale</a><a href="#arena">Il numero nascosto</a><a href="#roots">Spezzare un orologio</a><a href="#culture">Cultura</a><a href="#problems">Problemi</a><a href="#code">Missione codice</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diario di bordo</a><!-- /story:nav -->
+</div></nav>
+<figure class="opener"><img alt="Acquerello delle Isole del Calendario al mattino: una cittadina portuale di blocchi colorati piatti sotto un cielo rosa e lavanda, con una torre di pietra a gradoni al centro. La torre porta due quadranti rotondi affiancati, uno più piccolo con 260 tacche e uno più grande con 365 tacche, uniti da una fascia di denti d'ingranaggio intrecciati. Due torri più piccole sulla riva mostrano quadranti da 4 e da 6 tacche. In primo piano, piccole barche a ciotola galleggiano su un mare blu, e un disco di sole giallo sta sopra la torre. Un cartello sul molo dice: CALENDAR ISLES, TWO CLOCKS, ONE DAY (Isole del Calendario, due orologi, un giorno)." height="800" src="../art/ch7.jpg" width="1600"></figure>
+<header class="band hero" id="landing"><div class="wrap">
+<div>
+<div class="kicker">Capitolo 7</div>
+<h1>Le Isole del Calendario</h1>
+<p class="lede">Isole dove ogni torre legge due orologi alla volta. Un giorno è una coppia di tacche, e il capitano del porto ti lascia sbarcare solo se sai dire a quale giorno appartiene una coppia, o dimostrare che quella coppia non capita mai.</p>
+<!-- story:recap -->
+<p class="recap">La volta scorsa: Diego ha aperto da solo l'ultimo cancello dell'orologio, e ha aspettato l'equipaggio invece di passare.</p>
+<!-- /story:recap -->
+<div aria-label="Scena d'apertura dell'Episodio 7" class="episode">
+<p class="stage">Alba. La nave scivola in un porto pieno di torri a gradoni. Ogni torre ha due quadranti che scattano in avanti insieme, una tacca ciascuno al giorno.</p>
+<p><span class="who">Kevin</span> <span class="stage">(ancora a contare da ieri sera)</span>: Tredici per venti fa duecentosessanta. Trecentosessantacinque è cinque per settantatré. Hanno in comune un cinque.</p>
+<p><span class="who">Sofía:</span> Quella torre piccola ha un quadrante da 4 e uno da 6. In questo momento segnano 0 e 0.</p>
+<p><span class="who">El Gran Pesado</span> <span class="stage">(sollevando un registro del porto)</span>: Una nave è arrivata in un giorno in cui il quadrante da 4 segnava 3 e quello da 6 segnava 2. Che giorno era? Rispondete, o non sbarcate.</p>
+<p><span class="who">Mateo:</span> Basta contare i giorni finché entrambi i quadranti non corrispondono al registro.</p>
+<p><span class="who">Lucía:</span> Aspetta. 3 sul quadrante da 4 vuol dire che il numero del giorno è dispari. 2 sul quadrante da 6 vuol dire che è pari. Quella nave non è mai arrivata.</p>
+<p><span class="who">El Gran Pesado</span> <span class="stage">(chiudendo il registro di scatto)</span>: Tirato a indovinare. Ora la torre grande: 260 e 365. Il vostro Caveau dice che ogni coppia di quei quadranti prima o poi si presenta. Carta V6. Aspettiamo e vediamo? Portatevi parecchio da mangiare.</p>
+<p><span class="who">Ana:</span> Oppure scopriamo quali coppie possono capitare senza aspettare cinquant'anni.</p>
+</div>
+</div>
+<section aria-labelledby="tw-h" class="forge">
+<h3 id="tw-h" style="margin:0 0 4px">La torre a due quadranti</h3>
+<p class="small" style="margin:0">Il giorno 0 segna (0, 0). Ogni giorno entrambi i quadranti avanzano di una tacca. La griglia ha una riga per ogni tacca del primo quadrante e una colonna per ogni tacca del secondo; ogni giorno scrive il suo numero nella casella della coppia che mostra. Quali caselle ricevono prima o poi un numero?</p>
+<div class="ctrl" style="margin-top:8px">
+<div><label for="tm1">Primo quadrante (m)</label><input id="tm1" max="16" min="2" type="number" value="3"></div>
+<div><label for="tm2">Secondo quadrante (n)</label><input id="tm2" max="16" min="2" type="number" value="5"></div>
+</div>
+<div class="ctrl">
+<button class="primary" id="tday">Giorno dopo</button>
+<button id="tall">Vai avanti fino a (0, 0)</button>
+<button id="treset">Azzera</button>
+</div>
+<div class="scroll"><table class="tower" id="tower"></table></div>
+<div class="legend2"><span><i class="here">7</i>oggi (bordo spesso)</span><span><i class="seen">4</i>un giorno ha mostrato questa coppia (c'è scritto il suo numero)</span><span><i></i>non ancora</span></div>
+<div aria-live="polite" class="status st2" id="tstat" style="margin-top:10px"></div>
+</section>
+</div></header>
+<section class="band"><div class="wrap"><details class="box sched"><summary>Due calendari: trimestre (3 lezioni) o semestre (3 lezioni)</summary>
+<p class="small" style="margin:8px 0 0">Le sezioni segnate <span class="path core">Essenziale</span> si fanno in entrambi i calendari. Le sezioni <span class="path ext">Semestre</span> si fanno in classe nel calendario semestrale e sono letture nel calendario trimestrale. Le missioni codice <span class="path opt">Facoltativo</span> possono sostituire i problemi Navigatore in entrambi i calendari. Nel calendario trimestrale, le note di laboratorio, gli angoli dello Studio, il laboratorio della Foresta delle Cicale, la Mancala della Torre, le domande di strategia e i problemi Navigatore o Cartografo sono approfondimenti che gli studenti scelgono.</p>
+<div class="two"><div><h3 style="margin:0">Trimestre (10 settimane)</h3><ol><li>La torre a due quadranti, Esplora 1–4, profezie, Lemma 7.1 e Teorema 7.2 (TCR) con il risolutore delle tavole delle maree</li><li>Il laboratorio «e se…?» (20 min), il Teorema 7.3, la Ruota calendariale e la carta del Caveau V6</li><li>Arena: il numero nascosto (20 min), cultura (10 min), registro</li></ol></div>
+<div><h3 style="margin:0">Semestre (15–16 settimane)</h3><ol><li>Torre, Esplora e profezie, Lemma 7.1, Teorema 7.2 con entrambe le dimostrazioni, esempi svolti</li><li>Il laboratorio «e se…?» con la modalità inversa, il Teorema 7.3 e il Corollario 7.4, il laboratorio della Foresta delle Cicale (20 min), la Ruota calendariale e la tavola di Venere</li><li>L'Arena e la sua domanda di strategia, spezzare un orologio (7.5, 7.6), discussione di cultura</li></ol></div></div>
+<p class="small" style="margin:10px 0 0">Ogni lezione dura 50 minuti. <a href="index.html#instructors">Entrambi i calendari completi</a></p>
+</details></div></section>
+<section class="band" id="explore"><div class="wrap two">
+<div>
+<h2>Esplora: leggi due orologi alla volta <span class="path core">Essenziale</span></h2>
+<p>Un giorno <i class="v">x</i> mostra la coppia (<i class="v">x</i> mod <i class="v">m</i>, <i class="v">x</i> mod <i class="v">n</i>) su una torre con un quadrante da <i class="v">m</i> e uno da <i class="v">n</i>. Il giorno 0 mostra (0, 0).</p>
+<figure class="spot"><img alt="Acquerello di una torre di pietra a gradoni in riva al mare con due quadranti. Il quadrante da 3 indica 2 e quello da 5 indica 3. Il cartello in cima dice 8." height="600" loading="lazy" src="../art/spots/c7_tower.jpg" width="1200"><figcaption>Il giorno 8 sulla torre: 2 sul quadrante da 3, 3 sul quadrante da 5.</figcaption></figure>
+<ol>
+<li>Fai girare la torre con i quadranti 3 e 5. Tutte le 15 caselle ricevono un numero prima che la torre segni di nuovo (0, 0)? In che giorno ci ritorna?</li>
+<li>Ora prova 4 e 6. Quante delle 24 caselle si riempiono? Quali caselle restano vuote, e che cosa hanno in comune le caselle vuote? (Guarda le due tacche di ogni casella vuota.)</li>
+<li>Prova 2 e 7, 6 e 9, 5 e 10, 8 e 12. Fai una tabella: <i class="v">m</i>, <i class="v">n</i>, caselle riempite, giorno del ritorno a (0, 0). Quale capitolo precedente conosce questi numeri?</li>
+<li>Una torre con quadranti da 3, 5 e 7 (immagina una griglia a 3 dimensioni). Trova un giorno che mostra (2, 3, 2). È un rompicapo di un libro cinese scritto circa 1.600 anni fa (vedi Cultura).</li>
+<li>Il Libro dell'Acqua vive su 1 sull'orologio da 4 e il Libro dell'Ammoniaca su 1 sull'orologio da 6. Su quale singolo orologio vivono i pesi che stanno in entrambi i Libri? (Il Capitolo 2 ha trovato la risposta facendo una lista; trovala qui sulla torre.)</li>
+</ol>
+</div>
+<aside class="box tool">
+<h3>Cassetta degli attrezzi per dimostrare: costruisci una risposta a pezzi</h3>
+<p>Per colpire due bersagli insieme, costruisci un pezzo che fa il primo lavoro ed è invisibile al secondo orologio, e un altro pezzo che fa il contrario. Poi sommali.</p>
+<p style="margin:0"><b>Esempio.</b> Trova un giorno che segna 2 sul quadrante da 5 e 3 sul quadrante da 7. Il pezzo 21 segna 1 sul quadrante da 5 e 0 sul quadrante da 7. Il pezzo 15 segna 0 sul quadrante da 5 e 1 sul quadrante da 7. Quindi 2 · 21 + 3 · 15 = 87 segna (2, 3), e così anche 87 − 70 = 17. Da dove vengono pezzi come 21 e 15? Da Bézout (Teorema 3.2): 3 · 5 − 2 · 7 = 1.</p>
+</aside>
+</div></section>
+<section class="band alt" id="prophecies"><div class="wrap">
+<h2>Profezie da sigillare <span class="path core">Essenziale</span></h2>
+<p>Scegli un livello di fiducia per ogni carta prima di andare avanti. Le tue scelte restano solo in questo browser. Ogni carta indica la sezione che la risolve. In questo capitolo si apre anche la carta del Caveau V6 del Capitolo 1, in «La Ruota calendariale».</p>
+<div class="cards" id="cards"></div>
+</div></section>
+<section class="band" id="theory"><div class="wrap two">
+<div>
+<h2>Due orologi insieme <span class="path core">Essenziale</span></h2>
+<p>Un <b>sistema di congruenze</b> chiede un unico intero <i class="v">x</i> che atterri su una tacca data di ciascun orologio:</p>
+<div class="math">x ≡ a (mod m) e x ≡ b (mod n).</div>
+<p>Cominciamo con orologi senza fattori in comune, come 3 e 5. Il primo fatto dice che due orologi così, insieme, si comportano come un unico grande orologio: se due giorni sembrano uguali su entrambi i quadranti, sembrano uguali sull'orologio da <i class="v">mn</i>.</p>
+<div class="box thm"><h3>Lemma 7.1 (due orologi d'accordo)</h3>
+<p style="margin:0">Se MCD(<i class="v">m</i>, <i class="v">n</i>) = 1, <i class="v">m</i> | <i class="v">d</i> e <i class="v">n</i> | <i class="v">d</i>, allora <i class="v">mn</i> | <i class="v">d</i>.</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> Scriviamo <i class="v">d</i> = <i class="v">mk</i>. Allora <i class="v">n</i> | <i class="v">mk</i> e MCD(<i class="v">n</i>, <i class="v">m</i>) = 1, quindi <i class="v">n</i> | <i class="v">k</i> per il lemma di Euclide (Lemma 4.1). Scriviamo <i class="v">k</i> = <i class="v">nj</i>: allora <i class="v">d</i> = <i class="v">mnj</i>.</p></div>
+<p>Senza MCD 1 il lemma non vale: 4 | 12 e 6 | 12, ma 24 ∤ 12. Ecco perché la torre con 4 e 6 torna a (0, 0) dopo soli 12 giorni.</p>
+<figure class="spot"><img alt="Acquerello di una parete di piastrelle dorate in 3 righe e 5 colonne, righe numerate da 0 a 2 (giorno mod 3) e colonne da 0 a 4 (giorno mod 5). Ogni piastrella contiene un giorno da 0 a 14. Riga in alto: 0, 6, 12, 3, 9. Riga di mezzo: 10, 1, 7, 13, 4. Riga in basso: 5, 11, 2, 8, 14." height="600" loading="lazy" src="../art/spots/c7_grid.jpg" width="1200"><figcaption>Quadranti 3 e 5: ogni coppia di tacche capita esattamente una volta in 15 giorni.</figcaption></figure>
+<div class="box thm"><h3>Teorema 7.2 (Teorema cinese del resto)</h3>
+<p style="margin:0">Se MCD(<i class="v">m</i>, <i class="v">n</i>) = 1, allora per ogni <i class="v">a</i> e <i class="v">b</i> il sistema <i class="v">x</i> ≡ <i class="v">a</i> (mod <i class="v">m</i>), <i class="v">x</i> ≡ <i class="v">b</i> (mod <i class="v">n</i>) ha una soluzione, e due soluzioni qualsiasi sono congrue mod <i class="v">mn</i>. Quindi esattamente una soluzione sta in 0, 1, …, <i class="v">mn</i> − 1.</p></div>
+<div class="pf"><p><b>Dimostrazione 1 (costruiscila).</b> Per Bézout, <i class="v">mu</i> + <i class="v">nv</i> = 1 per certi interi <i class="v">u</i>, <i class="v">v</i>. Il pezzo <i class="v">nv</i> = 1 − <i class="v">mu</i> è ≡ 1 (mod <i class="v">m</i>) e ≡ 0 (mod <i class="v">n</i>); il pezzo <i class="v">mu</i> è ≡ 0 (mod <i class="v">m</i>) e ≡ 1 (mod <i class="v">n</i>). Quindi</p>
+<div class="math">x = a · nv + b · mu</div>
+<p>è ≡ <i class="v">a</i> · 1 + <i class="v">b</i> · 0 = <i class="v">a</i> (mod <i class="v">m</i>) e ≡ <i class="v">b</i> (mod <i class="v">n</i>), per le regole dell'orologio (Teorema 6.2). Se <i class="v">x</i> e <i class="v">x'</i> risolvono entrambi il sistema, allora <i class="v">m</i> e <i class="v">n</i> dividono entrambi <i class="v">x</i> − <i class="v">x'</i>, quindi lo divide anche <i class="v">mn</i> (Lemma 7.1).</p></div>
+<div class="pf"><p><b>Dimostrazione 2 (contala).</b> Manda ogni giorno <i class="v">x</i> = 0, 1, …, <i class="v">mn</i> − 1 nella casella che mostra sulla torre. Due giorni diversi non possono finire nella stessa casella, perché la loro differenza sarebbe divisibile per <i class="v">m</i> e per <i class="v">n</i>, quindi per <i class="v">mn</i> (Lemma 7.1), ed è minore di <i class="v">mn</i> e diversa da 0. Quindi <i class="v">mn</i> giorni riempiono <i class="v">mn</i> caselle diverse: cioè tutte. La Dimostrazione 2 mostra che una soluzione esiste senza dire come trovarla; la Dimostrazione 1 dà una ricetta.</p></div>
+</div>
+<div>
+<div class="box thm" id="book"><h3>I Libri su due orologi</h3>
+<ul class="log2" style="margin:0;padding-left:20px">
+<li><b>Acqua e Ammoniaca</b> (Capitolo 2): pesi ≡ 1 (mod 4) e ≡ 1 (mod 6). Gli orologi da 4 e da 6 hanno in comune un 2, quindi il Teorema 7.2 non si applica direttamente, ma 1 stesso risolve entrambe, e il Teorema 7.3 qui sotto dice che tutte le soluzioni sono ≡ 1 (mod 12): 13, 25, 37, …</li>
+<li><b>L'Acqua e il suo Libro rivale</b> 4<i class="v">n</i> + 3 (carta del Caveau V2): un solo orologio, due tacche diverse, nessuna soluzione. Il Teorema 7.3 spiega ogni «mai» in questo modo.</li>
+<li><b>Il 13 × 20 di Kevin.</b> Lo Tzolk'in dà nome a un giorno con un numero da 1 a 13 e uno di 20 nomi di giorni. Poiché MCD(13, 20) = 1, il Teorema 7.2 dice che tutte le 260 coppie capitano, ciascuna una volta ogni 260 giorni.</li>
+</ul>
+</div>
+<h3>Provalo: il risolutore delle tavole delle maree</h3>
+<p class="small" style="margin-top:0">Fino a tre congruenze. Il risolutore le combina due alla volta con Bézout, e dice «mai» quando una coppia non va d'accordo. Lascia vuota la terza riga per usarne due.</p>
+<div class="crow"><span>x ≡</span><div><label for="sa1">a</label><input id="sa1" type="number" value="2"></div><span>(mod</span><div><label for="sm1">m</label><input id="sm1" min="1" type="number" value="3"></div><span>)</span></div>
+<div class="crow"><span>x ≡</span><div><label for="sa2">b</label><input id="sa2" type="number" value="3"></div><span>(mod</span><div><label for="sm2">n</label><input id="sm2" min="1" type="number" value="5"></div><span>)</span></div>
+<div class="crow"><span>x ≡</span><div><label for="sa3">c</label><input id="sa3" type="number" value="2"></div><span>(mod</span><div><label for="sm3">k</label><input id="sm3" min="1" type="number" value="7"></div><span>)</span></div>
+<div class="ctrl"><button class="primary" id="srun">Risolvi</button></div>
+<div aria-live="polite" class="status st2" id="sres"></div>
+</div>
+</div></section>
+<section class="band alt"><div class="wrap"><h2>Esempi svolti e mettiti alla prova</h2><div class="exgrid">
+<div class="ex"><h3>Esempio 7.1: costruisci un giorno</h3><p><b>Domanda.</b> Risolvi <i class="v">x</i> ≡ 2 (mod 5), <i class="v">x</i> ≡ 3 (mod 7).</p><p><b>Soluzione.</b> Bézout: 3 · 5 − 2 · 7 = 1, quindi <i class="v">u</i> = 3, <i class="v">v</i> = −2. Allora <i class="v">x</i> = 2 · 7 · (−2) + 3 · 5 · 3 = −28 + 45 = 17. Verifica: 17 = 3 · 5 + 2 = 2 · 7 + 3. Tutte le soluzioni: <b><i class="v">x</i> ≡ 17 (mod 35)</b>.</p></div>
+<div class="ex"><h3>Esempio 7.2: sali un orologio alla volta</h3><p><b>Domanda.</b> Risolvi <i class="v">x</i> ≡ 1 (mod 4), <i class="v">x</i> ≡ 2 (mod 9).</p><p><b>Soluzione.</b> La prima dice <i class="v">x</i> = 1 + 4<i class="v">t</i>. Sostituiscila nella seconda: 4<i class="v">t</i> ≡ 1 (mod 9). L'inverso di 4 mod 9 è 7 (28 ≡ 1), quindi <i class="v">t</i> ≡ 7 e <i class="v">x</i> = 1 + 28 = 29. Tutte le soluzioni: <b><i class="v">x</i> ≡ 29 (mod 36)</b>. Questa strada usa il teorema del cancello del Capitolo 6 invece dei pezzi.</p></div>
+<div class="ex"><h3>Esempio 7.3: una nave che non è mai arrivata</h3><p><b>Domanda.</b> Risolvi <i class="v">x</i> ≡ 3 (mod 4), <i class="v">x</i> ≡ 2 (mod 6).</p><p><b>Soluzione.</b> Una soluzione sarebbe ≡ 3 (mod 2) e ≡ 2 (mod 2), perché 2 divide entrambi i moduli: dispari e pari allo stesso tempo. <b>Nessuna soluzione.</b> In generale il test è se MCD(4, 6) = 2 divide 3 − 2 (Teorema 7.3).</p></div>
+</div>
+<div class="box cy"><h3>Mettiti alla prova</h3><p class="small" style="margin:0 0 4px">Scrivi una risposta e premi Controlla. Se non è ancora giusta, compare un suggerimento.</p>
+<div class="cyq" data-a="4" data-hint="Elenca i numeri ≡ 4 (mod 5): 4, 9, 14. Quale è ≡ 1 (mod 3)?" data-kind="num" data-show="4 (4 = 3 + 1 e 4 = 0 · 5 + 4)"><label for="cy71">Il più piccolo <i class="v">x</i> ≥ 0 con <i class="v">x</i> ≡ 1 (mod 3) e <i class="v">x</i> ≡ 4 (mod 5)?</label><div class="row2"><input autocomplete="off" id="cy71"><button class="ck">Controlla</button></div><div aria-live="polite" class="fb"></div></div>
+<div class="cyq" data-a="21" data-hint="MCD(8, 6) = 2 divide 5 − 3, quindi c'è una risposta sotto mcm = 24. Prova 5, 13, 21." data-kind="num" data-show="21 (21 = 2 · 8 + 5 = 3 · 6 + 3)"><label for="cy72">Il più piccolo <i class="v">x</i> ≥ 0 con <i class="v">x</i> ≡ 5 (mod 8) e <i class="v">x</i> ≡ 3 (mod 6)?</label><div class="row2"><input autocomplete="off" id="cy72"><button class="ck">Controlla</button></div><div aria-live="polite" class="fb"></div></div>
+<div class="cyq" data-a="mai|no|nessuna|nessuno" data-hint="Guarda entrambe le congruenze sull'orologio da 2." data-kind="word" data-show="mai: x ≡ 2 (mod 4) rende x pari, x ≡ 5 (mod 6) rende x dispari"><label for="cy73">Il più piccolo <i class="v">x</i> con <i class="v">x</i> ≡ 2 (mod 4) e <i class="v">x</i> ≡ 5 (mod 6)? (un numero, oppure mai)</label><div class="row2"><input autocomplete="off" id="cy73"><button class="ck">Controlla</button></div><div aria-live="polite" class="fb"></div></div>
+<div class="cyq" data-a="4" data-hint="Conta le soluzioni mod 5 e mod 7 separatamente, poi usa la Proposizione 7.5." data-kind="num" data-show="4: 1, 6, 29 e 34"><label for="cy74">Quanti <i class="v">x</i> da 0 a 34 hanno <i class="v">x</i>² ≡ 1 (mod 35)?</label><div class="row2"><input autocomplete="off" id="cy74"><button class="ck">Controlla</button></div><div aria-live="polite" class="fb"></div></div>
+</div></div></section>
+<section class="band" id="whatif"><div class="wrap two">
+<div aria-labelledby="wi-h" class="whatif">
+<span class="wk">E se…? · cambia una condizione</span>
+<h2 id="wi-h" style="margin-top:0">E se i due quadranti hanno un fattore in comune? <span class="path core">Essenziale</span></h2>
+<p class="small" style="margin:0">Il Teorema 7.2 richiede MCD(<i class="v">m</i>, <i class="v">n</i>) = 1. Togli quell'unica condizione e guarda cosa sopravvive. Le tue risposte restano solo in questo browser.</p>
+<figure class="spot"><img alt="Acquerello di una parete di 4 righe e 6 colonne, righe numerate giorno mod 4 e colonne giorno mod 6. Solo 12 delle 24 piastrelle sono dorate, con i giorni da 0 a 11 a scacchiera; le altre 12 restano grigie." height="600" loading="lazy" src="../art/spots/c7_half.jpg" width="1200"><figcaption>I quadranti 4 e 6 hanno in comune un 2: metà delle caselle non si riempie mai.</figcaption></figure>
+<ol class="wsteps">
+<li><h4>Prima del cambiamento</h4><p style="margin:0">I quadranti 3 e 5 non hanno fattori in comune. Tutte le 3 · 5 = 15 coppie capitano, e la torre torna a (0, 0) dopo 15 giorni.</p></li>
+<li><h4>Cambia una condizione: quadranti 4 e 6</h4>
+<p style="margin:0 0 6px">Hanno in comune il fattore 2. Delle 4 · 6 = 24 coppie, quante capiteranno prima o poi? Scrivi una congettura prima di guardare.</p>
+<div class="ctrl" style="margin:0"><div><label for="wq1">La mia congettura: coppie che capitano</label><input id="wq1" max="24" min="0" type="number"></div><button class="primary" id="wlock">Blocca la risposta</button></div>
+<div aria-live="polite" class="nout" hidden id="wout1"></div></li>
+<li hidden id="ws3"><h4>Una valanga di esempi</h4>
+<p style="margin:0 0 6px">Ogni riga è una torre diversa. Il computer fa scorrere i giorni finché la torre non segna di nuovo (0, 0) e conta le caselle riempite.</p>
+<div class="ctrl" style="margin:0"><button id="wmore">Mostra altre 8 torri</button><label style="display:flex;gap:6px;align-items:center;font-weight:400"><input id="wgcd" type="checkbox"> mostra MCD(<i class="v">m</i>, <i class="v">n</i>)</label></div>
+<div class="scroll"><table class="tbl" id="wtab"></table></div></li>
+<li hidden id="ws4"><h4>Rivedi la tua congettura</h4>
+<p style="margin:0">Quale regola va bene per tutte le righe? (Una regola deve funzionare per tutte.)</p>
+<div aria-label="Regola per il numero di coppie" class="wchoice" role="radiogroup">
+<label><input name="wrule" type="radio" value="a"> <span><i class="v">m</i> · <i class="v">n</i></span></label>
+<label><input name="wrule" type="radio" value="b"> <span><i class="v">m</i> · <i class="v">n</i> / MCD(<i class="v">m</i>, <i class="v">n</i>), cioè mcm(<i class="v">m</i>, <i class="v">n</i>)</span></label>
+<label><input name="wrule" type="radio" value="c"> <span><i class="v">m</i> · <i class="v">n</i> / 2 ogni volta che i quadranti hanno un fattore in comune</span></label>
+<label><input name="wrule" type="radio" value="d"> <span><i class="v">m</i> + <i class="v">n</i></span></label>
+</div>
+<button class="primary" id="wcheck">Prova la mia regola sulla tabella</button>
+<div aria-live="polite" class="nout" hidden id="wout4"></div></li>
+<li hidden id="ws5"><h4>Perché</h4>
+<p style="margin:0">Ogni giorno sposta entrambi i quadranti di 1, quindi le due tacche di un giorno, lette sull'orologio del MCD, vanno sempre d'accordo: <i class="v">x</i> mod <i class="v">m</i> e <i class="v">x</i> mod <i class="v">n</i> atterrano entrambi dove atterra <i class="v">x</i> mod <i class="v">g</i> = MCD(<i class="v">m</i>, <i class="v">n</i>). Possono capitare solo le coppie le cui tacche vanno d'accordo mod <i class="v">g</i>: una coppia su <i class="v">g</i>. E ognuna di queste coppie capita davvero (Teorema 7.3). Quindi il conteggio è <i class="v">mn</i>/<i class="v">g</i> = mcm(<i class="v">m</i>, <i class="v">n</i>), e la torre torna a (0, 0) il giorno mcm(<i class="v">m</i>, <i class="v">n</i>), come nel Capitolo 2.</p></li>
+</ol>
+</div>
+<div>
+<div class="box tool"><h3>Per i docenti</h3><p style="margin:0">Questo laboratorio segue lo schema «e se…?» del libro: cambia una condizione di un teorema, fai una congettura, inonda la tabella di esempi, rivedi, poi spiega. Lascia che gli equipaggi difendano la loro prima congettura prima che appaia la tabella; una prima ipotesi sbagliata (24, o 12 «perché è la metà») è proprio il punto. Il laboratorio del registro qui sotto ha una modalità inversa («Quale regola ha scritto questa pagina?») che funziona bene come riscaldamento all'inizio della lezione 2.</p></div>
+</div>
+</div></section>
+<section class="band alt" id="ledger"><div class="wrap">
+<h2>E se…? Riscrivi il registro del porto <span class="path core">Essenziale</span></h2>
+<p>Cambia una voce del registro (una tacca o un quadrante), prevedi quali giorni elencherà la nuova pagina, poi guardala riempirsi. Disponi la griglia in 12 colonne e ogni pagina si mette in colonna. Rivedi la tua congettura, poi scopri il perché. Nella seconda modalità, leggi una pagina e trova la regola che l'ha scritta; alcune pagine hanno più di una risposta, e una pagina è vuota.</p>
+<div class="wi" id="whatif-ledger"><p class="small">Questo laboratorio ha bisogno di JavaScript.</p></div>
+</div></section>
+<section class="band" id="general"><div class="wrap two">
+<div>
+<h2>Quando gli orologi non vanno d'accordo <span class="path core">Essenziale</span></h2>
+<div class="box thm"><h3>Teorema 7.3 (leggere due orologi)</h3>
+<p style="margin:0">Siano <i class="v">g</i> = MCD(<i class="v">m</i>, <i class="v">n</i>) e <i class="v">L</i> = mcm(<i class="v">m</i>, <i class="v">n</i>). Il sistema <i class="v">x</i> ≡ <i class="v">a</i> (mod <i class="v">m</i>), <i class="v">x</i> ≡ <i class="v">b</i> (mod <i class="v">n</i>) ha una soluzione se e solo se <i class="v">g</i> | <i class="v">a</i> − <i class="v">b</i>. In tal caso le sue soluzioni formano esattamente una classe mod <i class="v">L</i>.</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> Se <i class="v">x</i> è una soluzione, <i class="v">g</i> divide sia <i class="v">x</i> − <i class="v">a</i> sia <i class="v">x</i> − <i class="v">b</i>, quindi divide la loro differenza <i class="v">a</i> − <i class="v">b</i>. Viceversa, supponiamo <i class="v">a</i> − <i class="v">b</i> = <i class="v">gk</i>. Bézout dà <i class="v">mu</i> + <i class="v">nv</i> = <i class="v">g</i>. Poniamo <i class="v">x</i> = <i class="v">a</i> − <i class="v">muk</i>. Allora <i class="v">x</i> ≡ <i class="v">a</i> (mod <i class="v">m</i>), e <i class="v">x</i> − <i class="v">b</i> = <i class="v">gk</i> − <i class="v">muk</i> = <i class="v">nvk</i>, quindi <i class="v">x</i> ≡ <i class="v">b</i> (mod <i class="v">n</i>).</p>
+<p>Due soluzioni differiscono per un multiplo comune di <i class="v">m</i> e <i class="v">n</i>, che è un multiplo di <i class="v">L</i> (Teorema 2.1); e aggiungere un multiplo di <i class="v">L</i> a una soluzione dà ancora una soluzione.</p></div>
+<p>È il test del «mai» del Capitolo 2 (Teorema 2.3), ora con una garanzia nell'altra direzione e una formula. Quando <i class="v">g</i> = 1 è il Teorema 7.2.</p>
+<div class="box thm"><h3>Corollario 7.4 (tanti orologi)</h3>
+<p style="margin:0">Se i moduli <i class="v">m</i><sub>1</sub>, …, <i class="v">m</i><sub>r</sub> sono <b>coprimi a due a due</b> (due qualsiasi di essi hanno MCD 1), il sistema <i class="v">x</i> ≡ <i class="v">a</i><sub>i</sub> (mod <i class="v">m</i><sub>i</sub>), <i class="v">i</i> = 1, …, <i class="v">r</i>, ha esattamente una soluzione mod <i class="v">m</i><sub>1</sub><i class="v">m</i><sub>2</sub>⋯<i class="v">m</i><sub>r</sub>.</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> Induzione su <i class="v">r</i>. Risolvi le prime <i class="v">r</i> − 1 congruenze: per induzione sono equivalenti a una sola congruenza <i class="v">x</i> ≡ <i class="v">c</i> (mod <i class="v">M</i>) con <i class="v">M</i> = <i class="v">m</i><sub>1</sub>⋯<i class="v">m</i><sub>r−1</sub>. Un primo che divide sia <i class="v">M</i> sia <i class="v">m</i><sub>r</sub> dividerebbe qualche <i class="v">m</i><sub>i</sub> (Lemma 5.4) e <i class="v">m</i><sub>r</sub>, il che è impossibile; quindi MCD(<i class="v">M</i>, <i class="v">m</i><sub>r</sub>) = 1. Ora applica il Teorema 7.2 a <i class="v">x</i> ≡ <i class="v">c</i> (mod <i class="v">M</i>) e <i class="v">x</i> ≡ <i class="v">a</i><sub>r</sub> (mod <i class="v">m</i><sub>r</sub>).</p></div>
+<p><b>«A due a due» conta.</b> I moduli 4, 6 e 9 non hanno un fattore comune a tutti e tre, eppure <i class="v">x</i> ≡ 1 (mod 4), <i class="v">x</i> ≡ 0 (mod 6) non ha nessuna soluzione: la Profezia 7.3 è <b>infranta</b>.</p>
+</div>
+<div>
+<div class="box lab"><h3>Nota di laboratorio: due Libri, un'ampolla</h3>
+<p style="margin:0">A Mojadito, un'ampolla d'acqua pesa 2★ + 5 con ★ pari, quindi il suo peso è ≡ 1 (mod 4); un'ampolla d'ammoniaca pesa 3★ + 7, quindi ≡ 1 (mod 6). Il perossido di idrogeno, H<sub>2</sub>O<sub>2</sub>, pesa 2★ + 10, quindi ≡ 2 (mod 4). Un peso può leggersi sia come acqua sia come perossido? Entrambe le affermazioni vivono sull'orologio da 4, su tacche diverse: mai. Può leggersi come ammoniaca e come perossido? MCD(6, 4) = 2 e 1 − 2 è dispari: di nuovo mai. Ogni «mai» del laboratorio è un MCD che non divide una differenza.</p></div>
+<div class="box tool"><h3>Angolo dello Studio</h3><p style="margin:0">Ascolta due orologi alla volta: tracce di batteria da 3 e da 4 battiti si allineano ogni 12 negli <a href="sound.html#drums">anelli del ritmo</a>. Fai rotolare una ruota da 30 denti dentro un anello da 105 nel <a href="workshop.html#bench">banco dello spirografo</a> e conta le punte della stella: 105/MCD(105, 30) = 7. L'<a href="observatory.html">Osservatorio</a> fa girare le ruote del calendario maya giorno per giorno.</p></div>
+<div class="box tool"><h3>Stazione sul Campo</h3><p style="margin:0">Spezzare un calcolo enorme in piccoli orologi, condividere un segreto in modo che due qualsiasi di tre custodi possano aprirlo, e il ciclo di 60 anni del calendario cinese. <a class="btn" href="field.html#ch7">Apri la Stazione sul Campo</a></p></div>
+</div>
+</div></section>
+<section class="band alt" id="cicadas"><div class="wrap">
+<div>
+<h2>E se…? La Foresta delle Cicale <span class="path ext">Semestre</span></h2>
+<p>I multipli comuni decidono chi incontra chi. Qui gli orologi sono vivi: una covata di cicale che dorme <i class="v">c</i> anni, e predatori che esplodono ogni 2–9 anni. Cambia la durata del sonno, fai una congettura su quale sia la più sicura, guarda tutte le durate in una tabella, poi spiega chi vince. Nella seconda modalità, leggi il diario di un guardaparco e trova la covata che l'ha scritto; quattro durate diverse scrivono lo stesso diario.</p>
+<div class="wi" id="cicada-lab"><p class="small">Questo laboratorio ha bisogno di JavaScript.</p></div>
+</div>
+<div class="two" style="margin-top:18px">
+<div class="box tool"><h3>Per i docenti</h3><p style="margin:0">Circa 20 minuti. Di solito gli equipaggi pensano che «più lunga è più sicura» (20) o scelgono un numero tondo; la sorpresa è che 18 va quasi male quanto 12. Il passo 6 è per i Navigatori: se i predatori possono cominciare in un anno qualsiasi, tutte le durate si equivalgono, quindi il vantaggio dei primi richiede predatori che si allineano con la covata. Dite chiaramente che il motivo per cui le cicale vere hanno cicli di 13 e 17 anni è ancora discusso. La guida sul campo alla fine del capitolo racconta la vera doppia emersione del 2024.</p></div>
+<div class="box tool"><h3>Sala Giochi: la Mancala della Torre</h3><p>Semina i gettoni in diagonale su una teglia per muffin 3 × 4 e scopri che le 12 formine sono un unico anello di mancala: il Teorema 7.2 nelle tue mani. Su una teglia 4 × 6 il tabellone si spezza in due anelli che non si toccano mai (Teorema 7.3). Gioca contro il computer o con un'amica o un amico, oppure stampa le regole e gioca con i gettoni.</p><p style="margin:0"><a class="btn" href="games.html#tower">Gioca alla Mancala della Torre</a> <a class="btn" href="tower-mancala-print.html">Regole da stampare</a></p></div>
+</div>
+</div></section>
+<section class="band alt" id="round"><div class="wrap two">
+<div>
+<h2>La Ruota calendariale e la carta del Caveau V6 <span class="path core">Essenziale</span></h2>
+<p>I calendari maya facevano girare diversi cicli insieme, e sono custoditi ancora oggi: i custodi dei giorni k'iche' degli altopiani del Guatemala contano il ciclo di 260 giorni senza interruzioni.</p>
+<figure class="spot"><img alt="Acquerello di due ruote dentate che ingranano, una con scritto 260 e 52 denti e una più grande con scritto 365 e 73 denti. Una lavagnetta dice 18980 = 73 · 260 = 52 · 365." height="600" loading="lazy" src="../art/spots/c7_round.jpg" width="1200"><figcaption>La Ruota calendariale: 18980 giorni prima che le due ruote si riallineino.</figcaption></figure>
+<ul class="log2">
+<li>Lo <b>Tzolk'in</b> (260 giorni) accoppia un numero da 1 a 13 con uno di 20 nomi di giorni, e avanzano entrambi ogni giorno: 1 Imix, 2 Ik', 3 Ak'bal, … Poiché MCD(13, 20) = 1, ogni coppia capita una volta ogni 13 · 20 = 260 giorni (Teorema 7.2).</li>
+<li>L'<b>Haab'</b> (365 giorni) ha 18 mesi di 20 giorni e un breve periodo di 5 giorni, il Wayeb'.</li>
+<li>Una data della <b>Ruota calendariale</b> le dà entrambe: per esempio 4 Ajaw 8 Kumk'u.</li>
+</ul>
+<p><b>La carta del Caveau V6</b> affermava: «Ogni data dello Tzolk'in prima o poi incontra ogni data dell'Haab'.» Le coppie sono 260 · 365 = 94.900. Ma MCD(260, 365) = 5, quindi per il Teorema 7.3 capitano solo le coppie le cui posizioni vanno d'accordo mod 5: una coppia su cinque. La carta del Caveau V6 è <b>infranta</b>. Le coppie che capitano si ripetono ogni</p>
+<div class="math">mcm(260, 365) = 260 · 365 / 5 = 18.980 giorni = 52 anni Haab' = 73 cicli Tzolk'in.</div>
+<p>Cinquantadue anni erano la Ruota calendariale: una lunga vita umana, e un ciclo che molti popoli mesoamericani celebravano con cerimonie di rinnovamento.</p>
+<div class="box thm"><h3>Proposizione 7.5 (coppie di posizioni)</h3>
+<p style="margin:0">Numera i giorni dello Tzolk'in da 0 a 259 e quelli dell'Haab' da 0 a 364, partendo entrambi lo stesso giorno. Una posizione <i class="v">t</i> dello Tzolk'in e una posizione <i class="v">h</i> dell'Haab' cadono prima o poi nello stesso giorno se e solo se <i class="v">t</i> ≡ <i class="v">h</i> (mod 5).</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> Un giorno <i class="v">x</i> mostra la coppia (<i class="v">x</i> mod 260, <i class="v">x</i> mod 365), quindi la domanda è il sistema <i class="v">x</i> ≡ <i class="v">t</i> (mod 260), <i class="v">x</i> ≡ <i class="v">h</i> (mod 365). Applica il Teorema 7.3 con <i class="v">g</i> = 5.</p></div>
+</div>
+<div>
+<div class="box thm"><h3>Una terza ruota: Venere</h3>
+<p>Il Codice di Dresda, uno dei soli quattro libri maya sopravvissuti alla conquista spagnola, contiene una tavola che segue il pianeta Venere, che torna nella stessa posizione rispetto al Sole circa ogni 584 giorni. Cinque cicli di Venere sono 2.920 giorni, esattamente 8 anni Haab'. La tavola completa copre</p>
+<div class="math">37.960 = 65 · 584 = 104 · 365 = 146 · 260 giorni,</div>
+<p style="margin:0">cioè mcm(260, 365, 584): il primo giorno in cui tutte e tre le ruote sono di nuovo al punto di partenza (problema Navigatore 4). Fai girare le ruote tu stesso nell'<a href="observatory.html#wheels">Osservatorio</a>, e cerca lì il tuo compleanno.</p></div>
+<aside aria-labelledby="n-yb" class="box note"><span class="nk">Nota paradosso</span><h3 id="n-yb">Venti nomi di giorni, ma solo quattro possono aprire un anno</h3><p>L'anno Haab' comincia il giorno 0 del mese Pop. Con 20 nomi di giorni che girano, ti aspetteresti che prima o poi ogni nome apra un anno.</p>
+<div class="guess" data-for="rv-yb" data-right="b"><span class="q">Ognuno dei 20 nomi di giorni apre qualche anno Haab'?</span><button aria-pressed="false" data-g="a">Sì, prima o poi</button><button aria-pressed="false" data-g="b">No</button></div>
+<div class="reveal" hidden id="rv-yb"><p class="verdict" data-msg="Ogni nuovo anno comincia 365 giorni dopo il precedente, e 365 ≡ 5 (mod 20). Quindi il nome del giorno d'inizio avanza di 5 nomi ogni anno, e un passo di 5 sull'orologio da 20 visita solo 20/MCD(5, 20) = 4 tacche."></p>
+<p style="margin-top:10px"><b>Perché.</b> È di nuovo la ruota dell'orologio del Capitolo 6: salti di 5 su un orologio da 20 tacche. Questi quattro nomi erano chiamati i <b>portatori dell'anno</b>. Quale altro calendario di questa pagina ha uno schema simile? (Prova con il giorno della settimana del tuo compleanno: 365 ≡ 1 mod 7.)</p></div></aside>
+</div>
+</div></section>
+<section class="band" id="arena"><div class="wrap game">
+<div>
+<h2>Arena: il numero nascosto di El Gran Pesado <span class="path core">Essenziale</span></h2>
+<p>El Gran Pesado scrive nel suo registro un numero segreto <i class="v">x</i> da 0 a <i class="v">N</i> − 1. La classe può chiedere «quanto fa <i class="v">x</i> mod <i class="v">k</i>?» per qualsiasi orologio <i class="v">k</i> ammesso a questo cancello. Tutta la classe gioca insieme, contro di lui:</p>
+<ul class="log2">
+<li>Ogni domanda dà 1 punto a El Gran Pesado. Lui risponde sempre la verità.</li>
+<li>Quando sei sicuro, dì <i class="v">x</i>. Giusto: la classe fa 5 punti. Sbagliato: El Gran Pesado fa 3 punti, e potete continuare.</li>
+</ul>
+<p>Chiedere dell'orologio da 4 e poi di quello da 8 spreca una domanda. Il Teorema 7.3 ti dice quanto può insegnarti ogni nuova domanda.</p>
+<div class="ctrl" style="margin-top:6px">
+<div><label for="hround">Cancello</label><select id="hround"></select></div>
+<button id="hnew">Nuovo segreto a questo cancello</button>
+<button id="hhint">Chiedi a Diego</button>
+</div>
+<div class="box tool" style="margin-top:18px">
+<h3>Domande di strategia (Cartografo)</h3>
+<p style="margin:0">Per ogni cancello, qual è il numero minimo di domande che basta sempre a individuare <i class="v">x</i>? Dimostra che al cancello «sotto 1000, orologi fino a 12» tre domande non possono mai bastare, anche se scegli ogni domanda dopo aver sentito l'ultima risposta. (Che cosa ti dicono tre risposte, e su quale singolo orologio? Quali tre numeri fino a 12 hanno il mcm più grande?)</p>
+</div>
+</div>
+<div>
+<div aria-live="polite" class="score"><span>Classe <b id="hroom">0</b></span><span>El Gran Pesado <b id="hegp">0</b></span></div>
+<div aria-live="polite" class="lock" id="hgate"></div>
+<div class="ctrl" style="margin-top:0">
+<div><label for="hk">Orologio k</label><input id="hk" max="30" min="2" type="number" value></div>
+<button class="primary" id="hask">Chiedi: x mod k?</button>
+</div>
+<div class="ctrl" style="margin-top:0">
+<div><label for="hg">La mia risposta x</label><input id="hg" max="9999" min="0" type="number" value></div>
+<button class="n" id="hname">Di' il numero</button>
+</div>
+<div aria-live="polite" class="status" id="hstat"></div>
+<ol aria-label="Domande e risposte a questo cancello" class="log" id="hlog"></ol>
+</div>
+</div></section>
+<section class="band alt" id="roots"><div class="wrap two">
+<div>
+<h2>Missione secondaria: spezzare un orologio <span class="path ext">Semestre</span></h2>
+<p>Il Teorema cinese del resto dice più di «c'è una soluzione». Quando MCD(<i class="v">m</i>, <i class="v">n</i>) = 1, l'orologio da <i class="v">mn</i> <i>è</i> la coppia di orologi: ogni tacca <i class="v">x</i> corrisponde esattamente a una coppia (<i class="v">x</i> mod <i class="v">m</i>, <i class="v">x</i> mod <i class="v">n</i>), e sommare o moltiplicare tacche è lo stesso che sommare o moltiplicare le coppie un quadrante alla volta (Teorema 6.2 su ciascun quadrante). Quindi una domanda sull'orologio grande si spezza in due domande su orologi piccoli.</p>
+<div class="box thm"><h3>Proposizione 7.6 (le soluzioni si moltiplicano)</h3>
+<p style="margin:0">Siano MCD(<i class="v">m</i>, <i class="v">n</i>) = 1 e <i class="v">f</i>(<i class="v">x</i>) un polinomio a coefficienti interi. Se <i class="v">f</i>(<i class="v">x</i>) ≡ 0 ha <i class="v">s</i> soluzioni sull'orologio da <i class="v">m</i> e <i class="v">t</i> soluzioni sull'orologio da <i class="v">n</i>, allora ha esattamente <i class="v">st</i> soluzioni sull'orologio da <i class="v">mn</i>.</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> <i class="v">mn</i> | <i class="v">f</i>(<i class="v">x</i>) esattamente quando <i class="v">m</i> | <i class="v">f</i>(<i class="v">x</i>) e <i class="v">n</i> | <i class="v">f</i>(<i class="v">x</i>) (Lemma 7.1). Se <i class="v">m</i> | <i class="v">f</i>(<i class="v">x</i>) dipende solo da <i class="v">x</i> mod <i class="v">m</i> (Teorema 6.2), e lo stesso vale per <i class="v">n</i>. Quindi <i class="v">x</i> è una soluzione sull'orologio da <i class="v">mn</i> esattamente quando la sua coppia di tacche è (una soluzione mod <i class="v">m</i>, una soluzione mod <i class="v">n</i>). Ci sono <i class="v">st</i> coppie così, e ogni coppia è esattamente una tacca dell'orologio da <i class="v">mn</i> (Teorema 7.2).</p></div>
+<div class="box thm"><h3>Corollario 7.7 (quattro radici quadrate di 1)</h3>
+<p style="margin:0">Se <i class="v">p</i> e <i class="v">q</i> sono primi dispari diversi, allora <i class="v">x</i>² ≡ 1 ha esattamente quattro soluzioni mod <i class="v">pq</i>: le coppie (±1, ±1).</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> Su un orologio primo, <i class="v">x</i>² ≡ 1 ha esattamente le due soluzioni 1 e −1 (Capitolo 6, problema Navigatore 3), e sono tacche diverse perché <i class="v">p</i> è dispari. La Proposizione 7.6 dà 2 · 2.</p></div>
+<p>Quindi la Profezia 7.4 è <b>infranta</b>: mod 12 = 4 · 3 ci sono quattro radici di 1 (1, 5, 7, 11), e mod 15 sono 1, 4, 11, 14. Le due radici «in più» non sono solo curiosità. Se sai che 4² ≡ 1 (mod 15) con 4 ≢ ±1, allora 15 divide (4 − 1)(4 + 1) ma nessuno dei due fattori, e MCD(4 − 1, 15) = 3 è un fattore di 15. Una strana radice quadrata di 1 spacca un numero in due. Il Capitolo 8 la usa per smascherare i bugiardi, e il Capitolo 9 spiega perché è importante per i segreti.</p>
+</div>
+<div>
+<h3>Provalo: le radici di 1 su un orologio spezzato</h3>
+<div class="ctrl" style="margin-top:0"><div><label for="rm">Orologio</label><input id="rm" max="5000" min="2" type="number" value="105"></div><button class="primary" id="rrun">Trova le radici di 1</button></div>
+<div aria-live="polite" class="status st2" id="rres"></div>
+<div class="box tool"><h3>Cassetta degli attrezzi per dimostrare: spezza, risolvi, incolla</h3><p style="margin:0">Scomponi il modulo in pezzi coprimi a due a due, rispondi alla domanda su ogni orologio piccolo, poi incolla le risposte con il Teorema cinese del resto. Lo userai nel Capitolo 8 (contare le unità), nel Capitolo 9 (decifrare in fretta) e nel Capitolo 10 (somme di due quadrati).</p></div>
+</div>
+</div></section>
+<section class="band" id="culture"><div class="wrap two">
+<div>
+<h2>Cultura: i custodi di tanti cicli <span class="path core">Essenziale</span></h2>
+<figure class="spot"><img alt="Acquerello di tre vassoi per contare con 23 gettoni blu ciascuno. Contati a 3 a 3: sette gruppi e 2 avanzati, in corallo. A 5 a 5: quattro gruppi e 3 avanzati. A 7 a 7: tre gruppi e 2 avanzati." height="600" loading="lazy" src="../art/spots/c7_sunzi.jpg" width="1200"><figcaption>L'indovinello di Maestro Sun: 23 dà resto 2, 3 e 2.</figcaption></figure>
+<p><b>Cina, dal III al V secolo.</b> Il <i>Sunzi Suanjing</i> (Manuale matematico di Maestro Sun) chiede: «Ci sono delle cose di cui non si conosce il numero. Contate a tre a tre, ne avanzano due; a cinque a cinque, ne avanzano tre; a sette a sette, ne avanzano due. Quante sono le cose?» La sua risposta è 23, con un metodo che funziona per questi tre orologi.</p>
+<p><b>India, dal V al VII secolo.</b> L'<i>Āryabhaṭīya</i> di Āryabhaṭa (499) presenta il <i>kuṭṭaka</i>, «il polverizzatore», un metodo basato sull'algoritmo di Euclide per risolvere <i class="v">ax</i> + <i class="v">by</i> = <i class="v">c</i>; Brahmagupta (628) lo usò per risolvere problemi di resti dell'astronomia, dove i cicli dei pianeti andavano messi al passo.</p>
+<p><b>Cina, 1247.</b> Il <i>Trattato matematico in nove sezioni</i> di Qin Jiushao diede un metodo generale, la regola <i>dayan</i>, compreso il passo per trovare un inverso (lui lo chiamava «trovare l'uno»), e lo applicò a calendari, costruzioni e grano.</p>
+<p><b>Mesoamerica, da prima del 1000 a oggi.</b> Gli astronomi maya tenevano insieme lo Tzolk'in, l'Haab', il Lungo Computo e il ciclo di Venere, e scrivevano i numeri in base 20 con un simbolo per lo zero. Nel 1562 il frate spagnolo Diego de Landa bruciò libri maya a Maní; sopravvivono solo quattro codici maya. Il conteggio di 260 giorni non è scomparso: i custodi dei giorni degli altopiani del Guatemala lo tengono ancora.</p>
+<p><b>Europa, 1801 e 1852.</b> Gauss enunciò il teorema in forma moderna nelle <i>Disquisitiones</i>. Il problema di Sunzi divenne noto in Europa dopo l'articolo di Alexander Wylie del 1852 sull'aritmetica cinese, e il risultato finì per chiamarsi «Teorema cinese del resto».</p>
+</div>
+<aside class="box thm">
+<h3>Discutine con il tuo equipaggio</h3>
+<p>Il teorema porta il nome di un intero paese invece che di una persona, dato da persone di fuori, secoli dopo, mentre anche astronomi indiani e maya risolvevano lo stesso tipo di problemi. La maggior parte di ciò che i Maya scrissero è stata distrutta, quindi conosciamo solo una parte di ciò che sapevano.</p>
+<p style="margin:0">Chi ha il diritto di dare un nome a un risultato? Un nome come «Teorema cinese del resto» rende onore a una tradizione, o nasconde le persone che ne fanno parte? Se potessi ribattezzare il Teorema 7.2, che nome sceglieresti e perché? E per il conteggio di 260 giorni che si tiene ancora oggi: cosa cambia quando la matematica fa parte di una pratica viva invece che di un museo?</p>
+</aside>
+</div></section>
+<section class="band alt" id="problems"><div class="wrap">
+<h2>Problemi <span class="path core">Essenziale</span></h2>
+<p>I problemi Mozzo sono per tutti. I problemi Navigatore e Cartografo sono quelli in cui ti metti alla prova più a fondo.</p>
+<div class="tiers">
+<div class="tier"><h3>Mozzo</h3><ol>
+<li>Risolvi <i class="v">x</i> ≡ 3 (mod 5), <i class="v">x</i> ≡ 4 (mod 7).<details><summary>Risposta</summary>x ≡ 18 (mod 35). Verifica: 18 = 3 · 5 + 3 = 2 · 7 + 4.</details></li>
+<li>Un cesto di uova dà resto 1 se contate a 2 a 2, 2 a 3 a 3, 3 a 4 a 4, 4 a 5 a 5 e 5 a 6 a 6. Qual è il più piccolo numero possibile di uova?<details><summary>Risposta</summary>Ogni conteggio è a uno da un gruppo completo, quindi x + 1 è un multiplo comune di 2, 3, 4, 5, 6. Il più piccolo è il mcm = 60, quindi x = 59.</details></li>
+<li><i class="v">x</i> ≡ 1 (mod 6) e <i class="v">x</i> ≡ 4 (mod 9) hanno una soluzione comune? Se sì, trovale tutte.<details><summary>Risposta</summary>MCD(6, 9) = 3 divide 4 − 1 = 3, quindi sì. Prova 1, 7, 13: 13 ≡ 4 (mod 9). Tutte le soluzioni: x ≡ 13 (mod 18).</details></li>
+<li>Quale data dello Tzolk'in viene 100 giorni dopo 1 Imix?<details><summary>Risposta</summary>Il numero avanza di 100 ≡ 9 (mod 13), da 1 a 10. Il nome avanza di 100 ≡ 0 (mod 20): sempre Imix. Quindi 10 Imix.</details></li>
+<li>Il calendario cinese dà nome agli anni con 10 «tronchi» e 12 «rami» che avanzano entrambi ogni anno. Perché il ciclo dura 60 anni e non 120? Quante delle 120 coppie non capitano mai?<details><summary>Risposta</summary>MCD(10, 12) = 2, quindi il ciclo è mcm(10, 12) = 60, e capitano solo le coppie le cui posizioni vanno d'accordo mod 2 (Teorema 7.3): 60 coppie non capitano mai.</details></li>
+<li>Al primo cancello dell'Arena, El Gran Pesado risponde: <i class="v">x</i> ≡ 2 (mod 12) e <i class="v">x</i> ≡ 4 (mod 5). Quanto vale <i class="v">x</i>, se 0 ≤ <i class="v">x</i> &lt; 60?<details><summary>Risposta</summary>I numeri ≡ 2 mod 12 sotto 60: 2, 14, 26, 38, 50. Solo 14 ≡ 4 (mod 5).</details></li>
+</ol></div>
+<div class="tier"><h3>Navigatore</h3><ol>
+<li>Dimostra di nuovo il Lemma 7.1 senza il lemma di Euclide, usando le scomposizioni in fattori primi (Teorema 5.5).</li>
+<li>Mostra che se l'orologio è 2<sup><i class="v">k</i></sup> con <i class="v">k</i> ≥ 3, allora <i class="v">x</i>² ≡ 1 ha esattamente quattro soluzioni: ±1 e 2<sup><i class="v">k</i>−1</sup> ± 1.<details><summary>Suggerimento</summary>x è dispari e 2ᵏ | (x − 1)(x + 1). I due fattori sono pari e differiscono di 2, quindi uno dei due è divisibile per 2 una sola volta. L'altro deve portarsi dietro 2ᵏ⁻¹.</details></li>
+<li>Quante soluzioni ha <i class="v">x</i>² ≡ 1 mod 1001 = 7 · 11 · 13? Trova quella che è ≡ 1 (mod 7), ≡ −1 (mod 11) e ≡ 1 (mod 13).<details><summary>Risposta</summary>2 · 2 · 2 = 8 soluzioni (due volte la Proposizione 7.6). Quella richiesta è 274.</details></li>
+<li>Mostra che mcm(260, 365, 584) = 37.960, e che fa 146 cicli Tzolk'in, 104 anni Haab' e 65 cicli di Venere.<details><summary>Suggerimento</summary>260 = 2² · 5 · 13, 365 = 5 · 73, 584 = 2³ · 73. Prendi la potenza più alta di ogni primo (Capitolo 5).</details></li>
+<li>Dimostra: tre congruenze <i class="v">x</i> ≡ <i class="v">a</i><sub>i</sub> (mod <i class="v">m</i><sub>i</sub>) hanno una soluzione comune se e solo se ce l'hanno due qualsiasi di esse. (Risolvine prima due con il Teorema 7.3, poi aggiungi la terza.)</li>
+<li>Dimostra che solo 4 dei 20 nomi di giorni dello Tzolk'in possono cadere nel primo giorno di un anno Haab' (la nota paradosso qui sopra).</li>
+</ol></div>
+<div class="tier"><h3>Cartografo</h3><ol>
+<li><b>Il cancello più difficile dell'Arena.</b> Dimostra che tre domande con orologi fino a 12 non possono mai individuare un numero sotto 1000, ma quattro sì, sempre. (Mostra prima che, qualunque siano le domande, le risposte rivelano solo <i class="v">x</i> modulo il mcm degli orologi chiesti.)</li>
+<li><b>Contare le radici di 1.</b> Usa la missione codice (cella 5) per contare le soluzioni di <i class="v">x</i>² ≡ 1 mod <i class="v">m</i> per ogni <i class="v">m</i> dispari sotto 200. Fai una congettura su una formula in funzione del numero di primi diversi che dividono <i class="v">m</i>, e dimostrala con la Proposizione 7.6. (Ti serve: sull'orologio da <i class="v">p</i><sup><i class="v">e</i></sup> con <i class="v">p</i> dispari ci sono esattamente due radici. Perché <i class="v">p</i> non può dividere sia <i class="v">x</i> − 1 sia <i class="v">x</i> + 1?)</li>
+<li><b>Un orologio che è due orologi.</b> Trova 2<sup>1000</sup> mod 77 lavorando separatamente sull'orologio da 7 e su quello da 11 (cerca quando le potenze di 2 tornano a 1 su ciascuno) e incollando le risposte. Poi spiega perché si possono incollare.<details><summary>Risposta</summary>2³ ≡ 1 (mod 7) e 1000 ≡ 1 (mod 3), quindi 2¹⁰⁰⁰ ≡ 2 (mod 7). 2¹⁰ ≡ 1 (mod 11), quindi 2¹⁰⁰⁰ ≡ 1 (mod 11). Il TCR incolla (2, 1) in 23.</details></li>
+</ol></div>
+</div>
+<!-- story:problem -->
+<div class="box storyp">
+<h3>Problema della storia: ventuno giorni <span class="small">(Navigatore)</span></h3>
+<figure class="epvideo probvideo"><video aria-label="Video del problema della storia, Capitolo 7: l'impostazione viene letta ad alta voce (in inglese) mentre i dati compaiono su una lavagna, poi le domande. Nessuna risposta. Sottotitoli sullo schermo e il testo completo qui sotto." controls playsinline poster="../video/prob7-en.jpg" preload="none"><source src="../video/prob7-en.mp4" type="video/mp4"></video><figcaption>▶ Guarda il problema (65 s, letto in inglese, sottotitoli sullo schermo, senza risposte).</figcaption></figure>
+<p>Conta i giorni di ogni quadrante a partire da 0, così il quadrante da 260 segna da 0 a 259 e quello da 365 da 0 a 364. Stanotte la torre segna (100, 350). Il registro dei Custodi del 1974 dice che la porta del Caveau si apre quando segna (121, 6). La carta del Mercato dice (121, 7).</p>
+<ol><li>Tra quanti giorni la torre segnerà (121, 6)? Perché nessun altro giorno nei prossimi 18.980 giorni è quello giusto?<details><summary>Risposta</summary>Ci serve <i class="v">d</i> ≡ 21 (mod 260) e <i class="v">d</i> ≡ 6 − 350 ≡ 21 (mod 365), quindi <i class="v">d</i> = 21 funziona. Due soluzioni differiscono per un multiplo comune di 260 e 365, quindi per mcm(260, 365) = 18.980 (Teorema 7.3).</details></li><li>Mostra che il (121, 7) del Mercato non capita mai.<details><summary>Risposta</summary>Richiede <i class="v">d</i> ≡ 21 (mod 260) e <i class="v">d</i> ≡ 22 (mod 365). Poiché 5 divide sia 260 sia 365, la prima dà <i class="v">d</i> ≡ 1 (mod 5) e la seconda <i class="v">d</i> ≡ 2 (mod 5).</details></li></ol>
+<p class="small">Facoltativo. La risposta fa parte della storia nel prossimo capitolo, quindi saltarlo non costa niente.</p>
+</div>
+<!-- /story:problem --></div></section>
+<section class="band" id="code"><div class="wrap">
+<h2>Missione codice: il calendario in Python <span class="path opt">Facoltativo</span></h2>
+<p>Queste celle eseguono vero Python nel tuo browser. La prima esecuzione carica Python (circa 10 MB, una volta sola). Modifica quello che vuoi ed esegui di nuovo.<code>pow(a, -1, m)</code>calcola un inverso mod <i class="v">m</i> in Python 3.8 e successivi.</p>
+<div id="cells"></div>
+<p aria-live="polite" class="small" id="pystat"></p>
+</div></section>
+<section class="band alt"><div class="wrap"><div class="box thm"><h3>Laboratorio delle Dimostrazioni</h3><p style="margin:0">Produci il Lemma 7.1 sul banco, e nel quaderno il Teorema cinese del resto, leggere due orologi, tanti orologi, coppie di posizioni, le soluzioni si moltiplicano e le quattro radici quadrate di 1. Ogni ricetta finisce con una relazione. <a class="btn" href="lab.html#ch7">Apri le ricette di questo capitolo</a></p></div></div></section>
+<section class="band" id="logbook"><div class="wrap two">
+<div>
+<h2>Registro <span class="path core">Essenziale</span></h2>
+<ul class="log2">
+<li><b>Due orologi d'accordo (7.1):</b> se MCD(<i class="v">m</i>, <i class="v">n</i>) = 1 ed entrambi dividono <i class="v">d</i>, allora <i class="v">mn</i> | <i class="v">d</i>.</li>
+<li><b>Teorema cinese del resto (7.2):</b> orologi coprimi si possono sempre leggere insieme, con esattamente una soluzione mod <i class="v">mn</i>; la costruisci come <i class="v">a</i> · <i class="v">nv</i> + <i class="v">b</i> · <i class="v">mu</i> a partire da Bézout.</li>
+<li><b>Leggere due orologi (7.3):</b> risolubile esattamente quando MCD(<i class="v">m</i>, <i class="v">n</i>) | <i class="v">a</i> − <i class="v">b</i>; allora una classe mod mcm(<i class="v">m</i>, <i class="v">n</i>). Delle <i class="v">mn</i> coppie, ne capitano solo mcm(<i class="v">m</i>, <i class="v">n</i>).</li>
+<li><b>Tanti orologi (7.4):</b> moduli coprimi a due a due danno una soluzione mod il prodotto.</li>
+<li><b>Ruota calendariale (7.5):</b> 18.980 giorni = 52 anni; capita solo una coppia Tzolk'in–Haab' su cinque.</li>
+<li><b>Spezzare un orologio (7.6, 7.7):</b> il numero di soluzioni si moltiplica sui fattori coprimi; mod <i class="v">pq</i> ci sono quattro radici quadrate di 1.</li>
+</ul>
+</div>
+<div>
+<h3>Profezie aperte in questo capitolo</h3>
+<ul class="log2">
+<li>«Due orologi qualsiasi si possono leggere insieme: ogni coppia di tacche capita in qualche giorno»: <b>infranta</b> (4 e 6). Riparata: vera quando gli orologi sono coprimi (Teorema 7.2), e capitano esattamente le coppie che vanno d'accordo mod il MCD (Teorema 7.3).</li>
+<li>«Se un sistema di due congruenze ha una soluzione, ne ha esattamente una sotto <i class="v">mn</i>»: <b>infranta</b> quando MCD(<i class="v">m</i>, <i class="v">n</i>) = <i class="v">g</i> &gt; 1, dove ce ne sono <i class="v">g</i>. Riparata: una sotto mcm(<i class="v">m</i>, <i class="v">n</i>).</li>
+<li>«Se nessun fattore è comune a tutti i moduli, gli orologi si possono leggere insieme»: <b>infranta</b> (4, 6, 9). Riparata: coprimi a due a due (Corollario 7.4).</li>
+<li>«Come un orologio primo, l'orologio da 12 ha solo due radici quadrate di 1»: <b>infranta</b> (1, 5, 7, 11), spiegata dalla Proposizione 7.6.</li>
+<li>La carta del Caveau V6, «ogni data dello Tzolk'in incontra ogni data dell'Haab'»: <b>infranta</b>. Capitano solo 18.980 delle 94.900 coppie (Proposizione 7.5).</li>
+</ul>
+<p class="stage" style="margin-top:16px">Il capitano del porto timbra i loro documenti. Quella notte, dal ponte, Sofía guarda un faro sull'isola accanto. La sua luce salta lungo un anello di 13 lampade, raddoppiando ogni volta: lampada 1, 2, 4, 8, poi 3, 6, 12, 11, 9, 5, 10, 7, e di nuovo a casa su 1. «Dodici lampi ed è di nuovo lì», dice. El Gran Pesado, mezzo addormentato: «Su quell'isola ogni lampada torna a casa. La domanda è quando.»</p>
+</div>
+</div></section>
+<!-- story:log -->
+<section aria-labelledby="shiplog-h" class="band story" id="shiplog"><div class="wrap two">
+<div class="shiplog">
+<h2 id="shiplog-h">Diario di bordo <span class="path story">Storia</span></h2>
+<p class="logby">Mateo · le Isole del Calendario</p>
+<figure class="epvideo logvideo"><video aria-label="Diario di bordo, Capitolo 7, letto da Mateo in inglese. Narrato sopra gli acquerelli del capitolo; i sottotitoli sono sullo schermo e il testo completo è subito sotto." controls playsinline poster="../video/log7-en.jpg" preload="none"><source src="../video/log7-en.mp4" type="video/mp4"></video><figcaption>▶ Guarda il diario di bordo (93 s, letto da Mateo in inglese, sottotitoli sullo schermo).</figcaption></figure>
+<p>Prima di tutto, il registro che El Gran Pesado ci ha sventolato davanti stamattina era del Mercato, non del porto. Una nave su 3 e 2 non può esistere, e il capitano del porto dice che il Mercato falsifica le voci per vendere «giorni mancanti».</p><p>Il registro vero è più vecchio. È il diario dei Custodi del 1974, e nell'ultima pagina dice che la porta del Caveau, alla fine dell'arcipelago, si apre quando i quadranti della torre segnano 121 e 6. Stanotte segnano 100 e 350.</p><p>Ho fatto il conto due volte. 21 giorni sul quadrante da 260. E 6 − 350 fa −344, che è 21 sul quadrante da 365. Ventuno giorni. Il Teorema cinese del resto dice che è l'unico giorno che funziona nei prossimi 18.980 giorni. Dopo, il prossimo è a 18.980 giorni di distanza. Cinquantadue anni.</p><p>L'ho detto ad alta voce. Per un po' nessuno ha detto niente.</p><p>Poi El Gran Pesado ha riso, la prima volta che lo sento ridere. Non era un suono felice. «Cinquantadue anni», ha detto. «So esattamente quanto sono lunghi.»</p><p>Ana non gli ha chiesto cosa intendesse. Ha chiesto quanto va veloce la barca.</p>
+</div>
+<aside aria-labelledby="fg-h" class="fguide">
+<h3 id="fg-h">Guida sul campo: Cicale del calendario <span class="small">(cicale periodiche)</span></h3>
+<img alt="Acquerello di due cicale su un ramo, una con le ali segnate 13 e una segnata 17, sotto uno striscione con scritto 221." height="800" loading="lazy" src="../art/creature7.jpg" width="1200">
+<p>Sulle Isole del Calendario due covate di cicale dormono sottoterra per 13 e 17 anni, poi escono insieme a milioni. Esistono davvero: le cicale periodiche del Nord America orientale seguono esattamente questi cicli. Nel 2024 una covata di 13 anni e una di 17 anni sono uscite insieme in Illinois, per la prima volta dal 1803.</p>
+<ol><li>Quando usciranno di nuovo insieme quelle due covate?<details><summary>Risposta</summary>Ogni mcm(13, 17) = 221 anni: 1803 + 221 = 2024, e la prossima volta nel 2245.</details></li><li>Un predatore esplode ogni 4 anni. Quanto spesso incontra una covata di 12 anni? E una di 13 anni? Perché i cicli primi potrebbero aiutare le cicale?<details><summary>Risposta</summary>12 anni: ogni mcm(12, 4) = 12 anni, a ogni emersione. 13 anni: ogni mcm(13, 4) = 52 anni. Un ciclo primo non ha fattori in comune con i cicli brevi dei predatori, quindi il mcm è il più grande possibile. (È un'ipotesi che i biologi studiano, non un fatto accertato.)</details></li></ol>
+<!-- court:overheard --><div class="overheard"><p><b>Sentito sull'isola.</b> Trece: «Due quadranti qualsiasi prima o poi mostrano ogni coppia di letture.» Diecisiete: «Solo alcune coppie.» Chi ha ragione? <a href="games.html#court-sync">Decidilo nel Tribunale delle Creature →</a></p></div><!-- /court:overheard -->
+</aside>
+</div></section>
+<!-- /story:log -->
+<section class="band"><div class="wrap pager"><a href="ch6.html">← Capitolo 6: Il Porto dell'Orologio</a><a href="index.html">Indice</a><a href="ch8.html">Capitolo 8: Il Faro di Fermat →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds, Capitolo 7 · bozza · UCI Math CEO<br><span class="credit">Stile ad acquerello ispirato alle illustrazioni di Roberto Forero per Math CEO.</span></div></footer>
+<script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="book.js?v=d7b4d98c94"></script>
+<script>
+{
+const {$,esc,gcd,lcm,egcd,mod}=MW;
+const int=(id,lo,hi,def)=>{let v=parseInt($(id).value,10);if(!Number.isFinite(v))v=def;v=Math.max(lo,Math.min(hi,v));$(id).value=v;return v};
+const store=MW.store('mw-ch7-whatif');
+
+/* ---------- two-dial tower ---------- */
+const T={m:3,n:5,day:0,seen:new Map()};
+function tReset(){T.m=int('#tm1',2,16,3);T.n=int('#tm2',2,16,5);T.day=0;T.seen=new Map([['0,0',0]]);tDraw();
+  $('#tstat').textContent=`Il giorno 0 segna (0, 0). Ci sono ${T.m} · ${T.n} = ${T.m*T.n} caselle.\nPremi "Giorno dopo".`}
+function tStep(){T.day++;const k=`${T.day%T.m},${T.day%T.n}`;const back=T.day%T.m===0&&T.day%T.n===0;if(!T.seen.has(k))T.seen.set(k,T.day);tDraw();return back}
+function tReport(back){const x=T.day,a=x%T.m,b=x%T.n,f=T.seen.size,g=gcd(T.m,T.n);
+  let t=`Giorno ${x} segna (${a}, ${b}). Caselle riempite: ${f} su ${T.m*T.n}.`;
+  if(back){t+=`\nDi nuovo a (0, 0) il giorno ${x} = mcm(${T.m}, ${T.n}). Da qui in poi i giorni si ripetono.`+(g===1?`\nTutte le caselle riempite: ${T.m} e ${T.n} non hanno fattori in comune (Teorema 7.2).`:`\nSolo ${f} caselle riempite. ${T.m} e ${T.n} hanno in comune il fattore ${g}: in ogni casella riempita le due tacche vanno d'accordo mod ${g}.`)}
+  $('#tstat').textContent=t}
+function tDraw(){const cur=`${T.day%T.m},${T.day%T.n}`;
+  let h=`<caption class="small" style="caption-side:top;text-align:left">Righe: primo quadrante (mod ${T.m}). Colonne: secondo quadrante (mod ${T.n}). Un numero in una casella è il primo giorno che mostra quella coppia.</caption><thead><tr><th scope="col"><span class="small">mod ${T.m} \\ ${T.n}</span></th>`;
+  for(let b=0;b<T.n;b++)h+=`<th scope="col">${b}</th>`;h+='</tr></thead><tbody>';
+  for(let a=0;a<T.m;a++){h+=`<tr><th scope="row">${a}</th>`;for(let b=0;b<T.n;b++){const k=`${a},${b}`,s=T.seen.has(k);
+    h+=`<td class="${k===cur?'here':s?'seen':''}">${s?T.seen.get(k):''}${k===cur?'<span class="small" style="position:absolute;left:-9999px"> (today)</span>':''}</td>`}h+='</tr>'}
+  $('#tower').innerHTML=h+'</tbody>'}
+$('#tday').addEventListener('click',()=>tReport(tStep()));
+$('#tall').addEventListener('click',()=>{let back=false,g=0;while(!back&&g++<400)back=tStep();tReport(back)});
+$('#treset').addEventListener('click',tReset);['#tm1','#tm2'].forEach(id=>$(id).addEventListener('change',tReset));tReset();
+
+/* ---------- prophecies ---------- */
+MW.cards($('#cards'),[
+ {id:'p71',t:'Due orologi qualsiasi si possono leggere insieme: ogni coppia di tacche compare in qualche giorno.',s:'Si risolve con la torre a due quadranti e il Teorema 7.3'},
+ {id:'p72',t:'Se x ≡ a (mod m) e x ≡ b (mod n) ha una soluzione, ha esattamente una soluzione da 0 a mn − 1.',s:'Si risolve con il Teorema 7.3'},
+ {id:'p73',t:'Se nessun singolo fattore è comune a tutti e tre m₁, m₂, m₃, allora i tre orologi si possono sempre leggere insieme.',s:'Si risolve dopo il Corollario 7.4'},
+ {id:'p74',t:'Come un orologio primo, l\'orologio da 12 ha solo due radici quadrate di 1.',s:'Si risolve con la Proposizione 7.6'}],'mw-ch7',i=>'Profezia 7.'+(i+1));
+
+/* ---------- tide-table solver (BigInt) ---------- */
+const B=x=>BigInt(x),bmod=(a,m)=>((a%m)+m)%m,babs=x=>x<0n?-x:x;
+function begcd(a,b){if(b===0n)return[a,1n,0n];const[g,x,y]=begcd(b,a%b);let q=a/b;if((a%b!==0n)&&((a<0n)!==(b<0n)))q-=1n;return[g,y,x-q*y]}
+function combine(a,m,b,n,lines){const[g,u,v]=begcd(m,n);// m*u+n*v=g
+  lines.push(`gcd(${m}, ${n}) = ${g}; Bézout: ${m}·(${u}) + ${n}·(${v}) = ${g}`);
+  if(bmod(a-b,g)!==0n){lines.push(`${g} non divide ${a} − ${b} = ${a-b}: MAI (Teorema 7.3).`);return null}
+  const L=m/g*n,k=(a-b)/g,x=bmod(a-m*u*k,L);
+  lines.push(`x = ${a} − ${m}·(${u})·(${k}) ≡ ${x} (mod ${L})`);return[x,L]}
+function solve(){const rows=[[$('#sa1').value,$('#sm1').value],[$('#sa2').value,$('#sm2').value],[$('#sa3').value,$('#sm3').value]].filter(([a,m])=>a.trim()!==''&&m.trim()!=='');
+  const ok=rows.every(([a,m])=>/^-?\d{1,12}$/.test(a.trim())&&/^\d{1,12}$/.test(m.trim())&&+m>=1);
+  if(rows.length<2||!ok){$('#sres').textContent='Riempi almeno due righe con numeri interi (moduli da 1 in su, al massimo 12 cifre).';return}
+  const lines=[];let [a,m]=[B(rows[0][0]),B(rows[0][1])];a=bmod(a,m);
+  for(let i=1;i<rows.length;i++){const b=B(rows[i][0]),n=B(rows[i][1]);lines.push(`Combina x ≡ ${a} (mod ${m}) con x ≡ ${bmod(b,n)} (mod ${n}):`);
+    const r=combine(a,m,bmod(b,n),n,lines);if(!r){$('#sres').textContent=lines.join('\n');return}[a,m]=r}
+  lines.push(`\nTutte le soluzioni: x ≡ ${a} (mod ${m}). Il più piccolo x ≥ 0: ${a}.`);
+  lines.push('Verifica: '+rows.map(([r,k])=>`${a} mod ${k} = ${bmod(a,B(k))}`).join(', '));
+  $('#sres').textContent=lines.join('\n')}
+$('#srun').addEventListener('click',solve);solve();
+
+/* ---------- what if: shared factors ---------- */
+const pairsSeen=(m,n)=>{const s=new Set();let x=0;do{s.add(`${x%m},${x%n}`);x++}while(x%m||x%n);return s.size};
+const ROWS=[[3,5],[4,6],[2,7],[6,9],[5,10],[8,12],[7,11],[10,15]];
+function wTable(){const sg=$('#wgcd').checked;
+  let h=`<caption class="small" style="caption-side:top;text-align:left">Torri e numero di coppie che compaiono davvero</caption><thead><tr><th scope="col">m</th><th scope="col">n</th><th scope="col">m · n</th><th scope="col">coppie che compaiono</th>${sg?'<th scope="col">MCD</th>':''}</tr></thead><tbody>`;
+  ROWS.forEach(([m,n])=>{h+=`<tr><td>${m}</td><td>${n}</td><td>${m*n}</td><td class="mark">${pairsSeen(m,n)}</td>${sg?`<td>${gcd(m,n)}</td>`:''}</tr>`});
+  $('#wtab').innerHTML=h+'</tbody>'}
+function reveal(id){$(id).hidden=false}
+$('#wlock').addEventListener('click',()=>{const v=parseInt($('#wq1').value,10);if(!Number.isFinite(v)){$('#wout1').hidden=false;$('#wout1').textContent='Prima scrivi un numero: la tua ipotesi sincera.';return}
+  store.data.q1=v;store.save();const real=pairsSeen(4,6);$('#wout1').hidden=false;
+  $('#wout1').textContent=`La tua congettura: ${v}. La torre riempie ${real} caselle su 24.`+(v===real?' Giusto! È fortuna, o hai una regola? Te lo dirà la tabella.':' Sorpreso? Una torre sola non basta per vedere una regola: eccone altre.');
+  reveal('#ws3');reveal('#ws4');wTable()});
+$('#wgcd').addEventListener('change',wTable);
+$('#wmore').addEventListener('click',()=>{for(let i=0;i<8;i++){const g=[1,2,2,3,4,5,6][Math.floor(Math.random()*7)];let m=g*(2+Math.floor(Math.random()*6)),n=g*(2+Math.floor(Math.random()*6));if(m>40)m=g*2;if(n>40)n=g*3;ROWS.push([m,n])}wTable()});
+const RULES={a:(m,n)=>m*n,b:(m,n)=>m*n/gcd(m,n),c:(m,n)=>gcd(m,n)>1?m*n/2:m*n,d:(m,n)=>m+n};
+$('#wcheck').addEventListener('click',()=>{const r=document.querySelector('input[name="wrule"]:checked');$('#wout4').hidden=false;
+  if(!r){$('#wout4').textContent='Prima scegli una regola.';return}
+  const bad=ROWS.find(([m,n])=>RULES[r.value](m,n)!==pairsSeen(m,n));
+  if(bad){const[m,n]=bad;$('#wout4').textContent=`La torre ${m} e ${n} infrange quella regola: prevede ${RULES[r.value](m,n)}, ma capitano ${pairsSeen(m,n)} coppie. Rivedi e prova di nuovo.`}
+  else{$('#wout4').textContent=`La tua regola va bene per tutte le ${ROWS.length} torri. Premi "Mostra altre 8 torri" per provare a romperla, poi leggi perché non si può rompere.`;reveal('#ws5')}});
+if(store.data.q1!==undefined){$('#wq1').value=store.data.q1}
+
+/* ---------- arena: hidden number ---------- */
+const GATES=[{N:60,max:12,t:'Sotto 60, orologi fino a 12'},{N:105,max:12,t:'Sotto 105, orologi fino a 12'},{N:360,max:12,t:'Sotto 360, orologi fino a 12'},{N:1000,max:12,t:'Sotto 1000, orologi fino a 12'},{N:1000,max:30,t:'Sotto 1000, orologi fino a 30'}];
+$('#hround').innerHTML=GATES.map((g,i)=>`<option value="${i}">${i+1}. ${g.t}</option>`).join('');
+const H={room:0,egp:0};let G;
+function hScore(r,e){H.room+=r;H.egp+=e;$('#hroom').textContent=H.room;$('#hegp').textContent=H.egp}
+function hLog(t){const li=document.createElement('li');li.textContent=t;$('#hlog').prepend(li)}
+function hNew(){const g=GATES[+$('#hround').value];G={...g,x:Math.floor(Math.random()*g.N),asked:[],done:false};$('#hk').max=g.max;
+  $('#hgate').textContent=`0 ≤ x < ${g.N} · orologi da 2 a ${g.max}`;$('#hlog').innerHTML='';$('#hstat').textContent='Chiedi di un orologio, o ragiona prima.';$('#hstat').className='status'}
+const cands=()=>{const L=[];for(let x=0;x<G.N;x++)if(G.asked.every(([k,r])=>x%k===r))L.push(x);return L};
+$('#hask').addEventListener('click',()=>{if(G.done){$('#hstat').textContent='Questo segreto è stato trovato. Premi Nuovo segreto.';return}
+  const k=parseInt($('#hk').value,10);if(!(k>=2&&k<=G.max)){$('#hstat').textContent=`Scegli un orologio da 2 a ${G.max}.`;return}
+  const r=G.x%k;G.asked.push([k,r]);hScore(0,1);hLog(`x mod ${k} = ${r}. El Gran Pesado +1.`);
+  const L=G.asked.reduce((a,[q])=>lcm(a,q),1);$('#hstat').textContent=`x ≡ ${r} (mod ${k}). Insieme, le vostre risposte fissano x mod ${L}.`;$('#hstat').className='status'});
+$('#hname').addEventListener('click',()=>{if(G.done){$('#hstat').textContent='Questo segreto è stato trovato. Premi Nuovo segreto.';return}
+  const v=parseInt($('#hg').value,10);if(!Number.isFinite(v)){$('#hstat').textContent='Scrivi la tua risposta per x.';return}
+  if(v===G.x){G.done=true;hScore(5,0);hLog(`Detto ${v}: giusto! Classe +5.`);$('#hstat').textContent=`Giusto: x = ${v} (domande fatte: ${G.asked.length} in tutto)${G.asked.length===1?'':''}.`;$('#hstat').className='status ok'}
+  else{hScore(0,3);const bad=G.asked.find(([k,r])=>v%k!==r);hLog(`Detto ${v}: sbagliato. El Gran Pesado +3.`);
+    $('#hstat').textContent=bad?`Sbagliato: ${v} mod ${bad[0]} = ${v%bad[0]}, ma lui ha detto ${bad[1]}.`:`Sbagliato: ${v} va d'accordo con tutte le risposte finora, ma anche altri numeri.`;$('#hstat').className='status'}});
+$('#hhint').addEventListener('click',()=>{if(!G.asked.length){$('#hstat').textContent=`Diego: "Una risposta mod k fissa x mod k. Per x sotto ${G.N} mi serve un orologio, o più orologi, con mcm almeno ${G.N}."`;return}
+  const L=cands(),M=G.asked.reduce((a,[q])=>lcm(a,q),1);
+  $('#hstat').textContent=`Diego: "Sappiamo x mod ${M}. Sotto ${G.N} restano ${L.length} number${L.length===1?'':''}`+(L.length<=12?`: ${L.join(', ')}.`:'.')+(L.length>1?` Scegli un orologio che abbia pochi fattori in comune con ${M}."`:'"');$('#hstat').className='status'});
+$('#hnew').addEventListener('click',hNew);$('#hround').addEventListener('change',hNew);hNew();
+
+/* ---------- roots of 1 ---------- */
+function fac(n){const f=[];for(let p=2;p*p<=n;p++){let e=0;while(n%p===0){n/=p;e++}if(e)f.push([p,e])}if(n>1)f.push([n,1]);return f}
+$('#rrun').addEventListener('click',()=>{const m=int('#rm',2,5000,105);const R=[];for(let x=0;x<m;x++)if(x*x%m===1%m)R.push(x);
+  const F=fac(m),parts=F.map(([p,e])=>{const q=p**e;let c=0;for(let x=0;x<q;x++)if(x*x%q===1%q)c++;return[q,c]});
+  $('#rres').textContent=`${m} = ${F.map(([p,e])=>e>1?p+'^'+e:p).join(' · ')}\n`+parts.map(([q,c])=>`mod ${q}: ${c} radici${c===1?'':''} di 1`).join('\n')+`\nProdotto: ${parts.reduce((a,[,c])=>a*c,1)} (Proposizione 7.6)\nRadici mod ${m}: ${R.length>40?R.slice(0,40).join(', ')+', …':R.join(', ')}`+
+  (R.length>2?`\nUna radice strana r = ${R[1]}: MCD(r − 1, ${m}) = ${gcd(R[1]-1,m)} è un fattore di ${m}.`:'')});
+$('#rrun').click();
+
+/* ---------- code quest ---------- */
+const CELLS=[
+{t:'Cella 1 · Un risolutore di resti',c:`from math import gcd
+
+def ext_gcd(a, b):
+    if b == 0:
+        return (a, 1, 0)
+    g, x, y = ext_gcd(b, a % b)
+    return (g, y, x - (a // b) * y)
+
+def crt(a, m, b, n):
+    """Solve x = a (mod m), x = b (mod n). Return (x, lcm) or None."""
+    g, u, v = ext_gcd(m, n)          # m*u + n*v = g
+    if (a - b) % g != 0:
+        return None
+    L = m // g * n
+    return ((a - m * u * ((a - b) // g)) % L, L)
+
+print(crt(2, 5, 3, 7))     # Example 7.1
+print(crt(1, 4, 1, 6))     # Water and Ammonia
+print(crt(3, 4, 2, 6))     # the ship that never came`},
+{t:'Cella 2 · Torri: coppie che capitano contro mcm',c:`from math import gcd
+
+def pairs_seen(m, n):
+    seen, x = set(), 0
+    while True:
+        seen.add((x % m, x % n))
+        x += 1
+        if x % m == 0 and x % n == 0:
+            return len(seen)
+
+for m in range(2, 9):
+    for n in range(m, 13):
+        p = pairs_seen(m, n)
+        print(m, n, "pairs:", p, " lcm:", m * n // gcd(m, n), " ok" if p == m * n // gcd(m, n) else " ???")`},
+{t:'Cella 3 · La Ruota calendariale e la tavola di Venere',c:`from math import lcm   # Python 3.9+
+
+print("Calendar Round:", lcm(260, 365), "days =", lcm(260, 365) // 365, "Haab' years")
+print("With Venus:", lcm(260, 365, 584))
+
+# Which (Tzolk'in position, Haab' position) pairs happen?
+pairs = {(x % 260, x % 365) for x in range(lcm(260, 365))}
+print(len(pairs), "of", 260 * 365, "pairs happen")
+print(all((t - h) % 5 == 0 for t, h in pairs))   # Proposition 7.5`},
+{t:'Cella 4 · Il problema di Maestro Sun',c:`# Counted by 3s, 2 left; by 5s, 3 left; by 7s, 2 left.
+print([x for x in range(200) if x % 3 == 2 and x % 5 == 3 and x % 7 == 2])
+
+# The pieces method: build a number that is 1 on one clock and 0 on the others
+M = 3 * 5 * 7
+total = 0
+for a, m in [(2, 3), (3, 5), (2, 7)]:
+    piece = (M // m) * pow(M // m, -1, m)   # 1 mod m, 0 mod the others
+    print("piece for mod", m, ":", piece)
+    total += a * piece
+print(total % M)`},
+{t:'Cella 5 · Contare le radici quadrate di 1',c:`def roots_of_one(m):
+    return [x for x in range(m) if (x * x) % m == 1 % m]
+
+def distinct_primes(m):
+    count, p = 0, 2
+    while p * p <= m:
+        if m % p == 0:
+            count += 1
+            while m % p == 0:
+                m //= p
+        p += 1
+    return count + (m > 1)
+
+for m in range(3, 200, 2):
+    r = len(roots_of_one(m))
+    print(m, "roots:", r, " distinct primes:", distinct_primes(m))`}];
+MW.cells($('#cells'),CELLS,{status:$('#pystat')});
+}
+</script>
+<script src="whatif.js?v=d1c90093d5"></script>
+<script src="whatif-ch7.js?v=8969fc6373"></script>
+<script src="cicada-lab.js?v=1afa987048"></script>
+<script src="notes.js?v=f2d6d2acfc"></script>
+<script src="practice.js?v=e12c5cc4fc"></script>
+</body>
+</html>

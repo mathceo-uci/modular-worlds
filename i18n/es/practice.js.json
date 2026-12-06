@@ -1,0 +1,12 @@
+[
+{"en": "Type a whole number in each box.", "tr": "Escribe un número entero en cada casilla.", "k": "js"},
+{"en": "Type an answer first.", "tr": "Primero escribe una respuesta.", "k": "js"},
+{"en": "fb ok", "tr": "fb ok", "k": "js"},
+{"en": "✓ Correct. ", "tr": "✓ Correcto. ", "k": "js"},
+{"en": "fb no", "tr": "fb no", "k": "js"},
+{"en": "✗ Not yet. ", "tr": "✗ Todavía no. ", "k": "js"},
+{"en": "Try again.", "tr": "Inténtalo de nuevo.", "k": "js"},
+{"en": "button", "tr": "button", "k": "js"},
+{"en": "Show the answer", "tr": "Mostrar la respuesta", "k": "js"},
+{"en": "Answer: ", "tr": "Respuesta: ", "k": "js"}
+]

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>El Rincón de los Poetas</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;family=Roboto+Serif:ital,opsz,wght@0,8..144,400;1,8..144,400&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=78c28d5a2b" rel="stylesheet">
+<link href="../rooms.css?v=a6db201cc2" rel="stylesheet">
+<style>
+.field{display:flex;flex-direction:column;gap:4px}
+.field .lbl{display:flex;justify-content:space-between;gap:8px;font-size:15px;color:var(--mute)}
+.field .lbl output{color:var(--ink);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--sea);height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:40px}
+.seg button[aria-pressed=true]{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+.note{font-size:15px;color:var(--mute)}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.words label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
+.words input{flex:1;min-width:0}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:1.9em;height:1.9em;border-radius:999px;font-weight:700;font-size:14px;color:#fff;padding:0 .4em}
+.grid{overflow-x:auto;position:relative}
+.grid table{border-collapse:separate;border-spacing:4px;margin:0}
+.grid th{font-size:13px;color:var(--mute);font-weight:500;text-align:left;padding-right:6px}
+.status{white-space:pre-line;text-align:left;font-family:'Roboto Mono',monospace;font-size:15px;background:var(--code);border-radius:10px;padding:10px 12px;margin:0}
+.stanza{margin:18px 0 6px;font-weight:700;color:var(--brass)}
+.line{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;align-items:center;margin:4px 0}
+.line .n{font-size:13px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.line input{width:100%;min-height:40px;font-family:'Roboto Serif',Georgia,serif;font-size:17px}
+.line .end{font-family:'Roboto Serif',Georgia,serif;font-style:italic;white-space:nowrap}
+.line .cnt{font-family:'Roboto Mono',monospace;font-size:14px;white-space:nowrap;min-width:6.5em;text-align:right}
+.line .cnt.ok{color:var(--sea);font-weight:700}
+.poem{font-family:'Roboto Serif',Georgia,serif;font-size:18px;line-height:1.6;white-space:pre-wrap;background:var(--panel);border-radius:12px;padding:18px 22px;margin:12px 0}
+.two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:860px){.two2{grid-template-columns:minmax(0,1fr)}}
+.two2>div{min-width:0}
+.vgrid{display:grid;gap:10px;margin-bottom:16px}
+.vgrid .vc{background:var(--panel);border-radius:12px;padding:10px 14px;font-family:"Roboto Serif",Georgia,serif;font-size:16px;line-height:1.5}
+.vgrid .vc h4{font-family:Roboto,sans-serif;font-size:14px;margin:0 0 6px;color:var(--brass)}
+.vgrid .ln{color:var(--mute);font-family:"Roboto Mono",monospace;font-size:12px;margin-right:6px}
+.coda{border-top:2px dashed var(--ember);margin-top:10px;padding-top:6px}
+#pinputs input,#qgrid input{width:100%;margin:3px 0;font-family:"Roboto Serif",Georgia,serif}
+#qgrid fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 8px;padding:6px 10px}
+</style>
+</head>
+<body>
+<nav aria-label="Secciones del Rincón de los Poetas" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#voices">Dos voces</a><a href="#stanzas">Cajas de estrofas</a><a href="#sestina">La máquina de sextinas</a><a href="#write-s">Escribe una sextina</a><a href="#fib">Mareas de Fibonacci</a><a href="#pantoum">Pantun</a><a href="#queneau">100 billones de poemas</a><a href="rooms.html">Todas las salas</a>
+</div></nav>
+<header class="band hero"><div class="wrap two">
+<div>
+<div class="kicker">El Estudio</div>
+<h1>El Rincón de los Poetas</h1>
+<p class="lede">En la biblioteca del barco, Sofía guarda un cuaderno de poemas con reglas. Algunas formas son más antiguas que el álgebra, y sus reglas son aritmética modular disfrazada: palabras que rotan según un calendario, versos que crecen y se encogen con las mareas de una sucesión.</p>
+<p>Puedes escribir en español, en inglés o en ambos. Tus versos se quedan solo en este navegador; nadie más los ve a menos que los copies y los compartas.</p>
+</div>
+<aside class="box thm">
+<h3>La regla del rincón</h3>
+<p style="margin:0">Una forma es una restricción, y las restricciones son de donde salen las ideas. Las matemáticas te dicen <i>dónde</i> tiene que caer cada palabra. Lo que dice el poema es todo tuyo.</p>
+</aside>
+</div></header>
+<section class="band alt" id="voices"><div class="wrap two2">
+<div>
+<div class="kicker">Capítulo 0 · pares e impares</div>
+<h2>Un poema para dos voces</h2>
+<p>Dos lectores comparten un poema: el primero lee los versos impares y el segundo, los pares. El verso <i class="v">n</i> le toca a la voz que indica su residuo, <i class="v">n</i> mod 2. Con tres voces, usa <i class="v">n</i> mod 3, como los tríos de Doña Trina.</p>
+<div class="field"><span class="lbl">Voces</span><div class="seg" id="vk"></div></div>
+<div class="field"><label class="lbl" for="vtext">Tu poema, un verso por línea</label><textarea id="vtext" style="width:100%;min-height:190px;font-family:'Roboto Serif',Georgia,serif;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></textarea></div>
+<div class="row" style="align-items:end"><div class="field"><label class="lbl" for="vq">¿Qué voz lee el verso…?</label><input id="vq" min="1" style="width:7em" type="number" value="100"></div><button id="vgo">Dímelo</button></div>
+<p aria-live="polite" class="status" id="vans"></p>
+</div>
+<div><div aria-label="El poema repartido en voces" class="vgrid" id="vgrid"></div>
+<div class="box tool"><h3>Interprétalo</h3><p style="margin:0">Divide a tu tripulación en voces y léanlo en voz alta. Luego predice sin contar: en un poema de 25 versos, ¿quién lee el último verso? ¿Quién lee más versos, y cuántos más? Prueba con 3 voces y 25 versos.</p></div></div>
+</div></section>
+<section class="band" id="stanzas"><div class="wrap two2">
+<div>
+<div class="kicker">Capítulos 0 y 1 · divisores y el algoritmo de la división</div>
+<h2>Cajas de estrofas</h2>
+<p>Empaca los versos de un poema en estrofas del mismo tamaño, como el Mercado de las Cajas empaca faroles. Si el tamaño divide al número de versos, todas las estrofas quedan llenas. Si no, los versos que sobran forman una <b>coda</b> corta al final: <i class="v">n</i> = <i class="v">q</i> × <i class="v">d</i> + <i class="v">r</i>.</p>
+<div class="field"><label class="lbl" for="stext">Tu poema</label><textarea id="stext" style="width:100%;min-height:190px;font-family:'Roboto Serif',Georgia,serif;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></textarea></div>
+<div class="field"><label class="lbl" for="sd">Versos por estrofa d<output id="sd-o"></output></label><input id="sd" max="12" min="1" type="range" value="4"></div>
+<p aria-live="polite" class="status" id="sinfo"></p>
+</div>
+<div><div aria-live="polite" class="poem" id="sout"></div>
+<div class="box tool"><h3>Pregúntate por qué</h3><p style="margin:0">Un poema de 12 versos se puede empacar de 6 maneras sin coda. Uno de 13 versos, solo de 2. ¿Qué cantidades de versos hasta 30 tienen más maneras? ¿Cuáles tienen menos? Nómbralas.</p></div></div>
+</div></section>
+<section class="band" id="sestina"><div class="wrap two2">
+<div>
+<div class="kicker">El Puerto del Reloj · permutaciones</div>
+<h2>La máquina de sextinas</h2>
+<p>Una sextina tiene seis estrofas de seis versos. Nunca rima; en cambio, seis <b>palabras finales</b> cierran los versos y pasan de estrofa en estrofa con una sola barajada fija, la <i>espiral</i>: toma la última palabra, luego la primera, luego la penúltima, luego la segunda, y así sucesivamente.</p>
+<p>La usaban los poetas trovadores de la Provenza del siglo XII (a Arnaut Daniel se le atribuye la primera). En el siglo XX, el escritor y matemático francés Raymond Queneau se preguntó: ¿para qué cantidades de palabras <i class="v">n</i> la barajada en espiral lleva cada palabra por cada posición antes de volver a casa?</p>
+<div class="field"><span class="lbl">Tus palabras finales</span><div class="seg" id="presets"></div></div>
+<div class="words" id="words"></div>
+<div class="field" style="margin-top:12px"><label class="lbl" for="nw">Número de palabras finales n<output id="nw-o"></output></label><input id="nw" max="12" min="2" type="range" value="6"></div>
+<p aria-live="polite" class="status" id="perm-info"></p>
+</div>
+<div>
+<div aria-label="Qué palabra final cierra cada verso, estrofa por estrofa" class="grid" id="sgrid" role="table"></div>
+<div class="box tool"><h3>Escucha a los números</h3>
+<p style="margin:0">Con 6 palabras, cada palabra visita cada posición una vez, y la séptima estrofa volvería a ser la primera. Prueba con 4 palabras: la barajada se parte en ciclos más pequeños y vuelve a casa antes de tiempo. Encuentra todos los <i class="v">n</i> hasta 12 que funcionan como el 6 (los <b>números de Queneau</b>). Extra: hay una prueba preciosa usando mod 2<i class="v">n</i> + 1. ¿Puedes encontrarla?</p></div>
+</div>
+</div></section>
+<section class="band alt" id="write-s"><div class="wrap">
+<h2>Escribe una sextina</h2>
+<p class="note">Cada verso ya conoce su palabra final. Escribe en dirección a ella. El <b>envío</b> de tres versos al final usa las seis palabras, dos por verso. Sáltate versos, regresa, cambia tus palabras de arriba: tus versos se conservan.</p>
+<div id="slines"></div>
+<div class="row" style="margin-top:14px"><button class="primary" id="show-s">Mostrar mi poema</button><button id="clear-s">Borrar mis versos</button></div>
+<div aria-live="polite" id="out-s"></div>
+</div></section>
+<section class="band" id="fib"><div class="wrap two2">
+<div>
+<div class="kicker">Fibonacci, mod m</div>
+<h2>Mareas de Fibonacci</h2>
+<p>Un <b>Fib</b> es un poema corto cuyos versos tienen 1, 1, 2, 3, 5, 8 sílabas: cada cantidad es la suma de las dos anteriores. Ahora toma las cantidades mod <i class="v">m</i>. Los números suben y bajan como una marea y, sorprendentemente, la marea siempre vuelve a 1, 1. La longitud de una marea completa es el <b>período de Pisano</b>.</p>
+<div class="field"><span class="lbl">Forma</span><div class="seg" id="fibmode"></div></div>
+<div class="field"><label class="lbl" for="fm">Módulo m<output id="fm-o"></output></label><input id="fm" max="12" min="2" type="range" value="5"></div>
+<div class="field"><span class="lbl">Contador de sílabas</span><div class="seg" id="lang"></div></div>
+<p aria-live="polite" class="status" id="fib-info"></p>
+<p class="note">El contador es una guía aproximada (las palabras en inglés y en español están llenas de excepciones). Si tu oído no está de acuerdo con él, confía en tu oído. Un verso de 0 sílabas es una respiración: déjalo vacío.</p>
+</div>
+<div>
+<div id="flines"></div>
+<div class="row" style="margin-top:14px"><button class="primary" id="show-f">Mostrar mi poema</button><button id="clear-f">Borrar mis versos</button></div>
+<div aria-live="polite" id="out-f"></div>
+<div class="box tool"><h3>¿Por qué regresa la marea?</h3>
+<p style="margin:0">Solo hay <i class="v">m</i>² parejas posibles de vecinos mod <i class="v">m</i>, así que alguna pareja tiene que repetirse. Cada pareja decide el número siguiente, y también decide el anterior (¡resta!). Usa eso para demostrar que la marea vuelve a 1, 1, y no solo a alguna pareja posterior.</p></div>
+</div>
+</div></section>
+<section class="band alt" id="pantoum"><div class="wrap two2">
+<div>
+<div class="kicker">Patrones que se cierran en bucle</div>
+<h2>El pantun</h2>
+<p>El pantun viene de la poesía malaya. Los versos 2 y 4 de cada estrofa regresan como versos 1 y 3 de la siguiente, y la última estrofa trae de vuelta los versos 3 y 1 de la primera, así que el poema termina donde empezó. Tú solo escribes los versos nuevos.</p>
+<div class="field"><label class="lbl" for="pans">Estrofas<output id="pans-o"></output></label><input id="pans" max="6" min="3" type="range" value="4"></div>
+<div id="pinputs"></div>
+</div>
+<div><div aria-live="polite" class="poem" id="pout"></div>
+<p class="status" id="pinfo"></p>
+<div class="box tool"><h3>Cuéntalo</h3><p style="margin:0">Un pantun con <i class="v">s</i> estrofas tiene 4<i class="v">s</i> versos pero solo 2<i class="v">s</i> distintos, y cada verso aparece exactamente dos veces. Demuéstralo contando los versos nuevos de cada estrofa.</p></div></div>
+</div></section>
+<section class="band" id="queneau"><div class="wrap two2">
+<div>
+<div class="kicker">Conteo y valor posicional</div>
+<h2>Cien billones de poemas</h2>
+<p>En 1961, Raymond Queneau publicó diez sonetos de 14 versos, cortados en tiras para que cualquier verso se pueda cambiar por el mismo verso de otro soneto. Eso da 10<sup>14</sup> poemas: cien billones. Aquí tienes una versión pequeña: escribe varias versiones de cada verso.</p>
+<div class="field"><label class="lbl" for="qv">Versiones de cada verso<output id="qv-o"></output></label><input id="qv" max="6" min="2" type="range" value="4"></div>
+<div id="qgrid"></div>
+</div>
+<div>
+<div class="row" style="align-items:end"><button class="primary" id="qgo">Sorpréndeme</button><div class="field"><label class="lbl" for="qn">Número de poema</label><input id="qn" min="0" style="width:8em" type="number" value="0"></div><button id="qshow">Mostrarlo</button></div>
+<div aria-live="polite" class="poem" id="qout"></div>
+<p class="status" id="qinfo"></p>
+<div class="box tool"><h3>Los números de poema son valor posicional</h3><p style="margin:0">Con 4 versiones de cada uno de 4 versos, escribe el número del poema en base 4: sus dígitos dicen qué versión de cada verso usar. El poema 0 son todas las primeras versiones; el poema 255, todas las últimas. ¿Por qué la base 4 da exactamente un poema para cada número del 0 al 255?</p></div>
+</div>
+</div></section>
+<section class="band"><div class="wrap pager"><a href="sound.html">← La Sala de Sonido</a><a href="workshop.html">El Taller →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · El Rincón de los Poetas · borrador · UCI Math CEO</div></footer>
+<script src="book.js?v=721738400a"></script>
+<script>
+{
+const {$,esc}=MW;
+const COLS=['#0c5f73','#c8401a','#9a6b12','#7a4f9a','#2f7d4f','#d81159','#1d6fa5','#8a5a2b','#4b5563','#b4549a','#3c7a89','#a23b2a'];
+const KEY='mw-poets';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+S.words=S.words||['tide','salt','clock','island','lantern','home','storm','map','key','door','star','road'];
+S.sl=S.sl||{};S.fl=S.fl||{};
+const PRE={en:['tide','salt','clock','island','lantern','home','storm','map','key','door','star','road'],es:['marea','sal','reloj','isla','faro','casa','tormenta','mapa','llave','puerta','estrella','camino']};
+function seg(id,items,init,fn){const box=$('#'+id);box.innerHTML=items.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===init}">${l}</button>`).join('');
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v)})}
+const gcd=MW.gcd,lcm=(a,b)=>a/gcd(a,b)*b;
+
+/* ---------- sestina ---------- */
+let N=6;
+const spiral=n=>{const s=[];let lo=0,hi=n-1;while(lo<=hi){s.push(hi--);if(lo<=hi)s.push(lo++)}return s};
+function stanzas(n){const sp=spiral(n);let cur=[...Array(n).keys()];const out=[cur];for(let k=1;k<n;k++){cur=sp.map(i=>cur[i]);out.push(cur)}return out}
+function cycles(n){const sp=spiral(n),seen=Array(n).fill(false),c=[];for(let i=0;i<n;i++){if(seen[i])continue;let j=i,L=0;while(!seen[j]){seen[j]=true;j=sp[j];L++}c.push(L)}return c}
+function chip(w){return `<span class="chip" style="background:${COLS[w]}" aria-hidden="true">${w+1}</span>`}
+function buildWords(){$('#words').innerHTML=Array.from({length:N},(_,i)=>`<label>${chip(i)}<input data-i="${i}" value="${esc(S.words[i]||'')}" aria-label="End-word ${i+1}"></label>`).join('')}
+$('#words').addEventListener('input',e=>{const i=+e.target.dataset.i;S.words[i]=e.target.value;save();drawGrid();buildLines(true)});
+seg('presets',[['en','Palabras del viaje (inglés)'],['es','Palabras del viaje (español)']],'',v=>{S.words=PRE[v].slice();save();buildWords();drawGrid();buildLines()});
+const nw=$('#nw');nw.addEventListener('input',()=>{N=+nw.value;$('#nw-o').textContent=N;buildWords();drawGrid();buildLines()});$('#nw-o').textContent=N;
+function drawGrid(){const st=stanzas(N),c=cycles(N),ord=c.reduce(lcm,1);
+  let h='<table><tr><th scope="col">Estrofa</th>'+Array.from({length:N},(_,i)=>`<th scope="col">Verso ${i+1}</th>`).join('')+'</tr>';
+  st.forEach((row,k)=>{h+=`<tr><th scope="row">${k+1}</th>`+row.map(w=>`<td>${chip(w)}<span class="sr-only"> ${esc(S.words[w]||'palabra '+(w+1))}</span></td>`).join('')+'</tr>'});
+  $('#sgrid').innerHTML=h+'</table>';
+  const one=c.length===1;
+  $('#perm-info').textContent=`n = ${N}: la barajada en espiral se parte en ciclo${c.length>1?'s':''} de longitud ${c.join(', ')}.\nLas palabras finales vuelven a sus lugares de inicio tras mcm = ${ord} estrofa${ord>1?'s':''}.\n${one?`Un solo ciclo: ${N} es un número de Queneau, y cada palabra visita cada verso.`:`Más de un ciclo: algunas palabras nunca llegan a algunos versos.`}`}
+const sr=document.createElement('style');sr.textContent='.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}';document.head.appendChild(sr);
+
+/* lines */
+const ENVOI=[[1,4],[3,2],[5,0]]; /* middle word, end word (0-based), classic envoi pattern 2-5, 4-3, 6-1 */
+function buildLines(keepFocus){if(keepFocus){$('#slines').querySelectorAll('.end').forEach(el=>{const w=+el.dataset.w;el.textContent=S.words[w]||'…'});return}
+  const st=stanzas(N);let h='';
+  st.forEach((row,k)=>{h+=`<p class="stanza">Estrofa ${k+1}</p>`;row.forEach((w,i)=>{const id=`s${N}-${k}-${i}`;h+=`<div class="line"><span class="n">${k*N+i+1}</span><input id="${id}" data-k="${id}" value="${esc(S.sl[id]||'')}" aria-label="Stanza ${k+1}, verso ${i+1}, termina con ${esc(S.words[w]||'')}"><span class="end" data-w="${w}">${esc(S.words[w]||'…')}</span></div>`})});
+  if(N===6){h+='<p class="stanza">Envío</p>';ENVOI.forEach(([m,e],i)=>{const id=`s6-env-${i}`;h+=`<div class="line"><span class="n">${37+i}</span><input id="${id}" data-k="${id}" value="${esc(S.sl[id]||'')}" aria-label="Envoi line ${i+1}: usa ${esc(S.words[m])} adentro y termina con ${esc(S.words[e])}"><span class="end">…<span data-w="${m}" class="end">${esc(S.words[m])}</span>… <span class="end" data-w="${e}">${esc(S.words[e])}</span></span></div>`})}
+  $('#slines').innerHTML=h}
+$('#slines').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S.sl[k]=e.target.value;save()});
+$('#show-s').addEventListener('click',()=>{const st=stanzas(N);let t=[];st.forEach((row,k)=>{row.forEach((w,i)=>t.push(S.sl[`s${N}-${k}-${i}`]||`…${S.words[w]||''}`));t.push('')});
+  if(N===6)ENVOI.forEach((_,i)=>t.push(S.sl[`s6-env-${i}`]||'…'));
+  $('#out-s').innerHTML=`<div class="poem">${esc(t.join('\n').trim())}</div><p class="note">Selecciona el texto para copiarlo.</p>`});
+$('#clear-s').addEventListener('click',()=>{Object.keys(S.sl).filter(k=>k.startsWith(`s${N}-`)).forEach(k=>delete S.sl[k]);save();buildLines();$('#out-s').innerHTML=''});
+buildWords();drawGrid();buildLines();
+
+/* ---------- Fibonacci tides ---------- */
+let FM='mod',M=5,LANG='en';
+const fm=$('#fm');fm.addEventListener('input',()=>{M=+fm.value;$('#fm-o').textContent=M;buildFib()});$('#fm-o').textContent=M;
+seg('fibmode',[['classic','Fib clásico: 1, 1, 2, 3, 5, 8'],['mod','Una marea completa mod m']],'mod',v=>{FM=v;fm.disabled=v==='classic';buildFib()});
+seg('lang',[['en','Inglés'],['es','Español']],'en',v=>{LANG=v;buildFib()});
+function pisano(m){const s=[1,1];while(true){const n=(s[s.length-1]+s[s.length-2])%m;s.push(n);const L=s.length;if(s[L-1]===1&&s[L-2]===1&&L>3){s.length=L-2;return s}if(L>500)return s}}
+const counts=()=>FM==='classic'?[1,1,2,3,5,8]:pisano(M);
+function sylEN(w){w=w.toLowerCase().replace(/[^a-z]/g,'');if(!w)return 0;if(w.length<=3)return 1;w=w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/,'').replace(/^y/,'');const g=w.match(/[aeiouy]{1,2}/g);return Math.max(1,g?g.length:1)}
+function sylES(w){w=w.toLowerCase().replace(/[^a-záéíóúüñ]/g,'').replace(/q?u(?=[eiéí])|(?<=g)u(?=[eiéí])/g,m=>m==='qu'?'q':'');if(!w)return 0;
+  const V='aeiouáéíóúü',strong='aeoáéó',acc='íú';let n=0,prev='';for(const ch of w){if(V.includes(ch)){if(!V.includes(prev))n++;else if((strong.includes(ch)&&strong.includes(prev))||acc.includes(ch)||acc.includes(prev))n++}prev=ch}
+  if(w.endsWith('y')&&!V.includes(w[w.length-2]||'a'))n++;return Math.max(1,n)}
+const syl=t=>(t.match(/[\p{L}'’]+/gu)||[]).reduce((s,w)=>s+(LANG==='en'?sylEN(w):sylES(w)),0);
+const fkey=i=>`${FM==='classic'?'c':'m'+M}-${i}`;
+function buildFib(){const c=counts();
+  $('#fib-info').textContent=FM==='classic'?'Seis versos: 1, 1, 2, 3, 5, 8 sílabas.':`Fibonacci mod ${M}: ${c.join(', ')}\nEl período de Pisano es ${c.length}: tras ${c.length} versos, la marea vuelve a 1, 1.`;
+  $('#flines').innerHTML=c.map((k,i)=>`<div class="line"><span class="n">${k}</span><input data-i="${i}" value="${esc(S.fl[fkey(i)]||'')}" aria-label="Line ${i+1}: ${k?k+' sílaba'+(k>1?'s':''):'una respiración, déjalo vacío'}" ${k?'':'placeholder="(breath)"'}><span class="cnt" id="fc${i}" aria-live="off"></span></div>`).join('');
+  c.forEach((_,i)=>mark(i))}
+function mark(i){const c=counts()[i],t=S.fl[fkey(i)]||'',n=syl(t),el=$('#fc'+i);el.textContent=t?`${n} / ${c}${n===c?' ✓':''}`:`0 / ${c}${c===0?' ✓':''}`;el.classList.toggle('ok',n===c)}
+$('#flines').addEventListener('input',e=>{const i=+e.target.dataset.i;S.fl[fkey(i)]=e.target.value;save();mark(i)});
+$('#show-f').addEventListener('click',()=>{const t=counts().map((_,i)=>S.fl[fkey(i)]||'');$('#out-f').innerHTML=`<div class="poem">${esc(t.join('\n'))}</div><p class="note">Selecciona el texto para copiarlo.</p>`});
+$('#clear-f').addEventListener('click',()=>{counts().forEach((_,i)=>delete S.fl[fkey(i)]);save();buildFib();$('#out-f').innerHTML=''});
+buildFib();
+}
+</script>
+<script src="rooms.js?v=e39ddb51ca"></script>
+<script>
+{
+const R=MWR,{$}=R,{esc}=MW,mod=(a,m)=>((a%m)+m)%m;
+const KEY='mw-poets2';let Q={};try{Q=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(Q))}catch(e){}};
+/* two voices */
+const V0=`La marea se va de noche,\nla marea vuelve al alba.\nUna ola, luego otra,\nuna ola, y otra más.\nLas cuento de dos en dos,\ncuéntalas de dos en dos:\nsiempre sobra una,\ny esa ola canta sola.`;
+let VK=2;$('#vtext').value=Q.v||V0;
+R.seg('vk',[['2','Dos voces'],['3','Tres voces'],['4','Cuatro voces']],'2',v=>{VK=+v;drawV()});
+const vname=r=>VK===2?(r===1?'Voz 1: versos impares (residuo 1)':'Voz 2: versos pares (residuo 0)'):`Voz ${r===0?VK:r}: residuo ${r}`;
+function drawV(){const L=$('#vtext').value.split('\n');Q.v=$('#vtext').value;save();const order=[...Array(VK).keys()].map(i=>(i+1)%VK);
+  $('#vgrid').style.gridTemplateColumns=`repeat(${Math.min(VK,2)},minmax(0,1fr))`;
+  $('#vgrid').innerHTML=order.map(r=>`<div class="vc"><h4>${vname(r)}</h4>${L.map((t,i)=>(i+1)%VK===r?`<div><span class="ln">${i+1}</span>${esc(t)||'&nbsp;'}</div>`:'').join('')}</div>`).join('')}
+$('#vtext').addEventListener('input',drawV);
+$('#vgo').onclick=()=>{const n=parseInt($('#vq').value,10);if(!(n>=1)){$('#vans').textContent='Escribe un número de verso, 1 o más.';return}const r=n%VK,q=Math.floor(n/VK);
+  $('#vans').textContent=`${n} = ${VK} × ${q} + ${r}, así que el verso ${n} tiene residuo ${r}: ${vname(r).split(':')[0]} lo lee.`};
+drawV();
+/* stanza crates */
+const S0=`Zarpamos del puerto antes del amanecer,\ncon sal en las manos y mapas por leer.\nEl mar tenía números en cada ola,\nlas gaviotas marcaban el compás con la cola.\nContamos cajas y contamos estrellas,\ncontamos las cicatrices del viejo mástil, y eran bellas.\nUnas pilas salían justas, otras dejaban una,\notras dejaban dos bajo la luz de la luna.\nAprendimos que cada número lleva\nsu residuo consigo adondequiera que se mueva.\nAsí que escribe tus versos y empácalos bien:\nlos que sobran cantan la coda también.`;
+$('#stext').value=Q.s||S0;R.range('sd',drawS);$('#stext').addEventListener('input',drawS);
+function drawS(){Q.s=$('#stext').value;save();const L=Q.s.split('\n').filter(t=>t.trim()!=='');const n=L.length;$('#sd').max=Math.max(1,n);let d=Math.min(+$('#sd').value,Math.max(1,n));R.setR('sd',d);
+  if(!n){$('#sout').innerHTML='';$('#sinfo').textContent='Escribe algunos versos primero.';return}
+  const q=Math.floor(n/d),r=n%d,divs=[];for(let k=1;k<=n;k++)if(n%k===0)divs.push(k);
+  let h='';for(let k=0;k<q;k++)h+=L.slice(k*d,k*d+d).map(esc).join('\n')+'\n\n';
+  if(r)h+=`<div class="coda">${L.slice(q*d).map(esc).join('\n')}</div>`;
+  $('#sout').innerHTML=h.trim();
+  $('#sinfo').textContent=`${n} versos = ${q} × ${d} + ${r}: ${q} estrofa${q===1?'':'s'} de ${d}${r?`, y una coda de ${r} verso${r===1?'':'s'}`:', sin coda'}.\nTamaños de estrofa sin coda (los divisores de ${n}): ${divs.join(', ')}.${divs.length===2?` ${n} es primo: solo 1 y ${n} funcionan.`:''}`}
+drawS();
+/* pantoum */
+const P0=['Las luces del puerto cuentan las horas hacia atrás,','guardo mis miedos en cajas de tres y de dos,','las gaviotas escriben números en el aire de la mañana,','y cada número da la vuelta y regresa a ti.'];
+Q.p=Q.p||{};
+function drawPI(){const s=+$('#pans').value;let h='<fieldset style="border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:0 0 8px"><legend>Estrofa 1 (cuatro versos nuevos)</legend>'+[0,1,2,3].map(i=>`<input type="text" data-k="s1-${i}" aria-label="Stanza 1, line ${i+1}" value="${esc(Q.p['s1-'+i]??P0[i])}">`).join('')+'</fieldset>';
+  for(let k=2;k<s;k++)h+=`<fieldset style="border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:0 0 8px"><legend>Estrofa ${k} (dos versos nuevos: 2 y 4)</legend>`+[1,3].map(i=>`<input type="text" data-k="s${k}-${i}" aria-label="Stanza ${k}, verso ${i+1}" placeholder="New line ${i+1}" value="${esc(Q.p['s'+k+'-'+i]||'')}">`).join('')+'</fieldset>';
+  h+=`<p class="note">La estrofa ${s} no tiene versos nuevos: trae de vuelta versos de la estrofa 1.</p>`;$('#pinputs').innerHTML=h;drawP()}
+$('#pinputs').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;Q.p[k]=e.target.value;save();drawP()});
+R.range('pans',drawPI);
+function drawP(){const s=+$('#pans').value,get=(k,i)=>Q.p[`s${k}-${i}`]??(k===1?P0[i]:''),st=[[0,1,2,3].map(i=>get(1,i))];
+  for(let k=2;k<=s;k++){const p=st[k-2];st.push(k<s?[p[1],get(k,1)||'(verso nuevo)',p[3],get(k,3)||'(verso nuevo)']:[p[1],st[0][2],p[3],st[0][0]])}
+  $('#pout').innerHTML=st.map(x=>x.map(esc).join('\n')).join('\n\n');$('#pinfo').textContent=`${4*s} versos, ${2*s} distintos, cada uno usado exactamente dos veces.`}
+drawPI();
+/* Queneau */
+const QL=[['La marea sube a las siete, nunca tarde,','Mi abuela cuenta cuentas junto a la puerta,','El faro le hace su pregunta a la oscuridad,','Un reloj de sal lleva el tiempo en la bahía,'],
+['y cada ola es una más que la anterior;','y cada cuenta recuerda dónde cayó;','y cada respuesta regresa como un anillo;','y cada hora queda nueve horas después de antes;'],
+['contamos los residuos que el océano guarda','empacamos nuestras dudas en cajas de tres y de dos,','las estrellas se repiten, pero nunca todas a la vez,','un número toca; abrimos: era nuestra casa,'],
+['y hallamos la orilla justo donde estaba.','y zarpamos antes de que venzan los residuos.','hasta que el calendario más viejo da la vuelta.','y algo impar se vuelve par en la espuma.']];
+Q.q=Q.q||{};
+function qv(){return +$('#qv').value}
+function drawQG(){const V=qv();$('#qgrid').innerHTML=QL.map((row,l)=>`<fieldset><legend>Verso ${l+1}</legend>`+Array.from({length:V},(_,v)=>`<input type="text" data-k="${l}-${v}" aria-label="Line ${l+1}, versión ${v}" placeholder="Version ${v} del verso ${l+1}" value="${esc(Q.q[l+'-'+v]??(row[v]||''))}">`).join('')+'</fieldset>').join('');
+  $('#qn').max=Math.pow(V,4)-1;showQ(Math.min(+$('#qn').value||0,Math.pow(V,4)-1))}
+$('#qgrid').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;Q.q[k]=e.target.value;save()});
+R.range('qv',drawQG);
+function showQ(num){const V=qv(),tot=Math.pow(V,4);num=mod(num,tot);const dg=[];let x=num;for(let l=0;l<4;l++){dg.unshift(x%V);x=Math.floor(x/V)}
+  const lines=dg.map((v,l)=>Q.q[l+'-'+v]??(QL[l][v]||`(versión ${v} del verso ${l+1})`));$('#qn').value=num;
+  $('#qout').innerHTML=lines.map(esc).join('\n');$('#qinfo').textContent=`Poema ${num} de ${tot} (numerados del 0 al ${tot-1}). En base ${V}, ${num} es ${dg.join('')}: versiones ${dg.join(', ')} de los versos 1 a 4.\nCon 14 versos y 10 versiones, como en el libro de Queneau: 10^14 poemas. Leyendo uno por minuto, de día y de noche, tardarías unos 190 millones de años.`}
+$('#qgo').onclick=()=>showQ(Math.floor(Math.random()*Math.pow(qv(),4)));
+$('#qshow').onclick=()=>showQ(parseInt($('#qn').value,10)||0);
+drawQG();
+}
+</script>
+</body>
+</html>

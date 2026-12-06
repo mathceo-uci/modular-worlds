@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Diário de viagem · Diario de viaje</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=78c28d5a2b" rel="stylesheet">
+<style>
+.jl-lang{display:flex;gap:6px;margin-top:12px}
+.jl-lang button[aria-pressed=true]{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+.owner{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:14px 0 4px}
+.owner label{font-weight:500}
+.owner input{min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font:500 18px Roboto,sans-serif;width:min(100%,320px)}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin:0}
+.tally div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tally b{display:block;font:900 30px/1.1 "Roboto Flex",sans-serif;color:var(--sea)}
+.tally span{font-size:14px;color:var(--mute)}
+.private{font-size:15px;color:var(--mute);margin-top:12px}
+/* companion */
+.petwrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:760px){.petwrap{grid-template-columns:minmax(0,1fr)}}
+.petcol{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.petstage,.petmini{position:relative;margin:0;width:100%;max-width:340px;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#fbf7ef url(../art/pets/paper.jpg) center/cover;border:1px solid var(--line);isolation:isolate}
+.petstage img,.petmini img{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
+.petstage .none,.petmini .none{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#4d5a60;font-size:16px;border:2.5px dashed #c9c2b4;border-radius:18px}
+.petmini{display:block;width:140px;max-width:none;margin:0 0 14px}
+.petname{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.petname label{font-weight:500}
+.petname input{min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font:500 17px Roboto,sans-serif;width:12em}
+.petctl{display:flex;flex-direction:column;gap:14px}
+.petctl fieldset{border:0;margin:0;padding:0}
+.petctl legend{font-weight:700;margin-bottom:6px}
+.petctl legend .k{font-weight:400;color:var(--mute);font-size:14px;margin-left:6px}
+.petopts{display:flex;flex-wrap:wrap;gap:8px}
+.petopts button{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.petopts button[aria-pressed=true]{background:var(--sea);color:var(--bg);border-color:var(--sea);font-weight:700}
+.petopts .sw{width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(0,0,0,.35);flex:none}
+.petctl.off fieldset:not(.whole){opacity:.45}
+.count{background:var(--bg);border:1px solid var(--line);margin-top:20px}
+.count .eq{font:900 clamp(22px,3vw,30px)/1.2 "Roboto Flex",sans-serif;color:var(--sea);margin:4px 0}
+.count p{margin:.3em 0}
+/* passport */
+.isles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.isle{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);display:flex;flex-direction:column;gap:10px;break-inside:avoid}
+.isle.soon{background:var(--panel)}
+.isle-top{display:flex;gap:14px;align-items:center}
+.isle-top h3{margin:0 0 2px}
+.isle-top .when{font-size:14px;color:var(--mute)}
+.stampsvg{flex:none;width:96px;height:96px}
+.stampsvg .ring{fill:none;stroke-width:3}
+.stampsvg .ring2{fill:none;stroke-width:1.4;stroke-dasharray:3 3}
+.stampsvg .num{font:900 34px "Roboto Flex",sans-serif;text-anchor:middle;dominant-baseline:central}
+.stampsvg .arc{font:700 8.6px Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.stampsvg.off .ring{stroke:var(--line);stroke-dasharray:5 5}.stampsvg.off .ring2{stroke:var(--line)}
+.stampsvg.off .num{fill:var(--line)}.stampsvg.off .arc{fill:var(--mute)}
+.ink-sea{stroke:var(--sea);fill:var(--sea)}.ink-brass{stroke:var(--brass);fill:var(--brass)}.ink-ember{stroke:var(--ember);fill:var(--ember)}
+.stampsvg .ring.ink-sea,.stampsvg .ring.ink-brass,.stampsvg .ring.ink-ember,.stampsvg .ring2.ink-sea,.stampsvg .ring2.ink-brass,.stampsvg .ring2.ink-ember{fill:none}
+.facts{list-style:none;margin:0;padding:0;font-size:15px}
+.facts li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-top:1px dashed var(--line)}
+.facts li:first-child{border-top:0}
+.facts .w{white-space:nowrap}
+.isle details.later summary{font-size:14px;color:var(--mute);cursor:pointer}
+.isle details.later[open] summary{margin-bottom:6px}
+.facts .v{font-family:"Roboto Mono",monospace;white-space:nowrap}
+.meter{display:inline-block;width:60px;height:8px;border-radius:4px;background:var(--panel);border:1px solid var(--line);vertical-align:middle;margin-right:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--sea)}
+.creature{display:flex;gap:10px;align-items:center;font-size:15px}
+.creature img{width:72px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.creature .blank{width:72px;height:48px;border-radius:6px;border:1.5px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-size:20px}
+.tried{font-size:14px;color:var(--mute);margin:0}
+.tried a{color:var(--sea)}
+.isle textarea,.notes textarea{width:100%;min-height:76px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;font:15px/1.45 Roboto,sans-serif;resize:vertical}
+.isle label.nl{font-size:14px;font-weight:500;color:var(--mute)}
+.pnote{display:none;white-space:pre-wrap;font-size:14px;border-left:3px solid var(--brass);padding-left:8px}
+.saved{font-size:13px;color:var(--mute);min-height:1.2em}
+/* vault */
+.vault{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.vcard{border:1px solid var(--line);border-left:5px solid var(--brass);border-radius:12px;padding:12px 14px;background:var(--bg);break-inside:avoid}
+.vcard .tag{font-size:13px;font-weight:700;color:var(--brass);text-transform:uppercase;letter-spacing:.05em}
+.vcard p{margin:6px 0;font-size:15px}
+.vcard .mine,.vcard .open{font-size:14px;color:var(--mute);margin:2px 0}
+.vcard.opened{border-left-color:var(--sea)}
+.vcard.opened .tag{color:var(--sea)}
+/* rooms */
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.room{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px 6px;border-radius:12px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;background:var(--bg)}
+.room .stampsvg{width:70px;height:70px}
+.room .when{font-size:12.5px;color:var(--mute)}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:22px}
+.lists ul{margin:0;padding-left:20px;font-size:15px}
+.lists li{margin:3px 0}
+.lists .d{color:var(--mute);font-size:13px}
+.guide{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.guide figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);break-inside:avoid}
+.guide img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.guide figcaption{padding:8px 10px;font-size:14.5px}
+.guide figcaption span{display:block;color:var(--mute);font-size:13px}
+.guide .unmet{aspect-ratio:3/2;display:grid;place-items:center;background:var(--panel);color:var(--mute);font:900 34px "Roboto Flex",sans-serif}
+/* carry */
+.carry{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.carry .box{margin:0;background:var(--bg);border:1px solid var(--line)}
+.carry textarea{width:100%;min-height:90px;font:13px/1.35 "Roboto Mono",monospace;border-radius:9px;border:1px solid var(--line);background:var(--code);color:var(--ink);padding:8px;word-break:break-all}
+.carry .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.say{font-size:15px;min-height:1.4em;margin:8px 0 0}
+.say.ok{color:var(--sea);font-weight:500}.say.bad{color:var(--ember);font-weight:500}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{
+ nav.toc,.jl-lang,.carry-band,.noprint,footer .credit{display:none!important}
+ .band{padding:12px 0}.hero{background:none}
+ .isle textarea,.notes textarea{display:none}.pnote{display:block}
+ #pet .petctl,#jl-petrand,.count{display:none}
+ .owner input{border:0;border-bottom:1px solid #999;border-radius:0;padding:0}
+ a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Seções do diário" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a data-t="Companheiro|Compañero" href="#pet"></a><a data-t="Ilhas|Islas" href="#islands"></a><a data-t="O Cofre|La Bóveda" href="#vault"></a><a data-t="Laboratórios e salas|Laboratorios y salas" href="#rooms"></a><a data-t="Guia de campo|Guía de campo" href="#guide"></a><a data-t="Anotações|Notas" href="#notes"></a><a data-t="Levar ou entregar|Llevar o entregar" href="#carry"></a>
+</div></nav>
+<header class="band hero" id="top"><div class="wrap two">
+<div>
+<div class="kicker"><span data-t="Diário de viagem|Diario de viaje"></span></div>
+<h1 data-t="Meu diário de viagem|Mi diario de viaje"></h1>
+<p class="lede" data-t="Cada ilha onde você desembarca, cada criatura que você conhece e cada desafio que você resolve deixa um carimbo aqui. Acrescente suas próprias anotações pelo caminho: o que surpreendeu você, o que você ainda se pergunta, qual demonstração finalmente fez sentido.|Cada isla donde desembarcas, cada criatura que conoces y cada acertijo que resuelves deja un sello aquí. Agrega tus propias notas en el camino: qué te sorprendió, qué te sigue intrigando, qué prueba por fin te hizo clic."></p>
+<div class="owner"><label data-t="Este diário pertence a|Este diario pertenece a" for="jl-name"></label><input autocomplete="off" id="jl-name" maxlength="60"></div>
+<p class="small" data-t="Seu primeiro nome também aparece no botão do Diário no topo de cada página.|Tu nombre también aparece en el botón del Diario arriba en cada página." style="margin:0"></p>
+<p class="small" id="jl-started"></p>
+<div aria-label="Idioma / Idioma" class="jl-lang" role="group"><button aria-pressed="true" data-lang="en" lang="pt-BR" type="button">Português</button></div>
+</div>
+<div>
+<h2 class="vh" data-t="Sua viagem até agora|Tu viaje hasta ahora"></h2>
+<a class="petmini" hidden href="#pet" id="jl-petmini"></a>
+<div class="tally" data-nosearch id="jl-tally"></div>
+<p class="private" data-t="Seu diário fica salvo só neste navegador, neste aparelho. Sem conta, e nada é enviado para lugar nenhum. Para levá-lo a outro aparelho ou entregá-lo, use “Levar ou entregar” lá embaixo.|Tu diario se guarda solo en este navegador, en este dispositivo. Sin cuenta, y nada se envía a ningún lado. Para pasarlo a otro dispositivo o entregarlo, usa «Llevar o entregar» al final."></p>
+</div>
+</div></header>
+<noscript><p class="band">O diário de viagem precisa de JavaScript. · El diario de viaje necesita JavaScript.</p></noscript>
+<section class="band alt" id="pet"><div class="wrap">
+<h2 data-t="Meu companheiro de viagem|Mi compañero de viaje"></h2>
+<p data-t="Todo viajante do arquipélago pode levar um companheiro. Monte o seu, uma característica de cada vez, ou viaje sozinho.|Cada viajero del archipiélago puede llevar un compañero. Arma el tuyo, una característica a la vez, o viaja solo."></p>
+<div class="petwrap">
+<div class="petcol">
+<figure class="petstage" id="jl-pet" role="img"></figure>
+<div class="petname"><label data-t="O nome dele|Su nombre" for="jl-petname"></label><input autocomplete="off" id="jl-petname" maxlength="24"></div>
+<button data-t="Me surpreenda|Sorpréndeme" id="jl-petrand" type="button"></button>
+</div>
+<div class="petctl" data-nosearch id="jl-petctl"></div>
+</div>
+<div aria-live="polite" class="box count" data-nosearch id="jl-count"></div>
+</div></section>
+<section class="band" id="islands"><div class="wrap">
+<h2 data-t="Ilhas|Islas"></h2>
+<p data-t="Uma página por ilha. Um carimbo aparece na primeira vez que você abre um capítulo. As linhas embaixo dele vão se preenchendo à medida que você lê as seções, responde às perguntas de Teste-se e sela as profecias.|Una página por isla. El sello aparece la primera vez que abres un capítulo. Las líneas de abajo se llenan a medida que lees sus secciones, respondes sus preguntas de Comprueba tú y sellas sus profecías."></p>
+<div class="isles" data-nosearch id="jl-isles"></div>
+</div></section>
+<section class="band alt" id="vault"><div class="wrap">
+<h2 data-t="O Cofre|La Bóveda"></h2>
+<p data-t="As sete cartas do Cofre que você selou no Capítulo 1, com o quanto você tinha certeza. Cada uma se abre numa ilha posterior; a carta fica verde-azulada quando você chega a essa ilha.|Las siete cartas de la Bóveda que sellaste en el Capítulo 1, con qué tan seguro estabas. Cada una se abre en una isla posterior; la carta se vuelve azul verdoso cuando llegas a esa isla."></p>
+<div class="vault" data-nosearch id="jl-vault"></div>
+</div></section>
+<section class="band" id="rooms"><div class="wrap">
+<h2 data-t="Laboratórios e salas|Laboratorios y salas"></h2>
+<div class="rooms" data-nosearch id="jl-rooms"></div>
+<div class="lists" data-nosearch>
+<div><h3 data-t="Desafios resolvidos|Acertijos resueltos"></h3><ul id="jl-solved"></ul></div>
+<div><h3 data-t="Laboratório de Demonstrações e Dossiê|Laboratorio de Pruebas y Casos"></h3><ul id="jl-lab"></ul></div>
+<div><h3 data-t="Atividades experimentadas nas salas|Actividades probadas en las salas"></h3><ul id="jl-tried"></ul></div>
+</div>
+</div></section>
+<section class="band alt" id="guide"><div class="wrap">
+<h2 data-t="Guia de campo|Guía de campo"></h2>
+<p data-t="Uma criatura vive em cada ilha. Ela entra no seu guia de campo quando você chega à página dela no capítulo.|En cada isla vive una criatura. Se une a tu guía de campo cuando llegas a su página en el capítulo."></p>
+<div class="guide" data-nosearch id="jl-guide"></div>
+</div></section>
+<section class="band notes" id="notes"><div class="wrap">
+<h2 data-t="Anotações|Notas"></h2>
+<label data-t="Anotações para a viagem inteira: perguntas, conjecturas, coisas para perguntar em aula.|Notas para todo el viaje: preguntas, conjeturas, cosas para preguntar en clase." for="jl-general"></label>
+<textarea data-note="geral" id="jl-general" rows="6"></textarea>
+<div class="pnote" data-for="general"></div>
+<div aria-live="polite" class="saved" id="jl-saved"></div>
+</div></section>
+<section class="band alt carry-band" id="carry"><div class="wrap">
+<h2 data-t="Levar ou entregar|Llevar o entregar"></h2>
+<div class="carry">
+<div class="box"><h3 data-t="Entregar|Entregarlo"></h3><p data-t="Imprima seu diário ou salve como PDF, com seu nome no topo, e entregue isso.|Imprime tu diario o guárdalo como PDF, con tu nombre arriba, y entrega eso."></p><button class="primary" data-t="Imprimir ou salvar como PDF|Imprimir o guardar como PDF" id="jl-print" type="button"></button></div>
+<div class="box"><h3 data-t="Levar para outro aparelho|Llevarlo a otro dispositivo"></h3><p data-t="Baixe um arquivo do diário, ou copie um código de viagem e cole no outro aparelho. Suas escolhas de profecias, do Cofre e do Laboratório de Demonstrações vão junto.|Descarga un archivo del diario, o copia un código de viaje y pégalo en el otro dispositivo. Tus elecciones de profecías, Bóveda y Laboratorio de Pruebas también viajan."></p>
+<div class="row"><button data-t="Baixar arquivo do diário|Descargar archivo del diario" id="jl-dl" type="button"></button><button data-t="Gerar um código de viagem|Crear código de viaje" id="jl-code" type="button"></button></div>
+<label class="vh" data-t="Código de viagem|Código de viaje" for="jl-codeout"></label><textarea hidden id="jl-codeout" readonly></textarea>
+<div class="row"><button data-t="Copiar o código|Copiar el código" hidden id="jl-copy" type="button"></button></div>
+<p aria-live="polite" class="say" id="jl-say1"></p></div>
+<div class="box"><h3 data-t="Trazer um diário|Traer un diario"></h3><p data-t="Escolha um arquivo do diário ou cole um código de viagem. Ele é combinado com este: nenhum carimbo ou anotação se perde.|Elige un archivo del diario o pega un código de viaje. Se combina con este: no se pierde ningún sello ni nota."></p>
+<label data-t="Arquivo do diário|Archivo del diario" for="jl-file"></label><input accept=".json,application/json" id="jl-file" type="file">
+<label data-t="Código de viagem|Código de viaje" for="jl-paste" style="display:block;margin-top:10px"></label><textarea id="jl-paste" spellcheck="false"></textarea>
+<div class="row"><button class="primary" data-t="Trazer|Traerlo" id="jl-in" type="button"></button></div>
+<p aria-live="polite" class="say" id="jl-say2"></p></div>
+<div class="box"><h3 data-t="Num computador compartilhado?|¿En una computadora compartida?"></h3><p data-t="Arrume tudo antes de sair: baixe seu diário e depois apague-o deste navegador para que a próxima pessoa comece do zero.|Empaca antes de irte: descarga tu diario y luego bórralo de este navegador para que la siguiente persona empiece de cero."></p>
+<div class="row"><button data-t="Baixar e depois apagar|Descargar y luego borrar" id="jl-pack" type="button"></button><button class="o" data-t="Sim, apagar este navegador|Sí, borrar este navegador" hidden id="jl-clear" type="button"></button></div>
+<p aria-live="polite" class="say" id="jl-say3"></p></div>
+</div>
+</div></section>
+<section class="band"><div class="wrap pager"><a data-t="Sumário|Contenido" href="index.html"></a><a data-t="Todos os laboratórios e salas|Todos los laboratorios y salas" href="rooms.html"></a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · <span data-t="Diário de viagem|Diario de viaje"></span> · UCI Math CEO<br><span class="credit">Estilo aquarela inspirado nas ilustrações de Roberto Forero para o Math CEO.</span></div></footer>
+<script src="journal.js?v=e570523950"></script>
+<script src="book.js?v=23266f961c"></script>
+<script>
+{
+const Jn = window.MWJournal, {esc} = MW;
+const L = () => Jn.lang(), T = (en, es) => L() === 'es' ? es : en;
+const pick = o => o ? (L() === 'es' ? (o.es || o.en) : o.en) || '' : '';
+const $ = s => document.querySelector(s);
+const fmt = d => { if (!d) return ''; const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd).toLocaleDateString(L() === 'es' ? 'es' : 'pt-BR', { year: 'numeric', month: 'short', day: 'numeric' }); };
+const readKey = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+
+/* Vault cards (same text as ch1.html, with Spanish) and the island where each opens */
+const VAULT = [
+ ['v1', 1, 'O produto de dois pesos do Livro está no Livro.', 'El producto de dos pesos del Libro está en el Libro.'],
+ ['v2', 2, 'Quaisquer dois Livros se encontram: eles têm pelo menos um peso em comum.', 'Dos Libros cualesquiera se encuentran: comparten al menos un peso.'],
+ ['v3', 3, 'Todo peso pode ser equilibrado com pesos de oxigênio (5) e nitrogênio (7).', 'Todo peso se puede equilibrar con pesas de oxígeno (5) y nitrógeno (7).'],
+ ['v4', 4, 'A partir de certo peso, todo peso pode ser construído com átomos de oxigênio (5) e nitrogênio (7).', 'A partir de cierto peso, todo peso se puede construir con átomos de oxígeno (5) y nitrógeno (7).'],
+ ['v5', 5, 'Todo peso do Livro se decompõe em primos do Livro de um único jeito.', 'Todo peso del Libro se descompone en primos del Libro de una sola manera.'],
+ ['v6', 7, 'Toda data do Tzolk’in maia de 260 dias acaba encontrando toda data do Haab’ de 365 dias.', 'Cada fecha del Tzolk’in maya de 260 días acaba encontrándose con cada fecha del Haab’ de 365 días.'],
+ ['v7', 10, 'Todo número primo no Livro da Água é uma soma de dois quadrados.', 'Todo número primo del Libro del Agua es suma de dos cuadrados.']];
+const SURE = [['100% de certeza que é verdade', '100 % seguro de que es verdad'], ['Acho que é verdade', 'Creo que es verdad'], ['Acho que vai quebrar', 'Creo que se romperá']];
+const INKS = ['sea', 'brass', 'ember'];
+
+function stampSvg(id, num, arc, on, ink, rot, size) {
+  return `<svg class="stampsvg${on ? '' : ' off'}" viewBox="0 0 100 100" aria-hidden="true" focusable="false"${size ? ` style="width:${size}px;height:${size}px"` : ''}><g transform="rotate(${on ? rot : 0} 50 50)">
+  <defs><path id="arc-${id}" d="M 18 50 A 32 32 0 0 1 82 50"/><path id="arcb-${id}" d="M 16 50 A 34 34 0 0 0 84 50"/></defs>
+  <circle class="ring ink-${ink}" cx="50" cy="50" r="46"/><circle class="ring2 ink-${ink}" cx="50" cy="50" r="40"/>
+  <text class="arc${on ? ' ink-' + ink : ''}" style="stroke:none"><textPath href="#arc-${id}" startOffset="50%" text-anchor="middle">${esc(arc[0])}</textPath></text>
+  <text class="arc${on ? ' ink-' + ink : ''}" style="stroke:none"><textPath href="#arcb-${id}" startOffset="50%" text-anchor="middle">${esc(arc[1])}</textPath></text>
+  <text class="num${on ? ' ink-' + ink : ''}" x="50" y="52" style="stroke:none">${esc(num)}</text></g></svg>`;
+}
+const meter = (a, b) => `<span class="meter" aria-hidden="true"><i style="width:${b ? Math.round(100 * a / b) : 0}%"></i></span>`;
+
+/* ---------- companion pet: layers painted in watercolor (artsrc/pets.py), stacked with multiply ---------- */
+const PET = {
+  color: [['teal', 'Verde-mar', 'Verde mar', '#2f9bb0'], ['coral', 'Coral', 'Coral', '#e8735a'], ['gold', 'Dourado', 'Dorado', '#e2a72e'], ['violet', 'Violeta', 'Violeta', '#8a63c9'], ['moss', 'Verde-musgo', 'Verde musgo', '#5f9e45']],
+  top: [['round', 'Orelhas redondas', 'Orejas redondas'], ['pointy', 'Orelhas pontudas', 'Orejas puntiagudas'], ['atoms', 'Antenas de átomo (O e N)', 'Antenas de átomos (O y N)'], ['sprout', 'Broto de folha', 'Brote de hoja'], ['cap', 'Gorro de marinheiro', 'Gorra de marinero']],
+  marks: [['none', 'Nenhum', 'Ninguna'], ['stars2', 'Duas estrelas', 'Dos estrellas'], ['stripes3', 'Três listras', 'Tres rayas'], ['spots5', 'Cinco pintas', 'Cinco manchas'], ['freckles7', 'Sete sardas', 'Siete pecas']],
+  item: [['none', 'Nada', 'Nada'], ['flask', 'Frasco de cobre', 'Frasco de cobre'], ['umbrella', 'Guarda-chuva', 'Paraguas'], ['star', 'Estrela', 'Estrella'], ['book', 'Livro da Água', 'Libro del Agua']]
+};
+const PETKEYS = [['color', 'Cor', 'Color'], ['top', 'Na cabeça', 'En la cabeza'], ['marks', 'Marcas', 'Marcas'], ['item', 'Carrega', 'Lleva']];
+const DEFPET = { on: true, color: 'teal', top: 'round', marks: 'none', item: 'none', name: '' };
+const pet = () => Object.assign({}, DEFPET, Jn.get().pet || {});
+const optOf = (k, id) => PET[k].find(o => o[0] === id) || PET[k][0];
+function petLayers(P) {
+  const L = ['body-' + P.color, ['round', 'pointy'].includes(P.top) ? `top-${P.top}-${P.color}` : 'top-' + P.top];
+  if (P.marks !== 'none') L.push('marks-' + P.marks);
+  L.push('face');
+  if (P.item !== 'none') L.push('item-' + P.item);
+  return L.map(n => `<img src="../art/pets/${n}.jpg" alt="" aria-hidden="true">`).join('');
+}
+function petAlt(P) {
+  const c = optOf('color', P.color), t = optOf('top', P.top), m = optOf('marks', P.marks), i = optOf('item', P.item);
+  const nm = P.name ? (P.name + ': ') : '';
+  return nm + T(`um companheiro redondo de cor ${c[1].toLowerCase()} em aquarela, com ${P.top === 'cap' ? 'um gorro de marinheiro' : t[1].toLowerCase()}${P.marks === 'none' ? '' : ', ' + m[1].toLowerCase()}${P.item === 'none' ? '' : ', segurando ' + (P.item === 'umbrella' ? 'um guarda-chuva na chuva' : 'um ' + i[1].replace('Book', 'book').toLowerCase())}.`,
+    `un compañero redondo en acuarela, color ${c[2].toLowerCase()}, con ${t[2].toLowerCase()}${P.marks === 'none' ? '' : ', ' + m[2].toLowerCase()}${P.item === 'none' ? '' : ', que lleva ' + (P.item === 'umbrella' ? 'un paraguas bajo la lluvia' : (P.item === 'book' ? 'el Libro del Agua' : 'un ' + i[2].toLowerCase()))}.`);
+}
+const petNum = P => PETKEYS.reduce((n, [k]) => n * PET[k].length + PET[k].findIndex(o => o[0] === P[k]), 0) + 1;
+function renderPet() {
+  const P = pet(), on = P.on !== false, total = PETKEYS.reduce((n, [k]) => n * PET[k].length, 1);
+  const st = $('#jl-pet');
+  st.innerHTML = on ? petLayers(P) : `<span class="none">${esc(T('Sem companheiro. Alguns viajantes navegam sozinhos.', 'Sin compañero. Algunos viajeros navegan solos.'))}</span>`;
+  st.setAttribute('aria-label', on ? petAlt(P) : T('Nenhum companheiro escolhido.', 'Sin compañero.'));
+  if (document.activeElement !== $('#jl-petname')) $('#jl-petname').value = P.name || '';
+  $('#jl-petname').disabled = !on; $('#jl-petrand').disabled = !on;
+  const ctl = $('#jl-petctl');
+  ctl.classList.toggle('off', !on);
+  ctl.innerHTML = `<fieldset class="whole"><legend>${esc(T('Companheiro', 'Compañero'))}</legend><div class="petopts">
+      <button type="button" data-k="on" data-v="1" aria-pressed="${on}">${esc(T('Sim, levar um', 'Sí, traer uno'))}</button>
+      <button type="button" data-k="on" data-v="0" aria-pressed="${!on}">${esc(T('Sem companheiro', 'Sin compañero'))}</button></div></fieldset>`
+    + PETKEYS.map(([k, en, es]) => `<fieldset><legend>${esc(T(en, es))}<span class="k">${esc(T(`${PET[k].length} opções`, `${PET[k].length} opciones`))}</span></legend><div class="petopts">`
+      + PET[k].map(o => `<button type="button" data-k="${k}" data-v="${o[0]}" aria-pressed="${on && P[k] === o[0]}"${on ? '' : ' disabled'}>${o[3] ? `<span class="sw" style="background:${o[3]}" aria-hidden="true"></span>` : ''}${esc(T(o[1], o[2]))}</button>`).join('') + '</div></fieldset>').join('');
+  const f = PETKEYS.map(([k]) => PET[k].length);
+  $('#jl-count').innerHTML = `<h3>${esc(T('Quantos companheiros são possíveis?', '¿Cuántos compañeros son posibles?'))}</h3>
+    <p class="eq">${f.join(' × ')}${f.every(x => x === f[0]) ? ` = ${f[0]}<sup>${f.length}</sup>` : ''} = ${total}</p>
+    <p>${esc(T(`Cada escolha multiplica as outras: ${f[0]} cores, cada uma com ${f[1]} coisas na cabeça, cada uma com ${f[2]} marcas, cada uma carregando uma de ${f[3]} coisas. “Nenhum” e “nada” também contam como escolhas. Some a escolha de não levar companheiro nenhum, e há ${total} + 1 = ${total + 1} jeitos de partir.`,
+      `Cada elección multiplica a las demás: ${f[0]} colores, cada uno con ${f[1]} cosas en la cabeza, cada una con ${f[2]} marcas, y cada una llevando una de ${f[3]} cosas. «Ninguna» y «nada» también cuentan como opciones. Si agregas la opción de no llevar compañero, hay ${total} + 1 = ${total + 1} maneras de zarpar.`))}</p>
+    ${on ? `<p><b>${esc(T(`${P.name || 'Seu companheiro'} é o companheiro número ${petNum(P)} de ${total}.`, `${P.name || 'Tu compañero'} es el compañero número ${petNum(P)} de ${total}.`))}</b> <span class="small">${esc(T(`(Numerado como um hodômetro cujas rodas têm ${f.join(', ')} posições: suas escolhas ${PETKEYS.map(([k]) => PET[k].findIndex(o => o[0] === P[k])).join('')} lidas na base ${f[0]}, mais 1.)`, `(Numerados como un odómetro cuyas ruedas tienen ${f.join(', ')} posiciones: sus elecciones ${PETKEYS.map(([k]) => PET[k].findIndex(o => o[0] === P[k])).join('')} leídas en base ${f[0]}, más 1.)`))}</span></p>` : ''}`;
+  const mini = $('#jl-petmini'), saved = Jn.get().pet;
+  mini.hidden = !(saved && saved.on !== false);
+  if (!mini.hidden) { mini.innerHTML = petLayers(P); mini.setAttribute('aria-label', T('Meu companheiro: ', 'Mi compañero: ') + petAlt(P)); }
+}
+const setPet = fn => { Jn.set(J => { J.pet = Object.assign({}, DEFPET, J.pet || {}); fn(J.pet); }); renderPet(); };
+$('#jl-petctl').addEventListener('click', e => {
+  const b = e.target.closest('button[data-k]'); if (!b || b.disabled) return;
+  const k = b.dataset.k, v = b.dataset.v;
+  setPet(P => { if (k === 'on') P.on = v === '1'; else P[k] = v; });
+  const again = $(`#jl-petctl button[data-k="${k}"][data-v="${v}"]`); if (again) again.focus();
+});
+$('#jl-petrand').addEventListener('click', () => setPet(P => { PETKEYS.forEach(([k]) => { P[k] = PET[k][Math.floor(Math.random() * PET[k].length)][0]; }); P.on = true; }));
+$('#jl-petname').addEventListener('input', e => setPet(P => { P.name = e.target.value.trim(); }));
+
+function render() {
+  const J = Jn.get(), S = J.stamps;
+  document.documentElement.lang = L();
+  document.querySelectorAll('[data-t]').forEach(el => { const [en, es] = el.dataset.t.split('|'); el.textContent = T(en, es); });
+  document.querySelectorAll('.jl-lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === L())));
+  if (document.activeElement !== $('#jl-name')) $('#jl-name').value = J.name || '';
+  $('#jl-started').textContent = T(`Diário iniciado em ${fmt(J.started)}.`, `Diario iniciado el ${fmt(J.started)}.`);
+
+  const vals = Object.values(S), kinds = k => Object.keys(S).filter(x => x.startsWith(k + ':'));
+  const islandsSeen = Jn.ISLANDS.filter(i => S['visit:' + i.page] && i.page).length, open = Jn.ISLANDS.filter(i => i.page).length;
+  const tally = [
+    [`${islandsSeen}/${open}`, T('ilhas visitadas', 'islas visitadas')],
+    [kinds('creature').length, T('criaturas conhecidas', 'criaturas conocidas')],
+    [kinds('solved').length, T('desafios resolvidos', 'acertijos resueltos')],
+    [kinds('tried').length, T('atividades experimentadas', 'actividades probadas')],
+    [vals.length, T('carimbos ao todo', 'sellos en total')]];
+  $('#jl-tally').innerHTML = tally.map(([n, t]) => `<div><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('');
+
+  /* islands */
+  $('#jl-isles').innerHTML = Jn.ISLANDS.map(i => {
+    const v = S['visit:' + i.page], P = J.pages[i.page] || {}, ink = INKS[i.n % 3], rot = ((i.n * 37) % 21) - 10;
+    const name = pick(i), arc = [T('Modular Worlds', 'Mundos Modulares'), T('Capítulo ', 'Capítulo ') + i.n];
+    if (!i.page) return `<article class="isle soon" aria-labelledby="is-${i.n}"><div class="isle-top">${stampSvg('i' + i.n, i.n, arc, false, ink, rot)}<div><h3 id="is-${i.n}">${esc(name)}</h3><div class="when">${esc(T('Chega numa versão futura do livro', 'Llega en una versión posterior del libro'))}</div></div></div></article>`;
+    const sec = Object.keys(P.sec || {}).length, cy = Object.keys(P.cy || {}).length;
+    const pd = readKey('mw-ch' + i.n), ps = pd ? Object.keys(pd).length : 0;
+    const cr = S['creature:' + i.page];
+    const ep = S['video:ep' + i.n], lg = S['video:log' + i.n];
+    const tr = Object.entries(S).filter(([k, x]) => k.startsWith('tried:' + i.page + '#'));
+    const facts = [];
+    if (v) {
+      facts.push([T('Seções alcançadas', 'Secciones alcanzadas'), P.nsec ? `${meter(sec, P.nsec)}${sec}/${P.nsec}` : sec]);
+      if (P.ncy) facts.push([T('Teste-se: respostas certas', 'Comprueba tú: respuestas correctas'), `${meter(cy, P.ncy)}${cy}/${P.ncy}`]);
+      if (P.nproph || ps) facts.push([T('Profecias seladas', 'Profecías selladas'), P.nproph ? `${meter(ps, P.nproph)}${ps}/${P.nproph}` : ps]);
+      facts.push([T('Vídeo do episódio', 'Video del episodio'), ep ? T('assistido ✓', 'visto ✓') : T('ainda não', 'aún no'), 1]);
+      facts.push([T('Vídeo do diário de bordo', 'Video de la bitácora'), lg ? T('assistido ✓', 'visto ✓') : T('ainda não', 'aún no'), 1]);
+    }
+    const note = J.notes[i.page] || '';
+    return `<article class="isle" aria-labelledby="is-${i.n}">
+      <div class="isle-top">${stampSvg('i' + i.n, i.n, arc, !!v, ink, rot)}<div><h3 id="is-${i.n}"><a href="${i.page}.html">${esc(name)}</a></h3>
+      <div class="when">${v ? esc(T('Desembarque: ', 'Desembarco: ') + fmt(v.d)) : esc(T('Ainda não visitada', 'Aún no visitada'))}</div></div></div>
+      ${facts.length ? `<ul class="facts">${facts.map(([k, x, plain]) => `<li><span>${esc(k)}</span><span class="${plain ? 'w' : 'v'}">${plain ? esc(x) : x}</span></li>`).join('')}</ul>` : ''}
+      ${v ? `<div class="creature">${cr ? `<img src="${esc(cr.img)}" alt="${esc(cr.alt || '')}"><span>${esc(T('Conhecida: ', 'Conocida: ') + pick(cr))}</span>` : `<span class="blank" aria-hidden="true">?</span><span>${esc(T('A criatura desta ilha está esperando no guia de campo.', 'La criatura de esta isla espera en su guía de campo.'))}</span>`}</div>` : ''}
+      ${tr.length ? `<p class="tried">${esc(T('Experimentadas: ', 'Probado: '))}${tr.map(([k, x]) => `<a href="${esc(x.href || '#')}">${esc(pick(x))}</a>`).join(', ')}</p>` : ''}
+      ${!v && !note ? `<details class="later"><summary>${esc(T('Acrescente uma anotação antes de desembarcar', 'Agrega una nota antes de desembarcar'))}</summary>` : ''}
+      <label class="nl" for="note-${i.page}">${esc(T('Minhas anotações para esta ilha', 'Mis notas de esta isla'))}</label>
+      <textarea id="note-${i.page}" data-note="${i.page}" rows="3">${esc(note)}</textarea><div class="pnote" data-for="${i.page}">${esc(note)}</div>${!v && !note ? '</details>' : ''}
+    </article>`;
+  }).join('');
+
+  /* vault */
+  const vd = readKey('mw-vault') || {};
+  $('#jl-vault').innerHTML = VAULT.map(([id, ch, en, es], k) => {
+    const isl = Jn.ISLANDS[ch], reached = isl.page && S['visit:' + isl.page];
+    const mine = vd[id] !== undefined ? SURE[+vd[id]] : null;
+    return `<div class="vcard${reached ? ' opened' : ''}"><div class="tag">${esc(T('Carta do Cofre V', 'Carta de la Bóveda V') + (k + 1))}</div><p>${esc(T(en, es))}</p>
+      <p class="mine">${esc(mine ? T('Você a selou como: ', 'La sellaste como: ') + T(mine[0], mine[1]) : T('Ainda não selada (sele-a no Capítulo 1).', 'Aún sin sellar (séllala en el Capítulo 1).'))}</p>
+      <p class="open">${esc(reached ? T(`Abre no Capítulo ${ch}: você já chegou lá. ✓`, `Se abre en el Capítulo ${ch}: ya llegaste. ✓`) : T(`Abre no Capítulo ${ch}: ${isl.en}.`, `Se abre en el Capítulo ${ch}: ${isl.es}.`))}</p></div>`;
+  }).join('');
+
+  /* rooms */
+  $('#jl-rooms').innerHTML = Jn.ROOMS.map((r, k) => { const v = S['visit:' + r.page];
+    return `<a class="room" href="${r.page}.html">${stampSvg('r' + k, '★', ['', ''], !!v, INKS[(k + 1) % 3], ((k * 53) % 19) - 9, 70)}<span>${esc(pick(r))}</span><span class="when">${esc(v ? fmt(v.d) : T('ainda não', 'aún no'))}</span></a>`; }).join('');
+  const li = (arr, empty) => arr.length ? arr.join('') : `<li class="d">${esc(empty)}</li>`;
+  const byDate = (a, b) => (a[1].d || '').localeCompare(b[1].d || '');
+  $('#jl-solved').innerHTML = li(Object.entries(S).filter(([k]) => k.startsWith('solved:')).sort(byDate).map(([k, x]) => `<li>${esc(pick(x))} <span class="d">${esc(fmt(x.d))}</span></li>`), T('Nenhum ainda. Experimente a aba Desafios na Sala de Jogos.', 'Ninguno todavía. Prueba la pestaña de Acertijos en la Sala de Juegos.'));
+  const lab = readKey('mw-lab') || {}, cb = readKey('mw-casebook') || {};
+  const routes = Object.values(lab.routes || {}).reduce((s, r) => s + (Array.isArray(r) ? r.length : typeof r === 'object' && r ? Object.keys(r).length : 0), 0);
+  $('#jl-lab').innerHTML = `<li>${esc(T('Afirmações demonstradas no Laboratório de Demonstrações: ', 'Afirmaciones probadas en el Laboratorio: '))}<b>${(lab.proven || []).length}</b></li>`
+    + (routes ? `<li>${esc(T('Roteiros de demonstração redigidos: ', 'Rutas de prueba redactadas: '))}<b>${routes}</b></li>` : '')
+    + `<li>${esc(T('Demonstrações quebradas consertadas no Dossiê: ', 'Pruebas rotas reparadas en los Casos: '))}<b>${Object.keys(cb).length}</b></li>`;
+  $('#jl-tried').innerHTML = li(Object.entries(S).filter(([k]) => k.startsWith('tried:') && !Jn.ISLANDS.some(i => i.page && k.startsWith('tried:' + i.page + '#'))).sort(byDate)
+    .map(([k, x]) => `<li><a href="${esc(x.href || '#')}">${esc(pick(x))}</a> <span class="d">${esc(T(x.wen || '', x.wes || ''))}</span></li>`), T('Nada ainda. Toda sala tem alguma coisa para brincar.', 'Nada todavía. Cada sala tiene algo con qué jugar.'));
+
+  /* field guide */
+  $('#jl-guide').innerHTML = Jn.ISLANDS.filter(i => i.page).map(i => { const c = S['creature:' + i.page];
+    return c ? `<figure><img src="${esc(c.img)}" alt="${esc(c.alt || '')}" loading="lazy"><figcaption>${esc(pick(c))}<span>${esc(T('Capítulo ', 'Capítulo ') + i.n + ' · ' + fmt(c.d))}</span></figcaption></figure>`
+      : `<figure><div class="unmet" aria-hidden="true">?</div><figcaption>${esc(T('Ainda não conhecida', 'Aún no la conoces'))}<span>${esc(T('Capítulo ', 'Capítulo ') + i.n + ' · ' + pick(i))}</span></figcaption></figure>`; }).join('');
+
+  renderPet();
+  const g = $('#jl-general'); if (document.activeElement !== g) g.value = J.notes.general || '';
+  document.querySelector('.pnote[data-for=general]').textContent = J.notes.general || '';
+}
+
+/* notes and name save as you type */
+let tSave = 0;
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'jl-name') { Jn.set(J => { J.name = t.value.trim(); }); return; }
+  if (!t.dataset || !t.dataset.note) return;
+  const k = t.dataset.note;
+  Jn.set(J => { if (t.value.trim()) J.notes[k] = t.value; else delete J.notes[k]; });
+  const p = document.querySelector(`.pnote[data-for="${k}"]`); if (p) p.textContent = t.value;
+  clearTimeout(tSave); tSave = setTimeout(() => { $('#jl-saved').textContent = T('Anotações salvas neste navegador.', 'Notas guardadas en este navegador.'); }, 400);
+});
+document.querySelectorAll('.jl-lang button').forEach(b => b.addEventListener('click', () => { try { localStorage.setItem('mw-lang', b.dataset.lang); } catch (e) {} render(); }));
+window.addEventListener('storage', e => { if (e.key === Jn.KEY || e.key === 'mw-lang' || /^mw-/.test(e.key || '')) render(); });
+
+/* carry */
+const say = (id, msg, cls) => { const el = $(id); el.textContent = msg; el.className = 'say' + (cls ? ' ' + cls : ''); };
+const fileName = () => { const n = (Jn.get().name || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w-]+/g, '-').replace(/^-|-$/g, ''); return `travel-journal${n ? '-' + n : ''}-${Jn.today()}.json`; };
+function download() {
+  const blob = new Blob([JSON.stringify(Jn.bundle(), null, 1)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName();
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  return a.download;
+}
+$('#jl-print').addEventListener('click', () => window.print());
+$('#jl-dl').addEventListener('click', () => { const f = download(); say('#jl-say1', T(`Salvamos ${f} nos seus downloads.`, `Se guardó ${f} en tus descargas.`), 'ok'); });
+$('#jl-code').addEventListener('click', async () => {
+  const c = await Jn.toCode(), out = $('#jl-codeout');
+  out.value = c; out.hidden = false; $('#jl-copy').hidden = false; out.focus(); out.select();
+  say('#jl-say1', T(`Seu código de viagem está pronto (${c.length} caracteres). Copie e cole no outro aparelho, em “Trazer um diário”.`, `Tu código de viaje está listo (${c.length} caracteres). Cópialo y pégalo en el otro dispositivo, en «Traer un diario».`), 'ok');
+});
+$('#jl-copy').addEventListener('click', async () => {
+  const out = $('#jl-codeout');
+  try { await navigator.clipboard.writeText(out.value); say('#jl-say1', T('Copiado.', 'Copiado.'), 'ok'); }
+  catch (e) { out.focus(); out.select(); say('#jl-say1', T('Aperte Ctrl+C (ou ⌘C) para copiar o código selecionado.', 'Presiona Ctrl+C (o ⌘C) para copiar el código seleccionado.')); }
+});
+async function bringIn(text) {
+  try { const obj = await Jn.parse(text); const before = Object.keys(Jn.get().stamps).length; Jn.merge(obj); render();
+    const added = Object.keys(Jn.get().stamps).length - before;
+    say('#jl-say2', T(`Diário trazido${obj.journal.name ? ' de ' + obj.journal.name : ''}: ${added} carimbo novo${added === 1 ? '' : 's'}. As anotações foram combinadas.`, `Diario traído${obj.journal.name ? ' de ' + obj.journal.name : ''}: ${added} sello${added === 1 ? '' : 's'} nuevo${added === 1 ? '' : 's'}. Las notas se combinaron.`), 'ok');
+    $('#jl-paste').value = ''; $('#jl-file').value = '';
+  } catch (e) { say('#jl-say2', T('Isso não parece um diário do Modular Worlds. Confira se o código inteiro foi copiado, começando com MW.', 'Eso no parece un diario de Mundos Modulares. Revisa que se haya copiado el código completo, empezando con MW.'), 'bad'); }
+}
+$('#jl-in').addEventListener('click', async () => {
+  const f = $('#jl-file').files[0];
+  if (f) return bringIn(await f.text());
+  if ($('#jl-paste').value.trim()) return bringIn($('#jl-paste').value);
+  say('#jl-say2', T('Escolha um arquivo ou cole um código primeiro.', 'Primero elige un archivo o pega un código.'), 'bad');
+});
+$('#jl-pack').addEventListener('click', () => { const f = download(); $('#jl-clear').hidden = false; $('#jl-clear').focus();
+  say('#jl-say3', T(`Salvamos ${f}. Confira se ele está nos seus downloads e depois apague este navegador.`, `Se guardó ${f}. Revisa que esté en tus descargas y luego borra este navegador.`)); });
+$('#jl-clear').addEventListener('click', () => { Jn.clearAll(); $('#jl-clear').hidden = true; render();
+  say('#jl-say3', T('Apagado. Este navegador agora tem um diário em branco.', 'Listo. Este navegador ahora tiene un diario en blanco.'), 'ok'); });
+
+render();
+}
+</script>
+</body>
+</html>

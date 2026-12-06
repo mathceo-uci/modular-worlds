@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Baía da Amônia</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=78c28d5a2b" rel="stylesheet">
+<style>
+.bk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bk .pan{display:flex;flex-direction:column;gap:6px}
+.bk .row label{min-width:3.2em}
+.strip span{min-width:40px}
+</style>
+</head>
+<body>
+<nav aria-label="Seções do capítulo" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Desembarque</a><a href="#explore">Explore</a><a href="#prophecies">Profecias</a><a href="#theory">Teoria</a><a href="#arena">Arena</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#code">Missão de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diário de bordo</a><!-- /story:nav --><a href="studio.html">Ateliê</a>
+</div></nav>
+<figure class="opener"><img alt="Aquarela da Baía da Amônia: vapor sobe de fendas em falésias douradas acima de uma baía turquesa. Um calçadão passa por postes numerados de 13 a 25; lanternas azuis pendem dos postes 13, 17, 21 e 25, lanternas verdes dos postes 13, 19 e 25, e os postes 13 e 25, que têm as duas, brilham dourados. Uma molécula de amônia, N com três H, flutua perto das palavras AMMONIA BAY." height="800" src="../art/ch2.jpg" width="1600"></figure>
+<header class="band hero" id="landing"><div class="wrap">
+<div>
+<div class="kicker">Capítulo 2</div>
+<h1>Baía da Amônia</h1>
+<p class="lede">Um porto que faz arder os olhos, um segundo Livro e dois guardiões de Livros que não se falam há quarenta anos.</p>
+<!-- story:recap -->
+<p class="recap">Da última vez: a demonstração dissipou a neblina sobre Mojadito, e o Rei Mojul se lembrou de uma tripulação que selou um Cofre em 1974 e nunca voltou.</p>
+<!-- /story:recap -->
+<div aria-label="Cena de abertura do Episódio 2" class="episode">
+<p class="stage">O navio avança devagar numa neblina amarela. O ar cheira a armário de produtos de limpeza. Duas torres se encaram de lados opostos do porto, cada uma com uma janela acesa.</p>
+<p><span class="who">Lucía:</span> Amônia. Um nitrogênio, peso sete, e três hidrogênios. Mesma regra de casa: os três iguais, todos pares.</p>
+<p><span class="who">Mateo:</span> Então o Livro deles é 7 + 2 + 2 + 2 = 13, depois 19, depois 25… de seis em seis.</p>
+<p class="stage">Uma lanterna desce balançando numa corda a partir da torre da esquerda. Tem um bilhete amarrado nela.</p>
+<p><span class="who">Sofía</span> <span class="stage">(lendo)</span>: “A Guardiã da Água e eu já dividimos uma página. Desde então, nada. Digam-me: nossos Livros vão se encontrar de novo algum dia?”</p>
+<p><span class="who">Kevin:</span> Quarenta anos de silêncio por causa de aritmética.</p>
+<p><span class="who">Ana:</span> Então vamos dar a eles uma resposta que não dá para contestar.</p>
+</div>
+</div>
+<section aria-labelledby="col-h" class="forge">
+<h3 id="col-h" style="margin:0 0 4px">Colisão de Livros</h3>
+<p class="small" style="margin:0 0 10px">Cada Livro começa num peso e sobe de um passo em um passo. Os pesos em comum se acendem.</p>
+<div class="bk">
+<div class="pan"><h3>Livro A</h3>
+<div class="row"><label for="sa">início</label><input id="sa" max="500" min="1" type="number" value="9"></div>
+<div class="row"><label for="da">passo</label><input id="da" max="60" min="1" type="number" value="4"></div></div>
+<div class="pan"><h3>Livro B</h3>
+<div class="row"><label for="sb">início</label><input id="sb" max="500" min="1" type="number" value="13"></div>
+<div class="row"><label for="db">passo</label><input id="db" max="60" min="1" type="number" value="6"></div></div>
+</div>
+<div class="ctrl"><div><label for="pre">Predefinições</label><select id="pre">
+<option value="9,4,13,6">Água e amônia</option>
+<option value="9,4,11,4">4n + 1 e 4n + 3</option>
+<option value="5,6,8,9">Passos 6 e 9</option>
+<option value="9,4,11,8">Água e metano (carbono 3)</option>
+</select></div></div>
+<div class="legend"><span><i style="background:var(--sea)"></i>Livro A</span><span><i style="background:var(--brass)"></i>Livro B</span><span><i style="background:var(--ember)"></i>os dois</span></div>
+<div aria-label="Pesos do Livro A e do Livro B" class="strip" id="cstrip"></div>
+<p aria-live="polite" class="verdict" id="cout" style="margin-top:12px"></p>
+</section>
+</div></header>
+<section class="band"><div class="wrap"><details class="box sched"><summary>Dois calendários: trimestre (1 aula) ou semestre (3 aulas)</summary>
+<p class="small" style="margin:8px 0 0">As seções marcadas como <span class="path core">Essencial</span> são ensinadas nos dois calendários. As seções de <span class="path ext">Semestre</span> são dadas em aula no calendário semestral e ficam como leitura no trimestral. As missões de código <span class="path opt">Opcional</span> podem substituir problemas de Navegador em qualquer calendário. No calendário trimestral, notas de laboratório, notas de paradoxo, desafios, cantinhos do Ateliê, perguntas de estratégia e problemas de Navegador ou Cartógrafo são extensões que os estudantes escolhem.</p>
+<div class="two"><div><h3 style="margin:0">Trimestre (10 semanas)</h3><ol><li>Explorar a colisão de Livros, Teoremas 2.1–2.3 (uma demonstração completa), Corrida das colisões (15 min)</li></ol></div>
+<div><h3 style="margin:0">Semestre (15–16 semanas)</h3><ol><li>Explorar a colisão de Livros, a caixa de ferramentas do “se e somente se”, profecias</li><li>Teoremas 2.1–2.3 com demonstrações completas, a água encontra a amônia</li><li>Corrida das colisões e sua pergunta de estratégia, discussão cultural (quanto custa a amônia)</li></ol></div></div>
+<p class="small" style="margin:10px 0 0">Cada aula tem 50 minutos. <a href="index.html#instructors">Os dois calendários completos</a></p>
+</details></div></section>
+<section class="band" id="explore"><div class="wrap two">
+<div>
+<h2>Explore: quando dois Livros se encontram? <span class="path core">Essencial</span></h2>
+<p>O Livro da água é 9, 13, 17, … (início 9, passo 4). O Livro da amônia é 13, 19, 25, … (início 13, passo 6), porque 7 + 3<i class="v">h</i> cresce 6 quando cada hidrogênio cresce 2.</p>
+<figure class="spot"><img alt="Aquarela de três moléculas de amônia sobre uma baía amarela e enevoada: uma ficha N azul de peso 7 com três fichas H rosa. Os hidrogênios pesam 2, depois 4, depois 6, e as placas embaixo dizem 13, 19 e 25." height="600" loading="lazy" src="../art/spots/c2_ammonia.jpg" width="1200"><figcaption>Três hidrogênios, cada um 2 mais pesado: o Livro da amônia cresce 6.</figcaption></figure>
+<ol>
+<li>Encontre os cinco primeiros pesos dos dois Livros. A que distância eles estão?</li>
+<li>Teste 4<i class="v">n</i> + 1 contra 4<i class="v">n</i> + 3. Você consegue explicar o que vê numa frase?</li>
+<li>Teste os passos 6 e 9, com vários inícios diferentes. Quando eles se encontram? Com que frequência?</li>
+<li>Chute uma regra: dados dois inícios e dois passos, como saber se os Livros se encontram, e a que distância ficam os pesos em comum?</li>
+</ol>
+</div>
+<aside class="box tool">
+<h3>Caixa de ferramentas de demonstração: “se e somente se”</h3>
+<p>“<i class="v">P</i> se e somente se <i class="v">Q</i>” são duas afirmações numa só: <i class="v">P</i> ⇒ <i class="v">Q</i> e <i class="v">Q</i> ⇒ <i class="v">P</i>. Demonstre cada sentido separadamente e identifique-os.</p>
+<p style="margin:0">Neste capítulo você vai demonstrar um sentido da regra do encontro. O outro sentido precisa de uma ferramenta do Capítulo 3, então ele vai para o Cofre como profecia.</p>
+</aside>
+</div></section>
+<section class="band alt" id="prophecies"><div class="wrap">
+<h2>Profecias para selar <span class="path core">Essencial</span></h2>
+<p>Marque o quanto sua tripulação tem certeza antes de ler a teoria. A carta do Cofre V2, do Capítulo 1, também é aberta neste capítulo.</p>
+<div class="cards" id="cards"></div>
+</div></section>
+<section class="band" id="theory"><div class="wrap">
+<h2>Teoria: progressões, mdc e mmc <span class="path core">Essencial</span></h2>
+<div class="two">
+<div>
+<p>Um <b>Livro</b> com início <i class="v">s</i> e passo <i class="v">d</i> &gt; 0 é a progressão aritmética <i class="v">s</i>, <i class="v">s</i> + <i class="v">d</i>, <i class="v">s</i> + 2<i class="v">d</i>, …. Um número <i class="v">x</i> está nele exatamente quando <i class="v">x</i> ≥ <i class="v">s</i> e <i class="v">d</i> | <i class="v">x</i> − <i class="v">s</i>.</p>
+<p>Para inteiros positivos <i class="v">a</i>, <i class="v">b</i>: mdc(<i class="v">a</i>, <i class="v">b</i>) é o maior inteiro que divide os dois, e mmc(<i class="v">a</i>, <i class="v">b</i>) é o menor inteiro positivo que os dois dividem. Por exemplo, mdc(4, 6) = 2 e mmc(4, 6) = 12.</p>
+<figure class="spot"><img alt="Aquarela de um calendário do porto com os dias de 1 a 24 sobre o mar. Bandeiras verde-azuladas tremulam nos dias 4, 8, 12, 16, 20 e 24; bandeiras coral nos dias 6, 12, 18 e 24. Os dias 12 e 24 têm as duas bandeiras e são dourados. Uma balsa verde-azulada com a vela 4 e uma balsa coral com a vela 6 esperam embaixo." height="600" loading="lazy" src="../art/spots/c2_ferries.jpg" width="1200"><figcaption>A balsa 4 e a balsa 6 atracam juntas a cada 12 dias.</figcaption></figure>
+<div class="box thm"><h3>Teorema 2.1 (múltiplos comuns)</h3>
+<p style="margin:0">Todo múltiplo comum de <i class="v">a</i> e <i class="v">b</i> é múltiplo de mmc(<i class="v">a</i>, <i class="v">b</i>).</p></div>
+<div class="pf"><p><b>Demonstração.</b> Seja <i class="v">L</i> = mmc(<i class="v">a</i>, <i class="v">b</i>) e seja <i class="v">M</i> um múltiplo comum. Divida: <i class="v">M</i> = <i class="v">qL</i> + <i class="v">r</i> com 0 ≤ <i class="v">r</i> &lt; <i class="v">L</i> (Teorema 1.1). Tanto <i class="v">a</i> quanto <i class="v">b</i> dividem <i class="v">M</i> e <i class="v">qL</i>, então dividem <i class="v">r</i>. Se <i class="v">r</i> &gt; 0, ele seria um múltiplo comum positivo menor que <i class="v">L</i>. Logo <i class="v">r</i> = 0.</p></div>
+<div class="box thm"><h3>Teorema 2.2 (encontrou uma vez, encontra sempre)</h3>
+<p style="margin:0">Se <i class="v">x</i> está em dois Livros com passos <i class="v">d</i> e <i class="v">e</i>, então os pesos em comum a partir de <i class="v">x</i> são exatamente <i class="v">x</i>, <i class="v">x</i> + <i class="v">L</i>, <i class="v">x</i> + 2<i class="v">L</i>, …, onde <i class="v">L</i> = mmc(<i class="v">d</i>, <i class="v">e</i>).</p></div>
+<div class="pf"><p><b>Demonstração.</b> Um número <i class="v">y</i> ≥ <i class="v">x</i> está nos dois Livros exatamente quando <i class="v">d</i> | <i class="v">y</i> − <i class="v">x</i> e <i class="v">e</i> | <i class="v">y</i> − <i class="v">x</i> (ele já passou dos dois inícios). Pelo Teorema 2.1, isso acontece exatamente quando <i class="v">L</i> | <i class="v">y</i> − <i class="v">x</i>.</p></div>
+</div>
+<div>
+<div class="box thm"><h3>Teorema 2.3 (um teste para o nunca)</h3>
+<p style="margin:0">Se os Livros com inícios <i class="v">s</i>, <i class="v">t</i> e passos <i class="v">d</i>, <i class="v">e</i> têm um peso em comum, então mdc(<i class="v">d</i>, <i class="v">e</i>) divide <i class="v">s</i> − <i class="v">t</i>.</p></div>
+<div class="pf"><p><b>Demonstração.</b> Se <i class="v">s</i> + <i class="v">id</i> = <i class="v">t</i> + <i class="v">je</i>, então <i class="v">s</i> − <i class="v">t</i> = <i class="v">je</i> − <i class="v">id</i>. Seja <i class="v">g</i> = mdc(<i class="v">d</i>, <i class="v">e</i>). Ele divide <i class="v">d</i> e <i class="v">e</i>, então divide <i class="v">je</i> − <i class="v">id</i>.</p></div>
+<p><b>Usando ao contrário (a contrapositiva):</b> se mdc(<i class="v">d</i>, <i class="v">e</i>) não divide <i class="v">s</i> − <i class="v">t</i>, os Livros nunca se encontram. Para 4<i class="v">n</i> + 1 e 4<i class="v">n</i> + 3: mdc(4, 4) = 4 não divide 2. A carta do Cofre V2 está <b>quebrada</b>.</p>
+<figure class="spot"><img alt="Aquarela de duas fileiras de pedras de travessia numa baía verde-azulada. As pedras verde-azuladas são numeradas 1, 5, 9, 13, 17, 21, 25 e as pedras coral 2, 8, 14, 20, 26. Nenhum número está nas duas fileiras. Uma placa diz gcd(4, 6) = 2." height="600" loading="lazy" src="../art/spots/c2_never.jpg" width="1200"><figcaption>Pedras ímpares e pedras pares nunca se encontram: 2 não divide 1 − 2.</figcaption></figure>
+<div class="box thm"><h3>A água encontra a amônia</h3>
+<p style="margin:0">mdc(4, 6) = 2 divide 13 − 9 = 4, e 13 está nos dois Livros. Pelo Teorema 2.2, os pesos em comum são 13, 25, 37, 49, …: de 12 em 12, os pesos que deixam resto 1 na divisão por 12.</p></div>
+<p>A pergunta dos Guardiões tem resposta: seus Livros se encontram de novo a cada 12 páginas de peso, para sempre. A recíproca do Teorema 2.3 (se o mdc divide a diferença, os Livros se encontram, sim) espera no Cofre pelo Capítulo 3.</p>
+</div>
+</div>
+</div></section>
+<section class="band"><div class="wrap"><h2>Exemplos resolvidos e teste-se</h2><div class="exgrid"><div class="ex"><h3>Exemplo 2.1: mdc e mmc listando</h3><p><b>Pergunta.</b> Encontre mdc(24, 36) e mmc(24, 36).</p><p><b>Solução.</b> Divisores de 24: 1, 2, 3, 4, 6, 8, 12, 24. Divisores de 36: 1, 2, 3, 4, 6, 9, 12, 18, 36. O maior em comum é 12. Múltiplos de 36: 36, 72, … e 72 é o primeiro que 24 divide. Então mdc = 12 e mmc = 72.</p></div><div class="ex"><h3>Exemplo 2.2: dois Livros que se encontram</h3><p><b>Pergunta.</b> Os Livros (início 3, passo 4) e (início 5, passo 6) se encontram?</p><p><b>Solução.</b> Liste-os: 3, 7, <b>11</b>, 15, … e 5, <b>11</b>, 17, … Eles se encontram em 11 e depois a cada mmc(4, 6) = 12 (Teorema 2.2): 11, 23, 35, …</p></div><div class="ex"><h3>Exemplo 2.3: dois Livros que nunca se encontram</h3><p><b>Pergunta.</b> 4<i class="v">n</i> + 1 e 4<i class="v">n</i> + 3 algum dia têm um número em comum?</p><p><b>Solução.</b> Os passos têm mdc 4, e os inícios diferem em 2. Como 4 não divide 2, o Teorema 2.3 diz que nunca.</p></div></div><div class="box cy"><h3>Teste-se</h3><p class="small" style="margin:0 0 4px">Digite uma resposta e aperte Conferir. Aparece uma dica se ainda não estiver certo.</p><div class="cyq" data-a="6" data-hint="Liste os divisores de 18 e fique com os que dividem 30." data-kind="num" data-show="6"><label for="cy14">mdc(18, 30) = ?</label><div class="row2"><input autocomplete="off" id="cy14"><button class="ck">Conferir</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="90" data-hint="Percorra os múltiplos de 30 até que 18 divida um deles." data-kind="num" data-show="90"><label for="cy15">mmc(18, 30) = ?</label><div class="row2"><input autocomplete="off" id="cy15"><button class="ck">Conferir</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="22" data-hint="Liste algumas páginas de cada Livro." data-kind="num" data-show="22 (2, 12, 22 e 7, 22), depois a cada 30"><label for="cy16">Os Livros (início 2, passo 10) e (início 7, passo 15): qual é o primeiro peso em comum?</label><div class="row2"><input autocomplete="off" id="cy16"><button class="ck">Conferir</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="não" data-hint="Compare mdc(6, 9) com a diferença dos inícios." data-kind="word" data-show="não: mdc(6, 9) = 3 não divide 2 − 1 = 1"><label for="cy17">Os Livros (início 1, passo 6) e (início 2, passo 9) algum dia se encontram? (sim ou não)</label><div class="row2"><input autocomplete="off" id="cy17"><button class="ck">Conferir</button></div><div aria-live="polite" class="fb"></div></div></div></div></section>
+<section class="band"><div class="wrap"><aside aria-labelledby="n-f13" class="box note"><span class="nk">Nota de paradoxo</span><h3 id="n-f13">Sexta-feira 13 é o dia 13 mais comum</h3><p>O dia 13 de um mês deveria cair em cada dia da semana com a mesma frequência, uma vez a cada sete.</p><div class="guess" data-for="rv-f13" data-right="b"><span class="q">O dia 13 tem a mesma chance de cair em qualquer dia da semana?</span><button aria-pressed="false" data-g="a">Sim, no fim se equilibra</button><button aria-pressed="false" data-g="b">Não</button></div><div class="reveal" hidden id="rv-f13"><p class="verdict" data-msg="No ciclo de 400 anos do calendário há 4800 dias 13, e a sexta-feira fica com a maior parte: 688."></p><div aria-label="Dias 13 num ciclo de 400 anos por dia da semana: domingo 687, segunda 685, terça 685, quarta 687, quinta 684, sexta 688, sábado 684." class="nout" id="f13bars" role="img"></div><div class="ctrl"><div><label for="f13y">Ano</label><input id="f13y" max="3000" min="1600" type="number" value="2027"></div><button id="f13go">Encontrar suas sextas-feiras 13</button></div><div aria-live="polite" class="nout" id="f13out"></div><p style="margin-top:10px"><b>Por quê.</b> A regra dos anos bissextos se repete a cada 400 anos, e esses 400 anos têm 146.097 dias, exatamente 20.871 semanas: é aí que o calendário e a semana se encontram de novo, um múltiplo comum como os deste capítulo. Então o padrão inteiro se repete com as mesmas contagens para sempre. E 4800 = 7 · 685 + 5, então os dias 13 não podem se dividir igualmente entre 7 dias da semana: alguns dias precisam ganhar mais. Bônus: todo ano tem pelo menos uma sexta-feira 13. Você consegue ver por quê?</p></div></aside></div></section>
+<section class="band alt" id="arena"><div class="wrap game">
+<div>
+<h2>Arena: Corrida das colisões <span class="path core">Essencial</span></h2>
+<p>Aparecem dois Livros. Encontre o primeiro peso em comum, ou declare “nunca”. Em aula, as tripulações apostam corrida em quadros brancos e precisam justificar o “nunca” com o Teorema 2.3 para que ele valha.</p>
+<div class="box tool" style="margin-top:18px">
+<h3>Pergunta de estratégia</h3>
+<p style="margin:0">Listar os dois Livros funciona, mas é lento quando os passos são grandes. Depois que você sabe que os Livros se encontram, como achar o primeiro peso em comum mais rápido? (Você vai ter um método rápido no Capítulo 7.)</p>
+</div>
+</div>
+<div class="forge">
+<p class="small" style="margin:0;text-align:center">Onde estes Livros se encontram pela primeira vez?</p>
+<p class="big" id="rq" style="font-size:clamp(22px,3.4vw,30px)"></p>
+<div class="ctrl" style="justify-content:center;margin-top:0">
+<div><label for="ra">Primeiro peso em comum</label><input id="ra" min="1" type="number"></div>
+<button class="primary" id="rcheck">Conferir</button>
+<button class="o" id="rnever">Nunca</button>
+</div>
+<p aria-live="polite" class="verdict" id="rout"></p>
+<p class="small" id="rstreak" style="text-align:center">Sequência: 0</p>
+<div style="text-align:center"><button id="rnext">Próximo par</button></div>
+</div>
+</div></section>
+<section class="band" id="culture"><div class="wrap two">
+<div>
+<h2>Cultura: ciclos que se encontram, e quanto custa a amônia <span class="path core">Essencial</span></h2>
+<p><b>Calendários são Livros.</b> Uma semana se repete a cada 7 dias e o padrão dos meses se repete no seu próprio ciclo; perguntar quando uma data cai de novo no mesmo dia da semana é uma pergunta de colisão. O Tzolk'in maia combina 13 números de dias com 20 nomes de dias. Como 13 e 20 não têm fator em comum, todo número encontra todo nome, e o ciclo se fecha depois de 13 × 20 = 260 dias. No Capítulo 7 você vai conhecer seu parceiro, o Haab' de 365 dias, e uma colisão bem mais difícil.</p>
+<figure class="spot"><img alt="Aquarela de chuva sobre plantações verdes. Um rio desce das plantações até uma baía verde-azulada, e algas verdes florescem onde o rio encontra o mar." height="600" loading="lazy" src="../art/spots/c2_runoff.jpg" width="1200"><figcaption>A chuva leva o excesso de fertilizante rio abaixo, onde ele alimenta algas.</figcaption></figure>
+<p><b>A amônia alimenta o mundo.</b> Desde que Fritz Haber e Carl Bosch aprenderam a fazer amônia a partir do ar, no início do século XX, ela se tornou a base da maior parte dos fertilizantes nitrogenados e, segundo estimativas comuns, perto da metade das pessoas do mundo é alimentada por plantações cultivadas com ela.</p>
+<p><b>E ela viaja.</b> A chuva leva o excesso de fertilizante para bueiros e rios, como o rio Santa Ana, onde ele alimenta algas que consomem o oxigênio da água.</p>
+</div>
+<aside class="box thm">
+<h3>Converse com sua tripulação</h3>
+<p>Os guardiões dos Livros moram rio acima e rio abaixo um do outro. Quem paga quando a amônia escorre de uma plantação: o agricultor, a cidade rio abaixo ou os peixes?</p>
+<p style="margin:0">O que você precisaria medir para saber se a água do seu próprio bairro é afetada?</p>
+</aside>
+</div></section>
+<section class="band alt" id="problems"><div class="wrap">
+<h2>Problemas <span class="path core">Essencial</span></h2>
+<p class="small">Respostas curtas para todos os problemas de Grumete e dicas para os problemas de Navegador abrem com um clique. Para treinar sem limite com correção na hora, use o <a href="practice.html#ch2">Baralho de Prática</a>.</p><div class="tiers full"><div class="tier"><h3>Grumete</h3><ol><li>Liste todos os pesos abaixo de 100 que estão nos dois Livros, o da água e o da amônia.<details><summary>Resposta</summary>13, 25, 37, 49, 61, 73, 85, 97.</details></li><li>Encontre o mdc e o mmc de 6 e 9, de 12 e 18, e de 7 e 13.<details><summary>Resposta</summary>3 e 18; 6 e 36; 1 e 91.</details></li><li>Os Livros (início 5, passo 6) e (início 8, passo 9) se encontram? Se sim, onde pela primeira vez?<details><summary>Resposta</summary>Sim: mdc(6, 9) = 3 divide 3. Primeiro peso em comum 17, depois a cada 18.</details></li><li>O carbono pesa 3 numa terra distante, então o metano (um carbono, quatro hidrogênios pares iguais) pesa 3 + 4<i class="v">h</i>. Mostre que o metano nunca tem um peso em comum com a água.<details><summary>Resposta</summary>O metano pesa 3 + 4<i class="v">h</i>, que deixa resto 3 na divisão por 4. Os pesos da água deixam resto 1.</details></li><li>Encontre mdc(84, 120) e mmc(84, 120).<details><summary>Resposta</summary>12 e 840.</details></li><li>Encontre mdc(17, 51) e mmc(17, 51).<details><summary>Resposta</summary>17 e 51, já que 17 | 51.</details></li><li>Dois faróis piscam juntos e depois a cada 8 e a cada 12 segundos. Quando vão piscar juntos de novo?<details><summary>Resposta</summary>Depois de mmc(8, 12) = 24 segundos.</details></li><li>Os Livros (início 4, passo 10) e (início 9, passo 15) se encontram? Onde pela primeira vez?<details><summary>Resposta</summary>Sim: 4, 14, 24 e 9, 24. Primeiro em 24, depois a cada 30.</details></li><li>Os Livros (início 2, passo 8) e (início 5, passo 12) se encontram?<details><summary>Resposta</summary>Nunca: mdc(8, 12) = 4 não divide 5 − 2 = 3.</details></li><li>Liste todos os números positivos que dividem tanto 60 quanto 84.<details><summary>Resposta</summary>1, 2, 3, 4, 6, 12: os divisores de mdc(60, 84) = 12.</details></li><li>Encontre dois pares diferentes de números com mdc 6 e mmc 72.<details><summary>Resposta</summary>Por exemplo, 6 e 72, ou 18 e 24.</details></li><li>Liste os três primeiros pesos em comum dos Livros (início 3, passo 5) e (início 1, passo 7).<details><summary>Resposta</summary>8, 43, 78: a cada mmc(5, 7) = 35 a partir de 8.</details></li></ol></div><div class="tier"><h3>Navegador</h3><ol><li>Demonstre que, se <i class="v">a</i> | <i class="v">b</i>, então mmc(<i class="v">a</i>, <i class="v">b</i>) = <i class="v">b</i> e mdc(<i class="v">a</i>, <i class="v">b</i>) = <i class="v">a</i>.<details><summary>Dica</summary>Se <i class="v">b</i> = <i class="v">a</i><i class="v">k</i>, então <i class="v">a</i> divide os dois números e nenhum número maior divide <i class="v">a</i>. E <i class="v">b</i> é múltiplo dos dois.</details></li><li>Demonstre que um número está nos dois Livros, o da água e o da amônia, se e somente se é pelo menos 13 e deixa resto 1 na divisão por 12.<details><summary>Dica</summary>Os pesos em comum começam em 13 e se repetem a cada mmc(4, 6) = 12 (Teorema 2.2).</details></li><li>Três Livros: água (passo 4), amônia (passo 6) e um Livro com início 13 e passo 10. Encontre todos os pesos em comum e demonstre sua resposta.<details><summary>Resposta</summary>13, 73, 133, …: a cada 60 = mmc(4, 6, 10), começando em 13.</details></li><li>Demonstre que dois pesos em comum consecutivos de dois Livros (passos <i class="v">d</i> e <i class="v">e</i>) diferem exatamente em mmc(<i class="v">d</i>, <i class="v">e</i>).<details><summary>Dica</summary>A diferença de dois pesos em comum é um múltiplo comum de <i class="v">d</i> e <i class="v">e</i> (Teorema 2.1).</details></li><li>Demonstre que mdc(<i class="v">n</i>, <i class="v">n</i> + 1) = 1 para todo <i class="v">n</i> positivo.<details><summary>Dica</summary>Um divisor comum divide a diferença, que é 1.</details></li><li>Demonstre: se mdc(<i class="v">a</i>, <i class="v">b</i>) = <i class="v">d</i>, então mdc(<i class="v">a</i>/<i class="v">d</i>, <i class="v">b</i>/<i class="v">d</i>) = 1.<details><summary>Dica</summary>Se <i class="v">k</i> divide tanto <i class="v">a</i>/<i class="v">d</i> quanto <i class="v">b</i>/<i class="v">d</i>, então <i class="v">k</i><i class="v">d</i> divide <i class="v">a</i> e <i class="v">b</i>.</details></li></ol></div><div class="tier"><h3>Cartógrafo</h3><ol><li>Conjecture uma fórmula que relacione mdc(<i class="v">a</i>, <i class="v">b</i>), mmc(<i class="v">a</i>, <i class="v">b</i>) e <i class="v">ab</i>. Teste em vinte pares. (Você vai demonstrá-la no Capítulo 5.)</li><li>Demonstre a recíproca do Teorema 2.3 no caso especial mdc(<i class="v">d</i>, <i class="v">e</i>) = 1 e <i class="v">e</i> ≤ 5, conferindo os restos.</li><li>Quais pares de Livros se encontram logo nas primeiras páginas? Descreva todos.</li></ol></div></div>
+</div></section>
+<section class="band" id="code"><div class="wrap">
+<h2>Missão de código: faça Livros colidirem em Python <span class="path opt">Opcional</span></h2>
+<p>Estas células rodam Python de verdade no seu navegador. A primeira execução carrega o Python (cerca de 10 MB, uma vez só).</p>
+<div id="cells"></div>
+<p aria-live="polite" class="small" id="pystat"></p>
+</div></section>
+<section class="band alt"><div class="wrap"><div class="box tool"><h3>Cantinho do Ateliê</h3><p style="margin:0">Quando dois Livros se encontram? Ouça na <a href="sound.html#multiples">máquina de múltiplos</a> (água e amônia se encontram a cada 12 batidas; alguns Livros nunca se encontram), bata palmas em <a href="sound.html#phase">palmas em defasagem</a> ou veja como pétalas na <a href="workshop.html#gears">Loja de Engrenagens</a>.</p></div></div></section>
+<section class="band"><div class="wrap"><div class="box tool"><h3>Estação de Campo</h3><p style="margin:0">Onde mdc e mmc são usados: ninhadas de cigarras que se encontram a cada 221 anos, engrenagens que se desgastam por igual e luzes que piscam juntas. <a class="btn" href="field.html#ch2">Abrir a Estação de Campo</a></p></div></div></section>
+<section class="band"><div class="wrap"><div class="box thm"><h3>Laboratório de Demonstrações</h3><p style="margin:0">Produza os três teoremas deste capítulo linha por linha no caderno: múltiplos comuns, encontrou uma vez, encontra sempre, e o teste para o nunca. Cada receita termina com um relatório. <a class="btn" href="lab.html#ch2">Abrir as receitas deste capítulo</a></p></div></div></section>
+<section class="band alt" id="logbook"><div class="wrap two">
+<div>
+<h2>Registro <span class="path core">Essencial</span></h2>
+<ul class="log2">
+<li><b>Livros</b> são progressões aritméticas: <i class="v">x</i> está no Livro(<i class="v">s</i>, <i class="v">d</i>) quando <i class="v">x</i> ≥ <i class="v">s</i> e <i class="v">d</i> | <i class="v">x</i> − <i class="v">s</i>.</li>
+<li><b>Teorema 2.1:</b> múltiplos comuns são múltiplos do mmc.</li>
+<li><b>Teorema 2.2:</b> depois que dois Livros se encontram, eles se encontram a cada mmc(<i class="v">d</i>, <i class="v">e</i>).</li>
+<li><b>Teorema 2.3:</b> se eles se encontram, mdc(<i class="v">d</i>, <i class="v">e</i>) divide a diferença dos inícios.</li>
+</ul>
+</div>
+<div>
+<h3>Profecias abertas neste capítulo</h3>
+<ul class="log2">
+<li>Carta do Cofre V2, “quaisquer dois Livros se encontram”: <b>quebrada</b> (4<i class="v">n</i> + 1 e 4<i class="v">n</i> + 3).</li>
+<li>2.1, “água e amônia se encontram a cada 24”: <b>quebrada</b> (a cada 12).</li>
+<li>2.2, “encontrou uma vez, encontra sempre”: <b>cumprida</b> (Teorema 2.2).</li>
+<li>A 2.3 espera pelo Capítulo 3.</li>
+</ul>
+<p class="stage" style="margin-top:16px">Duas lanternas balançam sobre o porto no mesmo instante. Em algum lugar na neblina, uma porta se abre. A tripulação já se foi, seguindo uma coluna de faíscas no horizonte: uma ilha onde, dizem, os ferreiros conseguem equilibrar qualquer coisa.</p>
+</div>
+</div></section>
+<!-- story:log -->
+<section aria-labelledby="shiplog-h" class="band story" id="shiplog"><div class="wrap two">
+<div class="shiplog">
+<h2 id="shiplog-h">Diário de bordo <span class="path story">História</span></h2>
+<p class="logby">Lucía · saindo da Baía da Amônia</p>
+<figure class="epvideo logvideo"><video aria-label="Diário de bordo, Capítulo 2, lido por Lucía em inglês. Narrado sobre as aquarelas do capítulo; as legendas estão na tela e o texto completo está logo abaixo." controls playsinline poster="../video/log2-en.jpg" preload="none"><source src="../video/log2-en.mp4" type="video/mp4"></video><figcaption>▶ Assista ao diário de bordo (61 s, lido por Lucía em inglês, legendas na tela).</figcaption></figure>
+<p>As duas torres acenderam suas lanternas no mesmo instante hoje à noite, a primeira vez em quarenta anos, diz o capitão do porto. Tudo o que fizemos foi aritmética: os Livros se encontram a cada 12, então os Guardiões podem dividir uma página de novo. Eles não se abraçaram. Mas trocaram livros.</p><p>Ajudei o Guardião da Água a carregar o dele escada abaixo. Dentro da capa, em caneta esferográfica desbotada, não a tinta que eles usam aqui: TRIPULAÇÃO DE 74. Seis assinaturas. Duas batem com a letra dos Guardiões. Uma está riscada com tanta força que a caneta rasgou o papel.</p><p>Perguntei quem tinha riscado. O Guardião da Água olhou para além de mim, para El Gran Pesado esperando no cais, e disse: “Pergunte a ele quanto custa uma demonstração no Mercado.”</p><p>Canetas esferográficas. Alguém aqui veio do nosso mundo.</p>
+</div>
+<aside aria-labelledby="fg-h" class="fguide">
+<h3 id="fg-h">Guia de campo: Amonitas <span class="small">(caracóis de amônia)</span></h3>
+<img alt="Aquarela de um caracol em espiral numa pedra envolta em neblina amarela. Sua concha tem três câmaras marcadas 13, 19 e 25, e uma etiqueta na pedra diz 57." height="800" loading="lazy" src="../art/creature2.jpg" width="1200">
+<p>Caracóis em espiral da Baía da Amônia. Cada nova câmara da concha pesa tanto quanto a próxima molécula de amônia: 13, depois 19, 25, 31, … (cada uma 6 a mais). Os Guardiões usam conchas vazias como peso de papel.</p>
+<ol><li>Quanto pesa uma concha com <i class="v">n</i> câmaras?<details><summary>Resposta</summary>13 + 19 + … + (6<i class="v">n</i> + 7) = 3<i class="v">n</i>² + 10<i class="v">n</i>. Conferindo: 3 câmaras pesam 13 + 19 + 25 = 57 = 27 + 30.</details></li><li>O Guardião da Água só guarda conchas cujo peso está no Livro da Água. Quais conchas ele guarda?<details><summary>Resposta</summary>As que têm um número ímpar de câmaras. Se <i class="v">n</i> = 2<i class="v">j</i> + 1, o peso é 12<i class="v">j</i>² + 32<i class="v">j</i> + 13, que é 1 a mais que um múltiplo de 4. Se <i class="v">n</i> é par, 3<i class="v">n</i>² + 10<i class="v">n</i> é múltiplo de 4.</details></li></ol>
+<!-- court:overheard --><div class="overheard"><p><b>Ouvido na ilha.</b> Espira: “4 | c e 6 | c, então 24 | c.” Concha: “Só mmc(4, 6) = 12 tem que dividir c.” Quem tem razão? <a href="games.html#court-lcm">Resolva no Tribunal das Criaturas →</a></p></div><!-- /court:overheard -->
+</aside>
+</div></section>
+<!-- /story:log -->
+<section class="band"><div class="wrap pager"><a href="ch1.html">← Capítulo 1: Mojadito</a><a href="index.html">Sumário</a><a href="ch3.html">Capítulo 3: A Forja de Euclides →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds, Capítulo 2 · rascunho · UCI Math CEO<br><span class="credit">Estilo aquarela inspirado nas ilustrações de Roberto Forero para o Math CEO.</span></div></footer>
+<script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="book.js?v=23266f961c"></script>
+<script>
+{
+const {$,gcd,lcm}=MW;
+const neg=n=>String(n).replace('-','\u2212');
+const inB=(x,s,d)=>x>=s&&(x-s)%d===0;
+function firstMeet(s,d,t,e){if((s-t)%gcd(d,e)!==0)return null;for(let x=Math.max(s,t);x<=Math.max(s,t)+lcm(d,e);x++)if(inB(x,s,d)&&inB(x,t,e))return x;return null}
+
+/* hero */
+function drawC(){
+  const s=+$('#sa').value,d=+$('#da').value,t=+$('#sb').value,e=+$('#db').value;
+  if(!(s>0&&d>0&&t>0&&e>0&&d<=60&&e<=60&&s<=500&&t<=500)){$('#cout').textContent='Use inícios até 500 e passos de 1 a 60.';return}
+  const lo=Math.min(s,t),hi=Math.max(s,t)+Math.max(3*lcm(d,e),40),nums=[];
+  for(let x=lo;x<=hi&&nums.length<56;x++){const a=inB(x,s,d),b=inB(x,t,e);if(a||b)nums.push(`<span class="${a&&b?'both':a?'w':'a'}">${x}</span>`)}
+  $('#cstrip').innerHTML=nums.join('');
+  const m=firstMeet(s,d,t,e),g=gcd(d,e),o=$('#cout');
+  if(m===null){o.textContent=`Nunca: mdc(${d}, ${e}) = ${g} não divide ${s} − ${t} = ${neg(s-t)}.`;o.className='verdict no'}
+  else{o.textContent=`Primeiro peso em comum ${m}, depois a cada mmc(${d}, ${e}) = ${lcm(d,e)}.`;o.className='verdict ok'}
+}
+['sa','da','sb','db'].forEach(id=>$('#'+id).addEventListener('input',drawC));
+$('#pre').addEventListener('change',e=>{const[a,b,c,d]=e.target.value.split(',');$('#sa').value=a;$('#da').value=b;$('#sb').value=c;$('#db').value=d;drawC()});
+drawC();
+
+/* prophecies */
+MW.cards($('#cards'),[
+ {id:'p21',t:'Os Livros da água e da amônia se encontram a cada 24.',s:'Decidida pelo Teorema 2.2'},
+ {id:'p22',t:'Se dois Livros se encontram uma vez, eles se encontram infinitas vezes, em pesos igualmente espaçados.',s:'Decidida pelo Teorema 2.2'},
+ {id:'p23',t:'Se mdc(d, e) divide a diferença dos inícios, os dois Livros se encontram, sim.',s:'Decidida no Capítulo 3 (Bézout)'}],'mw-ch2',i=>'Profecia 2.'+(i+1));
+
+/* arena */
+const R={q:null,streak:0,done:false};
+const rnd=n=>Math.floor(Math.random()*n);
+function nextR(){const d=2+rnd(9),e=2+rnd(9),s=1+rnd(25),t=1+rnd(25);R.q=[s,d,t,e];R.ans=firstMeet(s,d,t,e);R.done=false;
+  $('#rq').textContent=`início ${s}, passo ${d}   e   início ${t}, passo ${e}`;$('#ra').value='';$('#rout').textContent='';$('#rout').className='verdict'}
+function say(ok,msg){if(R.done)return;R.done=true;R.streak=ok?R.streak+1:0;$('#rout').textContent=msg;$('#rout').className='verdict '+(ok?'ok':'no');$('#rstreak').textContent='Sequência: '+R.streak}
+const why=()=>{const[s,d,t,e]=R.q;return `gcd(${d}, ${e}) = ${gcd(d,e)} e ${s} − ${t} = ${neg(s-t)}`};
+$('#rcheck').addEventListener('click',()=>{const v=parseInt($('#ra').value,10);if(!(v>0)){$('#rout').textContent='Digite primeiro um peso.';return}
+  if(R.ans===null)say(false,`Eles nunca se encontram: ${why()}.`);else say(v===R.ans,v===R.ans?`Isso! ${v}, depois a cada ${lcm(R.q[1],R.q[3])}.`:`Quase: o primeiro peso em comum é ${R.ans}.`)});
+$('#rnever').addEventListener('click',()=>{if(R.ans===null)say(true,`Nunca, demonstrado: ${why()}, e o mdc não divide a diferença.`);else say(false,`Eles se encontram, sim, primeiro em ${R.ans}.`)});
+$('#rnext').addEventListener('click',nextR);nextR();
+
+/* code */
+MW.cells($('#cells'),[
+{t:'Célula 1 · Livros e suas colisões',c:`def book(start, step, n=50):
+    return [start + step * i for i in range(n)]
+
+water = book(9, 4)
+ammonia = book(13, 6)
+shared = sorted(set(water) & set(ammonia))
+print("em comum:", shared[:8])
+print("intervalos:", [b - a for a, b in zip(shared, shared[1:])][:7])`},
+{t:'Célula 2 · o teste do mdc',c:`from math import gcd
+
+def meet(s, d, t, e):
+    """Primeiro peso em comum do Book(s, d) e do Book(t, e), ou None."""
+    if (s - t) % gcd(d, e):
+        return None          # Teorema 2.3
+    x = max(s, t)
+    while not ((x - s) % d == 0 and (x - t) % e == 0):
+        x += 1
+    return x
+
+for q in [(9, 4, 13, 6), (9, 4, 11, 4), (5, 6, 8, 9), (9, 4, 11, 8)]:
+    print(q, meet(*q))
+# Missão: o laço while com certeza para sempre que o teste do mdc passa? Essa é a Profecia 2.3.`},
+{t:'Célula 3 · caçando uma fórmula (Cartógrafo 1)',c:`from math import gcd
+for a, b in [(4, 6), (6, 9), (12, 18), (7, 13), (20, 30), (21, 6)]:
+    l = a * b // gcd(a, b)     # isto é mesmo o mmc? confira também na força bruta
+    brute = next(m for m in range(1, a * b + 1) if m % a == 0 and m % b == 0)
+    print(a, b, "mdc", gcd(a, b), "mmc", brute, "mdc*mmc", gcd(a, b) * brute, "a*b", a * b)`}],
+{status:$('#pystat')});
+}
+</script>
+<script src="notes.js?v=011c114ea0"></script>
+<script src="practice.js?v=0feca3eda1"></script>
+</body>
+</html>

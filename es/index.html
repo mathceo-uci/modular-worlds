@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Modular Worlds</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=78c28d5a2b" rel="stylesheet">
+<style>
+.cover .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:820px){.cover .wrap{grid-template-columns:minmax(0,1fr)}}
+.map{border-radius:16px;overflow:hidden}
+.map img{display:block;width:100%;height:auto}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.how div{border-top:4px solid var(--sea);padding-top:10px}
+.how h4{margin:0 0 4px;font-size:17px}
+.how p{margin:0}
+.howgroup{margin:26px 0 0}
+.howgroup>h3{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.howgroup>h3 .sub{font-size:15px;font-weight:400;color:var(--mute)}
+.howgroup>p.small{margin:0 0 12px}
+.g-ch .how div{border-color:var(--sea)}.g-lab .how div{border-color:var(--brass)}.g-room .how div{border-color:var(--ember)}.g-use .how div{border-color:var(--mute)}
+.howintro{max-width:72ch}
+</style>
+</head>
+<body>
+<nav aria-label="Secciones del libro" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#map">Capítulos</a><a href="#how">Cómo funciona este libro</a><a href="#instructors">Para docentes</a><a href="lab.html">Laboratorio de Pruebas</a><a href="field.html">Estación de Campo</a><a href="practice.html">Práctica</a><a href="rooms.html">Laboratorios y salas</a>
+</div></nav>
+<header class="band hero cover"><div class="wrap">
+<div>
+<div class="kicker">Un primer curso juguetón de teoría de números</div>
+<h1>Modular Worlds</h1>
+<p class="lede">Seis estudiantes, un barco y un archipiélago donde la química de cada isla esconde un teorema. Once tierras, diez semanas: paridad y divisibilidad, Euclides, ecuaciones diofánticas, primos, congruencias, el Teorema Chino del Resto, Fermat, RSA y sumas de dos cuadrados.</p>
+<p>Escrito para estudiantes de matemáticas y de ciencias de la computación en un curso de los primeros años. No hace falta un curso de demostraciones: la caja de herramientas de demostración viene incluida, un capítulo a la vez.</p>
+<div class="row" style="margin-top:8px"><a class="btn primary" href="ch0.html">Empieza con el Capítulo 0</a><a class="btn" href="ch3.html">Salta a La Forja de Euclides</a></div>
+</div>
+<div class="map"><img alt="Mapa en acuarela del Archipiélago Modular: once islas numeradas del 0 al 10 unidas por una ruta punteada. Las islas 0 a 8 están pintadas a color con pequeños puntos de referencia: las puertas del Examen de Entrada, las casas de Mojadito, el vapor de Bahía Amoníaco, La Forja de Euclides, los canales del Delta, tres picos con un banderín, una torre de reloj, dos carátulas de calendario y un faro rojo y blanco. Las islas 9 y 10, Mareas Secretas y Regreso a la Tierra, siguen pálidas entre la niebla. El barco de la tripulación navega del Faro de Fermat hacia Mareas Secretas." height="1200" src="../art/map.jpg" width="1600"></div>
+</div></header>
+<section class="band" id="map-list"><div class="wrap" id="map">
+<h2>El viaje, capítulo por capítulo</h2>
+<p>Cada capítulo es una tierra. Casi todos ocupan una semana del curso; los Capítulos 1 y 2 comparten la Semana 2. Los Capítulos 0 a 8 ya se pueden leer.</p>
+<div class="chapters" id="chapters"></div>
+</div></section>
+<section class="band alt" id="how"><div class="wrap">
+<h2>Cómo funciona este libro</h2>
+<p class="howintro">Modular Worlds es un viaje en once capítulos, numerados del 0 al 10, y cada capítulo es una tierra con una gran idea de la teoría de números. Los Capítulos 0 a 5 están listos. Puedes leer un capítulo de corrido, pero está hecho para <i>hacerse</i>: juegas, adivinas y pruebas antes de que llegue la teoría, y luego demuestras. Alrededor de los capítulos hay tres laboratorios para aprender y siete salas para crear y jugar, abiertos cualquier semana. Aquí tienes un mapa de todo lo que vas a encontrar.</p>
+<div class="howgroup g-ch"><h3>Dentro de cada capítulo <span class="sub">la tierra en sí, en orden de lectura</span></h3>
+<div class="how"><div><h4>Un desembarco</h4><p>Una acuarela de la tierra y una escena corta del viaje de la tripulación que plantea el acertijo.</p></div><div><h4>Bitácora del barco y guía de campo</h4><p>Un cliffhanger corto de alguien de la tripulación y una criatura de la tierra cuyas costumbres siguen las matemáticas del capítulo. La historia es opcional: cada acertijo de la trama es un problema común y corriente, y el siguiente capítulo te dice la respuesta.</p></div><div><h4>Explora y profecías</h4><p>Preguntas prácticas que te llevan a un patrón antes de cualquier teoría. Luego sellas profecías, conjeturas que marcas según qué tan seguro estás; cada una se abre más adelante. Romper una, y repararla, cuenta como un descubrimiento.</p></div><div><h4>Teoría, con ayuda</h4><p>Definiciones, teoremas y demostraciones completas, con recuadros de la caja de herramientas de demostración para quien es nuevo en las demostraciones, ejemplos resueltos señalados y preguntas de <b>ponte a prueba</b> que te dicen al instante si ya lo tienes.</p></div><div><h4>La Arena</h4><p>Un juego para jugar en la página y en clase. Siempre enfrenta a todo el salón contra El Gran Pesado, nunca a estudiantes contra estudiantes.</p></div><div><h4>Notas en el camino</h4><p><b>Notas de paradoja</b> (afirmaciones que suenan falsas pero son ciertas), <b>notas de laboratorio</b> sobre química y naturaleza, acertijos, y las personas y culturas detrás de cada idea.</p></div><div><h4>Problemas y el registro</h4><p>Unos veinte problemas en tres niveles: Grumete para todos, Navegante para demostraciones más difíciles, Cartógrafo para preguntas abiertas. Las respuestas y las pistas se abren con un clic. Las <b>misiones de código</b> opcionales en Python corren en la página, y un registro resume la tierra.</p></div></div></div>
+<div class="howgroup g-lab"><h3>Junto a los capítulos: tres laboratorios <span class="sub">apréndelo, úsalo, practícalo</span></h3>
+<div class="how"><div><h4><a href="lab.html">El Laboratorio de Pruebas</a></h4><p><b>Por qué es cierto.</b> Produce demostraciones como un químico: lee etiquetas, enlaza átomos sueltos, usa reglas que ya demostraste o escribe una demostración línea por línea en el cuaderno. Cada teorema tiene una receta, y cada una termina en un informe de laboratorio.</p></div><div><h4><a href="field.html">La Estación de Campo</a></h4><p><b>Dónde se usa.</b> Tarjetas de campo para cada capítulo, desde bits de paridad y dientes de engranajes hasta tablas hash y cigarras, cada una ligada a un teorema.</p></div><div><h4><a href="practice.html">El Mazo de Práctica</a></h4><p><b>Hasta que se te quede.</b> Problemas nuevos para cada habilidad, revisados al instante, con soluciones resueltas.</p></div></div></div>
+<div class="howgroup g-room"><h3>Bajo cubierta: siete salas <span class="sub">crea y juega con las matemáticas</span></h3>
+<p class="small">Cada sala lleva el nombre de lo que haces ahí, y cada tarjeta dice con qué capítulos va. Las primeras salas no necesitan nada más allá del Capítulo 0.</p>
+<div class="how"><div><h4><a href="studio.html">Mira</a> y <a href="sound.html">escucha</a></h4><p>El Estudio de los Artistas pinta con aritmética y cuelga tu obra en la Galería. La Sala de Sonido convierte múltiplos y residuos en ritmo y melodía.</p></div><div><h4><a href="poets.html">Di</a> y <a href="workshop.html">crea</a></h4><p>El Rincón de los Poetas construye poemas sobre patrones numéricos. El Taller teje pulseras, telas y khipus, y hace girar engranajes de espirógrafo.</p></div><div><h4><a href="games.html">Juega</a>, <a href="observatory.html">observa</a> y <a href="cipher.html">esconde</a></h4><p>La Sala de Juegos tiene mancala, papa caliente, malabares y un rincón de acertijos. El Observatorio sigue los calendarios mayas. La Sala de Cifrados crea y rompe códigos secretos.</p></div></div>
+<p style="margin:12px 0 0"><a class="btn" href="rooms.html">Ver todos los laboratorios y salas</a></p></div>
+<div class="howgroup g-use"><h3>Bueno saberlo <span class="sub">para estudiantes y docentes</span></h3>
+<div class="how"><div><h4>Dos calendarios</h4><p>El mismo libro funciona como un trimestre de 10 semanas o un semestre de 15 semanas. Las etiquetas de cada sección dicen <span class="path core">Esencial</span>, <span class="path ext">Semestre</span> u <span class="path opt">Opcional</span>, y cada capítulo empieza con un plan de sesiones para ambos. <a href="#schedules">Ver los calendarios</a>.</p></div><div><h4>Nada que instalar</h4><p>Todo corre en tu navegador, en una laptop o un celular, sin cuenta. Las celdas de Python descargan unos 10 MB la primera vez que ejecutas una.</p></div><div><h4>Tu trabajo se queda contigo</h4><p>Tus elecciones de profecías y tu avance en el laboratorio se guardan solo en tu propio navegador. Nada de lo que escribes se envía a ninguna parte. Tu <a href="journal.html">diario de viaje</a> junta un sello por cada isla, criatura y acertijo, guarda tus notas, y se puede llevar a otro dispositivo o imprimir para entregarlo. Usa <b>Hacer una imagen fija</b> o una imagen de informe de laboratorio para guardar tu trabajo.</p></div><div><h4>Hecho para todos</h4><p>Cada imagen tiene una descripción en texto, los controles son botones y deslizadores comunes que funcionan con el teclado, y el color nunca lleva significado por sí solo.</p></div></div></div>
+</div></section>
+<section class="band" id="instructors"><div class="wrap two">
+<div>
+<h2>Para docentes</h2>
+<p>El curso funciona con tres sesiones de 50 minutos por semana: Expedición (explorar e historia), Forja (teoría y demostración) y Arena (juegos, lucha de demostraciones y el Problema Jefe de la tierra).</p>
+<h3 id="schedules">Dos calendarios</h3>
+<p>El libro tiene material para un semestre. En un trimestre de 10 semanas, enseña las secciones marcadas <span class="path core">Esencial</span> y deja las secciones de <span class="path ext">Semestre</span>, las notas de laboratorio, los rincones del Estudio y los problemas más difíciles como extensiones. Cada capítulo empieza con un plan sesión por sesión para ambos calendarios.</p>
+<div style="overflow-x:auto"><table><caption class="small" style="text-align:left;caption-side:top">Semanas, con el número de sesiones de 50 minutos entre paréntesis</caption><thead><tr><th scope="col">Capítulo</th><th scope="col" style="white-space:normal">Trimestre: 30 sesiones</th><th scope="col" style="white-space:normal">Semestre: 42 sesiones</th></tr></thead><tbody><tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal">0. El Examen de Entrada</th><td>Semana 1 (3)</td><td>Semanas 1–2 (4)</td></tr><tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal">1. Mojadito</th><td>Semana 2 (2)</td><td>Semanas 2–3 (4)</td></tr><tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal">2. Bahía Amoníaco</th><td>Semana 2 (1)</td><td>Semanas 3–4 (3)</td></tr><tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal">3. La Forja de Euclides</th><td>Semana 3 (3)</td><td>Semanas 4–5 (3)</td></tr><tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal">4. El Delta Diofántico</th><td>Semana 4 (3)</td><td>Semanas 5–6 (4)</td></tr><tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal">5. Los Picos Primos</th><td>Semana 5 (3)</td><td>Semanas 7–8 (5)</td></tr><tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal">6. El Puerto del Reloj</th><td>Semana 6 (3)</td><td>Semanas 8–9 (4)</td></tr><tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal">7. Las Islas del Calendario</th><td>Semana 7 (3)</td><td>Semana 10 (3)</td></tr><tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal">8. El Faro de Fermat</th><td>Semana 8 (3)</td><td>Semanas 11–12 (5)</td></tr><tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal">9. Mareas Secretas</th><td>Semana 9 (3)</td><td>Semanas 12–13 (3)</td></tr><tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal">10. Regreso a la Tierra</th><td>Semana 10 (3)</td><td>Semanas 13–14 (4)</td></tr></tbody></table></div>
+<p class="small">El plan semestral usa 14 semanas de clase y deja espacio para un examen parcial y una semana de repaso. Los exámenes todavía no están decididos.</p>
+<p><a href="guide-w3.html">Guía docente, Semana 3: La Forja de Euclides</a>: tiempos, cómo usar la balanza y el juego en clase, errores comunes y claves de respuestas.</p>
+</div>
+<aside class="box instr">
+<h3>Estado de este borrador</h3>
+<p style="margin:0">Los Capítulos 0–8 y la guía de la Semana 3 son borradores para revisión. Los videos de los episodios con la tripulación universitaria están en producción. La calificación y los exámenes todavía se están decidiendo.</p>
+</aside>
+</div></section>
+<footer class="band"><div class="wrap">Modular Worlds · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
+<script src="book.js?v=721738400a"></script>
+<script>
+{
+const {$,esc,css}=MW;
+const CH=[
+ ['El Examen de Entrada','Par e impar, demostración por contradicción, múltiplos y divisores','ch0.html','Semana 1'],
+ ['Mojadito, Puerto de Origen','Divisibilidad, el algoritmo de la división, conjetura y demostración, inducción','ch1.html','Semana 2'],
+ ['Bahía Amoníaco','Progresiones aritméticas, mcd y mcm, cuando se juntan dos Libros','ch2.html','Semana 2'],
+ ["La Forja de Euclides","El algoritmo de Euclides, la identidad de Bézout, la balanza de los herreros",'ch3.html','Semana 3'],
+ ['El Delta Diofántico','Ecuaciones diofánticas lineales, el problema de las monedas de Frobenius, el Juego de la Casa de Moneda','ch4.html','Semana 4'],
+ ['Los Picos Primos','Primos, factorización única y un mundo donde falla','ch5.html','Semana 5'],
+ ['El Puerto del Reloj','Congruencias, inversos, dígitos de control','ch6.html','Semana 6'],
+ ['Las Islas del Calendario','El Teorema Chino del Resto y la Rueda Calendárica maya','ch7.html','Semana 7'],
+ ["El Faro de Fermat","Órdenes, los teoremas de Fermat y de Euler, potencias rápidas",'ch8.html','Semana 8'],
+ ['Mareas Secretas','RSA y Diffie–Hellman: criptografía y privacidad','','Semana 9'],
+ ['Regreso a la Tierra','Sumas de dos cuadrados, y la Bóveda se abre','','Semana 10']];
+$('#chapters').innerHTML=CH.map((c,i)=>c[2]?`<a class="chap" href="${c[2]}"><div class="n">Capítulo ${i} · ${esc(c[3]||'')}</div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><span class="badge">Listo para leer</span></a>`
+ :`<div class="chap soon"><div class="n">Capítulo ${i} · ${esc(c[3]||'')}</div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><span class="badge">Próximamente</span></div>`).join('');
+const svg=$('#mapsvg');
+function drawMap(){if(!svg)return;
+  const W=svg.clientWidth||600,H=svg.clientHeight||400;
+  let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+  const pts=CH.map((_,i)=>{const t=i/(CH.length-1);return[W*(0.1+0.8*t),H*(0.5+0.3*Math.sin(t*Math.PI*2.2+0.4))]});
+  const sea=css('--sea'),bg=css('--bg'),brass=css('--brass'),ember=css('--ember');
+  let s=`<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffffff" stop-opacity=".18"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="${sea}"/><circle cx="${W*0.3}" cy="${H*0.2}" r="${W*0.5}" fill="url(#glow)"/>`;
+  for(let k=0;k<26;k++){const x=r()*W,y=r()*H;s+=`<path d="M${x} ${y} q8 -5 16 0 t16 0" fill="none" stroke="${bg}" stroke-opacity=".25" stroke-width="1.5"/>`}
+  s+=`<path d="M${pts.map(p=>p.join(' ')).join(' L')}" fill="none" stroke="${bg}" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round" opacity=".9"/>`;
+  const R=Math.max(14,Math.min(W,H)*0.055);
+  pts.forEach(([x,y],i)=>{const open=!!CH[i][2];const rx=R*(1+r()*0.5),ry=R*(0.7+r()*0.3);
+    s+=`<ellipse cx="${x+3}" cy="${y+5}" rx="${rx}" ry="${ry}" fill="#000" opacity=".18"/>`;
+    s+=`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${open?brass:bg}" opacity="${open?1:.55}"/>`;
+    s+=`<ellipse cx="${x-rx*0.25}" cy="${y-ry*0.3}" rx="${rx*0.45}" ry="${ry*0.35}" fill="#fff" opacity=".22"/>`;
+    s+=`<text x="${x}" y="${y+6}" text-anchor="middle" font-family="Roboto Flex,Roboto,sans-serif" font-weight="900" font-size="${Math.round(R*0.9)}" fill="${open?bg:sea}">${i}</text>`});
+  const [sx,sy]=pts[4];s+=`<path d="M${sx-R*2.2} ${sy-R*1.6} l${R*0.7} ${R*0.5} l${R*0.7} -${R*0.5} z" fill="${ember}"/><rect x="${sx-R*1.55}" y="${sy-R*2.5}" width="2" height="${R*0.9}" fill="${bg}"/>`;
+  svg.innerHTML=s;
+}
+if(svg){const roMap=new ResizeObserver(drawMap);roMap.observe(svg);MW.onTheme(drawMap)}
+}
+</script>
+</body>
+</html>

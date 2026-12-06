@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>La Sala de Cifrados</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=78c28d5a2b" rel="stylesheet">
+<link href="../rooms.css?v=a6db201cc2" rel="stylesheet">
+<style>.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:3px;font-family:"Roboto Mono",monospace;font-size:14px;text-align:center}
+.map span{border:1px solid var(--line);border-radius:6px;padding:2px 0;line-height:1.3}
+.map span b{display:block;color:var(--sea)}
+.map span.bad{border-color:var(--ember);background:var(--ember-soft)}
+.out{font-family:"Roboto Mono",monospace;font-size:17px;background:var(--code);border-radius:10px;padding:12px;min-height:3em;overflow-wrap:anywhere;white-space:pre-wrap}</style>
+</head>
+<body>
+<nav aria-label="Secciones de la Sala de Cifrados" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#affine">Desplaza y multiplica</a><a href="#crack">Estación de descifrado</a><a href="#rsa">RSA de juguete</a><a href="#card">Tarjetas de acertijo</a><a href="rooms.html">Todas las salas</a>
+</div></nav>
+<header class="band hero"><div class="wrap two">
+<div>
+<div class="kicker">Las salas · Capítulos 6 y 9</div>
+<h1>La Sala de Cifrados</h1>
+<p class="lede">En Mareas Secretas, los mensajes viajan en botellas, y cualquiera puede pescarlos. Ana dirige el taller de cifrados del barco: numera las letras, haz aritmética mod el tamaño del alfabeto, y el mensaje se vuelve un sinsentido para todos menos para la tripulación. Construye cifrados, descifra los de otras tripulaciones y haz tarjetas de acertijo para que ellas las resuelvan.</p>
+</div>
+<aside class="box thm"><h3>Las letras son números mod m</h3>
+<p style="margin:0">En inglés, A = 0, B = 1, …, Z = 25, y la aritmética es mod 26. En español, con la Ñ, hay 27 letras y la aritmética es mod 27. Esa letra de más cambia qué claves funcionan.</p></aside>
+</div></header>
+<section class="band" id="affine"><div class="wrap two">
+<div>
+<h2>Desplaza y multiplica</h2>
+<p class="note">El <b>cifrado afín</b> manda la letra <i class="v">x</i> a <i class="v">a</i>·<i class="v">x</i> + <i class="v">b</i> mod <i class="v">m</i>. Con <i class="v">a</i> = 1 es el cifrado por desplazamiento de Julio César.</p>
+<div class="field"><span class="lbl">Alfabeto</span><div class="seg" id="alpha"></div></div>
+<div class="row">
+<div class="field" style="flex:1"><label class="lbl" for="ka">Multiplica por a<output id="ka-o"></output></label><input id="ka" max="26" min="1" type="range" value="5"></div>
+<div class="field" style="flex:1"><label class="lbl" for="kb">Luego desplaza b<output id="kb-o"></output></label><input id="kb" max="26" min="0" type="range" value="8"></div>
+</div>
+<div class="field"><label class="lbl" for="plain">Mensaje</label><textarea id="plain">MEET AT THE LIGHTHOUSE AT MIDNIGHT</textarea></div>
+<div class="row"><button class="primary" id="enc">Cifrar</button><button id="dec">Descifrar</button></div>
+<div aria-live="polite" class="out" id="cout"></div>
+<p aria-live="polite" class="status" id="kinfo"></p>
+</div>
+<div>
+<h3>La clave como tabla</h3>
+<div aria-label="A dónde va cada letra" class="map" id="map"></div>
+<div class="box tool" style="margin-top:16px"><h3>¿Qué claves funcionan?</h3>
+<p style="margin:0">Prueba <i class="v">a</i> = 2 o <i class="v">a</i> = 13 en inglés: algunas letras chocan y el mensaje no se puede deshacer. En español, <i class="v">a</i> = 2 funciona pero <i class="v">a</i> = 3 falla. Una clave funciona exactamente cuando mcd(<i class="v">a</i>, <i class="v">m</i>) = 1, porque entonces <i class="v">a</i> tiene un inverso mod <i class="v">m</i>. ¿Cuántos valores buenos de <i class="v">a</i> tiene cada alfabeto? (Esa cantidad es la φ de Euler, Capítulo 8.)</p></div>
+</div>
+</div></section>
+<section class="band alt" id="crack"><div class="wrap two">
+<div>
+<h2>Estación de descifrado</h2>
+<div class="field"><label class="lbl" for="ctext">Pega el texto cifrado de otra tripulación</label><textarea id="ctext">QCCZ IZ ZRC LWMRZRAEUC IZ QWXVWMRZ</textarea></div>
+<div class="row"><button class="primary" id="freq">Contar letras</button><button id="brute">Probar todos los desplazamientos</button><button id="bruteA">Probar todas las claves afines</button></div>
+<div class="easel wide" style="margin-top:10px"><canvas aria-label="Conteo de letras" id="cv-f" role="img"></canvas></div>
+</div>
+<div>
+<div aria-live="polite" class="out" id="crackout" style="max-height:420px;overflow:auto"></div>
+<div class="box thm" style="margin-top:16px"><h3>Por qué estos cifrados son débiles</h3>
+<p style="margin:0">Cada letra se convierte siempre en la misma letra, así que la letra más común del texto cifrado probablemente es la E (en inglés) o la E o la A (en español). Y solo hay unos cientos de claves: una computadora, o una tripulación paciente, puede probarlas todas. La seguridad real necesita muchísimas más claves, y una idea distinta: RSA.</p></div>
+</div>
+</div></section>
+<section class="band" id="rsa"><div class="wrap two">
+<div>
+<h2>RSA de juguete</h2>
+<p class="note">Elige dos primos. Cualquiera puede ver <i class="v">n</i> = <i class="v">p</i><i class="v">q</i> y la clave pública <i class="v">e</i>. Solo tú conoces <i class="v">d</i>, que deshace a <i class="v">e</i> porque <i class="v">e</i><i class="v">d</i> ≡ 1 mod (<i class="v">p</i> − 1)(<i class="v">q</i> − 1).</p>
+<div class="row">
+<div class="field"><label class="lbl" for="rp">Primo p</label><select id="rp"></select></div>
+<div class="field"><label class="lbl" for="rq">Primo q</label><select id="rq"></select></div>
+<div class="field"><label class="lbl" for="re">Clave pública e</label><input id="re" min="3" type="number" value="17"></div>
+</div>
+<div class="field"><label class="lbl" for="rm">Mensaje (un número menor que n)</label><input id="rm" min="0" type="number" value="1234"></div>
+<div class="row"><button class="primary" id="rgo">Cifrar y descifrar</button><button id="rbreak">Rómpelo factorizando n</button></div>
+<p aria-live="polite" class="status" id="rres"></p>
+</div>
+<aside class="box tool"><h3>Claves reales</h3>
+<p style="margin:0">Factorizar la <i class="v">n</i> de juguete toma un momento. El RSA real usa primos con cientos de dígitos, y nadie conoce una forma rápida de factorizar su producto. Cifrar sigue siendo fácil con potencias rápidas (Capítulo 8), mientras que romperlo parece imposiblemente difícil. El Capítulo 9 explica por qué funciona, y pregunta a quién protege.</p></aside>
+</div></section>
+<section class="band alt" id="card"><div class="wrap two">
+<div>
+<h2>Haz una tarjeta de acertijo</h2>
+<div class="field"><label class="lbl" for="pcrew">Tu tripulación</label><input id="pcrew" type="text" value="The Lighthouse Crew"></div>
+<div class="field"><label class="lbl" for="ptext">Texto cifrado (usa Cifrar arriba y luego pégalo aquí)</label><textarea id="ptext">QCCZ IZ ZRC LWMRZRAEUC IZ QWXVWMRZ</textarea></div>
+<div class="field"><label class="lbl" for="phint">Una pista justa</label><input id="phint" type="text" value="Affine cipher, English alphabet. The key a is a prime."></div>
+<div class="row"><button class="primary" id="pmake">Hacer la tarjeta</button></div>
+</div>
+<div class="still" id="pout"><p class="note">Tu tarjeta aparece aquí. Guárdala e intercámbiala con otra tripulación.</p></div>
+</div></section>
+<section class="band"><div class="wrap pager"><a href="observatory.html">← El Observatorio</a><a href="rooms.html">Todas las salas →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · La Sala de Cifrados · borrador · UCI Math CEO</div></footer>
+<script src="book.js?v=721738400a"></script>
+<script src="rooms.js?v=e39ddb51ca"></script>
+<script>
+{
+const R=MWR,{$,gcd}=Object.assign({},MWR,{gcd:MW.gcd}),mod=(a,m)=>((a%m)+m)%m;
+const AL={en:'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),es:'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('')};
+let L='en';
+const clean=t=>t.toUpperCase().replace(/Ñ/g,'\u0001').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0001/g,'Ñ');
+function inv(a,m){for(let x=1;x<m;x++)if(mod(a*x,m)===1)return x;return null}
+function apply(t,f){const A=AL[L];return clean(t).split('').map(ch=>{const i=A.indexOf(ch);return i<0?ch:A[f(i)]}).join('')}
+R.seg('alpha',[['en','Inglés (26 letras)'],['es','Español (27, with Ñ)']],'en',v=>{L=v;const m=AL[L].length;$('#ka').max=m-1;$('#kb').max=m-1;if(+$('#ka').value>m-1)R.setR('ka',m-1);if(+$('#kb').value>m-1)R.setR('kb',m-1);key()});
+R.range('ka',key);R.range('kb',key);
+function key(){const A=AL[L],m=A.length,a=+$('#ka').value,b=+$('#kb').value,g=gcd(a,m),img=A.map((_,i)=>mod(a*i+b,m)),hit={};img.forEach(j=>hit[j]=(hit[j]||0)+1);
+  $('#map').innerHTML=A.map((ch,i)=>`<span class="${hit[img[i]]>1?'bad':''}" aria-label="${ch} va a ${A[img[i]]}">${ch}<b>${A[img[i]]}</b></span>`).join('');
+  const ai=inv(a,m);
+  if(g===1)$('#kinfo').textContent=`x → ${a}x + ${b} (mod ${m}). mcd(${a}, ${m}) = 1, así que la clave funciona.\nPara descifrar: x → ${ai}·(x − ${b}) (mod ${m}), porque ${a} × ${ai} = ${a*ai} ≡ 1 (mod ${m}).`;
+  else{const i1=0,i2=m/g;$('#kinfo').textContent=`x → ${a}x + ${b} (mod ${m}). mcd(${a}, ${m}) = ${g}: clave rota.\n${A[i1]} y ${A[i2]} van ambas a ${A[img[i1]]}, así que quien recibe no puede distinguirlas. Solo aparecen ${m/g} letras distintas.`}}
+$('#enc').onclick=()=>{const m=AL[L].length,a=+$('#ka').value,b=+$('#kb').value;$('#cout').textContent=apply($('#plain').value,i=>mod(a*i+b,m))};
+$('#dec').onclick=()=>{const m=AL[L].length,a=+$('#ka').value,b=+$('#kb').value,ai=inv(a,m);if(ai===null){$('#cout').textContent='Esta clave no se puede deshacer: mcd(a, m) no es 1.';return}$('#cout').textContent=apply($('#plain').value,i=>mod(ai*(i-b),m))};
+function counts(t){const A=AL[L],c=A.map(()=>0);clean(t).split('').forEach(ch=>{const i=A.indexOf(ch);if(i>=0)c[i]++});return c}
+function drawF(){const cv=$('#cv-f'),[g,W,H]=R.ctx(cv),A=AL[L],c=counts($('#ctext').value),mx=Math.max(1,...c),bw=(W-20)/A.length;g.clearRect(0,0,W,H);
+  c.forEach((v,i)=>{const h=(H-40)*v/mx;g.fillStyle=v===mx?R.col('--ember'):R.col('--sea');g.fillRect(10+i*bw+2,H-24-h,bw-4,h);g.fillStyle=R.col('--ink');g.font=`${Math.min(13,bw*0.7)}px "Roboto Mono", monospace`;g.textAlign='center';g.fillText(A[i],10+i*bw+bw/2,H-8);if(v){g.fillStyle=R.col('--mute');g.fillText(v,10+i*bw+bw/2,H-28-h)}});
+  const top=A.map((ch,i)=>[ch,c[i]]).sort((p,q)=>q[1]-p[1]).slice(0,3).filter(p=>p[1]);
+  cv.setAttribute('aria-label','Conteo de letras. Más comunes: '+top.map(p=>`${p[0]} (${p[1]})`).join(', '));return top}
+$('#freq').onclick=()=>{const top=drawF();$('#crackout').textContent=`Letras más comunes: ${top.map(p=>p[0]+' ('+p[1]+')').join(', ')}.\nSi la letra más frecuente representa la E, el desplazamiento es ${top.length?mod(AL[L].indexOf(top[0][0])-AL[L].indexOf('E'),AL[L].length):'?'}. Pruébalo con Descifrar.`};
+$('#brute').onclick=()=>{const m=AL[L].length;$('#crackout').textContent=Array.from({length:m},(_,b)=>`desplazamiento ${String(b).padStart(2)}: ${apply($('#ctext').value,i=>mod(i-b,m))}`).join('\n');drawF()};
+$('#bruteA').onclick=()=>{const m=AL[L].length,out=[];for(let a=1;a<m;a++){const ai=inv(a,m);if(ai===null)continue;for(let b=0;b<m;b++)out.push({a,b,t:apply($('#ctext').value,i=>mod(ai*(i-b),m))})}
+  const common=L==='en'?/\b(THE|AND|AT|OF|TO|IS|IN)\b/g:/\b(EL|LA|DE|QUE|EN|Y|LOS)\b/g;
+  out.forEach(o=>o.score=(o.t.match(common)||[]).length);out.sort((p,q)=>q.score-p.score);
+  $('#crackout').textContent=`${out.length} claves posibles. Las que más se parecen al ${L==='en'?'inglés':'español'} van primero:\n`+out.slice(0,12).map(o=>`a = ${o.a}, b = ${o.b}: ${o.t}`).join('\n');drawF()};
+/* RSA */
+const isP=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
+const PR=[];for(let n=11;n<400;n++)if(isP(n))PR.push(n);
+$('#rp').innerHTML=PR.map(p=>`<option ${p===61?'selected':''}>${p}</option>`).join('');$('#rq').innerHTML=PR.map(p=>`<option ${p===53?'selected':''}>${p}</option>`).join('');
+const pow=(b,e,m)=>{b=BigInt(b)%BigInt(m);e=BigInt(e);m=BigInt(m);let r=1n;while(e>0n){if(e&1n)r=r*b%m;b=b*b%m;e>>=1n}return r};
+function egcdInv(a,m){let[o,r]=[a,m],[os,s]=[1,0];while(r){const q=Math.floor(o/r);[o,r]=[r,o-q*r];[os,s]=[s,os-q*s]}return o===1?mod(os,m):null}
+$('#rgo').onclick=()=>{const p=+$('#rp').value,q=+$('#rq').value,e=parseInt($('#re').value,10),M=parseInt($('#rm').value,10),n=p*q,phi=(p-1)*(q-1);
+  if(p===q){$('#rres').textContent='Elige dos primos distintos.';return}
+  if(!(e>1)||gcd(e,phi)!==1){$('#rres').textContent=`e no debe tener ningún factor en común con (p − 1)(q − 1) = ${phi}. mcd(${e}, ${phi}) = ${gcd(e||0,phi)}. Prueba con otra e.`;return}
+  if(!(M>=0&&M<n)){$('#rres').textContent=`El mensaje debe ser un número entero de 0 a ${n-1}.`;return}
+  const d=egcdInv(e,phi),c=pow(M,e,n),back=pow(c,d,n);
+  $('#rres').textContent=`Pública: n = ${p} × ${q} = ${n}, e = ${e}.\nPrivada: d = ${d}, ya que ${e} × ${d} = ${e*d} ≡ 1 (mod ${phi}).\nCifrar: ${M}^${e} mod ${n} = ${c}.\nDescifrar: ${c}^${d} mod ${n} = ${back}. ${Number(back)===M?'El mensaje está de vuelta.':''}`};
+$('#rbreak').onclick=()=>{const n=+$('#rp').value*+$('#rq').value;let f=2,tries=0;while(n%f){f++;tries++}
+  $('#rres').textContent+=`\n\nAlguien que espía ve n = ${n}. Probando divisores 2, 3, 4, … encuentra ${f} tras ${tries+1} intentos, así que n = ${f} × ${n/f}, y la clave privada cae sola. Con primos de 300 dígitos, la misma búsqueda duraría más que el universo.`};
+/* card */
+$('#pmake').onclick=()=>{const cv=document.createElement('canvas'),W=1000,g=cv.getContext('2d'),pad=50;
+  const wrap=(t,w,font)=>{g.font=font;const out=[];let line='';t.split(' ').forEach(wd=>{const tr=line?line+' '+wd:wd;if(g.measureText(tr).width>w&&line){out.push(line);line=wd}else line=tr});out.push(line);return out};
+  const ct=wrap($('#ptext').value,W-2*pad,'500 30px "Roboto Mono", monospace'),hi=wrap('Pista: '+$('#phint').value,W-2*pad,'italic 22px Roboto, sans-serif');
+  const H=pad*2+70+ct.length*44+30+hi.length*32+40;cv.width=W;cv.height=H;
+  g.fillStyle='#14181b';g.fillRect(0,0,W,H);g.strokeStyle='#e0b154';g.lineWidth=4;g.strokeRect(14,14,W-28,H-28);
+  let y=pad+30;g.fillStyle='#e0b154';g.font='700 30px "Roboto Flex", Roboto, sans-serif';g.fillText('Un mensaje sellado de '+$('#pcrew').value,pad,y);
+  y+=50;g.fillStyle='#f6f1e7';g.font='500 30px "Roboto Mono", monospace';ct.forEach(t=>{g.fillText(t,pad,y);y+=44});
+  y+=10;g.fillStyle='#9cd3c6';g.font='italic 22px Roboto, sans-serif';hi.forEach(t=>{g.fillText(t,pad,y);y+=32});
+  g.fillStyle='#8a9096';g.font='16px Roboto, sans-serif';g.fillText('Modular Worlds · La Sala de Cifrados',pad,H-pad+10);
+  $('#pout').innerHTML=`<img alt="Puzzle card from ${$('#pcrew').value.replace(/"/g,'')}: texto cifrado ${$('#ptext').value.replace(/"/g,'')}" src="${cv.toDataURL('image/png')}"><p class="note">Haz clic derecho sobre la tarjeta, o mantenla presionada, para guardarla.</p>`};
+key();drawF();new ResizeObserver(drawF).observe($('#cv-f'));
+}
+</script>
+</body>
+</html>

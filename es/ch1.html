@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Mojadito, Puerto de Origen</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=78c28d5a2b" rel="stylesheet">
+<link href="../whatif.css?v=8fc9ac9c04" rel="stylesheet">
+<style>
+.mol{display:flex;justify-content:center;align-items:center;gap:0;margin:8px 0 4px}
+.atom{width:84px;height:84px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;line-height:1.1;font-size:22px;border:3px solid rgba(0,0,0,.15)}
+.atom small{font-size:16px;font-weight:500}
+.atom.h{background:#f6b8d6;color:#3b1028}
+.atom.o{background:#e5484d;color:#fff}
+.bond{width:34px;height:8px;background:var(--mute);border-radius:4px}
+.hstep{display:flex;gap:10px;justify-content:center;align-items:center;margin:8px 0}
+.hstep output{font-family:"Roboto Flex",sans-serif;font-size:22px;font-weight:700;min-width:6.5em;text-align:center}
+@media(max-width:420px){.atom{width:68px;height:68px;font-size:18px}.bond{width:20px}}
+</style>
+</head>
+<body>
+<nav aria-label="Secciones del capítulo" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Desembarco</a><a href="#explore">Explora</a><a href="#vault">Bóveda de Profecías</a><a href="#theory">Teoría</a><a href="#whatif">¿Y si…?</a><a href="#arena">Arena</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#code">Misión de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Bitácora del barco</a><!-- /story:nav --><a href="studio.html">Estudio</a>
+</div></nav>
+<figure class="opener"><img alt="Acuarela del puerto de Mojadito bajo una lluvia con sol: un pueblo como colcha de retazos, de casas de colores apiladas coronadas con cúpulas, techos puntiagudos y cipreses, colinas verdes, un faro rojo y blanco, dos palmeras, el velero de la tripulación en un muelle de madera con tres frascos de cobre, y un letrero del puerto que dice MOJADITO con una molécula de agua, H O H." height="800" src="../art/ch1.jpg" width="1600"></figure>
+<header class="band hero" id="landing"><div class="wrap">
+<div>
+<div class="kicker">Capítulo 1</div>
+<h1>Mojadito, Puerto de Origen</h1>
+<p class="lede">Un mundo donde el agua sigue sus propias reglas, un Libro que nunca termina y seis estudiantes a quienes les dan un barco que no pidieron.</p>
+<!-- story:recap -->
+<p class="recap">La vez pasada: los seis pasaron juntos el Examen de Entrada, y Sofía encontró en el Salón del Puerto un carné de estudiante de papel, de 1974.</p>
+<!-- /story:recap -->
+<figure class="epvideo"><video aria-label="Episodio 1: Mojadito, Puerto de Origen. Escena animada en acuarela con voces; los subtítulos se muestran en pantalla. El guion completo está escrito abajo." controls playsinline poster="../video/ep1.jpg" preload="none"><source src="../video/ep1.mp4" type="video/mp4"></video><figcaption>▶ Mira el Episodio 1: Mojadito, Puerto de Origen (64 s, con voces en inglés, subtítulos en pantalla). El guion está justo abajo.</figcaption></figure>
+<div aria-label="Escena inicial del Episodio 1" class="episode">
+<p class="stage">Lluvia sobre un techo de lámina. Una oficina del puerto en Mojadito, iluminada por una sola lámpara. Seis estudiantes que se conocieron hace apenas unas horas, todavía temblando después del Salón de las Puertas, están de pie alrededor de una mesa.</p>
+<p><span class="who">Ana:</span> El capitán del puerto dijo que el barco sale al amanecer, con nosotros o sin nosotros.</p>
+<p><span class="who">Diego</span> <span class="stage">(con la laptop abierta)</span>: Sin nosotros suena bien. Tengo un parcial.</p>
+<p class="stage">La puerta se abre de golpe. Un luchador enmascarado llena el cuadro, empapado, cargando un libro más grueso que su brazo.</p>
+<p><span class="who">El Gran Pesado:</span> El Libro Infinito del Agua. Cada molécula de agua que este mundo puede hacer tiene su peso escrito aquí. El oxígeno pesa cinco. Cada hidrógeno pesa un número par, los dos siempre iguales. El Libro nunca termina, y cada una de las islas allá afuera guarda un Libro propio.</p>
+<p><span class="who">Kevin:</span> ¿Y eso a nosotros qué?</p>
+<p><span class="who">El Gran Pesado:</span> Que las islas comercian con profecías. Afirmaciones sobre sus Libros. Casi todas son mentiras. Sellen las suyas, naveguen y regresen con pruebas, o no regresen.</p>
+<p><span class="who">Sofía</span> <span class="stage">(en voz baja, ya escribiendo)</span>: Entonces empezamos con este Libro.</p>
+</div>
+</div>
+<section aria-labelledby="book-h" class="forge">
+<h3 id="book-h" style="margin:0 0 4px">El Libro Infinito del Agua</h3>
+<p class="small" style="margin:0">Cambia el peso del hidrógeno. Mira el peso de la molécula y su lugar en el Libro.</p>
+<div aria-label="Molécula de agua" class="mol" id="mol" role="img"></div>
+<div class="hstep">
+<button aria-label="Bajar en 2 el peso de cada hidrógeno" id="hdown">H − 2</button>
+<output aria-live="polite" id="hout"></output>
+<button aria-label="Subir en 2 el peso de cada hidrógeno" id="hup">H + 2</button>
+</div>
+<div class="big" id="wbig"></div>
+<p class="small" id="wsum" style="text-align:center;margin:0 0 10px"></p>
+<div aria-label="Las primeras páginas del Libro" class="strip" id="bookstrip"></div>
+</section>
+</div></header>
+<section class="band"><div class="wrap"><details class="box sched"><summary>Dos calendarios: trimestre (2 sesiones) o semestre (4 sesiones)</summary>
+<p class="small" style="margin:8px 0 0">Las secciones marcadas <span class="path core">Esencial</span> se enseñan en ambos calendarios. Las secciones de <span class="path ext">Semestre</span> se enseñan en clase en el calendario semestral y son lectura en el trimestral. Las misiones de código <span class="path opt">Opcional</span> pueden reemplazar a los problemas de Navegante en cualquiera de los dos. En el calendario trimestral, las notas de laboratorio, las notas de paradoja, los acertijos, los rincones del Estudio, las preguntas de estrategia y los problemas de Navegante o Cartógrafo son extensiones que eligen los estudiantes.</p>
+<div class="two"><div><h3 style="margin:0">Trimestre (10 semanas)</h3><ol><li>Explora con el probador de leyendas, sella la Bóveda de Profecías, Teorema 1.1 (algoritmo de la división)</li><li>Teoremas 1.2 y 1.3 por inducción, el pesaje de El Gran Pesado (15 min)</li></ol></div>
+<div><h3 style="margin:0">Semestre (15–16 semanas)</h3><ol><li>Explora y el probador de leyendas, sella la Bóveda de Profecías</li><li>Teorema 1.1, el algoritmo de la división, con la demostración por el buen orden</li><li>Inducción: Teoremas 1.2 y 1.3, la caja de herramientas del contrarrecíproco, el laboratorio “¿Y si…?”</li><li>Arena del pesaje, lucha de demostraciones, discusión de cultura</li></ol></div></div>
+<p class="small" style="margin:10px 0 0">Cada sesión dura 50 minutos. <a href="index.html#instructors">Los dos calendarios completos</a></p>
+</details></div></section>
+<section class="band" id="explore"><div class="wrap two">
+<div>
+<h2>Explora: leer el Libro <span class="path core">Esencial</span></h2>
+<p>En Mojadito, una molécula de agua es H–O–H. El oxígeno pesa 5. Cada hidrógeno pesa el mismo número par positivo <i class="v">h</i>, así que una molécula pesa <i class="v">h</i> + 5 + <i class="v">h</i>.</p>
+<figure class="spot"><img alt="Acuarela de tres moléculas de agua sobre un puerto lluvioso, cada una con una ficha roja de O que pesa 5 entre dos fichas rosas de H. Los hidrógenos pesan 2, luego 4, luego 6, y los letreros de abajo dicen 9, 13 y 17." height="600" loading="lazy" src="../art/spots/c1_molecules.jpg" width="1200"><figcaption>Cada hidrógeno pesa 2 más, cada molécula pesa 4 más: 9, 13, 17, …</figcaption></figure>
+<ol>
+<li>Haz la lista de los primeros diez pesos del Libro. ¿Qué tienen en común? Encuentra dos patrones distintos.</li>
+<li>¿2025 está en el Libro? ¿Y 2026? ¿Cómo lo sabes sin hacer la lista de todo hasta 2025?</li>
+<li>Los isleños cuentan leyendas sobre el Libro. Pon a prueba cada una abajo con miles de casos. Una leyenda que sobrevive a todas las pruebas todavía no está demostrada; una leyenda que falla una vez está rota.</li>
+</ol>
+<h3>Probador de leyendas</h3>
+<div class="ctrl" style="margin-top:0">
+<div><label for="leg">Leyenda</label><select id="leg">
+<option value="sum">La suma de dos pesos del Libro está en el Libro</option>
+<option value="prod">El producto de dos pesos del Libro está en el Libro</option>
+<option value="prime">Todo peso del Libro es primo</option>
+<option value="odd">Todo número impar a partir de 9 está en el Libro</option>
+<option value="sq">Todo cuadrado impar a partir de 9 está en el Libro</option>
+</select></div>
+<div><label for="legn">Probar los primeros</label><select id="legn"><option>100</option><option selected>1000</option><option>10000</option></select></div>
+<button class="primary" id="legrun">Pruébala</button>
+</div>
+<p aria-live="polite" class="verdict" id="legout" style="text-align:left;margin-top:12px"></p>
+</div>
+<aside class="box tool">
+<h3>Caja de herramientas de demostración: ejemplos vs. demostración</h3>
+<p><b>Para romper</b> una afirmación de "para todo", basta un contraejemplo. 9 + 13 = 22, y 22 es par, así que "la suma de dos pesos del Libro está en el Libro" está rota.</p>
+<p><b>Para demostrar</b> una afirmación de "para todo", trabaja con un miembro general: escribe un peso del Libro como 4<i class="v">m</i> + 1, nunca como "digamos, 13". Lo que muestres para 4<i class="v">m</i> + 1 vale para todos ellos a la vez.</p>
+<p style="margin:0">Una leyenda que pasó 10,000 pruebas todavía puede fallar en la 10,001. En el Capítulo 5, una de las profecías de la Bóveda sobrevive a todas las pruebas pequeñas y aun así se rompe.</p>
+</aside>
+</div></section>
+<section class="band alt" id="vault"><div class="wrap">
+<h2>La Bóveda de Profecías <span class="path core">Esencial</span></h2>
+<p>Sellen estas profecías para todo el viaje. Marquen qué tan segura está su tripulación ahora; van a abrir cada una en el capítulo que les dé las herramientas. Sus elecciones se quedan solo en este navegador. Algunas se van a romper. Una profecía rota que predijeron que se rompería es una victoria.</p>
+<figure class="spot"><img alt="Acuarela de una bóveda de piedra con una puerta redonda de latón y dos repisas con siete pergaminos etiquetados de V1 a V7, cada uno sellado con lacre rojo." height="600" loading="lazy" src="../art/spots/c1_vault.jpg" width="1200"><figcaption>Siete profecías, selladas hasta que un capítulo posterior las abra.</figcaption></figure>
+<div class="cards" id="cards"></div>
+</div></section>
+<section class="band" id="theory"><div class="wrap">
+<h2>Teoría: divisibilidad y el algoritmo de la división <span class="path core">Esencial</span></h2>
+<div class="two">
+<div>
+<p>Para enteros <i class="v">a</i> y <i class="v">d</i>, escribe <i class="v">d</i> | <i class="v">a</i> ("<i class="v">d</i> divide a <i class="v">a</i>") si <i class="v">a</i> = <i class="v">dk</i> para algún entero <i class="v">k</i>. Un entero es <b>par</b> si 2 | <i class="v">n</i>, e <b>impar</b> si <i class="v">n</i> = 2<i class="v">k</i> + 1 para algún entero <i class="v">k</i>.</p>
+<figure class="spot"><img alt="Acuarela de 23 frascos de cobre en un muelle mojado: cinco cajas con 4 frascos cada una y 3 frascos sueltos. Un letrero dice 23 = 5 · 4 + 3." height="600" loading="lazy" src="../art/spots/c1_division.jpg" width="1200"><figcaption>Divide 23 entre 4: cinco cajas llenas y un residuo de 3.</figcaption></figure>
+<div class="box thm"><h3>Teorema 1.1 (el algoritmo de la división)</h3>
+<p style="margin:0">Para cualquier entero <i class="v">a</i> y cualquier entero <i class="v">b</i> &gt; 0, existen enteros únicos <i class="v">q</i> y <i class="v">r</i> con <i class="v">a</i> = <i class="v">qb</i> + <i class="v">r</i> y 0 ≤ <i class="v">r</i> &lt; <i class="v">b</i>.</p></div>
+<div class="pf"><p><b>Demostración.</b> <i>Existencia.</i> El conjunto {<i class="v">a</i> − <i class="v">kb</i> : <i class="v">k</i> entero} contiene números no negativos (toma <i class="v">k</i> muy negativo). Por el principio del buen orden tiene un miembro no negativo mínimo <i class="v">r</i> = <i class="v">a</i> − <i class="v">qb</i>. Si <i class="v">r</i> ≥ <i class="v">b</i>, entonces <i class="v">r</i> − <i class="v">b</i> = <i class="v">a</i> − (<i class="v">q</i> + 1)<i class="v">b</i> sería un miembro no negativo más pequeño. Así que 0 ≤ <i class="v">r</i> &lt; <i class="v">b</i>.</p>
+<p><i>Unicidad.</i> Si <i class="v">qb</i> + <i class="v">r</i> = <i class="v">q'b</i> + <i class="v">r'</i> con ambos residuos en [0, <i class="v">b</i>), entonces <i class="v">b</i> | <i class="v">r</i> − <i class="v">r'</i>, y |<i class="v">r</i> − <i class="v">r'</i>| &lt; <i class="v">b</i>, así que <i class="v">r</i> = <i class="v">r'</i> y entonces <i class="v">q</i> = <i class="v">q'</i>.</p></div>
+<div class="box thm"><h3>Teorema 1.2 (lo que contiene el Libro)</h3>
+<p style="margin:0">Un número <i class="v">W</i> está en el Libro del Agua si y solo si <i class="v">W</i> = 4<i class="v">m</i> + 1 para algún entero <i class="v">m</i> ≥ 2. Entonces cada hidrógeno pesa <i class="v">h</i> = (<i class="v">W</i> − 5)/2.</p></div>
+<div class="pf"><p><b>Demostración.</b> Si <i class="v">h</i> = 2<i class="v">k</i> con <i class="v">k</i> ≥ 1, el peso es 2<i class="v">h</i> + 5 = 4<i class="v">k</i> + 5 = 4(<i class="v">k</i> + 1) + 1, con <i class="v">m</i> = <i class="v">k</i> + 1 ≥ 2. Recíprocamente, si <i class="v">W</i> = 4<i class="v">m</i> + 1 con <i class="v">m</i> ≥ 2, toma <i class="v">h</i> = 2(<i class="v">m</i> − 1), un número par positivo, y comprueba que 2<i class="v">h</i> + 5 = <i class="v">W</i>.</p></div>
+</div>
+<div>
+<div class="box thm"><h3>Teorema 1.3 (carta de la Bóveda V1)</h3>
+<p style="margin:0">El producto de dos pesos del Libro es un peso del Libro.</p></div>
+<div class="pf"><p><b>Demostración.</b> (4<i class="v">m</i> + 1)(4<i class="v">n</i> + 1) = 16<i class="v">mn</i> + 4<i class="v">m</i> + 4<i class="v">n</i> + 1 = 4(4<i class="v">mn</i> + <i class="v">m</i> + <i class="v">n</i>) + 1, y 4<i class="v">mn</i> + <i class="v">m</i> + <i class="v">n</i> ≥ 2 cuando <i class="v">m</i>, <i class="v">n</i> ≥ 2. Por el Teorema 1.2, el producto está en el Libro.</p></div>
+<div class="box tool"><h3>Caja de herramientas de demostración: inducción</h3>
+<p>Para demostrar una afirmación <i class="v">P</i>(<i class="v">n</i>) para todo <i class="v">n</i> ≥ 1: demuestra <i class="v">P</i>(1) (el caso base), luego demuestra que <i class="v">P</i>(<i class="v">n</i>) implica <i class="v">P</i>(<i class="v">n</i> + 1) (el paso). Como fichas de dominó: la primera cae, y cada una tumba a la siguiente.</p>
+<p style="margin:0"><b>Ejemplo.</b> Los primeros <i class="v">n</i> pesos del Libro (9, 13, 17, …) suman <i class="v">n</i>(2<i class="v">n</i> + 7).</p></div>
+<div class="pf"><p><b>Demostración.</b> El <i class="v">k</i>-ésimo peso del Libro es 4<i class="v">k</i> + 5. Caso base: 9 = 1·(2 + 7). Paso: si los primeros <i class="v">n</i> pesos suman <i class="v">n</i>(2<i class="v">n</i> + 7), al sumar el siguiente, 4(<i class="v">n</i> + 1) + 5 = 4<i class="v">n</i> + 9, se obtiene 2<i class="v">n</i>² + 11<i class="v">n</i> + 9 = (<i class="v">n</i> + 1)(2<i class="v">n</i> + 9) = (<i class="v">n</i> + 1)(2(<i class="v">n</i> + 1) + 7).</p></div>
+<div class="box tool"><h3>Caja de herramientas de demostración: el contrarrecíproco</h3>
+<p style="margin:0">"Si <i class="v">P</i> entonces <i class="v">Q</i>" es la misma afirmación que "si no <i class="v">Q</i> entonces no <i class="v">P</i>". Ejemplo: <b>si <i class="v">n</i>² está en el Libro, entonces <i class="v">n</i> es impar.</b> Contrarrecíproco: si <i class="v">n</i> es par, <i class="v">n</i>² = 4<i class="v">k</i>² es múltiplo de 4, así que no es de la forma 4<i class="v">m</i> + 1.</p></div>
+</div>
+</div>
+</div></section>
+<section class="band alt" id="whatif"><div class="wrap">
+<h2>¿Y si…? El Libro se reescribe <span class="path ext">Semestre</span></h2>
+<p>Cambia una ley de Mojadito, predice el nuevo Libro y luego míralo llenarse. Acomoda la cuadrícula en 4 columnas y los residuos módulo 4 se alinean en columnas. Revisa tu conjetura y luego mira por qué. En el segundo modo, lee una página reescrita y encuentra la regla que la escribió; algunas páginas tienen más de una respuesta.</p>
+<div class="wi" id="whatif-water"><p class="small">Este laboratorio necesita JavaScript.</p></div>
+</div></section>
+<section class="band"><div class="wrap"><h2>Ejemplos resueltos y ponte a prueba</h2><div class="exgrid"><div class="ex"><h3>Ejemplo 1.1: un número negativo</h3><p><b>Pregunta.</b> Divide −23 entre 6.</p><p><b>Solución.</b> El residuo tiene que ser 0, 1, …, 5. El mayor múltiplo de 6 que no pasa de −23 es −24 = (−4) · 6, así que −23 = (−4) · 6 + 1: <i class="v">q</i> = −4 y <i class="v">r</i> = 1. (No −3 · 6 − 5: un residuo nunca es negativo.)</p></div><div class="ex"><h3>Ejemplo 1.2: una demostración por inducción</h3><p><b>Afirmación.</b> 1 + 3 + 5 + … + (2<i class="v">n</i> − 1) = <i class="v">n</i>².</p><p><b>Base.</b> Para <i class="v">n</i> = 1, los dos lados valen 1.</p><p><b>Paso.</b> Si los primeros <i class="v">n</i> números impares suman <i class="v">n</i>², al sumar el siguiente, 2<i class="v">n</i> + 1, se obtiene <i class="v">n</i>² + 2<i class="v">n</i> + 1 = (<i class="v">n</i> + 1)².</p></div><div class="ex"><h3>Ejemplo 1.3: ¿está en el Libro?</h3><p><b>Pregunta.</b> ¿101 es un peso de agua? ¿Cuánto pesa cada hidrógeno?</p><p><b>Solución.</b> 101 = 4 · 25 + 1 y 101 ≥ 9, así que sí (Teorema 1.2). De 2<i class="v">h</i> + 5 = 101, <i class="v">h</i> = 48, que es par, como exige Mojadito.</p></div></div><div class="box cy"><h3>Ponte a prueba</h3><p class="small" style="margin:0 0 4px">Escribe una respuesta y presiona Revisar. Si todavía no está bien, aparece una pista.</p><div class="cyq" data-a="3" data-hint="7 × 289 = 2023." data-kind="num" data-show="3, ya que 2026 = 289 · 7 + 3"><label for="cy10">¿Cuál es el residuo al dividir 2026 entre 7?</label><div class="row2"><input autocomplete="off" id="cy10"><button class="ck">Revisar</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="-5" data-hint="El residuo tiene que ser 0, 1, 2 o 3, así que baja al siguiente múltiplo de 4: −20." data-kind="num" data-show="q = −5, ya que −17 = (−5) · 4 + 3"><label for="cy11">Divide −17 entre 4: ¿cuál es el cociente <i class="v">q</i>?</label><div class="row2"><input autocomplete="off" id="cy11"><button class="ck">Revisar</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="3" data-hint="−17 − (−20) = ?" data-kind="num" data-show="r = 3"><label for="cy12">…¿y el residuo <i class="v">r</i>?</label><div class="row2"><input autocomplete="off" id="cy12"><button class="ck">Revisar</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="36" data-hint="Resuelve 2h + 5 = 77." data-kind="num" data-show="h = 36 (par, así que 77 es un peso de agua)"><label for="cy13">El agua pesa 77 en Mojadito. ¿Cuánto pesa cada hidrógeno?</label><div class="row2"><input autocomplete="off" id="cy13"><button class="ck">Revisar</button></div><div aria-live="polite" class="fb"></div></div></div></div></section>
+<section class="band"><div class="wrap"><aside aria-labelledby="n-bday" class="box note"><span class="nk">Nota de paradoja</span><h3 id="n-bday">52 semanas al año, y aun así tu cumpleaños se mueve</h3><p>Un año tiene 52 semanas. Así que tu cumpleaños debería caer en el mismo día de la semana cada año.</p><div class="guess" data-for="rv-bday" data-right="b"><span class="q">El próximo año, ¿tu cumpleaños va a caer en el mismo día de la semana?</span><button aria-pressed="false" data-g="a">Sí, 52 semanas</button><button aria-pressed="false" data-g="b">No</button></div><div class="reveal" hidden id="rv-bday"><p class="verdict" data-msg="Un año tiene 365 = 7 · 52 + 1 días. Ese residuo 1 empuja tu cumpleaños un día de la semana más tarde, y un día bisiesto lo hace 2."></p><div class="ctrl"><div><label for="bdm">Mes</label><select id="bdm"><option value="1">enero</option><option value="2">febrero</option><option value="3">marzo</option><option value="4">abril</option><option value="5">mayo</option><option value="6">junio</option><option value="7">julio</option><option value="8">agosto</option><option value="9">septiembre</option><option value="10">octubre</option><option selected value="11">noviembre</option><option value="12">diciembre</option></select></div><div><label for="bdd">Día</label><input id="bdd" max="31" min="1" type="number" value="18"></div><div><label for="bdy">Desde el año</label><input id="bdy" max="2400" min="1900" type="number" value="2026"></div><button id="bdgo">Mostrar 12 años</button></div><div aria-live="polite" class="nout" id="bdout"></div><p style="margin-top:10px"><b>Por qué.</b> El algoritmo de la división (Teorema 1.1) parte 365 en 52 semanas completas y un residuo de 1. Solo el residuo mueve el día de la semana. ¿Cuántos años pasan hasta que vuelve el mismo día? Prueba varias fechas: vas a ver saltos de 5, 6 y 11 años.</p></div></aside></div></section>
+<section class="band alt" id="arena"><div class="wrap game">
+<div>
+<h2>Arena: el pesaje de El Gran Pesado <span class="path core">Esencial</span></h2>
+<p>El Gran Pesado grita un peso. ¿Es agua de verdad? Si lo es, di cuánto pesa cada hidrógeno. Si no, grita "¡Imposible!". La racha de tu tripulación cuenta cada acierto seguido.</p>
+<figure class="spot"><img alt="Acuarela de una báscula de mercado bajo papel picado. Una molécula de agua está en el platillo, con hidrógenos que pesan 8 y oxígeno 5, y la carátula marca 21." height="600" loading="lazy" src="../art/spots/c1_weighin.jpg" width="1200"><figcaption>21 es agua de verdad: 8 + 5 + 8.</figcaption></figure>
+<p>En clase, júeguenlo en rondas de lucha: alguien anuncia el peso, cada pareja muestra su respuesta al mismo tiempo ("¡3, 2, 1, lucha!"), y en cada ronda explica una persona distinta. Nada de puntos entre ustedes: todo el salón juega contra El Gran Pesado.</p>
+<div class="box tool" style="margin-top:18px">
+<h3>Lucha de demostraciones (formato de clase)</h3>
+<p style="margin:0">Una tripulación enuncia una afirmación sobre el Libro. La otra tiene cinco minutos para romperla con un contraejemplo, o se rinde. Una tercera tripulación juzga la demostración. Ganan los enunciados precisos: "todo peso del Libro es impar" sobrevive; "todo número impar es un peso del Libro" no.</p>
+</div>
+</div>
+<div class="forge">
+<p class="small" style="margin:0;text-align:center">La molécula de El Gran Pesado pesa</p>
+<div class="big" id="gw"></div>
+<div class="ctrl" style="justify-content:center;margin-top:0">
+<div><label for="gh">Cada H pesa</label><input id="gh" min="1" type="number"></div>
+<button class="primary" id="gcheck">Revisar H</button>
+<button class="o" id="gimp">¡Imposible!</button>
+</div>
+<p aria-live="polite" class="verdict" id="gout"></p>
+<p class="small" id="gstreak" style="text-align:center">Racha: 0</p>
+<div style="text-align:center"><button id="gnext">Siguiente peso</button></div>
+</div>
+</div></section>
+<section class="band alt"><div class="wrap"><aside aria-labelledby="n-bach" class="box note"><span class="nk">Calentamiento de la Arena</span><h3 id="n-bach">El montón de El Gran Pesado (el juego de Bachet)</h3><p>Un montón de piedras. Los jugadores se turnan para quitar 1, 2 o 3 piedras. Quien quita la última piedra gana. El Gran Pesado nunca ha perdido desde un montón de 20 cuando tú empiezas. ¿Tiene suerte?</p><div class="ctrl" style="flex-wrap:wrap"><div><label for="bpstart">Piedras</label><input id="bpstart" max="40" min="5" type="number" value="20"></div><div><label for="bpwho">Quién empieza</label><select id="bpwho"><option value="me">Yo</option><option value="him">El Gran Pesado</option></select></div><button class="primary" id="bpgo">Juego nuevo</button></div><p aria-hidden="true" style="margin:8px 0 2px"><span id="bppile" style="font-size:20px;letter-spacing:2px;word-break:break-all"></span></p><p class="small" style="margin:0">Piedras restantes: <b id="bpn">20</b></p><div class="ctrl" style="flex-wrap:wrap"><button id="bp1">Quitar 1</button><button id="bp2">Quitar 2</button><button id="bp3">Quitar 3</button></div><div aria-live="polite" class="nout" id="bpout"></div><details style="margin-top:10px"><summary>Estrategia</summary><p style="margin:6px 0 0">Escribe el montón como 4<i class="v">q</i> + <i class="v">r</i> (Teorema 1.1). Si <i class="v">r</i> ≠ 0, quita <i class="v">r</i> piedras y deja un múltiplo de 4. Quite lo que quite tu oponente (<i class="v">t</i> piedras), tú quitas 4 − <i class="v">t</i>, y el montón sigue siendo múltiplo de 4 hasta que tú quitas la última piedra. Desde un múltiplo de 4, quien mueve primero pierde contra un juego perfecto. ¿Qué cambia si se pueden quitar de 1 a 5 piedras? Claude-Gaspard Bachet publicó este juego en 1612 en su libro de "problemas placenteros y deleitosos".</p></details></aside></div></section>
+<section class="band" id="culture"><div class="wrap two">
+<div>
+<h2>Cultura: profecías antiguas y nuevas <span class="path core">Esencial</span></h2>
+<p><b>Los códices mayas.</b> Solo cuatro libros mayas sobreviven de antes de la conquista española. El Códice de Dresde está lleno de ciclos de días contados, usados para predecir los movimientos de Venus, los eclipses y las temporadas de lluvia. Sus escribas hacían profecías como las vas a hacer tú: encontrar un patrón, confiar en la aritmética, escribirlo.</p>
+<figure class="spot"><img alt="Acuarela de un libro plegado en acordeón, al estilo de los códices mayas, sobre un fondo verde. Sus cuatro páginas llevan numerales de barras y puntos del 1 al 13, donde un punto es 1 y una barra es 5." height="600" loading="lazy" src="../art/spots/c1_codex.jpg" width="1200"><figcaption>Numerales de barras y puntos del 1 al 13: un punto vale 1, una barra vale 5.</figcaption></figure>
+<p><b>Par e impar en Euclides.</b> El Libro IX de los <i>Elementos</i> de Euclides demuestra hechos sobre números pares e impares como los de este capítulo, por ejemplo que un número impar por un número impar es impar.</p>
+<p><b>Pronósticos como profecías.</b> Los pronósticos actuales de El Niño son profecías construidas con datos: vientos más débiles en el Pacífico, agua más caliente que se extiende hacia el este, y luego una predicción de tormentas en el sur de California y sequías en otras partes. Como tu Bóveda, se ponen a prueba cuando llega la temporada.</p>
+</div>
+<aside class="box thm">
+<h3>Platícalo con tu tripulación</h3>
+<p>¿Tu familia tiene algún dicho, historia o leyenda sobre la lluvia o el agua? ¿Qué predice, y podrías ponerlo a prueba?</p>
+<p style="margin:0">Ponle nombre a tu tripulación y escribe un dicho familiar sobre el agua en la primera página de tu Diario de Profecías.</p>
+</aside>
+</div></section>
+<section class="band alt" id="problems"><div class="wrap">
+<h2>Problemas <span class="path core">Esencial</span></h2>
+<p class="small">Las respuestas cortas de cada problema de Grumete y las pistas de los problemas de Navegante se abren con un clic. Para práctica ilimitada con revisión instantánea, usa el <a href="practice.html#ch1">Mazo de Práctica</a>.</p><div class="tiers full"><div class="tier"><h3>Grumete</h3><ol><li>¿2025 está en el Libro? Si es así, ¿cuánto pesa cada hidrógeno? ¿Y 2026?<details><summary>Respuesta</summary>2025 = 4·506 + 1, así que sí, con h = 1010. 2026 es par, así que no.</details></li><li>Encuentra <i class="v">q</i> y <i class="v">r</i> en el algoritmo de la división para <i class="v">a</i> = −17, <i class="v">b</i> = 5.<details><summary>Respuesta</summary>−17 = (−4)·5 + 3, así que q = −4, r = 3 (el residuo tiene que estar entre 0 y 4).</details></li><li>Demuestra que la suma de dos números impares es par.<details><summary>Respuesta</summary>(2<i class="v">a</i> + 1) + (2<i class="v">b</i> + 1) = 2(<i class="v">a</i> + <i class="v">b</i> + 1).</details></li><li>Demuestra que ningún peso del Libro es la suma de dos pesos del Libro.<details><summary>Respuesta</summary>(4<i class="v">a</i> + 1) + (4<i class="v">b</i> + 1) = 4(<i class="v">a</i> + <i class="v">b</i>) + 2 deja residuo 2, no 1.</details></li><li>Encuentra <i class="v">q</i> y <i class="v">r</i> para 100 ÷ 7 y para −100 ÷ 7.<details><summary>Respuesta</summary>100 = 14 · 7 + 2 y −100 = (−15) · 7 + 5.</details></li><li>¿Cuáles de 45, 63, 85, 99, 121 son pesos de agua?<details><summary>Respuesta</summary>45, 85 y 121 (residuo 1 al dividir entre 4). 63 y 99 dejan residuo 3.</details></li><li>Demuestra por inducción que 1 + 2 + … + <i class="v">n</i> = <i class="v">n</i>(<i class="v">n</i> + 1)/2.<details><summary>Respuesta</summary>Paso: <i class="v">n</i>(<i class="v">n</i> + 1)/2 + (<i class="v">n</i> + 1) = (<i class="v">n</i> + 1)(<i class="v">n</i> + 2)/2.</details></li><li>Demuestra por inducción que 2<sup><i class="v">n</i></sup> &gt; <i class="v">n</i> para todo <i class="v">n</i> ≥ 1.<details><summary>Respuesta</summary>Paso: 2<sup><i class="v">n</i>+1</sup> = 2 · 2<sup><i class="v">n</i></sup> &gt; 2<i class="v">n</i> ≥ <i class="v">n</i> + 1.</details></li><li>¿Qué residuos puede dejar un cuadrado perfecto al dividirlo entre 4?<details><summary>Respuesta</summary>Solo 0 o 1: (2<i class="v">k</i>)² = 4<i class="v">k</i>² y (2<i class="v">k</i> + 1)² = 4(<i class="v">k</i>² + <i class="v">k</i>) + 1.</details></li><li>Hoy es viernes. ¿Qué día será dentro de 100 días?<details><summary>Respuesta</summary>100 = 14 · 7 + 2, así que dos días después del viernes: domingo.</details></li><li>Muestra que 9 · 13 es un peso de agua y luego demuestra que todo producto de dos pesos de agua lo es.<details><summary>Respuesta</summary>117 = 4 · 29 + 1. En general, (4<i class="v">a</i> + 1)(4<i class="v">b</i> + 1) = 4(4<i class="v">a</i><i class="v">b</i> + <i class="v">a</i> + <i class="v">b</i>) + 1.</details></li><li>Escribe −7 en la forma 3<i class="v">k</i> + <i class="v">r</i> con <i class="v">r</i> = 0, 1 o 2.<details><summary>Respuesta</summary>−7 = 3 · (−3) + 2.</details></li></ol></div><div class="tier"><h3>Navegante</h3><ol><li>Demuestra que el cuadrado de cualquier número impar deja residuo 1 al dividirlo entre 8.<details><summary>Pista</summary>(2<i class="v">k</i> + 1)² = 4<i class="v">k</i>(<i class="v">k</i> + 1) + 1, y <i class="v">k</i>(<i class="v">k</i> + 1) es par.</details></li><li>Demuestra por inducción que 4<sup><i class="v">n</i></sup> − 1 es divisible entre 3 para todo <i class="v">n</i> ≥ 1.<details><summary>Pista</summary>4<sup><i class="v">n</i>+1</sup> − 1 = 4(4<sup><i class="v">n</i></sup> − 1) + 3.</details></li><li>Demuestra: si <i class="v">d</i> | <i class="v">a</i> y <i class="v">d</i> | <i class="v">b</i>, entonces <i class="v">d</i> | (<i class="v">ax</i> + <i class="v">by</i>) para todos los enteros <i class="v">x</i>, <i class="v">y</i>.<details><summary>Pista</summary><i class="v">a</i> = <i class="v">d</i><i class="v">s</i> y <i class="v">b</i> = <i class="v">d</i><i class="v">t</i>, así que <i class="v">a</i><i class="v">x</i> + <i class="v">b</i><i class="v">y</i> = <i class="v">d</i>(<i class="v">s</i><i class="v">x</i> + <i class="v">t</i><i class="v">y</i>).</details></li><li>Repara la leyenda rota "todo número impar a partir de 9 está en el Libro" para que sea una afirmación verdadera, y demuéstrala.<details><summary>Pista</summary>La reparación: todo número a partir de 9 que deja residuo 1 al dividirlo entre 4.</details></li><li>Demuestra por inducción que 1² + 2² + … + <i class="v">n</i>² = <i class="v">n</i>(<i class="v">n</i> + 1)(2<i class="v">n</i> + 1)/6.<details><summary>Pista</summary>En el paso, saca (<i class="v">n</i> + 1) como factor común y comprueba que <i class="v">n</i>(2<i class="v">n</i> + 1) + 6(<i class="v">n</i> + 1) = (<i class="v">n</i> + 2)(2<i class="v">n</i> + 3).</details></li><li>Demuestra por inducción fuerte que todo <i class="v">n</i> ≥ 8 se puede escribir como 3<i class="v">a</i> + 5<i class="v">b</i> con <i class="v">a</i>, <i class="v">b</i> ≥ 0.<details><summary>Pista</summary>Comprueba 8, 9 y 10 a mano. Después de eso, <i class="v">n</i> = (<i class="v">n</i> − 3) + 3.</details></li><li>Demuestra que ningún cuadrado perfecto deja residuo 3 al dividirlo entre 4.<details><summary>Pista</summary>Usa el problema de Grumete sobre los residuos de los cuadrados.</details></li></ol></div><div class="tier"><h3>Cartógrafo</h3><ol><li>¿Qué cuadrados están en el Libro? Demuestra tu respuesta.<details><summary>Pista</summary>Mira los cuadrados impares y los pares por separado; el Navegante 1 ayuda.</details></li><li>Llama <b>primo del Libro</b> a un peso del Libro que no es el producto de dos pesos del Libro (81 = 9·9 no lo es; 21 sí). Haz la lista de los primos del Libro menores que 200. ¿Notas algo raro con 441?</li><li>Mojadito tiene una regla nueva: los dos hidrógenos pueden pesar números pares distintos. ¿Qué pesos son posibles ahora?</li></ol></div></div>
+<aside class="box tool" style="margin-top:20px"><h3>Pausa de acertijos</h3><p style="margin:0"><a href="games.html#prog">Progresión Cuatro</a>: Conecta Cuatro en la recta numérica. ¿Por qué un juego de tres en progresión en 1–9 nunca puede terminar en empate, cuando uno en 1–8 sí puede? Todos los acertijos de la Sala de Juegos están en inglés y en español.</p></aside>
+</div></section>
+<section class="band" id="code"><div class="wrap">
+<h2>Misión de código: el Libro en Python <span class="path opt">Opcional</span></h2>
+<p>Estas celdas corren Python de verdad en tu navegador. La primera ejecución carga Python (unos 10 MB, una sola vez).</p>
+<div id="cells"></div>
+<p aria-live="polite" class="small" id="pystat"></p>
+</div></section>
+<section class="band"><div class="wrap"><div class="box thm"><h3>Laboratorio de Pruebas</h3><p style="margin:0">Produce los hechos de divisibilidad de este capítulo en la mesa (las cajas se suman, las cajas se escalan, cajas de cajas, mezclar cajas), y en el cuaderno el algoritmo de la división, lo que contiene el Libro y la carta de la Bóveda V1. Cada receta termina con un informe de laboratorio. <a class="btn" href="lab.html#ch1">Abre las recetas de este capítulo</a></p></div></div></section>
+<section class="band alt"><div class="wrap"><div class="box tool"><h3>Rincón del Estudio</h3><p style="margin:0">El algoritmo de la división en las salas: <a href="poets.html#stanzas">cajas de estrofas</a> (n = q × d + r, con lo que sobra como coda), <a href="workshop.html#khipu">el khipu</a> (cada dígito es un sobrante) y <a href="games.html#potato">la papa caliente</a>, un acertijo para la inducción fuerte.</p></div></div></section>
+<section class="band"><div class="wrap"><div class="box tool"><h3>Estación de Campo</h3><p style="margin:0">Dónde se usan la división y la inducción: convertir segundos en días, la regla de los años bisiestos y la recursión en los programas. <a class="btn" href="field.html#ch1">Abre la Estación de Campo</a></p></div></div></section>
+<section class="band alt" id="logbook"><div class="wrap two">
+<div>
+<h2>Registro <span class="path core">Esencial</span></h2>
+<ul class="log2">
+<li><b>Algoritmo de la división (1.1):</b> <i class="v">a</i> = <i class="v">qb</i> + <i class="v">r</i> con 0 ≤ <i class="v">r</i> &lt; <i class="v">b</i>, y <i class="v">q</i>, <i class="v">r</i> son únicos.</li>
+<li><b>El Libro (1.2):</b> los pesos de agua son exactamente 4<i class="v">m</i> + 1 con <i class="v">m</i> ≥ 2: 9, 13, 17, 21, …</li>
+<li><b>Productos (1.3):</b> el Libro es cerrado bajo la multiplicación, pero no bajo la suma.</li>
+<li><b>Herramientas:</b> un contraejemplo rompe un "para todo"; un miembro general lo demuestra; la inducción; el contrarrecíproco.</li>
+</ul>
+</div>
+<div>
+<h3>Profecías abiertas en este capítulo</h3>
+<ul class="log2"><li>Carta de la Bóveda V1, "el producto de dos pesos del Libro está en el Libro": <b>cumplida</b> (Teorema 1.3).</li></ul>
+<p class="stage" style="margin-top:16px">Amanece. El barco sale de Mojadito con seis estudiantes, una Bóveda sellada y El Gran Pesado en la borda. Al otro lado del agua, un puerto que huele a amoníaco, y un segundo Libro que nadie en Mojadito ha leído jamás.</p>
+</div>
+</div></section>
+<!-- story:log -->
+<section aria-labelledby="shiplog-h" class="band story" id="shiplog"><div class="wrap two">
+<div class="shiplog">
+<h2 id="shiplog-h">Bitácora del barco <span class="path story">Historia</span></h2>
+<p class="logby">Mateo · Mojadito, la mañana en que zarpamos</p>
+<figure class="epvideo logvideo"><video aria-label="Bitácora del barco, Capítulo 1, narrada por Mateo. Narración sobre las acuarelas del capítulo; subtítulos en pantalla y el texto completo aquí abajo." controls playsinline poster="../video/log1-es.jpg" preload="none"><source src="../video/log1-es.mp4" type="video/mp4"></video><figcaption>▶ Mira la bitácora (72 s, narra Mateo, subtítulos en pantalla).</figcaption></figure>
+<p>Cosas que conté hoy. Moléculas de agua pesadas: 41. Todas eran 1 más que un múltiplo de 4. Gotitas que subieron agua por la pasarela: 45. No se fundían de a dos ni de a tres. Lucía intentó juntar dos y se separaron como imanes.</p><p>Algo que no puedo contar: aquí, lo que demuestras se sostiene. Cuando demostramos el Teorema 1.3, la niebla que cubría el puerto toda la mañana se levantó del agua como una sábana. El Rey Mojul dice que es normal. Las islas que creen mentiras se vuelven grises, dice. Las islas que demuestran cosas recuperan su color.</p><p>Antes de irnos, el Rey miró nuestra Bóveda sellada y se rio. “Siete cartas. La última tripulación que selló una Bóveda en este puerto lo hizo en 1974. Nunca volvieron a abrirla.”</p><p>El Gran Pesado estaba ahí mismo. No se rio.</p>
+</div>
+<aside aria-labelledby="fg-h" class="fguide">
+<h3 id="fg-h">Guía de campo: Gotitas <span class="small">(duendes de agua)</span></h3>
+<img alt="Acuarela de cinco duendes de agua con forma de gota, etiquetados 9, 13, 17, 9 y 13, que fluyen juntos hacia una gota más grande etiquetada 61, sobre un puerto lluvioso." height="800" loading="lazy" src="../art/creature1.jpg" width="1200">
+<p>Duendes de agua de Mojadito. Cada una pesa un número del Libro del Agua: 9, 13, 17, … Cargan agua para quien lo pida con cortesía, y pueden fundirse en una gotita más grande, pero solo en grupos de 1, 5, 9, 13, … Dos nunca se funden, ni tres, ni cuatro.</p>
+<ol><li>El Hechizo de Fusión del Rey Mojul: cinco gotitas que pesan 9, 13, 17, 9 y 13 se funden. ¿Cuánto pesa la gotita nueva? ¿Está en el Libro?<details><summary>Respuesta</summary>61 = 4·15 + 1, así que sí (Teorema 1.2).</details></li><li>Demuestra la regla de las gotitas: el peso total de <i class="v">k</i> gotitas está en el Libro exactamente cuando <i class="v">k</i> ≡ 1 (mod 4), es decir, <i class="v">k</i> = 1, 5, 9, …<details><summary>Respuesta</summary>Cada peso es 4<i class="v">m</i> + 1, así que el total es 4(algo) + <i class="v">k</i>. Es 1 más que un múltiplo de 4 exactamente cuando <i class="v">k</i> lo es, y es al menos 9 porque cada gotita lo es. Por el Teorema 1.2, eso es exactamente el Libro.</details></li><li>Mateo contó 45 gotitas. ¿Podrían las 45 fundirse en una sola?<details><summary>Respuesta</summary>Sí: 45 = 4·11 + 1.</details></li></ol>
+<!-- court:overheard --><div class="overheard"><p><b>Se oyó en la isla.</b> Plic: «Dos números del Libro suman un número del Libro». Ploc: «No, se multiplican en uno». ¿Quién tiene razón? <a href="games.html#court-book">Resuélvelo en el Tribunal de las Criaturas →</a></p></div><!-- /court:overheard -->
+</aside>
+</div></section>
+<!-- /story:log -->
+<section class="band"><div class="wrap pager"><a href="ch0.html">← Capítulo 0: El Examen de Entrada</a><a href="index.html">Contenido</a><a href="ch2.html">Capítulo 2: Bahía Amoníaco →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds, Capítulo 1 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
+<script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="book.js?v=721738400a"></script>
+<script src="whatif.js?v=d39e0cf1f8"></script>
+<script defer src="whatif-ch1.js?v=42e09ea2f3"></script>
+<script>
+{
+const {$,esc}=MW;
+const inBook=w=>w>=9&&w%4===1;
+
+/* hero: the Book */
+let h=6;
+function drawBook(){
+  const w=2*h+5;
+  $('#mol').innerHTML=`<div class="atom h">H<small>(${h})</small></div><div class="bond"></div><div class="atom o">O<small>(5)</small></div><div class="bond"></div><div class="atom h">H<small>(${h})</small></div>`;
+  $('#mol').setAttribute('aria-label',`Molécula de agua: hidrógeno ${h}, oxígeno 5, hidrógeno ${h}`);
+  $('#hout').textContent=`cada H = ${h}`;
+  $('#wbig').textContent=w;
+  $('#wsum').textContent=`${h} + 5 + ${h} = ${w}, página ${h/2} del Libro`;
+  const first=Math.max(1,h/2-5),pages=Array.from({length:12},(_,i)=>first+i);
+  $('#bookstrip').innerHTML=pages.map(k=>`<span class="${k===h/2?'w':''}" title="page ${k}">${4*k+5}</span>`).join('');
+  $('#hdown').disabled=h<=2;
+}
+$('#hdown').addEventListener('click',()=>{if(h>2){h-=2;drawBook()}});
+$('#hup').addEventListener('click',()=>{if(h<400){h+=2;drawBook()}});
+drawBook();
+
+/* legend tester */
+const book=n=>Array.from({length:n},(_,i)=>4*i+9);
+const isPrime=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
+const LEG={
+ sum:n=>{const B=book(n);for(const a of B)for(const b of B){if(!inBook(a+b))return `Rota: ${a} + ${b} = ${a+b}, que no está en el Libro.`}},
+ prod:n=>{const B=book(Math.min(n,2000));for(const a of B)for(const b of B){if(!inBook(a*b))return `Rota: ${a} × ${b} = ${a*b}.`}},
+ prime:n=>{for(const a of book(n))if(!isPrime(a))return `Rota: ${a} = ${(()=>{for(let d=2;;d++)if(a%d===0)return d+' × '+a/d})()}.`},
+ odd:n=>{for(let a=9;a<9+2*n;a+=2)if(!inBook(a))return `Rota: ${a} es impar pero no está en el Libro (${a} = 4·${(a-3)/4} + 3).`},
+ sq:n=>{for(let k=3;k<3+n;k+=2)if(!inBook(k*k))return `Rota: ${k}² = ${k*k}.`}
+};
+$('#legrun').addEventListener('click',()=>{const n=+$('#legn').value,r=LEG[$('#leg').value](n),o=$('#legout');
+  if(r){o.textContent=r;o.className='verdict no'}else{o.textContent=`Sobrevivió a las ${n} pruebas. Eso es evidencia, no una demostración: ¿puedes demostrarla?`;o.className='verdict ok'}});
+
+/* vault */
+const V=[
+ {id:'v1',t:'El producto de dos pesos del Libro está en el Libro.',s:'Se abre en el Capítulo 1'},
+ {id:'v2',t:'Dos Libros cualesquiera se encuentran: comparten al menos un peso.',s:'Se abre en el Capítulo 2'},
+ {id:'v3',t:'Todo peso se puede equilibrar con pesos de oxígeno (5) y de nitrógeno (7).',s:'Se abre en el Capítulo 3'},
+ {id:'v4',t:'A partir de cierto peso, todo peso se puede construir con átomos de oxígeno (5) y de nitrógeno (7).',s:'Se abre en el Capítulo 4'},
+ {id:'v5',t:'Todo peso del Libro se descompone en primos del Libro de una sola manera.',s:'Se abre en el Capítulo 5'},
+ {id:'v6',t:'Cada fecha del Tzolk’in maya de 260 días tarde o temprano coincide con cada fecha del Haab’ de 365 días.',s:'Se abre en el Capítulo 7'},
+ {id:'v7',t:'Todo número primo del Libro del Agua es suma de dos cuadrados.',s:'Se abre en el Capítulo 10'}];
+MW.cards($('#cards'),V,'mw-vault',i=>'Carta de la Bóveda V'+(i+1));
+
+/* arena */
+let G={w:0,streak:0,done:false};
+function nextG(){const real=Math.random()<0.5;let w;
+  if(real)w=4*(2+Math.floor(Math.random()*60))+1;else{const k=2+Math.floor(Math.random()*120);w=[2*k,4*k+3][Math.floor(Math.random()*2)];if(w<9)w+=4}
+  G.w=w;G.done=false;$('#gw').textContent=w;$('#gh').value='';$('#gout').textContent='';$('#gout').className='verdict'}
+function verdict(ok,msg){if(G.done)return;G.done=true;G.streak=ok?G.streak+1:0;$('#gout').textContent=msg;$('#gout').className='verdict '+(ok?'ok':'no');$('#gstreak').textContent='Racha: '+G.streak}
+$('#gcheck').addEventListener('click',()=>{const v=parseInt($('#gh').value,10);if(!(v>0)){$('#gout').textContent='Primero escribe un peso de hidrógeno.';return}
+  if(inBook(G.w)){const hh=(G.w-5)/2;verdict(v===hh,v===hh?`¡Agua de verdad! ${hh} + 5 + ${hh} = ${G.w}.`:`Casi: ${v} + 5 + ${v} = ${2*v+5}. Prueba los pasos: quita 5 y luego divide entre 2.`)}
+  else verdict(false,`El Gran Pesado se ríe. ${G.w} no es agua de verdad: ${G.w%2===0?'es par, y todo peso de agua es impar':`quita 5 y divide entre 2 para obtener ${(G.w-5)/2}, que es impar`}.`)});
+$('#gimp').addEventListener('click',()=>{if(inBook(G.w)){const hh=(G.w-5)/2;verdict(false,`Era de verdad: cada H pesa ${hh}.`)}
+  else verdict(true,G.w%2===0?`¡Imposible! ${G.w} es par, y todo peso de agua es impar.`:`¡Imposible! ${G.w} − 5 = ${G.w-5}, entre 2 es ${(G.w-5)/2}: impar, así que ningún hidrógeno par funciona.`)});
+$('#gnext').addEventListener('click',nextG);nextG();
+
+/* code */
+const CELLS=[
+{t:'Celda 1 · escribe el Libro',c:`def book(n):
+    """The first n weights in the Book of Water."""
+    return [h + 5 + h for h in range(2, 2 * n + 1, 2)]
+
+def in_book(w):
+    return w >= 9 and w % 4 == 1
+
+print(book(10))
+print(2025, in_book(2025), "  each H =", (2025 - 5) // 2)
+print(2026, in_book(2026))`},
+{t:'Celda 2 · un probador de leyendas',c:`def first_counterexample(legend, n=1000):
+    B = book(n)
+    for a in B:
+        for b in B:
+            if not legend(a, b):
+                return (a, b)
+    return None
+
+print("suma:", first_counterexample(lambda a, b: in_book(a + b)))
+print("producto:", first_counterexample(lambda a, b: in_book(a * b), 300))
+# Misión: escribe una prueba para "a + b - 5 siempre está en el Libro". ¿Verdadero o falso? Demuéstralo.`},
+{t:'Celda 3 · primos del Libro (un adelanto)',c:`B = book(60)   # pesos hasta 245
+products = {a * b for a in B for b in B}
+book_primes = [w for w in B if w not in products]
+print("Primos del Libro menores que 245:", book_primes)
+# Misión: encuentra todas las formas de escribir 441 como producto de dos pesos del Libro.`}];
+MW.cells($('#cells'),CELLS,{status:$('#pystat'),setup:`def book(n):
+    return [h + 5 + h for h in range(2, 2 * n + 1, 2)]
+
+def in_book(w):
+    return w >= 9 and w % 4 == 1
+`});
+}
+</script>
+<script src="notes.js?v=dfdd5812a1"></script>
+<script src="practice.js?v=abb284ee81"></script>
+</body>
+</html>

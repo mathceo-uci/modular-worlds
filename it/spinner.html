@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>La Calcolatrice a Ruota</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=78c28d5a2b" rel="stylesheet">
+<style>
+.sp:not([data-lang=es]) [lang=es]:not(.lg),.sp[data-lang=es] [lang=en]:not(.lg){display:none!important}
+.sp-lang{display:flex;gap:6px;margin-top:12px}
+.sp-lang button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+.calc .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:860px){.calc .wrap{grid-template-columns:minmax(0,1fr)}}
+.wheel{width:100%;max-width:560px;aspect-ratio:1;display:block;margin:0 auto}
+.wheels figure{margin:0}
+body.simple [data-adv],body.num .needs-b{display:none!important}
+body:not(.simple) .simple-only{display:none!important}
+.wheels figcaption{font:700 17px "Roboto Mono",monospace;text-align:center;margin:0 0 4px}
+.wheels.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wheels.pair #wv2 figcaption{color:var(--sea)}
+.same{text-align:center;font:700 18px "Roboto",sans-serif;margin:6px 0 0;padding:6px 10px;border:2px solid var(--sea);border-radius:10px;background:var(--sea-soft)}
+.wheel .rim{fill:var(--panel);stroke:var(--line);stroke-width:2}
+.wheel .spot{fill:var(--bg);stroke:var(--mute);stroke-width:1.5}
+.wheel .spot.seen{fill:var(--brass-soft);stroke:var(--brass);stroke-width:3}
+.wheel .spot.here{fill:var(--ember-soft);stroke:var(--ember);stroke-width:4.5}
+.wheel .spot.home{stroke-dasharray:3 3}
+.wheel text{font-family:"Roboto Mono",monospace;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.wheel text.lbl.here{font-weight:700}
+.wheel .w1{fill:none;stroke:var(--sea);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.wheel .w2{fill:none;stroke:var(--ember);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:9 6}
+.wheel .w0{opacity:.35}
+.wheel .hop{fill:none;stroke:var(--brass);stroke-width:3.5;stroke-linecap:round}
+.wheel .hop.old{stroke-width:2.2;opacity:.45}
+.wheel .hop.now{stroke-width:6}
+.wheel .hb circle{fill:var(--bg);stroke:var(--brass);stroke-width:2}
+.wheel .hb text{font:700 13px "Roboto Mono",monospace;fill:var(--mute)}
+.wheel .hb.now circle{fill:var(--brass);stroke:var(--ink);stroke-width:2.5}
+.wheel .hb.now text{fill:var(--bg);font-size:14px}
+.hops{overflow-x:auto;margin:10px 0 0;padding-bottom:4px}
+.hops h3{font-size:16px;margin:0 0 6px}
+.hops ol{list-style:none;display:flex;gap:4px;margin:0;padding:0;width:max-content}
+.hops li{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:3px 4px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font-family:"Roboto Mono",monospace}
+.hops li small{font-size:11px;color:var(--mute)}
+.hops li b{font-size:20px}
+.hops li.done{border-color:var(--brass);background:var(--brass-soft)}
+.hops li.cur{border:3.5px solid var(--ember);background:var(--ember-soft)}
+.hops li.home{outline:2px dashed var(--ink);outline-offset:2px}
+.hops li.home .sub,.hops li.cur.home .sub{color:var(--ink);font-weight:700}
+.hops li.todo,.hops li.next{border-style:dashed;color:var(--mute)}
+.hops li.next{border-color:var(--ember)}
+.hops li.start{border-style:dotted}
+.hops li.more{justify-content:center;border:0;color:var(--mute)}
+.wheel .map{fill:none;stroke:var(--mute);stroke-width:1.6}
+.wheel .pin{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.wheel .pinhead{fill:var(--ink)}
+.wheel .hub{fill:var(--bg);stroke:var(--ink);stroke-width:3}
+.wheel .big{font-family:"Roboto Flex",sans-serif;font-weight:900;font-size:46px}
+.wheel .cap{font-family:"Roboto",sans-serif;font-size:14px;fill:var(--mute)}
+.wheel .next{font-family:"Roboto Flex",sans-serif;font-weight:900;font-size:30px;fill:var(--ember)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.row2{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.row2 label{display:flex;flex-direction:column;gap:3px;font-size:15px;color:var(--mute)}
+.row2 input[type=number]{width:6em;min-height:44px;font:700 20px "Roboto Mono",monospace;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-width:48px;font-size:20px;font-weight:700}
+.seg.small button{font-size:15px;font-weight:500}
+.nstep{display:flex;gap:6px;align-items:flex-end}
+.nstep button{width:44px;padding:0;font-size:22px}
+.expr{font-family:"Roboto Flex",sans-serif;font-weight:900;font-size:clamp(26px,3.6vw,34px);margin:0}
+.expr small{font-weight:400;font-size:.6em;color:var(--mute)}
+.say{white-space:pre-line;font-family:"Roboto Mono",monospace;font-size:15px;background:var(--code);border-radius:10px;padding:10px 12px;margin:0;min-height:5.2em}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:8px 0 0;justify-content:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:34px;height:14px}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--mute);background:var(--bg)}
+.legend i.seen{background:var(--brass-soft);border:3px solid var(--brass)}
+.legend i.here{background:var(--ember-soft);border:4px solid var(--ember)}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px}
+.chk input{width:22px;height:22px;accent-color:var(--sea)}
+.log{font-family:"Roboto Mono",monospace;font-size:15px;margin:0;padding:0;list-style:none;color:var(--mute)}
+.log li:first-child{color:var(--ink);font-weight:700}
+.tries li{margin:6px 0}
+.tries button{min-height:34px;font-size:14px;margin-left:6px}
+</style>
+</head>
+<body class="sp" data-lang="en">
+<nav aria-label="Sezioni della calcolatrice" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#calc"><span lang="it">Calcolatrice</span></a><a href="#try"><span lang="it">Prova tu</span></a><a data-adv href="#times"><span lang="it">Moltiplicare</span></a><a href="ch6.html">Il Porto dell'Orologio</a><a href="rooms.html"><span lang="it">Tutte le sale</span></a>
+</div></nav>
+<header class="band hero"><div class="wrap two">
+<div>
+<div class="kicker"><span lang="it">I laboratori</span></div>
+<h1 data-adv><span lang="it">La Calcolatrice a Ruota</span></h1><h1 class="simple-only"><span lang="it">La Ruota dei Resti</span></h1>
+<p class="lede simple-only"><span lang="it">Scegli un modulo <i class="v">n</i> e la ruota avrà <i class="v">n</i> caselle, da 0 a <i class="v">n</i> − 1. Scrivi un numero intero e la lancetta fa altrettanti passi partendo da 0, girando tutte le volte che serve. Dove si ferma c'è il resto: la casella del numero sulla ruota.</span></p>
+<p class="lede" data-adv><span lang="it">Scegli un modulo <i class="v">n</i> e la ruota avrà <i class="v">n</i> caselle, da 0 a <i class="v">n</i> − 1. Ogni numero è una camminata della lancetta, partendo da 0. Sommare fa avanzare, sottrarre fa tornare indietro, e i giri completi non cambiano mai dove arrivi.</span></p>
+<div aria-label="Lingua" class="sp-lang" role="group"><button aria-pressed="true" class="lg" data-lang="en" lang="it" type="button">Italiano</button></div>
+</div>
+<aside class="box thm" data-adv><h3><span lang="it">Come si muove la lancetta</span></h3>
+<p style="margin:0"><span lang="it">I numeri positivi camminano in senso <b>orario</b>, quelli negativi in senso <b>antiorario</b>. Per <b>a + b</b> la lancetta fa <i class="v">a</i> passi, poi altri <i class="v">b</i>. Per <b>a − b</b> torna indietro di <i class="v">b</i> passi. Per <b>a × b</b> fa <i class="v">b</i> salti, ciascuno lungo <i class="v">a</i>. È il Teorema 6.2 del <a href="ch6.html#theory">Porto dell'Orologio</a>, in movimento.</span></p></aside>
+</div></header>
+<section class="band calc" id="calc"><div class="wrap">
+<div>
+<div class="wheels" id="wheels"><figure class="wv" id="wv1"><figcaption hidden id="cap1"></figcaption><svg aria-labelledby="wheel-t" class="wheel" id="wheel" role="img" viewbox="0 0 440 440"><title id="wheel-t">Ruota</title><defs><marker id="arr-hop" markerheight="5" markerwidth="5" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--brass)"></path></marker><marker id="arr-old" markerheight="5" markerwidth="5" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--brass);opacity:.45"></path></marker><marker id="arr-map" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mute)"></path></marker></defs><g id="g-static"></g><g id="g-dyn"></g></svg></figure><figure class="wv" hidden id="wv2"><figcaption id="cap2"></figcaption><svg aria-labelledby="wheel2-t" class="wheel" id="wheel2" role="img" viewbox="0 0 440 440"><title id="wheel2-t">Ruota, ridotta prima</title><g id="g2-static"></g><g id="g2-dyn"></g></svg></figure></div>
+<p class="same" hidden id="same"></p>
+<div class="legend" id="legend"></div>
+<div class="hops" hidden id="hops"></div>
+</div>
+<div class="panel">
+<div class="row2">
+<label for="in-n"><span><span lang="it">Modulo</span> <i class="v">n</i></span>
+<span class="nstep"><button aria-label="n − 1" id="n-down" type="button">−</button><input id="in-n" max="36" min="2" type="number" value="6"><button aria-label="n + 1" id="n-up" type="button">+</button></span></label>
+</div>
+<div class="row2">
+<label for="in-a"><span data-adv><i class="v">a</i></span><span class="simple-only"><span lang="it">Il tuo numero</span></span><input id="in-a" max="999" min="-999" type="number" value="8"></label>
+<div data-adv><div class="small" style="color:var(--mute);font-size:15px;margin-bottom:3px"><span lang="it">Operazione</span></div><div aria-label="Operazione" class="seg" id="seg-op" role="group"></div></div>
+<label class="needs-b" for="in-b"><i class="v">b</i><input id="in-b" max="999" min="-999" type="number" value="9"></label>
+</div>
+<p aria-hidden="true" class="expr" id="expr"></p>
+<p class="simple-only note" style="margin:0"><span lang="it">Scrivi un intero qualsiasi, positivo o negativo, e fai girare. Pronto a sommare e moltiplicare? Apri la <a href="spinner.html">Calcolatrice a Ruota completa</a>.</span></p>
+<div class="row2">
+<button class="primary" id="go" type="button"><span lang="it">Fai girare</span></button>
+<button aria-pressed="false" id="pause" type="button"><span lang="it">Pausa</span></button>
+<button id="step" type="button"><span lang="it">Un passo</span></button>
+<button id="skip" type="button"><span lang="it">Mostra la risposta</span></button>
+</div>
+<div class="row2">
+<div><div class="small" style="color:var(--mute);font-size:15px;margin-bottom:3px"><span lang="it">Velocità</span></div><div aria-label="Velocità" class="seg small" id="seg-speed" role="group"></div></div>
+</div>
+<label class="chk" data-adv><input id="compare" type="checkbox"> <span><span lang="it">Confronta: riduci prima <i class="v">a</i> e <i class="v">b</i>, su una seconda ruota</span></span></label>
+<label class="chk needs-b" id="map-row"><input id="map" type="checkbox"> <span><span lang="it">Mostra dove × <i class="v">a</i> manda ogni casella</span></span></label>
+<p aria-live="polite" class="say" id="say"></p>
+<div><h3 style="margin:4px 0"><span lang="it">I tuoi giri</span></h3><ul class="log" id="log"></ul></div>
+</div>
+</div></section>
+<section class="band alt" id="try"><div class="wrap two">
+<div>
+<h2><span lang="it">Prova tu</span></h2>
+<ol class="tries" id="tries"></ol>
+</div>
+<aside class="box thm"><h3><span lang="it">Perché i giri completi non contano</span></h3>
+<p><span lang="it">Fare <i class="v">n</i> passi riporta la lancetta al punto di partenza. Quindi 8 passi sulla ruota da 6 sono un giro più 2 passi: 8 = 1 · 6 + 2, e 8 ≡ 2 (mod 6). La casella d'arrivo è il resto.</span></p>
+<p style="margin:0"><span lang="it">Ecco perché puoi ridurre prima e sommare dopo, oppure sommare prima e ridurre dopo: 8 + 9 = 17 ≡ 5, e 2 + 3 = 5. Spunta «Confronta» e una seconda ruota fa girare i numeri ridotti accanto alla prima: stessa casella d'arrivo, meno passi.</span></p></aside>
+</div></section>
+<section class="band" data-adv id="times"><div class="wrap two">
+<div>
+<h2><span lang="it">Moltiplicare sulla ruota</span></h2>
+<p><span lang="it"><b>Salti.</b> 8 × 9 vuol dire nove salti lunghi 8. La lancetta prima fa 8 passi per scoprire la lunghezza del salto (8 ≡ 2 sulla ruota da 6), poi torna a 0 e fa nove salti da 2. I salti disegnano una stella, e le caselle che segna sono gli unici posti dove la lancetta può mai arrivare.</span></p>
+<p><span lang="it"><b>Ritorno a casa.</b> Se dopo qualche salto la lancetta torna a 0, il viaggio da lì si ripete. Con salti da 2 sulla ruota da 6 succede dopo 3 salti, cioè 6 ÷ MCD(2, 6).</span></p>
+<p><span lang="it"><b>Tutta la ruota insieme.</b> Spunta «Mostra dove × <i class="v">a</i> manda ogni casella» per disegnare una freccia da ogni casella <i class="v">k</i> ad <i class="v">a</i> · <i class="v">k</i>. Quando MCD(<i class="v">a</i>, <i class="v">n</i>) = 1 ogni casella riceve esattamente una freccia: moltiplicare si limita a rimescolare la ruota, quindi si può annullare (un inverso). Altrimenti alcune caselle non ricevono nessuna freccia.</span></p>
+</div>
+<aside class="box thm"><h3><span lang="it">Problema da Navigatore</span></h3>
+<p style="margin:0"><span lang="it">Dimostra che i salti lunghi <i class="v">a</i> sulla ruota da <i class="v">n</i> cadono esattamente sui multipli di MCD(<i class="v">a</i>, <i class="v">n</i>). Quale teorema del Capitolo 3 fa il lavoro? Poi spiega perché le frecce di × <i class="v">a</i> non si scontrano mai quando MCD(<i class="v">a</i>, <i class="v">n</i>) = 1 (Teorema 6.5).</span></p></aside>
+</div></section>
+<section class="band alt"><div class="wrap pager"><a href="ch6.html">← Il Porto dell'Orologio</a><a href="rooms.html"><span lang="it">Tutte le sale →</span></a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · La Calcolatrice a Ruota · bozza · UCI Math CEO</div></footer>
+<script src="book.js?v=d7b4d98c94"></script>
+<script src="spinner.js?v=7c13dafbf0"></script>
+</body>
+</html>

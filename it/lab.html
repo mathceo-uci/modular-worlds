@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Il Laboratorio delle Dimostrazioni</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;family=Roboto+Serif:ital,opsz,wght@0,8..144,400;1,8..144,400&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=78c28d5a2b" rel="stylesheet">
+<style>
+.claims{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.claimbtn{text-align:left;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;min-height:0;height:100%}
+.claimbtn .t{font-weight:700;font-size:16px}
+.claimbtn .s{font-size:14px;color:var(--mute);font-weight:400}
+.claimbtn .st{font-size:13px;color:var(--sea);font-weight:700}
+.chh{grid-column:1/-1;margin:14px 0 0;font-size:17px;color:var(--brass)}
+.crate{width:20px;height:20px;border:2.5px solid var(--sea);border-radius:4px;background:var(--sea-soft)}
+.claimbtn[aria-pressed=true]{outline:3px solid var(--sea);outline-offset:1px}
+.bench{background:var(--panel);border-radius:16px;padding:16px}
+.goal{font-size:18px;margin:0 0 4px}
+.expr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:104px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.factor{display:flex;align-items:center;gap:6px;padding:6px 8px;border:2px dashed var(--line);border-radius:12px}
+.par{font-size:30px;color:var(--mute);font-weight:300}
+.term{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 10px;border-radius:10px;min-height:0}
+.term[aria-pressed=true]{outline:3px solid var(--brass);outline-offset:1px}
+.dots{display:flex;align-items:center;gap:3px;min-height:32px}
+.col{display:flex;flex-direction:column;gap:5px;position:relative}
+.col::before{content:"";position:absolute;left:50%;top:5px;bottom:5px;width:1px;margin-left:-.5px;background:var(--sea)}
+.d{width:11px;height:11px;border-radius:50%;background:var(--sea);position:relative;z-index:1}
+.d.one{background:var(--ember)}
+.tl{font-size:12px;color:var(--mute);font-family:"Roboto Mono",monospace}
+.fl{font-family:"Roboto Mono",monospace;font-size:16px;font-weight:500;padding:6px 4px}
+.plus{font-size:20px;color:var(--mute)}
+.moves{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.moves button{min-height:40px;font-size:15px}
+.moves button small{color:var(--mute);font-weight:400}
+.moves button.off{opacity:.45;border-style:dashed;cursor:not-allowed;background:var(--bg)}
+.moves button.off:hover,.moves button.off:focus-visible{opacity:.7}
+.say{font-size:15px;line-height:1.55;padding:10px 12px;border-radius:10px;margin:8px 0;background:var(--bg);border:1px solid var(--line);min-height:1.6em}
+.say.bad{background:var(--ember-soft);border-color:var(--ember)}
+.say.good{background:var(--sea-soft);border-color:var(--sea)}
+.ask{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}
+.ask .q{font-size:14px;color:var(--mute);width:100%}
+.ask button{min-height:40px;text-align:left}
+.badges{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;margin-top:8px}
+.badge{padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.badge.on{background:var(--sea-soft);border-color:var(--sea);color:var(--ink);font-weight:700}
+.grid2{border-collapse:collapse;font-family:"Roboto Mono",monospace;font-size:14px;margin:4px 0}
+.grid2 td,.grid2 th{white-space:nowrap;border:1px solid var(--line);padding:6px 10px;text-align:center}
+.grid2 th{color:var(--mute);font-weight:500}
+.report{margin-top:16px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.report h3{margin:0}
+.report .sub{font-size:14px;color:var(--mute);margin:2px 0 12px}
+.report h4{margin:14px 0 4px;font-size:15px;color:var(--brass);text-transform:none}
+.distil{font-family:"Roboto Serif",Georgia,serif;font-size:18px;line-height:1.55;margin:0}
+.report table{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
+.report th{text-align:left;font-weight:500;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding:4px 6px}
+.report td,.report th{white-space:normal;text-align:left}
+.report td{vertical-align:top;padding:6px;border-bottom:1px solid var(--line)}
+.report td.n{width:32px;color:var(--mute)}
+.report td.s{font-family:"Roboto Mono",monospace;font-size:14px;overflow-wrap:anywhere}
+.report .qed{margin:10px 0 0}
+.report img{display:block;max-width:100%;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+.report textarea{width:100%;min-height:110px;font-family:"Roboto Serif",Georgia,serif;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+@media(max-width:560px){.report th:first-child,.report td.n{width:22px}}
+.chf{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.chf button{min-height:40px}
+.chf button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.claimbtn .k{font-size:12px;color:var(--brass);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.nbtab{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0;table-layout:fixed}
+.nbtab th{text-align:left;font-weight:500;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding:4px 6px}
+.nbtab td{vertical-align:top;padding:6px;border-bottom:1px solid var(--line);white-space:normal;text-align:left}
+.nbtab td.n{width:32px;color:var(--mute)}
+.nbtab td.s{font-family:"Roboto Mono",monospace;font-size:14px;overflow-wrap:anywhere}
+.nbtab tr.next td{color:var(--mute);font-style:italic}
+#nb-ask{flex-direction:column;align-items:stretch}
+#nb-ask button{font-size:15px;line-height:1.45;padding:8px 12px}
+.nbprog{font-size:13px;color:var(--mute);margin:0 0 6px}
+</style>
+</head>
+<body>
+<nav aria-label="Sezioni del Laboratorio delle Dimostrazioni" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#recipes">Ricette</a><a href="#bench">Il banco</a><a href="#casebook">Il fascicolo di Kevin</a><a href="#how">Come funziona il laboratorio</a><a href="ch0.html">Capitolo 0</a>
+</div></nav>
+<header class="band hero"><div class="wrap two">
+<div>
+<div class="kicker">Compagno dei Capitoli 0–8 · ogni teorema ha una ricetta</div>
+<h1>Il Laboratorio delle Dimostrazioni</h1>
+<p class="lede">Dietro il porto di Mojadito, Lucía ha trovato un vecchio laboratorio. Ogni ampolla contiene un numero, e gli scaffali sono etichettati con ricette: <i>ottieni un pari da due dispari</i>, <i>ottieni una terna completa da uno in più e uno in meno</i> e, più avanti nel viaggio, <i>metti casse da d dentro casse da d</i>. Le regole del laboratorio sono le regole dell'aritmetica. Seguile, e ottieni una dimostrazione.</p>
+<p>Ogni ricetta si può ottenere in più di un modo. Trova una strada, supera l'ispezione di sicurezza di Kevin, e il laboratorio scrive la tua relazione.</p>
+</div>
+<aside class="box thm">
+<h3>La relazione di laboratorio</h3>
+<p><b>Distillato:</b> l'essenza della tua dimostrazione a parole semplici, senza simboli.</p>
+<p><b>Procedimento:</b> la dimostrazione formale, una riga per mossa, ciascuna con la sua motivazione.</p>
+<p style="margin:0"><b>Risultato:</b> il teorema che hai ottenuto, per ogni numero di quel tipo, non solo per gli esempi.</p>
+</aside>
+</div></header>
+<section class="band" id="recipes"><div class="wrap">
+<h2>Ricette</h2>
+<p>Ogni teorema dei Capitoli 0–8 ha una ricetta. Le ricette da <b>banco</b> si ottengono con ampolle e mosse; dimostrarne una la aggiunge alle regole del tuo laboratorio, così le ricette da banco successive possono usarla. Le ricette da <b>quaderno</b> si ottengono riga per riga: scegli la riga successiva della dimostrazione, poi la motivazione che la rende vera. I tuoi progressi restano solo in questo browser. <span id="tally"></span></p>
+<div aria-label="Mostra le ricette di" class="chf" id="chf" role="group"></div>
+<div class="claims" id="claims"></div>
+</div></section>
+<section class="band alt" id="bench"><div class="wrap">
+<div class="bench" id="flask">
+<p class="goal" id="goal"></p>
+<p class="small" id="hint" style="margin:0 0 10px"></p>
+<div aria-label="Ampolle sul banco" class="expr" id="expr"></div>
+<div class="moves">
+<button id="mUnpack">Leggi un'etichetta <small>(definizione)</small></button>
+<button id="mSplit">Stacca un atomo</button>
+<button id="mBond">Lega gli atomi liberi</button>
+<button id="mPour">Versa insieme le ampolle</button>
+<button id="mExpand">Sviluppa il prodotto</button>
+<button id="mBez">Usa Bézout</button>
+<button id="mRule">Usa una regola del laboratorio</button>
+<button class="primary" id="mClaim">Consegna per l'ispezione</button>
+<button id="mUndo">Annulla</button>
+<button id="mReset">Ricomincia</button>
+</div>
+<div aria-live="polite" class="say" id="say"></div>
+<div class="ask" id="ask"></div>
+<div class="badges" id="badges"></div>
+</div>
+<div class="bench" hidden id="nb">
+<p class="goal" id="nb-goal"></p>
+<p class="small" id="nb-hint" style="margin:0 0 6px"></p>
+<p aria-live="polite" class="nbprog" id="nb-prog"></p>
+<table class="nbtab"><thead><tr><th style="width:32px">#</th><th>Enunciato</th><th>Motivazione</th></tr></thead><tbody id="nb-rows"></tbody></table>
+<div aria-live="polite" class="say" id="nb-say"></div>
+<div class="ask" id="nb-ask"></div>
+<div class="moves"><button id="nbUndo">Annulla</button><button id="nbReset">Ricomincia</button></div>
+</div>
+<div id="rep"></div>
+</div></section>
+<section class="band" id="casebook"><div class="wrap">
+<h2>Il fascicolo di Kevin</h2>
+<p>Kevin tiene un quaderno di dimostrazioni che sembrano giuste e non lo sono. Ogni caso ha esattamente un'idea rotta. Trova la riga in cui si rompe, poi di' che cosa è andato storto. <span id="cb-score"></span></p>
+<div class="seg" id="cb-cases" style="margin:10px 0"></div>
+<div class="bench">
+<p class="goal" id="cb-claim"></p>
+<p class="small" style="margin:0 0 8px">Passo 1: premi la riga in cui la dimostrazione si rompe.</p>
+<div class="ask" id="cb-lines" style="flex-direction:column;align-items:stretch"></div>
+<div class="ask" id="cb-why"></div>
+<div aria-live="polite" class="say" id="cb-say">Scegli un caso.</div>
+</div>
+</div></section>
+<section class="band" id="how"><div class="wrap two">
+<div>
+<h2>Come funziona il laboratorio</h2>
+<p><b>Le ampolle sono numeri.</b> Una carta come <span class="fl">a</span> è un numero di cui conosci un fatto (dispari, pari, uno in più). Leggere la sua etichetta vuol dire usare la definizione: un numero dispari è un certo numero di coppie più un atomo libero. I puntini stanno per <i>qualsiasi</i> numero di coppie, anche nessuna.</p>
+<p><b>Ricette da quaderno.</b> Alcune dimostrazioni non parlano di ampolle: si dividono in casi, costruiscono un numero, scelgono il più piccolo di qualcosa o ragionano per assurdo. Nel quaderno scrivi una dimostrazione così una riga alla volta. Ogni volta scegli la riga successiva giusta (le altre sono errori classici, e Kevin ti dice che cosa non va in ciascuna), poi la motivazione che la rende vera.</p>
+<p><b>Le mosse sono motivazioni.</b> Ogni mossa è una regola dell'aritmetica o un risultato che hai già dimostrato. Il laboratorio non ti chiede mai di seguire un percorso fisso. Controlla solo che ogni mossa sia lecita e che la tua ampolla finale mostri ciò che la ricetta chiede.</p>
+<p><b>Kevin ispeziona.</b> Cerca gli errori classici: usare la stessa lettera per due numeri diversi, usare l'affermazione per dimostrare sé stessa, e dimenticare il caso senza nessuna coppia.</p>
+</div>
+<aside class="box tool">
+<h3>Dalla relazione alla dimostrazione</h3>
+<p>Il procedimento è un'impalcatura. Una dimostrazione finita, in un articolo o in un esame, è un breve paragrafo. Dopo ogni relazione, riscrivila con parole tue, in italiano, in inglese o in spagnolo. Parti dal tuo Distillato: ti dice di che cosa parla il paragrafo.</p>
+<p style="margin:0">Gli equipaggi possono scambiarsi le immagini delle relazioni e ispezionare le motivazioni degli altri, come fa Kevin.</p>
+</aside>
+</div></section>
+<section class="band alt"><div class="wrap pager"><a href="ch0.html">← Capitolo 0: L'Esame d'Ingresso</a><a href="index.html">Indice</a><a href="studio.html">Lo Studio →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · Il Laboratorio delle Dimostrazioni · bozza · UCI Math CEO</div></footer>
+<script src="book.js?v=d7b4d98c94"></script>
+<script src="lab-notebook.js?v=35ae1230dd"></script>
+<script>
+{
+const {$,esc}=MW;
+const KEY='mw-lab';
+let P={proven:[],routes:{},para:{}};try{P=Object.assign(P,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const RN={def:'Per definizione',lem:'Con risultati precedenti',mix:'Strada mista'};
+
+const CLAIMS=[
+ {id:'c1',ch:'Capitolo 0 · Parità e terne',title:'Vicini',stmt:'Se a è dispari, allora a + 1 è pari.',g:2,goal:'even',lhs:'a + 1',given:'a è dispari',
+  start:{mode:'sum',terms:[{t:'odd',n:'a'},{t:'one',v:1}]},routes:['def'],zero:'a = 1',ex:'3 + 1 = 4 e 9 + 1 = 10',
+  dist:{def:'Un numero dispari è una pila di coppie con un atomo avanzato. Aggiungi un altro atomo, e i due atomi liberi si legano in una coppia, quindi non avanza niente.'}},
+ {id:'c2',ch:'Capitolo 0 · Parità e terne',title:'Pari + pari',stmt:'Se a e b sono pari, allora a + b è pari.',g:2,goal:'even',lhs:'a + b',given:'a e b sono pari',
+  start:{mode:'sum',terms:[{t:'even',n:'a'},{t:'even',n:'b'}]},routes:['def'],zero:'a = 0',ex:'4 + 6 = 10 e 8 + 2 = 10',
+  dist:{def:'Due numeri pari sono fatti solo di coppie. Versali insieme e hai ancora solo coppie, senza niente che avanza.'}},
+ {id:'c3',ch:'Capitolo 0 · Parità e terne',title:'Pari + dispari',stmt:'Se a è pari e b è dispari, allora a + b è dispari.',g:2,goal:'odd',lhs:'a + b',given:'a è pari e b è dispari',
+  start:{mode:'sum',terms:[{t:'even',n:'a'},{t:'odd',n:'b'}]},routes:['def'],zero:'b = 1',ex:'4 + 3 = 7 e 10 + 5 = 15',
+  dist:{def:'Un numero pari è tutto coppie, e un numero dispari è coppie più un atomo libero. Insieme, le coppie restano coppie e l\'atomo libero non ha un compagno, quindi ne avanza esattamente uno.'}},
+ {id:'c4',ch:'Capitolo 0 · Parità e terne',title:'Dispari + dispari',stmt:'Se a e b sono dispari, allora a + b è pari.',g:2,goal:'even',lhs:'a + b',given:'a e b sono dispari',
+  start:{mode:'sum',terms:[{t:'odd',n:'a'},{t:'odd',n:'b'}]},routes:['def','lem','mix'],zero:'a = 1',ex:'3 + 5 = 8 e 7 + 9 = 16',
+  hint:'Ci sono tre strade. La strada con risultati precedenti richiede le regole di Vicini e Pari + dispari.',
+  dist:{def:'Ogni numero dispari è coppie più un atomo libero. Mettili insieme, e i due atomi liberi si legano in una nuova coppia, quindi non avanza niente.',
+   lem:'Stacca l\'atomo libero da uno dei due dispari, e quello che resta è pari. Pari più dispari è dispari, e rimettere l\'atomo staccato trasforma quel dispari in un pari.',
+   mix:'Spezza entrambi i numeri in coppie e atomi liberi, usando quello che già sappiamo sui numeri pari. Le coppie restano coppie, e i due atomi liberi ne formano un\'altra, quindi non avanza niente.'}},
+ {id:'c5',ch:'Capitolo 0 · Parità e terne',title:'Pari × qualsiasi',stmt:'Se a è pari e n è un intero qualsiasi, allora a × n è pari.',g:2,goal:'even',lhs:'a × n',given:'a è pari e n è un intero',
+  start:{mode:'prod',factors:[[{t:'even',n:'a'}],[{t:'int',n:'n'}]]},routes:['def'],zero:'a = 0',ex:'4 × 3 = 12 e 6 × 5 = 30',
+  dist:{def:'Un numero pari è tutto coppie. Prenderlo un numero qualsiasi di volte dà solo altre coppie, quindi il prodotto è ancora fatto solo di coppie.'}},
+ {id:'c6',ch:'Capitolo 0 · Parità e terne',title:'Dispari × dispari',stmt:'Se a e b sono dispari, allora a × b è dispari.',g:2,goal:'odd',lhs:'a × b',given:'a e b sono dispari',
+  start:{mode:'prod',factors:[[{t:'odd',n:'a'}],[{t:'odd',n:'b'}]]},routes:['def','lem','mix'],zero:'a = 1',ex:'3 × 5 = 15 e 7 × 9 = 63',
+  hint:'Sviluppa il prodotto per vederne ogni parte. La strada con risultati precedenti richiede le regole di Pari + dispari e Pari × qualsiasi.',
+  dist:{def:'Ogni numero dispari è coppie più un atomo libero. Quando moltiplichi, ogni parte che tocca una coppia diventa coppie, e si incontrano solo i due atomi liberi, che danno un atomo libero. Quindi ne avanza esattamente uno.',
+   lem:'Stacca un atomo dal secondo dispari, e resta un pari. Il primo numero per quella parte pari è pari, e quello che resta è il primo numero stesso, che è dispari. Pari più dispari è dispari.',
+   mix:'Dividi il prodotto in parti. Ogni parte che contiene un pezzo pari è pari, e resta esattamente una parte dispari, quindi il prodotto è dispari.'}},
+ {id:'c7',ch:'Capitolo 0 · Parità e terne',title:'La terna di Trina',stmt:'Se a lascia 1 e b lascia 2 quando li metti in terne, allora a + b è un multiplo di 3.',g:3,goal:'mult3',lhs:'a + b',given:'a lascia 1 e b lascia 2 in terne',
+  start:{mode:'sum',terms:[{t:'r1',n:'a'},{t:'r2',n:'b'}]},routes:['def'],zero:'a = 1',ex:'4 + 5 = 9 e 7 + 8 = 15',
+  dist:{def:'Un numero ha un atomo oltre le sue terne complete, e l\'altro ne ha due. I tre atomi in più formano un\'altra terna completa, quindi non avanza niente.'}},
+ {id:'c8',ch:'Capitolo 0 · Parità e terne',title:'Tre in più',stmt:'Se a, b e c lasciano ciascuno 1 quando li metti in terne, allora a + b + c è un multiplo di 3.',g:3,goal:'mult3',lhs:'a + b + c',given:'a, b e c lasciano ciascuno 1 in terne',
+  start:{mode:'sum',terms:[{t:'r1',n:'a'},{t:'r1',n:'b'},{t:'r1',n:'c'}]},routes:['def'],zero:'a = 1',ex:'4 + 7 + 10 = 21',
+  dist:{def:'Ogni numero ha un atomo oltre le sue terne complete. I tre atomi in più formano un\'altra terna completa, quindi non avanza niente.'}},
+ {id:'c15',ch:'Capitolo 0 · Parità e terne',title:'Tre dispari',stmt:'Se a, b e c sono dispari, allora a + b + c è dispari.',g:2,goal:'odd',lhs:'a + b + c',given:'a, b e c sono dispari',
+  start:{mode:'sum',terms:[{t:'odd',n:'a'},{t:'odd',n:'b'},{t:'odd',n:'c'}]},routes:['def','lem','mix'],zero:'a = 1',ex:'3 + 5 + 7 = 15 e 1 + 1 + 9 = 11',
+  hint:'Ci sono tre strade. La strada con risultati precedenti richiede le regole di Dispari + dispari e Pari + dispari.',
+  dist:{def:'Ogni numero dispari è coppie più un atomo libero. Due dei tre atomi liberi si legano in una coppia, e il terzo non ha un compagno, quindi ne avanza esattamente uno.',
+   lem:'Due numeri dispari danno un numero pari. Aggiungere il terzo dispari a quel pari dà un numero dispari.',
+   mix:'Apri alcuni numeri in coppie e atomi liberi e tratta il resto con le regole note: alla fine è tutto coppie tranne un atomo libero.'}},
+ {id:'c16',ch:'Capitolo 0 · Parità e terne',title:'Due terne incomplete',stmt:'Se a e b lasciano ciascuno 2 quando li metti in terne, allora a + b lascia 1.',g:3,goal:'r1',lhs:'a + b',given:'a e b lasciano ciascuno 2 in terne',
+  start:{mode:'sum',terms:[{t:'r2',n:'a'},{t:'r2',n:'b'}]},routes:['def'],zero:'a = 2',ex:'5 + 8 = 13 = 3·4 + 1 e 2 + 2 = 4 = 3·1 + 1',
+  hint:'Apri entrambe le etichette. Quattro atomi liberi fanno una terna completa con un atomo d\'avanzo.',
+  dist:{def:'Ogni numero ha due atomi oltre le sue terne complete. I quattro atomi in più fanno un\'altra terna completa, e avanza un atomo.'}},
+ {id:'c9',ch:'Capitolo 1 · Divisibilità',title:'Le casse si sommano',stmt:'Se d divide a e d divide b, allora d divide a + b.',g:'d',goal:'multg',lhs:'a + b',given:'d | a and d | b',
+  start:{mode:'sum',terms:[{t:'mult',of:'d',n:'a'},{t:'mult',of:'d',n:'b'}]},routes:['def'],zero:'a = 0',ex:'3 | 6 e 3 | 9, e 3 | 15',
+  dist:{def:'Entrambi i numeri sono fatti di casse intere da d. Versali insieme e hai ancora solo casse intere, senza niente che avanza.'}},
+ {id:'c10',ch:'Capitolo 1 · Divisibilità',title:'Le casse si moltiplicano',stmt:'Se d divide a, allora d divide a × n per ogni intero n.',g:'d',goal:'multg',lhs:'a × n',given:'d | a e n è un intero',
+  start:{mode:'prod',factors:[[{t:'mult',of:'d',n:'a'}],[{t:'int',n:'n'}]]},routes:['def'],zero:'a = 0',ex:'4 | 8, e 4 divide 16, 24 e 32',
+  dist:{def:'Un numero fatto di casse intere da d, preso un numero qualsiasi di volte, è ancora fatto di casse intere.'}},
+ {id:'c11',ch:'Capitolo 1 · Divisibilità',title:'Casse di casse',stmt:'Se d divide a e a divide b, allora d divide b.',g:'d',goal:'multg',lhs:'b',given:'d | a e a | b',
+  start:{mode:'sum',terms:[{t:'mult',of:'a',n:'b'}]},inner:{t:'mult',of:'d',n:'a'},routes:['def','mix'],zero:'b = 0',ex:'2 | 6 e 6 | 18, e 2 | 18',
+  hint:'Leggi prima l\'etichetta di b. La strada mista richiede la regola di Le casse si moltiplicano.',
+  dist:{def:'b è fatto di casse da a, e ognuna di quelle casse è fatta di casse da d. Apri tutto, e b è fatto solo di casse da d.',
+   mix:'b è un multiplo di a, e a è un multiplo di d. Un multiplo di d, preso un numero qualsiasi di volte, è ancora un multiplo di d.'}},
+ {id:'c12',ch:'Capitolo 1 · Divisibilità',title:'Casse mescolate',stmt:'Se d divide a e d divide b, allora d divide ax + by per tutti gli interi x e y.',g:'d',goal:'multg',lhs:'ax + by',given:'d | a e d | b; x e y sono interi',
+  start:{mode:'sum',terms:[{t:'mul',n:'ax',parts:[{t:'mult',of:'d',n:'a'},{t:'int',n:'x'}]},{t:'mul',n:'by',parts:[{t:'mult',of:'d',n:'b'},{t:'int',n:'y'}]}]},routes:['def','lem','mix'],zero:'a = 0',ex:'3 | 6 e 3 | 9, e 3 divide 6·2 + 9·5 = 57',
+  hint:'La strada con risultati precedenti richiede le regole di Le casse si sommano e Le casse si moltiplicano.',
+  dist:{def:'Sia a sia b sono fatti di casse intere da d. Prenderli un numero qualsiasi di volte e sommare i risultati dà sempre e solo casse intere.',
+   lem:'Ogni prodotto è un multiplo di d, perché un multiplo di d resta tale quando lo moltiplichi. Due multipli di d sommati danno un multiplo di d.',
+   mix:'Alcuni pezzi si aprono in casse da d e gli altri seguono dalle regole note: ogni pezzo è un multiplo di d, quindi lo è anche il totale.'}},
+ {id:'c17',ch:'Capitolo 1 · Divisibilità',title:'Tre casse',stmt:'Se d divide a, b e c, allora d divide a + b + c.',g:'d',goal:'multg',lhs:'a + b + c',given:'d | a, d | b e d | c',
+  start:{mode:'sum',terms:[{t:'mult',of:'d',n:'a'},{t:'mult',of:'d',n:'b'},{t:'mult',of:'d',n:'c'}]},routes:['def','lem','mix'],zero:'a = 0',ex:'5 | 10, 5 | 15 e 5 | 25, e 5 | 50',
+  hint:'La strada con risultati precedenti richiede la regola di Le casse si sommano, usata due volte.',
+  dist:{def:'Tutti e tre i numeri sono fatti di casse intere da d. Versali insieme e hai ancora solo casse intere.',
+   lem:'Due multipli di d sommati danno un multiplo di d. Fallo due volte: prima a + b, poi (a + b) + c.',
+   mix:'Apri alcuni numeri in casse da d e combina il resto con la regola per sommare multipli: il totale è tutto casse intere.'}},
+ {id:'c13',ch:'Capitolo 3 · La Forgia di Euclide',title:'Il lemma della forgia',stmt:'Se d divide b e d divide r, allora d divide qb + r per ogni intero q.',g:'d',goal:'multg',lhs:'qb + r',given:'d | b e d | r; q è un intero',
+  start:{mode:'sum',terms:[{t:'mul',n:'qb',parts:[{t:'int',n:'q'},{t:'mult',of:'d',n:'b'}]},{t:'mult',of:'d',n:'r'}]},routes:['def','lem','mix'],zero:'r = 0',ex:'7 | 14 e 7 | 21, e 7 divide 3·14 + 21 = 63',
+  hint:'Questa è metà del Lemma 3.1: ogni divisore comune di b e r divide anche a = qb + r.',
+  dist:{def:'b e r sono entrambi fatti di casse intere da d. Prendere b un numero qualsiasi di volte e aggiungere r dà ancora solo casse intere, quindi ogni divisore comune di b e r divide anche qb + r.',
+   lem:'qb è un multiplo di d perché lo è b, e aggiungere il multiplo r lo lascia multiplo di d.',
+   mix:'Alcuni pezzi si aprono in casse da d e gli altri seguono dalle regole note: entrambi i pezzi sono multipli di d, quindi lo è anche qb + r.'}},
+ {id:'c14',ch:'Capitolo 4 · Il Delta Diofanteo',title:'Il lemma di Euclide',stmt:'Se MCD(a, b) = 1 e a divide bc, allora a divide c.',g:'a',goal:'multg',lhs:'c',given:'MCD(a, b) = 1 e a | bc',bezout:true,
+  start:{mode:'sum',terms:[{t:'int',n:'c'}]},routes:['def','lem','mix'],zero:'c = 0',ex:'5 | 3·10, e 5 | 10',
+  hint:'Comincia con Bézout: siccome MCD(a, b) = 1, puoi scrivere 1 = ax + by. La strada con risultati precedenti richiede le regole di Le casse si sommano e Le casse si moltiplicano.',
+  mulHook:(u,v)=>u.n==='c'&&v.n==='ax'?{t:'mul',n:'acx',parts:[{t:'self',n:'a'},{t:'int',n:'cx'}]}:u.n==='c'&&v.n==='by'?{t:'mul',n:'bcy',parts:[{t:'mult',of:'a',n:'bc'},{t:'int',n:'y'}]}:null,
+  dist:{def:'Siccome a e b non hanno fattori in comune, Bézout scrive 1 come un mix di a e b. Moltiplica c per quell\'1: una parte è a per qualcosa, e l\'altra contiene bc, che a divide. Entrambe le parti sono casse intere da a, quindi lo è anche c.',
+   lem:'Scrivi c come c per un mix di Bézout di a e b. Entrambi i prodotti sono multipli di a: uno contiene a, l\'altro contiene bc. Multipli di a sommati danno un multiplo di a.',
+   mix:'Scrivi c come c per un mix di Bézout di a e b, poi mostra che ogni parte è fatta di casse da a, aprendola o con le regole note.'}},
+ {id:'c18',ch:'Capitolo 6 · Il Porto dell\'Orologio',title:'Gli orologi sommano',stmt:'Se m divide a − b e m divide c − d, allora m divide (a + c) − (b + d). Nella lingua degli orologi: a ≡ b e c ≡ d danno a + c ≡ b + d (mod m).',g:'m',goal:'multg',lhs:'(a + c) − (b + d)',given:'a ≡ b e c ≡ d (mod m), quindi m | a − b e m | c − d; raggruppa: (a + c) − (b + d) = (a − b) + (c − d)',
+  start:{mode:'sum',terms:[{t:'mult',of:'m',n:'a − b'},{t:'mult',of:'m',n:'c − d'}]},routes:['def','lem'],zero:'a = b',ex:'12 ≡ 2 e 9 ≡ 4 (mod 5), e 21 ≡ 6',
+  hint:'Le ampolle mostrano già la differenza raggruppata (a − b) + (c − d). La strada con risultati precedenti richiede la regola di Le casse si sommano (Capitolo 1).',
+  dist:{def:'Ogni differenza è fatta di casse intere da m. Metti insieme le due differenze e hai ancora solo casse intere, quindi le due somme cadono sulla stessa tacca dell\'orologio.',
+   lem:'Entrambe le differenze sono multipli di m, e multipli di m sommati danno un multiplo di m. Quella differenza è esattamente la differenza delle due somme.'}},
+ {id:'c19',ch:'Capitolo 6 · Il Porto dell\'Orologio',title:'Gli orologi moltiplicano',stmt:'Se m divide a − b e m divide c − d, allora m divide ac − bd. Nella lingua degli orologi: a ≡ b e c ≡ d danno ac ≡ bd (mod m).',g:'m',goal:'multg',lhs:'ac − bd',given:'a ≡ b e c ≡ d (mod m), quindi m | a − b e m | c − d; aggiungi e togli ad: ac − bd = a(c − d) + d(a − b)',
+  start:{mode:'sum',terms:[{t:'mul',n:'a(c − d)',parts:[{t:'int',n:'a'},{t:'mult',of:'m',n:'c − d'}]},{t:'mul',n:'d(a − b)',parts:[{t:'int',n:'d'},{t:'mult',of:'m',n:'a − b'}]}]},routes:['def','lem','mix'],zero:'c = d',ex:'7 ≡ 2 e 9 ≡ 4 (mod 5), e 63 ≡ 8',
+  hint:'Questo è il Teorema 6.2 per i prodotti. Il trucco ac − bd = a(c − d) + d(a − b) è già sul banco. La strada con risultati precedenti richiede le regole di Le casse si sommano e Le casse si moltiplicano.',
+  dist:{def:'Aggiungere e togliere ad divide la differenza in due prodotti, e ognuno contiene una differenza fatta di casse intere da m. Casse intere, prese un numero qualsiasi di volte e sommate, sono ancora casse intere.',
+   lem:'Ogni prodotto contiene un multiplo di m, quindi è un multiplo di m, e due multipli di m sommati danno un multiplo di m. Quindi ac e bd cadono sulla stessa tacca.',
+   mix:'Dividi ac − bd in a(c − d) + d(a − b), poi mostra che ogni parte è fatta di casse da m, aprendola o con le regole note.' }},
+ {id:'c20',ch:'Capitolo 7 · Le Isole del Calendario',title:'Due orologi d\'accordo',stmt:'Se MCD(m, n) = 1, m divide x − y e n divide x − y, allora mn divide x − y. Nella lingua degli orologi: se due giorni sembrano uguali su entrambi i quadranti, sembrano uguali sull\'orologio da mn.',g:'mn',goal:'multg',lhs:'x − y',given:'MCD(m, n) = 1, quindi mu + nv = 1 (Bézout); m | x − y e n | x − y. Moltiplica x − y per 1 = mu + nv: x − y = (x − y)mu + (x − y)nv, dove (x − y)m è m per un multiplo di n e (x − y)n è n per un multiplo di m',
+  start:{mode:'sum',terms:[{t:'mul',n:'(x − y)mu',parts:[{t:'mult',of:'mn',n:'(x − y)m'},{t:'int',n:'u'}]},{t:'mul',n:'(x − y)nv',parts:[{t:'mult',of:'mn',n:'(x − y)n'},{t:'int',n:'v'}]}]},routes:['def','lem','mix'],zero:'x = y',ex:'MCD(4, 9) = 1, 4 | 72 e 9 | 72, e 36 | 72',
+  hint:'Questo è il Lemma 7.1. Bézout ha già diviso x − y sul banco. Siccome n | x − y, il numero (x − y)m è m per un multiplo di n, quindi un multiplo di mn; lo stesso vale per (x − y)n. La strada con risultati precedenti richiede le regole di Le casse si sommano e Le casse si moltiplicano.',
+  dist:{def:'Bézout scrive 1 come mu + nv. Moltiplica x − y per quello: una parte contiene m per un multiplo di n, l\'altra n per un multiplo di m. Sono entrambe casse intere da mn, quindi lo è anche x − y.',
+   lem:'Ogni parte è un multiplo di mn per un intero, quindi un multiplo di mn, e due multipli di mn sommati danno un multiplo di mn.',
+   mix:'Dividi x − y con Bézout in (x − y)mu + (x − y)nv, poi mostra che ogni parte è fatta di casse da mn, aprendola o con le regole note.'}},
+ {id:'c21',ch:'Capitolo 8 · Il Faro di Fermat',title:'Una lampada a casa resta a casa',stmt:'Se m divide a − 1, allora m divide aᵏ − 1 per ogni k ≥ 1. Nella lingua degli orologi: a ≡ 1 dà aᵏ ≡ 1 (mod m).',g:'m',goal:'multg',lhs:'aᵏ − 1',given:'m | a − 1; fattorizza: aᵏ − 1 = (a − 1)(aᵏ⁻¹ + ⋯ + a + 1)',
+  start:{mode:'prod',factors:[[{t:'mult',of:'m',n:'a − 1'}],[{t:'int',n:'aᵏ⁻¹ + ⋯ + a + 1'}]]},routes:['def'],zero:'a = 1',ex:'7 | 8 − 1, e 7 | 8³ − 1 = 511 = 7 · 73',
+  hint:'Questo è il passo dietro il Teorema 8.2: (aᵈ)^q ≡ 1. La fattorizzazione è già sul banco; è Le casse si moltiplicano travestita.',
+  dist:{def:'aᵏ − 1 è (a − 1) preso (aᵏ⁻¹ + ⋯ + 1) volte, e a − 1 è fatto di casse intere da m. Casse intere prese un numero qualsiasi di volte sono ancora casse intere.'}}];
+const LEMMAS=[
+ {id:'L1',txt:'dispari + 1 = pari',from:'c1',pat:['1','odd'],out:'even'},
+ {id:'L2',txt:'pari + pari = pari',from:'c2',pat:['even','even'],out:'even'},
+ {id:'L3',txt:'pari + dispari = dispari',from:'c3',pat:['even','odd'],out:'odd'},
+ {id:'L4',txt:'dispari + dispari = pari',from:'c4',pat:['odd','odd'],out:'even'},
+ {id:'L5',txt:'pari × intero = pari',from:'c5',pat:'mulEven',out:'even'},
+ {id:'L6',txt:'dispari × dispari = dispari',from:'c6',pat:'mulOdd',out:'odd'},
+ {id:'L7',txt:'multiplo di d + multiplo di d = multiplo di d',from:'c9',pat:['mg','mg'],out:'mg',fam:'div'},
+ {id:'L8',txt:'multiplo di d × intero = multiplo di d',from:'c10',pat:'mulMult',out:'mg',fam:'div'}];
+const famOf=c=>typeof c.g==='string'?'div':'parity';
+const GN=()=>C.g===2?'coppie':C.g===3?'terne':`casse da ${C.g}`;
+const GN1=()=>C.g===2?'coppia':C.g===3?'terna':`cassa da ${C.g}`;
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const goalWord=()=>({even:'even',odd:'odd',r1:'1 in più di un multiplo di 3',mult3:'un multiplo di 3',multg:`un multiplo di ${C.g}`})[C.goal];
+const mk=(k,n)=>k==='mg'?{t:'mult',of:C.g,n}:{t:k,n};
+const desc=o=>o.t==='mult'?`un multiplo di ${o.of}`:o.t;
+function multDef(x){return {ok:`${x.of}·(un intero)`,bad:[[`(un intero) ÷ ${x.of}`,`Così ${x.n} sarebbe una frazione di ${x.of}, non un suo multiplo.`],[`${x.of} ÷ (un intero)`,`Questo dice che ${x.n} divide ${x.of}: è al contrario.`]],res:l=>[{t:'grp',w:l}],form:l=>`${x.of}${l}`,word:`un multiplo di ${x.of} (${x.of} | ${x.n})`}}
+const DEF={
+ odd:{ok:'2·(un intero) + 1',bad:[['2·(un intero)','Questa è la definizione di pari.'],['(un intero) + 1','Ogni intero è (un intero) + 1. Questo non dice niente sulla parità.']],res:l=>[{t:'grp',w:l},{t:'one',v:1}],form:l=>`2${l} + 1`,word:'odd'},
+ even:{ok:'2·(un intero)',bad:[['2·(un intero) + 1','Questa è la definizione di dispari.'],['(un intero) + 2','Ogni intero è (un intero) + 2. Questo non dice niente sulla parità.']],res:l=>[{t:'grp',w:l}],form:l=>`2${l}`,word:'even'},
+ r1:{ok:'3·(un intero) + 1',bad:[['3·(un intero) + 2','Questo è uno in meno di una terna, non uno in più.'],['3·(un intero)','Queste sono terne complete senza niente in più.']],res:l=>[{t:'grp',w:l},{t:'one',v:1}],form:l=>`3${l} + 1`,word:'uno in più'},
+ r2:{ok:'3·(un intero) + 2',bad:[['3·(un intero) + 1','Questo è uno in più, non uno in meno.'],['3·(un intero) − 2','Attenzione: 3k − 2 = 3(k − 1) + 1, che è uno in più, non uno in meno.']],res:l=>[{t:'grp',w:l},{t:'one',v:2}],form:l=>`3${l} + 2`,word:'uno in meno'}};
+
+let C,S,hist,sel,LOG,letters,usedLem,usedDef;
+const simple=x=>/^[a-z0-9]+$/.test(x);
+const wrapd=x=>simple(x)||/^\([^()]*\)$/.test(x)?x:`(${x})`;
+const pn=(x,y)=>wrapd(x)+wrapd(y);
+function alg(x){if(x.t==='one')return String(x.v);if(x.t==='grp')return /^[a-z]$/.test(x.w)?`${C.g}${x.w}`:/^[0-9]+$/.test(x.w)?`${C.g}·${x.w}`:`${C.g}(${x.w})`;return x.n}
+function now(){return C.lhs+' = '+(S.mode==='sum'?S.terms.map(alg).join(' + '):S.factors.map(f=>f.length>1?`(${f.map(alg).join(' + ')})`:alg(f[0])).join(' × '))}
+function snap(){hist.push(JSON.stringify({S,LOG,letters,usedLem,usedDef}))}
+function say(t,c){const e=$('#say');e.textContent=t;e.className='say'+(c?' '+c:'')}
+function setAsk(h){$('#ask').innerHTML=h}
+function proven(id){return P.proven.includes(id)}
+
+const REFS={c2:'Teorema 0.1',c3:'Teorema 0.1',c4:'Teorema 0.1',c5:'Teorema 0.1',c6:'Teorema 0.1',c15:'Teorema 0.1',c11:'Teorema 0.4',c12:'Teorema 0.5',c13:'Lemma 3.1, una metà',c14:'Lemma 4.1',c18:'Teorema 6.2',c19:'Teorema 6.2',c20:'Lemma 7.1',c21:'Teorema 8.2, primo passo'};
+const CHN=['Capitolo 0 · Parità e terne','Capitolo 1 · Divisibilità','Capitolo 2 · Baia dell\'Ammoniaca','Capitolo 3 · La Forgia di Euclide','Capitolo 4 · Il Delta Diofanteo','Capitolo 5 · Le Vette Prime','Capitolo 6 · Il Porto dell\'Orologio','Capitolo 7 · Le Isole del Calendario','Chapter 8 · Fermat’s Lighthouse'];
+CLAIMS.forEach(c=>{c.chn=+c.ch.match(/(\d+)/)[1];c.kind='bench';c.ref=REFS[c.id]||''});
+const NB=(window.MW_NB||[]).map(r=>Object.assign(r,{kind:'nb',ch:CHN[r.chn],routes:['nb'],g:null}));
+const ALL=CLAIMS.map((c,i)=>[c.chn,0,i,c]).concat(NB.map((c,i)=>[c.chn,1,i,c])).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]).map(x=>x[3]);
+RN.nb='Passo dopo passo';
+let chf='all';
+function drawChf(){$('#chf').innerHTML=['all',...CHN.map((_,i)=>String(i))].map(k=>`<button type="button" data-k="${k}" aria-pressed="${chf===k}">${k==='all'?'Tutti i capitoli':'Capitolo '+k}</button>`).join('')}
+$('#chf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chf=b.dataset.k;drawChf();drawClaims()});
+function drawClaims(){let last='';const list=ALL.filter(c=>chf==='all'||String(c.chn)===chf);
+  $('#claims').innerHTML=list.map(c=>{const r=P.routes[c.id]||[];const h=c.chn!==last?`<h3 class="chh">${esc(CHN[c.chn])}</h3>`:'';last=c.chn;return h+`<button class="claimbtn" data-c="${c.id}" aria-pressed="${!!(C&&C.id===c.id)}"><span class="k">${c.kind==='nb'?'Quaderno':'Banco'}${c.ref?' · '+esc(c.ref):''}</span><span class="t">${esc(c.title)}</span><span class="s">${esc(c.stmt)}</span><span class="st">${proven(c.id)?(c.kind==='nb'?'Dimostrata ✓':`Dimostrata ✓ · strade ${r.length} su ${c.routes.length}`):'Non ancora ottenuta'}</span></button>`}).join('');
+  const n=ALL.filter(c=>proven(c.id)).length;$('#tally').textContent=`Ottenute finora: ${n} su ${ALL.length} ricette.`}
+$('#claims').addEventListener('click',e=>{const b=e.target.closest('.claimbtn');if(!b)return;openRecipe(b.dataset.c);$('#bench').scrollIntoView({behavior:'smooth',block:'start'})});
+function openRecipe(id){if(NB.some(r=>r.id===id))loadNB(id);else load(id)}
+
+function load(id){$('#flask').hidden=false;$('#nb').hidden=true;C=CLAIMS.find(c=>c.id===id);S=JSON.parse(JSON.stringify(C.start));hist=[];sel=[];letters=[];usedLem=false;usedDef=false;LOG=[{s:C.given,r:'Ipotesi'}];
+  $('#goal').innerHTML=`<b>Ricetta: ${esc(C.title)}.</b> ${esc(C.stmt)}`;$('#hint').textContent=C.hint||'Seleziona una o due ampolle, poi scegli una mossa.';if(C.id==='c6')$('#hint').insertAdjacentHTML('beforeend',' <a href="ch0.html#picture">Guardalo come immagine</a>.');
+  $('#mBez').style.display=C.bezout?'':'none';$('#mBond').style.display=famOf(C)==='div'?'none':'';$('#mSplit').style.display=C.g===2?'':'none';
+  $('#rep').innerHTML='';setAsk('');say('Seleziona un\'ampolla per cominciare.');draw();drawClaims()}
+
+function termHTML(x){
+  if(x.t==='one')return `<div class="dots">${'<span class="d one"></span>'.repeat(x.v)}</div><span class="tl">${x.v} in più</span>`;
+  if(x.t==='grp'){const num=/^\d+$/.test(x.w)?+x.w:null,shown=num===null?3:Math.min(num,3),more=num===null||num>3;
+    const unit=typeof C.g==='string'?'<span class="crate"></span>':`<div class="col">${'<span class="d"></span>'.repeat(C.g)}</div>`;
+    return `<div class="dots">${unit.repeat(shown)}${more?'<span class="tl">…</span>':''}</div><span class="tl">${esc(x.w)} ${esc(num===1?GN1():GN())}</span>`}
+  const lab={odd:'odd',even:'even',int:'integer',r1:'1 in più',r2:'1 in meno',mul:'product',mult:`multiplo di ${x.of}`}[x.t];
+  return `<span class="fl">${esc(x.n)}</span><span class="tl">${lab}</span>`}
+function draw(){
+  const btn=(x,id)=>`<button class="term" data-id="${id}" aria-pressed="${sel.includes(id)}" aria-label="${esc(alg(x))}, ${x.t==='grp'?'gruppi':x.t}">${termHTML(x)}</button>`;
+  if(S.mode==='sum')$('#expr').innerHTML=S.terms.map((x,i)=>btn(x,String(i))).join('<span class="plus" aria-hidden="true">+</span>');
+  else $('#expr').innerHTML=S.factors.map((f,fi)=>`<div class="factor" aria-label="Factor ${fi+1}">${f.map((x,i)=>btn(x,fi+':'+i)).join('<span class="plus" aria-hidden="true">+</span>')}</div>`).join('<span class="par" aria-hidden="true">×</span>');
+  const r=P.routes[C.id]||[];$('#badges').innerHTML=C.routes.map(k=>`<span class="badge${r.includes(k)?' on':''}">${RN[k]}${r.includes(k)?' ✓':''}</span>`).join('');gate()}
+$('#expr').addEventListener('click',e=>{const b=e.target.closest('.term');if(!b)return;const id=b.dataset.id;
+  sel=sel.includes(id)?sel.filter(j=>j!==id):sel.concat(id).slice(-2);draw()});
+function get(id){if(S.mode==='sum')return S.terms[+id];const[f,i]=id.split(':').map(Number);return S.factors[f][i]}
+function container(id){return S.mode==='sum'?S.terms:S.factors[+id.split(':')[0]]}
+function idx(id){return S.mode==='sum'?+id:+id.split(':')[1]}
+function replace(ids,news){const arr=container(ids[0]);const is=ids.map(idx).sort((a,b)=>a-b);for(let k=is.length-1;k>=0;k--)arr.splice(is[k],1);arr.splice(is[0],0,...news);sel=[]}
+function need(n,msg){if(sel.length!==n){say(msg,'bad');return false}return true}
+function sameBox(){if(S.mode==='sum')return true;return sel.every(s=>s.split(':')[0]===sel[0].split(':')[0])}
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+function log(r){LOG.push({s:now(),r})}
+/* Grey out moves that cannot be used right now. They stay clickable: a click, hover or keyboard focus shows why. */
+function why(id){
+  const n=sel.length,ts=sel.map(get);
+  switch(id){
+  case 'mUnpack':{if(n!==1)return 'Seleziona un\'ampolla di cui vuoi leggere l\'etichetta.';const x=ts[0];
+    if(x.t==='int')return 'La sua etichetta dice solo "intero". Non c\'è altro da leggere.';
+    if(x.t==='mul'){const ps=x.parts||[];return ps.some(p=>p.t==='self'||(p.t==='mult'&&p.of===C.g)||(C.g===2&&p.t==='even'))?null:'Nessuna etichetta in questo prodotto dice qualcosa su '+C.g+'. Prova una regola del laboratorio.'}
+    return (x.t==='mult'?multDef(x):DEF[x.t])?null:'Quell\'ampolla è già aperta.'}
+  case 'mSplit':if(n!==1)return 'Seleziona un\'ampolla dispari da cui staccare.';return ts[0].t==='odd'?null:'Stacca un atomo funziona su un\'ampolla dispari.';
+  case 'mBond':if(n!==2)return 'Seleziona due ampolle di atomi liberi.';if(!sameBox()||!ts.every(x=>x.t==='one'))return 'Lega gli atomi liberi vuole due ampolle di atomi liberi, una accanto all\'altra nella stessa somma.';
+    return S.mode==='prod'?'Prima sviluppa il prodotto: dentro un fattore c\'è una sola ampolla libera.':null;
+  case 'mPour':if(n!==2)return 'Seleziona due ampolle di '+GN()+'.';if(S.mode==='prod')return 'Prima sviluppa il prodotto.';
+    return ts.every(x=>x.t==='grp')?null:'Versa insieme vuole due ampolle di '+GN()+'. Un\'ampolla con l\'etichetta si può aprire prima con Leggi un\'etichetta.';
+  case 'mExpand':return S.mode==='prod'?null:expandWhy();
+  case 'mBez':return (S.mode==='sum'&&S.terms.length===1&&S.terms[0].n==='c')?null:'Bézout si usa una volta, all\'inizio, su c.';
+  case 'mRule':return C.g===3?'Il laboratorio non ha ancora regole per le terne. Usa le definizioni.':null;
+  case 'mUndo':return hist.length?null:'Ancora niente da annullare.';
+  }return null}
+const GATED=['mUnpack','mSplit','mBond','mPour','mExpand','mBez','mRule','mUndo'];
+const short=t=>t.length>18?t.slice(0,17)+'…':t;
+function liveLabel(id){const ts=sel.map(get);
+  switch(id){
+  case 'mUnpack':return ts.length===1?['Leggi l\'etichetta di ',ts[0].n]:null;
+  case 'mSplit':return ts.length===1?['Stacca un atomo da ',ts[0].n]:null;
+  case 'mBond':return ts.length===2?['Lega ',`${ts[0].v} + ${ts[1].v}`,' atomi liberi']:null;
+  case 'mPour':return ts.length===2?['Versa ',`${ts[0].w} e ${ts[1].w}`,` ${GN()} insieme`]:null;
+  case 'mExpand':return S.mode==='prod'?['Sviluppa ',S.factors.map(f=>f.length>1?`(${f.map(alg).join(' + ')})`:wrapd(alg(f[0]))).join(' × ')]:null;
+  }return null}
+function gate(){if(!C)return;GATED.forEach(id=>{const b=document.getElementById(id),w=why(id);b.classList.toggle('off',!!w);
+  if(b.dataset.orig===undefined)b.dataset.orig=b.innerHTML;
+  if(w){b.setAttribute('aria-disabled','true');b.dataset.why=w}else{b.removeAttribute('aria-disabled');delete b.dataset.why}
+  const L=w?null:liveLabel(id);
+  if(L){const [pre,name,post='']=L;b.innerHTML=`${esc(pre)}<b>${esc(short(name))}</b>${esc(post)}`;b.setAttribute('aria-label',pre+name+post)}
+  else{b.innerHTML=b.dataset.orig;b.removeAttribute('aria-label')}})}
+let sayBefore=null;
+GATED.forEach(id=>{const b=document.getElementById(id);
+  const show=()=>{if(!b.dataset.why)return;const e=$('#say');if(sayBefore===null)sayBefore={t:e.textContent,c:e.className};say(b.dataset.why,'bad')};
+  const hide=()=>{if(sayBefore===null)return;const e=$('#say');if(e.textContent===b.dataset.why||!b.dataset.why){e.textContent=sayBefore.t;e.className=sayBefore.c}sayBefore=null};
+  b.addEventListener('mouseenter',show);b.addEventListener('focus',show);b.addEventListener('mouseleave',hide);b.addEventListener('blur',hide);
+  b.addEventListener('click',()=>{sayBefore=null},true)});
+
+
+$('#mUnpack').onclick=()=>{if(!need(1,'Seleziona un\'ampolla di cui vuoi leggere l\'etichetta.'))return;const id=sel[0],x=get(id);
+  if(x.t==='int'){say('La sua etichetta dice solo "intero". Non c\'è altro da leggere.','bad');return}
+  let T=x,rest=null;
+  if(x.t==='mul'){const ps=x.parts||[],sp=ps.find(p=>p.t==='self'),mp=ps.find(p=>(p.t==='mult'&&p.of===C.g)||(C.g===2&&p.t==='even'));
+    if(sp){const r=ps.filter(p=>p!==sp).map(p=>p.n).reduce((u,v)=>pn(u,v));snap();usedDef=true;replace([id],[{t:'grp',w:r}]);
+      log(`${x.n} = ${C.g}·${wrapd(r)}: ${C.g} per un intero`);say(`${x.n} ha ${C.g} come fattore, quindi è ${wrapd(r)} ${GN()}.`);draw();return}
+    if(!mp){say('Nessuna etichetta in questo prodotto dice qualcosa su '+C.g+'. Prova una regola del laboratorio.','bad');return}
+    T=mp;rest=ps.filter(p=>p!==mp).map(p=>p.n).reduce((u,v)=>pn(u,v))}
+  const D=T.t==='mult'?multDef(T):DEF[T.t];if(!D){say('Quell\'ampolla è già aperta.','bad');return}
+  const opts=shuffle([[D.ok,''],...D.bad]);
+  setAsk(`<span class="q">Che cosa vuol dire l'etichetta "${esc(T.n)} è ${esc(D.word)}"? ${esc(T.n)} = …</span>`+opts.map(([t,m],i)=>`<button data-i="${i}">${esc(t)}</button>`).join(''));
+  say('Scegli la definizione che stai usando.');
+  $('#ask').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const [t,m]=opts[+b.dataset.i];if(m){say(m,'bad');return}
+    setAsk(`<span class="q">Dai un nome all'intero:</span>`+['k','m','j','p'].map(l=>`<button data-l="${l}">${esc(T.n)} = ${esc(D.form(l))}</button>`).join(''));
+    say(T.t==='mult'&&T.of!==C.g?`Scegli una lettera per il numero di casse da ${T.of}.`:`Scegli una lettera per il numero di ${GN()}.`);
+    $('#ask').onclick=ev2=>{const b2=ev2.target.closest('button');if(!b2)return;const l=b2.dataset.l;snap();letters.push(l);usedDef=true;
+      const base=`${T.n} è ${D.word}, quindi ${T.n} = ${D.form(l)} per un certo intero ${l} (definition)`;
+      if(rest!==null){const w=pn(l,rest);replace([id],[{t:'grp',w}]);log(`${base}; quindi ${x.n} = ${C.g}${wrapd(w)}`);say(`${x.n} = ${C.g}${wrapd(w)}: solo ${GN()}.`)}
+      else if(T.t==='mult'&&T.of!==C.g){S={mode:'prod',factors:[[JSON.parse(JSON.stringify(C.inner))],[{t:'int',n:l}]]};sel=[];log(base);say(`${T.n} = ${D.form(l)}: ${l} casse da ${T.of}. Ora guarda dentro ${T.of}.`)}
+      else{replace([id],D.res(l));log(base);say(`${T.n} = ${D.form(l)}. I puntini stanno per un numero qualsiasi di ${GN()}, anche nessuna.`)}
+      setAsk('');draw()}}};
+$('#mSplit').onclick=()=>{if(!need(1,'Seleziona un\'ampolla dispari da cui staccare.'))return;const x=get(sel[0]);
+  if(x.t!=='odd'){say('Stacca un atomo funziona su un\'ampolla dispari.','bad');return}
+  snap();usedLem=true;replace([sel[0]],[{t:'even',n:`(${x.n} − 1)`},{t:'one',v:1}]);
+  log(`${x.n} = (${x.n} − 1) + 1, e ${x.n} − 1 è pari perché ${x.n} è dispari`);
+  say(`Staccato un atomo da ${x.n}. Quello che resta, ${x.n} − 1, è pari.`);draw()};
+$('#mBond').onclick=()=>{if(!need(2,'Seleziona due ampolle di atomi liberi.'))return;
+  if(!sameBox()||!sel.every(s=>get(s).t==='one')){say('Lega gli atomi liberi vuole due ampolle di atomi liberi, una accanto all\'altra nella stessa somma.','bad');return}
+  if(S.mode==='prod'){say('Prima sviluppa il prodotto: dentro un fattore c\'è una sola ampolla libera.','bad');return}
+  const[p,q]=sel.map(get),s=p.v+q.v,g=C.g;let out,eq;
+  if(s<g){out=[{t:'one',v:s}];eq=`${p.v} + ${q.v} = ${s}`}else if(s===g){out=[{t:'grp',w:'1'}];eq=`${p.v} + ${q.v} = ${g}·1`}else{out=[{t:'grp',w:'1'},{t:'one',v:s-g}];eq=`${p.v} + ${q.v} = ${g}·1 + ${s-g}`}
+  snap();usedDef=true;replace(sel,out);log(`Riordina la somma e lega gli atomi liberi: ${eq}`);
+  say(s>=g?`Gli atomi liberi si legano in un'altra ${g===2?'coppia':'terna'}.`:'Gli atomi liberi stanno nella stessa ampolla, ma non sono ancora una terna completa.');draw()};
+$('#mPour').onclick=()=>{if(!need(2,'Seleziona due ampolle di '+GN()+'.'))return;
+  if(S.mode==='prod'){say('Prima sviluppa il prodotto.','bad');return}
+  if(!sel.every(s=>get(s).t==='grp')){say('Versa insieme vuole due ampolle di '+GN()+'. Un\'ampolla con l\'etichetta si può aprire prima con Leggi un\'etichetta.','bad');return}
+  const[p,q]=sel.map(get);snap();replace(sel,[{t:'grp',w:`${p.w} + ${q.w}`}]);
+  log(`Raccogli ${C.g}: ${C.g}·u + ${C.g}·v = ${C.g}(u + v) (proprietà distributiva)`);say(`${cap(GN())} versate insieme sono ancora ${GN()}.`);draw()};
+function mul(u,v){
+  if(C.mulHook){const h=C.mulHook(u,v);if(h)return h}
+  if(u.t==='grp'&&v.t==='grp')return {t:'grp',w:C.g+pn(u.w,v.w)};
+  if(u.t==='grp'&&v.t==='one')return {t:'grp',w:u.w};
+  if(u.t==='one'&&v.t==='grp')return {t:'grp',w:v.w};
+  if(u.t==='grp')return {t:'grp',w:pn(u.w,v.n)};
+  if(v.t==='grp')return {t:'grp',w:pn(u.n,v.w)};
+  if(u.t==='one')return Object.assign({},v);
+  if(v.t==='one')return Object.assign({},u);
+  return {t:'mul',n:pn(u.n,v.n),ev:u.t==='even'||v.t==='even',od:u.t==='odd'&&v.t==='odd',parts:[...(u.parts||[u]),...(v.parts||[v])]}}
+function expandWhy(){const m=S.mode==='sum'&&S.terms.find(x=>x.t==='mul');if(!m)return 'Non c\'è più nessun prodotto da sviluppare.';
+  const ev=(m.parts||[]).find(p=>p.t==='even'),mg=(m.parts||[]).find(p=>p.t==='self'||(p.t==='mult'&&p.of===C.g));
+  return `${m.n} è un'ampolla dentro una somma, quindi non c'è niente da sviluppare: trattala come un numero solo. `+(ev?`Leggi l'etichetta del suo fattore pari ${ev.n}, oppure usa la regola pari × intero = pari.`:mg?`Leggi l'etichetta di ${mg.n}, oppure usa la regola per un multiplo per un intero.`:'Usa una regola del laboratorio su di essa.')}
+$('#mExpand').onclick=()=>{if(S.mode!=='prod'){say(expandWhy(),'bad');return}
+  const[A,B]=S.factors;const cells=A.map(u=>B.map(v=>mul(u,v)));
+  setAsk(`<span class="q">La proprietà distributiva, come griglia: ogni parte di un fattore incontra ogni parte dell'altro.</span><table class="grid2"><tr><th>×</th>${B.map(v=>`<th>${esc(alg(v))}</th>`).join('')}</tr>${A.map((u,i)=>`<tr><th>${esc(alg(u))}</th>${cells[i].map(c=>`<td>${esc(alg(c))}</td>`).join('')}</tr>`).join('')}</table>`);
+  snap();S={mode:'sum',terms:cells.flat()};sel=[];log('Sviluppa il prodotto (proprietà distributiva)');say('Sviluppato. Ora combina quello che vedi.');draw()};
+$('#mBez').onclick=()=>{if(!C.bezout)return;
+  if(S.mode!=='sum'||S.terms.length!==1||S.terms[0].n!=='c'){say('Bézout si usa una volta, all\'inizio, su c.','bad');return}
+  snap();S={mode:'prod',factors:[[{t:'int',n:'c'}],[{t:'mul',n:'ax',parts:[{t:'self',n:'a'},{t:'int',n:'x'}]},{t:'mul',n:'by',parts:[{t:'int',n:'b'},{t:'int',n:'y'}]}]]};sel=[];
+  log('MCD(a, b) = 1, quindi 1 = ax + by per certi interi x e y (Bézout); moltiplica c per questo 1');say('c = c × 1 = c(ax + by). Ora sviluppa.');draw()};
+function kind(x){if((x.t==='mult'&&x.of===C.g)||(x.t==='grp'&&typeof C.g==='string'))return 'mg';if(x.t==='odd')return 'odd';if(x.t==='even'||(x.t==='grp'&&C.g===2))return 'even';if(x.t==='one'&&x.v===1&&C.g===2)return '1';return x.t}
+
+/* Is the bench already in the goal's shape? Used to tell a student reaching for a rule that the definition finishes the proof. */
+function atGoal(){if(S.mode!=='sum')return null;const T=S.terms,g=C.g;
+  const grp1=T.length===2&&T.some(x=>x.t==='grp')&&T.some(x=>x.t==='one'&&x.v===1);
+  if(C.goal==='even'){if(T.length===1&&T[0].t==='even')return 'card';if(T.length===1&&T[0].t==='grp')return 'shape'}
+  if(C.goal==='odd'){if(T.length===1&&T[0].t==='odd')return 'card';if(grp1)return 'shape'}
+  if(C.goal==='r1'&&grp1)return 'shape';
+  if((C.goal==='mult3'||C.goal==='multg')&&T.length===1&&T[0].t==='grp')return 'shape';
+  if(C.goal==='multg'&&T.length===1&&T[0].t==='mult'&&T[0].of===g)return 'card';
+  return null}
+function goalHint(k){if(k==='card')return `Kevin: "Non serve nessuna regola: quell'ampolla ha già l'etichetta ${goalWord()}. Prova Consegna per l'ispezione."`;
+  const what={even:'solo coppie, senza niente che avanza, è esattamente ciò che vuol dire pari',odd:'coppie più un atomo libero è esattamente ciò che vuol dire dispari',r1:'terne più un atomo libero è esattamente ciò che vuol dire "lascia 1 in terne"',mult3:'solo terne, senza niente che avanza, è esattamente ciò che vuol dire multiplo di 3',multg:`solo casse da ${C.g} è esattamente ciò che vuol dire multiplo di ${C.g} per definizione`}[C.goal];
+  return `Kevin: "Non serve nessuna regola: ${what}. Prova Consegna per l'ispezione."`}
+$('#mRule').onclick=()=>{
+  if(C.g===3){say('Il laboratorio non ha ancora regole per le terne. Usa le definizioni.','bad');return}
+  setAsk(`<span class="q">Quale regola del laboratorio si applica alle ampolle che hai selezionato?</span>`+LEMMAS.map((L,i)=>(L.fam||'parity')!==famOf(C)?'':`<button data-i="${i}">${esc(L.txt)}${proven(L.from)?'':' (locked)'}</button>`).join(''));
+  say('Scegli una regola. Le regole si sbloccano quando dimostri la loro ricetta.');
+  $('#ask').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const L=LEMMAS[+b.dataset.i];
+    {const k=atGoal();if(k){say(goalHint(k),'bad');return}}
+    if(L.from===C.id){say('Quella regola è proprio la ricetta che stai ottenendo. Usarla qui sarebbe un ragionamento circolare.','bad');return}
+    if(!proven(L.from)){say(`Quella regola non è ancora nel tuo laboratorio. Prima dimostra "${CLAIMS.find(c=>c.id===L.from).title}".`,'bad');return}
+    let ids=sel.slice(),out;
+    if(Array.isArray(L.pat)){
+      if(S.mode==='prod'){say('Quella regola parla di somme. Prima sviluppa il prodotto.','bad');return}
+      if(ids.length!==2){say('Seleziona le due ampolle di cui parla la regola.','bad');return}
+      const ts=ids.map(get),ks=ts.map(kind).sort().join('+');
+      const fit=(k,p)=>k===p||(p==='odd'&&k==='1');const ok=(fit(kind(ts[0]),L.pat[0])&&fit(kind(ts[1]),L.pat[1]))||(fit(kind(ts[1]),L.pat[0])&&fit(kind(ts[0]),L.pat[1]));
+      if(!ok){say(`Quella regola vuole ${L.txt.split(' = ')[0]}, ma hai selezionato ${ts.map(kind).join(' + ').replace(/\b1\b/,'1')}.`,'bad');return}
+      out=mk(L.out,`(${ts.map(alg).join(' + ')})`);
+      snap();usedLem=true;replace(ids,[out]);
+    }else{
+      let target;
+      if(S.mode==='prod'&&S.factors.every(f=>f.length===1&&['odd','even','int','mult'].includes(f[0].t))){const[u,v]=S.factors.map(f=>f[0]);target={t:'mul',n:pn(u.n,v.n),ev:u.t==='even'||v.t==='even',od:u.t==='odd'&&v.t==='odd',parts:[u,v]}}
+      else if(S.mode==='sum'&&ids.length===1&&get(ids[0]).t==='mul')target=get(ids[0]);
+      else{say('Seleziona un\'ampolla prodotto (come a(b − 1)) per questa regola.','bad');return}
+      if(L.pat==='mulEven'&&!target.ev){say('Questa regola vuole un prodotto con un fattore pari.','bad');return}
+      if(L.pat==='mulOdd'&&!target.od){say('Questa regola vuole un prodotto di due numeri dispari.','bad');return}
+      if(L.pat==='mulMult'&&!(target.parts||[]).some(p=>p.t==='self'||(p.t==='mult'&&p.of===C.g))){say(`Questa regola vuole un prodotto con un fattore che sia multiplo di ${C.g}.`,'bad');return}
+      out=mk(L.out,target.n);snap();usedLem=true;
+      if(S.mode==='prod')S={mode:'sum',terms:[out]};else replace(ids,[out]);sel=[];
+    }
+    setAsk('');log(`${out.n} è ${desc(out)} (regola del laboratorio: ${L.txt})`);say('Regola applicata.');draw()}};
+const route=()=>usedLem&&usedDef?'mix':usedLem?'lem':'def';
+$('#mClaim').onclick=()=>{
+  if(S.mode==='prod'){say('Prima dell\'ispezione, sviluppa il prodotto o usa una regola su di esso.','bad');return}
+  const T=S.terms,g=C.g;
+  if(new Set(letters).size<letters.length){say(`Kevin: "Hai usato la stessa lettera due volte. Così copri solo numeri uguali, come 7 e 7. E 7 e 9?" Annulla e scegli lettere diverse.`,'bad');return}
+  let w=null,shape=null;
+  if(C.goal==='even'){if(T.length===1&&T[0].t==='even')shape='card';else if(T.length===1&&T[0].t==='grp'){shape='grp';w=T[0].w}}
+  if(C.goal==='r1'&&T.length===2){const gg=T.find(x=>x.t==='grp'),oo=T.find(x=>x.t==='one'&&x.v===1);if(gg&&oo){shape='grp1';w=gg.w}}
+  if(C.goal==='odd'){if(T.length===1&&T[0].t==='odd')shape='card';else if(T.length===2){const gg=T.find(x=>x.t==='grp'),oo=T.find(x=>x.t==='one'&&x.v===1);if(gg&&oo){shape='grp1';w=gg.w}}}
+  if((C.goal==='mult3'||C.goal==='multg')&&T.length===1&&T[0].t==='grp'){shape='grp';w=T[0].w}
+  if(C.goal==='multg'&&T.length===1&&T[0].t==='mult'&&T[0].of===C.g)shape='card';
+  if(!shape){const want={even:'un\'ampolla di coppie, o un\'ampolla con l\'etichetta pari',odd:'un\'ampolla di coppie più un atomo libero, o un\'ampolla con l\'etichetta dispari',mult3:'un\'ampolla di terne',r1:'un\'ampolla di terne più un atomo libero',multg:`un'ampolla di casse da ${C.g}, o un'ampolla con l'etichetta multiplo di ${C.g}`}[C.goal];say(`Kevin: "Non è pronta. Devo vedere ${want}."`,'bad');return}
+  if(shape==='card'){const last=T[0];inspect({s:`${C.lhs} è ${goalWord()}`,r:`${C.lhs} = ${last.n}, che il passo precedente ha mostrato essere ${goalWord()}`});return}
+  const parts=w.split(' + '),drop=parts.length>1?parts.slice(0,-1).join(' + '):(w==='1'?'0':w+' + 1');
+  const opts=shuffle([[w,1],[drop,0],[`${g}(${w})`,0]]);const tail=shape==='grp1'?' + 1':'';
+  setAsk(`<span class="q">Completa l'affermazione: ${esc(C.lhs)} = ${g} × ___${tail}</span>`+opts.map(([t,c],i)=>`<button data-i="${i}">${esc(t)}</button>`).join(''));
+  say('Di\' esattamente che cosa moltiplica il '+g+'.');
+  $('#ask').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;if(!opts[+b.dataset.i][1]){say('Conta di nuovo: ogni gruppo, compreso ogni gruppo nuovo.','bad');return}
+    const word=goalWord(),def={even:'definizione di pari',odd:'definizione di dispari',r1:'definizione di lasciare 1 in terne',mult3:'definizione di multiplo',multg:'definizione di divide'}[C.goal];
+    inspect({s:`${C.lhs} è ${word}`,r:`${C.lhs} = ${g}(${w})${tail}, e ${w} è un intero, perché somme e prodotti di interi sono interi (${def})`})}};
+function inspect(last){
+  setAsk(`<span class="q">Kevin: "Le tue ampolle mostrano sempre tre ${GN()}. La tua dimostrazione funziona ancora quando un numero non ne ha nessuna, come ${esc(C.zero)}?"</span><button data-y="1">Sì: la lettera può essere 0, quindi anche zero ${GN()} è un caso coperto</button><button data-y="0">No: la dimostrazione ne vuole almeno una</button>`);
+  say('Ultima domanda di sicurezza.','good');
+  $('#ask').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;
+    if(b.dataset.y==='0'){say(`Prova: ${C.zero}. La lettera nella definizione può essere 0, e i puntini stanno per un numero qualsiasi, anche nessuno.`,'bad');return}
+    distil(last)}}
+function distil(last){const r=route();
+  const others=Object.keys(C.dist).filter(k=>k!==r);
+  const fake=`Abbiamo controllato esempi come ${C.ex}, e ha funzionato ogni volta, quindi dev'essere sempre vero.`;
+  const opts=shuffle([[C.dist[r]||C.dist.def,'ok'],[fake,'ex'],...(others.length?[[C.dist[others[0]],'other']]:[[C.goal==='r1'?'Lascia 2 più lascia 2 fa lascia 4, e 4 è abbastanza vicino a 1.':C.goal==='mult3'?'I numeri che si somigliano si comportano allo stesso modo, quindi il totale dev\'essere un multiplo di 3.':C.goal==='multg'?'I divisori passano sempre dai numeri più piccoli a quelli più grandi, quindi deve funzionare.':'I numeri dispari finiscono per 1, 3, 5, 7 o 9, e le ultime cifre tornano sempre.','surface']])]);
+  setAsk(`<span class="q">Scegli il Distillato: la frase che coglie l'essenza della <b>tua</b> dimostrazione.</span>`+opts.map(([t],i)=>`<button data-i="${i}">${esc(t)}</button>`).join(''));
+  say('Kevin ha approvato la tua ispezione. Ora distillala.','good');
+  $('#ask').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const [t,k]=opts[+b.dataset.i];
+    if(k==='ex'){say('Gli esempi sono indizi, non dimostrazioni: coprono pochi numeri, e l\'affermazione parla di tutti.','bad');return}
+    if(k==='other'){say('È un Distillato vero, ma di un\'altra strada. Guarda le mosse che hai fatto davvero.','bad');return}
+    if(k==='surface'){say('Questo parla di come appaiono i numeri, non del perché la dimostrazione funziona.','bad');return}
+    finish(r,t,last)}}
+function finish(r,dist,last){
+  if(!P.proven.includes(C.id))P.proven.push(C.id);P.routes[C.id]=Array.from(new Set((P.routes[C.id]||[]).concat(r)));save();
+  setAsk('');draw();drawClaims();
+  const left=C.routes.filter(k=>!(P.routes[C.id]||[]).includes(k));
+  const L=LEMMAS.find(L=>L.from===C.id);
+  say(`Ottenuta! ${L?`Nuova regola del laboratorio sbloccata: ${L.txt}. `:''}${left.length?`Strade ancora da trovare qui: ${left.map(k=>RN[k].toLowerCase()).join(', ')}.`:'Hai trovato tutte le strade per questa ricetta.'}`,'good');
+  report(r,dist,LOG.concat([last]))}
+function report(r,dist,rows){
+  const concl=`Quindi, ${C.stmt.charAt(0).toLowerCase()+C.stmt.slice(1)}`;
+  $('#rep').innerHTML=`<div class="report"><h3>Relazione di laboratorio: ${esc(C.title)}</h3><p class="sub">${esc(C.stmt)} · ${RN[r]} · ${rows.length} passi</p>
+  <h4>Distillato</h4><p class="distil">${esc(dist)}</p>
+  <h4>Procedimento</h4><table><thead><tr><th style="width:32px">#</th><th>Enunciato</th><th>Motivazione</th></tr></thead><tbody>${rows.map((x,i)=>`<tr><td class="n">${i+1}</td><td class="s">${esc(i===0?x.s:x.s)}</td><td>${esc(i===0?'Ipotesi':x.r)}</td></tr>`).join('')}</tbody></table>
+  <h4>Risultato</h4><p class="qed">${esc(concl)} ∎</p>
+  <div class="row" style="margin-top:12px"><button id="still" class="primary">Crea un'immagine di questa relazione</button></div><div id="stillout"></div>
+  <h4>Tocca a te: il paragrafo</h4><label for="para" class="small">Riscrivi la dimostrazione come un breve paragrafo con parole tue (in italiano, in inglese, in spagnolo o mescolando). Resta in questo browser.</label>
+  <textarea id="para">${esc(P.para[C.id+r]||'')}</textarea></div>`;
+  $('#para').addEventListener('input',e=>{P.para[C.id+r]=e.target.value;save()});
+  $('#still').onclick=()=>{const cv=document.createElement('canvas'),W=1200,pad=48,g=cv.getContext('2d');
+    const wrap=(t,w,font)=>{g.font=font;const out=[];let line='';t.split(' ').forEach(wd=>{const tr=line?line+' '+wd:wd;if(g.measureText(tr).width>w&&line){out.push(line);line=wd}else line=tr});out.push(line);return out};
+    const fS='17px "Roboto Mono", monospace',fR='18px Roboto, sans-serif',fD='italic 21px "Roboto Serif", Georgia, serif';
+    const cS=430,cR=W-pad*2-54-cS-24,dl=wrap(dist,W-2*pad,fD),cl=wrap(concl+' ∎',W-2*pad,fR);
+    const lay=rows.map(x=>({s:wrap(x.s,cS,fS),r:wrap(x.r,cR,fR)}));
+    const H=pad+40+34+30+dl.length*30+50+lay.reduce((h,l)=>h+Math.max(l.s.length,l.r.length)*26+18,0)+40+cl.length*26+pad;
+    const paint=(H)=>{cv.width=W;cv.height=H;g.fillStyle='#fffdf8';g.fillRect(0,0,W,H);g.fillStyle='#0c5f73';g.fillRect(0,0,W,8);
+    let y=pad+24;g.fillStyle='#14181b';g.font='700 30px "Roboto Flex", Roboto, sans-serif';g.fillText('Relazione di laboratorio: '+C.title,pad,y);
+    y+=34;g.fillStyle='#5b6168';g.font='17px Roboto, sans-serif';g.fillText(`${C.stmt}  ·  ${RN[r]}  ·  Laboratorio delle Dimostrazioni di Modular Worlds`,pad,y);
+    const head=t=>{y+=40;g.fillStyle='#9a6b12';g.font='700 18px Roboto, sans-serif';g.fillText(t,pad,y);y+=12};
+    head('Distillato');g.fillStyle='#14181b';g.font=fD;dl.forEach(t=>{y+=30;g.fillText(t,pad,y)});
+    head('Procedimento');y+=20;g.fillStyle='#5b6168';g.font='600 15px Roboto, sans-serif';g.fillText('#',pad,y);g.fillText('Enunciato',pad+54,y);g.fillText('Motivazione',pad+54+cS+24,y);y+=10;g.fillStyle='#d5d8db';g.fillRect(pad,y,W-2*pad,1);y+=26;
+    lay.forEach((l,i)=>{g.fillStyle='#5b6168';g.font='16px Roboto, sans-serif';g.fillText(String(i+1),pad,y);g.fillStyle='#14181b';g.font=fS;l.s.forEach((t,j)=>g.fillText(t,pad+54,y+j*26));g.font=fR;l.r.forEach((t,j)=>g.fillText(t,pad+54+cS+24,y+j*26));
+      y+=Math.max(l.s.length,l.r.length)*26+18;g.fillStyle='#e6e8ea';g.fillRect(pad,y-24,W-2*pad,1)});
+    y-=10;head('Risultato');g.fillStyle='#14181b';g.font=fR;cl.forEach(t=>{y+=26;g.fillText(t,pad,y)});return y+pad};paint(paint(H));
+    $('#stillout').innerHTML=`<img alt="Lab report image for ${esc(C.title)}: distillato, ${rows.length}-step procedure and result" src="${cv.toDataURL('image/png')}"><p class="small">Fai clic destro o tieni premuto sull'immagine per salvarla.</p>`}}
+$('#mUndo').onclick=()=>{if(!hist.length){say('Niente da annullare.');return}const h=JSON.parse(hist.pop());S=h.S;LOG=h.LOG;letters=h.letters;usedLem=h.usedLem;usedDef=h.usedDef;sel=[];setAsk('');say('Passo annullato.');draw()};
+$('#mReset').onclick=()=>load(C.id);
+
+/* ---------- Notebook recipes: one line at a time ---------- */
+let NBS=null;
+function nbSay(t,c){const e=$('#nb-say');e.textContent=t;e.className='say'+(c?' '+c:'')}
+function loadNB(id){C=NB.find(r=>r.id===id);$('#flask').hidden=true;$('#nb').hidden=false;$('#rep').innerHTML='';
+  NBS={i:0,phase:'s',rows:[{s:C.given,r:'Ipotesi'}]};
+  $('#nb-goal').innerHTML=`<b>Ricetta: ${esc(C.title)}</b> (${esc(C.ref)}). ${esc(C.stmt)}`;
+  $('#nb-hint').textContent=`Metodo: ${C.method}. Scegli la riga successiva della dimostrazione, poi la motivazione che la rende vera. Le righe sbagliate sono errori classici; Kevin ti dice che cosa non va in ciascuna.`;
+  nbSay('Quale riga viene dopo?');nbDraw();drawClaims()}
+function nbDraw(){
+  $('#nb-rows').innerHTML=NBS.rows.map((x,i)=>`<tr><td class="n">${i+1}</td><td class="s">${esc(x.s)}</td><td>${esc(x.r)}</td></tr>`).join('')+(NBS.i<C.steps.length?`<tr class="next"><td class="n">${NBS.rows.length+1}</td><td class="s">${NBS.phase==='r'?esc(C.steps[NBS.i][0]):'?'}</td><td>?</td></tr>`:'');
+  $('#nb-prog').textContent=NBS.i<C.steps.length?`Riga ${NBS.i+1} su ${C.steps.length}`:'Tutte le righe sono scritte.';
+  if(NBS.i>=C.steps.length){nbKevin();return}
+  const st=C.steps[NBS.i];
+  if(NBS.phase==='s'){const opts=shuffle([[st[0],''],...st[2]]);
+    $('#nb-ask').innerHTML=`<span class="q">Riga successiva:</span>`+opts.map(([t],k)=>`<button type="button" data-k="${k}">${esc(t)}</button>`).join('');
+    $('#nb-ask').onclick=e=>{const b=e.target.closest('button');if(!b)return;const [t,fb]=opts[+b.dataset.k];
+      if(fb){nbSay('Kevin: “'+fb+'”','bad');return}
+      NBS.phase='r';nbSay('Riga giusta. Ora: perché è vera?','good');nbDraw()}}
+  else{const others=[...new Set(C.steps.map(x=>x[1]))].filter(r=>r!==st[1]);const pool=shuffle(others).slice(0,2);
+    const opts=shuffle([[st[1],1],...pool.map(r=>[r,0])]);
+    $('#nb-ask').innerHTML=`<span class="q">Motivazione per questa riga:</span>`+opts.map(([t],k)=>`<button type="button" data-k="${k}">${esc(t)}</button>`).join('');
+    $('#nb-ask').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+      if(!opts[+b.dataset.k][1]){nbSay('Kevin: “Quella motivazione appartiene a un’altra riga di questa dimostrazione. Che cosa rende vera questa riga?”','bad');return}
+      NBS.rows.push({s:st[0],r:st[1]});NBS.i++;NBS.phase='s';nbSay(NBS.i<C.steps.length?'Registrata. Quale riga viene dopo?':'Ogni riga è nel quaderno.','good');nbDraw()}}}
+function nbKevin(){if(!C.kevin){nbDistil();return}const [q,ok,bad]=C.kevin;const opts=shuffle([[ok,''],...bad]);
+  $('#nb-ask').innerHTML=`<span class="q">L'ispezione di Kevin: ${esc(q)}</span>`+opts.map(([t],k)=>`<button type="button" data-k="${k}">${esc(t)}</button>`).join('');
+  $('#nb-ask').onclick=e=>{const b=e.target.closest('button');if(!b)return;const fb=opts[+b.dataset.k][1];if(fb){nbSay('Kevin: “'+fb+'”','bad');return}nbDistil()}}
+function nbDistil(){const fake=`Abbiamo controllato qualche esempio e ha funzionato ogni volta, quindi dev'essere sempre vero.`;
+  const other=NB.filter(r=>r!==C&&r.chn===C.chn);const decoy=other.length?other[Math.floor(Math.random()*other.length)].dist:'I numeri che si somigliano si comportano allo stesso modo, quindi deve funzionare.';
+  const opts=shuffle([[C.dist,'ok'],[fake,'ex'],[decoy,'other']]);
+  $('#nb-ask').innerHTML=`<span class="q">Scegli il Distillato: la frase che coglie l'essenza di questa dimostrazione.</span>`+opts.map(([t],k)=>`<button type="button" data-k="${k}">${esc(t)}</button>`).join('');
+  nbSay('Kevin ha approvato la tua ispezione. Ora distillala.','good');
+  $('#nb-ask').onclick=e=>{const b=e.target.closest('button');if(!b)return;const [t,k]=opts[+b.dataset.k];
+    if(k==='ex'){nbSay('Gli esempi sono indizi, non dimostrazioni: coprono pochi numeri, e l\'affermazione parla di tutti.','bad');return}
+    if(k==='other'){nbSay('È un Distillato vero, ma di un altro teorema di questo capitolo. Guarda le righe che hai scritto.','bad');return}
+    if(!P.proven.includes(C.id))P.proven.push(C.id);P.routes[C.id]=['nb'];save();
+    $('#nb-ask').innerHTML='';nbSay('Ottenuta! La relazione di laboratorio è qui sotto.','good');drawClaims();
+    report('nb',t,NBS.rows.slice())}}
+$('#nbUndo').onclick=()=>{if(!NBS)return;if(NBS.phase==='r'){NBS.phase='s'}else if(NBS.i>0){NBS.i--;NBS.rows.pop()}else{nbSay('Ancora niente da annullare.');return}$('#rep').innerHTML='';nbSay('Passo annullato.');nbDraw()};
+$('#nbReset').onclick=()=>{if(C&&C.kind==='nb')loadNB(C.id)};
+{const h=location.hash,mc=h.match(/^#ch(\d)$/),mr=h.match(/^#r=(\w+)$/);
+  const pick=(mr&&ALL.find(c=>c.id===mr[1]))||(mc&&ALL.find(c=>String(c.chn)===mc[1]))||null;
+  if(pick)chf=mr?String(pick.chn):mc[1];drawChf();openRecipe(pick?pick.id:'c4');
+  if(pick)setTimeout(()=>$(mr?'#bench':'#recipes').scrollIntoView({block:'start'}),50)}
+}
+</script>
+<script>
+{
+const {$,esc}=MW;
+const TYPES={A:'Usa una lettera sola per due numeri diversi',B:'Controlla esempi invece di dimostrarlo per ogni numero',C:'Dimostra l\'enunciato al contrario (l\'inverso)',D:'Divide per qualcosa che potrebbe essere zero',E:'Conclude più di quanto ha mostrato: dividere non è essere uguale',F:'Grida alla contraddizione senza l\'ipotesi che la rende tale'};
+const CASES=[
+ {t:'Dispari + dispari',claim:'Se a e b sono dispari, allora a + b è pari.',lines:['Siano a e b dispari.','Allora a = 2k + 1 e b = 2k + 1 per un certo intero k.','Quindi a + b = 4k + 2 = 2(2k + 1).','Quindi a + b è pari. ∎'],bad:[1],type:'A',opts:['A','B','C','E'],why:'Usare k due volte obbliga a = b, quindi copre solo somme come 7 + 7. Scrivi b = 2m + 1 con una lettera nuova; allora a + b = 2(k + m + 1).'},
+ {t:'La macchina dei primi',claim:'Per ogni numero intero n, n² + n + 41 è primo.',lines:['n = 0 dà 41, che è primo.','n = 1 dà 43, che è primo.','Abbiamo controllato ogni n fino a 39: tutti primi.','Quindi n² + n + 41 è sempre primo. ∎'],bad:[3],type:'B',opts:['B','A','D','F'],why:'Quaranta esempi non sono una dimostrazione. Per n = 40 il valore è 1681 = 41 × 41. Euler studiò questo polinomio; la sua lunga serie di primi inganna quasi tutti.'},
+ {t:'Quadrati e pari',claim:'Se n² è pari, allora n è pari.',lines:['Supponiamo che n sia pari, quindi n = 2k.','Allora n² = 4k² = 2(2k²).','Quindi n² è pari.','Perciò, se n² è pari, allora n è pari. ∎'],bad:[0,3],type:'C',opts:['C','B','E','A'],why:'Questo dimostra «se n è pari, allora n² è pari», l\'altra direzione. Dimostra invece la contronominale: se n è dispari, n = 2k + 1, allora n² = 2(2k² + 2k) + 1 è dispari.'},
+ {t:'Semplificare',claim:'Se ac = bc, allora a = b.',lines:['Parti da ac = bc.','Dividi entrambi i membri per c.','Quindi a = b. ∎'],bad:[1],type:'D',opts:['D','C','E','B'],why:'Se c = 0, allora 3 · 0 = 5 · 0 ma 3 ≠ 5. L\'affermazione così com\'è è falsa; serve c ≠ 0.'},
+ {t:'L\'MCD e la differenza',claim:'MCD(a, b) divide a − b.',lines:['Sia d = MCD(a, b).','Allora a = dk e b = dm per certi interi k e m.','Quindi a − b = dk − dm = d(k − m).','Perciò d = a − b. ∎'],bad:[3],type:'E',opts:['E','A','C','F'],why:'La riga 3 dimostra già l\'affermazione: a − b è d per un intero. La riga 4 afferma molto di più, ed è falsa: MCD(15, 6) = 3, ma 15 − 6 = 9.'},
+ {t:'La diagonale',claim:'√2 non è una frazione.',lines:['Supponiamo √2 = p/q con p e q numeri interi.','Allora 2q² = p², quindi p² è pari, quindi p è pari: p = 2r.','Allora 2q² = 4r², quindi q² = 2r², quindi anche q è pari.','p e q sono entrambi pari. Questa è una contraddizione. ∎'],bad:[0,3],type:'F',opts:['F','B','C','D'],why:'Entrambi pari non è una contraddizione: 4/2 li ha entrambi pari. La dimostrazione deve cominciare con «supponiamo √2 = p/q ridotta ai minimi termini». Con quell\'ipotesi nella riga 1, la riga 4 è davvero una contraddizione.'},
+ {t:'La leggenda del mercato',claim:'Se a divide bc, allora a divide b oppure a divide c.',lines:['2 divide 3 × 4, e 2 divide 4.','3 divide 2 × 9, e 3 divide 9.','5 divide 5 × 7, e 5 divide 5.','Funziona ogni volta, quindi è vero. ∎'],bad:[3],type:'B',opts:['B','A','E','D'],why:'Gli esempi possono solo sostenere un\'affermazione, e qui l\'affermazione è falsa: 6 divide 4 × 9 = 36, ma 6 non divide né 4 né 9. È vera quando a è primo (Capitolo 5).'}];
+const KEY='mw-casebook';let done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+let C=null,line=null;
+const score=()=>{$('#cb-score').textContent=`Casi chiusi: ${Object.keys(done).length} su ${CASES.length}.`};
+$('#cb-cases').innerHTML=CASES.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${esc(c.t)}${done[i]?' ✓':''}</button>`).join('');
+$('#cb-cases').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;open(+b.dataset.i)});
+function open(i){C=i;line=null;const c=CASES[i];document.querySelectorAll('#cb-cases button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+  $('#cb-claim').innerHTML=`<b>Affermazione:</b> ${esc(c.claim)}`;$('#cb-why').innerHTML='';
+  $('#cb-lines').innerHTML=c.lines.map((t,j)=>`<button type="button" data-j="${j}" style="text-align:left;font-family:'Roboto Mono',monospace;font-size:15px">${j+1}. ${esc(t)}</button>`).join('');
+  $('#cb-say').textContent='Quale riga rompe la dimostrazione?';$('#cb-say').className='say'}
+$('#cb-lines').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||C===null)return;const j=+b.dataset.j,c=CASES[C];
+  if(!c.bad.includes(j)){$('#cb-say').textContent=`Riga ${j+1} va bene di per sé. Cerca la riga che afferma qualcosa che non si è guadagnata.`;$('#cb-say').className='say bad';return}
+  line=j;$('#cb-say').textContent=`Sì, la riga ${j+1}. Ora: che cosa è andato storto?`;$('#cb-say').className='say good';
+  $('#cb-why').innerHTML=c.opts.map(k=>`<button type="button" data-k="${k}">${esc(TYPES[k])}</button>`).join('')});
+$('#cb-why').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||C===null||line===null)return;const c=CASES[C];
+  if(b.dataset.k!==c.type){$('#cb-say').textContent='No, non è questo. Rileggi la riga e chiediti: che cosa le direbbe Kevin?';$('#cb-say').className='say bad';return}
+  done[C]=1;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}score();
+  document.querySelector(`#cb-cases button[data-i="${C}"]`).textContent=c.t+' ✓';
+  $('#cb-say').textContent='Caso chiuso. '+c.why;$('#cb-say').className='say good';$('#cb-why').innerHTML=''});
+score();
+}
+</script>
+</body>
+</html>
