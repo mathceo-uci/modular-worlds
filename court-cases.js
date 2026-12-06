@@ -547,5 +547,14 @@
       ], proof: lab(8) }
   ];
 
+  /* Some cases are written with the right creature second but shown with it first, so that
+     "the second creature is right" is not a pattern students can learn instead of the math. */
+  const SWAP = ['odd', 'book', 'lcm', 'coprime'];
+  CASES.forEach(c => {
+    if (!SWAP.includes(c.id)) return;
+    [c.A, c.B] = [c.B, c.A];
+    c.verdict = { A: 'B', B: 'A' }[c.verdict] || c.verdict;
+    const t = c.test; c.test = (v, T) => { const r = t(v, T); return Object.assign({}, r, { A: r.B, B: r.A }); };
+  });
   MW.court = { CASES, H };
 })();

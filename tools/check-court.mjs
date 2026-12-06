@@ -5,9 +5,9 @@ import { readFileSync } from 'node:fs';
 globalThis.window = globalThis;
 new Function(readFileSync('court-cases.js', 'utf8'))();
 const { CASES } = window.MW.court;
-const W = { // witnesses for the false claims
-  odd: { A: { a: 3, b: 5 } }, square: { B: { n: 2 } }, remainder: { A: { n: -17, d: 5 } }, book: { A: { a: 9, b: 13 } },
-  lcm: { A: { a: 4, b: 6, c: 12 } }, coprime: { A: { a: 6, b: 5, c: 9 } }, three: { B: { a: 2, b: 2, c: 2 } },
+const W = { // witnesses for the false claims (as shown, after the A/B swap in court-cases.js)
+  odd: { B: { a: 3, b: 5 } }, square: { B: { n: 2 } }, remainder: { A: { n: -17, d: 5 } }, book: { B: { a: 9, b: 13 } },
+  lcm: { B: { a: 4, b: 6, c: 12 } }, coprime: { B: { a: 6, b: 5, c: 9 } }, three: { B: { a: 2, b: 2, c: 2 } },
   bezout: { A: { x: -4, y: 3 }, B: { x: 1, y: 1 } }, sixnine: { B: { n: 100 } }, euclid: { A: { a: 6, b: 4, c: 9 } },
   one: { A: { n: 1 }, B: { n: 1 } }, euclidplus: { A: { k: 6 }, B: { k: 6 } }, patterns: { A: { n: 40, p: 2 }, B: { n: 1, p: 11 } },
   cancel: { A: { m: 12, c: 4 }, B: { m: 7, c: 3 } }, half: { B: { m: 12, a: 2 } }, zero: { A: { m: 12, a: 3, b: 4 } },
