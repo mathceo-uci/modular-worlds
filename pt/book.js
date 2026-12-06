@@ -184,3 +184,118 @@ window.MW = (() => {
   }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', () => setTimeout(addMenu, 0)) : setTimeout(addMenu, 0);
 })();
+
+/* Top bar in two rows. Row 1 is the book: the title, Chapters, Search, the language menu and the
+   Journal, the same on every page. Row 2 is this page: its sections. Row 2 never scrolls sideways:
+   the links that do not fit go into a "More" menu at its end, and the section being read is marked.
+   On wide screens row 1 scrolls away with the page and row 2 stays pinned at the top. */
+(() => {
+  const CSS = 'nav.toc .wrap{flex-wrap:wrap;overflow:visible;align-items:center;padding-top:8px;padding-bottom:6px}' +
+    'nav.toc .wrap>*{order:2}nav.toc .wrap>.brand{order:0;font-weight:700;color:var(--ink)}nav.toc .wrap>.mw-ch-btn{order:1}' +
+    'nav.toc .wrap>.mw-search-btn{margin-left:auto}' +
+    'nav.toc .wrap:has(.mw-ch-btn)>a[href$="#map"]:not(.brand){display:none}' +
+    '.mw-secs{position:relative;display:flex;align-items:center;gap:0 18px;padding:0 max(5vw,16px,calc((100% - 1180px)/2 + 5vw));border-top:1px solid var(--line);font-size:15px;white-space:nowrap}' +
+    '.mw-secs-in{flex:0 1 auto;min-width:0;display:flex;gap:0 18px;overflow:hidden}' +
+    '.mw-secs-in a{flex:none;padding:9px 0 7px;border-bottom:2px solid transparent}.mw-secs-in a.mw-hid{display:none}' +
+    '.mw-secs a[aria-current=location]{color:var(--ink);border-bottom-color:var(--sea)}' +
+    '.mw-more{flex:none;position:relative}.mw-more[hidden]{display:none}' +
+    '.mw-more>button{display:inline-flex;align-items:center;gap:4px;padding:8px 0;border:0;background:none;color:var(--mute);font:inherit;font-size:15px;cursor:pointer}' +
+    '.mw-more>button:hover,.mw-more>button:focus-visible,.mw-more>button[aria-expanded=true],.mw-more.on>button{color:var(--sea)}' +
+    '.mw-more.on>button .lbl{border-bottom:2px solid var(--sea)}' +
+    '.mw-more>button svg{width:12px;height:12px;transition:transform .2s}.mw-more>button[aria-expanded=true] svg{transform:rotate(180deg)}' +
+    '.mw-more ul{position:absolute;right:0;top:calc(100% + 2px);z-index:40;min-width:220px;max-width:calc(100vw - 16px);max-height:calc(100vh - 120px);overflow:auto;margin:0;padding:6px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18)}' +
+    '.mw-more ul[hidden]{display:none}.mw-more li a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}' +
+    '.mw-more li a:hover,.mw-more li a:focus-visible{background:var(--sea-soft);outline:none}.mw-more li a:focus-visible{box-shadow:inset 0 0 0 2px var(--ember)}' +
+    '.mw-more li a[aria-current=location]{font-weight:700;box-shadow:inset 3px 0 0 var(--sea)}' +
+    '@media(prefers-reduced-motion:reduce){.mw-more>button svg{transition:none}}@media print{.mw-secs{display:none}}';
+  const CHEV = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function build() {
+    const nav = document.querySelector('nav.toc'), bar = nav && nav.querySelector('.wrap'); // i18n:skip
+    if (!bar || nav.querySelector('.mw-secs')) return; // i18n:skip
+    const links = [...bar.children].filter(a => a.tagName === 'A' && !a.classList.contains('brand') && // i18n:skip
+      !/^mw-/.test(a.className) && !/index\.html#map$/.test(a.getAttribute('href') || '')); // i18n:skip
+    if (!links.length) return;
+    const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st); // i18n:skip
+
+    const row = document.createElement('div'); row.className = 'mw-secs'; // i18n:skip
+    const inner = document.createElement('div'); inner.className = 'mw-secs-in'; // i18n:skip
+    links.forEach(a => inner.appendChild(a));
+    const more = document.createElement('div'); more.className = 'mw-more'; more.hidden = true; // i18n:skip
+    const btn = document.createElement('button'); // i18n:skip
+    btn.type = 'button'; btn.id = 'mw-more-btn'; // i18n:skip
+    btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'mw-more-menu'); // i18n:skip
+    btn.innerHTML = '<span class="lbl"></span>' + CHEV; // i18n:skip
+    btn.querySelector('.lbl').textContent = 'Mais';
+    const menu = document.createElement('ul'); menu.id = 'mw-more-menu'; menu.hidden = true; // i18n:skip
+    menu.setAttribute('aria-labelledby', 'mw-more-btn'); // i18n:skip
+    more.append(btn, menu); row.append(inner, more);
+    bar.after(row);
+
+    /* which section is being read */
+    let cur = null;
+    const mark = () => {
+      const all = [...links, ...menu.querySelectorAll('a')]; // i18n:skip
+      all.forEach(a => a.getAttribute('href') === cur ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')); // i18n:skip
+      more.classList.toggle('on', !!cur && links.some(a => a.getAttribute('href') === cur && a.classList.contains('mw-hid'))); // i18n:skip
+    };
+    const targets = links.map(a => a.getAttribute('href')).filter(h => /^#[\w-]+$/.test(h || '')) // i18n:skip
+      .map(h => document.getElementById(h.slice(1))).filter(Boolean)
+      .sort((p, q) => p.compareDocumentPosition(q) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+    const spy = () => {
+      const y = (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 72) + 24;
+      let id = null;
+      for (const t of targets) { if (t.getBoundingClientRect().top <= y) id = '#' + t.id; else break; } // i18n:skip
+      if (id !== cur) { cur = id; mark(); }
+    };
+    let raf = 0;
+    window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; spy(); }); }, { passive: true }); // i18n:skip
+
+    /* fit: show every link, then hide links from the end until the row (with More) fits */
+    const fit = () => {
+      links.forEach(a => a.classList.remove('mw-hid')); // i18n:skip
+      more.hidden = true;
+      menu.innerHTML = ''; // i18n:skip
+      if (inner.scrollWidth > inner.clientWidth + 1) {
+        more.hidden = false;
+        for (let i = links.length - 1; i > 0 && inner.scrollWidth > inner.clientWidth + 1; i--) links[i].classList.add('mw-hid'); // i18n:skip
+        links.filter(a => a.classList.contains('mw-hid')).forEach(a => { // i18n:skip
+          const li = document.createElement('li'), c = a.cloneNode(true); // i18n:skip
+          c.classList.remove('mw-hid'); c.removeAttribute('id'); li.appendChild(c); menu.appendChild(li); // i18n:skip
+        });
+      }
+      mark();
+    };
+
+    /* row 1 scrolls away on wide screens; row 2 stays */
+    const pin = () => { nav.style.top = matchMedia('(min-width: 900px)').matches ? -bar.offsetHeight + 'px' : ''; }; // i18n:skip
+
+    /* the More menu: click, tap or keyboard */
+    const items = () => [...menu.querySelectorAll('a')]; // i18n:skip
+    const open = focus => { menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); // i18n:skip
+      const left = more.getBoundingClientRect().right < 240; menu.style.right = left ? 'auto' : ''; menu.style.left = left ? '0' : ''; // i18n:skip
+      if (focus === 'first') items()[0].focus(); else if (focus === 'last') items().slice(-1)[0].focus(); }; // i18n:skip
+    const close = back => { if (menu.hidden) return; menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (back) btn.focus(); }; // i18n:skip
+    btn.addEventListener('click', () => menu.hidden ? open() : close()); // i18n:skip
+    btn.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); open('first'); } else if (e.key === 'ArrowUp') { e.preventDefault(); open('last'); } else if (e.key === 'Escape') close(true); }); // i18n:skip
+    menu.addEventListener('keydown', e => { // i18n:skip
+      const list = items(), k = list.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); list[(k + 1) % list.length].focus(); } // i18n:skip
+      else if (e.key === 'ArrowUp') { e.preventDefault(); list[(k - 1 + list.length) % list.length].focus(); } // i18n:skip
+      else if (e.key === 'Home') { e.preventDefault(); list[0].focus(); } // i18n:skip
+      else if (e.key === 'End') { e.preventDefault(); list[list.length - 1].focus(); } // i18n:skip
+      else if (e.key === 'Escape') { e.preventDefault(); close(true); } // i18n:skip
+    });
+    menu.addEventListener('focusout', e => { if (!more.contains(e.relatedTarget)) close(); }); // i18n:skip
+    menu.addEventListener('click', e => { if (e.target.closest('a')) close(); }); // i18n:skip
+    document.addEventListener('pointerdown', e => { if (!more.contains(e.target)) close(); }); // i18n:skip
+
+    const again = () => { close(); fit(); pin(); spy(); };
+    if ('ResizeObserver' in window) { new ResizeObserver(() => { fit(); pin(); }).observe(row); new ResizeObserver(pin).observe(bar); } // i18n:skip
+    window.addEventListener('resize', again); // i18n:skip
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
+    window.addEventListener('load', again); // i18n:skip
+    again();
+  }
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', build) : build(); // i18n:skip
+})();
