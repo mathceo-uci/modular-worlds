@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="book.css?v=01f786b7fd">
+<link rel="stylesheet" href="book.css?v=9f957440ea">
 <link rel="stylesheet" href="whatif.css?v=8fc9ac9c04">
 <style>
 .tower{border-collapse:collapse;font-family:"Roboto Mono",monospace;font-size:13px;width:auto;margin:8px auto 0}
@@ -87,6 +87,7 @@
 <div>
 <h2>Explore: read two clocks at once <span class="path core">Core</span></h2>
 <p>A day <i class="v">x</i> shows the pair (<i class="v">x</i> mod <i class="v">m</i>, <i class="v">x</i> mod <i class="v">n</i>) on a tower with an <i class="v">m</i>-dial and an <i class="v">n</i>-dial. Day 0 shows (0, 0).</p>
+<figure class="spot"><img src="art/spots/c7_tower.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of a stepped stone tower by the sea with two dials. The 3-dial points to 2 and the 5-dial points to 3. The sign on top reads 8."><figcaption><span lang="en">Day 8 on the tower: 2 on the 3-dial, 3 on the 5-dial.</span> <span lang="es" class="es-cap">Día 8 en la torre: 2 en el cuadrante de 3, 3 en el de 5.</span></figcaption></figure>
 <ol>
 <li>Run the tower with dials 3 and 5. Does every one of the 15 cells get a number before the tower reads (0, 0) again? On which day does it come back?</li>
 <li>Now try 4 and 6. How many of the 24 cells fill? Which cells stay empty, and what do the empty cells have in common? (Look at the two marks of each empty cell.)</li>
@@ -118,6 +119,7 @@
 <p style="margin:0">If gcd(<i class="v">m</i>, <i class="v">n</i>) = 1, <i class="v">m</i> | <i class="v">d</i> and <i class="v">n</i> | <i class="v">d</i>, then <i class="v">mn</i> | <i class="v">d</i>.</p></div>
 <div class="pf"><p><b>Proof.</b> Write <i class="v">d</i> = <i class="v">mk</i>. Then <i class="v">n</i> | <i class="v">mk</i> and gcd(<i class="v">n</i>, <i class="v">m</i>) = 1, so <i class="v">n</i> | <i class="v">k</i> by Euclid's lemma (Lemma 4.1). Write <i class="v">k</i> = <i class="v">nj</i>: then <i class="v">d</i> = <i class="v">mnj</i>.</p></div>
 <p>Without gcd 1 the lemma fails: 4 | 12 and 6 | 12, but 24 ∤ 12. That is why the 4-and-6 tower returns to (0, 0) after only 12 days.</p>
+<figure class="spot"><img src="art/spots/c7_grid.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of a wall of 3 rows and 5 columns of gold tiles, rows labeled 0 to 2 (day mod 3) and columns 0 to 4 (day mod 5). Every tile holds one day from 0 to 14. Top row: 0, 6, 12, 3, 9. Middle row: 10, 1, 7, 13, 4. Bottom row: 5, 11, 2, 8, 14."><figcaption><span lang="en">Dials 3 and 5: every pair of marks happens exactly once in 15 days.</span> <span lang="es" class="es-cap">Cuadrantes 3 y 5: cada par de marcas ocurre exactamente una vez en 15 días.</span></figcaption></figure>
 <div class="box thm"><h3>Theorem 7.2 (Chinese Remainder Theorem)</h3>
 <p style="margin:0">If gcd(<i class="v">m</i>, <i class="v">n</i>) = 1, then for every <i class="v">a</i> and <i class="v">b</i> the system <i class="v">x</i> ≡ <i class="v">a</i> (mod <i class="v">m</i>), <i class="v">x</i> ≡ <i class="v">b</i> (mod <i class="v">n</i>) has a solution, and any two solutions are congruent mod <i class="v">mn</i>. So exactly one solution lies in 0, 1, …, <i class="v">mn</i> − 1.</p></div>
 <div class="pf"><p><b>Proof 1 (build it).</b> By Bézout, <i class="v">mu</i> + <i class="v">nv</i> = 1 for some integers <i class="v">u</i>, <i class="v">v</i>. The piece <i class="v">nv</i> = 1 − <i class="v">mu</i> is ≡ 1 (mod <i class="v">m</i>) and ≡ 0 (mod <i class="v">n</i>); the piece <i class="v">mu</i> is ≡ 0 (mod <i class="v">m</i>) and ≡ 1 (mod <i class="v">n</i>). So</p>
@@ -160,6 +162,7 @@
 <span class="wk">What if? · change one condition</span>
 <h2 id="wi-h" style="margin-top:0">What if the two dials share a factor? <span class="path core">Core</span></h2>
 <p class="small" style="margin:0">Theorem 7.2 needs gcd(<i class="v">m</i>, <i class="v">n</i>) = 1. Drop that one condition and see what survives. Your answers stay in this browser only.</p>
+<figure class="spot"><img src="art/spots/c7_half.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of a wall of 4 rows and 6 columns, rows labeled day mod 4 and columns day mod 6. Only 12 of the 24 tiles are gold, holding days 0 to 11 in a checkerboard pattern; the other 12 stay grey."><figcaption><span lang="en">Dials 4 and 6 share a 2: half the cells never fill.</span> <span lang="es" class="es-cap">Los cuadrantes 4 y 6 comparten un 2: la mitad de las casillas nunca se llena.</span></figcaption></figure>
 <ol class="wsteps">
 <li><h4>Before the change</h4><p style="margin:0">Dials 3 and 5 share no factor. Every one of the 3 · 5 = 15 pairs happens, and the tower returns to (0, 0) after 15 days.</p></li>
 <li><h4>Change one condition: dials 4 and 6</h4>
@@ -232,6 +235,7 @@
 <div>
 <h2>The Calendar Round and Vault card V6 <span class="path core">Core</span></h2>
 <p>The Maya calendars ran several cycles at once, and they are still kept today: K'iche' daykeepers in highland Guatemala count the 260-day cycle without a break.</p>
+<figure class="spot"><img src="art/spots/c7_round.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of two meshing gear wheels, one labeled 260 with 52 teeth and a bigger one labeled 365 with 73 teeth. A board reads 18980 = 73 · 260 = 52 · 365."><figcaption><span lang="en">The Calendar Round: 18980 days until both wheels line up again.</span> <span lang="es" class="es-cap">La Rueda Calendárica: 18980 días hasta que ambas ruedas vuelven a alinearse.</span></figcaption></figure>
 <ul class="log2">
 <li>The <b>Tzolk'in</b> (260 days) pairs a number 1–13 with one of 20 day names, both advancing every day: 1 Imix, 2 Ik', 3 Ak'bal, … Since gcd(13, 20) = 1, every pair happens once per 13 · 20 = 260 days (Theorem 7.2).</li>
 <li>The <b>Haab'</b> (365 days) has 18 months of 20 days and a short period of 5 days, Wayeb'.</li>
@@ -314,6 +318,7 @@
 <section class="band" id="culture"><div class="wrap two">
 <div>
 <h2>Culture: the keepers of many cycles <span class="path core">Core</span></h2>
+<figure class="spot"><img src="art/spots/c7_sunzi.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of three counting trays with 23 blue counters each. Counted by 3: seven groups and 2 left over in coral. By 5: four groups and 3 left over. By 7: three groups and 2 left over."><figcaption><span lang="en">Master Sun’s riddle: 23 leaves 2, 3 and 2.</span> <span lang="es" class="es-cap">El acertijo del maestro Sun: 23 deja 2, 3 y 2.</span></figcaption></figure>
 <p><b>China, 3rd to 5th century.</b> The <i>Sunzi Suanjing</i> (Master Sun's Mathematical Manual) asks: "There are certain things whose number is unknown. Counted by threes, two are left over; by fives, three are left over; by sevens, two are left over. How many things are there?" Its answer is 23, with a method that works for these three clocks.</p>
 <p><b>India, 5th to 7th century.</b> Āryabhaṭa's <i>Āryabhaṭīya</i> (499) gives the <i>kuṭṭaka</i>, "the pulverizer", a method based on Euclid's algorithm for solving <i class="v">ax</i> + <i class="v">by</i> = <i class="v">c</i>; Brahmagupta (628) used it to solve remainder problems from astronomy, where planetary cycles had to be brought into step.</p>
 <p><b>China, 1247.</b> Qin Jiushao's <i>Mathematical Treatise in Nine Sections</i> gave a general method, the <i>dayan</i> rule, including the step of finding an inverse (he called it "finding one"), and applied it to calendars, construction and grain.</p>
