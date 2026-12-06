@@ -15,11 +15,19 @@
 .sieve span.x{background:var(--bg);border-style:dashed;color:var(--mute);text-decoration:line-through}
 .sieve span.now{border:2.5px solid var(--ember);color:var(--ember);font-weight:700}
 .sieve span.one{background:var(--bg);color:var(--mute)}
+.sieve.dense{grid-template-columns:auto repeat(30,minmax(0,1fr));gap:2px}
+.sieve.dense span{box-sizing:border-box;min-height:0;height:14px;line-height:1;overflow:hidden;font-size:0;border-radius:3px;padding:0}
+.sieve.dense span.row{border:0;background:none;color:var(--mute);font-size:10px;justify-content:flex-end;padding-right:4px}
+.sieve.dense span.x{text-decoration:none;color:transparent;background:linear-gradient(135deg,transparent 45%,var(--mute) 45%,var(--mute) 55%,transparent 55%),var(--bg)}
+.sieve.dense span.x.now{background:linear-gradient(135deg,transparent 40%,var(--ember) 40%,var(--ember) 60%,transparent 60%),var(--ember-soft);border-width:1.5px}
+.sieve.dense span.pr{border-width:1.5px;background:var(--brass)}
+@media (max-width:560px){.sieve.dense span{height:11px}.sieve.dense span.row{font-size:8px}}
+.sieve-pick{font-size:14px;margin:6px 0 0}
 .legend2{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:4px 0 0}
 .legend2 span{display:inline-flex;align-items:center;gap:6px}
 .legend2 i{display:inline-block;width:18px;height:14px;border-radius:4px;border:1px solid var(--mute);background:var(--panel)}
 .legend2 i.pr{background:var(--brass-soft);border:2px solid var(--brass)}
-.legend2 i.x{background:var(--bg);border-style:dashed}
+.legend2 i.x{background:linear-gradient(135deg,transparent 45%,var(--mute) 45%,var(--mute) 55%,transparent 55%),var(--bg);border-style:dashed}
 .legend2 i.now{background:var(--bg);border:2.5px solid var(--ember)}
 .status.st2{white-space:pre-line;text-align:left;font-family:"Roboto Mono",monospace;font-size:15px;font-weight:400;background:var(--code);border-radius:10px;padding:10px 12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;min-height:52px}
@@ -66,12 +74,13 @@
 <h3 id="sv-h" style="margin:0 0 4px">The sieve fields</h3>
 <p class="small" style="margin:0">Find the next number nobody has crossed out. It is prime. Then cross out all its multiples. Repeat.</p>
 <div class="ctrl" style="margin-top:8px">
-<div><label for="sN">Fields</label><select id="sN"><option value="100">1 to 100</option><option value="120" selected>1 to 120</option><option value="200">1 to 200</option></select></div>
+<div><label for="sN">Fields</label><select id="sN"><option value="50">1 to 50</option><option value="100">1 to 100</option><option value="120" selected>1 to 120</option><option value="200">1 to 200</option><option value="1000">1 to 1000 (compact)</option></select></div>
 <button class="primary" id="sstep">Sieve the next prime</button>
 <button id="sall">Finish</button>
 <button id="sreset">Reset</button>
 </div>
 <div class="sieve" id="sieve" role="group" aria-label="Sieve fields"></div>
+<p class="sieve-pick small" id="spick" hidden>Each row holds 30 numbers and starts with the number shown at its left, so every multiple of 2, 3 or 5 lines up in a column. Tap or hover a square to read its number.</p>
 <div class="legend2"><span><i class="pr"></i>prime</span><span><i class="now"></i>just crossed out</span><span><i class="x"></i>crossed out (composite)</span></div>
 <div class="status st2" id="sstat" aria-live="polite" style="margin-top:10px"></div>
 </section>
@@ -356,9 +365,13 @@ const fstr=f=>f.map(([p,e])=>e>1?p+sup(e):String(p)).join(' · ');
 const S={N:120,st:[],p:1,done:false,now:new Set()};
 function resetS(){S.N=+$('#sN').value;S.st=new Array(S.N+1).fill(0);S.st[1]=3;S.p=1;S.done=false;S.now=new Set();drawS();
   $('#sstat').textContent='Nothing is crossed out yet. 1 is not prime, so it is set aside. Press "Sieve the next prime".'}
-function drawS(){let h='';for(let n=1;n<=S.N;n++){const s=S.st[n];const c=n===1?'one':s===2?'pr':s===1?(S.now.has(n)?'x now':'x'):'';
+function drawS(){const dense=S.N>200;let h='';for(let n=1;n<=S.N;n++){const s=S.st[n];const c=n===1?'one':s===2?'pr':s===1?(S.now.has(n)?'x now':'x'):'';
   const lab=n===1?'1, neither prime nor composite':s===2?`${n}, prime`:s===1?`${n}, crossed out`:`${n}, not decided yet`;
-  h+=`<span class="${c}" role="img" aria-label="${lab}">${n}</span>`}$('#sieve').innerHTML=h}
+  if(dense&&n%30===1)h+=`<span class="row" aria-hidden="true">${n}</span>`;
+  h+=`<span class="${c}" role="img" aria-label="${lab}"${dense?` title="${lab}" data-lab="${lab}" tabindex="-1"`:''}>${n}</span>`}
+  const g=$('#sieve');g.classList.toggle('dense',dense);g.innerHTML=h;$('#spick').hidden=!dense;
+  if(dense)$('#spick').textContent='Each row holds 30 numbers and starts with the number shown at its left, so every multiple of 2, 3 or 5 lines up in a column. Tap or hover a square to read its number.'}
+$('#sieve').addEventListener('click',e=>{const t=e.target.closest('span[data-lab]');if(t)$('#spick').textContent=t.dataset.lab+'.'});
 function stepS(){if(S.done)return;
   let p=S.p+1;while(p<=S.N&&S.st[p])p++;
   if(p>S.N||p*p>S.N){for(let n=2;n<=S.N;n++)if(!S.st[n])S.st[n]=2;S.done=true;S.now=new Set();drawS();
