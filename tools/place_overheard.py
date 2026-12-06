@@ -19,13 +19,13 @@ CASES = {  # chapter: (case id, EN line, ES line)
 for ch, (cid, en, es) in CASES.items():
     p = Path(f'ch{ch}.html')
     s = p.read_text()
-    s = re.sub(r'\n?<!-- court:overheard -->.*?<!-- /court:overheard -->', '', s, flags=re.S)
+    s = re.sub(r'\s*<!-- court:overheard -->.*?<!-- /court:overheard -->\s*(?=</aside>)', '\n', s, flags=re.S)
     box = (f'\n<!-- court:overheard --><div class="overheard"><p><b>Overheard on the island.</b> {en} '
            f'Who is right? <a href="games.html#court-{cid}">Settle it in the Creature Court →</a></p>'
            f'<p lang="es"><b>Se oyó en la isla.</b> {es} ¿Quién tiene razón? '
            f'<a href="games.html#court-{cid}">Resuélvelo en el Tribunal de las Criaturas →</a></p></div><!-- /court:overheard -->')
     i = s.index('<aside class="fguide"')
     j = s.index('</aside>', i)
-    s = s[:j] + box + '\n' + s[j:]
+    s = s[:j].rstrip() + box + '\n' + s[j:]
     p.write_text(s)
     print('ch', ch, 'ok')
