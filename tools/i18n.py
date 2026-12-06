@@ -123,6 +123,8 @@ def segments(soup):
             continue
         if notrans(core[0].parent):
             continue
+        if any(isinstance(nd, Tag) and (nd.get('lang') == 'es' or nd.find(attrs={'lang': 'es'})) for nd in core):
+            continue   # already Spanish (bilingual widget)
         key = norm(ser(core))
         if key and has_words(key):
             out.append((key, core))
@@ -132,7 +134,7 @@ def attr_items(soup):
     """[(key, tag, attr, kind)] translatable attribute values."""
     out = []
     for t in soup.find_all(True):
-        if t.name in ('script', 'style') or notrans(t):
+        if t.name in ('script', 'style') or notrans(t) or t.find_parent(attrs={'lang': 'es'}) is not None or t.get('lang') == 'es':
             continue
         for a in TEXT_ATTRS:
             v = t.get(a)
@@ -403,8 +405,12 @@ def prepare_soup(html, lang):
             if t.name != 'html':
                 t.decompose()
     else:
-        for t in soup.select('[data-edition-only]'):
-            pass
+        # Spanish runs the bilingual widgets in Spanish mode: their English halves are never shown
+        for t in soup.select('[lang="en"]'):
+            if t.name == 'html' or 'lg' in (t.get('class') or []) or t.parent is None:
+                continue
+            if t.parent.find(attrs={'lang': 'es'}, recursive=False) is not None:
+                t.decompose()
     return soup
 
 def page_items(html, lang):
