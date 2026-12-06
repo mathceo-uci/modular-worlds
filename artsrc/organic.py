@@ -13,7 +13,7 @@ Builds on wc.py and patch.py and follows STYLE.md (both study passes). What v3 a
 """
 import math, random
 import numpy as np
-from scipy.ndimage import gaussian_filter
+from wc import gf as gaussian_filter  # sigma in logical px (MW_SCALE aware)
 
 
 def _wob(n, amp, rnd, k=(1.3, 3.1, 6.7)):
@@ -102,7 +102,7 @@ def wet_sky(p, y0, y1, colors, reserve=None, seed=0, strength=0.45, blooms=2, li
     a few blooms, and a few pockets of paper lifted out. No bands."""
     rnd = random.Random(seed)
     W, H = p.W, p.H
-    yy = np.arange(H, dtype=np.float32)[:, None] * np.ones((1, W), np.float32)
+    yy = p.grid()[0]
     # the sky runs right down to (and a little under) the horizon, so no pale band is left above the ground or sea
     win = np.clip((y1 + 24 - yy) / 24.0, 0, 1) * np.clip((yy - y0 + 40) / 40.0, 0, 1)
     # graded first wash: strongest at the top, fading toward the horizon
@@ -166,7 +166,7 @@ def dry_lift(p, region, n=40, seed=0, length=(20, 70), amount=0.7):
     """Broken, horizontal dry-brush lights on water."""
     rnd = random.Random(seed)
     x0, y0, x1, y1 = region
-    acc = np.zeros((p.H, p.W), np.float32)
+    acc = np.zeros(p.shape, np.float32)
     for _ in range(n):
         x, y = rnd.uniform(x0, x1), rnd.uniform(y0, y1)
         L = rnd.uniform(*length)
@@ -208,7 +208,7 @@ class Recorder:
     Use it to get the silhouette of a busy group (a town) so earlier washes can reserve it."""
     def __init__(self, p):
         self.p, self.W, self.H = p, p.W, p.H
-        self.acc = np.zeros((p.H, p.W), np.float32)
+        self.acc = np.zeros(p.shape, np.float32)
         self.poly_mask, self.ellipse_mask, self.rect_mask, self.stroke_mask = p.poly_mask, p.ellipse_mask, p.rect_mask, p.stroke_mask
 
     def wash(self, mask, *a, **k):

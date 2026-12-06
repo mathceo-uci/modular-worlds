@@ -181,8 +181,8 @@ def ch3():
 
 
 def gaussian(m, s):
-    from scipy.ndimage import gaussian_filter
-    return gaussian_filter(m, s)
+    from wc import gf
+    return gf(m, s)
 
 
 
@@ -389,7 +389,7 @@ def ch1():
 def glints(p, rows, cx, spread, amount=0.5, seed=0):
     """Hand-painted water sparkle: short, wavy, broken lifts (no ruler lines)."""
     rng = random.Random(seed)
-    m = np.zeros((p.H, p.W), np.float32)
+    m = np.zeros(p.shape, np.float32)
     for i, y in enumerate(rows):
         sp = spread[0] + (spread[1] - spread[0]) * i / max(1, len(rows) - 1)
         for _ in range(rng.randint(2, 4)):
@@ -397,7 +397,7 @@ def glints(p, rows, cx, spread, amount=0.5, seed=0):
             pts = [(x0 + L * t, yy + 2.2 * math.sin(t * 6.3 + rng.uniform(0, 6)) + rng.uniform(-0.6, 0.6))
                    for t in np.linspace(0, 1, 7)]
             m = np.maximum(m, p.stroke_mask(pts, rng.uniform(2.5, 4), 0.8))
-    p.lift(__import__("scipy.ndimage", fromlist=["x"]).gaussian_filter(m, 0.9) * m.clip(0, 1) ** 0.5, amount)
+    p.lift(__import__("wc").gf(m, 0.9) * m.clip(0, 1) ** 0.5, amount)
 
 def ch2():
     p = Painting(W, H, seed=12)
@@ -736,7 +736,7 @@ def ch6():
     gate_m = p.poly_mask([(1110, 800), (1110, 420), (1150, 360), (1260, 320), (1370, 360), (1410, 420), (1410, 800)])
     signm = p.rect_mask(90, 560, 560, 720)
     sky_bands(p, 0, SEA, ['#f2b98a', '#e9a6a0', '#c9a3c8', '#f5d2a0', '#b8aad6'], reserve=np.clip(gate_m + signm, 0, 1), n=9, gap=10, strength=0.55, seed=61)
-    sun = p.ellipse_mask(820, SEA - 8, 70, 70) * (np.mgrid[0:H, 0:W][0] < SEA)
+    sun = p.ellipse_mask(820, SEA - 8, 70, 70) * (p.grid()[0] < SEA)
     p.wash(sun, '#f6b14a', 0.55, wobble=2, edge=0.8)
     # sea
     sea = p.rect_mask(0, SEA, W, H)
@@ -750,7 +750,7 @@ def ch6():
     for i, (x, marks, R) in enumerate(ISL):
         top = SEA - 6 - (i % 2) * 14
         isl = blob(x, top + 18, R * 1.9, seed=60 + i, sq=0.32)
-        m = p.poly_mask(isl) * (np.mgrid[0:H, 0:W][0] < SEA + 30)
+        m = p.poly_mask(isl) * (p.grid()[0] < SEA + 30)
         p.wash(m, ['#6f8f3a', '#8aa848', '#7a9a3a'][i % 3], 0.8, wobble=3, edge=0.8, mix='#c9a46a')
         th = R * 2.6; tw = R * 0.9
         body = [(x - tw / 2, top + 6), (x + tw / 2, top + 6), (x + tw * 0.42, top - th), (x - tw * 0.42, top - th)]
@@ -763,7 +763,7 @@ def ch6():
             p.ink([(x - R * 1.4 + k * 8, top + 30 + k * 6), (x + R * 1.4 - k * 8, top + 30 + k * 6)], 1.0, '#e8f4fb', 0.5, 0.6)
     # gears half-sunk in the shallows
     for (gx, gy, gr, n, col) in ((690, 600, 72, 12, '#b8862a'), (840, 655, 46, 9, '#9a6b12'), (985, 575, 54, 10, '#c89a3a')):
-        g = p.poly_mask(gear(gx, gy, gr, n, rot=0.2)) * (np.mgrid[0:H, 0:W][0] < gy + 8)
+        g = p.poly_mask(gear(gx, gy, gr, n, rot=0.2)) * (p.grid()[0] < gy + 8)
         hole = p.ellipse_mask(gx, gy, gr * 0.28, gr * 0.28)
         p.lift(np.clip(g - hole, 0, 1), 0.9)
         p.wash(np.clip(g - hole, 0, 1), col, 0.85, wobble=1.5, edge=0.9, gran=0.4)
@@ -833,7 +833,7 @@ def ch7():
     """The Calendar Isles: a stepped tower with a 260-dial and a 365-dial; shore towers with 4- and 6-dials."""
     p = Painting(W, H, seed=77)
     SEA = 560
-    yy = np.mgrid[0:H, 0:W][0]
+    yy = p.grid()[0]
     tower = p.poly_mask([(560, SEA + 10), (600, 470), (640, 470), (660, 380), (700, 380), (720, 290), (760, 290), (775, 205),
                          (1025, 205), (1040, 290), (1080, 290), (1100, 380), (1140, 380), (1160, 470), (1200, 470), (1240, SEA + 10)])
     signm = p.rect_mask(1180, 640, 1560, 760)
@@ -905,7 +905,7 @@ def ch8():
     """Fermat's Lighthouse: a ring of 13 lamps; the beam hops by doubling, 1 2 4 8 3 6 12 11 9 5 10 7."""
     p = Painting(W, H, seed=88)
     SEA = 500
-    yy, xx = np.mgrid[0:H, 0:W]
+    yy, xx = p.grid()
     LX, LY = 1060, 205          # lantern centre
     RR = 92                    # radius of the ring of 13 lamps
     lh = p.poly_mask([(1010, 640), (1110, 640), (1092, 330), (1028, 330)])

@@ -5,7 +5,7 @@ Usage:  MW_FONTS=/path/to/fonts MW_OUT=/path/to/out timeout 170 python3 scenes3.
 """
 import os, sys, math, random
 import numpy as np
-from scipy.ndimage import gaussian_filter
+from wc import gf as gaussian_filter  # sigma in logical px (MW_SCALE aware)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wc
 from wc import Painting
@@ -190,7 +190,7 @@ def ch1():
     wet_band(p, [(x, 695 + 12 * math.sin(x / 120 + 2)) for x in np.linspace(-30, 1630, 14)], 820, '#2a4fa8', 0.6,
              mix='#3a4fb0', reserve=sea_res, seed=14, amp=5, backrun=0.5, halo=2)
     # soft, broken reflections (wet-in-wet, not lines)
-    refl = np.zeros((H, W), np.float32)
+    refl = np.zeros(p.shape, np.float32)
     for xx in np.linspace(110, 1160, 16):
         refl += p.stroke_mask([(xx + rnd.uniform(-8, 8), 548), (xx + rnd.uniform(-10, 10), 590 + rnd.uniform(0, 30))], rnd.uniform(26, 50), 6)
     p.wash(gaussian_filter(np.clip(refl, 0, 1), 6) * (1 - sea_res), '#c86a8a', 0.11, wobble=6, edge=0.1, rough=0.8, mix='#f4c430')
@@ -282,7 +282,7 @@ def ch5():
         body, mix, sh = cols[i % 3]
         peak(p, a, b, 600, x, 600 - y, body, mix, sh, seed=60 + 7 * i, reserve=signm)
     # valley mist: lift the feet of the mountains while the paint is still damp
-    yy = np.arange(H, dtype=np.float32)[:, None] * np.ones((1, W), np.float32)
+    yy = p.grid()[0]
     mist = np.exp(-((yy - 490) / 60.0) ** 2) * (0.6 + 0.4 * blotches(p, 300, 60, 0.3, 71))
     p.lift(mist * (1 - signm), 0.5)
     # pennants on the summits: the pole is planted on the summit; each flag carries its prime
