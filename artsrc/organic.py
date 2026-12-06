@@ -103,7 +103,8 @@ def wet_sky(p, y0, y1, colors, reserve=None, seed=0, strength=0.45, blooms=2, li
     rnd = random.Random(seed)
     W, H = p.W, p.H
     yy = np.arange(H, dtype=np.float32)[:, None] * np.ones((1, W), np.float32)
-    win = np.clip((y1 + 30 - yy) / 90.0, 0, 1) * np.clip((yy - y0 + 40) / 40.0, 0, 1)
+    # the sky runs right down to (and a little under) the horizon, so no pale band is left above the ground or sea
+    win = np.clip((y1 + 24 - yy) / 24.0, 0, 1) * np.clip((yy - y0 + 40) / 40.0, 0, 1)
     # graded first wash: strongest at the top, fading toward the horizon
     grad = win * np.clip(1.0 - (yy - y0) / max(1, (y1 - y0)) * 0.75, 0.2, 1)
     p.wash(grad, colors[0], strength * 0.75, wobble=18, edge=0.08, rough=0.9, var=0.85, mix=colors[1 % len(colors)],

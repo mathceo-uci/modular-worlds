@@ -59,6 +59,20 @@ def rect_mask(self, x0, y0, x1, y1):
 
 Painting.poly_mask, Painting.ellipse_mask, Painting.rect_mask = poly_mask, ellipse_mask, rect_mask
 
+_lift = Painting.lift
+
+
+def lift(self, mask, amount=0.7):
+    """Lifts in the v1 scenes are often a few pixels bigger than the shape painted on them, which left a white rim.
+    Shrink big hard-edged lifts by about 3 px; small ones (stars, glints) and soft glows stay as they are."""
+    m = np.asarray(mask, np.float32)
+    if m.sum() > 1500 and (m > 0.98).mean() > 0.6 * (m > 0.02).mean():
+        m = np.clip((gaussian_filter(m, 2.5) - 0.82) * 6, 0, 1) * m
+    return _lift(self, m, amount)
+
+
+Painting.lift = lift
+
 import scenes, creatures  # noqa: E402  (after the patch, so module-level masks are hand-cut too)
 
 
@@ -71,7 +85,7 @@ def sky_v3(p, y0, y1, colors, reserve=None, n=9, gap=6, strength=0.8, seed=0):
     dark = np.mean([_lum(c) for c in colors]) < 0.45
     if dark:   # night: one deep graded wash first, so the sky is dark everywhere, then wet-in-wet on top
         yy = np.arange(p.H, dtype=np.float32)[:, None] * np.ones((1, p.W), np.float32)
-        win = np.clip((y1 + 20 - yy) / 60.0, 0, 1)
+        win = np.clip((y1 + 24 - yy) / 24.0, 0, 1)
         p.wash(win, colors[0], strength * 0.85, wobble=14, edge=0.1, rough=0.8, var=0.6, mix=colors[1 % len(colors)],
                pool=0, gran=0.3, tooth=0.25, reserve=reserve, halo=4)
     wet_sky(p, y0, y1, list(colors[:4]) if len(colors) > 1 else [colors[0], colors[0]], reserve=reserve, seed=seed,
@@ -117,6 +131,18 @@ for mod in (scenes, creatures):
         if hasattr(mod, name):
             setattr(mod, name, fn)
 creatures.label = label_v3
+
+_bal = scenes.balance_reserve
+
+
+def balance_reserve_v3(p):
+    """Ch 3: the v1 reserve for the balance is wider than the posts and beam painted on it (a white rim). Shrink it ~6 px."""
+    from scipy.ndimage import binary_erosion
+    r = _bal(p)
+    return gaussian_filter(binary_erosion(r > 0.5, iterations=6).astype(np.float32), 1.0)
+
+
+scenes.balance_reserve = balance_reserve_v3
 
 JOBS = {'ch0': (scenes, 'ch0', 1600), 'ch2': (scenes, 'ch2', 1600), 'ch3': (scenes, 'ch3', 1600), 'ch4': (scenes, 'ch4', 1600),
         'ch6': (scenes, 'ch6', 1600), 'ch7': (scenes, 'ch7', 1600), 'ch8': (scenes, 'ch8', 1600), 'map': (scenes, 'archipelago', 1600)}
