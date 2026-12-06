@@ -10,7 +10,7 @@
   const { CASES } = MW.court;
   const $ = s => root.querySelector(s);
   const KEY = 'mw-court';
-  let lang = (() => { try { return localStorage.getItem('mw-lang') === 'es' ? 'es' : 'en'; } catch (e) { return 'en'; } })();
+  let lang = (() => { try { return document.documentElement.lang.slice(0, 2) === 'es' ? 'es' : 'en'; } catch (e) { return 'en'; } })();
   const T = (en, es) => (lang === 'es' ? es : en);
   const L = p => (Array.isArray(p) ? T(p[0], p[1]) : p && typeof p === 'object' ? T(p.en, p.es) : p);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

@@ -105,7 +105,7 @@
       yrs: 'años', prime: 'primo', and: 'y', fieldGuide: 'Las camadas reales, de 13 y 17 años, están en la guía de campo al final del capítulo.'
     }
   };
-  const getLang = () => { try { return localStorage.getItem('mw-lang') === 'es' ? 'es' : 'en'; } catch (e) { return 'en'; } };
+  const getLang = () => { try { return document.documentElement.lang.slice(0, 2) === 'es' ? 'es' : 'en'; } catch (e) { return 'en'; } };
   const setLang = l => { try { localStorage.setItem('mw-lang', l); } catch (e) {} };
   const PAGES = [12, 15, 13, 20, 16, 10, 18, 14];
 

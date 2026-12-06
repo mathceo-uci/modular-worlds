@@ -55,7 +55,7 @@
       print: 'Reglas para imprimir (EN/ES), para jugar con fichas y un molde de verdad'
     }
   };
-  const getLang = () => { try { return localStorage.getItem('mw-lang') === 'es' ? 'es' : 'en'; } catch (e) { return 'en'; } };
+  const getLang = () => { try { return document.documentElement.lang.slice(0, 2) === 'es' ? 'es' : 'en'; } catch (e) { return 'en'; } };
   const setLang = l => { try { localStorage.setItem('mw-lang', l); } catch (e) {} };
 
   // ---- pure game logic (exported for tests) ----

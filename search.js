@@ -46,7 +46,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   /* Lower case, no accents: "Bézout" and "bezout" match, so do "Diofántico" and "diofantico". */
   const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
-  const getLang = () => { try { return localStorage.getItem('mw-lang') === 'es' ? 'es' : 'en'; } catch (e) { return 'en'; } };
+  const getLang = () => { try { return document.documentElement.lang.slice(0, 2) === 'es' ? 'es' : 'en'; } catch (e) { return 'en'; } };
   const setLangPref = l => { try { localStorage.setItem('mw-lang', l); } catch (e) {} };
 
   let lang = getLang(), filter = 'all', docs = null, dlg, input, list, status, opener = null;

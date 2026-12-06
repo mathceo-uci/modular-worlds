@@ -11,7 +11,7 @@
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- language ---------- */
-  let lang = (() => { try { return localStorage.getItem('mw-lang') === 'es' ? 'es' : 'en'; } catch (e) { return 'en'; } })();
+  let lang = (() => { try { return document.documentElement.lang.slice(0, 2) === 'es' ? 'es' : 'en'; } catch (e) { return 'en'; } })();
   const T = (en, es) => (lang === 'es' ? es : en);
   const hooks = [];
   const onLang = f => { hooks.push(f); f(); };

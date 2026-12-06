@@ -91,7 +91,7 @@ window.MW = (() => {
     document.head.appendChild(s);
   }));
   const open = q => load().then(S => S.open(q)).catch(() => {});
-  const es = () => { try { return localStorage.getItem('mw-lang') === 'es'; } catch (e) { return false; } };
+  const es = () => { try { return document.documentElement.lang.slice(0, 2) === 'es'; } catch (e) { return false; } };
   function addButton() {
     if (document.querySelector('.mw-search-btn')) return;
     const st = document.createElement('style');
@@ -103,7 +103,7 @@ window.MW = (() => {
     b.type = 'button';
     b.className = 'mw-search-btn';
     b.setAttribute('aria-haspopup', 'dialog');
-    b.setAttribute('aria-keyshortcuts', '/ Control+K');
+    b.setAttribute('aria-keyshortcuts', '/ Control+K'); // i18n:skip
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="lbl"></span><kbd aria-hidden="true">/</kbd>';
     b.querySelector('.lbl').textContent = es() ? 'Buscar' : 'Search';
     b.addEventListener('click', () => open());
@@ -140,4 +140,47 @@ window.MW = (() => {
   const s = document.createElement('script');
   s.src = (window.MW_SEARCH_BASE || '') + 'journal.js?v=ac405ac97e';
   document.head.appendChild(s);
+})();
+
+/* Language editions: English in the root folder, Latin American Spanish in es/, Italian in it/,
+   Brazilian Portuguese in pt/ (built by tools/i18n.py from the English pages). A menu in the top
+   bar opens the same page in another edition; the choice is remembered (mw-ed) so links into
+   the book open in the reader's language. */
+(() => {
+  const EDS = [['en', 'English'], ['es', 'Español'], ['it', 'Italiano'], ['pt', 'Português']]; // i18n:skip (each language in its own words)
+  const here = (document.documentElement.lang || 'en').slice(0, 2);
+  const parts = location.pathname.split('/');
+  const page = parts.pop() || 'index.html';
+  const inEd = here !== 'en';
+  const urlFor = ed => (inEd ? '../' : '') + (ed === 'en' ? '' : ed + '/') + page + location.search + location.hash;
+  let pref = null;
+  try { pref = localStorage.getItem('mw-ed'); } catch (e) {}
+  if (pref && pref !== here && EDS.some(e => e[0] === pref) && !/[?&]ed=stay\b/.test(location.search)) {
+    location.replace(urlFor(pref)); return;
+  }
+  function addMenu() {
+    if (document.querySelector('.mw-ed')) return;
+    const st = document.createElement('style');
+    st.textContent = '.mw-ed{flex:none;display:inline-flex;align-items:center;margin:2px 0}.mw-ed select{min-height:34px;padding:0 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--mute);font:inherit;font-size:15px;cursor:pointer}' +
+      '.mw-ed select:hover,.mw-ed select:focus-visible{color:var(--sea);border-color:var(--sea)}' +
+      /* the old EN/ES switches inside labs and games: the edition now sets the language */
+      '.wi-lang,.pz-lang,.sp-lang,.jl-lang,#mw-search-lang{display:none!important}';
+    document.head.appendChild(st);
+    const box = document.createElement('label');
+    box.className = 'mw-ed';
+    const sel = document.createElement('select');
+    sel.setAttribute('aria-label', 'Language · Idioma · Lingua'); // i18n:skip
+    sel.innerHTML = EDS.map(([v, n]) => `<option value="${v}" lang="${v}"${v === here ? ' selected' : ''}>${n}</option>`).join('');
+    sel.addEventListener('change', () => {
+      try { localStorage.setItem('mw-ed', sel.value); } catch (e) {}
+      location.href = urlFor(sel.value);
+    });
+    box.appendChild(sel);
+    const bar = document.querySelector('nav.toc .wrap');
+    const after = bar && (bar.querySelector('.mw-search-btn') || bar.querySelector('.brand'));
+    if (after) after.after(box);
+    else if (bar) bar.prepend(box);
+    else { box.style.cssText = 'position:fixed;top:10px;right:120px;z-index:20'; document.body.appendChild(box); }
+  }
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', () => setTimeout(addMenu, 0)) : setTimeout(addMenu, 0);
 })();

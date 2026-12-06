@@ -48,7 +48,7 @@
     }
   };
   const reduce = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
-  const getLang = () => { try { return localStorage.getItem('mw-lang') === 'es' ? 'es' : 'en'; } catch (e) { return 'en'; } };
+  const getLang = () => { try { return document.documentElement.lang.slice(0, 2) === 'es' ? 'es' : 'en'; } catch (e) { return 'en'; } };
   const setLangPref = l => { try { localStorage.setItem('mw-lang', l); } catch (e) {} };
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
