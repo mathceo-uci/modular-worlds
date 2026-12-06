@@ -15,11 +15,11 @@ window.MW = (() => {
   }
 
   /* Prophecy cards: list of {id, t (text), s (where it is settled)} */
-  const OPTS = ['100% sure it’s true', 'I think it’s true', 'I think it will break'];
+  const OPTS = ['100% segura de que es verdad', 'Creo que es verdad', 'Creo que se va a romper', '100% segura de que es falsa'];
   function cards(el, list, key, label) {
     const st = store(key);
-    el.innerHTML = list.map((p, i) => `<div class="card"><div class="tag">${esc(label ? label(i, p) : 'Prophecy ' + (i + 1))}</div><p>${esc(p.t)}</p>
-      <fieldset><legend class="small">How sure is your crew?</legend>${OPTS.map((o, j) => `<label><input type="radio" name="${esc(p.id)}" value="${j}" ${st.data[p.id] == j ? 'checked' : ''}> ${esc(o)}</label>`).join('')}</fieldset>
+    el.innerHTML = list.map((p, i) => `<div class="card"><div class="tag">${esc(label ? label(i, p) : 'Profecía ' + (i + 1))}</div><p>${esc(p.t)}</p>
+      <fieldset><legend class="small">¿Qué tan segura está tu tripulación?</legend>${OPTS.map((o, j) => `<label><input type="radio" name="${esc(p.id)}" value="${j}" ${st.data[p.id] == j ? 'checked' : ''}> ${esc(o)}</label>`).join('')}</fieldset>
       <div class="settle">${esc(p.s)}</div></div>`).join('');
     el.addEventListener('change', e => { if (e.target.name) { st.data[e.target.name] = e.target.value; st.save(); } });
   }
@@ -29,12 +29,12 @@ window.MW = (() => {
   async function getPy(status) {
     if (py) return py;
     if (!loading) {
-      if (status) status.textContent = 'Loading Python…';
+      if (status) status.textContent = 'Cargando Python…';
       loading = (async () => {
         for (let i = 0; i < 50 && !window.loadPyodide; i++) await new Promise(r => setTimeout(r, 200));
-        if (!window.loadPyodide) throw new Error('Python could not load. Check your connection and try again.');
+        if (!window.loadPyodide) throw new Error('No se pudo cargar Python. Revisa tu conexión e inténtalo de nuevo.');
         py = await window.loadPyodide();
-        if (status) status.textContent = 'Python is ready.';
+        if (status) status.textContent = 'Python está listo.';
         return py;
       })().catch(err => { loading = null; throw err; });
     }
@@ -42,7 +42,7 @@ window.MW = (() => {
   }
   function cells(el, list, opts = {}) {
     const status = opts.status || null;
-    el.innerHTML = list.map((c, i) => `<div class="cell"><div class="bar"><b>${esc(c.t)}</b><span class="row"><button class="primary" data-run="${i}">Run</button><button data-reset="${i}">Reset</button></span></div>
+    el.innerHTML = list.map((c, i) => `<div class="cell"><div class="bar"><b>${esc(c.t)}</b><span class="row"><button class="primary" data-run="${i}">Ejecutar</button><button data-reset="${i}">Reiniciar</button></span></div>
       <textarea id="${el.id}-c${i}" spellcheck="false" aria-label="${esc(c.t)}, Python code">${esc(c.c)}</textarea><pre id="${el.id}-o${i}" aria-live="polite"></pre></div>`).join('');
     let setupDone = false;
     el.addEventListener('click', async e => {
@@ -50,7 +50,7 @@ window.MW = (() => {
       if (b.dataset.reset !== undefined) { const i = +b.dataset.reset; $(`#${el.id}-c${i}`).value = list[i].c; $(`#${el.id}-o${i}`).textContent = ''; return; }
       if (b.dataset.run === undefined) return;
       const i = +b.dataset.run, out = $(`#${el.id}-o${i}`);
-      out.className = ''; out.textContent = 'Running…';
+      out.className = ''; out.textContent = 'Ejecutando…';
       try {
         const p = await getPy(status);
         let buf = '';
@@ -58,7 +58,7 @@ window.MW = (() => {
         p.setStderr({ batched: s => { buf += s + '\n'; } });
         if (opts.setup && !setupDone) { await p.runPythonAsync(opts.setup); setupDone = true; }
         await p.runPythonAsync($(`#${el.id}-c${i}`).value);
-        out.textContent = buf || '(no output)';
+        out.textContent = buf || '(sin salida)';
       } catch (err) {
         out.className = 'err';
         out.textContent = String(err.message || err).split('\n').slice(-6).join('\n');
@@ -105,7 +105,7 @@ window.MW = (() => {
     b.setAttribute('aria-haspopup', 'dialog');
     b.setAttribute('aria-keyshortcuts', '/ Control+K'); // i18n:skip
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="lbl"></span><kbd aria-hidden="true">/</kbd>';
-    b.querySelector('.lbl').textContent = es() ? 'Buscar' : 'Search';
+    b.querySelector('.lbl').textContent = es() ? 'Buscar' : 'Buscar';
     b.addEventListener('click', () => open());
     const bar = document.querySelector('nav.toc .wrap');
     const brand = bar && bar.querySelector('.brand');

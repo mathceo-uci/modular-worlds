@@ -16,11 +16,19 @@
 .sieve span.x{background:var(--bg);border-style:dashed;color:var(--mute);text-decoration:line-through}
 .sieve span.now{border:2.5px solid var(--ember);color:var(--ember);font-weight:700}
 .sieve span.one{background:var(--bg);color:var(--mute)}
+.sieve.dense{grid-template-columns:auto repeat(30,minmax(0,1fr));gap:2px}
+.sieve.dense span{box-sizing:border-box;min-height:0;height:14px;line-height:1;overflow:hidden;font-size:0;border-radius:3px;padding:0}
+.sieve.dense span.row{border:0;background:none;color:var(--mute);font-size:10px;justify-content:flex-end;padding-right:4px}
+.sieve.dense span.x{text-decoration:none;color:transparent;background:linear-gradient(135deg,transparent 45%,var(--mute) 45%,var(--mute) 55%,transparent 55%),var(--bg)}
+.sieve.dense span.x.now{background:linear-gradient(135deg,transparent 40%,var(--ember) 40%,var(--ember) 60%,transparent 60%),var(--ember-soft);border-width:1.5px}
+.sieve.dense span.pr{border-width:1.5px;background:var(--brass)}
+@media (max-width:560px){.sieve.dense span{height:11px}.sieve.dense span.row{font-size:8px}}
+.sieve-pick{font-size:14px;margin:6px 0 0}
 .legend2{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:4px 0 0}
 .legend2 span{display:inline-flex;align-items:center;gap:6px}
 .legend2 i{display:inline-block;width:18px;height:14px;border-radius:4px;border:1px solid var(--mute);background:var(--panel)}
 .legend2 i.pr{background:var(--brass-soft);border:2px solid var(--brass)}
-.legend2 i.x{background:var(--bg);border-style:dashed}
+.legend2 i.x{background:linear-gradient(135deg,transparent 45%,var(--mute) 45%,var(--mute) 55%,transparent 55%),var(--bg);border-style:dashed}
 .legend2 i.now{background:var(--bg);border:2.5px solid var(--ember)}
 .status.st2{white-space:pre-line;text-align:left;font-family:"Roboto Mono",monospace;font-size:15px;font-weight:400;background:var(--code);border-radius:10px;padding:10px 12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;min-height:52px}
@@ -64,12 +72,13 @@
 <h3 id="sv-h" style="margin:0 0 4px">Los campos de la criba</h3>
 <p class="small" style="margin:0">Encuentra el siguiente número que nadie ha tachado. Es primo. Luego tacha todos sus múltiplos. Repite.</p>
 <div class="ctrl" style="margin-top:8px">
-<div><label for="sN">Campos</label><select id="sN"><option value="100">1 a 100</option><option selected value="120">1 a 120</option><option value="200">1 a 200</option></select></div>
+<div><label for="sN">Campos</label><select id="sN"><option value="50">1 a 50</option><option value="100">1 a 100</option><option selected value="120">1 a 120</option><option value="200">1 a 200</option><option value="1000">1 a 1000 (compacta)</option></select></div>
 <button class="primary" id="sstep">Cribar con el siguiente primo</button>
 <button id="sall">Terminar</button>
 <button id="sreset">Reiniciar</button>
 </div>
 <div aria-label="Campos de la criba" class="sieve" id="sieve" role="group"></div>
+<p class="sieve-pick small" hidden id="spick">Cada fila tiene 30 números y empieza con el número que aparece a su izquierda, así que todos los múltiplos de 2, 3 o 5 quedan alineados en una columna. Toca o pasa el cursor sobre un cuadrito para leer su número.</p>
 <div class="legend2"><span><i class="pr"></i>primo</span><span><i class="now"></i>recién tachado</span><span><i class="x"></i>tachado (compuesto)</span></div>
 <div aria-live="polite" class="status st2" id="sstat" style="margin-top:10px"></div>
 </section>
@@ -253,6 +262,7 @@
 <!-- story:problem -->
 <div class="box storyp">
 <h3>Problema de la historia: los sellos de la montaña <span class="small">(Grumete)</span></h3>
+<figure class="epvideo probvideo"><video aria-label="Video del problema de la historia, Capítulo 5: se lee el planteamiento mientras los datos aparecen en un tablero, y luego las preguntas. No da las respuestas. Subtítulos en pantalla y el texto completo aquí abajo." controls playsinline poster="../video/prob5-es.jpg" preload="none"><source src="../video/prob5-es.mp4" type="video/mp4"></video><figcaption>▶ Mira el problema (81 s, subtítulos en pantalla, sin respuestas).</figcaption></figure>
 <p>En los Picos Primos cada carta se cierra con cera, y cada persona que la sella presiona en la cera el número de su pico. La cera guarda el producto. Los picos de la tripulación son: Ana 2, Diego 3, Kevin 5, Lucía 7, Mateo 11 y Sofía 13. Anoche Mateo sacó cuatro cartas de la bolsa de correo del Mercado, todas copiando las demostraciones de la tripulación. Sus sellos dicen 78, 195, 231 y 429.</p>
 <ol><li>¿Quién selló cada carta?<details><summary>Respuesta</summary>78 = 2·3·13: Ana, Diego, Sofía. 195 = 3·5·13: Diego, Kevin, Sofía. 231 = 3·7·11: Diego, Lucía, Mateo. 429 = 3·11·13: Diego, Mateo, Sofía.</details></li><li>Kevin dice que la espía es Sofía. ¿Qué carta, por sí sola, la libra de sospecha?<details><summary>Respuesta</summary>231, que no es múltiplo de 13.</details></li><li>¿Quién selló las cuatro? Explica por qué nadie más pudo haberlo hecho.<details><summary>Respuesta</summary>mcd(78, 195, 231, 429) = 3, así que solo el 3 de Diego divide todos los sellos. Por la factorización única (Teorema 5.5) ningún sello puede ser también el producto de otro grupo de picos.</details></li><li>¿Por qué fallaría este argumento en el Mercado de Hilbert, donde 441 = 9·49 = 21·21?<details><summary>Respuesta</summary>Con primos del Libro un sello podría factorizarse de dos maneras distintas, así que quien selló siempre podría señalar la otra factorización y negarlo.</details></li></ol>
 <p class="small">Opcional. La respuesta es parte de la historia del próximo capítulo, así que saltártelo no te cuesta nada.</p>
@@ -312,7 +322,7 @@
 <section class="band"><div class="wrap pager"><a href="ch4.html">← Capítulo 4: El Delta Diofántico</a><a href="index.html">Contenido</a><a href="ch6.html">Capítulo 6: El Puerto del Reloj →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 5 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=cc5fcc0241"></script>
+<script src="book.js?v=721738400a"></script>
 <script>
 {
 const {$,esc}=MW;
@@ -327,9 +337,13 @@ const fstr=f=>f.map(([p,e])=>e>1?p+sup(e):String(p)).join(' · ');
 const S={N:120,st:[],p:1,done:false,now:new Set()};
 function resetS(){S.N=+$('#sN').value;S.st=new Array(S.N+1).fill(0);S.st[1]=3;S.p=1;S.done=false;S.now=new Set();drawS();
   $('#sstat').textContent='Todavía no hay nada tachado. El 1 no es primo, así que queda aparte. Presiona "Cribar con el siguiente primo".'}
-function drawS(){let h='';for(let n=1;n<=S.N;n++){const s=S.st[n];const c=n===1?'one':s===2?'pr':s===1?(S.now.has(n)?'x now':'x'):'';
+function drawS(){const dense=S.N>200;let h='';for(let n=1;n<=S.N;n++){const s=S.st[n];const c=n===1?'one':s===2?'pr':s===1?(S.now.has(n)?'x now':'x'):'';
   const lab=n===1?'1, ni primo ni compuesto':s===2?`${n}, primo`:s===1?`${n}, tachado`:`${n}, todavía sin decidir`;
-  h+=`<span class="${c}" role="img" aria-label="${lab}">${n}</span>`}$('#sieve').innerHTML=h}
+  if(dense&&n%30===1)h+=`<span class="row" aria-hidden="true">${n}</span>`;
+  h+=`<span class="${c}" role="img" aria-label="${lab}"${dense?` title="${lab}" data-lab="${lab}" tabindex="-1"`:''}>${n}</span>`}
+  const g=$('#sieve');g.classList.toggle('dense',dense);g.innerHTML=h;$('#spick').hidden=!dense;
+  if(dense)$('#spick').textContent='Cada fila tiene 30 números y empieza con el número que aparece a su izquierda, así que todos los múltiplos de 2, 3 o 5 quedan alineados en una columna. Toca o pasa el cursor sobre un cuadrito para leer su número.'}
+$('#sieve').addEventListener('click',e=>{const t=e.target.closest('span[data-lab]');if(t)$('#spick').textContent=t.dataset.lab+'.'});
 function stepS(){if(S.done)return;
   let p=S.p+1;while(p<=S.N&&S.st[p])p++;
   if(p>S.N||p*p>S.N){for(let n=2;n<=S.N;n++)if(!S.st[n])S.st[n]=2;S.done=true;S.now=new Set();drawS();

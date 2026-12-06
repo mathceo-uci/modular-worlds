@@ -372,7 +372,7 @@
 <!-- story:problem -->
 <div class="box storyp">
 <h3>Story problem: twenty-one days <span class="small">(Navigator)</span></h3>
-<figure class="epvideo probvideo"><video controls preload="none" playsinline poster="video/prob7-en.jpg" aria-label="Story problem video, Chapter 7: the setup is read aloud while the givens appear on a board, then the questions. No answers are given. Captions are on screen and the full text is right below."><source src="video/prob7-en.mp4" type="video/mp4"></video><figcaption>▶ Watch the problem (65 s, captions on screen, no answers). Spanish version in the box below.</figcaption></figure>
+<figure class="epvideo probvideo"><video controls preload="none" playsinline poster="video/prob7-en.jpg" aria-label="Story problem video, Chapter 7: the setup is read aloud while the givens appear on a board, then the questions. No answers are given. Captions are on screen and the full text is right below."><source src="video/prob7-en.mp4" type="video/mp4"></video><figcaption>▶ Watch the problem (65 s, captions on screen, no answers).</figcaption></figure>
 <p>Count each dial's days from 0, so the 260-dial reads 0 to 259 and the 365-dial reads 0 to 364. Tonight the tower reads (100, 350). The Keepers' 1974 logbook says the Vault door opens when it reads (121, 6). The Market's chart says (121, 7).</p>
 <ol><li>In how many days does the tower read (121, 6)? Why is no other day in the next 18,980 days correct?<details><summary>Answer</summary>We need <i class="v">d</i> ≡ 21 (mod 260) and <i class="v">d</i> ≡ 6 − 350 ≡ 21 (mod 365), so <i class="v">d</i> = 21 works. Two solutions differ by a common multiple of 260 and 365, so by lcm(260, 365) = 18,980 (Theorem 7.3).</details></li><li>Show that the Market's (121, 7) never happens.<details><summary>Answer</summary>It needs <i class="v">d</i> ≡ 21 (mod 260) and <i class="v">d</i> ≡ 22 (mod 365). Since 5 divides both 260 and 365, the first gives <i class="v">d</i> ≡ 1 (mod 5) and the second <i class="v">d</i> ≡ 2 (mod 5).</details></li></ol>
 
@@ -437,7 +437,7 @@
 <footer class="band"><div class="wrap">Modular Worlds, Chapter 7 · draft · UCI Math CEO<br><span class="credit">Watercolor style after Roberto Forero's illustrations for Math CEO.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
-<script src="book.js?v=cc5fcc0241"></script>
+<script src="book.js?v=9a81177db1"></script>
 <script>
 {
 const {$,esc,gcd,lcm,egcd,mod}=MW;

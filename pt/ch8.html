@@ -353,6 +353,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <!-- story:problem -->
 <div class="box storyp">
 <h3>Problema da história: o bilhete do Neto <span class="small">(Navegador)</span></h3>
+<figure class="epvideo probvideo"><video aria-label="Vídeo do problema da história, Capítulo 8: o enunciado é lido em voz alta (em inglês) enquanto os dados aparecem num quadro, depois as perguntas. Sem respostas. Legendas na tela e o texto completo logo abaixo." controls playsinline poster="../video/prob8-en.jpg" preload="none"><source src="../video/prob8-en.mp4" type="video/mp4"></video><figcaption>▶ Assista ao problema (62 s, narrado em inglês, legendas na tela, sem respostas).</figcaption></figure>
 <p>Em 1974, a “demonstração” do Mercado vinha carimbada com o número 341, que o Mercado jurava ser primo porque 2³⁴⁰ ≡ 1 (mod 341).</p>
 <ol><li>Fatore 341.<details><summary>Resposta</summary>341 = 11·31.</details></li><li>Confira que 2¹⁰ ≡ 1 (mod 341) e use isso para mostrar que 2³⁴⁰ ≡ 1 (mod 341).<details><summary>Resposta</summary>2¹⁰ = 1024 = 3·341 + 1. Então 2³⁴⁰ = (2¹⁰)³⁴ ≡ 1.</details></li><li>Mostre que 3³⁴⁰ não é ≡ 1 (mod 341), então um segundo teste teria pegado a mentira.<details><summary>Resposta</summary>Mod 31: 3³⁴⁰ = (3³⁰)¹¹·3¹⁰ ≡ 3¹⁰ por Fermat. 3⁵ = 243 ≡ 26 ≡ −5, então 3¹⁰ ≡ 25, não 1. (Na verdade, 3³⁴⁰ ≡ 56 mod 341.)</details></li></ol>
 <p class="small">Opcional. A resposta faz parte da história no próximo capítulo, então pular não custa nada.</p>
@@ -408,7 +409,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <section class="band"><div class="wrap pager"><a href="ch7.html">← Capítulo 7: As Ilhas do Calendário</a><a href="index.html">Sumário</a><a href="index.html#map">Capítulo 9: Marés Secretas (em breve) →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 8 · rascunho · UCI Math CEO<br><span class="credit">Estilo aquarela inspirado nas ilustrações de Roberto Forero para o Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=75c640481a"></script>
+<script src="book.js?v=23266f961c"></script>
 <script>
 {
 const {$,esc,gcd,mod}=MW;

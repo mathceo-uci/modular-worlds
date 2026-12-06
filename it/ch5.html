@@ -16,11 +16,19 @@
 .sieve span.x{background:var(--bg);border-style:dashed;color:var(--mute);text-decoration:line-through}
 .sieve span.now{border:2.5px solid var(--ember);color:var(--ember);font-weight:700}
 .sieve span.one{background:var(--bg);color:var(--mute)}
+.sieve.dense{grid-template-columns:auto repeat(30,minmax(0,1fr));gap:2px}
+.sieve.dense span{box-sizing:border-box;min-height:0;height:14px;line-height:1;overflow:hidden;font-size:0;border-radius:3px;padding:0}
+.sieve.dense span.row{border:0;background:none;color:var(--mute);font-size:10px;justify-content:flex-end;padding-right:4px}
+.sieve.dense span.x{text-decoration:none;color:transparent;background:linear-gradient(135deg,transparent 45%,var(--mute) 45%,var(--mute) 55%,transparent 55%),var(--bg)}
+.sieve.dense span.x.now{background:linear-gradient(135deg,transparent 40%,var(--ember) 40%,var(--ember) 60%,transparent 60%),var(--ember-soft);border-width:1.5px}
+.sieve.dense span.pr{border-width:1.5px;background:var(--brass)}
+@media (max-width:560px){.sieve.dense span{height:11px}.sieve.dense span.row{font-size:8px}}
+.sieve-pick{font-size:14px;margin:6px 0 0}
 .legend2{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:4px 0 0}
 .legend2 span{display:inline-flex;align-items:center;gap:6px}
 .legend2 i{display:inline-block;width:18px;height:14px;border-radius:4px;border:1px solid var(--mute);background:var(--panel)}
 .legend2 i.pr{background:var(--brass-soft);border:2px solid var(--brass)}
-.legend2 i.x{background:var(--bg);border-style:dashed}
+.legend2 i.x{background:linear-gradient(135deg,transparent 45%,var(--mute) 45%,var(--mute) 55%,transparent 55%),var(--bg);border-style:dashed}
 .legend2 i.now{background:var(--bg);border:2.5px solid var(--ember)}
 .status.st2{white-space:pre-line;text-align:left;font-family:"Roboto Mono",monospace;font-size:15px;font-weight:400;background:var(--code);border-radius:10px;padding:10px 12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;min-height:52px}
@@ -64,12 +72,13 @@
 <h3 id="sv-h" style="margin:0 0 4px">I campi del crivello</h3>
 <p class="small" style="margin:0">Trova il prossimo numero che nessuno ha barrato. È primo. Poi barra tutti i suoi multipli. Ripeti.</p>
 <div class="ctrl" style="margin-top:8px">
-<div><label for="sN">Campi</label><select id="sN"><option value="100">da 1 a 100</option><option selected value="120">da 1 a 120</option><option value="200">da 1 a 200</option></select></div>
+<div><label for="sN">Campi</label><select id="sN"><option value="50">da 1 a 50</option><option value="100">da 1 a 100</option><option selected value="120">da 1 a 120</option><option value="200">da 1 a 200</option><option value="1000">da 1 a 1000 (compatto)</option></select></div>
 <button class="primary" id="sstep">Passa al crivello il prossimo primo</button>
 <button id="sall">Completa</button>
 <button id="sreset">Ricomincia</button>
 </div>
 <div aria-label="Campi del crivello" class="sieve" id="sieve" role="group"></div>
+<p class="sieve-pick small" hidden id="spick">Ogni riga contiene 30 numeri e comincia con il numero indicato alla sua sinistra, così ogni multiplo di 2, 3 o 5 si allinea in una colonna. Tocca un quadratino o passaci sopra con il mouse per leggerne il numero.</p>
 <div class="legend2"><span><i class="pr"></i>primo</span><span><i class="now"></i>appena barrato</span><span><i class="x"></i>barrato (composto)</span></div>
 <div aria-live="polite" class="status st2" id="sstat" style="margin-top:10px"></div>
 </section>
@@ -253,6 +262,7 @@
 <!-- story:problem -->
 <div class="box storyp">
 <h3>Problema della storia: i sigilli sulla montagna <span class="small">(Mozzo)</span></h3>
+<figure class="epvideo probvideo"><video aria-label="Video del problema della storia, Capitolo 5: l'impostazione viene letta ad alta voce (in inglese) mentre i dati compaiono su una lavagna, poi le domande. Nessuna risposta. Sottotitoli sullo schermo e il testo completo qui sotto." controls playsinline poster="../video/prob5-en.jpg" preload="none"><source src="../video/prob5-en.mp4" type="video/mp4"></video><figcaption>▶ Guarda il problema (77 s, letto in inglese, sottotitoli sullo schermo, senza risposte).</figcaption></figure>
 <p>Sulle Vette Prime ogni lettera si chiude con la ceralacca, e ognuno di quelli che la sigillano preme nella cera il numero della propria vetta. La cera conserva il prodotto. Le vette dell'equipaggio sono Ana 2, Diego 3, Kevin 5, Lucía 7, Mateo 11 e Sofía 13. Ieri sera Mateo ha tirato fuori dal sacco postale del Mercato quattro lettere, tutte copie delle dimostrazioni dell'equipaggio. I sigilli dicono 78, 195, 231 e 429.</p>
 <ol><li>Chi ha sigillato ogni lettera?<details><summary>Risposta</summary>78 = 2·3·13: Ana, Diego, Sofía. 195 = 3·5·13: Diego, Kevin, Sofía. 231 = 3·7·11: Diego, Lucía, Mateo. 429 = 3·11·13: Diego, Mateo, Sofía.</details></li><li>Kevin dice che la spia è Sofía. Quale singola lettera la scagiona?<details><summary>Risposta</summary>La 231, che non è multiplo di 13.</details></li><li>Chi le ha sigillate tutte e quattro? Spiega perché nessun altro avrebbe potuto.<details><summary>Risposta</summary>MCD(78, 195, 231, 429) = 3, quindi solo il 3 di Diego divide ogni sigillo. Per la fattorizzazione unica (Teorema 5.5) nessun sigillo può essere anche il prodotto di un insieme diverso di vette.</details></li><li>Perché questo ragionamento non funzionerebbe al Mercato di Hilbert, dove 441 = 9·49 = 21·21?<details><summary>Risposta</summary>Con i primi del Libro un sigillo potrebbe fattorizzarsi in due modi diversi, quindi chi ha sigillato potrebbe sempre indicare l'altra fattorizzazione e negare.</details></li></ol>
 <p class="small">Facoltativo. La risposta fa parte della storia del prossimo capitolo, quindi saltarlo non costa niente.</p>
@@ -312,7 +322,7 @@
 <section class="band"><div class="wrap pager"><a href="ch4.html">← Capitolo 4: Il Delta Diofanteo</a><a href="index.html">Indice</a><a href="ch6.html">Capitolo 6: Il Porto dell'Orologio →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capitolo 5 · bozza · UCI Math CEO<br><span class="credit">Stile acquerello ispirato alle illustrazioni di Roberto Forero per Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=aa2306559a"></script>
+<script src="book.js?v=d7b4d98c94"></script>
 <script>
 {
 const {$,esc}=MW;
@@ -327,9 +337,13 @@ const fstr=f=>f.map(([p,e])=>e>1?p+sup(e):String(p)).join(' · ');
 const S={N:120,st:[],p:1,done:false,now:new Set()};
 function resetS(){S.N=+$('#sN').value;S.st=new Array(S.N+1).fill(0);S.st[1]=3;S.p=1;S.done=false;S.now=new Set();drawS();
   $('#sstat').textContent='Non c\'è ancora niente di barrato. 1 non è primo, quindi viene messo da parte. Premi "Passa al crivello il prossimo primo".'}
-function drawS(){let h='';for(let n=1;n<=S.N;n++){const s=S.st[n];const c=n===1?'one':s===2?'pr':s===1?(S.now.has(n)?'x now':'x'):'';
+function drawS(){const dense=S.N>200;let h='';for(let n=1;n<=S.N;n++){const s=S.st[n];const c=n===1?'one':s===2?'pr':s===1?(S.now.has(n)?'x now':'x'):'';
   const lab=n===1?'1, né primo né composto':s===2?`${n}, primo`:s===1?`${n}, barrato`:`${n}, non ancora deciso`;
-  h+=`<span class="${c}" role="img" aria-label="${lab}">${n}</span>`}$('#sieve').innerHTML=h}
+  if(dense&&n%30===1)h+=`<span class="row" aria-hidden="true">${n}</span>`;
+  h+=`<span class="${c}" role="img" aria-label="${lab}"${dense?` title="${lab}" data-lab="${lab}" tabindex="-1"`:''}>${n}</span>`}
+  const g=$('#sieve');g.classList.toggle('dense',dense);g.innerHTML=h;$('#spick').hidden=!dense;
+  if(dense)$('#spick').textContent='Ogni riga contiene 30 numeri e comincia con il numero indicato alla sua sinistra, così ogni multiplo di 2, 3 o 5 si allinea in una colonna. Tocca un quadratino o passaci sopra con il mouse per leggerne il numero.'}
+$('#sieve').addEventListener('click',e=>{const t=e.target.closest('span[data-lab]');if(t)$('#spick').textContent=t.dataset.lab+'.'});
 function stepS(){if(S.done)return;
   let p=S.p+1;while(p<=S.N&&S.st[p])p++;
   if(p>S.N||p*p>S.N){for(let n=2;n<=S.N;n++)if(!S.st[n])S.st[n]=2;S.done=true;S.now=new Set();drawS();

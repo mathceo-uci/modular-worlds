@@ -345,6 +345,7 @@
 <!-- story:problem -->
 <div class="box storyp">
 <h3>Problema della storia: ventuno giorni <span class="small">(Navigatore)</span></h3>
+<figure class="epvideo probvideo"><video aria-label="Video del problema della storia, Capitolo 7: l'impostazione viene letta ad alta voce (in inglese) mentre i dati compaiono su una lavagna, poi le domande. Nessuna risposta. Sottotitoli sullo schermo e il testo completo qui sotto." controls playsinline poster="../video/prob7-en.jpg" preload="none"><source src="../video/prob7-en.mp4" type="video/mp4"></video><figcaption>▶ Guarda il problema (65 s, letto in inglese, sottotitoli sullo schermo, senza risposte).</figcaption></figure>
 <p>Conta i giorni di ogni quadrante a partire da 0, così il quadrante da 260 segna da 0 a 259 e quello da 365 da 0 a 364. Stanotte la torre segna (100, 350). Il registro dei Custodi del 1974 dice che la porta del Caveau si apre quando segna (121, 6). La carta del Mercato dice (121, 7).</p>
 <ol><li>Tra quanti giorni la torre segnerà (121, 6)? Perché nessun altro giorno nei prossimi 18.980 giorni è quello giusto?<details><summary>Risposta</summary>Ci serve <i class="v">d</i> ≡ 21 (mod 260) e <i class="v">d</i> ≡ 6 − 350 ≡ 21 (mod 365), quindi <i class="v">d</i> = 21 funziona. Due soluzioni differiscono per un multiplo comune di 260 e 365, quindi per mcm(260, 365) = 18.980 (Teorema 7.3).</details></li><li>Mostra che il (121, 7) del Mercato non capita mai.<details><summary>Risposta</summary>Richiede <i class="v">d</i> ≡ 21 (mod 260) e <i class="v">d</i> ≡ 22 (mod 365). Poiché 5 divide sia 260 sia 365, la prima dà <i class="v">d</i> ≡ 1 (mod 5) e la seconda <i class="v">d</i> ≡ 2 (mod 5).</details></li></ol>
 <p class="small">Facoltativo. La risposta fa parte della storia nel prossimo capitolo, quindi saltarlo non costa niente.</p>
@@ -401,7 +402,7 @@
 <section class="band"><div class="wrap pager"><a href="ch6.html">← Capitolo 6: Il Porto dell'Orologio</a><a href="index.html">Indice</a><a href="ch8.html">Capitolo 8: Il Faro di Fermat →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capitolo 7 · bozza · UCI Math CEO<br><span class="credit">Stile ad acquerello ispirato alle illustrazioni di Roberto Forero per Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=aa2306559a"></script>
+<script src="book.js?v=d7b4d98c94"></script>
 <script>
 {
 const {$,esc,gcd,lcm,egcd,mod}=MW;

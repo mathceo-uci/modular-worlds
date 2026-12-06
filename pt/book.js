@@ -15,7 +15,7 @@ window.MW = (() => {
   }
 
   /* Prophecy cards: list of {id, t (text), s (where it is settled)} */
-  const OPTS = ['100% de certeza que é verdade', 'Acho que é verdade', 'Acho que vai quebrar'];
+  const OPTS = ['100% de certeza que é verdade', 'Acho que é verdade', 'Acho que vai quebrar', '100% de certeza que é falsa'];
   function cards(el, list, key, label) {
     const st = store(key);
     el.innerHTML = list.map((p, i) => `<div class="card"><div class="tag">${esc(label ? label(i, p) : 'Profecia ' + (i + 1))}</div><p>${esc(p.t)}</p>

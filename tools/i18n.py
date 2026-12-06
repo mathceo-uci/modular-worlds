@@ -39,7 +39,7 @@ FMT = HTMLFormatter(entity_substitution=EntitySubstitution.substitute_xml,
 # Pages that are not part of an edition (printouts that are already per-language, tool pages, ...)
 SKIP_PAGES = set()
 # .js files that already speak Spanish (they read the page language): Spanish needs no catalog for them
-BILINGUAL_JS = {'cicada-lab.js', 'court.js', 'journal.js', 'book.js', 'search.js', 'spinner.js',
+BILINGUAL_JS = {'cicada-lab.js', 'court.js', 'journal.js', 'search.js', 'spinner.js',
                 'puzzles.js', 'tower-mancala.js', 'whatif.js', 'whatif-ch1.js', 'whatif-ch7.js',
                 'whatif-ch8.js', 'court-cases.js'}
 NO_COPY_JS = {'search-index.js'}   # built per edition by build-search-index.mjs

@@ -353,6 +353,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <!-- story:problem -->
 <div class="box storyp">
 <h3>Problema della storia: il biglietto di Neto <span class="small">(Navigatore)</span></h3>
+<figure class="epvideo probvideo"><video aria-label="Video del problema della storia, Capitolo 8: l'impostazione viene letta ad alta voce (in inglese) mentre i dati compaiono su una lavagna, poi le domande. Nessuna risposta. Sottotitoli sullo schermo e il testo completo qui sotto." controls playsinline poster="../video/prob8-en.jpg" preload="none"><source src="../video/prob8-en.mp4" type="video/mp4"></video><figcaption>▶ Guarda il problema (62 s, letto in inglese, sottotitoli sullo schermo, senza risposte).</figcaption></figure>
 <p>Nel 1974 la «dimostrazione» del Mercato era timbrata con il numero 341, che il Mercato giurava fosse primo perché 2³⁴⁰ ≡ 1 (mod 341).</p>
 <ol><li>Scomponi 341.<details><summary>Risposta</summary>341 = 11·31.</details></li><li>Verifica che 2¹⁰ ≡ 1 (mod 341), e usalo per mostrare che 2³⁴⁰ ≡ 1 (mod 341).<details><summary>Risposta</summary>2¹⁰ = 1024 = 3·341 + 1. Allora 2³⁴⁰ = (2¹⁰)³⁴ ≡ 1.</details></li><li>Mostra che 3³⁴⁰ non è ≡ 1 (mod 341), quindi un secondo test avrebbe smascherato la bugia.<details><summary>Risposta</summary>Mod 31: 3³⁴⁰ = (3³⁰)¹¹·3¹⁰ ≡ 3¹⁰ per Fermat. 3⁵ = 243 ≡ 26 ≡ −5, quindi 3¹⁰ ≡ 25, non 1. (In effetti 3³⁴⁰ ≡ 56 mod 341.)</details></li></ol>
 <p class="small">Facoltativo. La risposta fa parte della storia nel prossimo capitolo, quindi saltarlo non costa niente.</p>
@@ -408,7 +409,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <section class="band"><div class="wrap pager"><a href="ch7.html">← Capitolo 7: Le Isole del Calendario</a><a href="index.html">Indice</a><a href="index.html#map">Capitolo 9: Maree Segrete (in arrivo) →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capitolo 8 · bozza · UCI Math CEO<br><span class="credit">Stile ad acquerello ispirato alle illustrazioni di Roberto Forero per Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=aa2306559a"></script>
+<script src="book.js?v=d7b4d98c94"></script>
 <script>
 {
 const {$,esc,gcd,mod}=MW;

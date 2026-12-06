@@ -345,6 +345,7 @@
 <!-- story:problem -->
 <div class="box storyp">
 <h3>Problema da história: vinte e um dias <span class="small">(Navegador)</span></h3>
+<figure class="epvideo probvideo"><video aria-label="Vídeo do problema da história, Capítulo 7: o enunciado é lido em voz alta (em inglês) enquanto os dados aparecem num quadro, depois as perguntas. Sem respostas. Legendas na tela e o texto completo logo abaixo." controls playsinline poster="../video/prob7-en.jpg" preload="none"><source src="../video/prob7-en.mp4" type="video/mp4"></video><figcaption>▶ Assista ao problema (65 s, narrado em inglês, legendas na tela, sem respostas).</figcaption></figure>
 <p>Conte os dias de cada mostrador a partir do 0, de modo que o mostrador de 260 marca de 0 a 259 e o de 365 marca de 0 a 364. Hoje à noite a torre marca (100, 350). O diário de bordo dos Guardiões de 1974 diz que a porta do Cofre se abre quando ela marcar (121, 6). A carta náutica do Mercado diz (121, 7).</p>
 <ol><li>Daqui a quantos dias a torre marca (121, 6)? Por que nenhum outro dia nos próximos 18.980 dias está certo?<details><summary>Resposta</summary>Precisamos de <i class="v">d</i> ≡ 21 (mod 260) e <i class="v">d</i> ≡ 6 − 350 ≡ 21 (mod 365), então <i class="v">d</i> = 21 funciona. Duas soluções diferem por um múltiplo comum de 260 e 365, logo por mmc(260, 365) = 18.980 (Teorema 7.3).</details></li><li>Mostre que o (121, 7) do Mercado nunca acontece.<details><summary>Resposta</summary>Isso exige <i class="v">d</i> ≡ 21 (mod 260) e <i class="v">d</i> ≡ 22 (mod 365). Como 5 divide 260 e 365, a primeira dá <i class="v">d</i> ≡ 1 (mod 5) e a segunda <i class="v">d</i> ≡ 2 (mod 5).</details></li></ol>
 <p class="small">Opcional. A resposta faz parte da história no próximo capítulo, então pular não custa nada.</p>
@@ -401,7 +402,7 @@
 <section class="band"><div class="wrap pager"><a href="ch6.html">← Capítulo 6: O Porto do Relógio</a><a href="index.html">Sumário</a><a href="ch8.html">Capítulo 8: O Farol de Fermat →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 7 · rascunho · UCI Math CEO<br><span class="credit">Estilo aquarela inspirado nas ilustrações de Roberto Forero para o Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=75c640481a"></script>
+<script src="book.js?v=23266f961c"></script>
 <script>
 {
 const {$,esc,gcd,lcm,egcd,mod}=MW;

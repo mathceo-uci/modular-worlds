@@ -2,6 +2,7 @@
 {"en": "100% sure it’s true", "tr": "Sicuri al 100% che sia vera", "k": "js"},
 {"en": "I think it’s true", "tr": "Pensiamo che sia vera", "k": "js"},
 {"en": "I think it will break", "tr": "Pensiamo che si romperà", "k": "js"},
+{"en": "100% sure it’s false", "tr": "Sicuri al 100% che sia falsa", "k": "js"},
 {"en": "Prophecy ", "tr": "Profezia ", "k": "js"},
 {"en": "</p>\n      <fieldset><legend class=\"small\">How sure is your crew?</legend>", "tr": "</p>\n      <fieldset><legend class=\"small\">Quanto è sicuro il tuo equipaggio?</legend>", "k": "js"},
 {"en": "checked", "tr": "checked", "k": "js"},

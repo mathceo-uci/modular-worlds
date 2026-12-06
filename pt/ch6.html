@@ -357,6 +357,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <!-- story:problem -->
 <div class="box storyp">
 <h3>Problema da história: o portão do Diego <span class="small">(Grumete)</span></h3>
+<figure class="epvideo probvideo"><video aria-label="Vídeo do problema da história, Capítulo 6: o enunciado é lido em voz alta (em inglês) enquanto os dados aparecem num quadro, depois as perguntas. Sem respostas. Legendas na tela e o texto completo logo abaixo." controls playsinline poster="../video/prob6-en.jpg" preload="none"><source src="../video/prob6-en.mp4" type="video/mp4"></video><figcaption>▶ Assista ao problema (49 s, narrado em inglês, legendas na tela, sem respostas).</figcaption></figure>
 <p>O último portão do Porto do Relógio tem um mostrador de 12 marcas e a inscrição 7x ≡ 3 (mod 12). O mapa do Mercado mostra um segundo portão marcado 4x ≡ 3 (mod 12) que “se abre para os corajosos”.</p>
 <ol><li>Resolva 7x ≡ 3 (mod 12).<details><summary>Resposta</summary>7·7 = 49 ≡ 1, então 7 é o seu próprio inverso e x ≡ 7·3 = 21 ≡ 9.</details></li><li>Mostre que o portão do Mercado nunca se abre. Para quais b a congruência 4x ≡ b (mod 12) tem solução?<details><summary>Resposta</summary>4x é sempre 0, 4 ou 8 no relógio de 12, nunca 3. Tem solução exatamente quando mdc(4, 12) = 4 divide b: b = 0, 4, 8 (o teorema do portão, 6.7).</details></li></ol>
 <p class="small">Opcional. A resposta faz parte da história no próximo capítulo, então pular não custa nada.</p>
@@ -415,7 +416,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <section class="band"><div class="wrap pager"><a href="ch5.html">← Capítulo 5: Os Picos Primos</a><a href="index.html">Sumário</a><a href="ch7.html">Capítulo 7: As Ilhas do Calendário →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 6 · rascunho · UCI Math CEO<br><span class="credit">Estilo aquarela inspirado nas ilustrações de Roberto Forero para o Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=75c640481a"></script>
+<script src="book.js?v=23266f961c"></script>
 <script>
 {
 const {$,esc,gcd,egcd,mod}=MW;

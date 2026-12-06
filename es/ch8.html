@@ -353,6 +353,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <!-- story:problem -->
 <div class="box storyp">
 <h3>Problema de la historia: el boleto de Neto <span class="small">(Navegante)</span></h3>
+<figure class="epvideo probvideo"><video aria-label="Video del problema de la historia, Capítulo 8: se lee el planteamiento mientras los datos aparecen en un tablero, y luego las preguntas. No da las respuestas. Subtítulos en pantalla y el texto completo aquí abajo." controls playsinline poster="../video/prob8-es.jpg" preload="none"><source src="../video/prob8-es.mp4" type="video/mp4"></video><figcaption>▶ Mira el problema (65 s, subtítulos en pantalla, sin respuestas).</figcaption></figure>
 <p>En 1974 la “demostración” del Mercado venía sellada con el número 341, que el Mercado juraba que era primo porque 2³⁴⁰ ≡ 1 (mod 341).</p>
 <ol><li>Factoriza 341.<details><summary>Respuesta</summary>341 = 11·31.</details></li><li>Comprueba que 2¹⁰ ≡ 1 (mod 341) y úsalo para mostrar que 2³⁴⁰ ≡ 1 (mod 341).<details><summary>Respuesta</summary>2¹⁰ = 1024 = 3·341 + 1. Entonces 2³⁴⁰ = (2¹⁰)³⁴ ≡ 1.</details></li><li>Muestra que 3³⁴⁰ no es ≡ 1 (mod 341), así que una segunda prueba habría descubierto la mentira.<details><summary>Respuesta</summary>Mod 31: 3³⁴⁰ = (3³⁰)¹¹·3¹⁰ ≡ 3¹⁰ por Fermat. 3⁵ = 243 ≡ 26 ≡ −5, así que 3¹⁰ ≡ 25, no 1. (De hecho 3³⁴⁰ ≡ 56 mod 341.)</details></li></ol>
 <p class="small">Opcional. La respuesta es parte de la historia del siguiente capítulo, así que saltártelo no cuesta nada.</p>
@@ -408,7 +409,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <section class="band"><div class="wrap pager"><a href="ch7.html">← Capítulo 7: Las Islas del Calendario</a><a href="index.html">Contenido</a><a href="index.html#map">Capítulo 9: Mareas Secretas (próximamente) →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 8 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=cc5fcc0241"></script>
+<script src="book.js?v=721738400a"></script>
 <script>
 {
 const {$,esc,gcd,mod}=MW;
