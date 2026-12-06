@@ -249,7 +249,7 @@
 <footer class="band"><div class="wrap">Modular Worlds, Chapter 3 · draft · UCI Math CEO<br><span class="credit">Watercolor style after Roberto Forero's illustrations for Math CEO.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
-<script src="book.js?v=8c6c796db1"></script>
+<script src="book.js?v=dae350236c"></script>
 <script>
 {
 const {$,esc,css,egcd}=MW;
@@ -299,10 +299,10 @@ MW.onTheme(drawBal);
 
 /* ---------- prophecies ---------- */
 const P=[
- {id:'p31',t:'Every weight can be balanced with O (5) and N (7) weights.',s:'Settled by Corollary 3.3'},
- {id:'p32',t:'With weights 6 and 9, the smallest bead you can balance is 3.',s:'Settled by Theorem 3.2'},
- {id:'p33',t:'Every pair of numbers under 1000 takes at most 15 steps of Euclid’s algorithm.',s:'Settled in the code quest (cell 2)'},
- {id:'p34',t:'If gcd(a, b) = 1, then gcd(a + b, b) = 1 too.',s:'Settled by Lemma 3.1 (try it yourself)'}];
+ {id:'p31',t:'Every weight can be balanced with O (5) and N (7) weights.',s:'Will be settled by Corollary 3.3'},
+ {id:'p32',t:'With weights 6 and 9, the smallest bead you can balance is 3.',s:'Will be settled by Theorem 3.2'},
+ {id:'p33',t:'Every pair of numbers under 1000 takes at most 15 steps of Euclid’s algorithm.',s:'Will be settled in the code quest (cell 2)'},
+ {id:'p34',t:'If gcd(a, b) = 1, then gcd(a + b, b) = 1 too.',s:'Will be settled by Lemma 3.1 (try it yourself)'}];
 MW.cards($('#cards'),P,'mw-ch3',i=>'Prophecy 3.'+(i+1));
 
 /* ---------- Euclid stepper ---------- */

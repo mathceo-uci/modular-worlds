@@ -448,7 +448,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <footer class="band"><div class="wrap">Modular Worlds, Chapter 6 · draft · UCI Math CEO<br><span class="credit">Watercolor style after Roberto Forero's illustrations for Math CEO.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
-<script src="book.js?v=8c6c796db1"></script>
+<script src="book.js?v=dae350236c"></script>
 <script>
 {
 const {$,esc,gcd,egcd,mod}=MW;
@@ -477,10 +477,10 @@ $('#creset').addEventListener('click',cwReset);['#cm','#cs','#c0'].forEach(id=>$
 
 /* ---------- prophecies ---------- */
 MW.cards($('#cards'),[
- {id:'p61',t:'If ac ≡ bc (mod m) and c ≢ 0, then a ≡ b (mod m): you can always cancel.',s:'Settled in "Undoing the clock"'},
- {id:'p62',t:'On every clock, every nonzero mark has an inverse.',s:'Settled by Theorem 6.5 and Corollary 6.6'},
- {id:'p63',t:'A check digit on the 10-clock can catch every swap of two neighbouring digits.',s:'Settled by Theorem 6.9 and Cartographer problem 2'},
- {id:'p64',t:'No perfect square lands on 3 on the 4-clock.',s:'Settled by Proposition 6.4'}],'mw-ch6',i=>'Prophecy 6.'+(i+1));
+ {id:'p61',t:'If ac ≡ bc (mod m) and c ≢ 0, then a ≡ b (mod m): you can always cancel.',s:'Will be settled in "Undoing the clock"'},
+ {id:'p62',t:'On every clock, every nonzero mark has an inverse.',s:'Will be settled by Theorem 6.5 and Corollary 6.6'},
+ {id:'p63',t:'A check digit on the 10-clock can catch every swap of two neighbouring digits.',s:'Will be settled by Theorem 6.9 and Cartographer problem 2'},
+ {id:'p64',t:'No perfect square lands on 3 on the 4-clock.',s:'Will be settled by Proposition 6.4'}],'mw-ch6',i=>'Prophecy 6.'+(i+1));
 
 /* ---------- clock calculator ---------- */
 function powRun(){const a=int('#pa',-9999,9999,7),k=int('#pk',1,100000,2026),m=int('#pm',2,100000,10);

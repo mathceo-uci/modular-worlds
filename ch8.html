@@ -444,7 +444,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <footer class="band"><div class="wrap">Modular Worlds, Chapter 8 · draft · UCI Math CEO<br><span class="credit">Watercolor style after Roberto Forero's illustrations for Math CEO.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
-<script src="book.js?v=8c6c796db1"></script>
+<script src="book.js?v=dae350236c"></script>
 <script>
 {
 const {$,esc,gcd,mod}=MW;
@@ -476,10 +476,10 @@ $('#lreset').addEventListener('click',lhReset);['#la','#lm'].forEach(id=>$(id).a
 
 /* ---------- prophecies ---------- */
 MW.cards($('#cards'),[
- {id:'p81',t:'On a prime clock p, a^(p−1) ≡ 1 for every a that p does not divide.',s:'Settled by Theorem 8.3'},
- {id:'p82',t:'If 2^(n−1) ≡ 1 (mod n), then n is prime.',s:'Settled by Example 8.3 and the Arena'},
- {id:'p83',t:'On every clock m, every unit a has a^(m−1) ≡ 1 (mod m).',s:'Settled by the "what if" lab and Theorem 8.7'},
- {id:'p84',t:'If a^(n−1) ≡ 1 (mod n) for every a that shares no factor with n, then n is prime.',s:'Settled in "Catching liars"'}],'mw-ch8',i=>'Prophecy 8.'+(i+1));
+ {id:'p81',t:'On a prime clock p, a^(p−1) ≡ 1 for every a that p does not divide.',s:'Will be settled by Theorem 8.3'},
+ {id:'p82',t:'If 2^(n−1) ≡ 1 (mod n), then n is prime.',s:'Will be settled by Example 8.3 and the Arena'},
+ {id:'p83',t:'On every clock m, every unit a has a^(m−1) ≡ 1 (mod m).',s:'Will be settled by the "what if" lab and Theorem 8.7'},
+ {id:'p84',t:'If a^(n−1) ≡ 1 (mod n) for every a that shares no factor with n, then n is prime.',s:'Will be settled in "Catching liars"'}],'mw-ch8',i=>'Prophecy 8.'+(i+1));
 
 /* ---------- order table ---------- */
 $('#orun').addEventListener('click',()=>{const m=int('#om',2,200,13),ph=phi(m);const rows=[];let best=0;
