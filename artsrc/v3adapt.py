@@ -13,7 +13,7 @@ Usage:  MW_FONTS=... MW_OUT=... timeout 200 python3 v3adapt.py ch0 | map | creat
 """
 import os, sys, math, random, zlib
 import numpy as np
-from scipy.ndimage import gaussian_filter
+from wc import gf as gaussian_filter  # sigma in logical px (MW_SCALE aware)
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import wc
@@ -53,7 +53,7 @@ def ellipse_mask(self, cx, cy, rx, ry):
 
 def rect_mask(self, x0, y0, x1, y1):
     if x1 - x0 >= self.W - 2 and y1 - y0 >= self.H - 2:
-        return np.ones((self.H, self.W), np.float32)
+        return np.ones(self.shape, np.float32)
     return poly_mask(self, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
 
 
@@ -66,7 +66,8 @@ def lift(self, mask, amount=0.7):
     """Lifts in the v1 scenes are often a few pixels bigger than the shape painted on them, which left a white rim.
     Shrink big hard-edged lifts by about 3 px; small ones (stars, glints) and soft glows stay as they are."""
     m = np.asarray(mask, np.float32)
-    if m.sum() > 1500 and (m > 0.98).mean() > 0.6 * (m > 0.02).mean():
+    m = self.up(m)
+    if m.sum() > 1500 * self.S ** 2 and (m > 0.98).mean() > 0.6 * (m > 0.02).mean():
         m = np.clip((gaussian_filter(m, 2.5) - 0.82) * 6, 0, 1) * m
     return _lift(self, m, amount)
 
@@ -84,7 +85,7 @@ def _lum(c):
 def sky_v3(p, y0, y1, colors, reserve=None, n=9, gap=6, strength=0.8, seed=0):
     dark = np.mean([_lum(c) for c in colors]) < 0.45
     if dark:   # night: one deep graded wash first, so the sky is dark everywhere, then wet-in-wet on top
-        yy = np.arange(p.H, dtype=np.float32)[:, None] * np.ones((1, p.W), np.float32)
+        yy = p.grid()[0]
         win = np.clip((y1 + 24 - yy) / 24.0, 0, 1)
         p.wash(win, colors[0], strength * 0.85, wobble=14, edge=0.1, rough=0.8, var=0.6, mix=colors[1 % len(colors)],
                pool=0, gran=0.3, tooth=0.25, reserve=reserve, halo=4)
@@ -139,7 +140,7 @@ def balance_reserve_v3(p):
     """Ch 3: the v1 reserve for the balance is wider than the posts and beam painted on it (a white rim). Shrink it ~6 px."""
     from scipy.ndimage import binary_erosion
     r = _bal(p)
-    return gaussian_filter(binary_erosion(r > 0.5, iterations=6).astype(np.float32), 1.0)
+    return gaussian_filter(binary_erosion(np.asarray(r) > 0.5, iterations=6 * wc.SCALE).astype(np.float32), 1.0)
 
 
 scenes.balance_reserve = balance_reserve_v3

@@ -11,7 +11,7 @@ Rules learned from studying Roberto Forero's watercolors (study reference only, 
 """
 import math, random
 import numpy as np
-from scipy.ndimage import gaussian_filter
+from wc import gf as gaussian_filter  # sigma in logical px (MW_SCALE aware)
 
 
 def block(p, x0, y0, x1, y1, color, strength=0.75, rnd=random, gap=None):
