@@ -209,9 +209,10 @@ def ch1():
     hshape(p, sign_pts, '#9a6230', 0.78, amp=3, seed=2, mix='#7a4a20', edge=0.9)
     brush(p, [(150, 650), (152, 790)], 13, 11, BROWN, 0.9, seed=1)
     brush(p, [(410, 650), (408, 790)], 13, 11, BROWN, 0.9, seed=2)
+    rain(p, 150, (0, 0, 1600, 800), seed=3)
+    # lettering and chips last, so no rain streak crosses them (labels always on top)
     p.text((280, 574), 'MOJADITO', 56, MK, '#fff6e0', 0.95, angle=1.2)
     atom(p, 234, 622, 'H', 19, seed=1); atom(p, 280, 612, 'O', 21, seed=2); atom(p, 326, 622, 'H', 19, seed=3)
-    rain(p, 150, (0, 0, 1600, 800), seed=3)
     p.border(16)
     return p.save(OUT + 'ch1.jpg')
 
