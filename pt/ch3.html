@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=78c28d5a2b" rel="stylesheet">
+<link href="../book.css?v=46e98fc1c0" rel="stylesheet">
 </head>
 <body>
 <nav aria-label="Seções do capítulo" class="toc"><div class="wrap">
@@ -44,12 +44,12 @@
 <div aria-live="polite" class="status" id="bstat"></div>
 <div class="pans">
 <div class="pan"><h3>Prato esquerdo (com a conta)</h3><div class="row">
-<button aria-label="Adicionar um peso de oxigênio ao prato esquerdo" class="o" data-k="a" data-p="L">+ O</button>
-<button aria-label="Adicionar um peso de nitrogênio ao prato esquerdo" class="n" data-k="b" data-p="L">+ N</button>
+<button aria-label="Adicionar um peso de oxigênio ao prato esquerdo" class="o" data-k="a" data-p="L">+5</button>
+<button aria-label="Adicionar um peso de nitrogênio ao prato esquerdo" class="n" data-k="b" data-p="L">+7</button>
 <button aria-label="Tirar o último peso do prato esquerdo" data-k="u" data-p="L">Desfazer</button></div></div>
 <div class="pan"><h3>Prato direito</h3><div class="row">
-<button aria-label="Adicionar um peso de oxigênio ao prato direito" class="o" data-k="a" data-p="R">+ O</button>
-<button aria-label="Adicionar um peso de nitrogênio ao prato direito" class="n" data-k="b" data-p="R">+ N</button>
+<button aria-label="Adicionar um peso de oxigênio ao prato direito" class="o" data-k="a" data-p="R">+5</button>
+<button aria-label="Adicionar um peso de nitrogênio ao prato direito" class="n" data-k="b" data-p="R">+7</button>
 <button aria-label="Tirar o último peso do prato direito" data-k="u" data-p="R">Desfazer</button></div></div>
 </div>
 <div class="ctrl">
@@ -227,53 +227,142 @@
 <section class="band"><div class="wrap pager"><a href="ch2.html">← Capítulo 2: Baía da Amônia</a><a href="index.html">Sumário</a><a href="guide-w3.html">Guia docente, Semana 3</a><a href="ch4.html">Capítulo 4: O Delta Diofantino →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 3 · rascunho · UCI Math CEO<br><span class="credit">Estilo aquarela inspirado nas ilustrações de Roberto Forero para o Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=23266f961c"></script>
+<script src="book.js?v=9a81177db1"></script>
 <script>
 {
 const {$,esc,css,egcd}=MW;
 
 /* ---------- balance ---------- */
+{
 const B={L:[],R:[],w:[5,7],bead:1};
-const svg=$('#bal');
-function drawBal(){
-  const W=svg.clientWidth||520,H=svg.clientHeight||300;
-  const wt=k=>B.w[k==='a'?0:1];
-  const sumL=B.bead+B.L.reduce((s,k)=>s+wt(k),0), sumR=B.R.reduce((s,k)=>s+wt(k),0);
-  const diff=sumR-sumL, ang=Math.max(-14,Math.min(14,diff*1.6));
-  const cx=W/2, top=48, arm=Math.min(W*0.36,230), rad=ang*Math.PI/180;
-  const lx=cx-arm*Math.cos(rad), ly=top-arm*Math.sin(rad), rx=cx+arm*Math.cos(rad), ry=top+arm*Math.sin(rad);
-  const pan=(x,y,items,label,bead)=>{
-    const py=y+110, pw=Math.min(arm*0.9,170);
-    let s=`<line x1="${x}" y1="${y}" x2="${x-pw/2+8}" y2="${py}" stroke="${css('--mute')}" stroke-width="1.5"/><line x1="${x}" y1="${y}" x2="${x+pw/2-8}" y2="${py}" stroke="${css('--mute')}" stroke-width="1.5"/>`;
-    s+=`<path d="M${x-pw/2} ${py} Q${x} ${py+26} ${x+pw/2} ${py} Z" fill="${css('--brass')}"/>`;
-    const tokens=(bead?[{t:'bead'}]:[]).concat(items.map(k=>({t:k})));
-    const per=Math.max(1,Math.floor(pw/30));
-    tokens.forEach((tk,i)=>{
-      const col=i%per,row=Math.floor(i/per);
-      const tx=x-((Math.min(tokens.length,per)-1)*15)+col*30, ty=py-14-row*26;
-      if(tk.t==='bead') s+=`<circle cx="${tx}" cy="${ty+4}" r="9" fill="${css('--ink')}"/><text x="${tx}" y="${ty-10}" text-anchor="middle" font-size="12" fill="${css('--ink')}">${B.bead}</text>`;
-      else{const o=tk.t==='a';s+=`<rect x="${tx-12}" y="${ty-10}" width="24" height="22" rx="5" fill="${o?css('--ember'):css('--sea')}"/><text x="${tx}" y="${ty+5}" text-anchor="middle" font-size="12" font-weight="700" fill="${css('--bg')}">${B.w[o?0:1]}</text>`}
+const svg=$('#bal'),NS='http://www.w3.org/2000/svg';
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+let uid=0,G=null,ang=0,vel=0,goal=0,raf=0,lastT=0,wasBal=false;
+const mk=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e};
+const wt=k=>B.w[k==='a'?0:1];
+/* weights keep their element colors (red O, blue N) in both themes, with white numbers */
+const CH={a:['#e0603a','#c8401a','#8f2a0e'],b:['#1b8aa3','#0c5f73','#063f4d']};
+function build(){
+  const W=svg.clientWidth||520,H=svg.clientHeight||320;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML='';
+  const cx=W/2,top=66,arm=Math.min(W*0.34,220),hang=104,pw=Math.min(arm*0.92,176);
+  const d=mk('defs',{},svg);
+  const lg=(id,stops,x2=0,y2=1)=>{const g=mk('linearGradient',{id,x1:0,y1:0,x2,y2},d);stops.forEach(([o,c,a])=>mk('stop',{offset:o,'stop-color':c,'stop-opacity':a??1},g))};
+  const brass=css('--brass'),ink=css('--ink'),line=css('--line'),mute=css('--mute');
+  lg('bl-beam',[[0,'#f3d58a'],[.45,'#c8952e'],[1,'#7a520c']]);
+  lg('bl-pan',[[0,'#f6dc93'],[.5,'#c8952e'],[1,'#86600f']]);
+  lg('bl-post',[[0,mute],[.5,line],[1,mute]],1,0);
+  lg('bl-sh',[[0,ink,.18],[1,ink,0]]);
+  lg('bl-a',[[0,CH.a[0]],[1,CH.a[2]]]);lg('bl-b',[[0,CH.b[0]],[1,CH.b[2]]]);
+  const rg=mk('radialGradient',{id:'bl-bead',cx:.35,cy:.3,r:.75},d);
+  [[0,'#fff6cf'],[.35,'#f2c14e'],[1,'#9a6b12']].forEach(([o,c])=>mk('stop',{offset:o,'stop-color':c},rg));
+  const gl=mk('radialGradient',{id:'bl-glow'},d);mk('stop',{offset:0,'stop-color':'#f2c14e','stop-opacity':.55},gl);mk('stop',{offset:1,'stop-color':'#f2c14e','stop-opacity':0},gl);
+  /* stand */
+  const floor=H-16;
+  const sh={};
+  ['L','R'].forEach(p=>{sh[p]=mk('ellipse',{cx:0,cy:floor+4,rx:pw*.42,ry:5,fill:ink,opacity:.08},svg)});
+  mk('path',{d:`M${cx-7} ${top+6} L${cx+7} ${top+6} L${cx+11} ${floor-12} L${cx-11} ${floor-12} Z`,fill:'url(#bl-post)'},svg);
+  mk('rect',{x:cx-34,y:floor-14,width:68,height:8,rx:4,fill:mute},svg);
+  mk('rect',{x:cx-54,y:floor-7,width:108,height:9,rx:4.5,fill:mute,opacity:.85},svg);
+  /* tilt dial above the pivot; the needle rises from the beam */
+  const dial=mk('g',{},svg),R=42;
+  mk('path',{d:`M${cx-R*Math.sin(.42)} ${top-R*Math.cos(.42)} A${R} ${R} 0 0 1 ${cx+R*Math.sin(.42)} ${top-R*Math.cos(.42)}`,fill:'none',stroke:line,'stroke-width':6,'stroke-linecap':'round'},dial);
+  for(let i=-3;i<=3;i++){const a=i*.13,c=Math.sin(a),s=Math.cos(a);mk('line',{x1:cx+(R-4)*c,y1:top-(R-4)*s,x2:cx+(R+4)*c,y2:top-(R+4)*s,stroke:i?mute:css('--sea'),'stroke-width':i?1.2:2.6,'stroke-linecap':'round'},dial)}
+  const glow=mk('circle',{cx,cy:top,r:46,fill:'url(#bl-glow)',class:'bl-glow'},svg);
+  /* beam (rotates) */
+  const beam=mk('g',{},svg);
+  mk('path',{d:`M${cx-3} ${top} L${cx} ${top-R+2} L${cx+3} ${top} Z`,fill:css('--ember')},beam);
+  mk('path',{d:`M${cx-arm-6} ${top-3} Q${cx} ${top-11} ${cx+arm+6} ${top-3} L${cx+arm+6} ${top+4} Q${cx} ${top-2} ${cx-arm-6} ${top+4} Z`,fill:'url(#bl-beam)',stroke:'#6b4708','stroke-width':.8},beam);
+  [-1,1].forEach(s=>mk('circle',{cx:cx+s*arm,cy:top,r:4.5,fill:'#6b4708'},beam));
+  mk('circle',{cx,cy:top,r:8,fill:css('--ember'),stroke:'#fff','stroke-width':2},svg);
+  /* pans */
+  const pans={};
+  ['L','R'].forEach(p=>{
+    const g=mk('g',{},svg),sw=mk('g',{},g);
+    mk('circle',{cx:0,cy:0,r:4,fill:'none',stroke:'#6b4708','stroke-width':2},sw);
+    [-1,0,1].forEach(s=>mk('line',{x1:0,y1:3,x2:s*(pw/2-6),y2:hang-1,stroke:mute,'stroke-width':s?1.4:1,opacity:s?1:.55},sw));
+    const toks=mk('g',{},sw);
+    mk('path',{d:`M${-pw/2} ${hang} Q0 ${hang+30} ${pw/2} ${hang} Z`,fill:'url(#bl-pan)'},sw);
+    mk('ellipse',{cx:0,cy:hang,rx:pw/2,ry:3.5,fill:'#e9c46a',stroke:'#86600f','stroke-width':1},sw);
+    const lab=mk('text',{x:0,y:hang+50,'text-anchor':'middle','font-size':15,'font-weight':500,fill:ink},sw);
+    pans[p]={g,sw,toks,lab,els:new Map(),swing:0};
+  });
+  G={W,H,cx,top,arm,hang,pw,beam,pans,sh,glow,floor};
+  layout(true);tick(performance.now(),true);
+}
+function tokenEl(t,p){
+  const g=mk('g',{class:'bl-tok'}),inner=mk('g',{class:t.k==='bead'?'':'bl-drop'},g);
+  if(t.k==='bead'){mk('circle',{cx:0,cy:-13,r:13,fill:'url(#bl-bead)',stroke:'#6b4708','stroke-width':1},inner);
+    t.txt=mk('text',{x:0,y:-8.5,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#2a1d04'},inner);}
+  else{mk('path',{d:'M-13 0 L13 0 L10 -21 Q10 -23 8 -23 L-8 -23 Q-10 -23 -10 -21 Z',fill:`url(#bl-${t.k})`,stroke:CH[t.k][2],'stroke-width':1},inner);
+    mk('path',{d:'M-8 -20 L8 -20',stroke:'#fff',opacity:.35,'stroke-width':1.5,'stroke-linecap':'round'},inner);
+    t.txt=mk('text',{x:0,y:-6,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#fff'},inner);}
+  G.pans[p].toks.appendChild(g);return g;
+}
+function layout(instant){
+  if(!G)return;
+  const sumL=B.bead+B.L.reduce((s,t)=>s+wt(t.k),0),sumR=B.R.reduce((s,t)=>s+wt(t.k),0),diff=sumR-sumL;
+  ['L','R'].forEach(p=>{
+    const P=G.pans[p],list=(p==='L'?[{k:'bead',id:'bead'}]:[]).concat(B[p]);
+    if(p==='L'){if(!B.beadTok)B.beadTok={k:'bead',id:'bead'};list[0]=B.beadTok}
+    const per=Math.max(3,Math.floor((G.pw-18)/28)),keep=new Set(list.map(t=>t.id));
+    P.toks.querySelectorAll('.bl-tok').forEach(e=>{if(!keep.has(e.dataset.id)&&!e.classList.contains('bl-gone')){e.classList.add('bl-gone');setTimeout(()=>e.remove(),calm.matches?0:320)}});
+    list.forEach((t,i)=>{
+      const row=Math.floor(i/per),n=Math.min(per,list.length-row*per),col=i%per;
+      const x=(col-(n-1)/2)*28+(row%2?6:0),y=G.hang-2-row*22;
+      if(!t.el||!t.el.isConnected){t.el=tokenEl(t,p);t.el.dataset.id=t.id;t.el.style.transform=`translate(${x}px,${y}px)`;if(instant||calm.matches)t.el.firstChild.classList.remove('bl-drop')}
+      else t.el.style.transform=`translate(${x}px,${y}px)`;
+      t.txt.textContent=t.k==='bead'?B.bead:wt(t.k);
     });
-    s+=`<text x="${x}" y="${py+44}" text-anchor="middle" font-size="15" fill="${css('--ink')}">${label}</text>`;
-    return s;
-  };
-  let s=`<rect x="${cx-5}" y="${top}" width="10" height="${H-top-16}" fill="${css('--line')}"/><rect x="${cx-46}" y="${H-18}" width="92" height="10" rx="4" fill="${css('--line')}"/>`;
-  s+=`<line x1="${lx}" y1="${ly}" x2="${rx}" y2="${ry}" stroke="${css('--ink')}" stroke-width="6" stroke-linecap="round"/><circle cx="${cx}" cy="${top}" r="8" fill="${css('--ember')}"/>`;
-  s+=pan(lx,ly,B.L,'Esquerda: '+sumL,true)+pan(rx,ry,B.R,'Direita: '+sumR,false);
-  svg.innerHTML=s;
+    P.lab.textContent=(p==='L'?'Esquerda: ':'Direita: ')+(p==='L'?sumL:sumR);
+  });
+  goal=14*Math.tanh(diff/9);
   svg.setAttribute('aria-label',`Balança. O prato esquerdo tem a conta de ${B.bead} mais ${B.L.length} pesos, total ${sumL}. Total do prato direito: ${sumR}. ${diff===0?'Equilibrada.':diff>0?'O lado direito está mais pesado.':'O lado esquerdo está mais pesado.'}`);
   const st=$('#bstat');
-  if(diff===0){const x=B.R.filter(k=>k==='a').length-B.L.filter(k=>k==='a').length,y=B.R.filter(k=>k==='b').length-B.L.filter(k=>k==='b').length;
-    st.textContent=`Equilibrada! ${B.bead} = ${B.w[0]}·(${x}) + ${B.w[1]}·(${y})`;st.className='status ok'}
+  if(diff===0){const x=B.R.filter(t=>t.k==='a').length-B.L.filter(t=>t.k==='a').length,y=B.R.filter(t=>t.k==='b').length-B.L.filter(t=>t.k==='b').length;
+    st.textContent=`Equilibrada! ${B.bead} = ${B.w[0]}·(${x}) + ${B.w[1]}·(${y})`;st.className='status ok';
+    if(!wasBal&&!instant)sparks();}
   else{st.textContent=diff>0?`O prato direito está mais pesado por ${diff}`:`O prato esquerdo está mais pesado por ${-diff}`;st.className='status'}
+  G.glow.classList.toggle('on',diff===0);wasBal=diff===0;
+  if(!raf)raf=requestAnimationFrame(tick);
 }
-const roBal=new ResizeObserver(drawBal);roBal.observe(svg);
-document.querySelectorAll('.pan button').forEach(b=>b.addEventListener('click',()=>{
-  const p=B[b.dataset.p];if(b.dataset.k==='u')p.pop();else if(p.length<14)p.push(b.dataset.k);drawBal()}));
-$('#clear').addEventListener('click',()=>{B.L=[];B.R=[];drawBal()});
-$('#bead').addEventListener('input',e=>{const v=parseInt(e.target.value,10);if(v>=1&&v<=99){B.bead=v;drawBal()}});
-$('#wset').addEventListener('change',e=>{B.w=e.target.value.split(',').map(Number);B.L=[];B.R=[];drawBal()});
-MW.onTheme(drawBal);
+function tick(now,snap){
+  raf=0;if(!G)return;
+  const dt=Math.min(.05,(now-(lastT||now))/1000);lastT=now;
+  if(snap===true||calm.matches){ang=goal;vel=0}
+  else{vel+=((goal-ang)*38-vel*7.5)*dt;ang+=vel*dt}
+  const r=ang*Math.PI/180,{cx,top,arm}=G;
+  G.beam.setAttribute('transform',`rotate(${ang} ${cx} ${top})`);
+  ['L','R'].forEach((p,i)=>{
+    const s=i?1:-1,x=cx+s*arm*Math.cos(r),y=top+s*arm*Math.sin(r),P=G.pans[p];
+    P.swing+=((calm.matches?0:-vel*.05)-P.swing)*Math.min(1,dt*6);
+    P.g.setAttribute('transform',`translate(${x} ${y})`);P.sw.setAttribute('transform',`rotate(${P.swing})`);
+    const lift=Math.max(0,Math.min(1,(G.floor-(y+G.hang+20))/120));
+    G.sh[p].setAttribute('cx',x);G.sh[p].setAttribute('rx',G.pw*(.46-.14*lift));G.sh[p].setAttribute('opacity',.12-.06*lift);
+  });
+  if(snap!==true&&(Math.abs(goal-ang)>.01||Math.abs(vel)>.01||Math.abs(G.pans.L.swing)>.01))raf=requestAnimationFrame(tick);else lastT=0;
+}
+function sparks(){
+  if(calm.matches||!G)return;
+  for(let i=0;i<14;i++){
+    const a=Math.random()*Math.PI*2,dist=30+Math.random()*40;
+    const c=mk('circle',{cx:G.cx,cy:G.top,r:1.6+Math.random()*2.2,fill:i%3?'#f2c14e':css('--ember'),class:'bl-spark'},svg);
+    c.style.setProperty('--dx',Math.cos(a)*dist+'px');c.style.setProperty('--dy',(Math.sin(a)*dist-24)+'px');
+    c.style.animationDelay=(Math.random()*120)+'ms';setTimeout(()=>c.remove(),1300);
+  }
+}
+const btns=[...document.querySelectorAll('.pan button')];
+btns.forEach(b=>{b.dataset.al=b.getAttribute('aria-label')||''});
+function labelBtns(){btns.forEach(b=>{if(b.dataset.k==='u')return;const w=wt(b.dataset.k);b.innerHTML=`<span class="bl-chip">+${w}</span>`;b.setAttribute('aria-label',`+${w}: ${b.dataset.al}`)})}
+labelBtns();
+const roBal=new ResizeObserver(()=>build());roBal.observe(svg);
+btns.forEach(b=>b.addEventListener('click',()=>{
+  const p=B[b.dataset.p];if(b.dataset.k==='u')p.pop();else if(p.length<14)p.push({k:b.dataset.k,id:'t'+(++uid)});layout()}));
+$('#clear').addEventListener('click',()=>{B.L=[];B.R=[];layout()});
+$('#bead').addEventListener('input',e=>{const v=parseInt(e.target.value,10);if(v>=1&&v<=99){B.bead=v;layout()}});
+$('#wset').addEventListener('change',e=>{B.w=e.target.value.split(',').map(Number);B.L=[];B.R=[];labelBtns();layout()});
+MW.onTheme(()=>build());
+}
 
 /* ---------- prophecies ---------- */
 const P=[
@@ -383,7 +472,7 @@ def ext_gcd(a, b):
 MW.cells($('#cells'),CELLS,{setup:SETUP,status:$('#pystat')});
 }
 </script>
-<script src="notes.js?v=011c114ea0"></script>
-<script src="practice.js?v=0feca3eda1"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
 </body>
 </html>
