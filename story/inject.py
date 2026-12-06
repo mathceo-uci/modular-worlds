@@ -79,12 +79,30 @@ def story_section(n, c):
             f'{log}\n{guide}\n</div></section>')
 
 
-def problem_box(c):
+def prob_video(n, lang):
+    """the short narrated story-problem video (video/prob<n>-<lang>.mp4, made by mwprob.py in the video engine), if it exists.
+    It sets up the problem and reads the questions; it never gives the answers."""
+    src = f'video/prob{n}-{lang}.mp4'
+    d = vlen(os.path.join(ROOT, src))
+    if d is None: return ''
+    if lang == 'en':
+        lab = (f"Story problem video, Chapter {n}: the setup is read aloud while the givens appear on a board, then the questions. "
+               f"No answers are given. Captions are on screen and the full text is right below.")
+        cap = f"▶ Watch the problem ({d} s, captions on screen, no answers). Spanish version in the box below."
+    else:
+        lab = (f"Video del problema de la historia, Capítulo {n}: se lee el planteamiento mientras los datos aparecen en un tablero, "
+               f"y luego las preguntas. No da las respuestas. Subtítulos en pantalla y el texto completo aquí abajo.")
+        cap = f"▶ Mira el problema ({d} s, subtítulos en pantalla, sin respuestas)."
+    return (f'<figure class="epvideo probvideo"><video controls preload="none" playsinline poster="video/prob{n}-{lang}.jpg" '
+            f'aria-label="{lab}"><source src="{src}" type="video/mp4"></video><figcaption>{cap}</figcaption></figure>')
+
+
+def problem_box(c, n=None):
     P = c['problem']
     return (f'<div class="box storyp">\n<h3>{P["title"]} <span class="small">({P["tier"]})</span></h3>\n'
-            f'<p>{P["en"]}</p>\n{qlist(P["qs"])}\n'
+            f'{prob_video(n, "en")}\n<p>{P["en"]}</p>\n{qlist(P["qs"])}\n'
             f'<details class="es" lang="es"><summary>En español</summary>'
-            f'<h4>{P["es_title"]} <span class="small">({P["es_tier"]})</span></h4><p>{P["es"]}</p>'
+            f'<h4>{P["es_title"]} <span class="small">({P["es_tier"]})</span></h4>{prob_video(n, "es")}<p>{P["es"]}</p>'
             f'{qlist(P["qs"], True, "Respuesta")}</details>\n'
             f'<p class="small">Optional. The answer is part of the story in the next chapter, so skipping it costs nothing.</p>\n</div>')
 
@@ -108,7 +126,7 @@ def inject(n, c):
     if c['problem']:
         j = section_end(t, 'problems') - len('</div></section>')
         assert t[j:j + 16] == '</div></section>', (n, t[j - 40:j + 20])
-        t = t[:j] + '\n' + wrap('problem', problem_box(c)) + t[j:]
+        t = t[:j] + '\n' + wrap('problem', problem_box(c, n)) + t[j:]
     # ship's log + field guide after the Logbook section
     j = section_end(t, 'logbook')
     t = t[:j] + '\n' + wrap('log', story_section(n, c)) + t[j:]
