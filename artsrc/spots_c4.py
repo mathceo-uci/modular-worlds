@@ -73,8 +73,8 @@ def c4_mirror():
         for t, y in ((c_, 160), (23 - c_, 420)):
             lit = t not in UNPAYABLE
             lantern(p, x, y, lit, GOLD, 24, seed=t)
-            txt(p, x, y + 56, t, 26, '#fff2c0' if lit else '#9aa0b8')
-        p.ink(bend([(x, 215), (x, 360)], 1, closed=False, seed=c_), 1.2, '#9aa0b8', 0.35, 0.3)
+            txt(p, x, y + 56, t, 26, '#fff2c0' if lit else '#c4c9da')   # unlit stays dimmer but readable
+        p.ink(bend([(x, 236), (x, 360)], 1, closed=False, seed=c_), 1.2, '#9aa0b8', 0.35, 0.3)
     save(p, 'c4_mirror')
 
 

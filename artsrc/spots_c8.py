@@ -77,6 +77,8 @@ def c8_stairs():
     p = Painting(W, H, seed=921)
     p.wash(p.rect_mask(0, 0, W, H), '#2a3a6a', 0.5, wobble=20, edge=0.1, rough=0.8, var=0.7)
     sky(p, ['#2a3a6a', '#4a3a7a', '#1a4a6a'], seed=921, strength=0.5, lights=0)
+    # the lamp at the top, painted before the steps so its glow never fades the 3^16 label
+    lantern(p, 1020, 60, True, GOLD, 26, seed=50, string=False)
     vals = [3, 9, 13, 16, 1]
     for k, v in enumerate(vals):
         x0 = 90 + k * 210
@@ -85,8 +87,6 @@ def c8_stairs():
         power(p, x0 + 100, y0 + 42, 3, 2 ** k, '', 34, BROWN if k == 4 else INK)
         banner(p, x0 + 40, y0 + 70, x0 + 160, y0 + 130, seed=10 + k, amount=0.6)
         txt(p, x0 + 100, y0 + 101, v, 40, BROWN)
-    # the lamp at the top
-    lantern(p, 1020, 60, True, GOLD, 26, seed=50, string=False)
     sign(p, 110, 40, 470, 110, 'mod 17', 40, seed=60)
     save(p, 'c8_stairs')
 
