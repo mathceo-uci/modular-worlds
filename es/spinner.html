@@ -9,6 +9,7 @@
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <link href="../book.css?v=0fca042d4f" rel="stylesheet">
+<link href="../hands.css?v=523d18459a" rel="stylesheet">
 <style>
 .sp:not([data-lang=es]) [lang=es]:not(.lg),.sp[data-lang=es] [lang=en]:not(.lg){display:none!important}
 .sp-lang{display:flex;gap:6px;margin-top:12px}
@@ -136,6 +137,19 @@ body:not(.simple) .simple-only{display:none!important}
 <div><h3 style="margin:4px 0"><span lang="es">Tus giros</span></h3><ul class="log" id="log"></ul></div>
 </div>
 </div></section>
+<section class="band" id="byhand"><div class="wrap two">
+<div>
+<h2><span lang="es">Camina la aguja con la mano</span></h2>
+<p><span lang="es">Toma la aguja y gírala tú: cada casilla que pasas es un paso, en el sentido del reloj para +, contra el reloj para −. La tira guarda cada casilla que visitas, y la nota compara tu caminata con el cálculo de arriba.</span></p>
+<div id="hand-dial"></div>
+<div class="row2"><button id="hand-reset" type="button"><span lang="es">Volver a 0</span></button></div>
+</div>
+<div>
+<h3 style="margin-top:0"><span lang="es">Tu caminata</span></h3>
+<div class="hand-strip" id="hand-strip" role="img"></div>
+<p aria-live="polite" class="say" id="hand-say"></p>
+</div>
+</div></section>
 <section class="band alt" id="try"><div class="wrap two">
 <div>
 <h2><span lang="es">Prueba esto</span></h2>
@@ -158,6 +172,8 @@ body:not(.simple) .simple-only{display:none!important}
 <section class="band alt"><div class="wrap pager"><a href="ch6.html">← Clockwork Harbor</a><a href="rooms.html"><span lang="es">Todas las salas →</span></a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · La ruleta calculadora · borrador · UCI Math CEO</div></footer>
 <script src="book.js?v=910ea83bf6"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script src="spinner.js?v=d85521b1e0"></script>
+<script src="spinner-hand.js?v=325d8baf53"></script>
 </body>
 </html>

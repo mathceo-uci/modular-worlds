@@ -256,7 +256,59 @@ window.HANDS = (() => {
       lab.addEventListener('pointerup', end); lab.addEventListener('pointercancel', end);
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => scrub()); else setTimeout(() => scrub(), 0);
 
-  return { pt, drag, dial, sortable, chip, dnd, dragPair, say, scrub, reduce, NS };
+  /* ---------- scratch pen: draw on a figure (dot grids, clocks, number lines); kept in mw-scratch, travels with the journal ----------
+     Figures: the ids below, or any element with data-pen. Strokes are stored relative to the figure's size, so they follow resizing. */
+  const PEN_SEL = '[data-pen], #pairgrid .pg-grid, #floor, #hands-lines svg, #dial, #mtab, #tdials, #ring, #nk-svg, #sieve, #hands-cutter svg';
+  const PL = { pen: 'Lápis de rascunho', on: 'Lápis ligado: desenhe na figura. Aperte o botão de novo (ou Esc) para parar.', clear: 'Apagar minhas marcas', off: 'Lápis desligado.', gone: 'Suas marcas nesta figura foram apagadas.' };
+  function pen() {
+    const page = (location.pathname.split('/').pop() || 'index.html');
+    let all = {}; try { all = JSON.parse(localStorage.getItem('mw-scratch') || '{}') || {}; } catch (e) {}
+    const save = () => { try { localStorage.setItem('mw-scratch', JSON.stringify(all)); } catch (e) {} };
+    const seen = new Set();
+    document.querySelectorAll(PEN_SEL).forEach((T, k) => {
+      if (seen.has(T) || T.dataset.penOn) return; seen.add(T); T.dataset.penOn = '1';
+      const key = page + '#' + (T.id || (T.closest('[id]') || {}).id || 'fig' + k);
+      const cv = document.createElement('canvas'); cv.className = 'hands-pen'; cv.setAttribute('aria-hidden', 'true');
+      const par = T.parentNode; if (getComputedStyle(par).position === 'static') par.style.position = 'relative';
+      T.after(cv);
+      const bar = document.createElement('div'); bar.className = 'hands-penbar';
+      bar.innerHTML = `<button type="button" class="hands-penbtn" aria-pressed="false">✎ ${PL.pen}</button><button type="button" class="hands-penclr" hidden>${PL.clear}</button><span class="hands-say" aria-live="polite"></span>`;
+      (!T.id ? T.parentNode.closest('[id]') || T : T.matches('svg, canvas, table') ? (T.closest('.scroll') || T) : T).after(bar);
+      const [btn, clr, sayEl] = bar.children;
+      let on = false, cur = null;
+      const strokes = () => all[key] || (all[key] = []);
+      function place() {
+        const tb = T.getBoundingClientRect(), pb = par.getBoundingClientRect();
+        cv.style.left = (tb.left - pb.left + par.scrollLeft - par.clientLeft) + 'px'; cv.style.top = (tb.top - pb.top + par.scrollTop - par.clientTop) + 'px';
+        const w = tb.width, h = tb.height;
+        cv.style.width = w + 'px'; cv.style.height = h + 'px';
+        const r = window.devicePixelRatio || 1; if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+        draw();
+      }
+      function draw() {
+        const g = cv.getContext('2d'), W = cv.width, H = cv.height; g.clearRect(0, 0, W, H);
+        g.lineWidth = 3 * (window.devicePixelRatio || 1); g.lineCap = g.lineJoin = 'round';
+        cv.style.color = 'var(--ember)'; g.strokeStyle = getComputedStyle(cv).color || '#c8401a';
+        (all[key] || []).forEach(st => { g.beginPath(); for (let i = 0; i < st.length; i += 2) { const x = st[i] * W, y = st[i + 1] * H; i ? g.lineTo(x, y) : g.moveTo(x, y); } if (st.length === 2) g.lineTo(st[0] * W + 1, st[1] * H); g.stroke(); });
+        clr.hidden = !(all[key] && all[key].length);
+      }
+      const rel = e => { const b = cv.getBoundingClientRect(); return [+((e.clientX - b.left) / b.width).toFixed(3), +((e.clientY - b.top) / b.height).toFixed(3)]; };
+      cv.addEventListener('pointerdown', e => { if (!on) return; e.preventDefault(); cv.setPointerCapture(e.pointerId); cur = rel(e); strokes().push(cur); if (strokes().length > 200) strokes().shift(); draw(); });
+      cv.addEventListener('pointermove', e => { if (!cur) return; cur.push(...rel(e)); draw(); });
+      const end = () => { if (!cur) return; cur = null; save(); };
+      cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+      function set(v) { on = v; btn.setAttribute('aria-pressed', String(on)); cv.classList.toggle('on', on); place(); say(sayEl, on ? PL.on : PL.off); }
+      btn.addEventListener('click', () => set(!on));
+      document.addEventListener('keydown', e => { if (on && e.key === 'Escape') set(false); });
+      clr.addEventListener('click', () => { delete all[key]; save(); draw(); say(sayEl, PL.gone); });
+      if (window.ResizeObserver) new ResizeObserver(place).observe(T);
+      window.addEventListener('resize', place); window.addEventListener('beforeprint', place);
+      setTimeout(place, 50);
+    });
+  }
+  const boot = () => { scrub(); pen(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => boot()); else setTimeout(() => boot(), 0);
+
+  return { pt, drag, dial, sortable, chip, dnd, dragPair, say, scrub, pen, reduce, NS };
 })();

@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="book.css?v=0fca042d4f">
+<link rel="stylesheet" href="hands.css?v=523d18459a">
 <style>
 .sp:not([data-lang=es]) [lang=es]:not(.lg),.sp[data-lang=es] [lang=en]:not(.lg){display:none!important}
 .sp-lang{display:flex;gap:6px;margin-top:12px}
@@ -139,6 +140,20 @@ body:not(.simple) .simple-only{display:none!important}
 </div>
 </div></section>
 
+<section class="band" id="byhand"><div class="wrap two">
+<div>
+<h2><span lang="en">Walk the pin by hand</span><span lang="es">Camina la aguja con la mano</span></h2>
+<p><span lang="en">Grab the pin and turn it yourself: every spot you pass is one step, clockwise for +, counterclockwise for −. The strip keeps every spot you visit, and the note checks your walk against the calculation above.</span><span lang="es">Toma la aguja y gírala tú: cada casilla que pasas es un paso, en el sentido del reloj para +, contra el reloj para −. La tira guarda cada casilla que visitas, y la nota compara tu caminata con el cálculo de arriba.</span></p>
+<div id="hand-dial"></div>
+<div class="row2"><button type="button" id="hand-reset"><span lang="en">Back to 0</span><span lang="es">Volver a 0</span></button></div>
+</div>
+<div>
+<h3 style="margin-top:0"><span lang="en">Your walk</span><span lang="es">Tu caminata</span></h3>
+<div class="hand-strip" id="hand-strip" role="img"></div>
+<p class="say" id="hand-say" aria-live="polite"></p>
+</div>
+</div></section>
+
 <section class="band alt" id="try"><div class="wrap two">
 <div>
 <h2><span lang="en">Try this</span><span lang="es">Prueba esto</span></h2>
@@ -164,6 +179,8 @@ body:not(.simple) .simple-only{display:none!important}
 <footer class="band"><div class="wrap">Modular Worlds · The Spinner Calculator · draft · UCI Math CEO</div></footer>
 
 <script src="book.js?v=910ea83bf6"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script src="spinner.js?v=d85521b1e0"></script>
+<script src="spinner-hand.js?v=325d8baf53"></script>
 </body>
 </html>

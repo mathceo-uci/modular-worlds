@@ -92,3 +92,16 @@ th.mt-grab{cursor:grab;touch-action:none}th.mt-grab:focus-visible{outline:3px so
 .lr-ship b{font:900 22px "Roboto Flex",Roboto,sans-serif}.lr-ship ul{margin:4px 0 0;padding-left:18px;font-size:13px}
 .lr-ship.ready{border-color:var(--sea)}.lr-ship.over{border-style:solid;border-color:var(--brass);background:var(--brass-soft)}
 .lr-ship:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+/* Spinner: walk the pin by hand */
+#hand-dial .hands-dial{width:260px}
+.hand-strip{display:flex;flex-wrap:wrap;gap:4px;min-height:40px;margin:6px 0 10px}
+.hand-strip .hs-step{min-width:30px;padding:4px 6px;text-align:center;border:1px solid var(--line);border-radius:6px;font:700 15px "Roboto Mono",monospace;background:var(--bg)}
+.hand-strip .hs-step.now{border:3px solid var(--ember)}.hand-strip .hs-more{align-self:center;color:var(--mute)}
+/* scratch pen */
+canvas.hands-pen{position:absolute;pointer-events:none;z-index:3;touch-action:none}
+canvas.hands-pen.on{pointer-events:auto;cursor:crosshair;outline:2px dashed var(--ember);outline-offset:2px}
+.hands-penbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.hands-penbar button{min-height:36px;font-size:14px;padding:4px 10px}
+.hands-penbar .hands-penbtn[aria-pressed="true"]{border:2px solid var(--ember);background:var(--ember-soft,#fbe3dc)}
+.hands-penbar .hands-say{margin:0;font-size:14px}
+@media print{.hands-penbar{display:none}}

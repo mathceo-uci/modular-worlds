@@ -9,7 +9,7 @@
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link href="../book.css?v=0fca042d4f" rel="stylesheet">
-<link href="../hands.css?v=52031fe402" rel="stylesheet">
+<link href="../hands.css?v=523d18459a" rel="stylesheet">
 <style>
 .dial{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:6px auto 0}
 .dial .rim{fill:var(--panel);stroke:var(--line);stroke-width:2}
@@ -209,7 +209,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <div class="ctrl" style="margin-top:0">
 <div><label for="tm">Reloj (m)</label><select id="tm"></select></div>
 </div>
-<div class="scroll"><table class="mtab" id="mtab"></table></div>
+<div style="position:relative;padding:0 36px 36px 0;width:fit-content;max-width:100%"><div class="scroll"><table class="mtab" id="mtab"></table></div><button aria-label="Cambia el reloj: arrastra esta esquina, o usa las flechas, para agrandar o achicar la tabla" class="mw-grip" id="mtgrip" type="button"></button></div>
 <p class="small" style="margin:6px 0 2px">Pon una fila en la tira: arrastra la etiqueta de una fila (como ★ 3) hasta la tira, o púlsala y luego pulsa la tira. Cada casilla de la fila cae en su propia marca.</p>
 <div aria-describedby="mt-say" class="mt-strip hands-slot" id="mt-strip" role="button" tabindex="0"></div>
 <div aria-live="polite" class="hands-say" id="mt-say"></div>
@@ -423,7 +423,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 6 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
 <script src="book.js?v=910ea83bf6"></script>
-<script src="hands.js?v=f1f2220364"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$,esc,gcd,egcd,mod}=MW;
@@ -492,6 +492,8 @@ function drawT(){const m=+$('#tm').value;const unit=a=>gcd(a,m)===1;
   const Z=[];for(let a=1;a<m;a++)if(!unit(a))Z.push(a);
   $('#tstat').textContent=`${U.length} de las ${m-1} marcas distintas de cero tienen inverso:\n${U.join(', ')}`+(Z.length?`\nSin inverso: ${Z.join(', ')} (cada una comparte un factor con ${m}).`:`\n${m} es primo: toda marca distinta de cero tiene inverso.`)}
 $('#tm').addEventListener('change',drawT);drawT();
+MW.resizeHandle($('#mtgrip'),{get:()=>{const m=+$('#tm').value;return[m,m]},set:(c,r)=>{const m0=+$('#tm').value,m=c!==m0?c:r;$('#tm').value=m;$('#tm').dispatchEvent(new Event('change'))},
+  cell:()=>{const t=$('#mtab td');return t?[t.offsetWidth,t.offsetHeight]:[30,30]},min:[2,2],max:[15,15],label:c=>`${c}-clock`});
 /* hands-on: lay a row of the times table on a one-row strip */
 if(window.HANDS){const ST=$('#mt-strip'),SAY=$('#mt-say');
   const L={strip:'La tira: marcas de 0 a ',row:'Fila ',lay:'. Púlsala y luego pulsa la tira para ponerla.'};

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="book.css?v=0fca042d4f">
-<link rel="stylesheet" href="hands.css?v=52031fe402">
+<link rel="stylesheet" href="hands.css?v=523d18459a">
 <style>
 .sieve{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:10px 0}
 .sieve span{display:flex;align-items:center;justify-content:center;min-height:34px;font-family:"Roboto Mono",monospace;font-size:14px;border-radius:7px;border:1px solid var(--line,#ccc);background:var(--panel)}
@@ -82,7 +82,8 @@
 <label style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input type="checkbox" id="shand"> Cross out by hand</label>
 </div>
 <p class="small" id="shandtip" hidden style="margin:6px 0 0">Tap the next number nobody has crossed out: it is prime. Then sweep your finger or mouse across its multiples to cross them out. The page checks every stroke.</p>
-<div class="sieve" id="sieve" role="group" aria-label="Sieve fields"></div>
+<div style="position:relative;padding:0 36px 36px 0" id="sievebox"><div class="sieve" id="sieve" role="group" aria-label="Sieve fields"></div><button class="mw-grip" id="sievegrip" type="button" aria-label="Reshape the field: drag this corner, or use the arrow keys. Right and left change the number of columns, down and up the number of rows"></button></div>
+<p class="small" id="sgriptip" style="margin:2px 0 0">Drag the corner to reshape the field. Try 6 columns: after 2 and 3, every prime lands in just two columns. Why?</p>
 <p class="sieve-pick small" id="spick" hidden>Each row holds 30 numbers and starts with the number shown at its left, so every multiple of 2, 3 or 5 lines up in a column. Tap or hover a square to read its number.</p>
 <div class="legend2"><span><i class="pr"></i>prime</span><span><i class="now"></i>just crossed out</span><span><i class="x"></i>crossed out (composite)</span></div>
 <div class="status st2" id="sstat" aria-live="polite" style="margin-top:10px"></div>
@@ -358,7 +359,7 @@
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
 <script src="book.js?v=910ea83bf6"></script>
-<script src="hands.js?v=f1f2220364"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$,esc}=MW;
@@ -378,6 +379,7 @@ function drawS(){const dense=S.N>200;let h='';for(let n=1;n<=S.N;n++){const s=S.
   if(dense&&n%30===1)h+=`<span class="row" aria-hidden="true">${n}</span>`;
   h+=`<span class="${c}" role="img" aria-label="${lab}"${dense?` title="${lab}" data-lab="${lab}" tabindex="-1"`:''}>${n}</span>`}
   const g=$('#sieve');g.classList.toggle('dense',dense);g.innerHTML=h;$('#spick').hidden=!dense;
+  g.style.gridTemplateColumns=dense?'':`repeat(${S.cols||10},minmax(0,1fr))`;if($('#sievegrip')){$('#sievegrip').hidden=dense;$('#sgriptip').hidden=dense}
   if(dense)$('#spick').textContent='Each row holds 30 numbers and starts with the number shown at its left, so every multiple of 2, 3 or 5 lines up in a column. Tap or hover a square to read its number.'}
 $('#sieve').addEventListener('click',e=>{const t=e.target.closest('span[data-lab]');if(t)$('#spick').textContent=t.dataset.lab+'.'});
 function stepS(){if(S.done)return;
@@ -392,6 +394,11 @@ function stepS(){if(S.done)return;
 $('#sstep').addEventListener('click',stepS);
 $('#sall').addEventListener('click',()=>{let g=0;while(!S.done&&g++<100)stepS()});
 $('#sreset').addEventListener('click',resetS);$('#sN').addEventListener('change',resetS);resetS();
+S.cols=10;
+MW.resizeHandle($('#sievegrip'),{get:()=>[S.cols,Math.ceil(S.N/S.cols)],set:(c,r)=>{r=Math.min(r,Math.floor(200/c));S.cols=c;const N=c*r,sel=$('#sN');
+    if(![...sel.options].some(o=>+o.value===N)){const o=document.createElement('option');o.value=N;o.textContent=`1 to ${N}`;const after=[...sel.options].find(o=>+o.value>N);sel.insertBefore(o,after||null)}
+    sel.value=N;resetS()},
+  cell:()=>{const t=$('#sieve span');return t?[t.offsetWidth+4,t.offsetHeight+4]:[40,40]},min:[4,3],max:[15,40],label:(c,r)=>`${c} × ${Math.min(r,Math.floor(200/c))}`});
 /* hands-on: cross out by hand */
 if(window.HANDS){const G=$('#sieve');let painting=false,last=null;
   const hand=()=>$('#shand').checked&&!S.done;

@@ -24,6 +24,9 @@
       rYes: 'Yes. “{r}” writes exactly this page.', rMore: 'Another rule writes exactly the same page. Can you find it?',
       rSame: 'Different rules, same page: {list}. A set does not always tell you which rule made it.',
       rNo: '“{r}” writes {list}. Compare it with this page: where does it start, and how big is each step?', rChoose: 'Choose a rule first.',
+      sHead: 'Sort first: drag each number into the bin where you think it belongs (or press a number, then a bin). The page tells you if you are right.',
+      sIn: 'In the {set}', sOut: 'Not in it', sNum: 'Number {n}', sYesIn: 'Right: {n} is in the {set}.', sYesOut: 'Right: {n} is not in the {set}.',
+      sNoIn: 'Not quite: {n} is in the {set}. Does that change your guess?', sNoOut: 'Not quite: {n} is not in the {set}. Does that change your guess?', sDone: 'All sorted. Now pick the rule that writes this page.',
       and: 'and', ruleWord: 'Rule'
     },
     es: {
@@ -44,6 +47,9 @@
       rYes: 'Sí. «{r}» escribe exactamente esta página.', rMore: 'Otra regla escribe exactamente la misma página. ¿Puedes encontrarla?',
       rSame: 'Reglas distintas, la misma página: {list}. Un conjunto no siempre dice qué regla lo hizo.',
       rNo: '«{r}» escribe {list}. Compárala con esta página: ¿dónde empieza y de cuánto en cuánto avanza?', rChoose: 'Primero elige una regla.',
+      sHead: 'Primero ordena: arrastra cada número a la caja donde crees que va (o pulsa un número y luego una caja). La página te dice si aciertas.',
+      sIn: 'En {set}', sOut: 'Fuera', sNum: 'Número {n}', sYesIn: 'Bien: {n} está en {set}.', sYesOut: 'Bien: {n} no está en {set}.',
+      sNoIn: 'Todavía no: {n} sí está en {set}. ¿Cambia eso tu idea?', sNoOut: 'Todavía no: {n} no está en {set}. ¿Cambia eso tu idea?', sDone: 'Todo ordenado. Ahora elige la regla que escribe esta página.',
       and: 'y', ruleWord: 'Regla'
     }
   };
@@ -72,7 +78,7 @@
 
     // state
     let ruleId = null, mode = 'f', timer = null, stepShown = 0, lit = new Set();
-    let rPage = 0, rFound = new Set();
+    let rPage = 0, rFound = new Set(), sortWired = false;
     const rPages = (cfg.reverse && cfg.reverse.pages) || [];
     const rOpts = (cfg.reverse && cfg.reverse.options) || rules.filter(r => r.group !== 'two').map(r => r.id);
     const keep = {}; // conjecture inputs survive language switches
@@ -125,6 +131,9 @@ ${cfg.intro ? `<p class="wi-intro">${L(cfg.intro)}</p>` : ''}
 </div>
 <div class="wi-panel" ${mode === 'r' ? '' : 'hidden'}>
   <p>${t('rPage')}</p><div class="strip wi-page" id="${P}-page"></div>
+  ${window.HANDS ? `<div class="wi-sort" id="${P}-sort"><p class="small">${t('sHead')}</p><div class="hands-tray" id="${P}-tray"></div>
+   <div class="wi-bins"><div class="wi-bin" data-bin="in" tabindex="0" role="button"><b>${t('sIn')}</b><div></div></div><div class="wi-bin" data-bin="out" tabindex="0" role="button"><b>${t('sOut')}</b><div></div></div></div>
+   <p class="wi-msg" id="${P}-sfb" aria-live="polite"></p></div>` : ''}
   <fieldset class="wi-step"><legend>${t('rPick')}</legend><div class="wi-rules">${rOpts.map(id => byId[id]).map(r => `<label class="wi-rule"><input type="radio" name="${P}-ropt" value="${r.id}"><span><b>${L(r.title)}</b><span class="wi-d">${L(r.desc)}</span>${r.pic ? `<span class="wi-pic" aria-hidden="true">${L(r.pic)}</span>` : ''}</span></label>`).join('')}</div></fieldset>
   <div class="row"><button type="button" class="primary" id="${P}-rcheck">${t('rCheck')}</button><button type="button" id="${P}-rnext">${t('rNext')}</button></div>
   <p class="wi-msg" id="${P}-rfb" aria-live="polite"></p>
@@ -261,6 +270,26 @@ ${cfg.intro ? `<p class="wi-intro">${L(cfg.intro)}</p>` : ''}
       if (!rPages.length) return;
       const s = sets[rPages[rPage]];
       id('page').innerHTML = !s.length ? `<span class="wi-empty">${esc(t('none'))}</span>` : s.slice(0, 10).map(n => `<span>${n}</span>`).join('') + (s.length > 10 ? '<span aria-label="and so on">…</span>' : '');
+      if (id('tray')) {
+        /* sample numbers past the shown page: some in the set, some not (seeded by the page, so a language switch keeps them) */
+        const inS = new Set(s), lo = s.length > 10 ? s[9] + 1 : 1, pool = [];
+        for (let n = lo; n <= max; n++) pool.push(n);
+        let seed = 7 + rPage * 31; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+        const ins = pool.filter(n => inS.has(n)), outs = pool.filter(n => !inS.has(n)), pick = (a, k) => { const c = a.slice(), o = []; while (c.length && o.length < k) o.push(c.splice(Math.floor(rnd() * c.length), 1)[0]); return o; };
+        const sample = pick(ins, 4).concat(pick(outs, 8 - Math.min(4, ins.length))).sort((a, b) => a - b);
+        id('tray').innerHTML = sample.map(n => `<button type="button" class="hands-card" data-n="${n}" aria-label="${esc(t('sNum', { n }))}">${n}</button>`).join('');
+        root.querySelectorAll('.wi-bin > div').forEach(b => b.innerHTML = ''); id('sfb').textContent = '';
+        if (!sortWired) { sortWired = true;
+          root.addEventListener('keydown', e => { const b = e.target.closest('.wi-bin'); if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); b.click(); } });
+          HANDS.dnd({ root, chip: '.wi-sort .hands-tray .hands-card', slot: '.wi-bin', slots: () => [...root.querySelectorAll('.wi-bin')], status: id('sfb'),
+            drop(c, bin) {
+              const n = +c.dataset.n, isIn = sets[rPages[rPage]].includes(n), want = bin.dataset.bin === 'in', fb = id('sfb');
+              if (isIn === want) { bin.querySelector('div').appendChild(c); c.classList.add('placed'); c.setAttribute('aria-label', t('sNum', { n }) + ' ✓'); fb.textContent = t(isIn ? 'sYesIn' : 'sYesOut', { n }); fb.className = 'wi-msg ok'; }
+              else { fb.textContent = t(isIn ? 'sNoIn' : 'sNoOut', { n }); fb.className = 'wi-msg'; }
+              if (!id('tray').children.length) fb.textContent += ' ' + t('sDone');
+            } });
+        }
+      }
     }
     function checkPage() {
       const pick = (root.querySelector(`input[name="${P}-ropt"]:checked`) || {}).value, fb = id('rfb');

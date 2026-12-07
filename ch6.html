@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="book.css?v=0fca042d4f">
-<link rel="stylesheet" href="hands.css?v=52031fe402">
+<link rel="stylesheet" href="hands.css?v=523d18459a">
 <style>
 .dial{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:6px auto 0}
 .dial .rim{fill:var(--panel);stroke:var(--line);stroke-width:2}
@@ -218,7 +218,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <div class="ctrl" style="margin-top:0">
 <div><label for="tm">Clock (m)</label><select id="tm"></select></div>
 </div>
-<div class="scroll"><table class="mtab" id="mtab"></table></div>
+<div style="position:relative;padding:0 36px 36px 0;width:fit-content;max-width:100%"><div class="scroll"><table class="mtab" id="mtab"></table></div><button class="mw-grip" id="mtgrip" type="button" aria-label="Change the clock: drag this corner, or use the arrow keys, to make the table bigger or smaller"></button></div>
 <p class="small" style="margin:6px 0 2px">Lay a row on the strip: drag a row label (like ★ 3) down onto the strip, or press it and then the strip. Each cell of the row drops onto its own mark.</p>
 <div class="mt-strip hands-slot" id="mt-strip" tabindex="0" role="button" aria-describedby="mt-say"></div>
 <div class="hands-say" id="mt-say" aria-live="polite"></div>
@@ -456,7 +456,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
 <script src="book.js?v=910ea83bf6"></script>
-<script src="hands.js?v=f1f2220364"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$,esc,gcd,egcd,mod}=MW;
@@ -525,6 +525,8 @@ function drawT(){const m=+$('#tm').value;const unit=a=>gcd(a,m)===1;
   const Z=[];for(let a=1;a<m;a++)if(!unit(a))Z.push(a);
   $('#tstat').textContent=`${U.length} of the ${m-1} nonzero marks have inverses:\n${U.join(', ')}`+(Z.length?`\nNo inverse: ${Z.join(', ')} (each shares a factor with ${m}).`:`\n${m} is prime: every nonzero mark has an inverse.`)}
 $('#tm').addEventListener('change',drawT);drawT();
+MW.resizeHandle($('#mtgrip'),{get:()=>{const m=+$('#tm').value;return[m,m]},set:(c,r)=>{const m0=+$('#tm').value,m=c!==m0?c:r;$('#tm').value=m;$('#tm').dispatchEvent(new Event('change'))},
+  cell:()=>{const t=$('#mtab td');return t?[t.offsetWidth,t.offsetHeight]:[30,30]},min:[2,2],max:[15,15],label:c=>`${c}-clock`});
 /* hands-on: lay a row of the times table on a one-row strip */
 if(window.HANDS){const ST=$('#mt-strip'),SAY=$('#mt-say');
   const L={strip:'The strip: marks 0 to ',row:'Row ',lay:'. Press, then press the strip to lay it.'};

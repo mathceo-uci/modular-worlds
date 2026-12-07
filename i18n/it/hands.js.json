@@ -52,5 +52,18 @@
 {"en": "hands-over", "tr": "hands-over", "k": "js"},
 {"en": "hands-scrub", "tr": "hands-scrub", "k": "js"},
 {"en": "Drag sideways to change", "tr": "Trascina di lato per cambiarlo", "k": "js"},
-{"en": "scrubbing", "tr": "scrubbing", "k": "js"}
+{"en": "scrubbing", "tr": "scrubbing", "k": "js"},
+{"en": "Scratch pen", "tr": "Penna per appunti", "k": "js"},
+{"en": "Pen on: draw on the figure. Press the button again (or Esc) to stop.", "tr": "Penna attiva: disegna sulla figura. Premi di nuovo il pulsante (o Esc) per smettere.", "k": "js"},
+{"en": "Clear my marks", "tr": "Cancella i miei segni", "k": "js"},
+{"en": "Pen off.", "tr": "Penna spenta.", "k": "js"},
+{"en": "Your marks on this figure are cleared.", "tr": "I tuoi segni su questa figura sono stati cancellati.", "k": "js"},
+{"en": "mw-scratch", "tr": "mw-scratch", "k": "js"},
+{"en": "fig", "tr": "fig", "k": "js"},
+{"en": "canvas", "tr": "canvas", "k": "js"},
+{"en": "aria-hidden", "tr": "aria-hidden", "k": "js"},
+{"en": "div", "tr": "div", "k": "js"},
+{"en": "aria-pressed", "tr": "aria-pressed", "k": "js"},
+{"en": "resize", "tr": "resize", "k": "js"},
+{"en": "beforeprint", "tr": "beforeprint", "k": "js"}
 ]
