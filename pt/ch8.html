@@ -9,7 +9,7 @@
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link href="../book.css?v=0fca042d4f" rel="stylesheet">
-<link href="../hands.css?v=936b281128" rel="stylesheet">
+<link href="../hands.css?v=52031fe402" rel="stylesheet">
 <link href="../whatif.css?v=8fc9ac9c04" rel="stylesheet">
 <style>
 .dial{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:6px auto 0}
@@ -286,6 +286,13 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <p style="margin:0">Seja <i class="v">p</i> um primo ímpar, <i class="v">p</i> − 1 = 2<sup><i class="v">s</i></sup><i class="v">d</i> com <i class="v">d</i> ímpar, e <i class="v">p</i> ∤ <i class="v">a</i>. Na lista <i class="v">a</i><sup><i class="v">d</i></sup>, <i class="v">a</i><sup>2<i class="v">d</i></sup>, <i class="v">a</i><sup>4<i class="v">d</i></sup>, …, <i class="v">a</i><sup>2<sup><i class="v">s</i></sup><i class="v">d</i></sup> (cada um o quadrado do anterior) mod <i class="v">p</i>, ou a primeira entrada é 1, ou um −1 aparece em algum lugar antes do primeiro 1.</p></div>
 <div class="pf"><p><b>Demonstração.</b> A última entrada é <i class="v">a</i><sup><i class="v">p</i>−1</sup> ≡ 1 (Fermat). Se a primeira entrada não é 1, olhe o primeiro 1 da lista: a entrada logo antes dele é uma raiz quadrada de 1 que não é 1. Num relógio primo, as únicas raízes quadradas de 1 são ±1 (Capítulo 6, problema de Navegador 3), então essa entrada é −1.</p></div>
 <p><b>Pegando o 561.</b> 560 = 16 · 35. Com <i class="v">a</i> = 2, a lista é 2<sup>35</sup> ≡ 263, depois 166, depois 67, depois 1. A entrada antes do primeiro 1 é 67, não ±1: uma raiz quadrada de 1 estranha (Corolário 7.7), então 561 é composto. Melhor ainda, mdc(67 − 1, 561) = 33 e mdc(67 + 1, 561) = 17 são fatores. Repetir esse teste com várias bases aleatórias é o <b>teste de Miller–Rabin</b>, usado para encontrar os primos das chaves da internet; para um <i class="v">n</i> composto, pelo menos três quartos das bases o pegam (isso se prova em cursos mais avançados).</p>
+<div class="hands-box" id="hands-liars">
+<h3 style="margin-top:0">Jogue uma base num navio</h3>
+<p class="small" style="margin-top:0">Arraste uma base até um navio (ou aperte uma base e depois um navio). O faroleiro faz o teste de Fermat e, quando a lâmpada diz 1, também a verificação da raiz quadrada. Cada navio guarda uma lista do que jogaram nele.</p>
+<div class="hands-tray" id="lr-tray"></div>
+<div class="lr-ships" id="lr-ships"></div>
+<div aria-live="polite" class="hands-say" id="lr-say"></div>
+</div>
 </div>
 <div>
 <div class="box tool"><h3>Estação de Campo</h3><p style="margin:0">Números aleatórios a partir de uma lâmpada (o gerador por trás do próprio mapa deste livro), oito embaralhamentos perfeitos que põem um baralho de volta em ordem, e como um computador encontra um primo de 300 algarismos para uma chave. <a class="btn" href="field.html#ch8">Abrir a Estação de Campo</a></p></div>
@@ -302,6 +309,14 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <figure class="spot"><img alt="Aquarela de oito fileiras de três contas, vermelhas e azuis. Duas são todas vermelhas ou todas azuis. As outras seis ficam em dois grupos dourados de três, cada grupo sendo um colar girado de três jeitos. Uma placa diz 2³ − 2 = 2 · 3." height="600" loading="lazy" src="../art/spots/c8_necklaces.jpg" width="1200"><figcaption>Oito fileiras, duas de uma cor só, seis que formam dois colares: 3 divide 2³ − 2.</figcaption></figure>
 <h3>Demonstração por colares</h3>
 <p>Faça colares de <i class="v">p</i> contas (<i class="v">p</i> primo) usando <i class="v">a</i> cores. Há <i class="v">a</i><sup><i class="v">p</i></sup> jeitos de colorir as contas numa fileira. Desses, <i class="v">a</i> são de uma cor só. Pegue qualquer outra fileira e transforme-a num colar: suas <i class="v">p</i> rotações são todas fileiras diferentes (se girar <i class="v">k</i> passos, com 0 &lt; <i class="v">k</i> &lt; <i class="v">p</i>, desse a mesma fileira, então, como mdc(<i class="v">k</i>, <i class="v">p</i>) = 1, os saltos de <i class="v">k</i> visitariam todas as contas, e todas as contas teriam a mesma cor). Então as fileiras não constantes se dividem em grupos de exatamente <i class="v">p</i>, e <i class="v">p</i> | <i class="v">a</i><sup><i class="v">p</i></sup> − <i class="v">a</i>.</p>
+<div class="hands-box" id="hands-neck">
+<h3 style="margin-top:0">Gire um colar</h3>
+<p class="small" style="margin-top:0">Toque numa conta para mudar a cor dela (teclado: teclas numéricas de 1 a 8, contando de cima). Arraste em volta do colar para girá-lo (teclado: setas esquerda e direita). A lista mostra cada fileira diferente que os giros dele formam.</p>
+<div class="ctrl" style="margin-top:0"><div><label for="nk-n">Contas</label><select id="nk-n"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option></select></div>
+<div><label for="nk-c">Cores</label><select id="nk-c"><option selected value="2">2: vermelho e azul</option><option value="3">3: vermelho, azul e dourado</option></select></div></div>
+<div class="nk-wrap"><svg class="nk-svg" id="nk-svg" role="img" tabindex="0" viewbox="0 0 220 220"></svg><ol aria-label="Fileiras diferentes que este colar forma" class="nk-rows" id="nk-rows"></ol></div>
+<div aria-live="polite" class="hands-say" id="nk-say"></div>
+</div>
 <h3>Demonstração pelo binômio de Newton</h3>
 <p>Para 0 &lt; <i class="v">k</i> &lt; <i class="v">p</i>, o coeficiente binomial C(<i class="v">p</i>, <i class="v">k</i>) = <i class="v">p</i>!/(<i class="v">k</i>!(<i class="v">p</i> − <i class="v">k</i>)!) é divisível por <i class="v">p</i>: o <i class="v">p</i> de cima não é cancelado por nada de baixo. Então (<i class="v">a</i> + 1)<sup><i class="v">p</i></sup> ≡ <i class="v">a</i><sup><i class="v">p</i></sup> + 1 (mod <i class="v">p</i>), e por indução em <i class="v">a</i>, se <i class="v">a</i><sup><i class="v">p</i></sup> ≡ <i class="v">a</i> então (<i class="v">a</i> + 1)<sup><i class="v">p</i></sup> ≡ <i class="v">a</i> + 1.</p>
 </div>
@@ -614,8 +629,10 @@ print([n for n in [341, 561, 1105, 2047, 7919, 2**61 - 1, 2**67 - 1] if probably
 print(power_mod(7, 2026, 1000), pow(7, 2026, 1000))
 print(power_mod(3, 10**100, 10**9 + 7))   # a googol as exponent, instantly`}];
 MW.cells($('#cells'),CELLS,{status:$('#pystat')});
+window.CH8={LH,lhReset,lhFlash,lhReport,powm,chain,gcd,mod};/* for hands-ch8.js */
 }
 </script>
+<script src="hands-ch8.js?v=af3962e578"></script>
 <script src="whatif.js?v=d39e0cf1f8"></script>
 <script src="whatif-ch8.js?v=3f8f968daf"></script>
 <script src="notes.js?v=a53f3edce1"></script>

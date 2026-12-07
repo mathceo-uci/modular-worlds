@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="book.css?v=0fca042d4f">
-<link rel="stylesheet" href="hands.css?v=c7343341a9">
+<link rel="stylesheet" href="hands.css?v=52031fe402">
 <link rel="stylesheet" href="whatif.css?v=8fc9ac9c04">
 <style>
 .tw-scroll{text-align:center}
@@ -147,6 +147,11 @@
 <div class="crow"><span>x ≡</span><div><label for="sa3">c</label><input id="sa3" type="number" value="2"></div><span>(mod</span><div><label for="sm3">k</label><input id="sm3" type="number" value="7" min="1"></div><span>)</span></div>
 <div class="ctrl"><button class="primary" id="srun">Solve</button></div>
 <div class="status st2" id="sres" aria-live="polite"></div>
+<h3>Crank the tides by hand</h3>
+<p class="small" style="margin-top:0">One dial for each row above, all on one axle: turn any dial and every hand moves one day. Each dial's flag (the bold mark with a ring) is the remainder you want. Tap a mark to move the flag there (keyboard: F puts the flag under the hand). When every hand sits on its flag, you have found a day that fits.</p>
+<div class="hands-row" id="cdials"></div>
+<div class="ctrl"><button id="cnext">Crank to the next day that fits</button><button id="czero">Back to day 0</button></div>
+<div class="hands-say" id="csay" aria-live="polite"></div>
 </div>
 </div></section>
 
@@ -506,6 +511,34 @@ function solve(){const rows=[[$('#sa1').value,$('#sm1').value],[$('#sa2').value,
   lines.push('Check: '+rows.map(([r,k])=>`${a} mod ${k} = ${bmod(a,B(k))}`).join(', '));
   $('#sres').textContent=lines.join('\n')}
 $('#srun').addEventListener('click',solve);solve();
+/* hands-on: crank the tides. One dial per congruence on a shared axle */
+if(window.HANDS){const box=$('#cdials'),SAY=$('#csay');const C={x:0,rows:[],dials:[]};
+  const L={dial:'Dial mod ',flag:': turn it to move every hand one day; press F to put the flag under the hand',on:', on the flag',off:', flag at '};
+  const IDS=[['#sa1','#sm1'],['#sa2','#sm2'],['#sa3','#sm3']];
+  const ok=r=>r.m>=2&&r.m<=60;
+  function read(){return IDS.map(([a,m],i)=>({i,ai:a,a:parseInt($(a).value,10),m:parseInt($(m).value,10)})).filter(r=>Number.isFinite(r.a)&&Number.isFinite(r.m))}
+  const on=r=>C.x%r.m===((r.a%r.m)+r.m)%r.m;
+  function report(){const rs=C.rows.filter(ok);if(!rs.length){SAY.textContent='The dials work for moduli from 2 to 60. Change the rows above.';return}
+    const parts=rs.map(r=>`${C.x} mod ${r.m} = ${C.x%r.m} ${on(r)?'✓':'✗ (flag at '+(((r.a%r.m)+r.m)%r.m)+')'}`);
+    HANDS.say(SAY,`Day ${C.x}: ${parts.join(', ')}.`+(rs.every(on)?`\nEvery hand is on its flag: x = ${C.x} fits every row.`:''))}
+  function redrawAll(){C.dials.forEach(d=>d.d.set(C.x%d.r.m));report()}
+  function build(){box.innerHTML='';C.rows=read();C.dials=[];
+    C.rows.filter(ok).forEach(r=>{const w=document.createElement('div');w.style.textAlign='center';box.appendChild(w);
+      const d=HANDS.dial(w,{n:r.m,size:170,title:L.dial+r.m+L.flag,mark:k=>k===((r.a%r.m)+r.m)%r.m?'goal':'',text:v=>`${v}${on(r)?L.on:L.off+(((r.a%r.m)+r.m)%r.m)}`,
+        turn(one){if(C.lock)return;C.x=Math.max(0,C.x+one);C.lock=1;C.dials.forEach(o=>{if(o.d!==d)o.d.set(C.x%o.r.m)});C.lock=0;if(C.x===0&&one<0)d.set(0);report()}});
+      const cap=document.createElement('div');cap.className='hands-dial-cap';cap.textContent=`x mod ${r.m}`;w.appendChild(cap);
+      const flag=k=>{$(r.ai).value=k;r.a=k;d.redraw();solve();redrawAll()};
+      let p0=null;d.el.addEventListener('pointerdown',e=>{p0=[e.clientX,e.clientY]});
+      d.el.addEventListener('pointerup',e=>{if(!p0||Math.hypot(e.clientX-p0[0],e.clientY-p0[1])>4){p0=null;return}p0=null;
+        const q=HANDS.pt(d.el,e),c=85,dx=q.x-c,dy=q.y-c;if(Math.hypot(dx,dy)<40)return;
+        let k=Math.round((Math.atan2(dy,dx)+Math.PI/2)/(2*Math.PI)*r.m);k=((k%r.m)+r.m)%r.m;if(k!==C.x%r.m)flag(k)});
+      d.el.addEventListener('keydown',e=>{if(e.key==='f'||e.key==='F'){e.preventDefault();flag(C.x%r.m)}});
+      C.dials.push({d,r})});redrawAll()}
+  $('#cnext').addEventListener('click',()=>{const rs=C.rows.filter(ok);if(!rs.length)return;let l=1;rs.forEach(r=>{l=l*r.m/gcd(l,r.m)});
+    for(let t=1;t<=l;t++){C.x++;if(rs.every(on)){redrawAll();return}}
+    redrawAll();HANDS.say(SAY,`After ${l} more days (the lcm of the moduli) every hand is back where it started, and no day put all of them on their flags: never (Theorem 7.3).`)});
+  $('#czero').addEventListener('click',()=>{C.x=0;redrawAll()});
+  IDS.flat().forEach(id=>$(id).addEventListener('change',build));$('#srun').addEventListener('click',build);build()}
 
 /* ---------- what if: shared factors ---------- */
 const pairsSeen=(m,n)=>{const s=new Set();let x=0;do{s.add(`${x%m},${x%n}`);x++}while(x%m||x%n);return s.size};

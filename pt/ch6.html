@@ -9,7 +9,7 @@
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link href="../book.css?v=0fca042d4f" rel="stylesheet">
-<link href="../hands.css?v=936b281128" rel="stylesheet">
+<link href="../hands.css?v=52031fe402" rel="stylesheet">
 <style>
 .dial{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:6px auto 0}
 .dial .rim{fill:var(--panel);stroke:var(--line);stroke-width:2}
@@ -210,6 +210,9 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <div><label for="tm">Relógio (m)</label><select id="tm"></select></div>
 </div>
 <div class="scroll"><table class="mtab" id="mtab"></table></div>
+<p class="small" style="margin:6px 0 2px">Coloque uma linha na faixa: arraste o rótulo de uma linha (como ★ 3) até a faixa, ou aperte-o e depois a faixa. Cada casa da linha cai na sua própria marca.</p>
+<div aria-describedby="mt-say" class="mt-strip hands-slot" id="mt-strip" role="button" tabindex="0"></div>
+<div aria-live="polite" class="hands-say" id="mt-say"></div>
 <p class="small">As células que caem no 1 ficam contornadas e em negrito. Uma linha com um 1 pertence a um número que tem inverso; o rótulo dela é marcado com ★. As linhas sem ★ não têm nenhum 1, e toda linha assim também tem um 0 em algum lugar fora da coluna 0.</p>
 <div aria-live="polite" class="status st2" id="tstat"></div>
 <h3>Experimente: o buscador de inversos</h3>
@@ -288,6 +291,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <button class="primary" id="kadd">Acrescentar o dígito verificador</button>
 <button id="kchk">Inspecionar como código completo</button>
 </div>
+<p class="small" style="margin:6px 0 0">Seja você o falsificador: arraste um dígito para o lado sobre o vizinho para trocá-los, ou para cima e para baixo para mudá-lo (teclado: as setas para cima e para baixo mudam um dígito; Alt com esquerda ou direita troca).</p>
 <div aria-label="Dígitos do código" class="digits" id="kdig"></div>
 <div aria-live="polite" class="status st2" id="kres"></div>
 <div class="ctrl">
@@ -488,6 +492,24 @@ function drawT(){const m=+$('#tm').value;const unit=a=>gcd(a,m)===1;
   const Z=[];for(let a=1;a<m;a++)if(!unit(a))Z.push(a);
   $('#tstat').textContent=`${U.length} das ${m-1} marcas não nulas têm inverso:\n${U.join(', ')}`+(Z.length?`\nSem inverso: ${Z.join(', ')} (cada uma tem um fator em comum com ${m}).`:`\n${m} é primo: toda marca não nula tem inverso.`)}
 $('#tm').addEventListener('change',drawT);drawT();
+/* hands-on: lay a row of the times table on a one-row strip */
+if(window.HANDS){const ST=$('#mt-strip'),SAY=$('#mt-say');
+  const L={strip:'A faixa: marcas de 0 a ',row:'Linha ',lay:'. Aperte-a e depois aperte a faixa para colocá-la.'};
+  function strip(a){const m=+$('#tm').value,cnt=Array(m).fill(0);if(a!=null)for(let b=0;b<m;b++)cnt[a*b%m]++;
+    ST.innerHTML=cnt.map((c,v)=>`<span class="${a==null?'':c===0?'miss':c>1?'many':'once'}"><b>${v}</b><i>${a==null?'':c===0?'–':'×'+c}</i></span>`).join('');
+    ST.setAttribute('aria-label',L.strip+(m-1))}
+  function lay(a){const m=+$('#tm').value,g=gcd(a,m);strip(a);const miss=[],hit=[];for(let v=0;v<m;v++)(v%g?miss:hit).push(v);
+    let t;
+    if(g===1){let x=0;for(let b=0;b<m;b++)if(a*b%m===1)x=b;
+      t=`Linha ${a} cobre cada marca exatamente uma vez: um embaralhamento de 0 a ${m-1}. Então o 1 também está lá (coluna ${x}), e ${a}⁻¹ = ${x} no relógio de ${m}-clock.`}
+    else if(a===0)t=`A linha 0 empilha todas as ${m} casas na marca 0. Todas as outras marcas faltam.`;
+    else t=`Linha ${a} só cai em múltiplos de ${g} = mdc(${a}, ${m}): ${hit.join(', ')}. Cada uma recebe ${g} casas; as outras marcas faltam, entre elas o 1, então ${a} não tem inverso (Teorema 6.7).`;
+    HANDS.say(SAY,t)}
+  function tag(){$('#mtab').querySelectorAll('tbody th[scope=row]').forEach((th,a)=>{th.classList.add('mt-grab');th.tabIndex=0;th.setAttribute('role','button');th.dataset.a=a;th.setAttribute('aria-label',L.row+a+L.lay)})}
+  const T=$('#mtab');T.addEventListener('keydown',e=>{const th=e.target.closest('th.mt-grab');if(th&&(e.key==='Enter'||e.key===' ')){e.preventDefault();th.click()}});
+  ST.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ST.click()}});
+  HANDS.dnd({root:T.closest('div:not(.scroll)'),chip:'th.mt-grab',slot:'#mt-strip',slots:()=>[ST],status:SAY,drop(th){lay(+th.dataset.a)}});
+  $('#tm').addEventListener('change',()=>{tag();strip(null);SAY.textContent=''});tag();strip(null)}
 
 /* ---------- inverse finder ---------- */
 function invRun(){const a0=int('#ia',-99999,99999,17),m=int('#im',2,99999,60);const a=mod(a0,m);
@@ -576,6 +598,29 @@ $('#kswap').addEventListener('click',()=>{if(!needCode())return;const S=SCH[$('#
   if(!pairs.length){$('#ktam').textContent='Todos os pares de vizinhos são iguais, então trocas não mudam nada.';return}
   const i=pairs[Math.floor(Math.random()*pairs.length)];const t=K.code.slice();[t[i],t[i+1]]=[t[i+1],t[i]];const r=inspect(t);K.bad=[i,i+1];const save=K.code;K.code=t;drawK();K.code=save;
   $('#ktam').textContent=`El Gran Pesado troca os dígitos ${i+1} e ${i+2} (${S.sym(save[i])} e ${S.sym(save[i+1])}).\n${r.txt}\n${r.ok?'Ele se safou!':'Pego! O inspetor recusa o código.'}`});
+/* hands-on: be the forger. Drag a digit sideways onto its neighbour to swap them, or up/down to smudge it */
+if(window.HANDS){const D=$('#kdig');D.style.touchAction='none';
+  const isb=()=>$('#ksch').value==='isbn';
+  const tag=()=>D.querySelectorAll('span').forEach((e,i)=>{e.tabIndex=0;e.dataset.i=i});
+  new MutationObserver(tag).observe(D,{childList:true});
+  ['#kadd','#kchk','#ktypo','#kswap','#ksch'].forEach(id=>$(id)&&$(id).addEventListener(id==='#ksch'?'change':'click',()=>{K.f=null}));
+  const cur=()=>K.f&&K.f.length===K.code.length?K.f:K.code;
+  function forge(t,what){K.f=t;const bad=[];t.forEach((d,i)=>{if(d!==K.code[i])bad.push(i)});const r=inspect(t);K.bad=bad;const save=K.code;K.code=t;drawK();tag();K.code=save;
+    $('#ktam').textContent=`${what}\n${r.txt}\n`+(!bad.length?'De volta ao código original.':r.ok?'Sua falsificação passa na verificação!':'Pego! O inspetor recusa o seu código.')}
+  function swap(i,j){const c=cur();if(j<0||j>=c.length||!needCode())return;const S=SCH[$('#ksch').value],t=c.slice();[t[i],t[j]]=[t[j],t[i]];
+    forge(t,`Você troca os dígitos ${Math.min(i,j)+1} e ${Math.max(i,j)+1}.`);const e=D.querySelector(`[data-i="${j}"]`);if(e)e.focus()}
+  function smudge(i,d){const c=cur();if(!needCode())return;const S=SCH[$('#ksch').value],mx=isb()&&i===c.length-1?10:9,t=c.slice();t[i]=Math.max(0,Math.min(mx,t[i]+d));if(t[i]===c[i])return;
+    forge(t,`Você muda o dígito ${i+1} de ${S.sym(c[i])} para ${S.sym(t[i])}.`);const e=D.querySelector(`[data-i="${i}"]`);if(e)e.focus()}
+  let g=null;
+  D.addEventListener('pointerdown',e=>{const sp=e.target.closest('span[data-i]');if(!sp)return;e.preventDefault();g={i:+sp.dataset.i,x:e.clientX,y:e.clientY,w:sp.offsetWidth};sp.classList.add('hands-from')});
+  window.addEventListener('pointerup',e=>{if(!g)return;const o=g;g=null;D.querySelectorAll('.hands-from').forEach(x=>x.classList.remove('hands-from'));
+    const dx=e.clientX-o.x,dy=e.clientY-o.y;
+    if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>o.w*0.5)swap(o.i,o.i+(dx>0?1:-1));
+    else if(Math.abs(dy)>12)smudge(o.i,-Math.round(dy/16)||(dy<0?1:-1))});
+  D.addEventListener('keydown',e=>{const sp=e.target.closest('span[data-i]');if(!sp)return;const i=+sp.dataset.i;
+    if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();smudge(i,e.key==='ArrowUp'?1:-1)}
+    else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&e.altKey){e.preventDefault();swap(i,i+(e.key==='ArrowRight'?1:-1))}
+    else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const n=D.querySelector(`[data-i="${i+(e.key==='ArrowRight'?1:-1)}"]`);if(n)n.focus()}})}
 $('#kall').addEventListener('click',()=>{if(!needCode())return;const S=SCH[$('#ksch').value];let tot=0,caught=0;const missed=[];
   for(let i=0;i+1<K.code.length;i++){if(K.code[i]===K.code[i+1])continue;tot++;const t=K.code.slice();[t[i],t[i+1]]=[t[i+1],t[i]];if(!S.ok(t))caught++;else missed.push(`${i+1}–${i+2} (${S.sym(K.code[i])}${S.sym(K.code[i+1])})`)}
   K.bad=[];drawK();$('#ktam').textContent=`${tot} trocas de vizinhos mudam este código. Pegas: ${caught}.`+(missed.length?`\nDeixadas passar: ${missed.join(', ')}.`:'\nTodas pegas.')});
