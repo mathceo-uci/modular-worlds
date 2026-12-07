@@ -402,7 +402,7 @@
 <section class="band"><div class="wrap pager"><a href="ch6.html">← Capítulo 6: El Puerto del Reloj</a><a href="index.html">Contenido</a><a href="ch8.html">Capítulo 8: El Faro de Fermat →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 7 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=8f5cbd1c41"></script>
+<script src="book.js?v=c6f0b25d79"></script>
 <script>
 {
 const {$,esc,gcd,lcm,egcd,mod}=MW;
@@ -430,10 +430,10 @@ $('#treset').addEventListener('click',tReset);['#tm1','#tm2'].forEach(id=>$(id).
 
 /* ---------- prophecies ---------- */
 MW.cards($('#cards'),[
- {id:'p71',t:'Dos relojes cualesquiera se pueden leer juntos: todo par de marcas aparece algún día.',s:'Se resuelve con la torre de dos esferas y el Teorema 7.3'},
- {id:'p72',t:'Si x ≡ a (mod m) y x ≡ b (mod n) tiene solución, tiene exactamente una solución del 0 al mn − 1.',s:'Se resuelve con el Teorema 7.3'},
- {id:'p73',t:'Si ningún factor es común a todos los m₁, m₂, m₃, entonces los tres relojes siempre se pueden leer juntos.',s:'Se resuelve después del Corolario 7.4'},
- {id:'p74',t:'Como un reloj primo, el reloj de 12 tiene solo dos raíces cuadradas de 1.',s:'Se resuelve con la Proposición 7.6'}],'mw-ch7',i=>'Profecía 7.'+(i+1));
+ {id:'p71',t:'Dos relojes cualesquiera se pueden leer juntos: todo par de marcas aparece algún día.',s:'Se resolverá con la torre de dos esferas y el Teorema 7.3'},
+ {id:'p72',t:'Si x ≡ a (mod m) y x ≡ b (mod n) tiene solución, tiene exactamente una solución del 0 al mn − 1.',s:'Se resolverá con el Teorema 7.3'},
+ {id:'p73',t:'Si ningún factor es común a todos los m₁, m₂, m₃, entonces los tres relojes siempre se pueden leer juntos.',s:'Se resolverá después del Corolario 7.4'},
+ {id:'p74',t:'Como un reloj primo, el reloj de 12 tiene solo dos raíces cuadradas de 1.',s:'Se resolverá con la Proposición 7.6'}],'mw-ch7',i=>'Profecía 7.'+(i+1));
 
 /* ---------- tide-table solver (BigInt) ---------- */
 const B=x=>BigInt(x),bmod=(a,m)=>((a%m)+m)%m,babs=x=>x<0n?-x:x;
@@ -584,7 +584,7 @@ MW.cells($('#cells'),CELLS,{status:$('#pystat')});
 <script src="whatif.js?v=d39e0cf1f8"></script>
 <script src="whatif-ch7.js?v=6c347f3f39"></script>
 <script src="cicada-lab.js?v=8b39d790f1"></script>
-<script src="notes.js?v=dfdd5812a1"></script>
-<script src="practice.js?v=abb284ee81"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
 </body>
 </html>

@@ -416,7 +416,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <section class="band"><div class="wrap pager"><a href="ch5.html">← Capítulo 5: Os Picos Primos</a><a href="index.html">Sumário</a><a href="ch7.html">Capítulo 7: As Ilhas do Calendário →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 6 · rascunho · UCI Math CEO<br><span class="credit">Estilo aquarela inspirado nas ilustrações de Roberto Forero para o Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=6e6b58ad54"></script>
+<script src="book.js?v=c6f0b25d79"></script>
 <script>
 {
 const {$,esc,gcd,egcd,mod}=MW;
@@ -445,10 +445,10 @@ $('#creset').addEventListener('click',cwReset);['#cm','#cs','#c0'].forEach(id=>$
 
 /* ---------- prophecies ---------- */
 MW.cards($('#cards'),[
- {id:'p61',t:'Se ac ≡ bc (mod m) e c ≢ 0, então a ≡ b (mod m): sempre dá para cancelar.',s:'Resolvida em “Desfazendo o relógio”'},
- {id:'p62',t:'Em todo relógio, toda marca não nula tem inverso.',s:'Resolvida pelo Teorema 6.5 e pelo Corolário 6.6'},
- {id:'p63',t:'Um dígito verificador no relógio de 10 consegue pegar toda troca de dois dígitos vizinhos.',s:'Resolvida pelo Teorema 6.9 e pelo problema de Cartógrafo 2'},
- {id:'p64',t:'Nenhum quadrado perfeito cai no 3 no relógio de 4.',s:'Resolvida pela Proposição 6.4'}],'mw-ch6',i=>'Profecia 6.'+(i+1));
+ {id:'p61',t:'Se ac ≡ bc (mod m) e c ≢ 0, então a ≡ b (mod m): sempre dá para cancelar.',s:'Será resolvida em “Desfazendo o relógio”'},
+ {id:'p62',t:'Em todo relógio, toda marca não nula tem inverso.',s:'Será resolvida pelo Teorema 6.5 e pelo Corolário 6.6'},
+ {id:'p63',t:'Um dígito verificador no relógio de 10 consegue pegar toda troca de dois dígitos vizinhos.',s:'Será resolvida pelo Teorema 6.9 e pelo problema de Cartógrafo 2'},
+ {id:'p64',t:'Nenhum quadrado perfeito cai no 3 no relógio de 4.',s:'Será resolvida pela Proposição 6.4'}],'mw-ch6',i=>'Profecia 6.'+(i+1));
 
 /* ---------- clock calculator ---------- */
 function powRun(){const a=int('#pa',-9999,9999,7),k=int('#pk',1,100000,2026),m=int('#pm',2,100000,10);
