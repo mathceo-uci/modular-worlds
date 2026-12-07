@@ -335,6 +335,7 @@
 {"en": "One more dancer in the brass group", "tr": "Un bailarín más en el grupo dorado", "k": "attr"},
 {"en": "Watercolor of lanterns on a string over a night plaza: seven teal lanterns pair up with one left over, five coral lanterns pair up with one left over, and the two leftovers meet in the middle as a new pair. Boards below read 7, 12 and 5.", "tr": "Acuarela de faroles en un cordón sobre una plaza de noche: siete faroles verde azulado se emparejan y sobra uno, cinco faroles coral se emparejan y sobra uno, y los dos que sobran se encuentran en medio como una pareja nueva. Los letreros de abajo dicen 7, 12 y 5.", "k": "attr"},
 {"en": "Grid of dots. Use the arrow keys to move between dots and Enter to pick one.", "tr": "Cuadrícula de puntos. Usa las flechas para moverte entre los puntos y Enter para elegir uno.", "k": "attr"},
+{"en": "Resize the grid: drag this corner, or use the arrow keys", "tr": "Cambia el tamaño de la cuadrícula: arrastra esta esquina o usa las flechas del teclado", "k": "attr"},
 {"en": "Narrower", "tr": "Más angosto", "k": "attr"},
 {"en": "Wider", "tr": "Más ancho", "k": "attr"},
 {"en": "Shorter", "tr": "Más bajo", "k": "attr"},

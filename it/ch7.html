@@ -8,9 +8,11 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=46e98fc1c0" rel="stylesheet">
+<link href="../book.css?v=0fca042d4f" rel="stylesheet">
 <link href="../whatif.css?v=8fc9ac9c04" rel="stylesheet">
 <style>
+.tw-scroll{text-align:center}
+.tw-box{position:relative;display:inline-block;padding:0 26px 26px 0;text-align:left}
 .tower{border-collapse:collapse;font-family:"Roboto Mono",monospace;font-size:13px;width:auto;margin:8px auto 0}
 .tower th,.tower td{border:1px solid var(--line);padding:0;width:2.5em;height:2.1em;text-align:center;white-space:nowrap}
 .tower th{background:var(--panel);color:var(--mute);font-weight:500}
@@ -68,7 +70,7 @@
 <button id="tall">Vai avanti fino a (0, 0)</button>
 <button id="treset">Azzera</button>
 </div>
-<div class="scroll"><table class="tower" id="tower"></table></div>
+<div class="scroll tw-scroll"><div class="tw-box"><table class="tower" id="tower"></table><button aria-label="Ridimensiona la griglia: trascina questo angolo o usa i tasti freccia. Giù aggiunge una tacca al primo quadrante, destra una al secondo" class="mw-grip" id="tgrip" type="button"></button></div></div>
 <div class="legend2"><span><i class="here">7</i>oggi (bordo spesso)</span><span><i class="seen">4</i>un giorno ha mostrato questa coppia (c'è scritto il suo numero)</span><span><i></i>non ancora</span></div>
 <div aria-live="polite" class="status st2" id="tstat" style="margin-top:10px"></div>
 </section>
@@ -402,7 +404,7 @@
 <section class="band"><div class="wrap pager"><a href="ch6.html">← Capitolo 6: Il Porto dell'Orologio</a><a href="index.html">Indice</a><a href="ch8.html">Capitolo 8: Il Faro di Fermat →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capitolo 7 · bozza · UCI Math CEO<br><span class="credit">Stile ad acquerello ispirato alle illustrazioni di Roberto Forero per Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=c6f0b25d79"></script>
+<script src="book.js?v=910ea83bf6"></script>
 <script>
 {
 const {$,esc,gcd,lcm,egcd,mod}=MW;
@@ -426,6 +428,8 @@ function tDraw(){const cur=`${T.day%T.m},${T.day%T.n}`;
   $('#tower').innerHTML=h+'</tbody>'}
 $('#tday').addEventListener('click',()=>tReport(tStep()));
 $('#tall').addEventListener('click',()=>{let back=false,g=0;while(!back&&g++<400)back=tStep();tReport(back)});
+MW.resizeHandle($('#tgrip'),{get:()=>[T.n,T.m],set:(n,m)=>{$('#tm1').value=m;$('#tm2').value=n;tReset()},
+  cell:()=>{const td=$('#tower td');return td?[td.offsetWidth,td.offsetHeight]:[34,28]},min:[2,2],max:[16,16],label:(n,m)=>`m = ${m}, n = ${n}`});
 $('#treset').addEventListener('click',tReset);['#tm1','#tm2'].forEach(id=>$(id).addEventListener('change',tReset));tReset();
 
 /* ---------- prophecies ---------- */

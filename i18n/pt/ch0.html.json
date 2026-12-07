@@ -335,6 +335,7 @@
 {"en": "One more dancer in the brass group", "tr": "Um dançarino a mais no grupo dourado", "k": "attr"},
 {"en": "Watercolor of lanterns on a string over a night plaza: seven teal lanterns pair up with one left over, five coral lanterns pair up with one left over, and the two leftovers meet in the middle as a new pair. Boards below read 7, 12 and 5.", "tr": "Aquarela de lanternas num cordão sobre uma praça à noite: sete lanternas verde-azuladas formam pares e sobra uma, cinco lanternas coral formam pares e sobra uma, e as duas que sobraram se encontram no meio como um novo par. As placas embaixo dizem 7, 12 e 5.", "k": "attr"},
 {"en": "Grid of dots. Use the arrow keys to move between dots and Enter to pick one.", "tr": "Grade de pontos. Use as setas para andar entre os pontos e Enter para escolher um.", "k": "attr"},
+{"en": "Resize the grid: drag this corner, or use the arrow keys", "tr": "Redimensione a grade: arraste este canto ou use as setas do teclado", "k": "attr"},
 {"en": "Narrower", "tr": "Mais estreita", "k": "attr"},
 {"en": "Wider", "tr": "Mais larga", "k": "attr"},
 {"en": "Shorter", "tr": "Mais baixa", "k": "attr"},

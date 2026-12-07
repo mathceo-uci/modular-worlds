@@ -217,6 +217,17 @@ details.sched li{margin:4px 0}
 .pg-grid button.sel::before{background:var(--brass);border-color:var(--brass);width:22px;height:22px}
 .pg-grid button.left::before{background:var(--ember);border-color:var(--ember);width:22px;height:22px}
 .pg-grid button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.pg-board{padding-right:22px;padding-bottom:22px}
+/* corner resize handle (MW.resizeHandle); the parent must be position:relative */
+.mw-grip{position:absolute;right:2px;bottom:2px;width:30px;height:30px;min-height:0;padding:0;border:2px solid var(--sea);border-radius:8px;background:var(--panel);cursor:nwse-resize;touch-action:none;z-index:2;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.15);transition:transform .12s}
+.mw-grip svg{width:18px;height:18px;fill:none;stroke:var(--sea);stroke-width:2.4;stroke-linecap:round}
+.mw-grip:hover,.mw-grip.drag{transform:scale(1.12);background:var(--sea)}
+.mw-grip:hover svg,.mw-grip.drag svg{stroke:var(--panel)}
+.mw-grip:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.mw-grip-tip{position:absolute;right:-6px;bottom:38px;padding:2px 8px;border-radius:6px;background:var(--ink);color:var(--panel);font:600 15px "Roboto Mono",monospace;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;z-index:3}
+.mw-grip-tip.show{opacity:1}
+body.mw-gripping{cursor:nwse-resize;user-select:none}
+@media (prefers-reduced-motion:reduce){.mw-grip,.mw-grip-tip{transition:none}}
 .pg-svg{position:absolute;left:6px;top:6px;z-index:0;pointer-events:none}
 .pg-side{flex:1 1 260px;min-width:240px}
 .pg-size{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:0 0 10px}
