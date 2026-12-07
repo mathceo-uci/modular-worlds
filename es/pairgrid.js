@@ -25,7 +25,7 @@ function draw(msg){
 }
 window.addEventListener('resize',()=>draw(''+$('.pg-msg').textContent));
 function setSize(w,h){W=Math.max(1,Math.min(9,w));H=Math.max(1,Math.min(7,h));pairs=[];sel=null;auto=null;focus=[0,0];$('#pgAuto').textContent='Muéstrame una forma';
-  draw(`Haz clic en dos puntos vecinos para unirlos en una pareja. Deja la menor cantidad de puntos que puedas.`)}
+  draw(`Arrastra de un punto a un vecino (o haz clic en los dos) para unirlos en pareja. Deja la menor cantidad de puntos que puedas.`)}
 function pick(r,c,fromKey){auto=null;$('#pgAuto').textContent='Muéstrame una forma';const m=partner(),k=key(r,c);
   if(m.has(k)){const p=m.get(k);pairs=pairs.filter(([a,b])=>!((a[0]===r&&a[1]===c)||(b[0]===r&&b[1]===c)));sel=null;draw('Pareja deshecha.');return}
   if(!sel){sel=[r,c];draw('Ahora haz clic en un vecino del punto dorado: a la izquierda, a la derecha, arriba o abajo.');return}

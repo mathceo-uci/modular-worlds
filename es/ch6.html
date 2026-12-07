@@ -9,7 +9,7 @@
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link href="../book.css?v=0fca042d4f" rel="stylesheet">
-<link href="../hands.css?v=dad865ab64" rel="stylesheet">
+<link href="../hands.css?v=523d18459a" rel="stylesheet">
 <style>
 .dial{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:6px auto 0}
 .dial .rim{fill:var(--panel);stroke:var(--line);stroke-width:2}
@@ -209,7 +209,10 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <div class="ctrl" style="margin-top:0">
 <div><label for="tm">Reloj (m)</label><select id="tm"></select></div>
 </div>
-<div class="scroll"><table class="mtab" id="mtab"></table></div>
+<div style="position:relative;padding:0 36px 36px 0;width:fit-content;max-width:100%"><div class="scroll"><table class="mtab" id="mtab"></table></div><button aria-label="Cambia el reloj: arrastra esta esquina, o usa las flechas, para agrandar o achicar la tabla" class="mw-grip" id="mtgrip" type="button"></button></div>
+<p class="small" style="margin:6px 0 2px">Pon una fila en la tira: arrastra la etiqueta de una fila (como ★ 3) hasta la tira, o púlsala y luego pulsa la tira. Cada casilla de la fila cae en su propia marca.</p>
+<div aria-describedby="mt-say" class="mt-strip hands-slot" id="mt-strip" role="button" tabindex="0"></div>
+<div aria-live="polite" class="hands-say" id="mt-say"></div>
 <p class="small">Las casillas que caen en 1 tienen borde y van en negritas. Una fila con un 1 pertenece a un número que tiene inverso; su etiqueta lleva ★. Las filas sin ★ no tienen ningún 1, y cada una de ellas también tiene un 0 en algún lugar fuera de la columna 0.</p>
 <div aria-live="polite" class="status st2" id="tstat"></div>
 <h3>Pruébalo: el buscador de inversos</h3>
@@ -288,6 +291,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <button class="primary" id="kadd">Agregar el dígito de control</button>
 <button id="kchk">Inspeccionar como código completo</button>
 </div>
+<p class="small" style="margin:6px 0 0">Sé tú el falsificador: arrastra un dígito de lado sobre su vecino para intercambiarlos, o hacia arriba y abajo para cambiarlo (teclado: las flechas arriba y abajo cambian un dígito; Alt con izquierda o derecha intercambia).</p>
 <div aria-label="Dígitos del código" class="digits" id="kdig"></div>
 <div aria-live="polite" class="status st2" id="kres"></div>
 <div class="ctrl">
@@ -418,8 +422,8 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <section class="band"><div class="wrap pager"><a href="ch5.html">← Capítulo 5: Los Picos Primos</a><a href="index.html">Contenido</a><a href="ch7.html">Capítulo 7: Las Islas del Calendario →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 6 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=f79bb46f0f"></script>
-<script src="hands.js?v=68f22a8e9f"></script>
+<script src="book.js?v=910ea83bf6"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$,esc,gcd,egcd,mod}=MW;
@@ -488,6 +492,26 @@ function drawT(){const m=+$('#tm').value;const unit=a=>gcd(a,m)===1;
   const Z=[];for(let a=1;a<m;a++)if(!unit(a))Z.push(a);
   $('#tstat').textContent=`${U.length} de las ${m-1} marcas distintas de cero tienen inverso:\n${U.join(', ')}`+(Z.length?`\nSin inverso: ${Z.join(', ')} (cada una comparte un factor con ${m}).`:`\n${m} es primo: toda marca distinta de cero tiene inverso.`)}
 $('#tm').addEventListener('change',drawT);drawT();
+MW.resizeHandle($('#mtgrip'),{get:()=>{const m=+$('#tm').value;return[m,m]},set:(c,r)=>{const m0=+$('#tm').value,m=c!==m0?c:r;$('#tm').value=m;$('#tm').dispatchEvent(new Event('change'))},
+  cell:()=>{const t=$('#mtab td');return t?[t.offsetWidth,t.offsetHeight]:[30,30]},min:[2,2],max:[15,15],label:c=>`${c}-clock`});
+/* hands-on: lay a row of the times table on a one-row strip */
+if(window.HANDS){const ST=$('#mt-strip'),SAY=$('#mt-say');
+  const L={strip:'La tira: marcas de 0 a ',row:'Fila ',lay:'. Púlsala y luego pulsa la tira para ponerla.'};
+  function strip(a){const m=+$('#tm').value,cnt=Array(m).fill(0);if(a!=null)for(let b=0;b<m;b++)cnt[a*b%m]++;
+    ST.innerHTML=cnt.map((c,v)=>`<span class="${a==null?'':c===0?'miss':c>1?'many':'once'}"><b>${v}</b><i>${a==null?'':c===0?'–':'×'+c}</i></span>`).join('');
+    ST.setAttribute('aria-label',L.strip+(m-1))}
+  function lay(a){const m=+$('#tm').value,g=gcd(a,m);strip(a);const miss=[],hit=[];for(let v=0;v<m;v++)(v%g?miss:hit).push(v);
+    let t;
+    if(g===1){let x=0;for(let b=0;b<m;b++)if(a*b%m===1)x=b;
+      t=`Fila ${a} cubre cada marca exactamente una vez: una mezcla de 0 a ${m-1}. Así que el 1 también está (columna ${x}), y ${a}⁻¹ = ${x} en el reloj de ${m}-clock.`}
+    else if(a===0)t=`La fila 0 apila las ${m} casillas en la marca 0. Todas las demás marcas faltan.`;
+    else t=`Fila ${a} solo cae en múltiplos de ${g} = mcd(${a}, ${m}): ${hit.join(', ')}. Cada una recibe ${g} casillas; las demás marcas faltan, entre ellas el 1, así que ${a} no tiene inverso (Teorema 6.7).`;
+    HANDS.say(SAY,t)}
+  function tag(){$('#mtab').querySelectorAll('tbody th[scope=row]').forEach((th,a)=>{th.classList.add('mt-grab');th.tabIndex=0;th.setAttribute('role','button');th.dataset.a=a;th.setAttribute('aria-label',L.row+a+L.lay)})}
+  const T=$('#mtab');T.addEventListener('keydown',e=>{const th=e.target.closest('th.mt-grab');if(th&&(e.key==='Enter'||e.key===' ')){e.preventDefault();th.click()}});
+  ST.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ST.click()}});
+  HANDS.dnd({root:T.closest('div:not(.scroll)'),chip:'th.mt-grab',slot:'#mt-strip',slots:()=>[ST],status:SAY,drop(th){lay(+th.dataset.a)}});
+  $('#tm').addEventListener('change',()=>{tag();strip(null);SAY.textContent=''});tag();strip(null)}
 
 /* ---------- inverse finder ---------- */
 function invRun(){const a0=int('#ia',-99999,99999,17),m=int('#im',2,99999,60);const a=mod(a0,m);
@@ -576,6 +600,29 @@ $('#kswap').addEventListener('click',()=>{if(!needCode())return;const S=SCH[$('#
   if(!pairs.length){$('#ktam').textContent='Todos los pares de vecinos son iguales, así que los intercambios no cambian nada.';return}
   const i=pairs[Math.floor(Math.random()*pairs.length)];const t=K.code.slice();[t[i],t[i+1]]=[t[i+1],t[i]];const r=inspect(t);K.bad=[i,i+1];const save=K.code;K.code=t;drawK();K.code=save;
   $('#ktam').textContent=`El Gran Pesado intercambia los dígitos ${i+1} y ${i+2} (${S.sym(save[i])} y ${S.sym(save[i+1])}).\n${r.txt}\n${r.ok?'¡Se salió con la suya!':'¡Atrapado! El inspector rechaza el código.'}`});
+/* hands-on: be the forger. Drag a digit sideways onto its neighbour to swap them, or up/down to smudge it */
+if(window.HANDS){const D=$('#kdig');D.style.touchAction='none';
+  const isb=()=>$('#ksch').value==='isbn';
+  const tag=()=>D.querySelectorAll('span').forEach((e,i)=>{e.tabIndex=0;e.dataset.i=i});
+  new MutationObserver(tag).observe(D,{childList:true});
+  ['#kadd','#kchk','#ktypo','#kswap','#ksch'].forEach(id=>$(id)&&$(id).addEventListener(id==='#ksch'?'change':'click',()=>{K.f=null}));
+  const cur=()=>K.f&&K.f.length===K.code.length?K.f:K.code;
+  function forge(t,what){K.f=t;const bad=[];t.forEach((d,i)=>{if(d!==K.code[i])bad.push(i)});const r=inspect(t);K.bad=bad;const save=K.code;K.code=t;drawK();tag();K.code=save;
+    $('#ktam').textContent=`${what}\n${r.txt}\n`+(!bad.length?'De vuelta al código original.':r.ok?'¡Tu falsificación pasa la revisión!':'¡Atrapado! El inspector rechaza tu código.')}
+  function swap(i,j){const c=cur();if(j<0||j>=c.length||!needCode())return;const S=SCH[$('#ksch').value],t=c.slice();[t[i],t[j]]=[t[j],t[i]];
+    forge(t,`Intercambias los dígitos ${Math.min(i,j)+1} y ${Math.max(i,j)+1}.`);const e=D.querySelector(`[data-i="${j}"]`);if(e)e.focus()}
+  function smudge(i,d){const c=cur();if(!needCode())return;const S=SCH[$('#ksch').value],mx=isb()&&i===c.length-1?10:9,t=c.slice();t[i]=Math.max(0,Math.min(mx,t[i]+d));if(t[i]===c[i])return;
+    forge(t,`Cambias el dígito ${i+1} de ${S.sym(c[i])} a ${S.sym(t[i])}.`);const e=D.querySelector(`[data-i="${i}"]`);if(e)e.focus()}
+  let g=null;
+  D.addEventListener('pointerdown',e=>{const sp=e.target.closest('span[data-i]');if(!sp)return;e.preventDefault();g={i:+sp.dataset.i,x:e.clientX,y:e.clientY,w:sp.offsetWidth};sp.classList.add('hands-from')});
+  window.addEventListener('pointerup',e=>{if(!g)return;const o=g;g=null;D.querySelectorAll('.hands-from').forEach(x=>x.classList.remove('hands-from'));
+    const dx=e.clientX-o.x,dy=e.clientY-o.y;
+    if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>o.w*0.5)swap(o.i,o.i+(dx>0?1:-1));
+    else if(Math.abs(dy)>12)smudge(o.i,-Math.round(dy/16)||(dy<0?1:-1))});
+  D.addEventListener('keydown',e=>{const sp=e.target.closest('span[data-i]');if(!sp)return;const i=+sp.dataset.i;
+    if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();smudge(i,e.key==='ArrowUp'?1:-1)}
+    else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&e.altKey){e.preventDefault();swap(i,i+(e.key==='ArrowRight'?1:-1))}
+    else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const n=D.querySelector(`[data-i="${i+(e.key==='ArrowRight'?1:-1)}"]`);if(n)n.focus()}})}
 $('#kall').addEventListener('click',()=>{if(!needCode())return;const S=SCH[$('#ksch').value];let tot=0,caught=0;const missed=[];
   for(let i=0;i+1<K.code.length;i++){if(K.code[i]===K.code[i+1])continue;tot++;const t=K.code.slice();[t[i],t[i+1]]=[t[i+1],t[i]];if(!S.ok(t))caught++;else missed.push(`${i+1}–${i+2} (${S.sym(K.code[i])}${S.sym(K.code[i+1])})`)}
   K.bad=[];drawK();$('#ktam').textContent=`${tot} intercambios de vecinos cambian este código. Atrapados: ${caught}.`+(missed.length?`\nSe escaparon: ${missed.join(', ')}.`:'\nTodos atrapados.')});

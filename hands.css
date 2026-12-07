@@ -45,3 +45,63 @@ body.hands-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
 .hands-slot .hands-chip{pointer-events:none}
 .hands-tray{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
 @media(prefers-reduced-motion:reduce){.hands-sort li,.hands-chip{transition:none}}
+.hands-from{outline:3px solid var(--brass)!important;outline-offset:-3px}.hands-over{outline:3px dashed var(--brass)!important;outline-offset:-3px}
+.hands-crate{min-width:48px;min-height:44px;border:3px solid var(--brass);border-radius:6px;background:var(--brass-soft);font-weight:700;font-size:17px;cursor:grab;touch-action:none;user-select:none}
+.hands-crate.picked{outline:3px solid var(--sea);outline-offset:3px}.hands-crate.ready{border-style:dashed}.hands-crate.over{background:var(--sea-soft);border-color:var(--sea)}
+.hands-card{min-width:60px;min-height:44px;border:2px solid var(--sea);border-radius:8px;background:var(--bg);font-family:"Roboto Mono",monospace;font-weight:700;font-size:16px;cursor:grab;touch-action:none;user-select:none;box-shadow:0 2px 0 var(--line)}
+.hands-card.picked{outline:3px solid var(--brass);outline-offset:3px}
+.hands-legend{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px;font-size:15px}
+.hands-legend small{color:var(--mute);font-size:13px}.hands-legend.broken{border-color:var(--ember);border-style:dashed}.hands-legend.broken small{color:var(--ember);font-weight:700}
+.hands-legend.ready{border-color:var(--sea)}.hands-legend.over{background:var(--brass-soft);border-color:var(--brass)}
+#cl-svg .cl-h{cursor:ew-resize}#cl-svg .cl-h circle,#cl-svg .cl-h rect{fill:var(--brass);stroke:var(--bg);stroke-width:2}#cl-svg .cl-h text{fill:var(--ink);font-weight:700}
+#cl-svg .cl-h:focus{outline:none}#cl-svg .cl-h:focus circle,#cl-svg .cl-h:focus rect,#cl-svg .cl-h.on circle,#cl-svg .cl-h.on rect{stroke:var(--ink);stroke-width:3}
+.f13row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}.f13row b{min-width:96px;font-weight:500}.f13row.fri b{font-weight:900}
+.f13m{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--sea-soft);border:1px solid var(--sea);font-size:14px}
+.hands-pan.ready{outline:2px dashed var(--sea);outline-offset:2px}.hands-pan.over{outline:3px solid var(--brass);background:var(--brass-soft)}
+.ft-tree ul{list-style:none;padding-left:0;margin:0;display:flex;gap:10px;justify-content:center}
+.ft-tree li{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:6px}
+.ft-tree li ul{border-top:2px solid var(--line);padding-top:6px}
+.ft-stone{min-width:54px;min-height:40px;border-radius:12px;border:2px solid var(--mute);background:var(--bg);font-family:"Roboto Mono",monospace;font-weight:700;font-size:16px}
+.ft-stone.pr{border-color:var(--brass);background:var(--brass-soft)}.ft-stone.pr::after{content:" ★";color:var(--brass)}
+.ft-stone.split{opacity:.6;border-style:dashed}.ft-stone.ready{border-color:var(--sea)}.ft-stone.over{background:var(--sea-soft);border-color:var(--sea)}
+#sieve.painting span{cursor:crosshair}
+/* Ch 6 times table: lay a row on the strip */
+th.mt-grab{cursor:grab;touch-action:none}th.mt-grab:focus-visible{outline:3px solid var(--brass);outline-offset:-3px}th.mt-grab.picked{outline:3px solid var(--brass);outline-offset:-3px}
+.mt-strip.hands-slot{display:flex;flex-wrap:wrap;gap:4px;border-radius:10px;padding:6px;min-height:0;width:100%;justify-content:flex-start;margin-top:6px;cursor:pointer}
+.mt-strip span{display:flex;flex-direction:column;align-items:center;min-width:34px;padding:3px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card,#fff);color:var(--ink)}
+.mt-strip span b{font-size:15px}.mt-strip span i{font-style:normal;font-size:12px;min-height:1.2em}
+.mt-strip span.once{border:2px solid var(--sea)}.mt-strip span.many{border:3px double var(--ember)}.mt-strip span.miss{border:2px dashed var(--line);opacity:.6}
+.hands-dial .mk.goal{stroke:var(--ember);stroke-width:3;fill:var(--bg)}
+/* Ch 8: lamp ring by hand, exponent bits, necklaces, liar ships */
+.hands-ring{cursor:grab}.hands-ring.turning{cursor:grabbing}.hands-ring:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.hands-bits{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
+.hands-bit{display:flex;flex-direction:column;align-items:center;min-width:40px;min-height:44px;padding:3px 4px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--mute);cursor:pointer;font-family:"Roboto Mono",monospace}
+.hands-bit b{font-size:17px}.hands-bit small{font-size:11px}
+.hands-bit.on{border:3px solid var(--sea);background:var(--sea-soft);color:var(--ink)}.hands-bit.add{border-style:dashed}
+.nk-wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.nk-svg{width:220px;max-width:100%;height:auto;cursor:grab;touch-action:none;user-select:none}.nk-svg.turning{cursor:grabbing}
+.nk-svg:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.nk-string{fill:none;stroke:var(--line);stroke-width:3}
+.nk-bead circle{stroke:var(--ink);stroke-width:1.5;cursor:pointer}.nk-bead text{font:700 15px Roboto,sans-serif;fill:#fff;pointer-events:none}
+.nk-c0{fill:#c0392b}.nk-c1{fill:#2763a8}.nk-c2{fill:#d8a414}.nk-bead .nk-c2+text{fill:#222}
+.nk-mid{font:700 16px Roboto,sans-serif;fill:var(--mute)}
+.nk-rows{font-family:"Roboto Mono",monospace;font-size:16px;letter-spacing:2px;margin:0;padding-left:28px;display:grid;grid-template-columns:repeat(2,auto);column-gap:40px;row-gap:2px}
+.nk-rows li.now{font-weight:700;color:var(--sea)}
+.lr-ships{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.lr-ship{flex:1 1 150px;min-height:90px;border:2px dashed var(--line);border-radius:12px;padding:8px 10px;background:var(--bg);cursor:pointer}
+.lr-ship b{font:900 22px "Roboto Flex",Roboto,sans-serif}.lr-ship ul{margin:4px 0 0;padding-left:18px;font-size:13px}
+.lr-ship.ready{border-color:var(--sea)}.lr-ship.over{border-style:solid;border-color:var(--brass);background:var(--brass-soft)}
+.lr-ship:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+/* Spinner: walk the pin by hand */
+#hand-dial .hands-dial{width:260px}
+.hand-strip{display:flex;flex-wrap:wrap;gap:4px;min-height:40px;margin:6px 0 10px}
+.hand-strip .hs-step{min-width:30px;padding:4px 6px;text-align:center;border:1px solid var(--line);border-radius:6px;font:700 15px "Roboto Mono",monospace;background:var(--bg)}
+.hand-strip .hs-step.now{border:3px solid var(--ember)}.hand-strip .hs-more{align-self:center;color:var(--mute)}
+/* scratch pen */
+canvas.hands-pen{position:absolute;pointer-events:none;z-index:3;touch-action:none}
+canvas.hands-pen.on{pointer-events:auto;cursor:crosshair;outline:2px dashed var(--ember);outline-offset:2px}
+.hands-penbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.hands-penbar button{min-height:36px;font-size:14px;padding:4px 10px}
+.hands-penbar .hands-penbtn[aria-pressed="true"]{border:2px solid var(--ember);background:var(--ember-soft,#fbe3dc)}
+.hands-penbar .hands-say{margin:0;font-size:14px}
+@media print{.hands-penbar{display:none}}

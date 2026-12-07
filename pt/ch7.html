@@ -9,8 +9,8 @@
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link href="../book.css?v=0fca042d4f" rel="stylesheet">
-<link href="../hands.css?v=dad865ab64" rel="stylesheet">
-<link href="../whatif.css?v=8fc9ac9c04" rel="stylesheet">
+<link href="../hands.css?v=523d18459a" rel="stylesheet">
+<link href="../whatif.css?v=1bc66bfaf7" rel="stylesheet">
 <style>
 .tw-scroll{text-align:center}
 .tw-box{position:relative;display:inline-block;padding:0 26px 26px 0;text-align:left}
@@ -141,6 +141,11 @@
 <div class="crow"><span>x ≡</span><div><label for="sa3">c</label><input id="sa3" type="number" value="2"></div><span>(mod</span><div><label for="sm3">k</label><input id="sm3" min="1" type="number" value="7"></div><span>)</span></div>
 <div class="ctrl"><button class="primary" id="srun">Resolver</button></div>
 <div aria-live="polite" class="status st2" id="sres"></div>
+<h3>Gire as marés à mão</h3>
+<p class="small" style="margin-top:0">Um mostrador para cada linha acima, todos no mesmo eixo: gire qualquer mostrador e todos os ponteiros andam um dia. A bandeira de cada mostrador (a marca em negrito com um anel) é o resto que você quer. Toque numa marca para mover a bandeira para lá (teclado: F põe a bandeira sob o ponteiro). Quando cada ponteiro está na sua bandeira, você achou um dia que serve.</p>
+<div class="hands-row" id="cdials"></div>
+<div class="ctrl"><button id="cnext">Gire até o próximo dia que serve</button><button id="czero">Voltar ao dia 0</button></div>
+<div aria-live="polite" class="hands-say" id="csay"></div>
 </div>
 </div></section>
 <section class="band alt"><div class="wrap"><h2>Exemplos resolvidos e teste-se</h2><div class="exgrid">
@@ -410,8 +415,8 @@
 <section class="band"><div class="wrap pager"><a href="ch6.html">← Capítulo 6: O Porto do Relógio</a><a href="index.html">Sumário</a><a href="ch8.html">Capítulo 8: O Farol de Fermat →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 7 · rascunho · UCI Math CEO<br><span class="credit">Estilo aquarela inspirado nas ilustrações de Roberto Forero para o Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=17c5a967e8"></script>
-<script src="hands.js?v=1aa037f233"></script>
+<script src="book.js?v=910ea83bf6"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$,esc,gcd,lcm,egcd,mod}=MW;
@@ -471,6 +476,34 @@ function solve(){const rows=[[$('#sa1').value,$('#sm1').value],[$('#sa2').value,
   lines.push('Conferindo: '+rows.map(([r,k])=>`${a} mod ${k} = ${bmod(a,B(k))}`).join(', '));
   $('#sres').textContent=lines.join('\n')}
 $('#srun').addEventListener('click',solve);solve();
+/* hands-on: crank the tides. One dial per congruence on a shared axle */
+if(window.HANDS){const box=$('#cdials'),SAY=$('#csay');const C={x:0,rows:[],dials:[]};
+  const L={dial:'Mostrador mód ',flag:': gire-o para mover todos os ponteiros um dia; aperte F para pôr a bandeira sob o ponteiro',on:', na bandeira',off:', bandeira em '};
+  const IDS=[['#sa1','#sm1'],['#sa2','#sm2'],['#sa3','#sm3']];
+  const ok=r=>r.m>=2&&r.m<=60;
+  function read(){return IDS.map(([a,m],i)=>({i,ai:a,a:parseInt($(a).value,10),m:parseInt($(m).value,10)})).filter(r=>Number.isFinite(r.a)&&Number.isFinite(r.m))}
+  const on=r=>C.x%r.m===((r.a%r.m)+r.m)%r.m;
+  function report(){const rs=C.rows.filter(ok);if(!rs.length){SAY.textContent='Os mostradores funcionam com módulos de 2 a 60. Mude as linhas acima.';return}
+    const parts=rs.map(r=>`${C.x} mod ${r.m} = ${C.x%r.m} ${on(r)?'✓':'✗ (bandeira em '+(((r.a%r.m)+r.m)%r.m)+')'}`);
+    HANDS.say(SAY,`O dia ${C.x}: ${parts.join(', ')}.`+(rs.every(on)?`\nCada ponteiro está na sua bandeira: x = ${C.x} serve para todas as linhas.`:''))}
+  function redrawAll(){C.dials.forEach(d=>d.d.set(C.x%d.r.m));report()}
+  function build(){box.innerHTML='';C.rows=read();C.dials=[];
+    C.rows.filter(ok).forEach(r=>{const w=document.createElement('div');w.style.textAlign='center';box.appendChild(w);
+      const d=HANDS.dial(w,{n:r.m,size:170,title:L.dial+r.m+L.flag,mark:k=>k===((r.a%r.m)+r.m)%r.m?'goal':'',text:v=>`${v}${on(r)?L.on:L.off+(((r.a%r.m)+r.m)%r.m)}`,
+        turn(one){if(C.lock)return;C.x=Math.max(0,C.x+one);C.lock=1;C.dials.forEach(o=>{if(o.d!==d)o.d.set(C.x%o.r.m)});C.lock=0;if(C.x===0&&one<0)d.set(0);report()}});
+      const cap=document.createElement('div');cap.className='hands-dial-cap';cap.textContent=`x mod ${r.m}`;w.appendChild(cap);
+      const flag=k=>{$(r.ai).value=k;r.a=k;d.redraw();solve();redrawAll()};
+      let p0=null;d.el.addEventListener('pointerdown',e=>{p0=[e.clientX,e.clientY]});
+      d.el.addEventListener('pointerup',e=>{if(!p0||Math.hypot(e.clientX-p0[0],e.clientY-p0[1])>4){p0=null;return}p0=null;
+        const q=HANDS.pt(d.el,e),c=85,dx=q.x-c,dy=q.y-c;if(Math.hypot(dx,dy)<40)return;
+        let k=Math.round((Math.atan2(dy,dx)+Math.PI/2)/(2*Math.PI)*r.m);k=((k%r.m)+r.m)%r.m;if(k!==C.x%r.m)flag(k)});
+      d.el.addEventListener('keydown',e=>{if(e.key==='f'||e.key==='F'){e.preventDefault();flag(C.x%r.m)}});
+      C.dials.push({d,r})});redrawAll()}
+  $('#cnext').addEventListener('click',()=>{const rs=C.rows.filter(ok);if(!rs.length)return;let l=1;rs.forEach(r=>{l=l*r.m/gcd(l,r.m)});
+    for(let t=1;t<=l;t++){C.x++;if(rs.every(on)){redrawAll();return}}
+    redrawAll();HANDS.say(SAY,`Depois de ${l} dias a mais (o mmc dos módulos) cada ponteiro volta para onde começou, e nenhum dia pôs todos nas suas bandeiras: nunca (Teorema 7.3).`)});
+  $('#czero').addEventListener('click',()=>{C.x=0;redrawAll()});
+  IDS.flat().forEach(id=>$(id).addEventListener('change',build));$('#srun').addEventListener('click',build);build()}
 
 /* ---------- what if: shared factors ---------- */
 const pairsSeen=(m,n)=>{const s=new Set();let x=0;do{s.add(`${x%m},${x%n}`);x++}while(x%m||x%n);return s.size};
@@ -599,11 +632,11 @@ for m in range(3, 200, 2):
 MW.cells($('#cells'),CELLS,{status:$('#pystat')});
 }
 </script>
-<script src="whatif.js?v=54629da658"></script>
-<script src="whatif-ch7.js?v=3a86b8a4d5"></script>
-<script src="cicada-lab.js?v=6d1aead491"></script>
-<script src="notes.js?v=011c114ea0"></script>
-<script src="hands-ch7.js?v=4d20d81944"></script>
-<script src="practice.js?v=0feca3eda1"></script>
+<script src="whatif.js?v=ca893fea99"></script>
+<script src="whatif-ch7.js?v=6c347f3f39"></script>
+<script src="cicada-lab.js?v=8b39d790f1"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="hands-ch7.js?v=b3951576e5"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
 </body>
 </html>

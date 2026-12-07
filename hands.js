@@ -58,7 +58,9 @@ window.HANDS = (() => {
       }
       s += `<circle class="face" cx="${c}" cy="${c}" r="${R + 4}"/>`;
       const fs = n > 30 ? 0 : n > 16 ? 10 : 13;
+      const every = n > 60 ? Math.ceil(n / 40) : 1;
       for (let k = 0; k < n; k++) {
+        if (k % every) continue;
         const [x, y] = P(k, R - 2), [lx, ly] = P(k, R - 18), cls = opt.mark ? opt.mark(k) || '' : '';
         s += `<circle class="mk ${cls}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${n > 30 ? 2 : 4}"/>`;
         if (fs) s += `<text class="ml ${cls}" x="${lx.toFixed(1)}" y="${(ly + fs * .35).toFixed(1)}" font-size="${fs}" text-anchor="middle">${opt.labels ? opt.labels(k) : k}</text>`;
@@ -164,21 +166,24 @@ window.HANDS = (() => {
     el.setAttribute('aria-label', `${KIND[kind] || kind}${w != null ? ', weight ' + w : ''}`);
   }
   function dnd(o) {
+    const CH = o.chip || '.hands-chip', SL = o.slot || '.hands-slot';
     let picked = null, ghost = null, from = null;
-    const slotAt = (x, y) => o.slots().find(s => { const r = s.getBoundingClientRect(); return x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 6 && y <= r.bottom + 6; });
+    const slotAt = (x, y, not) => o.slots().find(s => { if (s === not) return false; const r = s.getBoundingClientRect(); return x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 6 && y <= r.bottom + 6; });
     const clear = () => { if (picked) picked.classList.remove('picked'); picked = null; o.slots().forEach(s => s.classList.remove('ready')); };
     const tell = t => say(o.status, t);
     o.root.addEventListener('click', e => {
-      const ch = e.target.closest('.hands-chip'), sl = e.target.closest('.hands-slot');
-      if (ch && o.root.contains(ch) && !sl) {
-        if (picked === ch) { clear(); tell('Put back.'); return; }
-        clear(); picked = ch; ch.classList.add('picked'); o.slots().forEach(s => s.classList.add('ready'));
-        tell(`${ch.getAttribute('aria-label')} picked up. Now choose a place for it.`); return;
+      const ch = e.target.closest(CH), sl = e.target.closest(SL);
+      if (picked && sl && sl !== picked && o.root.contains(sl)) { const c = picked; clear(); o.drop(c, sl); return; }
+      if (ch && o.root.contains(ch)) {
+        if (picked === ch) { clear(); tell(o.putBack || 'Put back.'); return; }
+        if (sl && !o.chipIsSlot) return;
+        clear(); picked = ch; ch.classList.add('picked'); o.slots().forEach(s => { if (s !== ch) s.classList.add('ready'); });
+        tell(`${ch.getAttribute('aria-label')} picked up. Now choose a place for it.`);
       }
-      if (sl && picked) { const c = picked; clear(); o.drop(c, sl); }
     });
     o.root.addEventListener('pointerdown', e => {
-      const ch = e.target.closest('.hands-chip'); if (!ch || e.button > 0 || e.pointerType === 'mouse' && e.detail > 1) return;
+      const ch = e.target.closest(CH); if (!ch || !o.root.contains(ch) || e.button > 0) return;
+      if (ch.closest(SL) && !o.chipIsSlot) return;
       from = { ch, x: e.clientX, y: e.clientY, moved: false };
     });
     window.addEventListener('pointermove', e => {
@@ -187,21 +192,43 @@ window.HANDS = (() => {
       if (!from.moved) {
         from.moved = true; clear();
         ghost = from.ch.cloneNode(true); ghost.classList.add('hands-ghost'); ghost.removeAttribute('id'); document.body.appendChild(ghost);
-        document.body.classList.add('hands-dragging'); o.slots().forEach(s => s.classList.add('ready'));
+        document.body.classList.add('hands-dragging'); o.slots().forEach(s => { if (s !== from.ch) s.classList.add('ready'); });
       }
       ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px';
-      o.slots().forEach(s => s.classList.toggle('over', s === slotAt(e.clientX, e.clientY)));
+      const over = slotAt(e.clientX, e.clientY, from.ch);
+      o.slots().forEach(s => s.classList.toggle('over', s === over));
     });
     window.addEventListener('pointerup', e => {
       if (!from) return; const f = from; from = null;
       if (!f.moved) return;
       ghost.remove(); ghost = null; document.body.classList.remove('hands-dragging');
       o.slots().forEach(s => s.classList.remove('ready', 'over'));
-      const sl = slotAt(e.clientX, e.clientY);
+      const sl = slotAt(e.clientX, e.clientY, f.ch);
       if (sl) o.drop(f.ch, sl);
-      // swallow the click that follows a drag
       const stop = ev => { ev.stopPropagation(); ev.preventDefault(); };
       window.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => window.removeEventListener('click', stop, { capture: true }), 50);
+    });
+  }
+
+  /* ---------- drag from one cell to a neighbour (pair dots, lay rugs) ----------
+     Pressing then releasing on another cell clicks both, so the widget's own tap logic does the rest.
+     opt: cells (selector of the buttons inside root), can(btn) -> may a drag start here */
+  function dragPair(root, opt) {
+    let a = null, over = null;
+    root.addEventListener('pointerdown', e => {
+      const b = e.target.closest(opt.cells); if (!b || e.button > 0 || (opt.can && !opt.can(b))) return;
+      a = b; e.preventDefault(); b.classList.add('hands-from');
+      try { root.releasePointerCapture && root.hasPointerCapture && root.hasPointerCapture(e.pointerId) && root.releasePointerCapture(e.pointerId); } catch (x) {}
+    });
+    window.addEventListener('pointermove', e => {
+      if (!a) return; const el = document.elementFromPoint(e.clientX, e.clientY), b = el && el.closest(opt.cells);
+      if (over && over !== b) over.classList.remove('hands-over');
+      over = b && b !== a && root.contains(b) ? b : null; if (over) over.classList.add('hands-over');
+    });
+    window.addEventListener('pointerup', e => {
+      if (!a) return; const s = a; a = null; s.classList.remove('hands-from'); if (over) over.classList.remove('hands-over');
+      const el = document.elementFromPoint(e.clientX, e.clientY), b = el && el.closest(opt.cells); over = null;
+      if (b && b !== s && root.contains(b)) { s.click(); const el2 = document.elementFromPoint(e.clientX, e.clientY), b2 = el2 && el2.closest(opt.cells); if (b2) b2.click(); }
     });
   }
 
@@ -229,7 +256,59 @@ window.HANDS = (() => {
       lab.addEventListener('pointerup', end); lab.addEventListener('pointercancel', end);
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => scrub()); else setTimeout(() => scrub(), 0);
 
-  return { pt, drag, dial, sortable, chip, dnd, say, scrub, reduce, NS };
+  /* ---------- scratch pen: draw on a figure (dot grids, clocks, number lines); kept in mw-scratch, travels with the journal ----------
+     Figures: the ids below, or any element with data-pen. Strokes are stored relative to the figure's size, so they follow resizing. */
+  const PEN_SEL = '[data-pen], #pairgrid .pg-grid, #floor, #hands-lines svg, #dial, #mtab, #tdials, #ring, #nk-svg, #sieve, #hands-cutter svg';
+  const PL = { pen: 'Scratch pen', on: 'Pen on: draw on the figure. Press the button again (or Esc) to stop.', clear: 'Clear my marks', off: 'Pen off.', gone: 'Your marks on this figure are cleared.' };
+  function pen() {
+    const page = (location.pathname.split('/').pop() || 'index.html');
+    let all = {}; try { all = JSON.parse(localStorage.getItem('mw-scratch') || '{}') || {}; } catch (e) {}
+    const save = () => { try { localStorage.setItem('mw-scratch', JSON.stringify(all)); } catch (e) {} };
+    const seen = new Set();
+    document.querySelectorAll(PEN_SEL).forEach((T, k) => {
+      if (seen.has(T) || T.dataset.penOn) return; seen.add(T); T.dataset.penOn = '1';
+      const key = page + '#' + (T.id || (T.closest('[id]') || {}).id || 'fig' + k);
+      const cv = document.createElement('canvas'); cv.className = 'hands-pen'; cv.setAttribute('aria-hidden', 'true');
+      const par = T.parentNode; if (getComputedStyle(par).position === 'static') par.style.position = 'relative';
+      T.after(cv);
+      const bar = document.createElement('div'); bar.className = 'hands-penbar';
+      bar.innerHTML = `<button type="button" class="hands-penbtn" aria-pressed="false">✎ ${PL.pen}</button><button type="button" class="hands-penclr" hidden>${PL.clear}</button><span class="hands-say" aria-live="polite"></span>`;
+      (!T.id ? T.parentNode.closest('[id]') || T : T.matches('svg, canvas, table') ? (T.closest('.scroll') || T) : T).after(bar);
+      const [btn, clr, sayEl] = bar.children;
+      let on = false, cur = null;
+      const strokes = () => all[key] || (all[key] = []);
+      function place() {
+        const tb = T.getBoundingClientRect(), pb = par.getBoundingClientRect();
+        cv.style.left = (tb.left - pb.left + par.scrollLeft - par.clientLeft) + 'px'; cv.style.top = (tb.top - pb.top + par.scrollTop - par.clientTop) + 'px';
+        const w = tb.width, h = tb.height;
+        cv.style.width = w + 'px'; cv.style.height = h + 'px';
+        const r = window.devicePixelRatio || 1; if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+        draw();
+      }
+      function draw() {
+        const g = cv.getContext('2d'), W = cv.width, H = cv.height; g.clearRect(0, 0, W, H);
+        g.lineWidth = 3 * (window.devicePixelRatio || 1); g.lineCap = g.lineJoin = 'round';
+        cv.style.color = 'var(--ember)'; g.strokeStyle = getComputedStyle(cv).color || '#c8401a';
+        (all[key] || []).forEach(st => { g.beginPath(); for (let i = 0; i < st.length; i += 2) { const x = st[i] * W, y = st[i + 1] * H; i ? g.lineTo(x, y) : g.moveTo(x, y); } if (st.length === 2) g.lineTo(st[0] * W + 1, st[1] * H); g.stroke(); });
+        clr.hidden = !(all[key] && all[key].length);
+      }
+      const rel = e => { const b = cv.getBoundingClientRect(); return [+((e.clientX - b.left) / b.width).toFixed(3), +((e.clientY - b.top) / b.height).toFixed(3)]; };
+      cv.addEventListener('pointerdown', e => { if (!on) return; e.preventDefault(); cv.setPointerCapture(e.pointerId); cur = rel(e); strokes().push(cur); if (strokes().length > 200) strokes().shift(); draw(); });
+      cv.addEventListener('pointermove', e => { if (!cur) return; cur.push(...rel(e)); draw(); });
+      const end = () => { if (!cur) return; cur = null; save(); };
+      cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+      function set(v) { on = v; btn.setAttribute('aria-pressed', String(on)); cv.classList.toggle('on', on); place(); say(sayEl, on ? PL.on : PL.off); }
+      btn.addEventListener('click', () => set(!on));
+      document.addEventListener('keydown', e => { if (on && e.key === 'Escape') set(false); });
+      clr.addEventListener('click', () => { delete all[key]; save(); draw(); say(sayEl, PL.gone); });
+      if (window.ResizeObserver) new ResizeObserver(place).observe(T);
+      window.addEventListener('resize', place); window.addEventListener('beforeprint', place);
+      setTimeout(place, 50);
+    });
+  }
+  const boot = () => { scrub(); pen(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => boot()); else setTimeout(() => boot(), 0);
+
+  return { pt, drag, dial, sortable, chip, dnd, dragPair, say, scrub, pen, reduce, NS };
 })();

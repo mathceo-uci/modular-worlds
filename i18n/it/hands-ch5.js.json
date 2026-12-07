@@ -1,0 +1,22 @@
+[
+{"en": "Chisel: drag it onto a stone", "tr": "Scalpello: trascinalo su una pietra", "k": "js"},
+{"en": "Factor tree", "tr": "Albero dei fattori", "k": "js"},
+{"en": "<div class=\"ctrl\" style=\"margin-top:0\"><div><label for=\"ft-n\">Stone</label><input id=\"ft-n\" type=\"number\" min=\"4\" max=\"9999\" value=\"360\"></div>\n<button type=\"button\" class=\"hands-card\" id=\"ft-chisel\" aria-label=\"", "tr": "<div class=\"ctrl\" style=\"margin-top:0\"><div><label for=\"ft-n\">Pietra</label><input id=\"ft-n\" type=\"number\" min=\"4\" max=\"9999\" value=\"360\"></div>\n<button type=\"button\" class=\"hands-card\" id=\"ft-chisel\" aria-label=\"", "k": "js"},
+{"en": "\">⛏</button><button type=\"button\" id=\"ft-new\">Start over</button></div>\n<div id=\"ft-tree\" class=\"ft-tree\" aria-label=\"", "tr": "\">⛏</button><button type=\"button\" id=\"ft-new\">Ricomincia</button></div>\n<div id=\"ft-tree\" class=\"ft-tree\" aria-label=\"", "k": "js"},
+{"en": "hands-say", "tr": "hands-say", "k": "js"},
+{"en": " is prime: no chisel can split it.", "tr": " è primo: nessuno scalpello può spaccarlo.", "k": "js"},
+{"en": "Drag the chisel onto ", "tr": "Trascina lo scalpello su ", "k": "js"},
+{"en": " pr", "tr": " pr", "k": "js"},
+{"en": " split", "tr": " split", "k": "js"},
+{"en": ", prime", "tr": ", primo", "k": "js"},
+{"en": ", split", "tr": ", spaccato", "k": "js"},
+{"en": ", not prime yet", "tr": ", non ancora primo", "k": "js"},
+{"en": "Only primes are left: ", "tr": "Restano solo primi: ", "k": "js"},
+{"en": ". Start over and cut ", "tr": ". Ricomincia e taglia ", "k": "js"},
+{"en": " a different way: the pieces always come out the same (Theorem 5.5).", "tr": " in un altro modo: i pezzi vengono sempre uguali (Teorema 5.5).", "k": "js"},
+{"en": "button", "tr": "button", "k": "js"},
+{"en": ". Keep cutting the stones that are not prime.", "tr": ". Continua a tagliare le pietre che non sono prime.", "k": "js"},
+{"en": "Where should the chisel split ", "tr": "Dove deve spaccare lo scalpello ", "k": "js"},
+{"en": "? Pick a cut.", "tr": "? Scegli un taglio.", "k": "js"},
+{"en": " is prime: the chisel bounces off.", "tr": " è primo: lo scalpello rimbalza.", "k": "js"}
+]

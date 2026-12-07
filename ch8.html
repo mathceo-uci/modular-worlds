@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="book.css?v=0fca042d4f">
-<link rel="stylesheet" href="hands.css?v=dad865ab64">
-<link rel="stylesheet" href="whatif.css?v=8fc9ac9c04">
+<link rel="stylesheet" href="hands.css?v=523d18459a">
+<link rel="stylesheet" href="whatif.css?v=1bc66bfaf7">
 <style>
 .dial{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:6px auto 0}
 .dial .rim{fill:var(--panel);stroke:var(--line);stroke-width:2}
@@ -299,6 +299,13 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <p style="margin:0">Let <i class="v">p</i> be an odd prime, <i class="v">p</i> − 1 = 2<sup><i class="v">s</i></sup><i class="v">d</i> with <i class="v">d</i> odd, and <i class="v">p</i> ∤ <i class="v">a</i>. In the list <i class="v">a</i><sup><i class="v">d</i></sup>, <i class="v">a</i><sup>2<i class="v">d</i></sup>, <i class="v">a</i><sup>4<i class="v">d</i></sup>, …, <i class="v">a</i><sup>2<sup><i class="v">s</i></sup><i class="v">d</i></sup> (each the square of the one before) mod <i class="v">p</i>, either the first entry is 1, or a −1 appears somewhere before the first 1.</p></div>
 <div class="pf"><p><b>Proof.</b> The last entry is <i class="v">a</i><sup><i class="v">p</i>−1</sup> ≡ 1 (Fermat). If the first entry is not 1, look at the first 1 in the list: the entry just before it is a square root of 1 that is not 1. On a prime clock the only square roots of 1 are ±1 (Chapter 6, Navigator problem 3), so that entry is −1.</p></div>
 <p><b>Catching 561.</b> 560 = 16 · 35. With <i class="v">a</i> = 2 the list is 2<sup>35</sup> ≡ 263, then 166, then 67, then 1. The entry before the first 1 is 67, not ±1: a strange square root of 1 (Corollary 7.7), so 561 is composite. Better still, gcd(67 − 1, 561) = 33 and gcd(67 + 1, 561) = 17 are factors. Repeating this check with several random bases is the <b>Miller–Rabin test</b>, used to find the primes in internet keys; for a composite <i class="v">n</i>, at least three quarters of the bases catch it (proved in more advanced courses).</p>
+<div class="hands-box" id="hands-liars">
+<h3 style="margin-top:0">Throw a base at a ship</h3>
+<p class="small" style="margin-top:0">Drag a base onto a ship (or press a base, then a ship). The keeper runs Fermat's test, and when the lamp says 1, the square-root check too. Each ship keeps a list of what it was hit with.</p>
+<div class="hands-tray" id="lr-tray"></div>
+<div class="lr-ships" id="lr-ships"></div>
+<div class="hands-say" id="lr-say" aria-live="polite"></div>
+</div>
 </div>
 <div>
 <div class="box tool"><h3>Field Station</h3><p style="margin:0">Random numbers from a lamp (the generator behind this book's own map), eight perfect shuffles that put a deck back in order, and how a computer finds a 300-digit prime for a key. <a class="btn" href="field.html#ch8">Open the Field Station</a></p></div>
@@ -316,6 +323,14 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <figure class="spot"><img src="art/spots/c8_necklaces.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of eight strings of three beads, red and blue. Two are all red or all blue. The other six sit in two golden groups of three, each group being one necklace turned three ways. A board reads 2³ − 2 = 2 · 3."><figcaption>Eight strings, two single-colored, six that make two necklaces: 3 divides 2³ − 2.</figcaption></figure>
 <h3>Proof by necklaces</h3>
 <p>Make necklaces of <i class="v">p</i> beads (<i class="v">p</i> prime) using <i class="v">a</i> colours. There are <i class="v">a</i><sup><i class="v">p</i></sup> ways to colour the beads in a row. Of these, <i class="v">a</i> are a single colour. Take any other row and turn it into a necklace: its <i class="v">p</i> rotations are all different rows (if turning by <i class="v">k</i> steps, with 0 &lt; <i class="v">k</i> &lt; <i class="v">p</i>, gave the same row, then since gcd(<i class="v">k</i>, <i class="v">p</i>) = 1 the hops by <i class="v">k</i> visit every bead, and all beads would share one colour). So the non-constant rows fall into groups of exactly <i class="v">p</i>, and <i class="v">p</i> | <i class="v">a</i><sup><i class="v">p</i></sup> − <i class="v">a</i>.</p>
+<div class="hands-box" id="hands-neck">
+<h3 style="margin-top:0">Spin a necklace</h3>
+<p class="small" style="margin-top:0">Tap a bead to change its colour (keyboard: number keys 1 to 8, counting from the top). Drag around the necklace to turn it (keyboard: left and right arrows). The list shows every different row its turns make.</p>
+<div class="ctrl" style="margin-top:0"><div><label for="nk-n">Beads</label><select id="nk-n"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option></select></div>
+<div><label for="nk-c">Colours</label><select id="nk-c"><option value="2" selected>2: red and blue</option><option value="3">3: red, blue and yellow</option></select></div></div>
+<div class="nk-wrap"><svg id="nk-svg" class="nk-svg" viewBox="0 0 220 220" tabindex="0" role="img"></svg><ol class="nk-rows" id="nk-rows" aria-label="Different rows this necklace makes"></ol></div>
+<div class="hands-say" id="nk-say" aria-live="polite"></div>
+</div>
 <h3>Proof by the binomial theorem</h3>
 <p>For 0 &lt; <i class="v">k</i> &lt; <i class="v">p</i>, the binomial coefficient C(<i class="v">p</i>, <i class="v">k</i>) = <i class="v">p</i>!/(<i class="v">k</i>!(<i class="v">p</i> − <i class="v">k</i>)!) is divisible by <i class="v">p</i>: the <i class="v">p</i> on top is not cancelled by anything below. So (<i class="v">a</i> + 1)<sup><i class="v">p</i></sup> ≡ <i class="v">a</i><sup><i class="v">p</i></sup> + 1 (mod <i class="v">p</i>), and by induction on <i class="v">a</i>, if <i class="v">a</i><sup><i class="v">p</i></sup> ≡ <i class="v">a</i> then (<i class="v">a</i> + 1)<sup><i class="v">p</i></sup> ≡ <i class="v">a</i> + 1.</p>
 </div>
@@ -447,7 +462,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
 <script src="book.js?v=910ea83bf6"></script>
-<script src="hands.js?v=9cfa82e9e7"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$,esc,gcd,mod}=MW;
@@ -650,9 +665,11 @@ print([n for n in [341, 561, 1105, 2047, 7919, 2**61 - 1, 2**67 - 1] if probably
 print(power_mod(7, 2026, 1000), pow(7, 2026, 1000))
 print(power_mod(3, 10**100, 10**9 + 7))   # a googol as exponent, instantly`}];
 MW.cells($('#cells'),CELLS,{status:$('#pystat')});
+window.CH8={LH,lhReset,lhFlash,lhReport,powm,chain,gcd,mod};/* for hands-ch8.js */
 }
 </script>
-<script src="whatif.js?v=d39e0cf1f8"></script>
+<script src="hands-ch8.js?v=af3962e578"></script>
+<script src="whatif.js?v=ca893fea99"></script>
 <script src="whatif-ch8.js?v=3f8f968daf"></script>
 <script src="notes.js?v=a53f3edce1"></script>
 <script src="practice.js?v=1c3c0f3088"></script>

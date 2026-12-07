@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="book.css?v=0fca042d4f">
-<link rel="stylesheet" href="hands.css?v=dad865ab64">
+<link rel="stylesheet" href="hands.css?v=523d18459a">
 <style>
 .dance{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;align-items:flex-start;min-height:110px;padding:16px;background:var(--panel);border-radius:12px}
 .pair{display:flex;flex-direction:column;gap:6px}
@@ -232,7 +232,7 @@
 </div>
 <div class="forge">
 <h3 style="margin:0 0 4px">Try to cover the floor</h3>
-<p class="small" style="margin:0 0 10px">Tap a tile, then a neighbouring tile, to lay a rug. Tap a rug to lift it.</p>
+<p class="small" style="margin:0 0 10px">Drag from a tile to a neighbouring tile to lay a rug (or tap one, then the other). Tap a rug to lift it.</p>
 <div class="floor" id="floor" aria-label="8 by 8 floor"></div>
 <p class="verdict" id="fout" aria-live="polite" style="margin-top:10px"></p>
 <div class="ctrl" style="justify-content:center">
@@ -298,6 +298,9 @@
 <div class="crates" id="crates" role="img" aria-label="Crates" style="margin-top:12px"></div>
 <p class="verdict" id="cout" aria-live="polite" style="margin-top:10px"></p>
 <p class="small" id="clist" style="text-align:center;margin:0"></p>
+<h3 style="margin:16px 0 4px">Crates inside crates</h3>
+<p class="small" style="margin:0">Theorem 0.4 with your hands: if a small crate fills a middle one exactly, and the middle one fills a big one, does the small one fill the big one?</p>
+<div class="hands-box" id="hands-crates"></div>
 </div>
 <div class="box lab" style="margin-top:16px"><h3>Lab note: the sugar crate</h3>
 <p>The last crate in the market is stamped C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>: glucose, real sugar, with 6 carbons, 12 hydrogens and 6 oxygens. Into how many identical packets can you split one molecule's atoms? The packet count must divide 6, 12 and 6, so it is 1, 2, 3 or 6.</p>
@@ -327,7 +330,7 @@
 </div>
 <div class="forge">
 <h3 style="margin:0 0 4px">Run the apprentices</h3>
-<p class="small" style="margin:0 0 10px">Predict first. Then watch.</p>
+<p class="small" style="margin:0 0 10px">Predict first. Then watch. Tap any door to see which apprentices touch it.</p>
 <div class="doors" id="doors" aria-label="100 doors"></div>
 <p class="verdict" id="dstat" aria-live="polite" style="margin-top:10px"></p>
 <div class="ctrl" style="justify-content:center">
@@ -485,7 +488,7 @@
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
 <script src="book.js?v=910ea83bf6"></script>
-<script src="hands.js?v=9cfa82e9e7"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$}=MW;
@@ -639,7 +642,8 @@ print("losing piles:", lose)`}],{status:$('#pystat')});
 }
 </script>
 <script src="notes.js?v=a53f3edce1"></script>
+<script src="hands-ch0.js?v=ed0feaaf96"></script>
 <script src="practice.js?v=1c3c0f3088"></script>
-<script src="pairgrid.js?v=c5ca03f3d0"></script>
+<script src="pairgrid.js?v=f3906c89d6"></script>
 </body>
 </html>

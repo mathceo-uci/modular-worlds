@@ -47,6 +47,8 @@
 {"en": "Every odd square from 9 up is in the Book", "tr": "Todo cuadrado impar a partir de 9 está en el Libro", "k": "seg"},
 {"en": "Test the first", "tr": "Probar los primeros", "k": "seg"},
 {"en": "Test it", "tr": "Pruébala", "k": "seg"},
+{"en": "Break a legend by hand", "tr": "Rompe una leyenda con la mano", "k": "seg"},
+{"en": "Thousands of tests can't prove a legend, but one card can break one. Drag number cards onto the legends.", "tr": "Miles de pruebas no pueden demostrar una leyenda, pero una sola carta puede romperla. Arrastra cartas con números sobre las leyendas.", "k": "seg"},
 {"en": "Proof toolkit: examples vs proof", "tr": "Caja de herramientas de demostración: ejemplos vs. demostración", "k": "seg"},
 {"en": "<b>To break</b> a \"for all\" claim, one counterexample is enough. 9 + 13 = 22, and 22 is even, so \"the sum of two Book weights is in the Book\" is broken.", "tr": "<b>Para romper</b> una afirmación de \"para todo\", basta un contraejemplo. 9 + 13 = 22, y 22 es par, así que \"la suma de dos pesos del Libro está en el Libro\" está rota.", "k": "seg"},
 {"en": "<b>To prove</b> a \"for all\" claim, work with a general member: write a Book weight as 4<i class=\"v\">m</i> + 1, never as \"say, 13\". What you show for 4<i class=\"v\">m</i> + 1 holds for every one of them at once.", "tr": "<b>Para demostrar</b> una afirmación de \"para todo\", trabaja con un miembro general: escribe un peso del Libro como 4<i class=\"v\">m</i> + 1, nunca como \"digamos, 13\". Lo que muestres para 4<i class=\"v\">m</i> + 1 vale para todos ellos a la vez.", "k": "seg"},

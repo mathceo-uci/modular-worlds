@@ -48,7 +48,22 @@
 {"en": "hands-ghost", "tr": "hands-ghost", "k": "js"},
 {"en": "id", "tr": "id", "k": "js"},
 {"en": "over", "tr": "over", "k": "js"},
+{"en": "hands-from", "tr": "hands-from", "k": "js"},
+{"en": "hands-over", "tr": "hands-over", "k": "js"},
 {"en": "hands-scrub", "tr": "hands-scrub", "k": "js"},
 {"en": "Drag sideways to change", "tr": "Arraste para os lados para mudar", "k": "js"},
-{"en": "scrubbing", "tr": "scrubbing", "k": "js"}
+{"en": "scrubbing", "tr": "scrubbing", "k": "js"},
+{"en": "Scratch pen", "tr": "Lápis de rascunho", "k": "js"},
+{"en": "Pen on: draw on the figure. Press the button again (or Esc) to stop.", "tr": "Lápis ligado: desenhe na figura. Aperte o botão de novo (ou Esc) para parar.", "k": "js"},
+{"en": "Clear my marks", "tr": "Apagar minhas marcas", "k": "js"},
+{"en": "Pen off.", "tr": "Lápis desligado.", "k": "js"},
+{"en": "Your marks on this figure are cleared.", "tr": "Suas marcas nesta figura foram apagadas.", "k": "js"},
+{"en": "mw-scratch", "tr": "mw-scratch", "k": "js"},
+{"en": "fig", "tr": "fig", "k": "js"},
+{"en": "canvas", "tr": "canvas", "k": "js"},
+{"en": "aria-hidden", "tr": "aria-hidden", "k": "js"},
+{"en": "div", "tr": "div", "k": "js"},
+{"en": "aria-pressed", "tr": "aria-pressed", "k": "js"},
+{"en": "resize", "tr": "resize", "k": "js"},
+{"en": "beforeprint", "tr": "beforeprint", "k": "js"}
 ]

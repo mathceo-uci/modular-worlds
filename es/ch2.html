@@ -9,7 +9,7 @@
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link href="../book.css?v=0fca042d4f" rel="stylesheet">
-<link href="../hands.css?v=dad865ab64" rel="stylesheet">
+<link href="../hands.css?v=523d18459a" rel="stylesheet">
 <style>
 .bk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .bk .pan{display:flex;flex-direction:column;gap:6px}
@@ -60,6 +60,7 @@
 <div class="legend"><span><i style="background:var(--sea)"></i>Libro A</span><span><i style="background:var(--brass)"></i>Libro B</span><span><i style="background:var(--ember)"></i>ambos</span></div>
 <div aria-label="Pesos del Libro A y del Libro B" class="strip" id="cstrip"></div>
 <p aria-live="polite" class="verdict" id="cout" style="margin-top:12px"></p>
+<div class="hands-box" id="hands-lines" style="background:var(--bg)"></div>
 </section>
 </div></header>
 <section class="band"><div class="wrap"><details class="box sched"><summary>Dos calendarios: trimestre (1 sesión) o semestre (3 sesiones)</summary>
@@ -118,7 +119,7 @@
 </div>
 </div></section>
 <section class="band"><div class="wrap"><h2>Ejemplos resueltos y ponte a prueba</h2><div class="exgrid"><div class="ex"><h3>Ejemplo 2.1: mcd y mcm haciendo listas</h3><p><b>Pregunta.</b> Encuentra mcd(24, 36) y mcm(24, 36).</p><p><b>Solución.</b> Divisores de 24: 1, 2, 3, 4, 6, 8, 12, 24. Divisores de 36: 1, 2, 3, 4, 6, 9, 12, 18, 36. El mayor compartido es 12. Múltiplos de 36: 36, 72, … y 72 es el primero al que 24 divide. Así que mcd = 12 y mcm = 72.</p></div><div class="ex"><h3>Ejemplo 2.2: dos Libros que se encuentran</h3><p><b>Pregunta.</b> ¿Se encuentran los Libros (inicio 3, paso 4) e (inicio 5, paso 6)?</p><p><b>Solución.</b> Haz las listas: 3, 7, <b>11</b>, 15, … y 5, <b>11</b>, 17, … Se encuentran en 11, y luego cada mcm(4, 6) = 12 (Teorema 2.2): 11, 23, 35, …</p></div><div class="ex"><h3>Ejemplo 2.3: dos Libros que nunca se encuentran</h3><p><b>Pregunta.</b> ¿4<i class="v">n</i> + 1 y 4<i class="v">n</i> + 3 comparten algún número alguna vez?</p><p><b>Solución.</b> Los pasos tienen mcd 4, y los inicios difieren en 2. Como 4 no divide a 2, el Teorema 2.3 dice que nunca.</p></div></div><div class="box cy"><h3>Ponte a prueba</h3><p class="small" style="margin:0 0 4px">Escribe una respuesta y presiona Revisar. Si todavía no está bien, aparece una pista.</p><div class="cyq" data-a="6" data-hint="Haz la lista de los divisores de 18 y quédate con los que dividen a 30." data-kind="num" data-show="6"><label for="cy14">mcd(18, 30) = ?</label><div class="row2"><input autocomplete="off" id="cy14"><button class="ck">Revisar</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="90" data-hint="Recorre los múltiplos de 30 hasta que 18 divida a uno." data-kind="num" data-show="90"><label for="cy15">mcm(18, 30) = ?</label><div class="row2"><input autocomplete="off" id="cy15"><button class="ck">Revisar</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="22" data-hint="Haz la lista de unas cuantas páginas de cada Libro." data-kind="num" data-show="22 (2, 12, 22 y 7, 22), y luego cada 30"><label for="cy16">Los Libros (inicio 2, paso 10) e (inicio 7, paso 15): ¿cuál es su primer peso compartido?</label><div class="row2"><input autocomplete="off" id="cy16"><button class="ck">Revisar</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="no" data-hint="Compara mcd(6, 9) con la diferencia de los inicios." data-kind="word" data-show="no: mcd(6, 9) = 3 no divide a 2 − 1 = 1"><label for="cy17">¿Se encuentran alguna vez los Libros (inicio 1, paso 6) e (inicio 2, paso 9)? (sí o no)</label><div class="row2"><input autocomplete="off" id="cy17"><button class="ck">Revisar</button></div><div aria-live="polite" class="fb"></div></div></div></div></section>
-<section class="band"><div class="wrap"><aside aria-labelledby="n-f13" class="box note"><span class="nk">Nota de paradoja</span><h3 id="n-f13">El viernes 13 es el 13 más común</h3><p>El 13 de un mes debería caer en cada día de la semana con la misma frecuencia, una vez de cada siete.</p><div class="guess" data-for="rv-f13" data-right="b"><span class="q">¿El 13 tiene la misma probabilidad de caer en cualquier día de la semana?</span><button aria-pressed="false" data-g="a">Sí, se empareja</button><button aria-pressed="false" data-g="b">No</button></div><div class="reveal" hidden id="rv-f13"><p class="verdict" data-msg="En el ciclo de 400 años del calendario hay 4800 días 13, y el viernes se lleva la mayor parte: 688."></p><div aria-label="Días 13 en un ciclo de 400 años, por día de la semana: domingo 687, lunes 685, martes 685, miércoles 687, jueves 684, viernes 688, sábado 684." class="nout" id="f13bars" role="img"></div><div class="ctrl"><div><label for="f13y">Año</label><input id="f13y" max="3000" min="1600" type="number" value="2027"></div><button id="f13go">Busca sus viernes 13</button></div><div aria-live="polite" class="nout" id="f13out"></div><p style="margin-top:10px"><b>Por qué.</b> La regla de los años bisiestos se repite cada 400 años, y esos 400 años tienen 146,097 días, exactamente 20,871 semanas: ahí es cuando el calendario y la semana vuelven a encontrarse, un múltiplo común como los de este capítulo. Así que todo el patrón se repite con las mismas cuentas para siempre. Y 4800 = 7 · 685 + 5, así que los días 13 no pueden repartirse por igual entre los 7 días de la semana: algunos días tienen que llevarse más. Extra: todo año tiene al menos un viernes 13. ¿Ves por qué?</p></div></aside></div></section>
+<section class="band"><div class="wrap"><aside aria-labelledby="n-f13" class="box note"><span class="nk">Nota de paradoja</span><h3 id="n-f13">El viernes 13 es el 13 más común</h3><p>El 13 de un mes debería caer en cada día de la semana con la misma frecuencia, una vez de cada siete.</p><div class="guess" data-for="rv-f13" data-right="b"><span class="q">¿El 13 tiene la misma probabilidad de caer en cualquier día de la semana?</span><button aria-pressed="false" data-g="a">Sí, se empareja</button><button aria-pressed="false" data-g="b">No</button></div><div class="reveal" hidden id="rv-f13"><p class="verdict" data-msg="En el ciclo de 400 años del calendario hay 4800 días 13, y el viernes se lleva la mayor parte: 688."></p><div aria-label="Días 13 en un ciclo de 400 años, por día de la semana: domingo 687, lunes 685, martes 685, miércoles 687, jueves 684, viernes 688, sábado 684." class="nout" id="f13bars" role="img"></div><div class="ctrl"><div><label for="f13y">Año</label><input id="f13y" max="3000" min="1600" type="number" value="2027"></div><button id="f13go">Busca sus viernes 13</button></div><div aria-live="polite" class="nout" id="f13out"></div><h3 style="margin-top:14px">Gira la rueda de 400 años</h3><p class="small">Cada marca de la rueda es un año, y una vuelta completa es el ciclo de 400 años del calendario. Gírala y mira cómo los doce días 13 se mueven entre los días de la semana.</p><div class="hands-box" id="hands-f13"></div><p style="margin-top:10px"><b>Por qué.</b> La regla de los años bisiestos se repite cada 400 años, y esos 400 años tienen 146,097 días, exactamente 20,871 semanas: ahí es cuando el calendario y la semana vuelven a encontrarse, un múltiplo común como los de este capítulo. Así que todo el patrón se repite con las mismas cuentas para siempre. Y 4800 = 7 · 685 + 5, así que los días 13 no pueden repartirse por igual entre los 7 días de la semana: algunos días tienen que llevarse más. Extra: todo año tiene al menos un viernes 13. ¿Ves por qué?</p></div></aside></div></section>
 <section class="band alt" id="arena"><div class="wrap game">
 <div>
 <h2>Arena: Carrera de choques <span class="path core">Esencial</span></h2>
@@ -209,8 +210,8 @@
 <section class="band"><div class="wrap pager"><a href="ch1.html">← Capítulo 1: Mojadito</a><a href="index.html">Contenido</a><a href="ch3.html">Capítulo 3: La Forja de Euclides →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 2 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=f79bb46f0f"></script>
-<script src="hands.js?v=68f22a8e9f"></script>
+<script src="book.js?v=910ea83bf6"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$,gcd,lcm}=MW;
@@ -283,7 +284,8 @@ for a, b in [(4, 6), (6, 9), (12, 18), (7, 13), (20, 30), (21, 6)]:
 {status:$('#pystat')});
 }
 </script>
-<script src="notes.js?v=dfdd5812a1"></script>
-<script src="practice.js?v=abb284ee81"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="hands-ch2.js?v=0cafe6acc5"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
 </body>
 </html>

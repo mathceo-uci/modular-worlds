@@ -9,7 +9,7 @@
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link href="../book.css?v=0fca042d4f" rel="stylesheet">
-<link href="../hands.css?v=dad865ab64" rel="stylesheet">
+<link href="../hands.css?v=523d18459a" rel="stylesheet">
 <style>
 .tolls{display:grid;gap:4px;margin:10px 0}
 .tolls button{min-height:38px;padding:0;font-family:"Roboto Mono",monospace;font-size:14px;border-radius:7px}
@@ -59,11 +59,11 @@
 </div>
 <section aria-labelledby="tb-h" class="forge">
 <h3 id="tb-h" style="margin:0 0 4px">O quadro de pedágios</h3>
-<p class="small" style="margin:0">Cada coluna reúne os pedágios com a mesma sobra mod a moeda menor. Aperte um pedágio para ver como pagá-lo.</p>
+<p class="small" style="margin:0">Cada coluna tem os pedágios com o mesmo resto módulo a moeda menor. Aperte um pedágio para ver como pagar. Arraste o canto para os lados para reorganizar o quadro em mais ou menos colunas (uma nova moeda menor), ou para cima e para baixo para mudar a moeda maior.</p>
 <div class="ctrl" style="margin-top:8px">
 <div><label for="tpair">Moedas</label><select id="tpair"><option value="5,7">5 e 7 (o Delta)</option><option value="3,5">3 e 5</option><option value="4,7">4 e 7</option><option value="3,8">3 e 8</option><option value="5,8">5 e 8</option><option value="6,9">6 e 9</option></select></div>
 </div>
-<div aria-label="Quadro de pedágios" class="tolls" id="tolls" role="group"></div>
+<div style="position:relative;padding:0 36px 36px 0"><div aria-label="Quadro de pedágios" class="tolls" id="tolls" role="group"></div><button aria-label="Mude as moedas: arraste este canto ou use as setas. Direita e esquerda mudam a moeda menor (o número de colunas); baixo e cima, a moeda maior" class="mw-grip" id="tollgrip" type="button"></button></div>
 <div class="legend2"><span><i></i>pagável</span><span><i class="no"></i>não pagável</span><span><i class="stair"></i>primeiro pagável da sua coluna</span><span><i class="frob"></i>o último pedágio que ninguém consegue pagar</span></div>
 <div aria-live="polite" class="status st2" id="tstat" style="margin-top:10px"></div>
 </section>
@@ -258,8 +258,8 @@ oxigênio:   2y = 2z + w</div>
 <section class="band"><div class="wrap pager"><a href="ch3.html">← Capítulo 3: A Forja de Euclides</a><a href="index.html">Sumário</a><a href="ch5.html">Capítulo 5: Os Picos Primos →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 4 · rascunho · UCI Math CEO<br><span class="credit">Estilo aquarela inspirado nas ilustrações de Roberto Forero para o Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=17c5a967e8"></script>
-<script src="hands.js?v=1aa037f233"></script>
+<script src="book.js?v=910ea83bf6"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$,esc,gcd,egcd}=MW;
@@ -286,6 +286,9 @@ $('#tolls').addEventListener('click',e=>{const bt=e.target.closest('button');if(
   $('#tstat').textContent=w.length?`Pedágio ${T.sel}: ${w.length} maneira${w.length>1?'s':''} de pagar. `+w.map(([x,y])=>`${x}×${T.a} + ${y}×${T.b}`).join(';  '):`Pedágio ${T.sel} não pode ser pago com ${T.a}s e ${T.b}s.`+(gcd(T.a,T.b)===1&&T.sel<=T.a*T.b-T.a-T.b?` Mas o seu espelho, o ${T.a*T.b-T.a-T.b-T.sel} pode ser pago.`:'')});
 $('#tpair').addEventListener('change',e=>{[T.a,T.b]=e.target.value.split(',').map(Number);T.sel=-1;drawTolls()});
 drawTolls();
+/* hands-on: drag the corner to change the coins and restack the columns */
+MW.resizeHandle($('#tollgrip'),{get:()=>[T.a,T.b],set:(a,b)=>{if(b<=a)b=a+1;T.a=a;T.b=b;T.sel=-1;const v=a+','+b,sel=$('#tpair');if(![...sel.options].some(o=>o.value===v)){const o=document.createElement('option');o.value=v;o.textContent=`${a} e ${b}`;sel.appendChild(o)}sel.value=v;drawTolls()},
+  cell:()=>{const t=$('#tolls button');return t?[t.offsetWidth+4,t.offsetHeight+4]:[40,30]},min:[2,3],max:[12,15],label:(a,b)=>`${a} e ${b}`});
 
 /* ---------- prophecies ---------- */
 MW.cards($('#cards'),[
@@ -441,6 +444,6 @@ def unpayable(coins, limit=500):
 MW.cells($('#cells'),CELLS,{setup:SETUP,status:$('#pystat')});
 }
 </script>
-<script src="practice.js?v=0feca3eda1"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
 </body>
 </html>

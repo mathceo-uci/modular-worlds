@@ -25,7 +25,7 @@ function draw(msg){
 }
 window.addEventListener('resize',()=>draw(''+$('.pg-msg').textContent));
 function setSize(w,h){W=Math.max(1,Math.min(9,w));H=Math.max(1,Math.min(7,h));pairs=[];sel=null;auto=null;focus=[0,0];$('#pgAuto').textContent='Show me a way';
-  draw(`Click two neighbouring dots to bond them into a pair. Leave as few dots as you can.`)}
+  draw(`Drag from a dot to a neighbour (or click both) to bond them into a pair. Leave as few dots as you can.`)}
 function pick(r,c,fromKey){auto=null;$('#pgAuto').textContent='Show me a way';const m=partner(),k=key(r,c);
   if(m.has(k)){const p=m.get(k);pairs=pairs.filter(([a,b])=>!((a[0]===r&&a[1]===c)||(b[0]===r&&b[1]===c)));sel=null;draw('Pair undone.');return}
   if(!sel){sel=[r,c];draw('Now click a neighbour of the gold dot: left, right, above or below.');return}

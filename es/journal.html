@@ -9,6 +9,7 @@
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <link href="../book.css?v=0fca042d4f" rel="stylesheet">
+<link href="../hands.css?v=523d18459a" rel="stylesheet">
 <style>
 .jl-lang{display:flex;gap:6px;margin-top:12px}
 .jl-lang button[aria-pressed=true]{background:var(--sea);color:var(--bg);border-color:var(--sea)}
@@ -84,6 +85,13 @@
 .vcard .mine,.vcard .open{font-size:14px;color:var(--mute);margin:2px 0}
 .vcard.opened{border-left-color:var(--sea)}
 .vcard.opened .tag{color:var(--sea)}
+.vcard{position:relative}.vcard.sealed{padding-right:96px;min-height:96px}
+.vseal{position:absolute;right:6px;top:6px}.vseal .stampsvg{width:84px;height:84px}
+.vcard.ready{outline:2px dashed var(--sea);outline-offset:2px}.vcard.over{outline:3px solid var(--brass);background:var(--brass-soft)}
+.vcard:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.jl-settler{display:flex;flex-direction:column;align-items:flex-start;gap:2px;max-width:280px;text-align:left;padding:8px 10px;font-family:Roboto,sans-serif;font-weight:400;font-size:14px}
+.jl-settler b{font-size:15px}
+@media print{#jl-seal{display:none}}
 /* rooms */
 .rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .room{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px 6px;border-radius:12px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;background:var(--bg)}
@@ -161,6 +169,10 @@
 <h2 data-t="La Bóveda|La Bóveda"></h2>
 <p data-t="Las siete cartas de la Bóveda que sellaste en el Capítulo 1, con qué tan seguro estabas. Cada una se abre en una isla posterior; la carta se vuelve verde azulado cuando llegas a esa isla.|Las siete cartas de la Bóveda que sellaste en el Capítulo 1, con qué tan seguro estabas. Cada una se abre en una isla posterior; la carta se vuelve azul verdoso cuando llegas a esa isla."></p>
 <div class="vault" data-nosearch id="jl-vault"></div>
+<div class="hands-box" data-nosearch id="jl-seal"><h3 data-t="Resolver la Bóveda|Resolver la Bóveda" style="margin-top:0"></h3>
+<p class="small" data-t="Cada isla que alcanzas te da el resultado que resuelve una carta de la Bóveda. Arrástralo a la carta que resuelve (o púlsalo y luego la carta), y el sello de cera la marca: cumplida o rota.|Cada isla que alcanzas te da el resultado que resuelve una carta de la Bóveda. Arrástralo a la carta que resuelve (o púlsalo y luego la carta), y el sello de cera la marca: cumplida o rota."></p>
+<div class="hands-tray" id="jl-settlers"></div>
+<p aria-live="polite" class="say" id="jl-sealsay"></p></div>
 </div></section>
 <section class="band" id="rooms"><div class="wrap">
 <h2 data-t="Laboratorios y salas|Laboratorios y salas"></h2>
@@ -205,7 +217,8 @@
 <section class="band"><div class="wrap pager"><a data-t="Contenido|Contenido" href="index.html"></a><a data-t="Todos los laboratorios y salas|Todos los laboratorios y salas" href="rooms.html"></a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · <span data-t="Diario de viaje|Diario de viaje"></span> · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
 <script src="journal.js?v=b6801dcd77"></script>
-<script src="book.js?v=f79bb46f0f"></script>
+<script src="book.js?v=910ea83bf6"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const Jn = window.MWJournal, {esc} = MW;
@@ -224,6 +237,15 @@ const VAULT = [
  ['v5', 5, 'Todo peso del Libro se descompone en primos del Libro de una sola manera.', 'Todo peso del Libro se descompone en primos del Libro de una sola manera.'],
  ['v6', 7, 'Cada fecha del Tzolk’in maya de 260 días acaba encontrándose con cada fecha del Haab’ de 365 días.', 'Cada fecha del Tzolk’in maya de 260 días acaba encontrándose con cada fecha del Haab’ de 365 días.'],
  ['v7', 10, 'Todo número primo del Libro del Agua es suma de dos cuadrados.', 'Todo número primo del Libro del Agua es suma de dos cuadrados.']];
+/* the result that settles each Vault card (V7 waits for Chapter 10) */
+const SETTLE = [
+ ['v1', 1, true, 'Teorema 1.3', 'Teorema 1.3', 'El producto de dos pesos del Libro es un peso del Libro.', 'El producto de dos pesos del Libro es un peso del Libro.'],
+ ['v2', 2, false, 'Teorema 2.3', 'Teorema 2.3', 'Si dos Libros comparten un peso, mcd(d, e) | s − t. Así que 4n + 1 y 4n + 3 nunca se encuentran: 4 no divide a 2.', 'Si dos Libros comparten un peso, mcd(d, e) | s − t. Así que 4n + 1 y 4n + 3 nunca se encuentran: 4 no divide a 2.'],
+ ['v3', 3, true, 'Corolario 3.3', 'Corolario 3.3', 'Una cuenta t se equilibra con pesas a y b exactamente cuando mcd(a, b) | t, y mcd(5, 7) = 1.', 'Una cuenta t se equilibra con pesas a y b exactamente cuando mcd(a, b) | t, y mcd(5, 7) = 1.'],
+ ['v4', 4, true, 'Corolario 4.4', 'Corolario 4.4', 'Con monedas coprimas a y b, el mayor peaje que no se puede pagar es ab − a − b: 23 para 5 y 7.', 'Con monedas coprimas a y b, el mayor peaje que no se puede pagar es ab − a − b: 23 para 5 y 7.'],
+ ['v5', 5, false, 'Un contraejemplo', 'Un contraejemplo', '441 = 9 · 49 = 21 · 21, y 9, 21 y 49 son primos del Libro.', '441 = 9 · 49 = 21 · 21, y 9, 21 y 49 son primos del Libro.'],
+ ['v6', 7, false, 'Proposición 7.5', 'Proposición 7.5', 'La posición t del Tzolk’in y la h del Haab’ coinciden solo si t ≡ h (mód 5): 18 980 de los 94 900 pares.', 'La posición t del Tzolk’in y la h del Haab’ coinciden solo si t ≡ h (mód 5): 18 980 de los 94 900 pares.']];
+const SEALS = () => readKey('mw-seals') || {};
 const SURE = [['100 % seguro de que es verdad', '100 % seguro de que es verdad'], ['Creo que es verdad', 'Creo que es verdad'], ['Creo que se romperá', 'Creo que se romperá']];
 const INKS = ['sea', 'brass', 'ember'];
 
@@ -296,6 +318,22 @@ $('#jl-petctl').addEventListener('click', e => {
 $('#jl-petrand').addEventListener('click', () => setPet(P => { PETKEYS.forEach(([k]) => { P[k] = PET[k][Math.floor(Math.random() * PET[k].length)][0]; }); P.on = true; }));
 $('#jl-petname').addEventListener('input', e => setPet(P => { P.name = e.target.value.trim(); }));
 
+let sealWired = false;
+function wireSeal() {
+  if (sealWired || !window.HANDS || !$('#jl-seal')) return; sealWired = true;
+  const root = $('#vault');
+  root.addEventListener('keydown', e => { const c = e.target.closest('.vcard'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); c.click(); } });
+  HANDS.dnd({ root, chip: '.jl-settler', slot: '.vcard', slots: () => [...root.querySelectorAll('.vcard')], status: $('#jl-sealsay'),
+    drop(c, card) {
+      const s = SETTLE.find(x => x[0] === c.dataset.s), v = card.dataset.v, k = +v.slice(1);
+      if (v !== s[0]) { HANDS.say($('#jl-sealsay'), T(`${s[3]} no resuelve la carta V${k}. Léelas otra vez: ¿de qué habla cada una?`, `${s[4]} no resuelve la carta V${k}. Léelas otra vez: ¿de qué habla cada una?`)); return; }
+      let all = {}; try { all = JSON.parse(localStorage.getItem('mw-seals') || '{}') || {}; } catch (e) {}
+      all[v] = { d: new Date().toISOString().slice(0, 10) }; try { localStorage.setItem('mw-seals', JSON.stringify(all)); } catch (e) {}
+      render();
+      HANDS.say($('#jl-sealsay'), s[2] ? T(`Resuelta: la carta V${k} se cumple (${s[3]}).`, `Resuelta: la carta V${k} se cumple (${s[4]}).`) : T(`Resuelta: la carta V${k} está rota (${s[3]}).`, `Resuelta: la carta V${k} está rota (${s[4]}).`));
+      const nc = root.querySelector(`.vcard[data-v="${v}"]`); if (nc) nc.focus();
+    } });
+}
 function render() {
   const J = Jn.get(), S = J.stamps;
   document.documentElement.lang = L();
@@ -350,10 +388,16 @@ function render() {
   $('#jl-vault').innerHTML = VAULT.map(([id, ch, en, es], k) => {
     const isl = Jn.ISLANDS[ch], reached = isl.page && S['visit:' + isl.page];
     const mine = vd[id] !== undefined ? SURE[+vd[id]] : null;
-    return `<div class="vcard${reached ? ' opened' : ''}"><div class="tag">${esc(T('Carta de la Bóveda V', 'Carta de la Bóveda V') + (k + 1))}</div><p>${esc(T(en, es))}</p>
+    const sl = SEALS()[id], st = sl && SETTLE.find(x => x[0] === id), seal = st ? `<span class="vseal">${stampSvg('vs' + k, 'V' + (k + 1), [(st[2] ? T('Cumplida', 'Cumplida') : T('Rota', 'Rota')).toUpperCase(), T(st[3], st[4]).toUpperCase()], true, st[2] ? 'sea' : 'ember', ((k * 37) % 17) - 8, 84)}</span>` : '';
+    return `<div class="vcard${reached ? ' opened' : ''}${st ? ' sealed' : ''}" data-v="${id}" tabindex="0" role="button" aria-label="${esc(T('Carta de la Bóveda V', 'Carta de la Bóveda V') + (k + 1) + ': ' + T(en, es) + (st ? ' ' + (st[2] ? T('Resuelta: cumplida.', 'Resuelta: cumplida.') : T('Resuelta: rota.', 'Resuelta: rota.')) : ''))}">${seal}<div class="tag">${esc(T('Carta de la Bóveda V', 'Carta de la Bóveda V') + (k + 1))}</div><p>${esc(T(en, es))}</p>
       <p class="mine">${esc(mine ? T('La sellaste como: ', 'La sellaste como: ') + T(mine[0], mine[1]) : T('Aún sin sellar (séllala en el Capítulo 1).', 'Aún sin sellar (séllala en el Capítulo 1).'))}</p>
       <p class="open">${esc(reached ? T(`Se abre en el Capítulo ${ch}: you have reached it. ✓`, `Se abre en el Capítulo ${ch}: ya llegaste. ✓`) : T(`Se abre en el Capítulo ${ch}: ${isl.en}.`, `Se abre en el Capítulo ${ch}: ${isl.es}.`))}</p></div>`;
   }).join('');
+  if ($('#jl-settlers')) {
+    const sealed = SEALS(), have = SETTLE.filter(([v, ch]) => { const isl = Jn.ISLANDS[ch]; return isl.page && S['visit:' + isl.page] && !sealed[v]; });
+    $('#jl-settlers').innerHTML = have.length ? have.map(([v, ch, ok, en, es, ten, tes]) => `<button type="button" class="hands-card jl-settler" data-s="${v}" aria-label="${esc(T(en, es) + ': ' + T(ten, tes))}"><b>${esc(T(en, es))}</b><span>${esc(T(ten, tes))}</span></button>`).join('')
+      : `<span class="small">${esc(Object.keys(sealed).length >= SETTLE.length ? T('Todas las cartas que se pueden resolver hasta ahora están marcadas. La carta V7 espera al Capítulo 10.', 'Todas las cartas que se pueden resolver hasta ahora están marcadas. La carta V7 espera al Capítulo 10.') : T('Llega a otra isla para encontrar el siguiente resultado.', 'Llega a otra isla para encontrar el siguiente resultado.'))}</span>`;
+  }
 
   /* rooms */
   $('#jl-rooms').innerHTML = Jn.ROOMS.map((r, k) => { const v = S['visit:' + r.page];
@@ -365,7 +409,9 @@ function render() {
   const routes = Object.values(lab.routes || {}).reduce((s, r) => s + (Array.isArray(r) ? r.length : typeof r === 'object' && r ? Object.keys(r).length : 0), 0);
   $('#jl-lab').innerHTML = `<li>${esc(T('Afirmaciones demostradas en el Laboratorio: ', 'Afirmaciones probadas en el Laboratorio: '))}<b>${(lab.proven || []).length}</b></li>`
     + (routes ? `<li>${esc(T('Rutas de demostración redactadas: ', 'Rutas de prueba redactadas: '))}<b>${routes}</b></li>` : '')
-    + `<li>${esc(T('Demostraciones rotas reparadas en el Expediente: ', 'Pruebas rotas reparadas en los Casos: '))}<b>${Object.keys(cb).length}</b></li>`;
+    + `<li>${esc(T('Demostraciones rotas reparadas en el Expediente: ', 'Pruebas rotas reparadas en los Casos: '))}<b>${Object.keys(cb).length}</b></li>`
+    + (Object.keys(readKey('mw-scratch') || {}).length ? `<li>${esc(T('Figuras con tus marcas de lápiz: ', 'Figuras con tus marcas de lápiz: '))}<b>${Object.keys(readKey('mw-scratch') || {}).length}</b></li>` : '')
+    + (Object.keys(readKey('mw-seals') || {}).length ? `<li>${esc(T('Cartas de la Bóveda resueltas: ', 'Cartas de la Bóveda resueltas: '))}<b>${Object.keys(readKey('mw-seals') || {}).length}</b></li>` : '');
   $('#jl-tried').innerHTML = li(Object.entries(S).filter(([k]) => k.startsWith('tried:') && !Jn.ISLANDS.some(i => i.page && k.startsWith('tried:' + i.page + '#'))).sort(byDate)
     .map(([k, x]) => `<li><a href="${esc(x.href || '#')}">${esc(pick(x))}</a> <span class="d">${esc(T(x.wen || '', x.wes || ''))}</span></li>`), T('Nada todavía. Cada sala tiene algo con qué jugar.', 'Nada todavía. Cada sala tiene algo con qué jugar.'));
 
@@ -432,7 +478,7 @@ $('#jl-pack').addEventListener('click', () => { const f = download(); $('#jl-cle
 $('#jl-clear').addEventListener('click', () => { Jn.clearAll(); $('#jl-clear').hidden = true; render();
   say('#jl-say3', T('Listo. Este navegador ahora tiene un diario en blanco.', 'Listo. Este navegador ahora tiene un diario en blanco.'), 'ok'); });
 
-render();
+render();wireSeal();
 }
 </script>
 </body>

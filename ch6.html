@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="book.css?v=0fca042d4f">
-<link rel="stylesheet" href="hands.css?v=dad865ab64">
+<link rel="stylesheet" href="hands.css?v=523d18459a">
 <style>
 .dial{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:6px auto 0}
 .dial .rim{fill:var(--panel);stroke:var(--line);stroke-width:2}
@@ -218,7 +218,10 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <div class="ctrl" style="margin-top:0">
 <div><label for="tm">Clock (m)</label><select id="tm"></select></div>
 </div>
-<div class="scroll"><table class="mtab" id="mtab"></table></div>
+<div style="position:relative;padding:0 36px 36px 0;width:fit-content;max-width:100%"><div class="scroll"><table class="mtab" id="mtab"></table></div><button class="mw-grip" id="mtgrip" type="button" aria-label="Change the clock: drag this corner, or use the arrow keys, to make the table bigger or smaller"></button></div>
+<p class="small" style="margin:6px 0 2px">Lay a row on the strip: drag a row label (like ★ 3) down onto the strip, or press it and then the strip. Each cell of the row drops onto its own mark.</p>
+<div class="mt-strip hands-slot" id="mt-strip" tabindex="0" role="button" aria-describedby="mt-say"></div>
+<div class="hands-say" id="mt-say" aria-live="polite"></div>
 <p class="small">Cells that land on 1 are outlined and bold. A row with a 1 belongs to a number that has an inverse; its label is marked with ★. Rows without ★ have no 1 at all, and every such row also has a 0 somewhere other than column 0.</p>
 <div class="status st2" id="tstat" aria-live="polite"></div>
 <h3>Try it: the inverse finder</h3>
@@ -299,6 +302,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <button class="primary" id="kadd">Add the check digit</button>
 <button id="kchk">Inspect as a full code</button>
 </div>
+<p class="small" style="margin:6px 0 0">Be the forger yourself: drag a digit sideways onto its neighbour to swap them, or up and down to change it (keyboard: arrows up and down change a digit, Alt with left or right swaps).</p>
 <div class="digits" id="kdig" aria-label="Digits of the code"></div>
 <div class="status st2" id="kres" aria-live="polite"></div>
 <div class="ctrl">
@@ -452,7 +456,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
 <script src="book.js?v=910ea83bf6"></script>
-<script src="hands.js?v=9cfa82e9e7"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$,esc,gcd,egcd,mod}=MW;
@@ -521,6 +525,26 @@ function drawT(){const m=+$('#tm').value;const unit=a=>gcd(a,m)===1;
   const Z=[];for(let a=1;a<m;a++)if(!unit(a))Z.push(a);
   $('#tstat').textContent=`${U.length} of the ${m-1} nonzero marks have inverses:\n${U.join(', ')}`+(Z.length?`\nNo inverse: ${Z.join(', ')} (each shares a factor with ${m}).`:`\n${m} is prime: every nonzero mark has an inverse.`)}
 $('#tm').addEventListener('change',drawT);drawT();
+MW.resizeHandle($('#mtgrip'),{get:()=>{const m=+$('#tm').value;return[m,m]},set:(c,r)=>{const m0=+$('#tm').value,m=c!==m0?c:r;$('#tm').value=m;$('#tm').dispatchEvent(new Event('change'))},
+  cell:()=>{const t=$('#mtab td');return t?[t.offsetWidth,t.offsetHeight]:[30,30]},min:[2,2],max:[15,15],label:c=>`${c}-clock`});
+/* hands-on: lay a row of the times table on a one-row strip */
+if(window.HANDS){const ST=$('#mt-strip'),SAY=$('#mt-say');
+  const L={strip:'The strip: marks 0 to ',row:'Row ',lay:'. Press, then press the strip to lay it.'};
+  function strip(a){const m=+$('#tm').value,cnt=Array(m).fill(0);if(a!=null)for(let b=0;b<m;b++)cnt[a*b%m]++;
+    ST.innerHTML=cnt.map((c,v)=>`<span class="${a==null?'':c===0?'miss':c>1?'many':'once'}"><b>${v}</b><i>${a==null?'':c===0?'–':'×'+c}</i></span>`).join('');
+    ST.setAttribute('aria-label',L.strip+(m-1))}
+  function lay(a){const m=+$('#tm').value,g=gcd(a,m);strip(a);const miss=[],hit=[];for(let v=0;v<m;v++)(v%g?miss:hit).push(v);
+    let t;
+    if(g===1){let x=0;for(let b=0;b<m;b++)if(a*b%m===1)x=b;
+      t=`Row ${a} covers every mark exactly once: a shuffle of 0 to ${m-1}. So the 1 is there too (column ${x}), and ${a}⁻¹ = ${x} on the ${m}-clock.`}
+    else if(a===0)t=`Row 0 piles all ${m} cells on mark 0. Every other mark is missing.`;
+    else t=`Row ${a} only lands on multiples of ${g} = gcd(${a}, ${m}): ${hit.join(', ')}. Each of those is hit ${g} times; the other marks are missing, 1 among them, so ${a} has no inverse (Theorem 6.7).`;
+    HANDS.say(SAY,t)}
+  function tag(){$('#mtab').querySelectorAll('tbody th[scope=row]').forEach((th,a)=>{th.classList.add('mt-grab');th.tabIndex=0;th.setAttribute('role','button');th.dataset.a=a;th.setAttribute('aria-label',L.row+a+L.lay)})}
+  const T=$('#mtab');T.addEventListener('keydown',e=>{const th=e.target.closest('th.mt-grab');if(th&&(e.key==='Enter'||e.key===' ')){e.preventDefault();th.click()}});
+  ST.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ST.click()}});
+  HANDS.dnd({root:T.closest('div:not(.scroll)'),chip:'th.mt-grab',slot:'#mt-strip',slots:()=>[ST],status:SAY,drop(th){lay(+th.dataset.a)}});
+  $('#tm').addEventListener('change',()=>{tag();strip(null);SAY.textContent=''});tag();strip(null)}
 
 /* ---------- inverse finder ---------- */
 function invRun(){const a0=int('#ia',-99999,99999,17),m=int('#im',2,99999,60);const a=mod(a0,m);
@@ -609,6 +633,29 @@ $('#kswap').addEventListener('click',()=>{if(!needCode())return;const S=SCH[$('#
   if(!pairs.length){$('#ktam').textContent='Every neighbour pair is equal, so swaps change nothing.';return}
   const i=pairs[Math.floor(Math.random()*pairs.length)];const t=K.code.slice();[t[i],t[i+1]]=[t[i+1],t[i]];const r=inspect(t);K.bad=[i,i+1];const save=K.code;K.code=t;drawK();K.code=save;
   $('#ktam').textContent=`El Gran Pesado swaps digits ${i+1} and ${i+2} (${S.sym(save[i])} and ${S.sym(save[i+1])}).\n${r.txt}\n${r.ok?'He got away with it!':'Caught! The inspector refuses the code.'}`});
+/* hands-on: be the forger. Drag a digit sideways onto its neighbour to swap them, or up/down to smudge it */
+if(window.HANDS){const D=$('#kdig');D.style.touchAction='none';
+  const isb=()=>$('#ksch').value==='isbn';
+  const tag=()=>D.querySelectorAll('span').forEach((e,i)=>{e.tabIndex=0;e.dataset.i=i});
+  new MutationObserver(tag).observe(D,{childList:true});
+  ['#kadd','#kchk','#ktypo','#kswap','#ksch'].forEach(id=>$(id)&&$(id).addEventListener(id==='#ksch'?'change':'click',()=>{K.f=null}));
+  const cur=()=>K.f&&K.f.length===K.code.length?K.f:K.code;
+  function forge(t,what){K.f=t;const bad=[];t.forEach((d,i)=>{if(d!==K.code[i])bad.push(i)});const r=inspect(t);K.bad=bad;const save=K.code;K.code=t;drawK();tag();K.code=save;
+    $('#ktam').textContent=`${what}\n${r.txt}\n`+(!bad.length?'Back to the original code.':r.ok?'Your forgery passes the check!':'Caught! The inspector refuses your code.')}
+  function swap(i,j){const c=cur();if(j<0||j>=c.length||!needCode())return;const S=SCH[$('#ksch').value],t=c.slice();[t[i],t[j]]=[t[j],t[i]];
+    forge(t,`You swap digits ${Math.min(i,j)+1} and ${Math.max(i,j)+1}.`);const e=D.querySelector(`[data-i="${j}"]`);if(e)e.focus()}
+  function smudge(i,d){const c=cur();if(!needCode())return;const S=SCH[$('#ksch').value],mx=isb()&&i===c.length-1?10:9,t=c.slice();t[i]=Math.max(0,Math.min(mx,t[i]+d));if(t[i]===c[i])return;
+    forge(t,`You change digit ${i+1} from ${S.sym(c[i])} to ${S.sym(t[i])}.`);const e=D.querySelector(`[data-i="${i}"]`);if(e)e.focus()}
+  let g=null;
+  D.addEventListener('pointerdown',e=>{const sp=e.target.closest('span[data-i]');if(!sp)return;e.preventDefault();g={i:+sp.dataset.i,x:e.clientX,y:e.clientY,w:sp.offsetWidth};sp.classList.add('hands-from')});
+  window.addEventListener('pointerup',e=>{if(!g)return;const o=g;g=null;D.querySelectorAll('.hands-from').forEach(x=>x.classList.remove('hands-from'));
+    const dx=e.clientX-o.x,dy=e.clientY-o.y;
+    if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>o.w*0.5)swap(o.i,o.i+(dx>0?1:-1));
+    else if(Math.abs(dy)>12)smudge(o.i,-Math.round(dy/16)||(dy<0?1:-1))});
+  D.addEventListener('keydown',e=>{const sp=e.target.closest('span[data-i]');if(!sp)return;const i=+sp.dataset.i;
+    if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();smudge(i,e.key==='ArrowUp'?1:-1)}
+    else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&e.altKey){e.preventDefault();swap(i,i+(e.key==='ArrowRight'?1:-1))}
+    else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const n=D.querySelector(`[data-i="${i+(e.key==='ArrowRight'?1:-1)}"]`);if(n)n.focus()}})}
 $('#kall').addEventListener('click',()=>{if(!needCode())return;const S=SCH[$('#ksch').value];let tot=0,caught=0;const missed=[];
   for(let i=0;i+1<K.code.length;i++){if(K.code[i]===K.code[i+1])continue;tot++;const t=K.code.slice();[t[i],t[i+1]]=[t[i+1],t[i]];if(!S.ok(t))caught++;else missed.push(`${i+1}–${i+2} (${S.sym(K.code[i])}${S.sym(K.code[i+1])})`)}
   K.bad=[];drawK();$('#ktam').textContent=`${tot} neighbour swaps change this code. Caught: ${caught}.`+(missed.length?`\nMissed: ${missed.join(', ')}.`:'\nEvery one caught.')});

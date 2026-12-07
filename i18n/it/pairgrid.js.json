@@ -21,7 +21,7 @@
 {"en": " left. There is a better pairing: undo or clear and try again, or press \"Show me a way\".", "tr": " puntini avanzati. C'è un accoppiamento migliore: annulla o svuota e riprova, oppure premi \"Fammi vedere un modo\".", "k": "js"},
 {"en": "resize", "tr": "resize", "k": "js"},
 {"en": "Show me a way", "tr": "Fammi vedere un modo", "k": "js"},
-{"en": "Click two neighbouring dots to bond them into a pair. Leave as few dots as you can.", "tr": "Fai clic su due puntini vicini per legarli in coppia. Lascia meno puntini possibile.", "k": "js"},
+{"en": "Drag from a dot to a neighbour (or click both) to bond them into a pair. Leave as few dots as you can.", "tr": "Trascina da un punto a un vicino (oppure clicca su entrambi) per unirli in coppia. Lascia meno punti che puoi.", "k": "js"},
 {"en": "Pair undone.", "tr": "Coppia annullata.", "k": "js"},
 {"en": "Now click a neighbour of the gold dot: left, right, above or below.", "tr": "Ora fai clic su un vicino del puntino dorato: a sinistra, a destra, sopra o sotto.", "k": "js"},
 {"en": "Selection cleared.", "tr": "Selezione annullata.", "k": "js"},
@@ -47,5 +47,6 @@
 {"en": "left", "tr": "left", "k": "js"},
 {"en": "aria-label", "tr": "aria-label", "k": "js"},
 {"en": "Row ", "tr": "Riga ", "k": "js"},
-{"en": ": left over", "tr": ": avanzato", "k": "js"}
+{"en": ": left over", "tr": ": avanzato", "k": "js"},
+{"en": "Click two neighbouring dots to bond them into a pair. Leave as few dots as you can.", "tr": "Fai clic su due puntini vicini per legarli in coppia. Lascia meno puntini possibile.", "k": "js", "gone": true}
 ]

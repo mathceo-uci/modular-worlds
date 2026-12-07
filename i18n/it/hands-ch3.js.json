@@ -1,6 +1,6 @@
 [
 {"en": "Rectangle to cut into squares. Use the left and right arrows to move the cut, Enter to cut.", "tr": "Rettangolo da tagliare in quadrati. Usa le frecce sinistra e destra per spostare il taglio, e Invio per tagliare.", "k": "js"},
-{"en": "<div class=\"ctrl\" style=\"margin-top:0\">\n<div><label for=\"cut-a\">Width</label><input id=\"cut-a\" type=\"number\" min=\"1\" max=\"60\" value=\"21\"></div>\n<div><label for=\"cut-b\">Height</label><input id=\"cut-b\" type=\"number\" min=\"1\" max=\"60\" value=\"8\"></div>\n<button id=\"cut-reset\" type=\"button\">Start over</button></div>\n<svg class=\"hands-svg\" id=\"cut-svg\" viewBox=\"0 0 560 330\" tabindex=\"0\" role=\"application\" aria-label=\"", "tr": "<div class=\"ctrl\" style=\"margin-top:0\">\n<div><label for=\"cut-a\">Larghezza</label><input id=\"cut-a\" type=\"number\" min=\"1\" max=\"60\" value=\"21\"></div>\n<div><label for=\"cut-b\">Altezza</label><input id=\"cut-b\" type=\"number\" min=\"1\" max=\"60\" value=\"8\"></div>\n<button id=\"cut-reset\" type=\"button\">Ricomincia</button></div>\n<svg class=\"hands-svg\" id=\"cut-svg\" viewBox=\"0 0 560 330\" tabindex=\"0\" role=\"application\" aria-label=\"", "k": "js"},
+{"en": "<div class=\"ctrl\" style=\"margin-top:0\">\n<div><label for=\"cut-a\">Width</label><input id=\"cut-a\" type=\"number\" min=\"1\" max=\"60\" value=\"21\"></div>\n<div><label for=\"cut-b\">Height</label><input id=\"cut-b\" type=\"number\" min=\"1\" max=\"60\" value=\"8\"></div>\n<button id=\"cut-reset\" type=\"button\">Start over</button><button id=\"cut-back\" type=\"button\" disabled>Put the last cut back</button></div>\n<svg class=\"hands-svg\" id=\"cut-svg\" viewBox=\"0 0 560 330\" tabindex=\"0\" role=\"application\" aria-label=\"", "tr": "<div class=\"ctrl\" style=\"margin-top:0\">\n<div><label for=\"cut-a\">Larghezza</label><input id=\"cut-a\" type=\"number\" min=\"1\" max=\"60\" value=\"21\"></div>\n<div><label for=\"cut-b\">Altezza</label><input id=\"cut-b\" type=\"number\" min=\"1\" max=\"60\" value=\"8\"></div>\n<button id=\"cut-reset\" type=\"button\">Ricomincia</button><button id=\"cut-back\" type=\"button\" disabled>Rimetti l'ultimo taglio</button></div>\n<svg class=\"hands-svg\" id=\"cut-svg\" viewBox=\"0 0 560 330\" tabindex=\"0\" role=\"application\" aria-label=\"", "k": "js"},
 {"en": "A ", "tr": "Un pezzo ", "k": "js"},
 {"en": " by ", "tr": " per ", "k": "js"},
 {"en": " piece is already a square: gcd(", "tr": " è già un quadrato: MCD(", "k": "js"},
@@ -24,7 +24,22 @@
 {"en": " square has gcd ", "tr": " ha MCD ", "k": "js"},
 {"en": ". So gcd(", "tr": ". Quindi MCD(", "k": "js"},
 {"en": "hands-say ok", "tr": "hands-say ok", "k": "js"},
+{"en": " Now run it backwards: put the cuts back one at a time.", "tr": " Ora fallo al contrario: rimetti a posto i tagli uno alla volta.", "k": "js"},
 {"en": "Cut. The piece left is ", "tr": "Tagliato. Resta un pezzo ", "k": "js"},
 {"en": ". Drag the cut again.", "tr": ". Trascina di nuovo il taglio.", "k": "js"},
-{"en": ". Enter cuts.", "tr": ". Invio taglia.", "k": "js"}
+{"en": ". Enter cuts.", "tr": ". Invio taglia.", "k": "js"},
+{"en": "   (Bézout, Theorem 3.2)", "tr": "   (Bézout, Teorema 3.2)", "k": "js"},
+{"en": "The rectangle is whole again. Each line writes a remainder as x·a + y·b, using the two lines before it; the gcd comes out as one too.", "tr": "Il rettangolo è di nuovo intero. Ogni riga scrive un resto come x·a + y·b usando le due righe precedenti; anche l'MCD viene fuori così.", "k": "js"},
+{"en": "Put back ", "tr": "Hai rimesso ", "k": "js"},
+{"en": ". Keep going.", "tr": ". Continua.", "k": "js"},
+{"en": "div", "tr": "div", "k": "js"},
+{"en": "Weights to drag onto a pan", "tr": "Pesi da trascinare su un piatto", "k": "js"},
+{"en": "p", "tr": "p", "k": "js"},
+{"en": "Drag a weight onto a pan below (or press a weight, then a pan).", "tr": "Trascina un peso su un piatto qui sotto (oppure premi un peso e poi un piatto).", "k": "js"},
+{"en": "aria-live", "tr": "aria-live", "k": "js"},
+{"en": "O", "tr": "O", "k": "js"},
+{"en": "N", "tr": "N", "k": "js"},
+{"en": "button", "tr": "button", "k": "js"},
+{"en": "hands-pan", "tr": "hands-pan", "k": "js"},
+{"en": "#bal-tray .hands-chip", "tr": "#bal-tray .hands-chip", "k": "js"}
 ]

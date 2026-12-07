@@ -9,7 +9,7 @@
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link href="../book.css?v=0fca042d4f" rel="stylesheet">
-<link href="../hands.css?v=dad865ab64" rel="stylesheet">
+<link href="../hands.css?v=523d18459a" rel="stylesheet">
 <style>
 .dance{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;align-items:flex-start;min-height:110px;padding:16px;background:var(--panel);border-radius:12px}
 .pair{display:flex;flex-direction:column;gap:6px}
@@ -222,7 +222,7 @@
 </div>
 <div class="forge">
 <h3 style="margin:0 0 4px">Tente cobrir o piso</h3>
-<p class="small" style="margin:0 0 10px">Toque num ladrilho e depois num ladrilho vizinho para colocar um tapete. Toque num tapete para retirá-lo.</p>
+<p class="small" style="margin:0 0 10px">Arraste de um ladrilho até um vizinho para pôr um tapete (ou toque em um e depois no outro). Toque em um tapete para tirá-lo.</p>
 <div aria-label="Piso 8 por 8" class="floor" id="floor"></div>
 <p aria-live="polite" class="verdict" id="fout" style="margin-top:10px"></p>
 <div class="ctrl" style="justify-content:center">
@@ -286,6 +286,9 @@
 <div aria-label="Caixas" class="crates" id="crates" role="img" style="margin-top:12px"></div>
 <p aria-live="polite" class="verdict" id="cout" style="margin-top:10px"></p>
 <p class="small" id="clist" style="text-align:center;margin:0"></p>
+<h3 style="margin:16px 0 4px">Caixas dentro de caixas</h3>
+<p class="small" style="margin:0">O Teorema 0.4 com as mãos: se uma caixa pequena enche exatamente uma média, e a média enche uma grande, a pequena enche a grande?</p>
+<div class="hands-box" id="hands-crates"></div>
 </div>
 <div class="box lab" style="margin-top:16px"><h3>Nota de laboratório: a caixa de açúcar</h3>
 <p>A última caixa do mercado tem o carimbo C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>: glicose, açúcar de verdade, com 6 carbonos, 12 hidrogênios e 6 oxigênios. Em quantos pacotes idênticos dá para dividir os átomos de uma molécula? O número de pacotes tem que dividir 6, 12 e 6, então é 1, 2, 3 ou 6.</p>
@@ -313,7 +316,7 @@
 </div>
 <div class="forge">
 <h3 style="margin:0 0 4px">Ponha os aprendizes para trabalhar</h3>
-<p class="small" style="margin:0 0 10px">Primeiro preveja. Depois assista.</p>
+<p class="small" style="margin:0 0 10px">Primeiro preveja. Depois observe. Toque em qualquer porta para ver quais aprendizes a tocam.</p>
 <div aria-label="100 portas" class="doors" id="doors"></div>
 <p aria-live="polite" class="verdict" id="dstat" style="margin-top:10px"></p>
 <div class="ctrl" style="justify-content:center">
@@ -452,8 +455,8 @@
 <section class="band"><div class="wrap pager"><a href="index.html">Sumário</a><a href="ch1.html">Capítulo 1: Mojadito, Porto de Origem →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 0 · rascunho · UCI Math CEO<br><span class="credit">Estilo aquarela inspirado nas ilustrações de Roberto Forero para o Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=17c5a967e8"></script>
-<script src="hands.js?v=1aa037f233"></script>
+<script src="book.js?v=910ea83bf6"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$}=MW;
@@ -606,8 +609,9 @@ for n in range(1, 31):
 print("pilhas perdedoras:", lose)`}],{status:$('#pystat')});
 }
 </script>
-<script src="notes.js?v=011c114ea0"></script>
-<script src="practice.js?v=0feca3eda1"></script>
-<script src="pairgrid.js?v=6f1f6903d9"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="hands-ch0.js?v=ed0feaaf96"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
+<script src="pairgrid.js?v=f3906c89d6"></script>
 </body>
 </html>

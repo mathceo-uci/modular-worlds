@@ -9,7 +9,7 @@
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link href="../book.css?v=0fca042d4f" rel="stylesheet">
-<link href="../hands.css?v=dad865ab64" rel="stylesheet">
+<link href="../hands.css?v=523d18459a" rel="stylesheet">
 <style>
 .bk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .bk .pan{display:flex;flex-direction:column;gap:6px}
@@ -60,6 +60,7 @@
 <div class="legend"><span><i style="background:var(--sea)"></i>Livro A</span><span><i style="background:var(--brass)"></i>Livro B</span><span><i style="background:var(--ember)"></i>os dois</span></div>
 <div aria-label="Pesos do Livro A e do Livro B" class="strip" id="cstrip"></div>
 <p aria-live="polite" class="verdict" id="cout" style="margin-top:12px"></p>
+<div class="hands-box" id="hands-lines" style="background:var(--bg)"></div>
 </section>
 </div></header>
 <section class="band"><div class="wrap"><details class="box sched"><summary>Dois calendários: trimestre (1 aula) ou semestre (3 aulas)</summary>
@@ -118,7 +119,7 @@
 </div>
 </div></section>
 <section class="band"><div class="wrap"><h2>Exemplos resolvidos e teste-se</h2><div class="exgrid"><div class="ex"><h3>Exemplo 2.1: mdc e mmc listando</h3><p><b>Pergunta.</b> Encontre mdc(24, 36) e mmc(24, 36).</p><p><b>Solução.</b> Divisores de 24: 1, 2, 3, 4, 6, 8, 12, 24. Divisores de 36: 1, 2, 3, 4, 6, 9, 12, 18, 36. O maior em comum é 12. Múltiplos de 36: 36, 72, … e 72 é o primeiro que 24 divide. Então mdc = 12 e mmc = 72.</p></div><div class="ex"><h3>Exemplo 2.2: dois Livros que se encontram</h3><p><b>Pergunta.</b> Os Livros (início 3, passo 4) e (início 5, passo 6) se encontram?</p><p><b>Solução.</b> Liste-os: 3, 7, <b>11</b>, 15, … e 5, <b>11</b>, 17, … Eles se encontram em 11 e depois a cada mmc(4, 6) = 12 (Teorema 2.2): 11, 23, 35, …</p></div><div class="ex"><h3>Exemplo 2.3: dois Livros que nunca se encontram</h3><p><b>Pergunta.</b> 4<i class="v">n</i> + 1 e 4<i class="v">n</i> + 3 algum dia têm um número em comum?</p><p><b>Solução.</b> Os passos têm mdc 4, e os inícios diferem em 2. Como 4 não divide 2, o Teorema 2.3 diz que nunca.</p></div></div><div class="box cy"><h3>Teste-se</h3><p class="small" style="margin:0 0 4px">Digite uma resposta e aperte Conferir. Aparece uma dica se ainda não estiver certo.</p><div class="cyq" data-a="6" data-hint="Liste os divisores de 18 e fique com os que dividem 30." data-kind="num" data-show="6"><label for="cy14">mdc(18, 30) = ?</label><div class="row2"><input autocomplete="off" id="cy14"><button class="ck">Conferir</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="90" data-hint="Percorra os múltiplos de 30 até que 18 divida um deles." data-kind="num" data-show="90"><label for="cy15">mmc(18, 30) = ?</label><div class="row2"><input autocomplete="off" id="cy15"><button class="ck">Conferir</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="22" data-hint="Liste algumas páginas de cada Livro." data-kind="num" data-show="22 (2, 12, 22 e 7, 22), depois a cada 30"><label for="cy16">Os Livros (início 2, passo 10) e (início 7, passo 15): qual é o primeiro peso em comum?</label><div class="row2"><input autocomplete="off" id="cy16"><button class="ck">Conferir</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="não" data-hint="Compare mdc(6, 9) com a diferença dos inícios." data-kind="word" data-show="não: mdc(6, 9) = 3 não divide 2 − 1 = 1"><label for="cy17">Os Livros (início 1, passo 6) e (início 2, passo 9) algum dia se encontram? (sim ou não)</label><div class="row2"><input autocomplete="off" id="cy17"><button class="ck">Conferir</button></div><div aria-live="polite" class="fb"></div></div></div></div></section>
-<section class="band"><div class="wrap"><aside aria-labelledby="n-f13" class="box note"><span class="nk">Nota de paradoxo</span><h3 id="n-f13">Sexta-feira 13 é o dia 13 mais comum</h3><p>O dia 13 de um mês deveria cair em cada dia da semana com a mesma frequência, uma vez a cada sete.</p><div class="guess" data-for="rv-f13" data-right="b"><span class="q">O dia 13 tem a mesma chance de cair em qualquer dia da semana?</span><button aria-pressed="false" data-g="a">Sim, no fim se equilibra</button><button aria-pressed="false" data-g="b">Não</button></div><div class="reveal" hidden id="rv-f13"><p class="verdict" data-msg="No ciclo de 400 anos do calendário há 4800 dias 13, e a sexta-feira fica com a maior parte: 688."></p><div aria-label="Dias 13 num ciclo de 400 anos por dia da semana: domingo 687, segunda 685, terça 685, quarta 687, quinta 684, sexta 688, sábado 684." class="nout" id="f13bars" role="img"></div><div class="ctrl"><div><label for="f13y">Ano</label><input id="f13y" max="3000" min="1600" type="number" value="2027"></div><button id="f13go">Encontrar suas sextas-feiras 13</button></div><div aria-live="polite" class="nout" id="f13out"></div><p style="margin-top:10px"><b>Por quê.</b> A regra dos anos bissextos se repete a cada 400 anos, e esses 400 anos têm 146.097 dias, exatamente 20.871 semanas: é aí que o calendário e a semana se encontram de novo, um múltiplo comum como os deste capítulo. Então o padrão inteiro se repete com as mesmas contagens para sempre. E 4800 = 7 · 685 + 5, então os dias 13 não podem se dividir igualmente entre 7 dias da semana: alguns dias precisam ganhar mais. Bônus: todo ano tem pelo menos uma sexta-feira 13. Você consegue ver por quê?</p></div></aside></div></section>
+<section class="band"><div class="wrap"><aside aria-labelledby="n-f13" class="box note"><span class="nk">Nota de paradoxo</span><h3 id="n-f13">Sexta-feira 13 é o dia 13 mais comum</h3><p>O dia 13 de um mês deveria cair em cada dia da semana com a mesma frequência, uma vez a cada sete.</p><div class="guess" data-for="rv-f13" data-right="b"><span class="q">O dia 13 tem a mesma chance de cair em qualquer dia da semana?</span><button aria-pressed="false" data-g="a">Sim, no fim se equilibra</button><button aria-pressed="false" data-g="b">Não</button></div><div class="reveal" hidden id="rv-f13"><p class="verdict" data-msg="No ciclo de 400 anos do calendário há 4800 dias 13, e a sexta-feira fica com a maior parte: 688."></p><div aria-label="Dias 13 num ciclo de 400 anos por dia da semana: domingo 687, segunda 685, terça 685, quarta 687, quinta 684, sexta 688, sábado 684." class="nout" id="f13bars" role="img"></div><div class="ctrl"><div><label for="f13y">Ano</label><input id="f13y" max="3000" min="1600" type="number" value="2027"></div><button id="f13go">Encontrar suas sextas-feiras 13</button></div><div aria-live="polite" class="nout" id="f13out"></div><h3 style="margin-top:14px">Gire a roda de 400 anos</h3><p class="small">Cada marca da roda é um ano, e uma volta completa é o ciclo de 400 anos do calendário. Gire e veja os doze dias 13 passarem de um dia da semana para outro.</p><div class="hands-box" id="hands-f13"></div><p style="margin-top:10px"><b>Por quê.</b> A regra dos anos bissextos se repete a cada 400 anos, e esses 400 anos têm 146.097 dias, exatamente 20.871 semanas: é aí que o calendário e a semana se encontram de novo, um múltiplo comum como os deste capítulo. Então o padrão inteiro se repete com as mesmas contagens para sempre. E 4800 = 7 · 685 + 5, então os dias 13 não podem se dividir igualmente entre 7 dias da semana: alguns dias precisam ganhar mais. Bônus: todo ano tem pelo menos uma sexta-feira 13. Você consegue ver por quê?</p></div></aside></div></section>
 <section class="band alt" id="arena"><div class="wrap game">
 <div>
 <h2>Arena: Corrida das colisões <span class="path core">Essencial</span></h2>
@@ -209,8 +210,8 @@
 <section class="band"><div class="wrap pager"><a href="ch1.html">← Capítulo 1: Mojadito</a><a href="index.html">Sumário</a><a href="ch3.html">Capítulo 3: A Forja de Euclides →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 2 · rascunho · UCI Math CEO<br><span class="credit">Estilo aquarela inspirado nas ilustrações de Roberto Forero para o Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=17c5a967e8"></script>
-<script src="hands.js?v=1aa037f233"></script>
+<script src="book.js?v=910ea83bf6"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$,gcd,lcm}=MW;
@@ -283,7 +284,8 @@ for a, b in [(4, 6), (6, 9), (12, 18), (7, 13), (20, 30), (21, 6)]:
 {status:$('#pystat')});
 }
 </script>
-<script src="notes.js?v=011c114ea0"></script>
-<script src="practice.js?v=0feca3eda1"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="hands-ch2.js?v=0cafe6acc5"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
 </body>
 </html>
