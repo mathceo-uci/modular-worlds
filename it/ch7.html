@@ -402,7 +402,7 @@
 <section class="band"><div class="wrap pager"><a href="ch6.html">← Capitolo 6: Il Porto dell'Orologio</a><a href="index.html">Indice</a><a href="ch8.html">Capitolo 8: Il Faro di Fermat →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capitolo 7 · bozza · UCI Math CEO<br><span class="credit">Stile ad acquerello ispirato alle illustrazioni di Roberto Forero per Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=7e1c609213"></script>
+<script src="book.js?v=c6f0b25d79"></script>
 <script>
 {
 const {$,esc,gcd,lcm,egcd,mod}=MW;
@@ -430,10 +430,10 @@ $('#treset').addEventListener('click',tReset);['#tm1','#tm2'].forEach(id=>$(id).
 
 /* ---------- prophecies ---------- */
 MW.cards($('#cards'),[
- {id:'p71',t:'Due orologi qualsiasi si possono leggere insieme: ogni coppia di tacche compare in qualche giorno.',s:'Si risolve con la torre a due quadranti e il Teorema 7.3'},
- {id:'p72',t:'Se x ≡ a (mod m) e x ≡ b (mod n) ha una soluzione, ha esattamente una soluzione da 0 a mn − 1.',s:'Si risolve con il Teorema 7.3'},
- {id:'p73',t:'Se nessun singolo fattore è comune a tutti e tre m₁, m₂, m₃, allora i tre orologi si possono sempre leggere insieme.',s:'Si risolve dopo il Corollario 7.4'},
- {id:'p74',t:'Come un orologio primo, l\'orologio da 12 ha solo due radici quadrate di 1.',s:'Si risolve con la Proposizione 7.6'}],'mw-ch7',i=>'Profezia 7.'+(i+1));
+ {id:'p71',t:'Due orologi qualsiasi si possono leggere insieme: ogni coppia di tacche compare in qualche giorno.',s:'Si risolverà con la torre a due quadranti e il Teorema 7.3'},
+ {id:'p72',t:'Se x ≡ a (mod m) e x ≡ b (mod n) ha una soluzione, ha esattamente una soluzione da 0 a mn − 1.',s:'Si risolverà con il Teorema 7.3'},
+ {id:'p73',t:'Se nessun singolo fattore è comune a tutti e tre m₁, m₂, m₃, allora i tre orologi si possono sempre leggere insieme.',s:'Si risolverà dopo il Corollario 7.4'},
+ {id:'p74',t:'Come un orologio primo, l\'orologio da 12 ha solo due radici quadrate di 1.',s:'Si risolverà con la Proposizione 7.6'}],'mw-ch7',i=>'Profezia 7.'+(i+1));
 
 /* ---------- tide-table solver (BigInt) ---------- */
 const B=x=>BigInt(x),bmod=(a,m)=>((a%m)+m)%m,babs=x=>x<0n?-x:x;
@@ -581,10 +581,10 @@ for m in range(3, 200, 2):
 MW.cells($('#cells'),CELLS,{status:$('#pystat')});
 }
 </script>
-<script src="whatif.js?v=d1c90093d5"></script>
-<script src="whatif-ch7.js?v=8969fc6373"></script>
-<script src="cicada-lab.js?v=1afa987048"></script>
-<script src="notes.js?v=f2d6d2acfc"></script>
-<script src="practice.js?v=e12c5cc4fc"></script>
+<script src="whatif.js?v=d39e0cf1f8"></script>
+<script src="whatif-ch7.js?v=6c347f3f39"></script>
+<script src="cicada-lab.js?v=8b39d790f1"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
 </body>
 </html>

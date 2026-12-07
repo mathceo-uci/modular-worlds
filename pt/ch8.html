@@ -409,7 +409,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <section class="band"><div class="wrap pager"><a href="ch7.html">← Capítulo 7: As Ilhas do Calendário</a><a href="index.html">Sumário</a><a href="index.html#map">Capítulo 9: Marés Secretas (em breve) →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 8 · rascunho · UCI Math CEO<br><span class="credit">Estilo aquarela inspirado nas ilustrações de Roberto Forero para o Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=6e6b58ad54"></script>
+<script src="book.js?v=c6f0b25d79"></script>
 <script>
 {
 const {$,esc,gcd,mod}=MW;
@@ -441,10 +441,10 @@ $('#lreset').addEventListener('click',lhReset);['#la','#lm'].forEach(id=>$(id).a
 
 /* ---------- prophecies ---------- */
 MW.cards($('#cards'),[
- {id:'p81',t:'Num relógio primo p, a^(p−1) ≡ 1 para todo a que p não divide.',s:'Resolvida pelo Teorema 8.3'},
- {id:'p82',t:'Se 2^(n−1) ≡ 1 (mod n), então n é primo.',s:'Resolvida pelo Exemplo 8.3 e pela Arena'},
- {id:'p83',t:'Em todo relógio m, toda unidade a tem a^(m−1) ≡ 1 (mod m).',s:'Resolvida pelo laboratório “e se…?” e pelo Teorema 8.7'},
- {id:'p84',t:'Se a^(n−1) ≡ 1 (mod n) para todo a que não tem fator em comum com n, então n é primo.',s:'Resolvida em “Pegando mentirosos”'}],'mw-ch8',i=>'Profecia 8.'+(i+1));
+ {id:'p81',t:'Num relógio primo p, a^(p−1) ≡ 1 para todo a que p não divide.',s:'Será resolvida pelo Teorema 8.3'},
+ {id:'p82',t:'Se 2^(n−1) ≡ 1 (mod n), então n é primo.',s:'Será resolvida pelo Exemplo 8.3 e pela Arena'},
+ {id:'p83',t:'Em todo relógio m, toda unidade a tem a^(m−1) ≡ 1 (mod m).',s:'Será resolvida pelo laboratório “e se…?” e pelo Teorema 8.7'},
+ {id:'p84',t:'Se a^(n−1) ≡ 1 (mod n) para todo a que não tem fator em comum com n, então n é primo.',s:'Será resolvida em “Pegando mentirosos”'}],'mw-ch8',i=>'Profecia 8.'+(i+1));
 
 /* ---------- order table ---------- */
 $('#orun').addEventListener('click',()=>{const m=int('#om',2,200,13),ph=phi(m);const rows=[];let best=0;
@@ -614,9 +614,9 @@ print(power_mod(3, 10**100, 10**9 + 7))   # a googol as exponent, instantly`}];
 MW.cells($('#cells'),CELLS,{status:$('#pystat')});
 }
 </script>
-<script src="whatif.js?v=54629da658"></script>
-<script src="whatif-ch8.js?v=c9735013de"></script>
-<script src="notes.js?v=011c114ea0"></script>
-<script src="practice.js?v=0feca3eda1"></script>
+<script src="whatif.js?v=d39e0cf1f8"></script>
+<script src="whatif-ch8.js?v=3f8f968daf"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
 </body>
 </html>

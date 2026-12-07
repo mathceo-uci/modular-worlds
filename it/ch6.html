@@ -416,7 +416,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <section class="band"><div class="wrap pager"><a href="ch5.html">← Capitolo 5: Le Vette Prime</a><a href="index.html">Indice</a><a href="ch7.html">Capitolo 7: Le Isole del Calendario →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capitolo 6 · bozza · UCI Math CEO<br><span class="credit">Stile ad acquerello ispirato alle illustrazioni di Roberto Forero per Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=7e1c609213"></script>
+<script src="book.js?v=c6f0b25d79"></script>
 <script>
 {
 const {$,esc,gcd,egcd,mod}=MW;
@@ -445,10 +445,10 @@ $('#creset').addEventListener('click',cwReset);['#cm','#cs','#c0'].forEach(id=>$
 
 /* ---------- prophecies ---------- */
 MW.cards($('#cards'),[
- {id:'p61',t:'Se ac ≡ bc (mod m) e c ≢ 0, allora a ≡ b (mod m): si può sempre semplificare.',s:'Si risolve in «Disfare l\'orologio»'},
- {id:'p62',t:'Su ogni orologio, ogni tacca diversa da zero ha un inverso.',s:'Si risolve con il Teorema 6.5 e il Corollario 6.6'},
- {id:'p63',t:'Una cifra di controllo sull\'orologio da 10 può scovare ogni scambio di due cifre vicine.',s:'Si risolve con il Teorema 6.9 e il problema Cartografo 2'},
- {id:'p64',t:'Nessun quadrato perfetto atterra su 3 sull\'orologio da 4.',s:'Si risolve con la Proposizione 6.4'}],'mw-ch6',i=>'Profezia 6.'+(i+1));
+ {id:'p61',t:'Se ac ≡ bc (mod m) e c ≢ 0, allora a ≡ b (mod m): si può sempre semplificare.',s:'Si risolverà in «Disfare l\'orologio»'},
+ {id:'p62',t:'Su ogni orologio, ogni tacca diversa da zero ha un inverso.',s:'Si risolverà con il Teorema 6.5 e il Corollario 6.6'},
+ {id:'p63',t:'Una cifra di controllo sull\'orologio da 10 può scovare ogni scambio di due cifre vicine.',s:'Si risolverà con il Teorema 6.9 e il problema Cartografo 2'},
+ {id:'p64',t:'Nessun quadrato perfetto atterra su 3 sull\'orologio da 4.',s:'Si risolverà con la Proposizione 6.4'}],'mw-ch6',i=>'Profezia 6.'+(i+1));
 
 /* ---------- clock calculator ---------- */
 function powRun(){const a=int('#pa',-9999,9999,7),k=int('#pk',1,100000,2026),m=int('#pm',2,100000,10);

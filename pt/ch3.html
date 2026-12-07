@@ -227,7 +227,7 @@
 <section class="band"><div class="wrap pager"><a href="ch2.html">← Capítulo 2: Baía da Amônia</a><a href="index.html">Sumário</a><a href="guide-w3.html">Guia docente, Semana 3</a><a href="ch4.html">Capítulo 4: O Delta Diofantino →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 3 · rascunho · UCI Math CEO<br><span class="credit">Estilo aquarela inspirado nas ilustrações de Roberto Forero para o Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=6e6b58ad54"></script>
+<script src="book.js?v=c6f0b25d79"></script>
 <script>
 {
 const {$,esc,css,egcd}=MW;
@@ -366,10 +366,10 @@ MW.onTheme(()=>build());
 
 /* ---------- prophecies ---------- */
 const P=[
- {id:'p31',t:'Todo peso pode ser equilibrado com pesos O (5) e N (7).',s:'Resolvida pelo Corolário 3.3'},
- {id:'p32',t:'Com pesos 6 e 9, a menor conta que dá para equilibrar é 3.',s:'Resolvida pelo Teorema 3.2'},
- {id:'p33',t:'Todo par de números abaixo de 1000 leva no máximo 15 passos do algoritmo de Euclides.',s:'Resolvida na missão de código (célula 2)'},
- {id:'p34',t:'Se mdc(a, b) = 1, então mdc(a + b, b) = 1 também.',s:'Resolvida pelo Lema 3.1 (tente você mesmo)'}];
+ {id:'p31',t:'Todo peso pode ser equilibrado com pesos O (5) e N (7).',s:'Será resolvida pelo Corolário 3.3'},
+ {id:'p32',t:'Com pesos 6 e 9, a menor conta que dá para equilibrar é 3.',s:'Será resolvida pelo Teorema 3.2'},
+ {id:'p33',t:'Todo par de números abaixo de 1000 leva no máximo 15 passos do algoritmo de Euclides.',s:'Será resolvida na missão de código (célula 2)'},
+ {id:'p34',t:'Se mdc(a, b) = 1, então mdc(a + b, b) = 1 também.',s:'Será resolvida pelo Lema 3.1 (tente você mesmo)'}];
 MW.cards($('#cards'),P,'mw-ch3',i=>'Profecia 3.'+(i+1));
 
 /* ---------- Euclid stepper ---------- */
@@ -472,7 +472,7 @@ def ext_gcd(a, b):
 MW.cells($('#cells'),CELLS,{setup:SETUP,status:$('#pystat')});
 }
 </script>
-<script src="notes.js?v=011c114ea0"></script>
-<script src="practice.js?v=0feca3eda1"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
 </body>
 </html>

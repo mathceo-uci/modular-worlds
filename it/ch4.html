@@ -254,7 +254,7 @@
 <section class="band"><div class="wrap pager"><a href="ch3.html">← Capitolo 3: La Forgia di Euclide</a><a href="index.html">Indice</a><a href="ch5.html">Capitolo 5: Le Vette Prime →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capitolo 4 · bozza · UCI Math CEO<br><span class="credit">Stile acquerello ispirato alle illustrazioni di Roberto Forero per Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=7e1c609213"></script>
+<script src="book.js?v=c6f0b25d79"></script>
 <script>
 {
 const {$,esc,gcd,egcd}=MW;
@@ -284,10 +284,10 @@ drawTolls();
 
 /* ---------- prophecies ---------- */
 MW.cards($('#cards'),[
- {id:'p41',t:'Ogni pedaggio sopra 23 si può pagare con cinque e sette, senza resto.',s:'Risolta dal Corollario 4.4'},
- {id:'p42',t:'Esattamente metà dei pedaggi da 0 a 23 si possono pagare.',s:'Risolta dal Teorema 4.3'},
- {id:'p43',t:'Se 5x + 7y = 1 ha una soluzione intera, ne ha esattamente due.',s:'Risolta dal Teorema 4.2'},
- {id:'p44',t:'Con monete 6 e 9 c\'è un ultimo pedaggio che nessuno può pagare.',s:'Risolta in Esplora, domanda 4'}],'mw-ch4',i=>'Profezia 4.'+(i+1));
+ {id:'p41',t:'Ogni pedaggio sopra 23 si può pagare con cinque e sette, senza resto.',s:'Sarà risolta dal Corollario 4.4'},
+ {id:'p42',t:'Esattamente metà dei pedaggi da 0 a 23 si possono pagare.',s:'Sarà risolta dal Teorema 4.3'},
+ {id:'p43',t:'Se 5x + 7y = 1 ha una soluzione intera, ne ha esattamente due.',s:'Sarà risolta dal Teorema 4.2'},
+ {id:'p44',t:'Con monete 6 e 9 c\'è un ultimo pedaggio che nessuno può pagare.',s:'Sarà risolta in Esplora, domanda 4'}],'mw-ch4',i=>'Profezia 4.'+(i+1));
 
 /* ---------- solver + plot ---------- */
 function solve(){
@@ -425,6 +425,6 @@ def unpayable(coins, limit=500):
 MW.cells($('#cells'),CELLS,{setup:SETUP,status:$('#pystat')});
 }
 </script>
-<script src="practice.js?v=e12c5cc4fc"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
 </body>
 </html>

@@ -402,7 +402,7 @@
 <section class="band"><div class="wrap pager"><a href="ch6.html">← Capítulo 6: O Porto do Relógio</a><a href="index.html">Sumário</a><a href="ch8.html">Capítulo 8: O Farol de Fermat →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 7 · rascunho · UCI Math CEO<br><span class="credit">Estilo aquarela inspirado nas ilustrações de Roberto Forero para o Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=6e6b58ad54"></script>
+<script src="book.js?v=c6f0b25d79"></script>
 <script>
 {
 const {$,esc,gcd,lcm,egcd,mod}=MW;
@@ -430,10 +430,10 @@ $('#treset').addEventListener('click',tReset);['#tm1','#tm2'].forEach(id=>$(id).
 
 /* ---------- prophecies ---------- */
 MW.cards($('#cards'),[
- {id:'p71',t:'Quaisquer dois relógios podem ser lidos juntos: todo par de marcas aparece em algum dia.',s:'Resolvida pela torre de dois mostradores e pelo Teorema 7.3'},
- {id:'p72',t:'Se x ≡ a (mod m) e x ≡ b (mod n) tem solução, tem exatamente uma solução de 0 a mn − 1.',s:'Resolvida pelo Teorema 7.3'},
- {id:'p73',t:'Se nenhum fator é comum a todos os m₁, m₂, m₃, então os três relógios sempre podem ser lidos juntos.',s:'Resolvida depois do Corolário 7.4'},
- {id:'p74',t:'Como um relógio primo, o relógio de 12 só tem duas raízes quadradas de 1.',s:'Resolvida pela Proposição 7.6'}],'mw-ch7',i=>'Profecia 7.'+(i+1));
+ {id:'p71',t:'Quaisquer dois relógios podem ser lidos juntos: todo par de marcas aparece em algum dia.',s:'Será resolvida pela torre de dois mostradores e pelo Teorema 7.3'},
+ {id:'p72',t:'Se x ≡ a (mod m) e x ≡ b (mod n) tem solução, tem exatamente uma solução de 0 a mn − 1.',s:'Será resolvida pelo Teorema 7.3'},
+ {id:'p73',t:'Se nenhum fator é comum a todos os m₁, m₂, m₃, então os três relógios sempre podem ser lidos juntos.',s:'Será resolvida depois do Corolário 7.4'},
+ {id:'p74',t:'Como um relógio primo, o relógio de 12 só tem duas raízes quadradas de 1.',s:'Será resolvida pela Proposição 7.6'}],'mw-ch7',i=>'Profecia 7.'+(i+1));
 
 /* ---------- tide-table solver (BigInt) ---------- */
 const B=x=>BigInt(x),bmod=(a,m)=>((a%m)+m)%m,babs=x=>x<0n?-x:x;
@@ -581,10 +581,10 @@ for m in range(3, 200, 2):
 MW.cells($('#cells'),CELLS,{status:$('#pystat')});
 }
 </script>
-<script src="whatif.js?v=54629da658"></script>
-<script src="whatif-ch7.js?v=3a86b8a4d5"></script>
-<script src="cicada-lab.js?v=6d1aead491"></script>
-<script src="notes.js?v=011c114ea0"></script>
-<script src="practice.js?v=0feca3eda1"></script>
+<script src="whatif.js?v=d39e0cf1f8"></script>
+<script src="whatif-ch7.js?v=6c347f3f39"></script>
+<script src="cicada-lab.js?v=8b39d790f1"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
 </body>
 </html>

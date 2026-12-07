@@ -224,7 +224,7 @@
 <section class="band"><div class="wrap pager"><a href="ch2.html">← Capítulo 2: Bahía Amoníaco</a><a href="index.html">Contenido</a><a href="guide-w3.html">Guía para docentes, Semana 3</a><a href="ch4.html">Capítulo 4: El Delta Diofántico →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 3 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=8f5cbd1c41"></script>
+<script src="book.js?v=c6f0b25d79"></script>
 <script>
 {
 const {$,esc,css,egcd}=MW;
@@ -363,10 +363,10 @@ MW.onTheme(()=>build());
 
 /* ---------- prophecies ---------- */
 const P=[
- {id:'p31',t:'Todo peso se puede equilibrar con pesas O (5) y N (7).',s:'Se resuelve en el Corolario 3.3'},
- {id:'p32',t:'Con pesas 6 y 9, la cuenta más pequeña que puedes equilibrar es 3.',s:'Se resuelve en el Teorema 3.2'},
- {id:'p33',t:'Todo par de números menores que 1000 toma a lo sumo 15 pasos del algoritmo de Euclides.',s:'Se resuelve en la misión de código (celda 2)'},
- {id:'p34',t:'Si mcd(a, b) = 1, entonces mcd(a + b, b) = 1 también.',s:'Se resuelve con el Lema 3.1 (inténtalo tú)'}];
+ {id:'p31',t:'Todo peso se puede equilibrar con pesas O (5) y N (7).',s:'Se resolverá en el Corolario 3.3'},
+ {id:'p32',t:'Con pesas 6 y 9, la cuenta más pequeña que puedes equilibrar es 3.',s:'Se resolverá en el Teorema 3.2'},
+ {id:'p33',t:'Todo par de números menores que 1000 toma a lo sumo 15 pasos del algoritmo de Euclides.',s:'Se resolverá en la misión de código (celda 2)'},
+ {id:'p34',t:'Si mcd(a, b) = 1, entonces mcd(a + b, b) = 1 también.',s:'Se resolverá con el Lema 3.1 (inténtalo tú)'}];
 MW.cards($('#cards'),P,'mw-ch3',i=>'Profecía 3.'+(i+1));
 
 /* ---------- Euclid stepper ---------- */
@@ -469,7 +469,7 @@ def ext_gcd(a, b):
 MW.cells($('#cells'),CELLS,{setup:SETUP,status:$('#pystat')});
 }
 </script>
-<script src="notes.js?v=dfdd5812a1"></script>
-<script src="practice.js?v=abb284ee81"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
 </body>
 </html>

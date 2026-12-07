@@ -409,7 +409,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <section class="band"><div class="wrap pager"><a href="ch7.html">← Capítulo 7: Las Islas del Calendario</a><a href="index.html">Contenido</a><a href="index.html#map">Capítulo 9: Mareas Secretas (próximamente) →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 8 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=8f5cbd1c41"></script>
+<script src="book.js?v=c6f0b25d79"></script>
 <script>
 {
 const {$,esc,gcd,mod}=MW;
@@ -441,10 +441,10 @@ $('#lreset').addEventListener('click',lhReset);['#la','#lm'].forEach(id=>$(id).a
 
 /* ---------- prophecies ---------- */
 MW.cards($('#cards'),[
- {id:'p81',t:'En un reloj primo p, a^(p−1) ≡ 1 para todo a que p no divide.',s:'Se resuelve con el Teorema 8.3'},
- {id:'p82',t:'Si 2^(n−1) ≡ 1 (mod n), entonces n es primo.',s:'Se resuelve con el Ejemplo 8.3 y la Arena'},
- {id:'p83',t:'En todo reloj m, toda unidad a cumple a^(m−1) ≡ 1 (mod m).',s:'Se resuelve con el laboratorio «¿y si…?» y el Teorema 8.7'},
- {id:'p84',t:'Si a^(n−1) ≡ 1 (mod n) para todo a que no comparte factores con n, entonces n es primo.',s:'Se resuelve en «Atrapar mentirosos»'}],'mw-ch8',i=>'Profecía 8.'+(i+1));
+ {id:'p81',t:'En un reloj primo p, a^(p−1) ≡ 1 para todo a que p no divide.',s:'Se resolverá con el Teorema 8.3'},
+ {id:'p82',t:'Si 2^(n−1) ≡ 1 (mod n), entonces n es primo.',s:'Se resolverá con el Ejemplo 8.3 y la Arena'},
+ {id:'p83',t:'En todo reloj m, toda unidad a cumple a^(m−1) ≡ 1 (mod m).',s:'Se resolverá con el laboratorio «¿y si…?» y el Teorema 8.7'},
+ {id:'p84',t:'Si a^(n−1) ≡ 1 (mod n) para todo a que no comparte factores con n, entonces n es primo.',s:'Se resolverá en «Atrapar mentirosos»'}],'mw-ch8',i=>'Profecía 8.'+(i+1));
 
 /* ---------- order table ---------- */
 $('#orun').addEventListener('click',()=>{const m=int('#om',2,200,13),ph=phi(m);const rows=[];let best=0;
@@ -616,7 +616,7 @@ MW.cells($('#cells'),CELLS,{status:$('#pystat')});
 </script>
 <script src="whatif.js?v=d39e0cf1f8"></script>
 <script src="whatif-ch8.js?v=3f8f968daf"></script>
-<script src="notes.js?v=dfdd5812a1"></script>
-<script src="practice.js?v=abb284ee81"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
 </body>
 </html>

@@ -465,10 +465,10 @@ $('#treset').addEventListener('click',tReset);['#tm1','#tm2'].forEach(id=>$(id).
 
 /* ---------- prophecies ---------- */
 MW.cards($('#cards'),[
- {id:'p71',t:'Any two clocks can be read together: every pair of marks shows up on some day.',s:'Settled by the two-dial tower and Theorem 7.3'},
- {id:'p72',t:'If x ≡ a (mod m) and x ≡ b (mod n) has a solution, it has exactly one solution from 0 to mn − 1.',s:'Settled by Theorem 7.3'},
- {id:'p73',t:'If no single factor is shared by all of m₁, m₂, m₃, then the three clocks can always be read together.',s:'Settled after Corollary 7.4'},
- {id:'p74',t:'Like a prime clock, the 12-clock has only two square roots of 1.',s:'Settled by Proposition 7.6'}],'mw-ch7',i=>'Prophecy 7.'+(i+1));
+ {id:'p71',t:'Any two clocks can be read together: every pair of marks shows up on some day.',s:'Will be settled by the two-dial tower and Theorem 7.3'},
+ {id:'p72',t:'If x ≡ a (mod m) and x ≡ b (mod n) has a solution, it has exactly one solution from 0 to mn − 1.',s:'Will be settled by Theorem 7.3'},
+ {id:'p73',t:'If no single factor is shared by all of m₁, m₂, m₃, then the three clocks can always be read together.',s:'Will be settled after Corollary 7.4'},
+ {id:'p74',t:'Like a prime clock, the 12-clock has only two square roots of 1.',s:'Will be settled by Proposition 7.6'}],'mw-ch7',i=>'Prophecy 7.'+(i+1));
 
 /* ---------- tide-table solver (BigInt) ---------- */
 const B=x=>BigInt(x),bmod=(a,m)=>((a%m)+m)%m,babs=x=>x<0n?-x:x;
