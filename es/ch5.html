@@ -9,6 +9,7 @@
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link href="../book.css?v=0fca042d4f" rel="stylesheet">
+<link href="../hands.css" rel="stylesheet">
 <style>
 .sieve{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:10px 0}
 .sieve span{display:flex;align-items:center;justify-content:center;min-height:34px;font-family:"Roboto Mono",monospace;font-size:14px;border-radius:7px;border:1px solid var(--line,#ccc);background:var(--panel)}
@@ -322,7 +323,8 @@
 <section class="band"><div class="wrap pager"><a href="ch4.html">← Capítulo 4: El Delta Diofántico</a><a href="index.html">Contenido</a><a href="ch6.html">Capítulo 6: El Puerto del Reloj →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 5 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=f79bb46f0f"></script>
+<script src="book.js?v=910ea83bf6"></script>
+<script src="hands.js"></script>
 <script>
 {
 const {$,esc}=MW;
@@ -520,7 +522,7 @@ const SETUP=`def sieve(n):
 MW.cells($('#cells'),CELLS,{setup:SETUP,status:$('#pystat')});
 }
 </script>
-<script src="notes.js?v=dfdd5812a1"></script>
-<script src="practice.js?v=abb284ee81"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
 </body>
 </html>
