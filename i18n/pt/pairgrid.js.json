@@ -21,7 +21,7 @@
 {"en": " left. There is a better pairing: undo or clear and try again, or press \"Show me a way\".", "tr": " pontos ficaram sobrando. Existe um jeito melhor: desfaça ou limpe e tente de novo, ou aperte “Mostre um jeito”.", "k": "js"},
 {"en": "resize", "tr": "resize", "k": "js"},
 {"en": "Show me a way", "tr": "Mostre um jeito", "k": "js"},
-{"en": "Click two neighbouring dots to bond them into a pair. Leave as few dots as you can.", "tr": "Clique em dois pontos vizinhos para uni-los num par. Deixe sobrando o menor número de pontos que conseguir.", "k": "js"},
+{"en": "Drag from a dot to a neighbour (or click both) to bond them into a pair. Leave as few dots as you can.", "tr": "Arraste de um ponto até um vizinho (ou clique nos dois) para uni-los em par. Deixe o mínimo de pontos que puder.", "k": "js"},
 {"en": "Pair undone.", "tr": "Par desfeito.", "k": "js"},
 {"en": "Now click a neighbour of the gold dot: left, right, above or below.", "tr": "Agora clique num vizinho do ponto dourado: à esquerda, à direita, acima ou abaixo.", "k": "js"},
 {"en": "Selection cleared.", "tr": "Seleção limpa.", "k": "js"},
@@ -47,5 +47,6 @@
 {"en": "left", "tr": "left", "k": "js"},
 {"en": "aria-label", "tr": "aria-label", "k": "js"},
 {"en": "Row ", "tr": "Linha ", "k": "js"},
-{"en": ": left over", "tr": ": sobrando", "k": "js"}
+{"en": ": left over", "tr": ": sobrando", "k": "js"},
+{"en": "Click two neighbouring dots to bond them into a pair. Leave as few dots as you can.", "tr": "Clique em dois pontos vizinhos para uni-los num par. Deixe sobrando o menor número de pontos que conseguir.", "k": "js", "gone": true}
 ]

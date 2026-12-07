@@ -48,6 +48,8 @@
 {"en": "hands-ghost", "tr": "hands-ghost", "k": "js"},
 {"en": "id", "tr": "id", "k": "js"},
 {"en": "over", "tr": "over", "k": "js"},
+{"en": "hands-from", "tr": "hands-from", "k": "js"},
+{"en": "hands-over", "tr": "hands-over", "k": "js"},
 {"en": "hands-scrub", "tr": "hands-scrub", "k": "js"},
 {"en": "Drag sideways to change", "tr": "Arrastra hacia los lados para cambiarlo", "k": "js"},
 {"en": "scrubbing", "tr": "scrubbing", "k": "js"}
