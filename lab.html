@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&family=Roboto+Serif:ital,opsz,wght@0,8..144,400;1,8..144,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="book.css?v=0fca042d4f">
+<link rel="stylesheet" href="hands.css?v=dad865ab64">
 <style>
 .claims{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
 .claimbtn{text-align:left;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;min-height:0;height:100%}
@@ -131,6 +132,9 @@
 <div class="bench" id="nb" hidden>
 <p class="goal" id="nb-goal"></p>
 <p class="small" id="nb-hint" style="margin:0 0 6px"></p>
+<label class="small" style="display:inline-flex;gap:6px;align-items:center;margin:0 0 6px"><input type="checkbox" id="nb-shuf"> Shuffled proof: first drag the lines into order, then give the reasons</label>
+<div id="nb-sortbox" hidden><p class="small" style="margin:4px 0">Drag the lines into the order of the proof (or focus a line, press Space, move it with the arrow keys, press Space again). Then press Check order: lines in the right place lock.</p>
+<ol id="nb-sort"></ol><div class="moves" style="margin-top:6px"><button type="button" class="primary" id="nb-sortck">Check order</button></div><p class="hands-say" id="nb-sortsay" aria-live="polite"></p></div>
 <p class="nbprog" id="nb-prog" aria-live="polite"></p>
 <table class="nbtab"><thead><tr><th style="width:32px">#</th><th>Statement</th><th>Reason</th></tr></thead><tbody id="nb-rows"></tbody></table>
 <div class="say" id="nb-say" aria-live="polite"></div>
@@ -172,6 +176,7 @@
 <footer class="band"><div class="wrap">Modular Worlds · The Proof Lab · draft · UCI Math CEO</div></footer>
 
 <script src="book.js?v=910ea83bf6"></script>
+<script src="hands.js?v=9cfa82e9e7"></script>
 <script src="lab-notebook.js?v=732c3e7c37"></script>
 <script>
 {
@@ -579,8 +584,19 @@ function loadNB(id){C=NB.find(r=>r.id===id);$('#flask').hidden=true;$('#nb').hid
   NBS={i:0,phase:'s',rows:[{s:C.given,r:'Given'}]};
   $('#nb-goal').innerHTML=`<b>Recipe: ${esc(C.title)}</b> (${esc(C.ref)}). ${esc(C.stmt)}`;
   $('#nb-hint').textContent=`Method: ${C.method}. Pick the next line of the proof, then the reason that makes it true. The wrong lines are classic mistakes; Kevin tells you what is wrong with each.`;
-  nbSay('Which line comes next?');nbDraw();drawClaims()}
+  $('#nb-sortbox').hidden=true;if($('#nb-shuf').checked&&C.steps.length>1){NBS.ordering=true;nbSortStart()}else nbSay('Which line comes next?');nbDraw();drawClaims()}
+function nbSortStart(){const box=$('#nb-sortbox'),ol=$('#nb-sort');box.hidden=false;$('#nb-ask').innerHTML='';
+  const idx=shuffle(C.steps.map((_,i)=>i));if(idx.length>1&&idx.every((v,i)=>v===i))idx.reverse();
+  ol.innerHTML=idx.map(i=>`<li data-id="${i}">${esc(C.steps[i][0])}</li>`).join('');
+  if(window.HANDS)NBS.sorter=HANDS.sortable(ol,{status:$('#nb-sortsay'),offset:1});
+  nbSay('Put the lines in order first.');$('#nb-prog').textContent=`${C.steps.length} lines to order`}
+$('#nb-sortck').onclick=()=>{if(!NBS||!NBS.ordering)return;const lis=[...$('#nb-sort').children];let ok=0;
+  lis.forEach((li,i)=>{const r=+li.dataset.id===i;li.classList.toggle('locked',r);if(r)ok++});
+  if(ok===lis.length){NBS.ordering=false;NBS.ordered=true;$('#nb-sortbox').hidden=true;nbSay('Every line is in place. Now give the reason for each line.','good');nbDraw()}
+  else HANDS.say($('#nb-sortsay'),`${ok} of ${lis.length} lines are in the right place and locked. Keep going.`)};
 function nbDraw(){
+  if(NBS.ordering){$('#nb-rows').innerHTML=NBS.rows.map((x,i)=>`<tr><td class="n">${i+1}</td><td class="s">${esc(x.s)}</td><td>${esc(x.r)}</td></tr>`).join('');return}
+  if(NBS.ordered&&NBS.phase==='s'&&NBS.i<C.steps.length)NBS.phase='r';
   $('#nb-rows').innerHTML=NBS.rows.map((x,i)=>`<tr><td class="n">${i+1}</td><td class="s">${esc(x.s)}</td><td>${esc(x.r)}</td></tr>`).join('')+(NBS.i<C.steps.length?`<tr class="next"><td class="n">${NBS.rows.length+1}</td><td class="s">${NBS.phase==='r'?esc(C.steps[NBS.i][0]):'?'}</td><td>?</td></tr>`:'');
   $('#nb-prog').textContent=NBS.i<C.steps.length?`Line ${NBS.i+1} of ${C.steps.length}`:'All lines written.';
   if(NBS.i>=C.steps.length){nbKevin();return}
@@ -595,7 +611,7 @@ function nbDraw(){
     $('#nb-ask').innerHTML=`<span class="q">Reason for this line:</span>`+opts.map(([t],k)=>`<button type="button" data-k="${k}">${esc(t)}</button>`).join('');
     $('#nb-ask').onclick=e=>{const b=e.target.closest('button');if(!b)return;
       if(!opts[+b.dataset.k][1]){nbSay('Kevin: “That reason belongs to a different line of this proof. What makes this line true?”','bad');return}
-      NBS.rows.push({s:st[0],r:st[1]});NBS.i++;NBS.phase='s';nbSay(NBS.i<C.steps.length?'Logged. Which line comes next?':'Every line is in the notebook.','good');nbDraw()}}}
+      NBS.rows.push({s:st[0],r:st[1]});NBS.i++;NBS.phase='s';nbSay(NBS.i<C.steps.length?(NBS.ordered?'Logged. What makes the next line true?':'Logged. Which line comes next?'):'Every line is in the notebook.','good');nbDraw()}}}
 function nbKevin(){if(!C.kevin){nbDistil();return}const [q,ok,bad]=C.kevin;const opts=shuffle([[ok,''],...bad]);
   $('#nb-ask').innerHTML=`<span class="q">Kevin’s inspection: ${esc(q)}</span>`+opts.map(([t],k)=>`<button type="button" data-k="${k}">${esc(t)}</button>`).join('');
   $('#nb-ask').onclick=e=>{const b=e.target.closest('button');if(!b)return;const fb=opts[+b.dataset.k][1];if(fb){nbSay('Kevin: “'+fb+'”','bad');return}nbDistil()}}
@@ -610,8 +626,9 @@ function nbDistil(){const fake=`We checked a few examples and it worked every ti
     if(!P.proven.includes(C.id))P.proven.push(C.id);P.routes[C.id]=['nb'];save();
     $('#nb-ask').innerHTML='';nbSay('Produced! The lab report is below.','good');drawClaims();
     report('nb',t,NBS.rows.slice())}}
-$('#nbUndo').onclick=()=>{if(!NBS)return;if(NBS.phase==='r'){NBS.phase='s'}else if(NBS.i>0){NBS.i--;NBS.rows.pop()}else{nbSay('Nothing to undo yet.');return}$('#rep').innerHTML='';nbSay('Step undone.');nbDraw()};
+$('#nbUndo').onclick=()=>{if(!NBS||NBS.ordering)return;if(NBS.ordered&&NBS.phase==='r'){if(NBS.i>0){NBS.i--;NBS.rows.pop()}else{nbSay('Nothing to undo yet.');return}}else if(NBS.phase==='r'){NBS.phase='s'}else if(NBS.i>0){NBS.i--;NBS.rows.pop()}else{nbSay('Nothing to undo yet.');return}$('#rep').innerHTML='';nbSay('Step undone.');nbDraw()};
 $('#nbReset').onclick=()=>{if(C&&C.kind==='nb')loadNB(C.id)};
+$('#nb-shuf').onchange=()=>{if(C&&C.kind==='nb')loadNB(C.id)};
 {const h=location.hash,mc=h.match(/^#ch(\d)$/),mr=h.match(/^#r=(\w+)$/);
   const pick=(mr&&ALL.find(c=>c.id===mr[1]))||(mc&&ALL.find(c=>String(c.chn)===mc[1]))||null;
   if(pick)chf=mr?String(pick.chn):mc[1];drawChf();openRecipe(pick?pick.id:'c4');
