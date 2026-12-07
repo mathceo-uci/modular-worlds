@@ -10,6 +10,12 @@ The text for Chapters 0–8 lives in `story/content.py`; `python3 story/inject.p
 - About 300–400 words of story per chapter, in fixed slots (below). English and Spanish.
 - No new characters in the art until the college-age cast exists in the video engine. Creatures are fine.
 
+## Prologue (Dec 7, 2026)
+
+"Prologue: The Puddle" opens Chapter 0 (`#prologue`, between `<!-- prologue -->` markers, above the Chapter 0 header; it is hand-written in ch0.html, not injected, so `story/inject.py` leaves it alone). It sets up the premise before Episode 0: the six in the rain, the puddle, the dock, the letter (the Vault, 18,980 days, seven cards opened by proof, proved = solid / believed = fog; it does NOT say when the door opens, so the day-70 deadline still lands in Chapter 7), the grey fog island, the posters of El Gran Pesado, and a "Who's aboard" list (one line per crew member, plus what the town says about him).
+Two quiet seeds, kept on purpose (Andrés, Dec 7): the letter's wax seal shows 2, 3, 5, 7, 11, 13 (the numbers on his mask, his 1974 crew's seal; paid off in Chapter 8), and the fisherman's "He had a crew once, they say."
+Art: `artsrc/prologue.py` → `art/prologue1.jpg` … `prologue5.jpg` (no crew in them). Video: `video/prologue-en|es.mp4`, made by `mwprologue.py` in the video engine; Ana narrates alone.
+
 ## Slots in each chapter
 
 | Slot | Where | Length |
