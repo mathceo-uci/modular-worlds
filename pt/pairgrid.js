@@ -38,6 +38,8 @@ $('.pg-grid').addEventListener('keydown',e=>{const d={ArrowUp:[-1,0],ArrowDown:[
   focus=[Math.max(0,Math.min(H-1,focus[0]+d[0])),Math.max(0,Math.min(W-1,focus[1]+d[1]))];
   root.querySelectorAll('.pg-grid button').forEach(b=>b.tabIndex=-1);const nb=root.querySelector(`.pg-grid button[data-r="${focus[0]}"][data-c="${focus[1]}"]`);nb.tabIndex=0;nb.focus()});
 $('#pgWm').onclick=()=>setSize(W-1,H);$('#pgWp').onclick=()=>setSize(W+1,H);$('#pgHm').onclick=()=>setSize(W,H-1);$('#pgHp').onclick=()=>setSize(W,H+1);
+/* corner handle: drag (or arrow keys) to grow or shrink the grid one row/column at a time */
+if(window.MW&&MW.resizeHandle)MW.resizeHandle($('.mw-grip'),{get:()=>[W,H],set:(w,h)=>setSize(w,h),cell:()=>[CELL,CELL],min:[1,1],max:[9,7]});
 $('#pgUndo').onclick=()=>{auto=null;$('#pgAuto').textContent='Mostre um jeito';if(pairs.length){pairs.pop();sel=null;draw('Último par desfeito.')}else draw('Nada para desfazer.')};
 $('#pgClear').onclick=()=>setSize(W,H);
 /* automatic pairing in steps, with the algebra */

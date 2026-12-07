@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=46e98fc1c0" rel="stylesheet">
+<link href="../book.css?v=0fca042d4f" rel="stylesheet">
 <style>
 .dance{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;align-items:flex-start;min-height:110px;padding:16px;background:var(--panel);border-radius:12px}
 .pair{display:flex;flex-direction:column;gap:6px}
@@ -124,7 +124,7 @@
 <h2>Dimostrazione per immagini: dispari × dispari, resta un punto</h2>
 <p style="max-width:72ch">Disponi a × b come una griglia di punti, a in orizzontale e b in verticale. Lega i punti vicini a coppie e cerca di lasciarne fuori il meno possibile. Quando entrambi i lati sono dispari, qualcosa resta sempre indietro. Scopri cosa, e perché.</p>
 <div class="pg-wrap" id="pairgrid">
-<div aria-label="Griglia di punti. Usa i tasti freccia per spostarti tra i punti e Invio per sceglierne uno." class="pg-board" role="group"><svg aria-hidden="true" class="pg-svg"></svg><div class="pg-grid"></div></div>
+<div aria-label="Griglia di punti. Usa i tasti freccia per spostarti tra i punti e Invio per sceglierne uno." class="pg-board" role="group"><svg aria-hidden="true" class="pg-svg"></svg><div class="pg-grid"></div><button aria-label="Ridimensiona la griglia: trascina questo angolo o usa i tasti freccia" class="mw-grip" type="button"></button></div>
 <div class="pg-side">
 <div class="pg-size">
 <span class="step">Larghezza<button aria-label="Più stretta" id="pgWm">−</button><b aria-live="polite" id="pgW">5</b><button aria-label="Più larga" id="pgWp">+</button></span>
@@ -394,7 +394,7 @@
 <section class="band"><div class="wrap pager"><a href="index.html">Indice</a><a href="ch1.html">Capitolo 1: Mojadito, Porto di Casa →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capitolo 0 · bozza · UCI Math CEO<br><span class="credit">Stile ad acquerello ispirato alle illustrazioni di Roberto Forero per Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=7e1c609213"></script>
+<script src="book.js?v=910ea83bf6"></script>
 <script>
 {
 const {$}=MW;
@@ -547,8 +547,8 @@ for n in range(1, 31):
 print("losing piles:", lose)`}],{status:$('#pystat')});
 }
 </script>
-<script src="notes.js?v=f2d6d2acfc"></script>
-<script src="practice.js?v=e12c5cc4fc"></script>
-<script src="pairgrid.js?v=e09f556c66"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
+<script src="pairgrid.js?v=c5ca03f3d0"></script>
 </body>
 </html>

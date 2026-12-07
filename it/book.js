@@ -72,7 +72,42 @@ window.MW = (() => {
     new MutationObserver(fn).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   }
 
-  return { $, esc, css, gcd, lcm, egcd, mod, store, cards, cells, onTheme };
+  /* Corner resize handle for a grid: drag it (or press the arrow keys on it) to add or
+     remove one column/row at a time. btn = a <button class="mw-grip"> in the page (its
+     aria-label is translated with the page). opt: get() -> [cols, rows]; set(cols, rows);
+     cell() -> [px per column, px per row]; min, max = [cols, rows]; label(cols, rows) -> tip text (default "cols × rows"). */
+  function resizeHandle(btn, opt) {
+    if (!btn) return;
+    if (!btn.querySelector('svg')) btn.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 17L17 6M11 17L17 11M15.5 17L17 15.5"/></svg>');
+    let tip = btn.parentNode.querySelector('.mw-grip-tip');
+    if (!tip) { tip = document.createElement('span'); tip.className = 'mw-grip-tip'; tip.setAttribute('aria-hidden', 'true'); btn.after(tip); }
+    let drag = null, t = null;
+    const show = () => {
+      const [c, r] = opt.get(); tip.textContent = opt.label ? opt.label(c, r) : `${c} × ${r}`; tip.classList.add('show');
+      clearTimeout(t); if (!drag) t = setTimeout(() => tip.classList.remove('show'), 900);
+    };
+    const to = (c, r) => {
+      c = Math.max(opt.min[0], Math.min(opt.max[0], c)); r = Math.max(opt.min[1], Math.min(opt.max[1], r));
+      const [c0, r0] = opt.get(); if (c !== c0 || r !== r0) opt.set(c, r); show();
+    };
+    btn.addEventListener('pointerdown', e => {
+      e.preventDefault(); btn.setPointerCapture(e.pointerId);
+      const [c, r] = opt.get(); drag = { x: e.clientX, y: e.clientY, c, r, px: opt.cell() };
+      btn.classList.add('drag'); document.body.classList.add('mw-gripping'); show();
+    });
+    btn.addEventListener('pointermove', e => {
+      if (!drag) return;
+      to(drag.c + Math.round((e.clientX - drag.x) / drag.px[0]), drag.r + Math.round((e.clientY - drag.y) / drag.px[1]));
+    });
+    const end = () => { if (!drag) return; drag = null; btn.classList.remove('drag'); document.body.classList.remove('mw-gripping'); show(); };
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => btn.addEventListener(ev, end));
+    btn.addEventListener('keydown', e => {
+      const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (!d) return; e.preventDefault(); const [c, r] = opt.get(); to(c + d[0], r + d[1]);
+    });
+  }
+
+  return { $, esc, css, gcd, lcm, egcd, mod, store, cards, cells, onTheme, resizeHandle };
 })();
 
 /* Search the whole book: a Search button in the top bar on every page, plus / or Ctrl+K.
@@ -138,7 +173,7 @@ window.MW = (() => {
   if (window.MWJournal) { MW.stamp = window.MWJournal.stamp; return; }
   if (!MW.stamp) MW.stamp = (...a) => { (MW._jq = MW._jq || []).push(a); return false; };
   const s = document.createElement('script');
-  s.src = (window.MW_SEARCH_BASE || '') + 'journal.js?v=5679a8487c';
+  s.src = (window.MW_SEARCH_BASE || '') + 'journal.js?v=b6801dcd77';
   document.head.appendChild(s);
 })();
 
