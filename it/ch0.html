@@ -20,6 +20,17 @@
 .stepper output{font-family:"Roboto Flex",sans-serif;font-size:24px;font-weight:900;min-width:2.2em;text-align:center}
 .trial{border-top:1px solid var(--line)}
 .trial .kicker{margin-bottom:4px}
+.prologue .wrap{max-width:820px}
+.prologue h2{font-family:"Roboto Flex",Roboto,sans-serif;margin:4px 0 4px}
+.prologue .epvideo video{max-width:none}
+.prologue .letter{background:var(--brass-soft);border-left:4px solid #c8202a;border-radius:8px;padding:14px 18px;margin:0 0 18px;font-style:italic}
+.prologue .letter img{display:block;width:100%;max-width:520px;height:auto;margin:0 auto 12px;border-radius:6px}
+.prologue .letter p{margin:0 0 .55em}
+.prologue .aboard{background:var(--panel);border-radius:12px;padding:12px 18px;margin:6px 0 12px}
+.prologue .aboard h3{margin:4px 0 6px}
+.prologue .aboard ul{margin:0;padding-left:1.1em}
+.prologue .aboard li{margin:.25em 0}
+.prologue .aboard li.egp{margin-top:.6em;list-style:none;margin-left:-1.1em;border-top:1px dashed var(--line);padding-top:.5em}
 .scene{border-left:3px solid var(--ember);padding:2px 0 2px 16px;margin:0 0 18px}
 .scene p{margin-bottom:.55em}
 .floor{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;max-width:420px;margin:0 auto;aspect-ratio:1}
@@ -42,14 +53,62 @@
 </head>
 <body>
 <nav aria-label="Sezioni del capitolo" class="toc"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Approdo</a><a href="#prophecies">Profezie</a><a href="#t1">Coppie</a><a href="#t2">Pavimento rotto</a><a href="#t3">Diagonale</a><a href="#t4">Casse</a><a href="#t5">Cento porte</a><a href="#mod3">Terne (mod 3)</a><a href="#culture">Cultura</a><a href="#problems">Problemi</a><a href="#studio">Studio</a><a href="#code">Missione codice</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diario di bordo</a><!-- /story:nav -->
+<a class="brand" href="index.html">Modular Worlds</a><a href="#prologue">Prologo</a><a href="#landing">Approdo</a><a href="#prophecies">Profezie</a><a href="#t1">Coppie</a><a href="#t2">Pavimento rotto</a><a href="#t3">Diagonale</a><a href="#t4">Casse</a><a href="#t5">Cento porte</a><a href="#mod3">Terne (mod 3)</a><a href="#culture">Cultura</a><a href="#problems">Problemi</a><a href="#studio">Studio</a><a href="#code">Missione codice</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diario di bordo</a><!-- /story:nav -->
 </div></nav>
 <figure class="opener"><img alt="Acquerello della Sala delle Cento Porte al tramonto: un lungo muro di porte ad arco numerate, dai colori vivaci, si perde in lontananza, le porte 1, 4 e 9 sono aperte, e davanti una piazza a scacchiera ha perso due piastrelle d'angolo opposte. Bandierine di papel picado sono appese nel cielo." height="800" src="../art/ch0.jpg" width="1600"></figure>
+<!-- prologue -->
+<section aria-labelledby="prologue-h" class="band prologue" id="prologue"><div class="wrap">
+<div class="kicker">Prima del Capitolo 0</div>
+<h2 id="prologue-h">Prologo: La pozzanghera <span class="path story">Storia</span></h2>
+<p class="small">Leggi prima questo. La storia non blocca mai la matematica, ma ti dice dove sei e perché.</p>
+<figure class="epvideo logvideo"><video aria-label="Video del prologo, letto da Ana in inglese. Narrazione su cinque acquerelli: la pioggia al campus, il molo di Mojadito, la lettera, l'isola grigia e i manifesti in piazza. I sottotitoli sono sullo schermo e il testo completo è qui sotto." controls playsinline poster="../video/prologue-en.jpg" preload="none"><source src="../video/prologue-en.mp4" type="video/mp4"></video><figcaption>▶ Guarda il prologo (101 s, letto da Ana in inglese, sottotitoli sullo schermo). La storia completa è qui sotto.</figcaption></figure>
+<figure class="spot"><img alt="Acquerello di un campus universitario al tramonto sotto la pioggia: un lungo edificio di mattoni con una torre dell'orologio e due lampioni accesi. Sei scie di impronte bagnate arrivano da sei direzioni e finiscono tutte nella stessa pozzanghera in strada. La pozzanghera non riflette il campus: mostra un cielo notturno con stelle, una grande luna dorata e una fila di casette colorate capovolte." height="800" loading="lazy" src="../art/prologue1.jpg" width="1600"><figcaption>Sei sconosciuti, un attraversamento pedonale, una pozzanghera.</figcaption></figure>
+<div class="scene">
+<p>Era la prima pioggia dell'anno, e nessuno al campus aveva un ombrello.</p>
+<p>Ana tornava indietro di corsa per un'amica a cui erano caduti gli appunti. Kevin litigava con un cartello del parcheggio. Lucía era in ritardo per un laboratorio di chimica. Mateo contava i passi fino alla fermata dell'autobus, come sempre. Sofía scriveva sulla mano perché il quaderno era fradicio. Diego era al telefono con casa e diceva che stava bene.</p>
+<p>Sei sconosciuti, un attraversamento pedonale, una pozzanghera. Era più profonda di quanto sembrasse.</p>
+<p>Si svegliarono all'alba su un molo di legno, asciutti, ognuno con la stessa busta. Dietro di loro, un paese di case dipinte saliva su una collina. Sopra di loro c'era una luna della misura sbagliata. Tutti i telefoni dicevano Nessun servizio.</p>
+<p>Le buste erano chiuse con ceralacca rossa, con sei piccoli numeri impressi: 2, 3, 5, 7, 11, 13. Mateo lesse la lettera ad alta voce.</p>
+</div>
+<div class="letter">
+<img alt="Acquerello di una lettera su un tavolo di legno, scritta con una calligrafia troppo piccola per leggerla, con una porticina disegnata in fondo. Dietro c'è una busta. Un sigillo di ceralacca rossa nell'angolo porta sei numeri lungo il bordo: 2, 3, 5, 7, 11 e 13." height="800" loading="lazy" src="../art/prologue3.jpg" width="1600">
+<p>Benvenuti a Mojadito. La porta da cui siete arrivati è chiusa.</p>
+<p>Un'altra porta vi aspetta nel Caveau, sull'ultima isola di questi mari. Si apre una volta ogni 18.980 giorni, e solo per un equipaggio le cui sette carte del Caveau sono state aperte tutte con una dimostrazione. Una carta indovinata blocca la serratura per un'altra Ruota.</p>
+<p>In queste isole, ciò che è dimostrato ti sostiene. Ciò che è solo creduto diventa nebbia.</p>
+<p>Una nave. Cinque prove. Superatele e salpate all'alba.</p>
+</div>
+<div class="scene">
+<p>«Diciottomila giorni», disse Mateo. «Sono cinquantadue anni.»</p>
+<p>«E quando si apre la prossima volta?» chiese Diego.</p>
+<p>Nessuno lo sapeva.</p>
+<p>Salirono in paese. Sul molo, un pescatore pesava una fiaschetta di rame piena d'acqua su una bilancia d'ottone, come se fosse il lavoro più importante del mondo. Dall'altra parte della baia, un'isola intera era grigia e sfumata ai bordi, come un disegno che qualcuno aveva cominciato a cancellare. «L'isola di nebbia», disse il pescatore. «Hanno creduto a una profezia.»</p>
+<p>In piazza, i manifesti di un lottatore mascherato coprivano tutti i muri. EL GRAN PESADO. L'ESAMINATORE DEL PORTO. NESSUNO PASSA DA SOLO.</p>
+<p>«Chi è?» chiese Lucía.</p>
+<p>Il pescatore alzò le spalle. «Pesa ogni molecola di questo porto, e ogni equipaggio che vuole una nave. È qui da prima del faro.» Abbassò la voce. «Una volta aveva un equipaggio, dicono.»</p>
+<p>Kevin lesse il manifesto due volte. «Quindi dovremmo fidarci di un tizio con la maschera.»</p>
+<p>«No», disse Sofía, prendendo nota. «Dovremmo dimostrare le cose.»</p>
+<p>Quella sera le lanterne uscirono a due a due, e le coppie ballarono in piazza. I sei si erano parlati appena in tutto il giorno. Uno alla volta, ognuno con la sua lettera, arrivarono alle porte della Sala del Porto.</p>
+</div>
+<div class="aboard">
+<h3 id="aboard-h">Chi c'è a bordo</h3>
+<ul aria-labelledby="aboard-h">
+<li><b>Ana</b> torna indietro per chiunque sia rimasto indietro.</li>
+<li><b>Kevin</b> dubita di tutto, ad alta voce, finché non è dimostrato.</li>
+<li><b>Lucía</b> studia chimica e scopre il trucco nascosto in una regola.</li>
+<li><b>Mateo</b> conta tutto: passi, gradini, lucciole.</li>
+<li><b>Sofía</b> scrive sempre. Nessuno sa cosa.</li>
+<li><b>Diego</b> vuole tornare a casa più di chiunque altro.</li>
+<li class="egp"><b>El Gran Pesado</b>, come lo racconta il paese: l'esaminatore del porto. Pesa ogni molecola e ogni equipaggio. La sua maschera ha sei numeri d'argento cuciti sopra. È qui da prima del faro, e una volta aveva un equipaggio, dicono.</li>
+</ul>
+</div>
+<p class="small">L'Episodio 0 riprende quella sera, davanti alle porte della Sala del Porto.</p>
+</div></section>
+<!-- /prologue -->
 <header class="band hero" id="landing"><div class="wrap">
 <div>
 <div class="kicker">Capitolo 0</div>
 <h1>L'Esame d'Ingresso</h1>
-<p class="lede">Prima che qualcuno salpi, El Gran Pesado mette alla prova chi sa pensare a coppie, chi sa dimostrare l'«impossibile» e chi sa lavorare in equipaggio.</p>
+<p class="lede">Sei matricole hanno messo il piede nella stessa pozzanghera e si sono svegliate a Mojadito. L'unica via di casa è una porta che si apre una volta ogni 52 anni. Prima che qualcuno salpi, El Gran Pesado mette alla prova chi sa pensare a coppie, chi sa dimostrare l'«impossibile» e chi sa lavorare in equipaggio.</p>
 <figure class="epvideo"><video aria-label="Episodio 0: L'Esame d'Ingresso. Scena animata ad acquerello con voci in inglese; i sottotitoli compaiono sullo schermo. Il copione completo è scritto qui sotto." controls playsinline poster="../video/ep0.jpg" preload="none"><source src="../video/ep0.mp4" type="video/mp4"></video><figcaption>▶ Guarda l'Episodio 0: L'Esame d'Ingresso (57 s, doppiato in inglese, sottotitoli sullo schermo). Il copione è qui sotto.</figcaption></figure>
 <div aria-label="Scena iniziale dell'Episodio 0" class="episode">
 <p class="stage">Mojadito, la Notte delle Coppie. Le lanterne pendono a due a due sopra ogni strada; le coppie ballano in piazza. Sei sconosciuti stanno da soli davanti alle porte della Sala del Porto, ognuno con in mano la stessa lettera.</p>
@@ -379,8 +438,8 @@
 <div class="shiplog">
 <h2 id="shiplog-h">Diario di bordo <span class="path story">Storia</span></h2>
 <p class="logby">Ana · Mojadito, la Notte delle Coppie</p>
-<figure class="epvideo logvideo"><video aria-label="Diario di bordo, Capitolo 0, letto da Ana in inglese. Narrato sopra gli acquerelli del capitolo; i sottotitoli sono sullo schermo e il testo completo è qui sotto." controls playsinline poster="../video/log0-en.jpg" preload="none"><source src="../video/log0-en.mp4" type="video/mp4"></video><figcaption>▶ Guarda il diario di bordo (64 s, letto da Ana in inglese, sottotitoli sullo schermo).</figcaption></figure>
-<p>Siamo passati. Tutti e sei, cosa che a El Gran Pesado sembrava importare più delle risposte.</p><p>Qualche fatto, perché i fatti sono quello che abbiamo. Nessuno di noi ricorda il molo. L'ultima cosa che ognuno di noi ricorda è la pioggia al campus e una pozzanghera più profonda di quanto sembrasse. I nostri telefoni dicono Nessun servizio. La luna qui ha la misura sbagliata.</p><p>Fuori in piazza le lucciole si accendono solo a coppie. Quando una resta fuori, si spegne e aspetta. Mateo le ha guardate per un'ora e dice che non sbagliano mai. Qui niente sbaglia, dice. Tutto segue una regola.</p><p>Poi Sofía ha trovato una cosa in un cassetto della Sala del Porto: un tesserino studentesco della nostra università. Non di plastica. Di carta, morbida come una foglia. Nella foto c'è un ragazzo più o meno della nostra età. Il nome è sbavato. L'anno è il 1974.</p>
+<figure class="epvideo logvideo"><video aria-label="Diario di bordo, Capitolo 0, letto da Ana in inglese. Narrato sopra gli acquerelli del capitolo; i sottotitoli sono sullo schermo e il testo completo è qui sotto." controls playsinline poster="../video/log0-en.jpg" preload="none"><source src="../video/log0-en.mp4" type="video/mp4"></video><figcaption>▶ Guarda il diario di bordo (63 s, letto da Ana in inglese, sottotitoli sullo schermo).</figcaption></figure>
+<p>Siamo passati. Tutti e sei, cosa che a El Gran Pesado sembrava importare più delle risposte.</p><p>Qualche fatto, perché i fatti sono quello che abbiamo. Nessuno di noi ricorda il molo, solo la pioggia al campus e una pozzanghera più profonda di quanto sembrasse. I nostri telefoni dicono ancora Nessun servizio. La luna ha ancora la misura sbagliata.</p><p>Fuori in piazza le lucciole si accendono solo a coppie. Quando una resta fuori, si spegne e aspetta. Mateo le ha guardate per un'ora e dice che non sbagliano mai. Qui niente sbaglia, dice. Tutto segue una regola.</p><p>Poi Sofía ha trovato una cosa in un cassetto della Sala del Porto: un tesserino studentesco della nostra università. Non di plastica. Di carta, morbida come una foglia. Nella foto c'è un ragazzo più o meno della nostra età. Il nome è sbavato. L'anno è il 1974.</p>
 </div>
 <aside aria-labelledby="fg-h" class="fguide">
 <h3 id="fg-h">Guida sul campo: Parejitos <span class="small">(mosche coppia)</span></h3>
