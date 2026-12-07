@@ -57,3 +57,11 @@ body.hands-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
 #cl-svg .cl-h:focus{outline:none}#cl-svg .cl-h:focus circle,#cl-svg .cl-h:focus rect,#cl-svg .cl-h.on circle,#cl-svg .cl-h.on rect{stroke:var(--ink);stroke-width:3}
 .f13row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}.f13row b{min-width:96px;font-weight:500}.f13row.fri b{font-weight:900}
 .f13m{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--sea-soft);border:1px solid var(--sea);font-size:14px}
+.hands-pan.ready{outline:2px dashed var(--sea);outline-offset:2px}.hands-pan.over{outline:3px solid var(--brass);background:var(--brass-soft)}
+.ft-tree ul{list-style:none;padding-left:0;margin:0;display:flex;gap:10px;justify-content:center}
+.ft-tree li{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:6px}
+.ft-tree li ul{border-top:2px solid var(--line);padding-top:6px}
+.ft-stone{min-width:54px;min-height:40px;border-radius:12px;border:2px solid var(--mute);background:var(--bg);font-family:"Roboto Mono",monospace;font-weight:700;font-size:16px}
+.ft-stone.pr{border-color:var(--brass);background:var(--brass-soft)}.ft-stone.pr::after{content:" ★";color:var(--brass)}
+.ft-stone.split{opacity:.6;border-style:dashed}.ft-stone.ready{border-color:var(--sea)}.ft-stone.over{background:var(--sea-soft);border-color:var(--sea)}
+#sieve.painting span{cursor:crosshair}

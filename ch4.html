@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="book.css?v=0fca042d4f">
-<link rel="stylesheet" href="hands.css?v=936b281128">
+<link rel="stylesheet" href="hands.css?v=c7343341a9">
 <style>
 .tolls{display:grid;gap:4px;margin:10px 0}
 .tolls button{min-height:38px;padding:0;font-family:"Roboto Mono",monospace;font-size:14px;border-radius:7px}
@@ -61,11 +61,11 @@
 
 <section class="forge" aria-labelledby="tb-h">
 <h3 id="tb-h" style="margin:0 0 4px">The toll board</h3>
-<p class="small" style="margin:0">Each column holds the tolls with the same leftover mod the smaller coin. Press a toll to see how to pay it.</p>
+<p class="small" style="margin:0">Each column holds the tolls with the same leftover mod the smaller coin. Press a toll to see how to pay it. Drag the corner handle sideways to restack the board in more or fewer columns (a new smaller coin), or up and down to change the bigger coin.</p>
 <div class="ctrl" style="margin-top:8px">
 <div><label for="tpair">Coins</label><select id="tpair"><option value="5,7">5 and 7 (the Delta)</option><option value="3,5">3 and 5</option><option value="4,7">4 and 7</option><option value="3,8">3 and 8</option><option value="5,8">5 and 8</option><option value="6,9">6 and 9</option></select></div>
 </div>
-<div class="tolls" id="tolls" role="group" aria-label="Toll board"></div>
+<div style="position:relative;padding:0 36px 36px 0"><div class="tolls" id="tolls" role="group" aria-label="Toll board"></div><button class="mw-grip" id="tollgrip" type="button" aria-label="Change the coins: drag this corner, or use the arrow keys. Right and left change the smaller coin (the number of columns), down and up change the bigger coin"></button></div>
 <div class="legend2"><span><i></i>payable</span><span><i class="no"></i>not payable</span><span><i class="stair"></i>first payable in its column</span><span><i class="frob"></i>the last toll nobody can pay</span></div>
 <div class="status st2" id="tstat" aria-live="polite" style="margin-top:10px"></div>
 </section>
@@ -311,6 +311,9 @@ $('#tolls').addEventListener('click',e=>{const bt=e.target.closest('button');if(
   $('#tstat').textContent=w.length?`Toll ${T.sel}: ${w.length} way${w.length>1?'s':''} to pay. `+w.map(([x,y])=>`${x}×${T.a} + ${y}×${T.b}`).join(';  '):`Toll ${T.sel} cannot be paid with ${T.a}s and ${T.b}s.`+(gcd(T.a,T.b)===1&&T.sel<=T.a*T.b-T.a-T.b?` Its mirror ${T.a*T.b-T.a-T.b-T.sel} can be.`:'')});
 $('#tpair').addEventListener('change',e=>{[T.a,T.b]=e.target.value.split(',').map(Number);T.sel=-1;drawTolls()});
 drawTolls();
+/* hands-on: drag the corner to change the coins and restack the columns */
+MW.resizeHandle($('#tollgrip'),{get:()=>[T.a,T.b],set:(a,b)=>{if(b<=a)b=a+1;T.a=a;T.b=b;T.sel=-1;const v=a+','+b,sel=$('#tpair');if(![...sel.options].some(o=>o.value===v)){const o=document.createElement('option');o.value=v;o.textContent=`${a} and ${b}`;sel.appendChild(o)}sel.value=v;drawTolls()},
+  cell:()=>{const t=$('#tolls button');return t?[t.offsetWidth+4,t.offsetHeight+4]:[40,30]},min:[2,3],max:[12,15],label:(a,b)=>`${a} and ${b}`});
 
 /* ---------- prophecies ---------- */
 MW.cards($('#cards'),[
