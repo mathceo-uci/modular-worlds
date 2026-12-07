@@ -1,0 +1,47 @@
+/* Modular Worlds: hands-on widgets (hands.js) */
+body.hands-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.hands-scrub{cursor:ew-resize;text-decoration:underline dotted;text-underline-offset:3px;touch-action:none;user-select:none}
+.hands-scrub.scrubbing{color:var(--sea)}
+.hands-box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+.hands-box h4{margin:0 0 6px;font-size:17px;color:var(--sea)}
+.hands-box .hint{font-size:14px;color:var(--mute);margin:0 0 8px}
+.hands-row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.hands-say{min-height:1.4em;font-size:15px;margin:8px 0 0;white-space:pre-line}
+.hands-say.ok{color:var(--sea);font-weight:700}.hands-say.no{color:var(--ember)}
+.hands-svg{width:100%;height:auto;display:block;touch-action:none;max-width:560px}
+.hands-svg:focus-visible,.hands-dial:focus-visible,.hands-sort li:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+
+/* dial */
+.hands-dial{width:220px;max-width:100%;height:auto;cursor:grab;touch-action:none;user-select:none}
+.hands-dial.turning{cursor:grabbing}
+.hands-dial .face{fill:var(--bg);stroke:var(--line);stroke-width:2}
+.hands-dial .mk{fill:var(--mute)}
+.hands-dial .mk.seen{fill:var(--sea)}.hands-dial .mk.here{fill:var(--brass)}.hands-dial .mk.goal{fill:var(--ember)}
+.hands-dial .ml{fill:var(--ink);font-family:Roboto,sans-serif}
+.hands-dial .ml.seen{font-weight:700;fill:var(--sea)}.hands-dial .ml.goal{font-weight:700;fill:var(--ember)}
+.hands-dial .hand{stroke:var(--brass);stroke-width:4;stroke-linecap:round}
+.hands-dial .hub{fill:var(--brass)}
+.hands-dial .grab{fill:var(--brass);fill-opacity:.25;stroke:var(--brass);stroke-width:2}
+.hands-dial.gear .teeth{fill:var(--brass-soft);stroke:var(--brass);stroke-width:1.5}
+.hands-dial-cap{text-align:center;font-size:14px;color:var(--mute);margin-top:2px}
+
+/* sortable list */
+.hands-sort{list-style:none;padding:0;margin:8px 0;counter-reset:hs}
+.hands-sort li{counter-increment:hs;display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;cursor:grab;touch-action:none;user-select:none}
+.hands-sort li::before{content:counter(hs);font-weight:700;color:var(--mute);min-width:1.4em}
+.hands-sort li::after{content:"⠿";margin-left:auto;color:var(--mute)}
+.hands-sort li.lifted{border-color:var(--brass);box-shadow:0 4px 12px rgba(0,0,0,.18);cursor:grabbing}
+.hands-sort li.locked{border-color:var(--sea);cursor:default}
+.hands-sort li.locked::after{content:"✓";color:var(--sea);font-weight:700}
+
+/* chips (M6 colors: pink H, red O, blue N, green C) */
+.hands-chip{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:52px;min-height:52px;padding:4px 6px;border-radius:50%;border:2px solid rgba(0,0,0,.25);color:#fff;font-size:19px;line-height:1.1;cursor:grab;touch-action:none;user-select:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.hands-chip span{font-size:12px;font-weight:400}
+.hands-chip.kH{background:#d6497f}.hands-chip.kO{background:#c8321e}.hands-chip.kN{background:#1f5fb8}.hands-chip.kC{background:#2f8a3e}
+.hands-chip.picked{outline:3px solid var(--brass);outline-offset:3px}
+.hands-ghost{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-50%) scale(1.1);opacity:.9}
+.hands-slot{min-width:60px;min-height:60px;border:2px dashed var(--line);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--bg);color:var(--mute);font-size:13px;padding:0}
+.hands-slot.ready{border-color:var(--sea)}.hands-slot.over{border-style:solid;border-color:var(--brass);background:var(--brass-soft)}
+.hands-slot .hands-chip{pointer-events:none}
+.hands-tray{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+@media(prefers-reduced-motion:reduce){.hands-sort li,.hands-chip{transition:none}}

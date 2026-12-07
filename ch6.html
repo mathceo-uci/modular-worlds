@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="book.css?v=0fca042d4f">
+<link rel="stylesheet" href="hands.css?v=dad865ab64">
 <style>
 .dial{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:6px auto 0}
 .dial .rim{fill:var(--panel);stroke:var(--line);stroke-width:2}
@@ -16,6 +17,7 @@
 .dial .tick.here{fill:var(--ember-soft);stroke:var(--ember);stroke-width:4}
 .dial text{font-family:"Roboto Mono",monospace;font-size:15px;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
 .dial text.seen{font-weight:700}
+.dial .cw-next{fill:none;stroke:var(--brass);stroke-width:2.5;stroke-dasharray:5 4}.dial .cw-ghost{opacity:.45}.dial .cw-rim circle{fill:var(--brass);cursor:nwse-resize}.dial .cw-rim text{fill:var(--bg);font-weight:700;font-size:16px;dominant-baseline:central;text-anchor:middle;pointer-events:none}#dial{cursor:grab}
 .dial .hop{fill:none;stroke:var(--sea);stroke-width:2;opacity:.75}
 .dial .hand{stroke:var(--ember);stroke-width:4;stroke-linecap:round}
 .legend2{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:4px 0 0}
@@ -72,7 +74,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 
 <section class="forge" aria-labelledby="cw-h">
 <h3 id="cw-h" style="margin:0 0 4px">The clock wheel</h3>
-<p class="small" style="margin:0">A clock with <i class="v">m</i> marks. Start somewhere, then hop forward by the same step again and again. Which marks do you ever land on?</p>
+<p class="small" style="margin:0">A clock with <i class="v">m</i> marks. Start somewhere, then hop forward by the same step again and again. Which marks do you ever land on? Grab the hand and drag it to the dashed ring to hop; drag the ± knob on the rim to add or remove marks.</p>
 <div class="ctrl" style="margin-top:8px">
 <div><label for="cm">Marks (m)</label><input id="cm" type="number" min="2" max="24" value="12"></div>
 <div><label for="cs">Step</label><input id="cs" type="number" min="-99" max="99" value="8"></div>
@@ -450,6 +452,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
 <script src="book.js?v=910ea83bf6"></script>
+<script src="hands.js?v=9cfa82e9e7"></script>
 <script>
 {
 const {$,esc,gcd,egcd,mod}=MW;
@@ -470,8 +473,19 @@ function drawCW(){const m=CW.m,cx=200,cy=200,R=150;const P=k=>{const a=-Math.PI/
   const [hx,hy]=P(CW.x);s+=`<line class="hand" x1="${cx}" y1="${cy}" x2="${cx+(hx-cx)*0.62}" y2="${cy+(hy-cy)*0.62}"/><circle cx="${cx}" cy="${cy}" r="6" fill="currentColor" style="color:var(--ember)"/>`;
   const r=m>16?14:17;
   for(let k=0;k<m;k++){const [x,y]=P(k),c=k===CW.x?'tick here':CW.seen.includes(k)?'tick seen':'tick';s+=`<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/><text x="${x}" y="${y}" class="${CW.seen.includes(k)?'seen':''}">${k}</text>`}
+  {const [tx,ty]=P(mod(CW.x+CW.s,m));s+=`<circle class="cw-next" cx="${tx}" cy="${ty}" r="${r+6}"/>`}
+  if(CW.drag!=null){const a=CW.drag;s+=`<line class="hand cw-ghost" x1="${cx}" y1="${cy}" x2="${cx+R*0.62*Math.cos(a)}" y2="${cy+R*0.62*Math.sin(a)}"/>`}
+  {const a=Math.PI/4,kx=cx+(R+28)*Math.cos(a),ky=cy+(R+28)*Math.sin(a);s+=`<g id="cw-rim" class="cw-rim"><circle cx="${kx}" cy="${ky}" r="13"/><text x="${kx}" y="${ky}">±</text></g>`}
   $('#dial').innerHTML=s;
-  $('#dial').setAttribute('aria-label',`Clock with ${m} marks, step ${CW.s}. Hand on ${CW.x}. Visited marks: ${CW.seen.slice().sort((a,b)=>a-b).join(', ')}.`)}
+  $('#dial').setAttribute('aria-label',`Clock with ${m} marks, step ${CW.s}. Hand on ${CW.x}. Visited marks: ${CW.seen.slice().sort((a,b)=>a-b).join(', ')}. Drag the hand to the dashed ring to hop, or press Enter. Plus and minus add or remove a mark.`)}
+/* hands-on: turn the hand yourself; drag the ± knob on the rim to add or remove marks */
+if(window.HANDS){const D=$('#dial');D.setAttribute('tabindex','0');D.setAttribute('role','application');D.style.touchAction='none';
+  let rim=null;const ang=e=>{const p=HANDS.pt(D,e);return Math.atan2(p.y-200,p.x-200)};
+  HANDS.drag(D,{down(e){if(e.target.closest('#cw-rim')){const p=HANDS.pt(D,e);rim={m:CW.m,d:Math.hypot(p.x-200,p.y-200)};return}CW.drag=ang(e);drawCW()},
+    move(e){if(rim){const p=HANDS.pt(D,e),d=Math.hypot(p.x-200,p.y-200),m=Math.max(2,Math.min(24,rim.m+Math.round((d-rim.d)/12)));if(m!==CW.m){$('#cm').value=m;cwReset()}return}CW.drag=ang(e);drawCW()},
+    up(e){if(rim){rim=null;return}const a=CW.drag;CW.drag=null;let k=Math.round((a+Math.PI/2)/(2*Math.PI)*CW.m);k=mod(k,CW.m);const t=mod(CW.x+CW.s,CW.m);
+      if(k===t){cwReport(cwHop())}else{drawCW();if(k!==CW.x)$('#cstat').textContent=`A hop of ${CW.s} from ${CW.x} lands on ${t}, not ${k}. Drag the hand to the dashed ring.`}}});
+  D.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cwReport(cwHop())}else if(e.key==='+'||e.key==='='||e.key==='-'){e.preventDefault();$('#cm').value=Math.max(2,Math.min(24,CW.m+(e.key==='-'?-1:1)));cwReset()}})}
 $('#chop').addEventListener('click',()=>cwReport(cwHop()));
 $('#call').addEventListener('click',()=>{let rep=false,g=0;while(!rep&&g++<60)rep=cwHop();cwReport(rep)});
 $('#creset').addEventListener('click',cwReset);['#cm','#cs','#c0'].forEach(id=>$(id).addEventListener('change',cwReset));cwReset();

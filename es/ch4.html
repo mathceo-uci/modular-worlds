@@ -9,6 +9,7 @@
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link href="../book.css?v=0fca042d4f" rel="stylesheet">
+<link href="../hands.css?v=dad865ab64" rel="stylesheet">
 <style>
 .tolls{display:grid;gap:4px;margin:10px 0}
 .tolls button{min-height:38px;padding:0;font-family:"Roboto Mono",monospace;font-size:14px;border-radius:7px}
@@ -123,7 +124,8 @@
 <button class="primary" id="srun">Resolver</button>
 </div>
 <canvas aria-label="Soluciones sobre una recta" class="plot" id="plot" role="img"></canvas>
-<p class="small">Toda solución es un punto de la red sobre la recta <i class="v">ax</i> + <i class="v">by</i> = <i class="v">c</i>, y las soluciones vecinas están igualmente espaciadas. Los puntos rellenos en la esquina sombreada (<i class="v">x</i>, <i class="v">y</i> ≥ 0) son maneras de pagar sin cambio.</p>
+<p class="small">Cada solución es un punto de la retícula sobre la recta <i class="v">ax</i> + <i class="v">by</i> = <i class="v">c</i>, y las soluciones vecinas están igual de espaciadas. Arrastra el caminante dorado por la recta (o selecciona el dibujo y usa las flechas): solo se detiene en soluciones. Los puntos rellenos en la esquina sombreada (<i class="v">x</i>, <i class="v">y</i> ≥ 0) son formas de pagar sin cambio.</p>
+<p aria-live="polite" class="hands-say" id="swalk"></p>
 <div aria-live="polite" class="status st2" id="sres"></div>
 <figure class="spot"><img alt="Acuarela de fichas de átomos que muestran la combustión del metano: un CH4 (una C verde con cuatro H rosas) más dos pares de O2, una flecha, y luego un CO2 y dos H2O. Ambos lados tienen 1 C, 4 H y 4 O." height="600" loading="lazy" src="../art/spots/c4_methane.jpg" width="1200"><figcaption>CH₄ + 2 O₂ → CO₂ + 2 H₂O: cada átomo se cuenta en ambos lados.</figcaption></figure>
 <div class="box lab" style="margin-top:16px"><h3>Nota de laboratorio: balancear reacciones</h3>
@@ -255,6 +257,7 @@
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 4 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
 <script src="book.js?v=f79bb46f0f"></script>
+<script src="hands.js?v=68f22a8e9f"></script>
 <script>
 {
 const {$,esc,gcd,egcd}=MW;
@@ -296,7 +299,7 @@ function solve(){
   if(!(a>0&&b>0&&c>=0)){$('#sres').textContent='Escribe a y b positivos y c ≥ 0.';return}
   const [d,u,v]=egcd(a,b);
   const W=cv.clientWidth||480,H=cv.clientHeight||360,dpr=window.devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
-  if(c%d){$('#sres').textContent=`gcd(${a}, ${b}) = ${d} no divide a ${c}: no hay ninguna solución entera.`;cv.setAttribute('aria-label','No hay soluciones que dibujar.');return}
+  if(c%d){W4.N=0;$('#swalk').textContent='';$('#sres').textContent=`gcd(${a}, ${b}) = ${d} no divide a ${c}: no hay ninguna solución entera.`;cv.setAttribute('aria-label','No hay soluciones que dibujar.');return}
   const k=c/d,x0=u*k,y0=v*k,sb=b/d,sa=a/d;
   const tStd=Math.floor(-x0/sb)+(((-x0)%sb===0)?0:1); /* smallest t with x >= 0 */
   const pts=[];for(let t=tStd-3;t<=tStd+Math.max(3,Math.floor(c/(a*sb))+3)&&pts.length<12;t++)pts.push([x0+sb*t,y0-sa*t]);
@@ -310,10 +313,21 @@ function solve(){
   g.strokeStyle=col('--brass');g.lineWidth=2;g.beginPath();g.moveTo(sx(x1),sy((c-a*x1)/b));g.lineTo(sx(x2),sy((c-a*x2)/b));g.stroke();
   pts.forEach(([x,y])=>{const ok=x>=0&&y>=0;g.beginPath();g.arc(sx(x),sy(y),6,0,7);g.fillStyle=ok?col('--sea'):col('--bg');g.fill();g.strokeStyle=ok?col('--sea'):col('--ember');g.lineWidth=2;g.stroke();
     g.fillStyle=col('--ink');g.font='12px "Roboto Mono", monospace';{const lb=`(${x<0?'−'+(-x):x}, ${y<0?'−'+(-y):y})`,tw=g.measureText(lb).width;g.fillText(lb,sx(x)+8+tw>W-4?sx(x)-8-tw:sx(x)+8,sy(y)-8)}});
+  {const key=`${a},${b},${c}`;if(W4.key!==key){W4.key=key;W4.t=tStd}W4.t0=tStd-3;W4.N=pts.length;W4.t=Math.max(W4.t0,Math.min(W4.t0+W4.N-1,W4.t));W4.pts=pts.map(([x,y])=>[sx(x),sy(y)]);
+    const [wx,wy]=pts[W4.t-W4.t0],[px2,py2]=[sx(wx),sy(wy)];g.beginPath();g.arc(px2,py2,12,0,7);g.strokeStyle=col('--brass');g.lineWidth=4;g.stroke();
+    const nx=pts[W4.t-W4.t0+1];if(nx){g.setLineDash([5,4]);g.strokeStyle=col('--brass');g.lineWidth=2;g.beginPath();g.moveTo(px2,py2);g.lineTo(sx(nx[0]),py2);g.lineTo(sx(nx[0]),sy(nx[1]));g.stroke();g.setLineDash([])}
+    const n2=v=>v<0?`−${-v}`:`${v}`;$('#swalk').textContent=`Caminante en (${n2(wx)}, ${n2(wy)}): ${a}·${wx<0?'('+n2(wx)+')':wx} + ${b}·${wy<0?'('+n2(wy)+')':wy} = ${a*wx+b*wy}. Para llegar a la siguiente solución, x sube ${b}/${d} = ${sb} mientras y baja ${a}/${d} = ${sa}.`;
+    cv.setAttribute('aria-valuenow',String(W4.t-tStd))}
   const sign=n=>n<0?`− ${-n}`:`+ ${n}`,num=n=>n<0?`−${-n}`:`${n}`;const X0=x0+sb*tStd,Y0=y0-sa*tStd;
   $('#sres').textContent=`gcd(${a}, ${b}) = ${d}. Una solución: (${num(X0)}, ${num(Y0)}).\nTodas las soluciones: x = ${num(X0)} ${sign(sb)}t, y = ${num(Y0)} ${sign(-sa)}t.\n`+(nonneg.length?`Con x, y ≥ 0: ${nonneg.length>40?'más de 40':nonneg.length} punto${nonneg.length>1?'s':''}: `+nonneg.slice(0,12).map(p=>`(${p[0]}, ${p[1]})`).join(', ')+(nonneg.length>12?', …':''):`Ninguna solución con x, y ≥ 0: ${c} no se puede pagar sin cambio.`);
   cv.setAttribute('aria-label',`Recta ${a}x + ${b}y = ${c} con puntos de la red ${pts.map(p=>'('+p[0]+', '+p[1]+')').join(', ')}. ${nonneg.length} con x e y al menos 0.`);
 }
+/* hands-on: drag the walker along the line; it only rests on lattice points */
+const W4={key:'',t:0,t0:0,N:0,pts:[]};
+if(window.HANDS){const cv=$('#plot');cv.tabIndex=0;cv.style.touchAction='none';cv.style.cursor='grab';
+  const near=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let bi=0,bd=1e9;W4.pts.forEach(([px,py],i)=>{const dd=(px-x)**2+(py-y)**2;if(dd<bd){bd=dd;bi=i}});return W4.t0+bi};
+  HANDS.drag(cv,{down(e){if(!W4.N)return false;W4.t=near(e);solve()},move(e){const t=near(e);if(t!==W4.t){W4.t=t;solve()}}});
+  cv.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d||!W4.N)return;e.preventDefault();W4.t+=d;solve()})}
 $('#srun').addEventListener('click',solve);new ResizeObserver(solve).observe($('#plot'));MW.onTheme(solve);
 
 /* ---------- Mint Game (Sylver coinage from a starting table) ---------- */

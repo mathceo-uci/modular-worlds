@@ -9,6 +9,7 @@
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;family=Roboto+Serif:ital,opsz,wght@0,8..144,400;1,8..144,400&amp;display=swap" rel="stylesheet">
 <link href="../book.css?v=0fca042d4f" rel="stylesheet">
+<link href="../hands.css?v=dad865ab64" rel="stylesheet">
 <style>
 .claims{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
 .claimbtn{text-align:left;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;min-height:0;height:100%}
@@ -128,6 +129,9 @@
 <div class="bench" hidden id="nb">
 <p class="goal" id="nb-goal"></p>
 <p class="small" id="nb-hint" style="margin:0 0 6px"></p>
+<label class="small" style="display:inline-flex;gap:6px;align-items:center;margin:0 0 6px"><input id="nb-shuf" type="checkbox"> Dimostrazione mescolata: prima trascina le righe in ordine, poi dai le ragioni</label>
+<div hidden id="nb-sortbox"><p class="small" style="margin:4px 0">Trascina le righe nell'ordine della dimostrazione (oppure seleziona una riga, premi Spazio, spostala con le frecce e premi di nuovo Spazio). Poi premi Controlla l'ordine: le righe al posto giusto si bloccano.</p>
+<ol id="nb-sort"></ol><div class="moves" style="margin-top:6px"><button class="primary" id="nb-sortck" type="button">Controlla l'ordine</button></div><p aria-live="polite" class="hands-say" id="nb-sortsay"></p></div>
 <p aria-live="polite" class="nbprog" id="nb-prog"></p>
 <table class="nbtab"><thead><tr><th style="width:32px">#</th><th>Enunciato</th><th>Motivazione</th></tr></thead><tbody id="nb-rows"></tbody></table>
 <div aria-live="polite" class="say" id="nb-say"></div>
@@ -165,6 +169,7 @@
 <section class="band alt"><div class="wrap pager"><a href="ch0.html">← Capitolo 0: L'Esame d'Ingresso</a><a href="index.html">Indice</a><a href="studio.html">Lo Studio →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · Il Laboratorio delle Dimostrazioni · bozza · UCI Math CEO</div></footer>
 <script src="book.js?v=aa854c31d5"></script>
+<script src="hands.js?v=bd55f0a1a8"></script>
 <script src="lab-notebook.js?v=35ae1230dd"></script>
 <script>
 {
@@ -572,8 +577,19 @@ function loadNB(id){C=NB.find(r=>r.id===id);$('#flask').hidden=true;$('#nb').hid
   NBS={i:0,phase:'s',rows:[{s:C.given,r:'Ipotesi'}]};
   $('#nb-goal').innerHTML=`<b>Ricetta: ${esc(C.title)}</b> (${esc(C.ref)}). ${esc(C.stmt)}`;
   $('#nb-hint').textContent=`Metodo: ${C.method}. Scegli la riga successiva della dimostrazione, poi la motivazione che la rende vera. Le righe sbagliate sono errori classici; Kevin ti dice che cosa non va in ciascuna.`;
-  nbSay('Quale riga viene dopo?');nbDraw();drawClaims()}
+  $('#nb-sortbox').hidden=true;if($('#nb-shuf').checked&&C.steps.length>1){NBS.ordering=true;nbSortStart()}else nbSay('Quale riga viene dopo?');nbDraw();drawClaims()}
+function nbSortStart(){const box=$('#nb-sortbox'),ol=$('#nb-sort');box.hidden=false;$('#nb-ask').innerHTML='';
+  const idx=shuffle(C.steps.map((_,i)=>i));if(idx.length>1&&idx.every((v,i)=>v===i))idx.reverse();
+  ol.innerHTML=idx.map(i=>`<li data-id="${i}">${esc(C.steps[i][0])}</li>`).join('');
+  if(window.HANDS)NBS.sorter=HANDS.sortable(ol,{status:$('#nb-sortsay'),offset:1});
+  nbSay('Prima metti in ordine le righe.');$('#nb-prog').textContent=`${C.steps.length} righe da ordinare`}
+$('#nb-sortck').onclick=()=>{if(!NBS||!NBS.ordering)return;const lis=[...$('#nb-sort').children];let ok=0;
+  lis.forEach((li,i)=>{const r=+li.dataset.id===i;li.classList.toggle('locked',r);if(r)ok++});
+  if(ok===lis.length){NBS.ordering=false;NBS.ordered=true;$('#nb-sortbox').hidden=true;nbSay('Tutte le righe sono al loro posto. Ora dai la ragione di ogni riga.','good');nbDraw()}
+  else HANDS.say($('#nb-sortsay'),`${ok} su ${lis.length} righe sono al posto giusto e bloccate. Continua.`)};
 function nbDraw(){
+  if(NBS.ordering){$('#nb-rows').innerHTML=NBS.rows.map((x,i)=>`<tr><td class="n">${i+1}</td><td class="s">${esc(x.s)}</td><td>${esc(x.r)}</td></tr>`).join('');return}
+  if(NBS.ordered&&NBS.phase==='s'&&NBS.i<C.steps.length)NBS.phase='r';
   $('#nb-rows').innerHTML=NBS.rows.map((x,i)=>`<tr><td class="n">${i+1}</td><td class="s">${esc(x.s)}</td><td>${esc(x.r)}</td></tr>`).join('')+(NBS.i<C.steps.length?`<tr class="next"><td class="n">${NBS.rows.length+1}</td><td class="s">${NBS.phase==='r'?esc(C.steps[NBS.i][0]):'?'}</td><td>?</td></tr>`:'');
   $('#nb-prog').textContent=NBS.i<C.steps.length?`Riga ${NBS.i+1} su ${C.steps.length}`:'Tutte le righe sono scritte.';
   if(NBS.i>=C.steps.length){nbKevin();return}
@@ -588,7 +604,7 @@ function nbDraw(){
     $('#nb-ask').innerHTML=`<span class="q">Motivazione per questa riga:</span>`+opts.map(([t],k)=>`<button type="button" data-k="${k}">${esc(t)}</button>`).join('');
     $('#nb-ask').onclick=e=>{const b=e.target.closest('button');if(!b)return;
       if(!opts[+b.dataset.k][1]){nbSay('Kevin: “Quella motivazione appartiene a un’altra riga di questa dimostrazione. Che cosa rende vera questa riga?”','bad');return}
-      NBS.rows.push({s:st[0],r:st[1]});NBS.i++;NBS.phase='s';nbSay(NBS.i<C.steps.length?'Registrata. Quale riga viene dopo?':'Ogni riga è nel quaderno.','good');nbDraw()}}}
+      NBS.rows.push({s:st[0],r:st[1]});NBS.i++;NBS.phase='s';nbSay(NBS.i<C.steps.length?(NBS.ordered?'Annotato. Che cosa rende vera la riga successiva?':'Registrata. Quale riga viene dopo?'):'Ogni riga è nel quaderno.','good');nbDraw()}}}
 function nbKevin(){if(!C.kevin){nbDistil();return}const [q,ok,bad]=C.kevin;const opts=shuffle([[ok,''],...bad]);
   $('#nb-ask').innerHTML=`<span class="q">L'ispezione di Kevin: ${esc(q)}</span>`+opts.map(([t],k)=>`<button type="button" data-k="${k}">${esc(t)}</button>`).join('');
   $('#nb-ask').onclick=e=>{const b=e.target.closest('button');if(!b)return;const fb=opts[+b.dataset.k][1];if(fb){nbSay('Kevin: “'+fb+'”','bad');return}nbDistil()}}
@@ -603,8 +619,9 @@ function nbDistil(){const fake=`Abbiamo controllato qualche esempio e ha funzion
     if(!P.proven.includes(C.id))P.proven.push(C.id);P.routes[C.id]=['nb'];save();
     $('#nb-ask').innerHTML='';nbSay('Ottenuta! La relazione di laboratorio è qui sotto.','good');drawClaims();
     report('nb',t,NBS.rows.slice())}}
-$('#nbUndo').onclick=()=>{if(!NBS)return;if(NBS.phase==='r'){NBS.phase='s'}else if(NBS.i>0){NBS.i--;NBS.rows.pop()}else{nbSay('Ancora niente da annullare.');return}$('#rep').innerHTML='';nbSay('Passo annullato.');nbDraw()};
+$('#nbUndo').onclick=()=>{if(!NBS||NBS.ordering)return;if(NBS.ordered&&NBS.phase==='r'){if(NBS.i>0){NBS.i--;NBS.rows.pop()}else{nbSay('Ancora niente da annullare.');return}}else if(NBS.phase==='r'){NBS.phase='s'}else if(NBS.i>0){NBS.i--;NBS.rows.pop()}else{nbSay('Ancora niente da annullare.');return}$('#rep').innerHTML='';nbSay('Passo annullato.');nbDraw()};
 $('#nbReset').onclick=()=>{if(C&&C.kind==='nb')loadNB(C.id)};
+$('#nb-shuf').onchange=()=>{if(C&&C.kind==='nb')loadNB(C.id)};
 {const h=location.hash,mc=h.match(/^#ch(\d)$/),mr=h.match(/^#r=(\w+)$/);
   const pick=(mr&&ALL.find(c=>c.id===mr[1]))||(mc&&ALL.find(c=>String(c.chn)===mc[1]))||null;
   if(pick)chf=mr?String(pick.chn):mc[1];drawChf();openRecipe(pick?pick.id:'c4');

@@ -36,6 +36,8 @@
 {"en": "List the first ten weights in the Book. What do they have in common? Find two different patterns.", "tr": "Elenca i primi dieci pesi del Libro. Cosa hanno in comune? Trova due schemi diversi.", "k": "seg"},
 {"en": "Is 2025 in the Book? Is 2026? How do you know without listing everything up to 2025?", "tr": "2025 è nel Libro? E 2026? Come lo sai senza elencare tutto fino a 2025?", "k": "seg"},
 {"en": "The islanders tell legends about the Book. Test each one below on thousands of cases. A legend that survives every test is still not proved; a legend that fails once is broken.", "tr": "Gli isolani raccontano leggende sul Libro. Mettile alla prova qui sotto su migliaia di casi. Una leggenda che supera ogni test non è comunque dimostrata; una leggenda che fallisce una volta è rotta.", "k": "seg"},
+{"en": "Try it: the molecule builder", "tr": "Prova: il costruttore di molecole", "k": "seg"},
+{"en": "Build water from the same chips as the classroom kit: a red oxygen chip (5) between two pink hydrogen chips. Each molecule you finish lands on the strip of weights below.", "tr": "Costruisci l'acqua con gli stessi gettoni del kit di classe: un gettone rosso di ossigeno (5) tra due gettoni rosa di idrogeno. Ogni molecola che completi compare sulla striscia dei pesi qui sotto.", "k": "seg"},
 {"en": "Legend tester", "tr": "Collaudatore di leggende", "k": "seg"},
 {"en": "Legend", "tr": "Leggenda", "k": "seg"},
 {"en": "The sum of two Book weights is in the Book", "tr": "La somma di due pesi del Libro è nel Libro", "k": "seg"},
