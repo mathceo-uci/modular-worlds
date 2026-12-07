@@ -20,6 +20,17 @@
 .stepper output{font-family:"Roboto Flex",sans-serif;font-size:24px;font-weight:900;min-width:2.2em;text-align:center}
 .trial{border-top:1px solid var(--line)}
 .trial .kicker{margin-bottom:4px}
+.prologue .wrap{max-width:820px}
+.prologue h2{font-family:"Roboto Flex",Roboto,sans-serif;margin:4px 0 4px}
+.prologue .epvideo video{max-width:none}
+.prologue .letter{background:var(--brass-soft);border-left:4px solid #c8202a;border-radius:8px;padding:14px 18px;margin:0 0 18px;font-style:italic}
+.prologue .letter img{display:block;width:100%;max-width:520px;height:auto;margin:0 auto 12px;border-radius:6px}
+.prologue .letter p{margin:0 0 .55em}
+.prologue .aboard{background:var(--panel);border-radius:12px;padding:12px 18px;margin:6px 0 12px}
+.prologue .aboard h3{margin:4px 0 6px}
+.prologue .aboard ul{margin:0;padding-left:1.1em}
+.prologue .aboard li{margin:.25em 0}
+.prologue .aboard li.egp{margin-top:.6em;list-style:none;margin-left:-1.1em;border-top:1px dashed var(--line);padding-top:.5em}
 .scene{border-left:3px solid var(--ember);padding:2px 0 2px 16px;margin:0 0 18px}
 .scene p{margin-bottom:.55em}
 .floor{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;max-width:420px;margin:0 auto;aspect-ratio:1}
@@ -43,15 +54,64 @@
 <body>
 
 <nav class="toc" aria-label="Chapter sections"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Landing</a><a href="#prophecies">Prophecies</a><a href="#t1">Pairs</a><a href="#t2">Broken floor</a><a href="#t3">Diagonal</a><a href="#t4">Crates</a><a href="#t5">Hundred doors</a><a href="#mod3">Trios (mod 3)</a><a href="#culture">Culture</a><a href="#problems">Problems</a><a href="#studio">Studio</a><a href="#code">Code quest</a><a href="#logbook">Logbook</a><!-- story:nav --><a href="#shiplog">Ship's log</a><!-- /story:nav -->
+<a class="brand" href="index.html">Modular Worlds</a><a href="#prologue">Prologue</a><a href="#landing">Landing</a><a href="#prophecies">Prophecies</a><a href="#t1">Pairs</a><a href="#t2">Broken floor</a><a href="#t3">Diagonal</a><a href="#t4">Crates</a><a href="#t5">Hundred doors</a><a href="#mod3">Trios (mod 3)</a><a href="#culture">Culture</a><a href="#problems">Problems</a><a href="#studio">Studio</a><a href="#code">Code quest</a><a href="#logbook">Logbook</a><!-- story:nav --><a href="#shiplog">Ship's log</a><!-- /story:nav -->
 </div></nav>
 
 <figure class="opener"><img src="art/ch0.jpg" width="1600" height="800" alt="Watercolor of the Hall of a Hundred Doors at sunset: a long wall of arched, numbered doors in bright colors fades into the distance, doors 1, 4 and 9 stand open, and in front a checkerboard plaza is missing two opposite corner tiles. Papel picado flags hang across the sky."></figure>
+<!-- prologue -->
+<section class="band prologue" id="prologue" aria-labelledby="prologue-h"><div class="wrap">
+<div class="kicker">Before Chapter 0</div>
+<h2 id="prologue-h">Prologue: The Puddle <span class="path story">Story</span></h2>
+<p class="small">Read this first. The story never blocks the math, but it tells you where you are and why.</p>
+<figure class="epvideo logvideo"><video controls preload="none" playsinline poster="video/prologue-en.jpg" aria-label="Prologue video, read by Ana. Narrated over five watercolors: rain on campus, the dock of Mojadito, the letter, the grey island and the posters in the plaza. Captions are on screen and the full text is right below."><source src="video/prologue-en.mp4" type="video/mp4"></video><figcaption>▶ Watch the prologue (101 s, read by Ana, captions on screen). The full story is right below.</figcaption></figure>
+<figure class="spot"><img src="art/prologue1.jpg" width="1600" height="800" loading="lazy" alt="Watercolor of a university campus at dusk in the rain: a long brick hall with a clock tower and two glowing street lamps. Six trails of wet footprints come from six directions and all end at one puddle in the street. The puddle does not reflect the campus: it shows a night sky with stars, a big gold moon and a row of colorful little houses upside down."><figcaption>Six strangers, one crosswalk, one puddle.</figcaption></figure>
+<div class="scene">
+<p>It was the first rain of the year, and nobody on campus owned an umbrella.</p>
+<p>Ana was running back for a friend who had dropped her notes. Kevin was arguing with a parking sign. Lucía was late for a chemistry lab. Mateo was counting the steps to the bus stop, the way he always did. Sofía was writing on her hand because her notebook was soaked. Diego was on the phone with home, saying he was fine.</p>
+<p>Six strangers, one crosswalk, one puddle. It was deeper than it looked.</p>
+<p>They woke on a wooden dock at dawn, dry, each holding the same envelope. Behind them, a harbor town of painted houses climbed a hill. Above them hung a moon that was the wrong size. Every phone said No Service.</p>
+<p>The envelopes were sealed in red wax, pressed with six small numbers: 2, 3, 5, 7, 11, 13. Mateo read the letter aloud.</p>
+</div>
+<div class="letter">
+<img src="art/prologue3.jpg" width="1600" height="800" loading="lazy" alt="Watercolor of a letter on a wooden table, written in a hand too small to read, with a little door sketched at the bottom. An envelope lies behind it. A red wax seal in the corner carries six numbers around its rim: 2, 3, 5, 7, 11 and 13.">
+<p>Welcome to Mojadito. The door you came through is shut.</p>
+<p>Another door stands in the Vault, on the last island of these seas. It opens once every 18,980 days, and it opens only for a crew whose seven Vault cards were all opened by proof. A card that is guessed jams the lock for another Round.</p>
+<p>In these islands, what is proved holds you up. What is only believed turns to fog.</p>
+<p>One ship. Five trials. Pass them, and sail at dawn.</p>
+</div>
+<div class="scene">
+<p>"Eighteen thousand days," said Mateo. "That's fifty-two years."</p>
+<p>"When does it open next?" asked Diego.</p>
+<p>Nobody knew.</p>
+<p>They walked up into the town. On the pier, a fisherman weighed a copper flask of water on a brass scale, as if it were the most important job in the world. Across the bay, a whole island was grey and soft at the edges, like a drawing someone had started to erase. "Fog island," said the fisherman. "They believed a prophecy."</p>
+<p>In the plaza, posters of a masked wrestler covered every wall. EL GRAN PESADO. THE HARBOR'S EXAMINER. NOBODY PASSES ALONE.</p>
+<p>"Who is he?" asked Lucía.</p>
+<p>The fisherman shrugged. "He weighs every molecule in this harbor, and every crew that wants a ship. He's been here longer than the lighthouse." He lowered his voice. "He had a crew once, they say."</p>
+<p>Kevin read the poster twice. "So we're supposed to trust a man in a mask."</p>
+<p>"No," said Sofía, writing it down. "We're supposed to prove things."</p>
+<p>That night the lanterns came out two by two, and couples danced in the plaza. The six had barely spoken all day. One by one, each with a letter, they found their way to the doors of the Harbor Hall.</p>
+</div>
+<div class="aboard">
+<h3 id="aboard-h">Who's aboard</h3>
+<ul aria-labelledby="aboard-h">
+<li><b>Ana</b> goes back for whoever is left behind.</li>
+<li><b>Kevin</b> doubts everything, out loud, until it is proved.</li>
+<li><b>Lucía</b> studies chemistry and spots the trick hidden in a rule.</li>
+<li><b>Mateo</b> counts everything: steps, stairs, fireflies.</li>
+<li><b>Sofía</b> is always writing. Nobody knows what.</li>
+<li><b>Diego</b> wants to get home more than anyone.</li>
+<li class="egp"><b>El Gran Pesado</b>, as the town tells it: the harbor's examiner. He weighs every molecule and every crew. His mask is stitched with six silver numbers. He has been here longer than the lighthouse, and he had a crew once, they say.</li>
+</ul>
+</div>
+<p class="small">Episode 0 picks up that night, at the doors of the Harbor Hall.</p>
+</div></section>
+<!-- /prologue -->
 <header class="band hero" id="landing"><div class="wrap">
 <div>
 <div class="kicker">Chapter 0</div>
 <h1>The Entrance Exam</h1>
-<p class="lede">Before anyone sails, El Gran Pesado tests who can think in pairs, who can prove "impossible", and who can work as a crew.</p>
+<p class="lede">Six first-year students stepped into the same puddle and woke up in Mojadito. The only way home is a door that opens once every 52 years. Before anyone sails, El Gran Pesado tests who can think in pairs, who can prove "impossible", and who can work as a crew.</p>
+
 <figure class="epvideo"><video controls preload="none" playsinline poster="video/ep0.jpg" aria-label="Episode 0: The Entrance Exam. Watercolor animated scene with voices; captions are shown on screen. The full script is written below."><source src="video/ep0.mp4" type="video/mp4"></video><figcaption>▶ Watch Episode 0: The Entrance Exam (57 s, voiced, captions on screen). The script is right below.</figcaption></figure>
 <div class="episode" aria-label="Episode 0 opening scene">
 <p class="stage">Mojadito, the Night of Pairs. Lanterns hang two by two over every street; couples dance in the plaza. Six strangers stand alone at the doors of the Harbor Hall, each holding the same letter.</p>
@@ -408,8 +468,8 @@
 <div class="shiplog">
 <h2 id="shiplog-h">Ship's log <span class="path story">Story</span></h2>
 <p class="logby">Ana · Mojadito, the Night of Pairs</p>
-<figure class="epvideo logvideo"><video controls preload="none" playsinline poster="video/log0-en.jpg" aria-label="Ship's log, Chapter 0, read by Ana. Narrated over the chapter's watercolors; captions are on screen and the full text is right below."><source src="video/log0-en.mp4" type="video/mp4"></video><figcaption>▶ Watch the ship's log (64 s, read by Ana, captions on screen).</figcaption></figure>
-<p>We passed. All six of us, which El Gran Pesado seemed to care about more than the answers.</p><p>Some facts, because facts are what we have. None of us remembers the dock. The last thing each of us remembers is rain on campus and a puddle that was deeper than it looked. Our phones say No Service. The moon here is the wrong size.</p><p>Out in the plaza the fireflies only light up in pairs. When one is left over, it goes dark and waits. Mateo watched them for an hour and says it never fails. Nothing here fails, he says. Everything follows a rule.</p><p>Then Sofía found something in a drawer of the Harbor Hall: a student ID from our university. Not plastic. Paper, soft as a leaf. The photo is a boy about our age. The name is smudged. The year is 1974.</p>
+<figure class="epvideo logvideo"><video controls preload="none" playsinline poster="video/log0-en.jpg" aria-label="Ship's log, Chapter 0, read by Ana. Narrated over the chapter's watercolors; captions are on screen and the full text is right below."><source src="video/log0-en.mp4" type="video/mp4"></video><figcaption>▶ Watch the ship's log (63 s, read by Ana, captions on screen).</figcaption></figure>
+<p>We passed. All six of us, which El Gran Pesado seemed to care about more than the answers.</p><p>Some facts, because facts are what we have. None of us remembers the dock, only the rain on campus and a puddle that was deeper than it looked. Our phones still say No Service. The moon is still the wrong size.</p><p>Out in the plaza the fireflies only light up in pairs. When one is left over, it goes dark and waits. Mateo watched them for an hour and says it never fails. Nothing here fails, he says. Everything follows a rule.</p><p>Then Sofía found something in a drawer of the Harbor Hall: a student ID from our university. Not plastic. Paper, soft as a leaf. The photo is a boy about our age. The name is smudged. The year is 1974.</p>
 
 </div>
 <aside class="fguide" aria-labelledby="fg-h">
