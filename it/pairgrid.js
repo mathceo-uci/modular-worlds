@@ -25,7 +25,7 @@ function draw(msg){
 }
 window.addEventListener('resize',()=>draw(''+$('.pg-msg').textContent));
 function setSize(w,h){W=Math.max(1,Math.min(9,w));H=Math.max(1,Math.min(7,h));pairs=[];sel=null;auto=null;focus=[0,0];$('#pgAuto').textContent='Fammi vedere un modo';
-  draw(`Fai clic su due puntini vicini per legarli in coppia. Lascia meno puntini possibile.`)}
+  draw(`Trascina da un punto a un vicino (oppure clicca su entrambi) per unirli in coppia. Lascia meno punti che puoi.`)}
 function pick(r,c,fromKey){auto=null;$('#pgAuto').textContent='Fammi vedere un modo';const m=partner(),k=key(r,c);
   if(m.has(k)){const p=m.get(k);pairs=pairs.filter(([a,b])=>!((a[0]===r&&a[1]===c)||(b[0]===r&&b[1]===c)));sel=null;draw('Coppia annullata.');return}
   if(!sel){sel=[r,c];draw('Ora fai clic su un vicino del puntino dorato: a sinistra, a destra, sopra o sotto.');return}

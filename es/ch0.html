@@ -163,7 +163,7 @@
 </div>
 <div class="forge">
 <h3 style="margin:0 0 4px">Intenta cubrir el piso</h3>
-<p class="small" style="margin:0 0 10px">Toca una baldosa y luego una vecina para poner una alfombra. Toca una alfombra para levantarla.</p>
+<p class="small" style="margin:0 0 10px">Arrastra de una baldosa a una vecina para poner un tapete (o toca una y luego la otra). Toca un tapete para levantarlo.</p>
 <div aria-label="Piso de 8 por 8" class="floor" id="floor"></div>
 <p aria-live="polite" class="verdict" id="fout" style="margin-top:10px"></p>
 <div class="ctrl" style="justify-content:center">
@@ -227,6 +227,9 @@
 <div aria-label="Cajas" class="crates" id="crates" role="img" style="margin-top:12px"></div>
 <p aria-live="polite" class="verdict" id="cout" style="margin-top:10px"></p>
 <p class="small" id="clist" style="text-align:center;margin:0"></p>
+<h3 style="margin:16px 0 4px">Cajas dentro de cajas</h3>
+<p class="small" style="margin:0">El Teorema 0.4 con tus manos: si una caja pequeña llena exactamente una mediana, y la mediana llena una grande, ¿la pequeña llena la grande?</p>
+<div class="hands-box" id="hands-crates"></div>
 </div>
 <div class="box lab" style="margin-top:16px"><h3>Nota de laboratorio: la caja de azúcar</h3>
 <p>La última caja del mercado tiene el sello C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>: glucosa, azúcar de verdad, con 6 carbonos, 12 hidrógenos y 6 oxígenos. ¿En cuántos paquetes idénticos puedes repartir los átomos de una molécula? El número de paquetes tiene que dividir a 6, 12 y 6, así que es 1, 2, 3 o 6.</p>
@@ -254,7 +257,7 @@
 </div>
 <div class="forge">
 <h3 style="margin:0 0 4px">Pon a trabajar a los aprendices</h3>
-<p class="small" style="margin:0 0 10px">Primero predice. Luego mira.</p>
+<p class="small" style="margin:0 0 10px">Primero predice. Luego observa. Toca cualquier puerta para ver qué aprendices la tocan.</p>
 <div aria-label="100 puertas" class="doors" id="doors"></div>
 <p aria-live="polite" class="verdict" id="dstat" style="margin-top:10px"></p>
 <div class="ctrl" style="justify-content:center">
@@ -395,8 +398,8 @@
 <section class="band"><div class="wrap pager"><a href="index.html">Contenido</a><a href="ch1.html">Capítulo 1: Mojadito, Puerto de Origen →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 0 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=f79bb46f0f"></script>
-<script src="hands.js?v=68f22a8e9f"></script>
+<script src="book.js?v=910ea83bf6"></script>
+<script src="hands.js?v=9cfa82e9e7"></script>
 <script>
 {
 const {$}=MW;
@@ -549,8 +552,9 @@ for n in range(1, 31):
 print("montones perdedores:", lose)`}],{status:$('#pystat')});
 }
 </script>
-<script src="notes.js?v=dfdd5812a1"></script>
-<script src="practice.js?v=abb284ee81"></script>
-<script src="pairgrid.js?v=627057b46a"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="hands-ch0.js"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
+<script src="pairgrid.js?v=c5ca03f3d0"></script>
 </body>
 </html>

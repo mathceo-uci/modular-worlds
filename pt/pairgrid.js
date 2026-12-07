@@ -25,7 +25,7 @@ function draw(msg){
 }
 window.addEventListener('resize',()=>draw(''+$('.pg-msg').textContent));
 function setSize(w,h){W=Math.max(1,Math.min(9,w));H=Math.max(1,Math.min(7,h));pairs=[];sel=null;auto=null;focus=[0,0];$('#pgAuto').textContent='Mostre um jeito';
-  draw(`Clique em dois pontos vizinhos para uni-los num par. Deixe sobrando o menor número de pontos que conseguir.`)}
+  draw(`Arraste de um ponto até um vizinho (ou clique nos dois) para uni-los em par. Deixe o mínimo de pontos que puder.`)}
 function pick(r,c,fromKey){auto=null;$('#pgAuto').textContent='Mostre um jeito';const m=partner(),k=key(r,c);
   if(m.has(k)){const p=m.get(k);pairs=pairs.filter(([a,b])=>!((a[0]===r&&a[1]===c)||(b[0]===r&&b[1]===c)));sel=null;draw('Par desfeito.');return}
   if(!sel){sel=[r,c];draw('Agora clique num vizinho do ponto dourado: à esquerda, à direita, acima ou abaixo.');return}

@@ -58,7 +58,9 @@ window.HANDS = (() => {
       }
       s += `<circle class="face" cx="${c}" cy="${c}" r="${R + 4}"/>`;
       const fs = n > 30 ? 0 : n > 16 ? 10 : 13;
+      const every = n > 60 ? Math.ceil(n / 40) : 1;
       for (let k = 0; k < n; k++) {
+        if (k % every) continue;
         const [x, y] = P(k, R - 2), [lx, ly] = P(k, R - 18), cls = opt.mark ? opt.mark(k) || '' : '';
         s += `<circle class="mk ${cls}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${n > 30 ? 2 : 4}"/>`;
         if (fs) s += `<text class="ml ${cls}" x="${lx.toFixed(1)}" y="${(ly + fs * .35).toFixed(1)}" font-size="${fs}" text-anchor="middle">${opt.labels ? opt.labels(k) : k}</text>`;
@@ -164,21 +166,24 @@ window.HANDS = (() => {
     el.setAttribute('aria-label', `${KIND[kind] || kind}${w != null ? ', peso ' + w : ''}`);
   }
   function dnd(o) {
+    const CH = o.chip || '.hands-chip', SL = o.slot || '.hands-slot';
     let picked = null, ghost = null, from = null;
-    const slotAt = (x, y) => o.slots().find(s => { const r = s.getBoundingClientRect(); return x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 6 && y <= r.bottom + 6; });
+    const slotAt = (x, y, not) => o.slots().find(s => { if (s === not) return false; const r = s.getBoundingClientRect(); return x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 6 && y <= r.bottom + 6; });
     const clear = () => { if (picked) picked.classList.remove('picked'); picked = null; o.slots().forEach(s => s.classList.remove('ready')); };
     const tell = t => say(o.status, t);
     o.root.addEventListener('click', e => {
-      const ch = e.target.closest('.hands-chip'), sl = e.target.closest('.hands-slot');
-      if (ch && o.root.contains(ch) && !sl) {
-        if (picked === ch) { clear(); tell('Devolvida.'); return; }
-        clear(); picked = ch; ch.classList.add('picked'); o.slots().forEach(s => s.classList.add('ready'));
-        tell(`${ch.getAttribute('aria-label')} na mão. Agora escolha onde colocá-la.`); return;
+      const ch = e.target.closest(CH), sl = e.target.closest(SL);
+      if (picked && sl && sl !== picked && o.root.contains(sl)) { const c = picked; clear(); o.drop(c, sl); return; }
+      if (ch && o.root.contains(ch)) {
+        if (picked === ch) { clear(); tell(o.putBack || 'Devolvida.'); return; }
+        if (sl && !o.chipIsSlot) return;
+        clear(); picked = ch; ch.classList.add('picked'); o.slots().forEach(s => { if (s !== ch) s.classList.add('ready'); });
+        tell(`${ch.getAttribute('aria-label')} na mão. Agora escolha onde colocá-la.`);
       }
-      if (sl && picked) { const c = picked; clear(); o.drop(c, sl); }
     });
     o.root.addEventListener('pointerdown', e => {
-      const ch = e.target.closest('.hands-chip'); if (!ch || e.button > 0 || e.pointerType === 'mouse' && e.detail > 1) return;
+      const ch = e.target.closest(CH); if (!ch || !o.root.contains(ch) || e.button > 0) return;
+      if (ch.closest(SL) && !o.chipIsSlot) return;
       from = { ch, x: e.clientX, y: e.clientY, moved: false };
     });
     window.addEventListener('pointermove', e => {
@@ -187,21 +192,43 @@ window.HANDS = (() => {
       if (!from.moved) {
         from.moved = true; clear();
         ghost = from.ch.cloneNode(true); ghost.classList.add('hands-ghost'); ghost.removeAttribute('id'); document.body.appendChild(ghost);
-        document.body.classList.add('hands-dragging'); o.slots().forEach(s => s.classList.add('ready'));
+        document.body.classList.add('hands-dragging'); o.slots().forEach(s => { if (s !== from.ch) s.classList.add('ready'); });
       }
       ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px';
-      o.slots().forEach(s => s.classList.toggle('over', s === slotAt(e.clientX, e.clientY)));
+      const over = slotAt(e.clientX, e.clientY, from.ch);
+      o.slots().forEach(s => s.classList.toggle('over', s === over));
     });
     window.addEventListener('pointerup', e => {
       if (!from) return; const f = from; from = null;
       if (!f.moved) return;
       ghost.remove(); ghost = null; document.body.classList.remove('hands-dragging');
       o.slots().forEach(s => s.classList.remove('ready', 'over'));
-      const sl = slotAt(e.clientX, e.clientY);
+      const sl = slotAt(e.clientX, e.clientY, f.ch);
       if (sl) o.drop(f.ch, sl);
-      // swallow the click that follows a drag
       const stop = ev => { ev.stopPropagation(); ev.preventDefault(); };
       window.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => window.removeEventListener('click', stop, { capture: true }), 50);
+    });
+  }
+
+  /* ---------- drag from one cell to a neighbour (pair dots, lay rugs) ----------
+     Pressing then releasing on another cell clicks both, so the widget's own tap logic does the rest.
+     opt: cells (selector of the buttons inside root), can(btn) -> may a drag start here */
+  function dragPair(root, opt) {
+    let a = null, over = null;
+    root.addEventListener('pointerdown', e => {
+      const b = e.target.closest(opt.cells); if (!b || e.button > 0 || (opt.can && !opt.can(b))) return;
+      a = b; e.preventDefault(); b.classList.add('hands-from');
+      try { root.releasePointerCapture && root.hasPointerCapture && root.hasPointerCapture(e.pointerId) && root.releasePointerCapture(e.pointerId); } catch (x) {}
+    });
+    window.addEventListener('pointermove', e => {
+      if (!a) return; const el = document.elementFromPoint(e.clientX, e.clientY), b = el && el.closest(opt.cells);
+      if (over && over !== b) over.classList.remove('hands-over');
+      over = b && b !== a && root.contains(b) ? b : null; if (over) over.classList.add('hands-over');
+    });
+    window.addEventListener('pointerup', e => {
+      if (!a) return; const s = a; a = null; s.classList.remove('hands-from'); if (over) over.classList.remove('hands-over');
+      const el = document.elementFromPoint(e.clientX, e.clientY), b = el && el.closest(opt.cells); over = null;
+      if (b && b !== s && root.contains(b)) { s.click(); const el2 = document.elementFromPoint(e.clientX, e.clientY), b2 = el2 && el2.closest(opt.cells); if (b2) b2.click(); }
     });
   }
 
@@ -231,5 +258,5 @@ window.HANDS = (() => {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => scrub()); else setTimeout(() => scrub(), 0);
 
-  return { pt, drag, dial, sortable, chip, dnd, say, scrub, reduce, NS };
+  return { pt, drag, dial, sortable, chip, dnd, dragPair, say, scrub, reduce, NS };
 })();

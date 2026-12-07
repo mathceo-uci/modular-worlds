@@ -68,3 +68,54 @@
   slots().forEach(sl => fill(sl, '', ''));
   strip();
 })();
+
+/* Chapter 1 hands-on: break a legend by dropping a counterexample card on it */
+(() => {
+  const $ = s => document.querySelector(s);
+  const host = $('#hands-legends'); if (!host || !window.HANDS) return;
+  const inB = n => n >= 9 && n % 4 === 1;
+  const prime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+  const LEG = [
+    { id: 'sum', t: 'La somma di due pesi del Libro è nel Libro' },
+    { id: 'prod', t: 'Il prodotto di due pesi del Libro è nel Libro' },
+    { id: 'prime', t: 'Ogni peso del Libro è primo' },
+    { id: 'odd', t: 'Ogni numero dispari da 9 in su è nel Libro' },
+    { id: 'sq', t: 'Ogni quadrato dispari da 9 in su è nel Libro' }];
+  const CARDS = [{ k: 'sum', a: 9, b: 13 }, { k: 'prod', a: 9, b: 13 }, { k: 'n', a: 21 }, { k: 'n', a: 11 }, { k: 'n', a: 49 }, { k: 'n', a: 29 }, { k: 'sum', a: 13, b: 17 }, { k: 'prod', a: 13, b: 17 }];
+  const lab = c => c.k === 'n' ? `${c.a}` : `${c.a} ${c.k === 'sum' ? '+' : '×'} ${c.b}`;
+  const L = { deck: 'Carte per i test', legends: 'Leggende' };
+  host.innerHTML = `<p class="hint">Trascina una carta su una leggenda (oppure premi una carta e poi una leggenda). Una carta che fallisce rompe la leggenda per sempre. Una carta che passa non dimostra nulla.</p>
+<div class="hands-tray" id="lg-deck" aria-label="${L.deck}"></div>
+<div id="lg-legs" aria-label="${L.legends}" style="display:grid;gap:8px;margin-top:8px"></div>
+<p class="hands-say" id="lg-say" aria-live="polite"></p>`;
+  const deck = $('#lg-deck'), legs = $('#lg-legs'), ST = {};
+  CARDS.forEach((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'hands-card'; b.dataset.i = i; b.textContent = lab(c); b.setAttribute('aria-label', `Carta ${lab(c)}`); deck.appendChild(b); });
+  function drawLegs() {
+    legs.innerHTML = LEG.map(l => { const s = ST[l.id]; return `<button type="button" class="hands-legend${s && s.broken ? ' broken' : ''}" data-id="${l.id}" aria-label="${l.t}. ${s ? (s.broken ? 'Rotta da ' + s.broken : 'Ha resistito a: ' + s.ok.join(', ')) : 'Non ancora provata'}"><span>${l.t}</span><small>${s ? (s.broken ? '✗ Rotta da ' + s.broken : '✓ Ha resistito a: ' + s.ok.join(', ')) : 'Non ancora provata'}</small></button>`; }).join('');
+  }
+  const say = (t, c) => { const e = $('#lg-say'); e.textContent = t; e.className = 'hands-say' + (c ? ' ' + c : ''); };
+  function test(c, id) {
+    const st = ST[id] || (ST[id] = { broken: '', ok: [] }), name = lab(c);
+    if (st.broken) { say(`Questa leggenda è già rotta da ${st.broken}. Una leggenda rotta resta rotta.`); return; }
+    let rel = true, fails = false, why = '';
+    if (id === 'sum' || id === 'prod') {
+      if (c.k !== id) { rel = false; why = id === 'sum' ? 'Questa leggenda parla di somme di due pesi del Libro. Prova una carta con +.' : 'Questa leggenda parla di prodotti di due pesi del Libro. Prova una carta con ×.'; }
+      else { const v = id === 'sum' ? c.a + c.b : c.a * c.b; fails = !inB(v); why = `${name} = ${v} = 4 · ${Math.floor(v / 4)} + ${v % 4}: ${fails ? 'non è nel Libro' : 'è nel Libro'}.`; }
+    } else if (c.k !== 'n') { rel = false; why = 'Questa leggenda parla di singoli numeri. Prova una carta con un numero.'; }
+    else if (id === 'prime') {
+      if (!inB(c.a)) { rel = false; why = `${c.a} non è un peso del Libro, quindi non dice nulla su questa leggenda.`; }
+      else { fails = !prime(c.a); why = fails ? `${c.a} è un peso del Libro, e ${c.a} non è primo.` : `${c.a} è un peso del Libro ed è primo.`; }
+    } else if (id === 'odd') { fails = c.a % 2 === 1 && c.a >= 9 && !inB(c.a); why = fails ? `${c.a} è dispari e almeno 9, ma ${c.a} = 4 · ${Math.floor(c.a / 4)} + 3 non è nel Libro.` : `${c.a} è nel Libro.`; }
+    else if (id === 'sq') {
+      const r = Math.round(Math.sqrt(c.a));
+      if (r * r !== c.a || c.a % 2 === 0) { rel = false; why = `${c.a} non è un quadrato dispari, quindi non dice nulla su questa leggenda.`; }
+      else { fails = !inB(c.a); why = `${c.a} = ${r}², e ${c.a} ${fails ? 'non ' : ''}è nel Libro.`; }
+    }
+    if (!rel) { say(why); return; }
+    if (fails) { st.broken = name; say(`${why} La leggenda è rotta: basta un controesempio.`, 'no'); }
+    else { if (!st.ok.includes(name)) st.ok.push(name); say(`${why} La leggenda resiste a questa carta, ma resistere non è una dimostrazione.`, 'ok'); }
+    drawLegs();
+  }
+  HANDS.dnd({ root: host, chip: '.hands-card', slot: '.hands-legend', slots: () => [...legs.children], status: $('#lg-say'), drop(c, l) { test(CARDS[+c.dataset.i], l.dataset.id); } });
+  drawLegs();
+})();
