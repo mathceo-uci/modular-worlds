@@ -26,7 +26,7 @@ def c6_wrap():
         a = 2 * math.pi * t
         r = R * (0.28 + 0.2 * t / (25 / 12))
         blob(p, cx + r * math.sin(a), cy - r * math.cos(a), 5, '#8a1a1a', 0.95, seed=k, lift=False, line=False)
-    brush(p, [pts[-1], pos[1]], 4, 2, CORAL, 0.8, seed=6)
+    brush(p, [pts[-1], to_edge(pts[-1], pos[1], 0, 24)[1]], 4, 2, CORAL, 0.8, seed=6)   # stops at the badge edge
     plank(p, 760, 250, 1140, 330, '25 = 2 · 12 + 1', 40, seed=7)
     save(p, 'c6_wrap')
 
@@ -39,11 +39,13 @@ def c6_steps():
     for k, (cx, step) in enumerate([(310, 5), (890, 3)]):
         R = 220
         visited = sorted({(step * i) % 12 for i in range(12)})
-        pos = clock_face(p, cx, 270, R, 12, seed=10 * k, lit=set(visited), size=20, mark_r=19, ring=0.84)
+        pos = clock_face(p, cx, 270, R, 12, seed=10 * k, marks=False, ring=0.84)
         path = [(step * i) % 12 for i in range(len(visited) + 1)]
         for i in range(len(path) - 1):
-            a, b = pos[path[i]], pos[path[i + 1]]
+            a, b = to_edge(pos[path[i]], pos[path[i + 1]], 19)
             brush(p, [a, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), b], 4, 4, CORAL, 0.7, amp=0.8, seed=100 * k + i)
+        # numbers last, on top of the hops (Andrés, Dec 2026: lines never cover a label)
+        clock_marks(p, pos, set(visited), seed=10 * k, size=20, mark_r=19)
         plank(p, cx - 60, 510, cx + 60, 570, '+%d' % step, 40, seed=50 + k)
     save(p, 'c6_steps')
 

@@ -167,8 +167,10 @@ def clock_pts(cx, cy, R, m, k, sq=0.0):
 
 
 def clock_face(p, cx, cy, R, m, color='#f2e2b8', rim=WOOD, seed=0, numbers=True, lit=(), litcol=GOLD,
-               size=None, mark_r=None, ring=0.8):
-    """A painted clock face with m marks 0..m-1 (0 at the top). Marks in lit are gold."""
+               size=None, mark_r=None, ring=0.8, marks=True):
+    """A painted clock face with m marks 0..m-1 (0 at the top). Marks in lit are gold.
+    Drawing hops, hands or ribbons on the face? Pass marks=False, paint the lines (ending them at
+    the badge edge with to_edge), then call clock_marks(p, pos, ...) so the numbers sit on top."""
     face = ring_pts(cx, cy, R, 60, 0.02, seed)
     fm = p.poly_mask(bend(face, 2.0, seed=seed))
     p.lift(fm, 0.92)
@@ -177,16 +179,27 @@ def clock_face(p, cx, cy, R, m, color='#f2e2b8', rim=WOOD, seed=0, numbers=True,
     p.lift(inner, 0.95)
     p.wash(inner, color, 0.45, wobble=2, edge=0.6, pool=0.4)
     outline(p, face, 1.8, seed=seed)
-    mr = mark_r or max(9, min(26, R * 2.4 / m))
-    pos = []
-    for k in range(m):
-        x, y = clock_pts(cx, cy, R * ring, m, k)
-        pos.append((x, y))
-        on = k in lit
-        blob(p, x, y, mr, litcol if on else '#5a5f72', 0.9 if on else 0.55, seed=seed + 10 + k, w=1.1)
-        if numbers:
-            txt(p, x, y + 1, k, size or int(mr * 1.05), INK if on else PAPER)
+    pos = [clock_pts(cx, cy, R * ring, m, k) for k in range(m)]
+    if marks:
+        clock_marks(p, pos, lit, litcol, seed=seed, size=size, mark_r=mark_r or max(9, min(26, R * 2.4 / m)), numbers=numbers)
     return pos
+
+
+def clock_marks(p, pos, lit=(), litcol=GOLD, seed=0, size=None, mark_r=20, numbers=True):
+    """The numbered badges of a clock face. Paint them LAST, after any line that touches them."""
+    for k, (x, y) in enumerate(pos):
+        on = k in lit
+        blob(p, x, y, mark_r, litcol if on else '#5a5f72', 0.9 if on else 0.55, seed=seed + 10 + k, w=1.1)
+        if numbers:
+            txt(p, x, y + 1, k, size or int(mark_r * 1.05), INK if on else PAPER)
+
+
+def to_edge(a, b, ra, rb=None, gap=3):
+    """The segment a -> b shortened so it starts and ends just outside badges of radius ra (at a) and rb (at b)."""
+    rb = ra if rb is None else rb
+    L = math.hypot(b[0] - a[0], b[1] - a[1]) or 1
+    ux, uy = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+    return (a[0] + ux * (ra + gap), a[1] + uy * (ra + gap)), (b[0] - ux * (rb + gap), b[1] - uy * (rb + gap))
 
 
 def boat(p, cx, y, w, hull='#d6457a', sail=PAPER, mast=True, seed=0, sail_text=None, tsize=30):
