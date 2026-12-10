@@ -82,7 +82,7 @@ Art: `artsrc/creatures.py` (watercolor toolkit), output `art/creature0.jpg` … 
 
 Plan doc: https://claude.ai/artifact/JdK61Mfy6hB3BNy4XBiL46 (ending written first). Ana narrates the last log (she also narrates the prologue). Mateo's 1037 is (2·507)! mod 2029, the square root of −1 from Corollary 10.3; Lucía's box is Thue's lemma (Lemma 10.4), row v = 2 gives 1037·2 ≡ 45; the door touches 8 corners. The story problem shows the Market's 1974 "proof" drew the corner (10, 43), but 10² + 43² = 1949.
 
-Plants added in earlier chapters: 2029 on the Vault door (Ch 1 spot caption) and in Ch 6's "What it opens"; Lucía's "water weighs 18 at home" (Ch 1 log); "it hasn't rained once since the puddle" (Ch 4 log). Already planted: Sofía copies every proof (Ch 3, Ch 5 logs), Ana goes back for people, Diego wants home, Mateo counts, Kevin doubts. The log1/log4 videos predate the two new sentences: re-render them with mwlog.py when convenient.
+Plants added in earlier chapters: 2029 on the Vault door (Ch 1 spot caption) and in Ch 6's "What it opens"; Lucía's "water weighs 18 at home" (Ch 1 log); "it hasn't rained once since the puddle" (Ch 4 log). Already planted: Sofía copies every proof (Ch 3, Ch 5 logs), Ana goes back for people, Diego wants home, Mateo counts, Kevin doubts. The log1/log4 videos were re-rendered with those sentences (Dec 10 2026), and log10/prob10 were made the same day.
 
 ## Ship's log videos (Dec 4, 2026)
 
