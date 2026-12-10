@@ -381,6 +381,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <!-- story:problem -->
 <div class="box storyp">
 <h3>Story problem: two tickets <span class="small">(Navigator)</span></h3>
+<figure class="epvideo probvideo"><video controls preload="none" playsinline poster="video/prob9-en.jpg" aria-label="Story problem video, Chapter 9: the setup is read aloud while the givens appear on a board, then the questions. No answers are given. Captions are on screen and the full text is right below."><source src="video/prob9-en.mp4" type="video/mp4"></video><figcaption>▶ Watch the problem (95 s, captions on screen, no answers).</figcaption></figure>
 
 <p>Diego's ticket is locked with (3233, 65537) and its sealed number is 1083. Neto's 1974 ticket is locked with (4331, 65537) and its sealed number is 3462. The Market swears nobody can factor its locks.</p>
 <ol><li>Run Euclid's algorithm on 3233 and 4331. What do you find?<details><summary>Answer</summary>4331 = 3233 + 1098, 3233 = 2·1098 + 1037, 1098 = 1037 + 61, 1037 = 17·61. So gcd = 61, and 3233 = 61·53, 4331 = 61·71.</details></li><li>Find φ(3233), show that 65537 ≡ 17 (mod φ(3233)), and find the unlocking number d for Diego's ticket.<details><summary>Answer</summary>φ = 60·52 = 3120 and 65537 = 21·3120 + 17. Euclid backwards: 17·2753 = 46801 = 15·3120 + 1, so d = 2753.</details></li><li>Open Diego's ticket: compute 1083^2753 mod 3233 (fast powers, or the key maker). Where have you seen this number before?<details><summary>Answer</summary>341: the liar stamped on the Market's 1974 “proof” (Chapter 8).</details></li><li>Open Neto's ticket too.<details><summary>Answer</summary>φ(4331) = 60·70 = 4200, d = 65537⁻¹ mod 4200 = 2273, and 3462^2273 ≡ 341 (mod 4331). The same number.</details></li></ol>
@@ -426,6 +427,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <div class="shiplog">
 <h2 id="shiplog-h">Ship's log <span class="path story">Story</span></h2>
 <p class="logby">Lucía · the Secret Tides</p>
+<figure class="epvideo logvideo"><video controls preload="none" playsinline poster="video/log9-en.jpg" aria-label="Ship's log, Chapter 9, read by Lucía. Narrated over the chapter's watercolors; captions are on screen and the full text is right below."><source src="video/log9-en.mp4" type="video/mp4"></video><figcaption>▶ Watch the ship's log (85 s, read by Lucía, captions on screen).</figcaption></figure>
 
 <p>Diego opened his ticket on the beach, in front of all of us. That was his idea, not ours.</p><p>The Market's lock was printed on it: 3233 and 65537. Neto still keeps his own ticket from 1974, soft as cloth. Its lock says 4331 and the same 65537. Nobody can factor numbers like that by hand, the Market says. Mateo didn't try. He ran Euclid on the two of them. Four lines, and a prime fell out of both.</p><p>Two tickets fifty-two years apart, made with the same prime. The Market never bothered to roll new dice.</p><p>After that the tides did the rest. Both tickets opened to the same number. Neto knew it before we finished the last power. He has seen it every night since 1974.</p><p>Diego laughed, and then he couldn't stop, and then Ana was laughing too. There was never a ticket. There was only a receipt.</p><p>Three days left. Six Vault cards open, one still sealed. And nothing left to buy.</p>
 
@@ -583,7 +585,7 @@ function aBuild(pairs){const words=WORDS.slice().sort(()=>Math.random()-.5);
   BOARD=pairs.map(([p,q],i)=>{const n=BigInt(p*q),w=words[i%words.length];return{i,p,q,n,w,c:enc(w).map(m=>powB(m,E,n)),open:false,safe:false}});SEL=[];aDraw();
   $('#astat').textContent='Pick one lock (Dig, Declare safe) or two locks (Euclid on the pair).';$('#alog').innerHTML=''}
 function aDraw(){$('#aboard').innerHTML=BOARD.map(L=>{const pr=SEL.includes(L.i);
-  const st=L.open?`${L.p} · ${L.q}: “${dec(L.c.map(c=>powB(c,dInv(L),L.n)))}”`:L.safe?'declared safe':`sealed: ${L.c.slice(0,2).join(' ')}…`;
+  const st=L.open?`${L.p} · ${L.q}: “${dec(L.c.map(c=>powB(c,dInv(L),L.n)))}”`:L.safe?'declared safe':`Sealed notice: ${L.c.slice(0,2).join(' ')}…`;
   return `<button type="button" class="lockc${L.open?' open':''}${L.safe?' safe':''}" data-i="${L.i}" aria-pressed="${pr}"><span class="nm">Lock ${L.i+1}</span><span class="nn">n = ${L.n}</span><span class="st">${esc(st)}</span></button>`}).join('')}
 function dInv(L){const ph=BigInt((L.p-1)*(L.q-1));let a=ph,b=E%ph,s0=0n,s1=1n;while(b>0n){const qq=a/b;[a,b]=[b,a-qq*b];[s0,s1]=[s1,s0-qq*s1]}return((s0%ph)+ph)%ph}
 function aOpen(L,how){if(L.open)return 0;L.open=true;const d=dInv(L);aLog(`Lock ${L.i+1} opened (${how}): ${L.n} = ${L.p} · ${L.q}, d = ${d}. Notice: “${dec(L.c.map(c=>powB(c,d,L.n)))}”.`);return 3}
@@ -597,8 +599,8 @@ $('#agcd').addEventListener('click',()=>{if(SEL.length!==2){$('#astat').textCont
   let pts=aOpen(A,'shared prime')+aOpen(B,'shared prime');aScore(pts,0);aDraw();
   $('#astat').textContent=`gcd(${A.n}, ${B.n}) = ${g}! Both locks split: ${A.n} = ${g} · ${A.n/g} and ${B.n} = ${g} · ${B.n/g}. Room +${pts}, Market +1.`});
 $('#adig').addEventListener('click',()=>{if(SEL.length!==1){$('#astat').textContent='Pick exactly one lock to dig.';return}const L=BOARD[SEL[0]];
-  if(L.open){$('#astat').textContent='That lock is already open.';return}aScore(0,4);const pts=aOpen(L,'dug');aScore(pts,0);aDraw();
-  $('#astat').textContent=`Digging tried ${Math.min(L.p,L.q)-1} divisors: ${L.n} = ${L.p} · ${L.q}. Room +3, Market +4. On a real 600-digit lock, digging never ends.`});
+  if(L.open){$('#astat').textContent='That lock is already open.';return}aScore(0,4);const pts=aOpen(L,'by digging');aScore(pts,0);aDraw();
+  $('#astat').textContent=`Digging tried ${Math.min(L.p,L.q)-1} possible divisors: ${L.n} = ${L.p} · ${L.q}. Room +3, Market +4. On a real 600-digit lock, digging never ends.`});
 $('#asafe').addEventListener('click',()=>{if(SEL.length!==1){$('#astat').textContent='Pick exactly one lock to declare safe.';return}const L=BOARD[SEL[0]];
   if(L.open||L.safe){$('#astat').textContent='That lock is already settled.';return}
   const share=BOARD.find(M=>M!==L&&gcdB(M.n,L.n)>1n);
@@ -694,7 +696,7 @@ window.CH9={TW,twSet,twDraw,twReport,powm,powB,back};
 }
 </script>
 <script src="whatif.js?v=ca893fea99"></script>
-<script src="whatif-ch9.js?v=b6af8d9657"></script>
+<script src="whatif-ch9.js?v=c84392963a"></script>
 <script src="notes.js?v=a53f3edce1"></script>
 <script src="practice.js?v=1c3c0f3088"></script>
 </body>

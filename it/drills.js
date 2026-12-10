@@ -14,6 +14,8 @@ const norm=s=>{const t=String(s).trim().toLowerCase().replace(/[−–]/g,'-');r
 const PW=n=>(n%2?'Dispari':'Pari').toLowerCase();
 const N=s=>{const t=norm(s).replace(/,/g,'');return t===''?NaN:Number(t)};
 const par=n=>n%2?'odd':'even';
+const pw=(b,e,m)=>{let r=1;b%=m;while(e){if(e&1)r=r*b%m;b=b*b%m;e>>=1}return r};
+const ladder=(b,e,n)=>{const S=[];let v=b%n;for(let i=0;(1<<i)<=e;i++){S.push(`${b}^${1<<i} ≡ ${v}`);v=v*v%n}return S.join(', ')+`; ${e} = `+[...Array(S.length).keys()].filter(i=>e>>i&1).map(i=>1<<i).join(' + ')};
 const euclidSteps=(a,b)=>{const L=[];while(b){L.push(`${a} = ${Math.floor(a/b)} · ${b} + ${a%b}`);[a,b]=[b,a%b]}return [a,L]};
 
 const SK=[
@@ -68,7 +70,23 @@ const SK=[
   sol:`Potenze di ${a} mod ${p}: ${L.join(', ')}\nQuindi l'ordine è ${k}, un divisore di ${p} − 1 = ${p-1}.`}}},
 {ch:'ch8',t:'Conta le unità',gen(){const m=pick([R(10,99),pick([36,45,60,72,84,96,100,120,144])]);const f=fac(m);const ph=f.reduce((t,[p,e])=>t*(p-1)*Math.pow(p,e-1),1);
   return {q:`Calcola φ(${m}).`,f:[['φ','']],ok:x=>N(x[0])===ph,
-  sol:`${m} = ${fstr(f)}\nφ(${m}) = ${f.map(([p,e])=>e>1?`(${p}${sup(e)} − ${p}${sup(e-1)})`:`(${p} − 1)`).join(' · ')} = ${ph} (Teorema 8.6)`}}}];
+  sol:`${m} = ${fstr(f)}\nφ(${m}) = ${f.map(([p,e])=>e>1?`(${p}${sup(e)} − ${p}${sup(e-1)})`:`(${p} − 1)`).join(' · ')} = ${ph} (Teorema 8.6)`}}},
+{ch:'ch9',t:'Chiudi un messaggio',gen(){let p,q;do{p=pick([11,13,17,19,23,29,31]);q=pick([11,13,17,19,23,29,31,37,41])}while(p===q);const n=p*q,ph=(p-1)*(q-1);let e;do{e=pick([3,5,7,11,13,17])}while(gcd(e,ph)!==1);const m=R(2,n-1);const c=pw(m,e,n);
+  return {q:`Il lucchetto pubblico è (n, e) = (${n}, ${e}). Chiudi il messaggio m = ${m}: trova ${m}^${e} mod ${n}.`,f:[['locked','']],ok:x=>N(x[0])===c,
+  sol:`Eleva al quadrato e moltiplica mod ${n}: ${ladder(m,e,n)}
+Quindi il messaggio chiuso è ${c}.`}}},
+{ch:'ch9',t:'Costruisci la chiave',gen(){let p,q;do{p=pick([5,7,11,13,17,19,23]);q=pick([5,7,11,13,17,19,23,29,31])}while(p===q);const ph=(p-1)*(q-1);let e;do{e=pick([3,5,7,11,13,17,19,23])}while(gcd(e,ph)!==1||e>=ph);const d=((egcd(e,ph)[1]%ph)+ph)%ph;
+  return {q:`p = ${p}, q = ${q}, e = ${e}. Trova la chiave privata d: il numero da 1 a φ(n) con e · d ≡ 1 (mod φ(n)).`,f:[['d','']],ok:x=>N(x[0])===d,
+  sol:`φ(n) = (${p} − 1)(${q} − 1) = ${ph}.
+Euclide all'indietro dà d = ${d}: ${e} · ${d} = ${e*d} = ${Math.floor(e*d/ph)} · ${ph} + 1 (Proposizione 9.3).`}}},
+{ch:'ch9',t:'Spezza n con φ',gen(){let p,q;do{p=pick([31,37,41,43,47,53,59,61,67,71]);q=pick([73,79,83,89,97,101,103,107,109,113])}while(p===q);const n=p*q,ph=(p-1)*(q-1);
+  return {q:`n = ${n} e φ(n) = ${ph}. Trova i due primi (prima il minore).`,f:[['p',''],['q','']],ok:x=>N(x[0])===p&&N(x[1])===q,
+  sol:`p + q = n − φ(n) + 1 = ${n} − ${ph} + 1 = ${p+q}, e p · q = ${n}.
+Quindi p e q sono le radici di x² − ${p+q}x + ${n}: ${p} e ${q} (Proposizione 9.4).`}}},
+{ch:'ch9',t:'Primo condiviso',gen(){const P=[101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199];const s=pick(P);let a,b;do{a=pick(P);b=pick(P)}while(a===s||b===s||a===b);const n1=s*a,n2=s*b;const [g,L]=euclidSteps(Math.max(n1,n2),Math.min(n1,n2));
+  return {q:`Due lucchetti affissi: n₁ = ${n1} e n₂ = ${n2}. Trova MCD(n₁, n₂), il primo che hanno in comune.`,f:[['gcd','']],ok:x=>N(x[0])===g,
+  sol:`${L.join('\n')}
+Quindi MCD = ${g}, ed entrambi i lucchetti si spezzano: ${n1} = ${g} · ${n1/g}, ${n2} = ${g} · ${n2/g} (Proposizione 9.6).`}}}];
 
 document.querySelectorAll('.skills').forEach(box=>{
   SK.filter(s=>s.ch===box.dataset.ch).forEach((s,si)=>{

@@ -533,7 +533,7 @@ def archipelago(unlocked=5):
             m = p.ellipse_mask(x, y, 5, 5)
             if i < unlocked - 1: p.wash(m, '#fff6e0', 0.0); p.lift(m, 0.95)
             else: p.lift(m, 0.5)
-    cols = ['#e7b97a', '#5aa86a', '#d4b06a', '#5b4a74', '#8aa848', '#a8b4d8', '#4fb3a8', '#e8c98a', '#7f93b8']
+    cols = ['#e7b97a', '#5aa86a', '#d4b06a', '#5b4a74', '#8aa848', '#a8b4d8', '#4fb3a8', '#e8c98a', '#7f93b8', '#e0a878']
     for i, b in enumerate(isl):
         m = p.poly_mask(b); x, y = pts[i]
         if i < unlocked:
@@ -593,6 +593,20 @@ def archipelago(unlocked=5):
                  '#e8452a' if k % 2 == 0 else '#f6f1e7', 0.85 if k % 2 == 0 else 0.25, lw=1.0)
         quad(p, [(x - 11, y - 34), (x + 11, y - 34), (x, y - 50)], '#2a2a3a', 0.85, lw=1.0)
         p.light(gaussian(p.ellipse_mask(x, y - 38, 9, 9), 3), '#ffd25a', 0.9)
+    if unlocked > 9:   # Secret Tides: a notice board on two stilts with paper locks, a tide jelly in the bay
+        x, y = pts[9]; y += 10
+        for dx in (-22, 22):
+            p.ink([(x + dx, y + 30), (x + dx + 1, y - 4)], 2.2, '#5a3a22', 0.9, 0.4)
+        quad(p, [(x - 34, y - 2), (x + 34, y), (x + 33, y - 40), (x - 33, y - 42)], '#a8784a', 0.85, lw=1.2)
+        for k, (dx, dy) in enumerate([(-20, -30), (0, -32), (20, -30), (-10, -14), (12, -13)]):
+            p.lift(p.poly_mask([(x + dx - 7, y + dy + 6), (x + dx + 7, y + dy + 6), (x + dx + 7, y + dy - 5), (x + dx - 7, y + dy - 5)]), 0.9)
+            quad(p, [(x + dx - 7, y + dy + 6), (x + dx + 7, y + dy + 6), (x + dx + 7, y + dy - 5), (x + dx - 7, y + dy - 5)], '#f6f1e7', 0.25, lw=0.7)
+            p.wash(p.ellipse_mask(x + dx + 4, y + dy, 1.6, 1.6), '#c8401a', 0.9, wobble=0.3)
+        jx, jy = x + 74, y + 40
+        p.wash(p.poly_mask([(jx - 16, jy), (jx - 13, jy - 12), (jx, jy - 18), (jx + 13, jy - 12), (jx + 16, jy)]), '#e17aa8', 0.7, wobble=1.2, edge=0.9)
+        for k in range(4):
+            p.ink([(jx - 10 + k * 7, jy), (jx - 11 + k * 7, jy + 9), (jx - 9 + k * 7, jy + 18)], 1.0, '#a8407a', 0.7, 0.4)
+        p.light(gaussian(p.ellipse_mask(jx, jy - 8, 4, 4), 2), '#fff3a0', 0.9)
     # fog over the locked lands
     for i in range(unlocked, 11):
         x, y = pts[i]
@@ -608,7 +622,7 @@ def archipelago(unlocked=5):
         p.wash(p.ellipse_mask(x, cy, 26, 26), '#9a6b12' if i < unlocked else '#9a96a8', 0.9 if i < unlocked else 0.5, wobble=1.2, edge=0.8)
         p.text((x, cy + 1), str(i), 30, RB, '#ffffff', 0.95)
     # ship heading to the next land
-    sx, sy = (pts[unlocked - 1][0] + pts[unlocked][0]) / 2, (pts[unlocked - 1][1] + pts[unlocked][1]) / 2 - 60
+    sx, sy = (pts[unlocked - 1][0] + pts[unlocked][0]) / 2, (pts[unlocked - 1][1] + pts[unlocked][1]) / 2 - (60 if unlocked < 10 else -15)   # keep the mast off the Ch 8 label
     boat(p, sx, sy, 110, hull='#7a3b1a', flag='#c8401a')
     # title and compass
     p.lift(gaussian(p.rect_mask(40, 40, 760, 122), 10), 0.92)

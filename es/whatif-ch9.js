@@ -112,7 +112,7 @@
   window.MW.whatIf(el, {
     id: 'tide', max: 72, cols: [2, 3, 4, 6, 12], defaultCols: 4,
     setName: { en: 'tide page', es: 'la página de las mareas' },
-    intro: { en: 'The harbor master writes down every tide ' + v('e') + ', from 1 to 72, that brings every bead ' + v('m') + ' home: ' + v('m') + '<sup>' + v('e') + '</sup> ≡ ' + v('m') + ' for all ' + v('m') + '. In the original bay of 15 posts the page is 1, 5, 9, 13, … Change the bay. What happens to the page?',
+    intro: { en: 'The harbor master writes down every tide ' + v('e') + ', from 1 to 72, that brings every bead ' + v('m') + ' back home: ' + v('m') + '<sup>' + v('e') + '</sup> ≡ ' + v('m') + ' for all ' + v('m') + '. In the original bay of 15 posts the page is 1, 5, 9, 13, … Change the bay. What happens to the page?',
              es: 'El capitán del puerto anota cada marea ' + v('e') + ', del 1 al 72, que devuelve toda cuenta ' + v('m') + ' a casa: ' + v('m') + '<sup>' + v('e') + '</sup> ≡ ' + v('m') + ' para todo ' + v('m') + '. En la bahía original de 15 postes la página es 1, 5, 9, 13, … Cambia la bahía. ¿Qué le pasa a la página?' },
     base: { en: 'A ring of 15 posts (the 15-clock). The page lists the tides ' + v('e') + ' with ' + v('m') + '<sup>' + v('e') + '</sup> ≡ ' + v('m') + ' (mod 15) for every ' + v('m') + ' from 0 to 14.',
             es: 'Un anillo de 15 postes (el reloj de 15). La página anota las mareas ' + v('e') + ' con ' + v('m') + '<sup>' + v('e') + '</sup> ≡ ' + v('m') + ' (mód 15) para toda ' + v('m') + ' del 0 al 14.' },

@@ -54,8 +54,8 @@
     dieci: { en: 'Diecisiete la cicala', es: 'Diecisiete, la cigarra', img: img(7) },
     mecha: { en: 'Mecha la falena del faro', es: 'Mecha, la polilla del faro', img: img(8) },
     pavesa: { en: 'Pavesa la falena del faro', es: 'Pavesa, la polilla del faro', img: img(8) },
-    perla: { en: 'Perla the tide jelly', es: 'Perla, la medusa de marea', img: img(9) },
-    ola: { en: 'Ola the tide jelly', es: 'Ola, la medusa de marea', img: img(9) }
+    perla: { en: 'Perla la medusa di marea', es: 'Perla, la medusa de marea', img: img(9) },
+    ola: { en: 'Ola la medusa di marea', es: 'Ola, la medusa de marea', img: img(9) }
   };
   const lab = (ch, en, es) => ({ href: `lab.html#ch${ch}`, en: en || `Laboratorio delle Dimostrazioni, Capitolo ${ch}`, es: es || `Laboratorio de Pruebas, capítulo ${ch}` });
 
@@ -549,25 +549,25 @@
       ], proof: lab(8) },
 
     /* ---------------- Chapter 9 ---------------- */
-    { id: 'tide', ch: 9, topic: ['Undoing a tide', 'Deshacer una marea'],
-      A: { who: C.ola, say: ['On the pq-clock, the tide m ↦ mᵉ can be undone exactly when gcd(e, (p − 1)(q − 1)) = 1.', 'En el reloj de pq, la marea m ↦ mᵉ se puede deshacer exactamente cuando mcd(e, (p − 1)(q − 1)) = 1.'], because: ['Then e has an inverse d on the φ-clock, and otherwise two beads collide.', 'Entonces e tiene un inverso d en el reloj de φ, y si no, dos cuentas chocan.'] },
-      B: { who: C.perla, say: ['Every tide can be undone, as long as e shares no factor with n.', 'Toda marea se puede deshacer, siempre que e no comparta factores con n.'], because: ['Powers only move beads around the ring.', 'Las potencias solo mueven las cuentas por el anillo.'] },
+    { id: 'tide', ch: 9, topic: ['Annullare una marea', 'Deshacer una marea'],
+      A: { who: C.ola, say: ['Sull\'orologio da pq, la marea m ↦ mᵉ si può annullare esattamente quando MCD(e, (p − 1)(q − 1)) = 1.', 'En el reloj de pq, la marea m ↦ mᵉ se puede deshacer exactamente cuando mcd(e, (p − 1)(q − 1)) = 1.'], because: ['Allora e ha un inverso d sull\'orologio da φ; altrimenti due perline si scontrano.', 'Entonces e tiene un inverso d en el reloj de φ, y si no, dos cuentas chocan.'] },
+      B: { who: C.perla, say: ['Ogni marea si può annullare, purché e non abbia fattori in comune con n.', 'Toda marea se puede deshacer, siempre que e no comparta factores con n.'], because: ['Le potenze spostano solo le perline lungo l\'anello.', 'Las potencias solo mueven las cuentas por el anillo.'] },
       verdict: 'A',
       vars: [['p', 3], ['q', 11], ['e', 5]], gen: () => { const p = pick([2, 3, 5, 7, 11, 13]); let q; do { q = pick([2, 3, 5, 7, 11, 13, 17]); } while (q === p); return { p, q, e: rnd(2, 15) }; },
       test: ({ p, q, e }) => {
-        if (!isPrime(p) || !isPrime(q) || p === q || e < 1) return { A: na('Pick two different primes p, q and e ≥ 1.', 'Elige dos primos distintos p, q y e ≥ 1.'), B: na('Pick two different primes p, q and e ≥ 1.', 'Elige dos primos distintos p, q y e ≥ 1.') };
+        if (!isPrime(p) || !isPrime(q) || p === q || e < 1) return { A: na('Scegli due primi diversi p, q ed e ≥ 1.', 'Elige dos primos distintos p, q y e ≥ 1.'), B: na('Scegli due primi diversi p, q ed e ≥ 1.', 'Elige dos primos distintos p, q y e ≥ 1.') };
         const n = p * q, f = (p - 1) * (q - 1), hit = new Set(); for (let m = 0; m < n; m++) hit.add(powmod(m, e, n));
-        const sh = hit.size === n, line = `On the ${n}-clock, m ↦ m^${e} hits ${hit.size} of ${n} posts`, lineEs = `En el reloj de ${n}, m ↦ m^${e} llega a ${hit.size} de ${n} postes`;
-        const A = (gcd(e, f) === 1) === sh ? ok(`${line}; gcd(${e}, ${f}) = ${gcd(e, f)}.`, `${lineEs}; mcd(${e}, ${f}) = ${gcd(e, f)}.`) : no(`${line}.`, `${lineEs}.`);
-        const B = gcd(e, n) !== 1 ? na(`gcd(${e}, ${n}) ≠ 1, so Perla's rule says nothing.`, `mcd(${e}, ${n}) ≠ 1, así que la regla de Perla no dice nada.`) : sh ? ok(`${line}: a shuffle.`, `${lineEs}: una permutación.`) : no(`${line}: beads collide, though gcd(${e}, ${n}) = 1.`, `${lineEs}: las cuentas chocan, aunque mcd(${e}, ${n}) = 1.`);
+        const sh = hit.size === n, line = `Sull'orologio da ${n}, m ↦ m^${e} raggiunge ${hit.size} su ${n} pali`, lineEs = `En el reloj de ${n}, m ↦ m^${e} llega a ${hit.size} de ${n} postes`;
+        const A = (gcd(e, f) === 1) === sh ? ok(`${line}; MCD(${e}, ${f}) = ${gcd(e, f)}.`, `${lineEs}; mcd(${e}, ${f}) = ${gcd(e, f)}.`) : no(`${line}.`, `${lineEs}.`);
+        const B = gcd(e, n) !== 1 ? na(`gcd(${e}, ${n}) ≠ 1, quindi la regola di Perla non dice niente.`, `mcd(${e}, ${n}) ≠ 1, así que la regla de Perla no dice nada.`) : sh ? ok(`${line}: una permutazione.`, `${lineEs}: una permutación.`) : no(`${line}: le perline si scontrano, anche se MCD(${e}, ${n}) = 1.`, `${lineEs}: las cuentas chocan, aunque mcd(${e}, ${n}) = 1.`);
         return { A, B };
       },
-      why: ['If gcd(e, φ) = 1, Euclid backwards gives d with ed ≡ 1 (mod φ), and Theorem 9.2 says the tide d brings every bead home. If a prime r divides e and p − 1, a bead x ≢ 1 with xʳ ≡ 1 exists, so xᵉ ≡ 1ᵉ: two beads collide. Being coprime to n is about the beads, not the exponent: on the 33-clock, gcd(5, 33) = 1, yet 4⁵ ≡ 1⁵ ≡ 1.',
+      why: ['Se MCD(e, φ) = 1, Euclide all\'indietro dà d con ed ≡ 1 (mod φ), e il Teorema 9.2 dice che la marea d riporta a casa ogni perlina. Se un primo r divide sia e sia p − 1, esiste una perlina x ≢ 1 con xʳ ≡ 1, quindi xᵉ ≡ 1ᵉ: due perline si scontrano. Essere coprimo con n riguarda le perline, non l\'esponente: sull\'orologio da 33, MCD(5, 33) = 1, eppure 4⁵ ≡ 1⁵ ≡ 1.',
             'Si mcd(e, φ) = 1, Euclides hacia atrás da d con ed ≡ 1 (mód φ), y el Teorema 9.2 dice que la marea d devuelve toda cuenta a casa. Si un primo r divide a e y a p − 1, existe una cuenta x ≢ 1 con xʳ ≡ 1, así que xᵉ ≡ 1ᵉ: dos cuentas chocan. Ser coprimo con n tiene que ver con las cuentas, no con el exponente: en el reloj de 33, mcd(5, 33) = 1, y aun así 4⁵ ≡ 1⁵ ≡ 1.'],
       treaty: [
-        { t: ['Every odd tide can be undone.', 'Toda marea impar se puede deshacer.'], fb: ['5 is odd, and 4⁵ ≡ 1⁵ (mod 33).', '5 es impar, y 4⁵ ≡ 1⁵ (mód 33).'] },
-        { ok: true, t: ['On the pq-clock (p ≠ q primes), m ↦ mᵉ can be undone exactly when gcd(e, (p − 1)(q − 1)) = 1; the return tide is d = e⁻¹ mod (p − 1)(q − 1).', 'En el reloj de pq (p ≠ q primos), m ↦ mᵉ se puede deshacer exactamente cuando mcd(e, (p − 1)(q − 1)) = 1; la marea de vuelta es d = e⁻¹ mód (p − 1)(q − 1).'] },
-        { t: ['A tide can be undone exactly when gcd(e, n) = 1.', 'Una marea se puede deshacer exactamente cuando mcd(e, n) = 1.'], fb: ['gcd(5, 33) = 1, but the tide 5 is not a shuffle of the 33-clock.', 'mcd(5, 33) = 1, pero la marea 5 no permuta el reloj de 33.'] }
+        { t: ['Ogni marea dispari si può annullare.', 'Toda marea impar se puede deshacer.'], fb: ['5 è dispari, e 4⁵ ≡ 1⁵ (mod 33).', '5 es impar, y 4⁵ ≡ 1⁵ (mód 33).'] },
+        { ok: true, t: ['Sull\'orologio da pq (p ≠ q primi), m ↦ mᵉ si può annullare esattamente quando MCD(e, (p − 1)(q − 1)) = 1; la marea di ritorno è d = e⁻¹ mod (p − 1)(q − 1).', 'En el reloj de pq (p ≠ q primos), m ↦ mᵉ se puede deshacer exactamente cuando mcd(e, (p − 1)(q − 1)) = 1; la marea de vuelta es d = e⁻¹ mód (p − 1)(q − 1).'] },
+        { t: ['Una marea si può annullare esattamente quando MCD(e, n) = 1.', 'Una marea se puede deshacer exactamente cuando mcd(e, n) = 1.'], fb: ['MCD(5, 33) = 1, ma la marea 5 non è una permutazione dell\'orologio da 33.', 'mcd(5, 33) = 1, pero la marea 5 no permuta el reloj de 33.'] }
       ], proof: lab(9) }
   ];
 
