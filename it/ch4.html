@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=0fca042d4f" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
 <link href="../hands.css?v=523d18459a" rel="stylesheet">
 <style>
 .tolls{display:grid;gap:4px;margin:10px 0}
@@ -36,7 +36,7 @@
 </head>
 <body>
 <nav aria-label="Sezioni del capitolo" class="toc"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Approdo</a><a href="#explore">Esplora</a><a href="#prophecies">Profezie</a><a href="#theory">Tutte le soluzioni</a><a href="#tolls">Il teorema dei pedaggi</a><a href="#arena">Arena</a><a href="#culture">Cultura</a><a href="#problems">Problemi</a><a href="#code">Missione codice</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diario di bordo</a><!-- /story:nav -->
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Approdo</a><a href="#explore">Esplora</a><a href="#prophecies">Profezie</a><a href="#theory">Tutte le soluzioni</a><a href="#toll-theorem">Il teorema dei pedaggi</a><a href="#arena">Arena</a><a href="#boss">Boss</a><a href="#culture">Cultura</a><a href="#problems">Problemi</a><a href="#code">Missione codice</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diario di bordo</a><!-- /story:nav -->
 </div></nav>
 <figure class="opener"><img alt="Acquerello del Delta Diofanteo a un'alba nebbiosa: canali tortuosi tra isolotti di canne, traghetti con bandiere nere e un cartello sul molo: SOLO CINQUE E SETTE, NIENTE RESTO, con due monete d'oro segnate 5 e 7." height="800" src="../art/ch4.jpg" width="1600"></figure>
 <header class="band hero" id="landing"><div class="wrap">
@@ -58,7 +58,7 @@
 </div>
 </div>
 <section aria-labelledby="tb-h" class="forge">
-<h3 id="tb-h" style="margin:0 0 4px">Il tabellone dei pedaggi</h3>
+<h3 id="tb-h" style="margin:0 0 4px">Il tabellone dei pedaggi <a class="std" href="glossary.html#g-coin"><span class="std-k">nome standard</span> il problema delle monete (problema di Frobenius)</a></h3>
 <p class="small" style="margin:0">Ogni colonna contiene i pedaggi con lo stesso resto modulo la moneta più piccola. Premi un pedaggio per vedere come pagarlo. Trascina l'angolo di lato per risistemare la tavola in più o meno colonne (una nuova moneta piccola), oppure su e giù per cambiare la moneta più grande.</p>
 <div class="ctrl" style="margin-top:8px">
 <div><label for="tpair">Monete</label><select id="tpair"><option value="5,7">5 e 7 (il Delta)</option><option value="3,5">3 e 5</option><option value="4,7">4 e 7</option><option value="3,8">3 e 8</option><option value="5,8">5 e 8</option><option value="6,9">6 e 9</option></select></div>
@@ -108,7 +108,7 @@
 <div class="box thm"><h3>Lemma 4.1 (lemma di Euclide)</h3>
 <p style="margin:0">Se <i class="v">a</i> | <i class="v">bc</i> e MCD(<i class="v">a</i>, <i class="v">b</i>) = 1, allora <i class="v">a</i> | <i class="v">c</i>.</p></div>
 <div class="pf"><p><b>Dimostrazione.</b> Per Bézout, <i class="v">ax</i> + <i class="v">by</i> = 1 per opportuni interi <i class="v">x</i>, <i class="v">y</i>. Moltiplica per <i class="v">c</i>: <i class="v">acx</i> + <i class="v">bcy</i> = <i class="v">c</i>. Il numero <i class="v">a</i> divide <i class="v">acx</i>, e divide <i class="v">bcy</i> perché <i class="v">a</i> | <i class="v">bc</i>. Quindi <i class="v">a</i> divide la loro somma, <i class="v">c</i>.</p></div>
-<div class="box thm"><h3>Teorema 4.2 (tutte le soluzioni)</h3>
+<div class="box thm"><h3 id="std-gensol">Teorema 4.2 (tutte le soluzioni) <a class="std" href="glossary.html#g-gensol"><span class="std-k">nome standard</span> la soluzione generale di <i class="v">a</i><i class="v">x</i> + <i class="v">b</i><i class="v">y</i> = <i class="v">c</i></a></h3>
 <p style="margin:0">Sia <i class="v">d</i> = MCD(<i class="v">a</i>, <i class="v">b</i>) e supponiamo che (<i class="v">x</i><sub>0</sub>, <i class="v">y</i><sub>0</sub>) risolva <i class="v">ax</i> + <i class="v">by</i> = <i class="v">c</i>. Allora le soluzioni sono esattamente</p>
 <div class="math" style="margin:8px 0 0">x = x₀ + (b/d)·t, y = y₀ − (a/d)·t, t intero qualsiasi.</div></div>
 <div class="pf"><p><b>Dimostrazione.</b> Funzionano tutte: i termini aggiunti danno <i class="v">a</i>(<i class="v">b</i>/<i class="v">d</i>)<i class="v">t</i> − <i class="v">b</i>(<i class="v">a</i>/<i class="v">d</i>)<i class="v">t</i> = 0. Viceversa, prendi una soluzione qualsiasi (<i class="v">x</i>, <i class="v">y</i>). Sottraendo, <i class="v">a</i>(<i class="v">x</i> − <i class="v">x</i><sub>0</sub>) = <i class="v">b</i>(<i class="v">y</i><sub>0</sub> − <i class="v">y</i>). Dividi per <i class="v">d</i>: (<i class="v">a</i>/<i class="v">d</i>)(<i class="v">x</i> − <i class="v">x</i><sub>0</sub>) = (<i class="v">b</i>/<i class="v">d</i>)(<i class="v">y</i><sub>0</sub> − <i class="v">y</i>). Ora <i class="v">a</i>/<i class="v">d</i> e <i class="v">b</i>/<i class="v">d</i> sono coprimi, quindi per il lemma di Euclide <i class="v">b</i>/<i class="v">d</i> divide <i class="v">x</i> − <i class="v">x</i><sub>0</sub>. Chiama <i class="v">t</i> il quoziente; sostituendo si ottiene <i class="v">y</i> = <i class="v">y</i><sub>0</sub> − (<i class="v">a</i>/<i class="v">d</i>)<i class="v">t</i>.</p></div>
@@ -136,18 +136,18 @@
 </div>
 </div></section>
 <section class="band"><div class="wrap"><h2>Esempi svolti e mettiti alla prova</h2><div class="exgrid"><div class="ex"><h3>Esempio 4.1: tutte le soluzioni</h3><p><b>Domanda.</b> Trova tutte le soluzioni intere di 5<i class="v">x</i> + 7<i class="v">y</i> = 1.</p><p><b>Soluzione.</b> Una soluzione è (3, −2). Per il Teorema 4.2 sono tutte <i class="v">x</i> = 3 + 7<i class="v">t</i>, <i class="v">y</i> = −2 − 5<i class="v">t</i>, per qualsiasi intero <i class="v">t</i>.</p></div><div class="ex"><h3>Esempio 4.2: quelle non negative</h3><p><b>Domanda.</b> Trova tutte le soluzioni di 5<i class="v">x</i> + 7<i class="v">y</i> = 100 con <i class="v">x</i>, <i class="v">y</i> ≥ 0.</p><p><b>Soluzione.</b> Moltiplica l'Esempio 4.1 per 100: (300, −200), quindi <i class="v">x</i> = 300 + 7<i class="v">t</i>, <i class="v">y</i> = −200 − 5<i class="v">t</i>. Serve <i class="v">y</i> ≥ 0, quindi <i class="v">t</i> ≤ −40, e <i class="v">x</i> ≥ 0, quindi <i class="v">t</i> ≥ −42. Tre risposte: (6, 10), (13, 5), (20, 0).</p></div><div class="ex"><h3>Esempio 4.3: nessuna soluzione</h3><p><b>Domanda.</b> Risolvi 4<i class="v">x</i> + 6<i class="v">y</i> = 9.</p><p><b>Soluzione.</b> Il lato sinistro è sempre pari e 9 è dispari. In generale: MCD(4, 6) = 2 non divide 9, quindi non ci sono soluzioni intere.</p></div></div><div class="box cy"><h3>Mettiti alla prova</h3><p class="small" style="margin:0 0 4px">Scrivi una risposta e premi Verifica. Se non è ancora giusta compare un suggerimento.</p><div class="cyq" data-a="sì" data-hint="MCD(9, 12) divide 30?" data-kind="word" data-show="sì: MCD(9, 12) = 3 divide 30 (per esempio x = 2, y = 1)"><label for="cy22">9<i class="v">x</i> + 12<i class="v">y</i> = 30 ha soluzioni intere? (sì o no)</label><div class="row2"><input autocomplete="off" id="cy22"><button class="ck">Verifica</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="3" data-hint="Prova y = 0, 3, 6: y deve rendere 30 − 5y un multiplo di 3." data-kind="num" data-show="3: (10, 0), (5, 3), (0, 6)"><label for="cy23">Quante soluzioni ha 3<i class="v">x</i> + 5<i class="v">y</i> = 30 con <i class="v">x</i>, <i class="v">y</i> ≥ 0?</label><div class="row2"><input autocomplete="off" id="cy23"><button class="ck">Verifica</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="23" data-hint="Corollario 4.4: ab − a − b." data-kind="num" data-show="23 = 36 − 4 − 9"><label for="cy24">Con monete da 4 e 9, qual è il pedaggio più grande che non puoi pagare?</label><div class="row2"><input autocomplete="off" id="cy24"><button class="ck">Verifica</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="12" data-hint="(a − 1)(b − 1)/2." data-kind="num" data-show="12 = 3 · 8 / 2"><label for="cy25">…e quanti pedaggi non puoi pagare?</label><div class="row2"><input autocomplete="off" id="cy25"><button class="ck">Verifica</button></div><div aria-live="polite" class="fb"></div></div></div></div></section>
-<section class="band alt" id="tolls"><div class="wrap two">
+<section class="band alt" id="toll-theorem"><div class="wrap two">
 <div>
 <h2>Il teorema dei pedaggi <span class="path core">Essenziale</span></h2>
 <p>D'ora in poi le monete <i class="v">a</i>, <i class="v">b</i> sono coprime, e un pedaggio è <b>pagabile</b> se <i class="v">t</i> = <i class="v">ax</i> + <i class="v">by</i> con <i class="v">x</i>, <i class="v">y</i> ≥ 0. Scriviamo <i class="v">N</i> = <i class="v">ab</i> − <i class="v">a</i> − <i class="v">b</i>; per il Delta, <i class="v">N</i> = 35 − 5 − 7 = 23.</p>
 <figure class="spot"><img alt="Acquerello di due file di lanterne sopra un mare notturno. La fila di sopra è numerata da 0 a 11 e quella di sotto da 23 a 12, così ogni colonna contiene t e 23 − t. In ogni colonna è accesa esattamente una lanterna: accese sono 0, 5, 7, 10, 12, 14, 15, 17, 19, 20, 21 e 22." height="600" loading="lazy" src="../art/spots/c4_mirror.jpg" width="1200"><figcaption>In ogni colonna, esattamente uno tra t e 23 − t è pagabile.</figcaption></figure>
-<div class="box thm"><h3>Teorema 4.3 (lo specchio)</h3>
+<div class="box thm"><h3 id="std-mirror">Teorema 4.3 (lo specchio) <a class="std" href="glossary.html#g-mirror"><span class="std-k">nome standard</span> simmetria dei numeri rappresentabili</a></h3>
 <p style="margin:0">Per ogni intero <i class="v">t</i>, esattamente uno tra <i class="v">t</i> e <i class="v">N</i> − <i class="v">t</i> è pagabile.</p></div>
 <div class="pf"><p><b>Dimostrazione.</b> Per il Teorema 4.2 le soluzioni di <i class="v">ax</i> + <i class="v">by</i> = <i class="v">t</i> hanno la <i class="v">x</i> che sale a passi di <i class="v">b</i>, quindi esattamente una soluzione ha 0 ≤ <i class="v">x</i> ≤ <i class="v">b</i> − 1. Chiamiamola soluzione <i>standard</i>. Ogni altra soluzione ha una <i class="v">x</i> più grande e una <i class="v">y</i> più piccola, oppure una <i class="v">x</i> negativa. Quindi <i class="v">t</i> è pagabile esattamente quando la sua soluzione standard ha <i class="v">y</i> ≥ 0.</p>
 <p>Ora calcola <i class="v">N</i> − <i class="v">t</i> = <i class="v">ab</i> − <i class="v">a</i> − <i class="v">b</i> − <i class="v">ax</i> − <i class="v">by</i> = <i class="v">a</i>(<i class="v">b</i> − 1 − <i class="v">x</i>) + <i class="v">b</i>(−1 − <i class="v">y</i>). Dato che 0 ≤ <i class="v">b</i> − 1 − <i class="v">x</i> ≤ <i class="v">b</i> − 1, questa è la soluzione standard per <i class="v">N</i> − <i class="v">t</i>. È pagabile esattamente quando −1 − <i class="v">y</i> ≥ 0, cioè quando <i class="v">y</i> &lt; 0: esattamente quando <i class="v">t</i> non è pagabile.</p></div>
 </div>
 <div>
-<div class="box thm"><h3>Corollario 4.4 (il teorema dei pedaggi di Sylvester)</h3>
+<div class="box thm"><h3 id="std-frobenius">Corollario 4.4 (il teorema dei pedaggi di Sylvester) <a class="std" href="glossary.html#g-frobenius"><span class="std-k">nome standard</span> il numero di Frobenius <i class="v">a</i><i class="v">b</i> − <i class="v">a</i> − <i class="v">b</i></a></h3>
 <p style="margin:0">Per monete coprime <i class="v">a</i>, <i class="v">b</i>: il più grande pedaggio non pagabile è <i class="v">ab</i> − <i class="v">a</i> − <i class="v">b</i>, e i pedaggi non pagabili sono esattamente (<i class="v">a</i> − 1)(<i class="v">b</i> − 1)/2.</p></div>
 <div class="pf"><p><b>Dimostrazione.</b> I pedaggi negativi non sono mai pagabili. Quindi per <i class="v">t</i> &gt; <i class="v">N</i>, lo specchio <i class="v">N</i> − <i class="v">t</i> è negativo e non pagabile, il che rende <i class="v">t</i> pagabile. E <i class="v">N</i> stesso non è pagabile, perché il suo specchio 0 è pagabile (non paghi niente). Quindi <i class="v">N</i> è l'ultimo pedaggio non pagabile.</p>
 <p>Ogni pedaggio non pagabile sta tra 0, 1, …, <i class="v">N</i>, e lo specchio accoppia questi <i class="v">N</i> + 1 numeri in modo che ogni coppia abbia un pedaggio pagabile e uno no. Quindi esattamente (<i class="v">N</i> + 1)/2 = (<i class="v">a</i> − 1)(<i class="v">b</i> − 1)/2 non sono pagabili. Per il Delta, fa 4·6/2 = 12.</p></div>
@@ -158,7 +158,7 @@
 </div></section>
 <section class="band" id="arena"><div class="wrap game">
 <div>
-<h2>Arena: il Gioco della Zecca <span class="path core">Essenziale</span></h2>
+<h2 id="std-sylver">Arena: il Gioco della Zecca <a class="std" href="glossary.html#g-sylver"><span class="std-k">nome standard</span> Sylver coinage (il gioco di Conway)</a> <span class="path core">Essenziale</span></h2>
 <p>El Gran Pesado gestisce la zecca del Delta. Le monete sul tavolo rendono pagabili certi pedaggi. A turno i giocatori <b>coniano una nuova moneta</b>: il suo valore deve essere un pedaggio ancora non pagabile. Dopo ogni nuova moneta, più pedaggi diventano pagabili. Chi è costretto a coniare la moneta da 1 perde (con una moneta da 1 ogni pedaggio è pagabile e la zecca va in rovina).</p>
 <p>Conii per primo. El Gran Pesado non sbaglia mai.</p>
 <div class="ctrl" style="margin-top:6px">
@@ -180,6 +180,7 @@
 <ol aria-label="Cronologia delle mosse" class="log" id="mlog"></ol>
 </div>
 </div></section>
+<section class="band" id="boss"><div class="wrap"><aside aria-labelledby="boss-h" class="box boss"><span class="nk">Problema boss</span><h3 id="boss-h">La nuova zecca</h3><p>Il Delta passa a monete da 7 e 11. Trova il pedaggio più grande che nessuno può pagare e dimostralo, conta tutti i pedaggi impagabili e trova tutti i modi di pagare un pedaggio di 100 (senza ricevere resto).</p><p class="small">Tutta la classe gioca contro El Gran Pesado: tutti gli equipaggi ci lavorano insieme, e quando tutti ce l'hanno, la terra successiva si apre sulla mappa della classe.</p><details><summary>Soluzioni</summary><p>Per il teorema di Sylvester (Corollario 4.4) il più grande pedaggio impagabile è 7 · 11 − 7 − 11 = 59, e ci sono (7 − 1)(11 − 1)/2 = 30 pedaggi impagabili. Per 100 = 7<i class="v">x</i> + 11<i class="v">y</i> con <i class="v">x</i>, <i class="v">y</i> ≥ 0, prova <i class="v">y</i> = 0, 1, …, 9: solo <i class="v">y</i> = 4 lascia un multiplo di 7 (100 − 44 = 56), quindi l'unico modo è 8 monete da 7 e 4 monete da 11. Per il Teorema 4.2 la soluzione successiva avrebbe <i class="v">y</i> = 11, che sono troppe.</p></details></aside></div></section>
 <section class="band alt" id="culture"><div class="wrap two">
 <div>
 <h2>Cultura: i problemi a parole più antichi <span class="path core">Essenziale</span></h2>
@@ -242,7 +243,7 @@
 <h2 id="shiplog-h">Diario di bordo <span class="path story">Storia</span></h2>
 <p class="logby">Diego · il Delta Diofanteo</p>
 <figure class="epvideo logvideo"><video aria-label="Diario di bordo, Capitolo 4, letto da Diego in inglese. Narrato sopra gli acquerelli del capitolo; i sottotitoli sono sullo schermo e il testo completo è qui sotto." controls playsinline poster="../video/log4-en.jpg" preload="none"><source src="../video/log4-en.mp4" type="video/mp4"></video><figcaption>▶ Guarda il diario di bordo (60 s, letto da Diego in inglese, sottotitoli sullo schermo).</figcaption></figure>
-<p>Ana dice che tutti fanno un turno al diario, quindi ecco il mio.</p><p>Il traghettatore aveva la nostra lista dei pedaggi non pagabili prima di noi, errore di Mateo compreso. Kevin dice che questo dimostra che qualcuno copia il nostro quaderno. Kevin dice un sacco di cose.</p><p>I granchi qui mangiano monete e non danno mai il resto, e questo lo rispetto.</p><p>Voglio tornare a casa. Non è una novità, tutti vogliono tornare a casa. Ma qui nessuno dice nemmeno come. El Gran Pesado dice «con una dimostrazione». Dimostrazione di cosa? Abbiamo dimostrato venti cose e siamo ancora su una barca.</p><p>Oggi un tizio sul molo ha detto che al Mercato vendono biglietti per tornare a casa. Probabilmente una truffa.</p><p>Domani: montagne. Kevin sta contando le vette. Sono sei. Ovvio che sono sei.</p>
+<p>Ana dice che tutti fanno un turno al diario, quindi ecco il mio.</p><p>Il traghettatore aveva la nostra lista dei pedaggi non pagabili prima di noi, errore di Mateo compreso. Kevin dice che questo dimostra che qualcuno copia il nostro quaderno. Kevin dice un sacco di cose.</p><p>I granchi qui mangiano monete e non danno mai il resto, e questo lo rispetto.</p><p>Voglio tornare a casa. Non è una novità, tutti vogliono tornare a casa. Ma qui nessuno dice nemmeno come. El Gran Pesado dice «con una dimostrazione». Dimostrazione di cosa? Abbiamo dimostrato venti cose e siamo ancora su una barca. Non è piovuto nemmeno una volta dalla pozzanghera. Non avrei mai pensato che mi sarebbe mancata la pioggia.</p><p>Oggi un tizio sul molo ha detto che al Mercato vendono biglietti per tornare a casa. Probabilmente una truffa.</p><p>Domani: montagne. Kevin sta contando le vette. Sono sei. Ovvio che sono sei.</p>
 </div>
 <aside aria-labelledby="fg-h" class="fguide">
 <h3 id="fg-h">Guida sul campo: Granchi senza resto <span class="small">(granchi delle monete)</span></h3>
@@ -256,8 +257,8 @@
 <section class="band"><div class="wrap pager"><a href="ch3.html">← Capitolo 3: La Forgia di Euclide</a><a href="index.html">Indice</a><a href="ch5.html">Capitolo 5: Le Vette Prime →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capitolo 4 · bozza · UCI Math CEO<br><span class="credit">Stile acquerello ispirato alle illustrazioni di Roberto Forero per Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=a598d5bb3a"></script>
-<script src="hands.js?v=7607a83346"></script>
+<script src="book.js?v=d82a0d4aa5"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$,esc,gcd,egcd}=MW;
@@ -442,6 +443,6 @@ def unpayable(coins, limit=500):
 MW.cells($('#cells'),CELLS,{setup:SETUP,status:$('#pystat')});
 }
 </script>
-<script src="practice.js?v=e12c5cc4fc"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
 </body>
 </html>

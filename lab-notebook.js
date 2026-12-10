@@ -1,6 +1,7 @@
 /* Modular Worlds · Proof Lab notebook recipes.
-   One recipe per theorem of Chapters 0–9 that the flask bench does not already produce.
+   One recipe per theorem of Chapters 0–10 that the flask bench does not already produce.
    Each step: [statement, reason, [[wrong statement, Kevin's feedback], ...]].
+   English only (i18n:no-es-pairs): editions translate it through i18n catalogs.
    kevin: [question, right answer, [[wrong answer, feedback], ...]]: one inspection question after the last step.
    dist: the Distillate (the proof in plain words). Wrong reasons are drawn from the other steps of the same proof. */
 window.MW_NB=[
@@ -596,5 +597,58 @@ window.MW_NB=[
   ["(mᵈ)ᵉ = m^(de) = (mᵉ)ᵈ.","Exponent rules: de = ed",[["(mᵈ)ᵉ = m^(d+e).","A power of a power multiplies exponents."],["(mᵈ)ᵉ needs a different theorem from (mᵉ)ᵈ.","They are the same number."]]],
   ["(mᵉ)ᵈ ≡ m, so sᵉ ≡ m.","RSA works (Theorem 9.2)",[["(mᵉ)ᵈ ≡ 1.","It gives m back."],["Only if gcd(m, n) = 1.","Theorem 9.2 covers every m."]]]],
  kevin:["The lock (55, 3) seals 8 with s = 2. Real?","2³ = 8: the seal checks out.",[["You need d to check.","Checking uses only the public e."]]],
- dist:"Locking and unlocking are both powers, and powers commute, so unlocking first and locking second also brings the message back. Only the owner can unlock, but anyone can lock."}
+ dist:"Locking and unlocking are both powers, and powers commute, so unlocking first and locking second also brings the message back. Only the owner can unlock, but anyone can lock."},
+
+{id:"n10a",chn:10,ref:"Lemma 10.1",title:"Two doors make a door",method:"Expand and cancel",
+ stmt:"For all integers a, b, c, d: (a² + b²)(c² + d²) = (ac − bd)² + (ad + bc)².",given:"a, b, c, d are integers",
+ steps:[
+  ["(ac − bd)² = a²c² − 2abcd + b²d².","Square of a difference",[["(ac − bd)² = a²c² − b²d².","The middle term −2abcd is missing."],["(ac − bd)² = a²c² + b²d².","Squaring a difference keeps a middle term."]]],
+  ["(ad + bc)² = a²d² + 2abcd + b²c².","Square of a sum",[["(ad + bc)² = a²d² + b²c².","The middle term +2abcd is missing."],["(ad + bc)² = 2abcd.","That is only the middle term."]]],
+  ["Adding, the ±2abcd cancel: the sum is a²c² + a²d² + b²c² + b²d².","Collect like terms",[["Adding, the sum is a²c² + b²d².","Four terms survive, not two."],["The middle terms double to 4abcd.","They have opposite signs."]]],
+  ["a²c² + a²d² + b²c² + b²d² = (a² + b²)(c² + d²).","Factor (distributive law)",[["It equals (a + b)²(c + d)².","That has cross terms 2ab and 2cd."],["It equals a² + b² + c² + d².","The product, not the sum."]]]],
+ kevin:["Does it need a, b, c, d positive?","No: it is an identity of polynomials, true for all integers, and the sign of b gives the second split.",[["Yes, squares of negatives are different.","(−x)² = x²."]]],
+ dist:"Multiplying two sums of two squares mixes the parts so that the cross terms cancel: the product is again a sum of two squares, which is why products of doors are doors."},
+
+{id:"n10w",chn:10,ref:"Theorem 10.2",title:"The pairing dance",method:"Pair each mark with its inverse",
+ stmt:"If p is prime, then (p − 1)! ≡ −1 (mod p).",given:"p is an odd prime (p = 2: 1! = 1 ≡ −1)",
+ steps:[
+  ["Each of 1, 2, …, p − 1 has exactly one inverse among them.","Who can be undone (Theorem 6.5): gcd(x, p) = 1",[["Only the odd marks have inverses.","Every nonzero mark is coprime to the prime p."],["Each mark is its own inverse.","Only when x² ≡ 1."]]],
+  ["x is its own inverse ⇔ p | (x − 1)(x + 1).","x² ≡ 1 means p | x² − 1",[["x is its own inverse ⇔ p | x.","Then x would be 0, not a mark from 1 to p − 1."],["x is its own inverse ⇔ x = 1.","Also x = p − 1 works: (−1)² = 1."]]],
+  ["So x = 1 or x = p − 1.","Euclid's lemma (Lemma 5.4)",[["So x = 1 only.","p | x + 1 gives x = p − 1."],["So there are four such x.","On a prime clock there are only two (compare Corollary 7.7 for 15)."]]],
+  ["The other marks split into pairs {x, x′} with xx′ ≡ 1.","Inverses are unique and x′ ≠ x",[["The other marks multiply to 0.","No nonzero marks multiply to 0 mod a prime."],["Some marks are left without a partner.","Every mark has an inverse, and only 1 and p − 1 are their own."]]],
+  ["(p − 1)! ≡ 1 · (p − 1) · 1 ⋯ 1 ≡ −1 (mod p).","Clock rules (Theorem 6.2)",[["(p − 1)! ≡ 1.","The lone mark p − 1 contributes −1."],["(p − 1)! ≡ 0.","No factor is a multiple of p."]]]],
+ kevin:["Does it work for p = 9?","No: 8! = 40320 ≡ 0 (mod 9), since 3 · 6 = 18. Without a prime, some marks have no inverse.",[["Yes, 8! ≡ −1 (mod 9).","8! is a multiple of 9."]]],
+ dist:"On a prime clock every mark dances with its inverse, and only 1 and −1 dance alone; the pairs give 1, so the whole product is −1."},
+
+{id:"n10s",chn:10,ref:"Corollary 10.3",title:"The square root of −1",method:"Fold Wilson's product in half",
+ stmt:"Let p = 4k + 1 be prime. Then x = (2k)! satisfies x² ≡ −1 (mod p).",given:"p is prime, p = 4k + 1",
+ steps:[
+  ["Pair j with p − j for j = 1, …, 2k.","These cover 1 to p − 1 exactly once",[["Pair j with j + 1.","That doesn't give a square."],["Pair j with p + j.","p + j is not a mark from 1 to p − 1."]]],
+  ["p − j ≡ −j (mod p).","Definition of congruence",[["p − j ≡ j.","Only when p | 2j, which never happens."],["p − j ≡ 1/j.","That is the inverse, used in Wilson, not here."]]],
+  ["(p − 1)! ≡ ∏ j(−j) = (−1)^(2k) ((2k)!)² = ((2k)!)².","Clock rules; 2k minus signs",[["(p − 1)! ≡ −((2k)!)².","2k is even, so the signs cancel."],["(p − 1)! ≡ (2k)!.","Each j appears twice: once as j, once as −j."]]],
+  ["((2k)!)² ≡ −1 (mod p).","The pairing dance (Theorem 10.2)",[["((2k)!)² ≡ 1.","Wilson gives −1."],["((2k)!)² ≡ 0.","No factor is a multiple of p."]]]],
+ kevin:["What goes wrong for p = 4k + 3?","There are 2k + 1 pairs, an odd number of minus signs: you get ((2k + 1)!)² ≡ 1, not −1.",[["Nothing, it works the same.","The number of minus signs is odd."]]],
+ dist:"Wilson's product folds in half: each j meets −j, and with an even number of minus signs the product is the square of (2k)!. Wilson says it is −1."},
+
+{id:"n10b",chn:10,ref:"Lemma 10.4",title:"The pigeonhole box",method:"More pairs than marks",
+ stmt:"Let p be prime and p ∤ x. There are u, v, not both 0, with |u|, |v| < √p and u ≡ xv (mod p).",given:"p prime, p ∤ x; m = ⌊√p⌋",
+ steps:[
+  ["m < √p < m + 1.","p is prime, so not a square",[["m = √p.","A prime is never a perfect square."],["m + 1 < √p.","m is the floor of √p."]]],
+  ["There are (m + 1)² > p pairs (s, t) with 0 ≤ s, t ≤ m.","m + 1 > √p",[["There are m² pairs.","Each of s, t has m + 1 choices, 0 to m."],["There are exactly p pairs.","(m + 1)² is strictly bigger than p."]]],
+  ["Two different pairs give the same mark s − xt (mod p).","Pigeonhole: more pairs than the p marks",[["Every pair gives a different mark.","There are more pairs than marks."],["Two pairs give the same s.","The marks of s − xt collide, not s itself."]]],
+  ["u = s − s′, v = t − t′ are not both 0 and |u|, |v| ≤ m.","Differences of numbers from 0 to m",[["|u| ≤ 2m.","Both s, s′ lie in 0 … m, so the difference is at most m."],["u and v are both nonzero.","Only one of them must be; the pairs differ somewhere."]]],
+  ["u − xv ≡ (s − xt) − (s′ − xt′) ≡ 0, so u ≡ xv.","Same mark, clock rules",[["u ≡ v.","The x stays: u ≡ xv."],["u − xv = 0 exactly.","Only ≡ 0 mod p."]]]],
+ kevin:["Does the proof tell you which u and v?","No: pigeonhole proves they exist. The page finds them by trying v = 1, 2, … in turn.",[["Yes, u = x and v = 1.","x is usually far bigger than √p."]]],
+ dist:"Put more than p pairs into the p marks of the clock and two must share a mark; their difference is a small pair (u, v) with u ≡ xv."},
+
+{id:"n10d",chn:10,ref:"Theorem 10.5",title:"The door opens",method:"A square root of −1, then the box",
+ stmt:"Every prime p ≡ 1 (mod 4) is a sum of two squares.",given:"p is prime, p ≡ 1 (mod 4)",
+ steps:[
+  ["There is x with x² ≡ −1 (mod p), and p ∤ x.","The square root of −1 (Corollary 10.3)",[["x² ≡ 1 (mod p).","We need −1, not 1."],["There is x with x ≡ −1.","The square must be −1."]]],
+  ["There are u, v, not both 0, with |u|, |v| < √p and u ≡ xv.","The pigeonhole box (Lemma 10.4)",[["u = v = 0 works.","They must not both be 0."],["|u|, |v| < p/2.","The box gives the much smaller √p."]]],
+  ["u² ≡ x²v² ≡ −v², so p | u² + v².","Clock rules (Theorem 6.2)",[["u² ≡ v².","x² is −1, not 1."],["p | u + v.","Only u² + v² is known to be a multiple of p."]]],
+  ["0 < u² + v² < 2p.","Not both 0; each square is below p",[["0 ≤ u² + v² ≤ p.","Each square is below p, so the sum is below 2p."],["u² + v² < p.","Then no multiple of p would fit."]]],
+  ["So u² + v² = p.","The only multiple of p strictly between 0 and 2p",[["So u² + v² = 2p.","2p is not strictly below 2p."],["So u² + v² = p².","p² is far above 2p."]]]],
+ kevin:["Where does the proof use p ≡ 1 (mod 4)?","Only in the first line: for p ≡ 3 (mod 4) there is no square root of −1 (Proposition 8.5).",[["In the box.","The box works for every prime."]]],
+ dist:"A square root of −1 turns u ≡ xv into p | u² + v², and the box keeps u and v so small that the multiple can only be p itself."}
 ];

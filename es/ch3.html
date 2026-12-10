@@ -8,12 +8,12 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=0fca042d4f" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
 <link href="../hands.css?v=523d18459a" rel="stylesheet">
 </head>
 <body>
 <nav aria-label="Secciones del capítulo" class="toc"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Desembarco</a><a href="#explore">Explora</a><a href="#prophecies">Profecías</a><a href="#theory">Teoría</a><a href="#arena">Arena</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#studio">Estudio</a><a href="#code">Misión de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Bitácora del barco</a><!-- /story:nav -->
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Desembarco</a><a href="#explore">Explora</a><a href="#prophecies">Profecías</a><a href="#theory">Teoría</a><a href="#arena">Arena</a><a href="#boss">Jefe</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#studio">Estudio</a><a href="#code">Misión de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Bitácora del barco</a><!-- /story:nav -->
 </div></nav>
 <figure class="opener"><img alt="Acuarela de la Forja de Euclides de noche: un cielo morado estrellado y luna llena sobre una playa de arena negra. Un marco de madera sostiene una balanza de dos platillos: una pequeña cuenta dorada está sola en el platillo izquierdo, que cuelga bajo, y el platillo derecho está vacío. Debajo, pesas O rojas y pesas N azules esperan en la arena, todavía sin colocar. En el acantilado de la derecha, una forja brilla naranja y lanza chispas." height="800" src="../art/ch3.jpg" width="1600"></figure>
 <header class="band hero" id="landing"><div class="wrap">
@@ -39,7 +39,7 @@
 </div>
 </div>
 <section aria-labelledby="forge-h" class="forge">
-<h3 id="forge-h" style="margin:0 0 4px">La balanza de los herreros</h3>
+<h3 id="forge-h" style="margin:0 0 4px">La balanza de los herreros <a class="std" href="glossary.html#g-balance"><span class="std-k">nombre estándar</span> combinaciones lineales enteras <i class="v">a</i><i class="v">x</i> + <i class="v">b</i><i class="v">y</i></a></h3>
 <p class="small" style="margin:0">Pon pesas en cualquiera de los dos platillos. La cuenta está a la izquierda.</p>
 <div class="fig"><svg aria-label="Balanza de dos platillos" id="bal" role="img"></svg></div>
 <div aria-live="polite" class="status" id="bstat"></div>
@@ -99,7 +99,7 @@
 <p>Escribe <i class="v">d</i> | <i class="v">a</i> ("<i class="v">d</i> divide a <i class="v">a</i>") cuando <i class="v">a</i> = <i class="v">dk</i> para algún entero <i class="v">k</i>. Para enteros <i class="v">a</i>, <i class="v">b</i> que no sean ambos 0, el <b>máximo común divisor</b> mcd(<i class="v">a</i>, <i class="v">b</i>) es el mayor entero que divide a ambos.</p>
 <figure class="spot"><img alt="Acuarela de tres varas de medir. La vara de 18 está hecha de tres segmentos dorados de 6, la vara de 12 de dos segmentos de 6, y la vara de 6 es un solo segmento." height="600" loading="lazy" src="../art/spots/c3_rods.jpg" width="1200"><figcaption>Una vara de 6 mide a 18 y a 12, y ninguna vara más larga lo hace.</figcaption></figure>
 <p>Hacer la lista de divisores funciona con números pequeños y falla rápido con los grandes. El truco de los herreros es achicar el problema sin cambiar la respuesta.</p>
-<div class="box thm"><h3>Lema 3.1 (el lema de la forja)</h3>
+<div class="box thm"><h3 id="std-euclidstep">Lema 3.1 (el lema de la forja) <a class="std" href="glossary.html#g-euclidstep"><span class="std-k">nombre estándar</span> el paso del algoritmo de Euclides</a></h3>
 <p style="margin:0">Si <i class="v">a</i> = <i class="v">qb</i> + <i class="v">r</i>, entonces mcd(<i class="v">a</i>, <i class="v">b</i>) = mcd(<i class="v">b</i>, <i class="v">r</i>).</p></div>
 <div class="pf"><p><b>Demostración.</b> Mostramos que los dos pares tienen exactamente los mismos divisores comunes; entonces sus mayores coinciden. Si <i class="v">d</i> | <i class="v">a</i> y <i class="v">d</i> | <i class="v">b</i>, entonces <i class="v">d</i> divide a <i class="v">a</i> − <i class="v">qb</i> = <i class="v">r</i>. Recíprocamente, si <i class="v">d</i> | <i class="v">b</i> y <i class="v">d</i> | <i class="v">r</i>, entonces <i class="v">d</i> divide a <i class="v">qb</i> + <i class="v">r</i> = <i class="v">a</i>.</p></div>
 <figure class="spot"><img alt="Acuarela de un rectángulo de baldosas de 21 por 8 cortado en cuadrados: dos cuadrados rojos de lado 8, uno naranja de 5, uno amarillo de 3, uno verde azulado de 2 y dos cuadrados azules de lado 1. Un letrero dice mcd(21, 8) = 1." height="600" loading="lazy" src="../art/spots/c3_quilt.jpg" width="1200"><figcaption>Corta el cuadrado más grande que quepa, una y otra vez. El último cuadrado es el mcd.</figcaption></figure>
@@ -109,7 +109,7 @@
 <p><b>Por qué se detiene:</b> los residuos decrecen estrictamente (0 ≤ <i class="v">r</i> &lt; <i class="v">b</i>) y siguen siendo no negativos, y una lista decreciente de enteros no negativos no puede seguir para siempre (el principio del buen orden). Por el Lema 3.1, cada renglón tiene el mismo mcd que el primero, y el último par (18, 0) tiene mcd 18.</p>
 </div>
 <div>
-<h3>Euclides al revés</h3>
+<h3 id="std-exteuclid">Euclides al revés <a class="std" href="glossary.html#g-exteuclid"><span class="std-k">nombre estándar</span> el algoritmo de Euclides extendido</a></h3>
 <p>Cada residuo es una combinación de los dos números de arriba. Sustituye hacia arriba:</p>
 <div class="math">18 = 54 − 1·36
    = 54 − (198 − 3·54)  = 4·54 − 198
@@ -117,11 +117,11 @@
 <div class="box thm"><h3>Teorema 3.2 (identidad de Bézout)</h3>
 <p style="margin:0">Para enteros <i class="v">a</i>, <i class="v">b</i> que no sean ambos 0, existen enteros <i class="v">x</i>, <i class="v">y</i> con <i class="v">ax</i> + <i class="v">by</i> = mcd(<i class="v">a</i>, <i class="v">b</i>). De hecho, mcd(<i class="v">a</i>, <i class="v">b</i>) es el <b>menor número positivo</b> de la forma <i class="v">ax</i> + <i class="v">by</i>.</p></div>
 <div class="pf"><p><b>Demostración.</b> Sea <i class="v">s</i> el menor valor positivo de <i class="v">ax</i> + <i class="v">by</i> (existe por el buen orden). Divide: <i class="v">a</i> = <i class="v">qs</i> + <i class="v">r</i> con 0 ≤ <i class="v">r</i> &lt; <i class="v">s</i>. Entonces <i class="v">r</i> = <i class="v">a</i> − <i class="v">qs</i> también es de la forma <i class="v">ax</i> + <i class="v">by</i>, y menor que <i class="v">s</i>, así que <i class="v">r</i> = 0 y <i class="v">s</i> | <i class="v">a</i>. Del mismo modo <i class="v">s</i> | <i class="v">b</i>, así que <i class="v">s</i> ≤ mcd(<i class="v">a</i>, <i class="v">b</i>). Y todo divisor común de <i class="v">a</i> y <i class="v">b</i> divide a <i class="v">ax</i> + <i class="v">by</i> = <i class="v">s</i>, así que mcd(<i class="v">a</i>, <i class="v">b</i>) ≤ <i class="v">s</i>.</p></div>
-<div class="box thm"><h3>Corolario 3.3 (la leyenda de los herreros)</h3>
+<div class="box thm"><h3 id="std-bezoutsolv">Corolario 3.3 (la leyenda de los herreros) <a class="std" href="glossary.html#g-bezoutsolv"><span class="std-k">nombre estándar</span> cuándo una ecuación diofántica lineal tiene solución</a></h3>
 <p style="margin:0">Una cuenta de peso <i class="v">t</i> se puede equilibrar con pesas <i class="v">a</i> y <i class="v">b</i> si y solo si mcd(<i class="v">a</i>, <i class="v">b</i>) | <i class="v">t</i>. Como mcd(5, 7) = 1 y 1 = 3·5 − 2·7, toda cuenta se puede equilibrar: multiplica la receta para 1 por <i class="v">t</i>.</p></div>
 </div>
 </div>
-<h3 style="margin-top:20px">Pruébalo: el cortador de cuadrados</h3>
+<h3 id="std-squarecut" style="margin-top:20px">Pruébalo: el cortador de cuadrados <a class="std" href="glossary.html#g-squarecut"><span class="std-k">nombre estándar</span> el algoritmo de Euclides en forma geométrica</a></h3>
 <p>El algoritmo de Euclides es un par de tijeras. Corta de un rectángulo los cuadrados más grandes que puedas y luego haz lo mismo con la pieza que queda. Arrastra la perilla dorada para elegir dónde cortar y suéltala para cortar. El último cuadrado te dice el mcd.</p>
 <div class="hands-box" id="hands-cutter"></div>
 <h3 style="margin-top:20px">Pruébalo: Euclides, hacia adelante y al revés</h3>
@@ -156,6 +156,7 @@
 <ol aria-label="Historial de jugadas" class="log" id="glog"></ol>
 </div>
 </div></section>
+<section class="band" id="boss"><div class="wrap"><aside aria-labelledby="boss-h" class="box boss"><span class="nk">Problema jefe</span><h3 id="boss-h">Las dos grandes pesas</h3><p>El Gran Pesado trae pesas de 391 y 299. Encuentra la cuenta más pequeña que puedes equilibrar con ellas y da su receta. Luego decide, con demostración, si se puede equilibrar una cuenta de 100 y si se puede una de 115; da una receta cada vez que la haya.</p><p class="small">Toda la clase juega contra El Gran Pesado: todas las tripulaciones lo trabajan juntas, y cuando todas lo tienen, la siguiente tierra se abre en el mapa de la clase.</p><details><summary>Clave de respuestas</summary><p>391 = 1 · 299 + 92, 299 = 3 · 92 + 23, 92 = 4 · 23, así que mcd = 23 (Lema 3.1). Hacia atrás: 23 = 299 − 3 · 92 = 299 − 3(391 − 299) = 4 · 299 − 3 · 391. Una cuenta de 100 no se puede equilibrar, porque 23 no divide a 100 (Corolario 3.3). 115 = 5 · 23, así que 115 = 20 · 299 − 15 · 391.</p></details></aside></div></section>
 <section class="band" id="culture"><div class="wrap two">
 <div>
 <h2>Cultura: un algoritmo, muchas forjas <span class="path core">Esencial</span></h2>
@@ -228,8 +229,8 @@
 <section class="band"><div class="wrap pager"><a href="ch2.html">← Capítulo 2: Bahía Amoníaco</a><a href="index.html">Contenido</a><a href="guide-w3.html">Guía para docentes, Semana 3</a><a href="ch4.html">Capítulo 4: El Delta Diofántico →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 3 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=592b3bcdf0"></script>
-<script src="hands.js?v=f6e701d051"></script>
+<script src="book.js?v=d82a0d4aa5"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$,esc,css,egcd}=MW;
@@ -474,8 +475,8 @@ def ext_gcd(a, b):
 MW.cells($('#cells'),CELLS,{setup:SETUP,status:$('#pystat')});
 }
 </script>
-<script src="notes.js?v=dfdd5812a1"></script>
-<script src="hands-ch3.js?v=374d0489b9"></script>
-<script src="practice.js?v=abb284ee81"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="hands-ch3.js?v=e743687a9c"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
 </body>
 </html>

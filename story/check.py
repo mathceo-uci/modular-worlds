@@ -54,3 +54,11 @@ assert gcd(3233, 4331) == 61 and 3233 == 61 * 53 and 4331 == 61 * 71 and 65537 %
 assert pow(65537, -1, 4200) == 2273 and pow(341, 65537, 3233) == 1083 and pow(341, 65537, 4331) == 3462
 assert pow(1083, 2753, 3233) == 341 and pow(3462, 2273, 4331) == 341
 print('chapter 9 numbers check out')
+# Ch 10 ring snails and the door
+from math import isqrt
+corners = lambda n: sum(1 for x in range(-isqrt(n), isqrt(n) + 1) for y in range(-isqrt(n), isqrt(n) + 1) if x * x + y * y == n)
+assert corners(5) == 8 and corners(25) == 12 and corners(21) == 0 and corners(2029) == 8
+assert 10 ** 2 + 43 ** 2 == 1949 and 1037 ** 2 == 530 * 2029 - 1 and 1037 * 2 % 2029 == 45 and 45 ** 2 + 2 ** 2 == 2029
+from math import factorial
+assert factorial(1014) % 2029 == 1037
+print('chapter 10 numbers check out')

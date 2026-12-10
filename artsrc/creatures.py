@@ -510,7 +510,89 @@ def c9():
     return p.save(OUT + 'creature9.jpg')
 
 
-ALL = [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9]
+def snail(p, x, y, ang, shell='#e58a3a', seed=0):
+    """A small snail on the circle, facing along the tangent (ang in radians)."""
+    ca, sa = math.cos(ang), math.sin(ang)
+    body = [(x + ca * t * 46 - sa * w, y + sa * t * 46 + ca * w) for t, w in ((-1, 7), (-0.2, 13), (0.8, 10), (1.15, 3), (0.8, -7), (-0.2, -13), (-1, -7))]
+    p.wash(p.poly_mask(body), '#b9d98a', 0.8, wobble=0.6)
+    p.ink(body, 1.6, INK, 0.75, closed=True)
+    hx, hy = x + ca * 46, y + sa * 46
+    for d in (-1, 1):
+        tx, ty = hx + ca * 15 - sa * 9 * d, hy + sa * 15 + ca * 9 * d
+        p.ink([(hx, hy), (tx, ty)], 1.4, INK, 0.8)
+    sx, sy = x - ca * 6 - sa * 14, y - sa * 6 + ca * 14
+    p.wash(p.ellipse_mask(sx, sy, 25, 24), shell, 0.85, wobble=0.8, seed=seed)
+    pts = [(sx + math.cos(t) * (22 - t * 2.3), sy + math.sin(t) * (22 - t * 2.3)) for t in np.linspace(0, 8.5, 70)]
+    p.ink(pts, 1.6, INK, 0.8)
+
+
+def c10():
+    p = Painting(W, H, seed=200)
+    S, cx, cy = 62, 600, 380
+    rnd = random.Random(202)
+    tones = ['#e9cf9a', '#e2c088', '#efd9a8', '#dcb97f', '#e6c793']
+    for i in range(-11, 11):
+        for j in range(-7, 7):
+            x0, y0 = cx + i * S, cy + j * S
+            if x0 > W or y0 > H or x0 + S < 0 or y0 + S < 0:
+                continue
+            q = [(x0 + 3 + rnd.uniform(-1, 1), y0 + 3 + rnd.uniform(-1, 1)), (x0 + S - 3 + rnd.uniform(-1, 1), y0 + 3 + rnd.uniform(-1, 1)),
+                 (x0 + S - 3 + rnd.uniform(-1, 1), y0 + S - 3 + rnd.uniform(-1, 1)), (x0 + 3 + rnd.uniform(-1, 1), y0 + S - 3 + rnd.uniform(-1, 1))]
+            p.wash(p.poly_mask(q), rnd.choice(tones), rnd.uniform(0.35, 0.55), wobble=1.2, halo=0, pool=0.5)
+    for i in range(-11, 12):
+        x = cx + i * S
+        p.ink([(x + rnd.uniform(-1, 1), 0), (x + rnd.uniform(-1.5, 1.5), H / 2), (x + rnd.uniform(-1, 1), H)], 1.2, '#8a6a42', 0.4, jitter=0.8)
+    for j in range(-7, 8):
+        y = cy + j * S
+        p.ink([(0, y + rnd.uniform(-1, 1)), (W / 2, y + rnd.uniform(-1.5, 1.5)), (W, y + rnd.uniform(-1, 1))], 1.2, '#8a6a42', 0.4, jitter=0.8)
+    def circ(r2):
+        R = math.sqrt(r2) * S
+        return [(cx + R * math.cos(t), cy - R * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 240)]
+    # trails: 5 and 25 are lit, 21 is dark (dashed)
+    for r2, col in ((5, '#2a8f8f'), (25, '#2a8f8f')):
+        p.ink(circ(r2), 3.0, col, 0.8, closed=True, jitter=1.5)
+    pts21 = circ(21)
+    for k in range(0, len(pts21) - 4, 8):
+        p.ink(pts21[k:k + 5], 2.4, '#7a6a5a', 0.7)
+    # glowing dots at the lattice points (computed)
+    for r2 in (5, 25):
+        n = int(math.isqrt(r2))
+        lat = [(x, y) for x in range(-n, n + 1) for y in range(-n, n + 1) if x * x + y * y == r2]
+        assert len(lat) == {5: 8, 25: 12}[r2]
+        for x, y in lat:
+            px, py = cx + x * S, cy - y * S
+            p.lift(p.ellipse_mask(px, py, 11, 11), 0.7)
+            p.wash(p.ellipse_mask(px, py, 9, 9), '#ffcc3a', 0.95, wobble=0.4)
+            p.ink([(px + 9 * math.cos(t), py + 9 * math.sin(t)) for t in np.linspace(0, 6.3, 30)], 1.4, INK, 0.7)
+    assert not [1 for x in range(-5, 6) for y in range(-5, 6) if x * x + y * y == 21]
+    # the brass pin
+    p.wash(p.ellipse_mask(cx, cy, 10, 10), '#b8862b', 0.95, wobble=0.3)
+    p.ink([(cx + 10 * math.cos(t), cy + 10 * math.sin(t)) for t in np.linspace(0, 6.3, 30)], 1.6, INK, 0.8)
+    # snails partway along each circle
+    for r2, t, col, sd in ((5, 2.1, '#e58a3a', 1), (21, 0.75, '#9a7ac8', 2), (25, 3.7, '#e0607a', 3)):
+        R = math.sqrt(r2) * S
+        x, y = cx + R * math.cos(t), cy - R * math.sin(t)
+        snail(p, x, y, -t - math.pi / 2, col, sd)
+    # labels last, on cards at the sides (no trail crosses them)
+    def plaque(x0, y0, x1, y1):
+        q = [(x0, y0 + 2), (x1, y0), (x1 + 2, y1), (x0 + 1, y1 + 1)]
+        m = p.poly_mask(q)
+        p.lift(m, 0.8)
+        p.wash(m, '#f6ead0', 0.5, wobble=0.8, halo=0)
+        p.ink(q, 1.8, '#6a4a2a', 0.75, closed=True)
+    for (x, y, a, b) in ((110, 120, 'radius² 5', '8 dots'), (1090, 120, 'radius² 25', '12 dots'), (1090, 640, 'radius² 21', 'no dots')):
+        plaque(x - 92, y - 40, x + 92, y + 40)
+        p.text((x, y - 12), a, 26, RB, INK, 0.95)
+        p.text((x, y + 20), b, 22, RI, '#3a2a14', 0.95)
+    plaque(20, 600, 330, 680)
+    p.text((175, 626), 'x² + y² = n', 28, RB, INK, 0.95)
+    p.text((175, 660), 'a dot at every tile corner', 19, RI, '#3a2a14', 0.95)
+    label(p, 'RING SNAILS', 'they mark the corners their circle crosses', y=748)
+    p.border(14)
+    return p.save(OUT + 'creature10.jpg')
+
+
+ALL = [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10]
 
 if __name__ == '__main__':
     for a in sys.argv[1:]:

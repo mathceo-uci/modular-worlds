@@ -56,6 +56,15 @@ const SK=[
   return {q:`Factoriza ${n} en primos. Escríbelo como 2^3 * 3 * 5 (o 2 2 2 3 5).`,f:[['factorization','',1]],ok:v=>{const t=norm(v[0]).replace(/[·×x]/g,'*');let prod=1;const parts=t.split(/[*\s]+/).filter(Boolean);if(!parts.length)return false;
     for(const p of parts){const m=p.match(/^(\d+)(?:\^(\d+))?$/);if(!m)return false;const b=+m[1],e=m[2]?+m[2]:1;if(!isP(b))return false;prod*=Math.pow(b,e)}return prod===n},
   sol:`${n} = ${fstr(f)}\nTiene ${f.reduce((a,[,e])=>a*(e+1),1)} divisores (Corolario 5.6).`}}},
+{ch:'ch6',t:'Ubícalo en el reloj',gen(){const m=R(5,13),a=pick([R(-300,-1),R(20,5000)]);const r=((a%m)+m)%m;const q=(a-r)/m;
+  return {q:`¿Dónde cae ${a} en el reloj de ${m}? Da la marca de 0 a ${m-1}.`,f:[['marca en el reloj','']],ok:x=>N(x[0])===r,
+  sol:`${a} = ${q<0?'('+q+')':q} · ${m} + ${r}, así que ${a} ≡ ${r} (mod ${m}) (Teorema 6.1).`}}},
+{ch:'ch6',t:'Encuentra el inverso',gen(){const m=pick([7,9,10,11,12,13,14,15,17,20,21,26]);const a=R(2,m-1);const g=gcd(a,m);const x=g===1?((egcd(a,m)[1]%m)+m)%m:null;
+  return {q:`Encuentra el inverso de ${a} en el reloj de ${m} (una marca x de 1 a ${m-1} con ${a}x ≡ 1), o escribe ninguno.`,f:[['x o ninguno','',1]],ok:v=>x===null?['none','ninguno','ninguna','nessuno','nenhum','nenhuma'].includes(norm(v[0])):N(v[0])===x,
+  sol:x===null?`gcd(${a}, ${m}) = ${g}, no 1, así que ${a} no tiene inverso mód ${m} (Teorema 6.5).`:`gcd(${a}, ${m}) = 1, así que el inverso existe (Teorema 6.5).\n${a} · ${x} = ${a*x} = ${Math.floor(a*x/m)} · ${m} + 1, así que ${a}⁻¹ ≡ ${x} (mod ${m}).`}}},
+{ch:'ch6',t:'Abre la puerta',gen(){const m=pick([8,9,10,12,14,15,18,20]);const a=R(2,m-1),b=R(0,m-1);const g=gcd(a,m);const sols=[];for(let x=0;x<m;x++)if((a*x-b)%m===0)sols.push(x);
+  return {q:`¿Cuántas marcas x del reloj de ${m} resuelven ${a}x ≡ ${b} (mod ${m})? Escribe 0 si no hay ninguna.`,f:[['número de soluciones','']],ok:v=>N(v[0])===sols.length,
+  sol:`gcd(${a}, ${m}) = ${g}. `+(b%g?`${g} no divide a ${b}, así que no hay soluciones (Teorema 6.7).`:`${g} divide a ${b}, así que hay exactamente ${g} soluciones (Teorema 6.7): ${sols.join(', ')}.`)}}},
 {ch:'ch7',t:'Lee dos relojes',gen(){const ps=[[3,5],[4,7],[5,6],[3,8],[7,9],[4,9],[5,8],[4,6],[6,10],[6,9],[8,12]];const [m,n]=pick(ps);const a=R(0,m-1),b=R(0,n-1);const g=gcd(m,n),L=m*n/g;let x=null;for(let t=0;t<L;t++)if(t%m===a&&t%n===b){x=t;break}
   return {q:`Encuentra el menor x ≥ 0 con x ≡ ${a} (mod ${m}) y x ≡ ${b} (mod ${n}), o escribe nunca.`,f:[['x o nunca','',1]],ok:v=>x===null?norm(v[0])==='never':N(v[0])===x,
   sol:`gcd(${m}, ${n}) = ${g}`+(x===null?`, y ${g} no divide a ${a} − ${b}: nunca (Teorema 7.3).`:`, que divide a ${a} − ${b}.\nLista de x ≡ ${b} (mod ${n}): ${Array.from({length:Math.min(8,L/n)},(_,i)=>b+i*n).join(', ')}, …\nEl primero ≡ ${a} (mod ${m}) es ${x}. Todas las soluciones: x ≡ ${x} (mod ${L}).`)}}},
@@ -86,7 +95,19 @@ Así que p y q son las raíces de x² − ${p+q}x + ${n}: ${p} y ${q} (Proposici
 {ch:'ch9',t:'Primo compartido',gen(){const P=[101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199];const s=pick(P);let a,b;do{a=pick(P);b=pick(P)}while(a===s||b===s||a===b);const n1=s*a,n2=s*b;const [g,L]=euclidSteps(Math.max(n1,n2),Math.min(n1,n2));
   return {q:`Dos candados publicados: n₁ = ${n1} y n₂ = ${n2}. Halla mcd(n₁, n₂), el primo que comparten.`,f:[['gcd','']],ok:x=>N(x[0])===g,
   sol:`${L.join('\n')}
-Así que mcd = ${g}, y los dos candados se parten: ${n1} = ${g} · ${n1/g}, ${n2} = ${g} · ${n2/g} (Proposición 9.6).`}}}];
+Así que mcd = ${g}, y los dos candados se parten: ${n1} = ${g} · ${n1/g}, ${n2} = ${g} · ${n2/g} (Proposición 9.6).`}}},
+{ch:'ch10',t:'Parte en dos cuadrados',gen(){const P=[5,13,17,29,37,41,53,61,73,89,97,101,109,113,137,149,157,173,181,193,197];const p=pick(P);let a=1;while(Math.round(Math.sqrt(p-a*a))**2!==p-a*a)a++;const b=Math.round(Math.sqrt(p-a*a));
+  return {q:`${p} es un primo del Libro. Escribe ${p} = a² + b² con 0 < a < b.`,f:[['a',''],['b','']],ok:x=>N(x[0])===a&&N(x[1])===b,
+  sol:`Prueba b desde arriba: ${p} − b² tiene que ser un cuadrado.
+${p} = ${a*a} + ${b*b} = ${a}² + ${b}² (Teorema 10.5; la descomposición es única por la Proposición 10.6).`}}},
+{ch:'ch10',t:'Raíz cuadrada de −1',gen(){const p=pick([5,13,17,29,37,41,53,61,73,89,97]);let x=1;while((x*x+1)%p)x++;
+  return {q:`Halla el menor x ≥ 1 con x² ≡ −1 (mod ${p}).`,f:[['x','']],ok:x0=>N(x0[0])===x,
+  sol:`${p} ≡ 1 (mod 4), así que existe una raíz cuadrada de −1 (Corolario 10.3).
+${x}² = ${x*x} = ${(x*x+1)/p} · ${p} − 1, así que ${x}² ≡ −1. La otra raíz es ${p} − ${x} = ${p-x}.`}}},
+{ch:'ch10',t:'Cuenta las descomposiciones',gen(){const n=pick([R(20,200),pick([25,50,65,85,125,130,145,169,185,200,221,325])]);const L=[];for(let a=0;2*a*a<=n;a++){const b=Math.round(Math.sqrt(n-a*a));if(b*b===n-a*a)L.push([a,b])}const f=fac(n);
+  return {q:`¿De cuántas maneras se puede escribir ${n} = a² + b² con 0 ≤ a ≤ b? (Escribe 0 si no hay ninguna).`,f:[['ways','']],ok:x=>N(x[0])===L.length,
+  sol:`${n} = ${fstr(f)}.
+`+(L.length?L.map(([a,b])=>`${n} = ${a}² + ${b}²`).join('\n'):`Un primo ≡ 3 (mod 4) aparece con exponente impar, así que no hay descomposición (Teorema 10.7).`)}}}];
 
 document.querySelectorAll('.skills').forEach(box=>{
   SK.filter(s=>s.ch===box.dataset.ch).forEach((s,si)=>{

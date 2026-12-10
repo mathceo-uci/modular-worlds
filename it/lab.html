@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;family=Roboto+Serif:ital,opsz,wght@0,8..144,400;1,8..144,400&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=0fca042d4f" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
 <link href="../hands.css?v=523d18459a" rel="stylesheet">
 <style>
 .claims{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
@@ -87,7 +87,7 @@
 </div></nav>
 <header class="band hero"><div class="wrap two">
 <div>
-<div class="kicker">Compagno dei Capitoli 0–9 · ogni teorema ha una ricetta</div>
+<div class="kicker">Compagno dei Capitoli 0–10 · ogni teorema ha una ricetta</div>
 <h1>Il Laboratorio delle Dimostrazioni</h1>
 <p class="lede">Dietro il porto di Mojadito, Lucía ha trovato un vecchio laboratorio. Ogni ampolla contiene un numero, e gli scaffali sono etichettati con ricette: <i>ottieni un pari da due dispari</i>, <i>ottieni una terna completa da uno in più e uno in meno</i> e, più avanti nel viaggio, <i>metti casse da d dentro casse da d</i>. Le regole del laboratorio sono le regole dell'aritmetica. Seguile, e ottieni una dimostrazione.</p>
 <p>Ogni ricetta si può ottenere in più di un modo. Trova una strada, supera l'ispezione di sicurezza di Kevin, e il laboratorio scrive la tua relazione.</p>
@@ -101,7 +101,7 @@
 </div></header>
 <section class="band" id="recipes"><div class="wrap">
 <h2>Ricette</h2>
-<p>Ogni teorema dei Capitoli 0–9 ha una ricetta. Le ricette da <b>banco</b> si ottengono con ampolle e mosse; dimostrarne una la aggiunge alle regole del tuo laboratorio, così le ricette da banco successive possono usarla. Le ricette da <b>quaderno</b> si ottengono riga per riga: scegli la riga successiva della dimostrazione, poi la motivazione che la rende vera. I tuoi progressi restano solo in questo browser. <span id="tally"></span></p>
+<p>Ogni teorema dei Capitoli 0–10 ha una ricetta. Le ricette da <b>banco</b> si ottengono con ampolle e mosse; dimostrarne una la aggiunge alle regole del tuo laboratorio, così le ricette da banco successive possono usarla. Le ricette da <b>quaderno</b> si ottengono riga per riga: scegli la riga successiva della dimostrazione, poi la motivazione che la rende vera. I tuoi progressi restano solo in questo browser. <span id="tally"></span></p>
 <div aria-label="Mostra le ricette di" class="chf" id="chf" role="group"></div>
 <div class="claims" id="claims"></div>
 </div></section>
@@ -168,9 +168,9 @@
 </div></section>
 <section class="band alt"><div class="wrap pager"><a href="ch0.html">← Capitolo 0: L'Esame d'Ingresso</a><a href="index.html">Indice</a><a href="studio.html">Lo Studio →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · Il Laboratorio delle Dimostrazioni · bozza · UCI Math CEO</div></footer>
-<script src="book.js?v=a598d5bb3a"></script>
-<script src="hands.js?v=7607a83346"></script>
-<script src="lab-notebook.js?v=0f9356be03"></script>
+<script src="book.js?v=d82a0d4aa5"></script>
+<script src="hands.js?v=a399e3dae4"></script>
+<script src="lab-notebook.js?v=36301cd662"></script>
 <script>
 {
 const {$,esc}=MW;
@@ -312,7 +312,7 @@ function setAsk(h){$('#ask').innerHTML=h}
 function proven(id){return P.proven.includes(id)}
 
 const REFS={c2:'Teorema 0.1',c3:'Teorema 0.1',c4:'Teorema 0.1',c5:'Teorema 0.1',c6:'Teorema 0.1',c15:'Teorema 0.1',c11:'Teorema 0.4',c12:'Teorema 0.5',c13:'Lemma 3.1, una metà',c14:'Lemma 4.1',c18:'Teorema 6.2',c19:'Teorema 6.2',c20:'Lemma 7.1',c21:'Teorema 8.2, primo passo'};
-const CHN=['Capitolo 0 · Parità e terne','Capitolo 1 · Divisibilità','Capitolo 2 · Baia dell\'Ammoniaca','Capitolo 3 · La Forgia di Euclide','Capitolo 4 · Il Delta Diofanteo','Capitolo 5 · Le Vette Prime','Capitolo 6 · Il Porto dell\'Orologio','Capitolo 7 · Le Isole del Calendario','Capitolo 8 · Il Faro di Fermat','Chapter 9 · Secret Tides'];
+const CHN=['Capitolo 0 · Parità e terne','Capitolo 1 · Divisibilità','Capitolo 2 · Baia dell\'Ammoniaca','Capitolo 3 · La Forgia di Euclide','Capitolo 4 · Il Delta Diofanteo','Capitolo 5 · Le Vette Prime','Capitolo 6 · Il Porto dell\'Orologio','Capitolo 7 · Le Isole del Calendario','Capitolo 8 · Il Faro di Fermat','Capitolo 9 · Maree Segrete','Capitolo 10 · Ritorno sulla Terra'];
 CLAIMS.forEach(c=>{c.chn=+c.ch.match(/(\d+)/)[1];c.kind='bench';c.ref=REFS[c.id]||''});
 const NB=(window.MW_NB||[]).map(r=>Object.assign(r,{kind:'nb',ch:CHN[r.chn],routes:['nb'],g:null}));
 const ALL=CLAIMS.map((c,i)=>[c.chn,0,i,c]).concat(NB.map((c,i)=>[c.chn,1,i,c])).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]).map(x=>x[3]);

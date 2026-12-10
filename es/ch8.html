@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=0fca042d4f" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
 <link href="../hands.css?v=523d18459a" rel="stylesheet">
 <link href="../whatif.css?v=1bc66bfaf7" rel="stylesheet">
 <style>
@@ -39,7 +39,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 </head>
 <body>
 <nav aria-label="Secciones del capítulo" class="toc"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Desembarco</a><a href="#explore">Explora</a><a href="#prophecies">Profecías</a><a href="#theory">La lámpara vuelve a casa</a><a href="#whatif">¿Y si…?</a><a href="#lamplab">Cambia la lámpara</a><a href="#euler">Euler</a><a href="#fast">Potencias rápidas</a><a href="#arena">Mentirosos</a><a href="#liars">Atrapar mentirosos</a><a href="#proofs">Más demostraciones</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#code">Misión de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Bitácora del barco</a><!-- /story:nav -->
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Desembarco</a><a href="#explore">Explora</a><a href="#prophecies">Profecías</a><a href="#theory">La lámpara vuelve a casa</a><a href="#whatif">¿Y si…?</a><a href="#lamplab">Cambia la lámpara</a><a href="#euler">Euler</a><a href="#fast">Potencias rápidas</a><a href="#arena">Mentirosos</a><a href="#boss">Jefe</a><a href="#liars">Atrapar mentirosos</a><a href="#proofs">Más demostraciones</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#code">Misión de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Bitácora del barco</a><!-- /story:nav -->
 </div></nav>
 <figure class="opener"><img alt="Acuarela del Faro de Fermat de noche: un faro alto a rayas sobre una isla rocosa, con el cuarto de la linterna rodeado por trece lamparitas, una de ellas encendida y lanzando un amplio haz amarillo sobre un mar azul profundo. Un camino punteado de luz salta de lámpara en lámpara alrededor del anillo. Un disco de luna creciente cuelga en el cielo violeta, y el botecito de la tripulación espera abajo, en un muelle. Un letrero en las rocas dice: FARO DE FERMAT, TODA LÁMPARA VUELVE A CASA." height="800" src="../art/ch8.jpg" width="1600"></figure>
 <header class="band hero" id="landing"><div class="wrap">
@@ -61,7 +61,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 </div>
 </div>
 <section aria-labelledby="lh-h" class="forge">
-<h3 id="lh-h" style="margin:0 0 4px">La lámpara del faro</h3>
+<h3 id="lh-h" style="margin:0 0 4px">La lámpara del faro <a class="std" href="glossary.html#g-lamp"><span class="std-k">nombre estándar</span> potencias módulo <i class="v">m</i></a></h3>
 <p class="small" style="margin:0">Un anillo de <i class="v">m</i> lámparas. El haz empieza en la lámpara 1 y en cada destello se multiplica por <i class="v">a</i>, cayendo en el reloj de <i class="v">m</i>. ¿Vuelve a casa, al 1? ¿Después de cuántos destellos?</p>
 <div class="ctrl" style="margin-top:8px">
 <div><label for="la">Multiplicador (a)</label><input id="la" max="999" min="-99" type="number" value="2"></div>
@@ -79,13 +79,13 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 </div></header>
 <section class="band"><div class="wrap"><details class="box sched"><summary>Dos calendarios: trimestre (3 sesiones) o semestre (5 sesiones)</summary>
 <p class="small" style="margin:8px 0 0">Las secciones marcadas <span class="path core">Esencial</span> se enseñan en ambos calendarios. Las secciones <span class="path ext">Semestre</span> se enseñan en clase en el calendario semestral y son de lectura en el trimestral. Las misiones de código <span class="path opt">Opcional</span> pueden reemplazar problemas de Navegante en cualquiera de los dos. En el calendario trimestral, las notas del Laboratorio, las notas de paradoja, los rincones del Estudio, las preguntas de estrategia y los problemas de Navegante o Cartógrafo son extensiones que elige cada estudiante.</p>
-<div class="two"><div><h3 style="margin:0">Trimestre (10 semanas)</h3><ol><li>La lámpara del faro, Explora 1–4, profecías, órdenes (8.1, 8.2), pequeño teorema de Fermat (8.3, 8.4)</li><li>El laboratorio «¿y si…?»: ¿el reloj es primo? (20 min), la φ y el teorema de Euler (8.6, 8.7), potencias rápidas (8.8)</li><li>Arena: el Faro Mentiroso (20 min), cultura (10 min), registro</li></ol></div>
+<div class="two"><div><h3 style="margin:0">Trimestre (10 semanas)</h3><ol><li>La lámpara del faro, Explora 1–4, profecías, órdenes (8.1, 8.2), pequeño teorema de Fermat (8.3, 8.4)</li><li>El laboratorio «¿y si…?»: ¿el reloj es primo? (20 min), la φ y el teorema de Euler (8.6, 8.7)</li><li>Potencias rápidas (8.8, 10 min), Arena: el Faro Mentiroso (20 min), cultura (10 min), registro</li></ol></div>
 <div><h3 style="margin:0">Semestre (15–16 semanas)</h3><ol><li>Lámpara, Explora y profecías, órdenes (8.1, 8.2)</li><li>Fermat (8.3, 8.4), raíces cuadradas de −1 (8.5), ejemplos resueltos</li><li>Los dos laboratorios «¿y si…?», Euler (8.6, 8.7), potencias rápidas</li><li>Arena, atrapar mentirosos: números de Carmichael y la prueba de la raíz cuadrada (8.9, 8.10)</li><li>Dos demostraciones más de Fermat (collares y el teorema del binomio), discusión de cultura</li></ol></div></div>
 <p class="small" style="margin:10px 0 0">Cada sesión dura 50 minutos. <a href="index.html#instructors">Los dos calendarios completos</a></p>
 </details></div></section>
 <section class="band" id="explore"><div class="wrap two">
 <div>
-<h2>Explora: ¿cuándo vuelve a casa la lámpara? <span class="path core">Esencial</span></h2>
+<h2 id="std-order">Explora: ¿cuándo vuelve a casa la lámpara? <a class="std" href="glossary.html#g-order"><span class="std-k">nombre estándar</span> el orden de <i class="v">a</i> módulo <i class="v">m</i></a> <span class="path core">Esencial</span></h2>
 <ol>
 <li>En el anillo de 13, prueba todos los multiplicadores del 2 al 12. ¿Cuántos destellos hasta que el haz está en casa, en el 1? Haz una lista. ¿Qué números aparecen, y qué tienen en común con 12?</li>
 <li>Haz lo mismo en el anillo de 7 y en el de 11. Haz una conjetura sobre el número de destellos en un anillo con un número primo <i class="v">p</i> de lámparas.</li>
@@ -109,7 +109,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <div>
 <h2>La lámpara vuelve a casa: órdenes y Fermat <span class="path core">Esencial</span></h2>
 <figure class="spot"><img alt="Acuarela de un palomar con techo rojo y siete agujeros redondos numerados del 0 al 6. Ocho palomas han vuelto a casa: una en cada agujero, y dos en el agujero 3." height="600" loading="lazy" src="../art/spots/c8_pigeons.jpg" width="1200"><figcaption>Ocho palomas, siete agujeros: algún agujero tiene dos.</figcaption></figure>
-<div class="box thm"><h3>Lema 8.1 (toda lámpara vuelve a casa)</h3>
+<div class="box thm"><h3 id="std-finord">Lema 8.1 (toda lámpara vuelve a casa) <a class="std" href="glossary.html#g-finord"><span class="std-k">nombre estándar</span> toda unidad tiene orden finito</a></h3>
 <p style="margin:0">Si mcd(<i class="v">a</i>, <i class="v">m</i>) = 1, existe un <i class="v">k</i> ≥ 1 con <i class="v">a</i><sup><i class="v">k</i></sup> ≡ 1 (mod <i class="v">m</i>).</p></div>
 <div class="pf"><p><b>Demostración.</b> Las potencias <i class="v">a</i>, <i class="v">a</i>², …, <i class="v">a</i><sup><i class="v">m</i>+1</sup> son <i class="v">m</i> + 1 números en un reloj de <i class="v">m</i> marcas, así que dos caen en la misma marca (palomar): <i class="v">a</i><sup><i class="v">i</i></sup> ≡ <i class="v">a</i><sup><i class="v">j</i></sup> con <i class="v">i</i> &lt; <i class="v">j</i>. Como <i class="v">a</i> tiene inverso (Teorema 6.5), cancela <i class="v">a</i><sup><i class="v">i</i></sup> (Corolario 6.6): <i class="v">a</i><sup><i class="v">j</i>−<i class="v">i</i></sup> ≡ 1.</p></div>
 <p>El menor de esos <i class="v">k</i> es el <b>orden</b> de <i class="v">a</i> módulo <i class="v">m</i>, que se escribe ord<sub><i class="v">m</i></sub>(<i class="v">a</i>): el número de destellos antes de que la lámpara esté en casa. Si mcd(<i class="v">a</i>, <i class="v">m</i>) &gt; 1, ninguna potencia de <i class="v">a</i> es ≡ 1 (sería un inverso), y la lámpara nunca vuelve a casa.</p>
@@ -121,7 +121,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <div class="pf"><p><b>Demostración.</b> Multiplica cada uno de 1, 2, …, <i class="v">p</i> − 1 por <i class="v">a</i>. Ninguno de los productos es ≡ 0 (Lema 5.4), y no hay dos congruentes: si <i class="v">ia</i> ≡ <i class="v">ja</i>, cancela <i class="v">a</i> (Corolario 6.6) para obtener <i class="v">i</i> ≡ <i class="v">j</i>. Así que <i class="v">a</i>, 2<i class="v">a</i>, …, (<i class="v">p</i> − 1)<i class="v">a</i> caen en las marcas 1, 2, …, <i class="v">p</i> − 1 en algún orden. Multiplica cada lista completa:</p>
 <div class="math">a^(p−1) · (p − 1)! ≡ (p − 1)! (mod p).</div>
 <p>(<i class="v">p</i> − 1)! es un producto de números no divisibles entre <i class="v">p</i>, así que no es divisible entre <i class="v">p</i> (Lema 5.4) y se puede cancelar. Para la segunda forma, multiplica por <i class="v">a</i>; si <i class="v">p</i> | <i class="v">a</i>, los dos lados son ≡ 0.</p></div>
-<div class="box thm"><h3>Corolario 8.4 (el reloj de los exponentes)</h3>
+<div class="box thm"><h3 id="std-expred">Corolario 8.4 (el reloj de los exponentes) <a class="std" href="glossary.html#g-expred"><span class="std-k">nombre estándar</span> reducir exponentes (mod <i class="v">p</i> − 1)</a></h3>
 <p style="margin:0">Si <i class="v">p</i> ∤ <i class="v">a</i>, entonces ord<sub><i class="v">p</i></sub>(<i class="v">a</i>) divide a <i class="v">p</i> − 1, y <i class="v">a</i><sup><i class="v">k</i></sup> ≡ <i class="v">a</i><sup><i class="v">r</i></sup> (mod <i class="v">p</i>) siempre que <i class="v">k</i> ≡ <i class="v">r</i> (mod <i class="v">p</i> − 1).</p></div>
 <div class="pf"><p><b>Demostración.</b> El Teorema 8.3 dice que <i class="v">a</i><sup><i class="v">p</i>−1</sup> ≡ 1; aplica el Teorema 8.2.</p></div>
 <p>El Capítulo 6 advirtió que «los exponentes viven en otro reloj». Ahora sabemos en cuál: en un reloj primo <i class="v">p</i>, los exponentes viven en el reloj de (<i class="v">p</i> − 1). La pregunta de la guardiana: 2026 ≡ 10 (mod 12), así que 2<sup>2026</sup> ≡ 2<sup>10</sup> = 1024 ≡ 10 (mod 13).</p>
@@ -142,7 +142,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <section class="band alt"><div class="wrap"><h2>Ejemplos resueltos y ponte a prueba</h2><div class="exgrid">
 <div class="ex"><h3>Ejemplo 8.1: encoge el exponente</h3><p><b>Pregunta.</b> Encuentra 3<sup>100</sup> mod 7.</p><p><b>Solución.</b> 7 es primo y 7 ∤ 3, así que los exponentes viven en el reloj de 6 (Corolario 8.4). 100 = 16 · 6 + 4, así que 3<sup>100</sup> ≡ 3⁴ = 81 = 11 · 7 + 4. <b>Respuesta: 4.</b></p></div>
 <div class="ex"><h3>Ejemplo 8.2: encuentra un orden rápido</h3><p><b>Pregunta.</b> Encuentra ord<sub>11</sub>(2).</p><p><b>Solución.</b> El orden divide a 10, así que es 1, 2, 5 o 10. 2² = 4 y 2⁵ = 32 ≡ 10 ≢ 1. Solo queda 10. <b>ord<sub>11</sub>(2) = 10</b>, así que 2 es raíz primitiva mod 11. Solo había que revisar los divisores de <i class="v">p</i> − 1.</p></div>
-<div class="ex"><h3>Ejemplo 8.3: un mentiroso</h3><p><b>Pregunta.</b> ¿Es primo 341? Pasa la prueba 2<sup>340</sup> ≡ 1 (mod 341).</p><p><b>Solución.</b> 341 = 11 · 31. Como 2¹⁰ = 1024 = 3 · 341 + 1, 2¹⁰ ≡ 1 y así 2<sup>340</sup> = (2¹⁰)<sup>34</sup> ≡ 1. La prueba de Fermat con base 2 se deja engañar. La base 3 no: 3<sup>340</sup> ≡ 56 (mod 341), lo que demuestra que 341 es compuesto sin encontrar ningún factor.</p></div>
+<div class="ex"><h3 id="std-pseudo">Ejemplo 8.3: un mentiroso <a class="std" href="glossary.html#g-pseudo"><span class="std-k">nombre estándar</span> un pseudoprimo de Fermat</a></h3><p><b>Pregunta.</b> ¿Es primo 341? Pasa la prueba 2<sup>340</sup> ≡ 1 (mod 341).</p><p><b>Solución.</b> 341 = 11 · 31. Como 2¹⁰ = 1024 = 3 · 341 + 1, 2¹⁰ ≡ 1 y así 2<sup>340</sup> = (2¹⁰)<sup>34</sup> ≡ 1. La prueba de Fermat con base 2 se deja engañar. La base 3 no: 3<sup>340</sup> ≡ 56 (mod 341), lo que demuestra que 341 es compuesto sin encontrar ningún factor.</p></div>
 </div>
 <div class="box cy"><h3>Ponte a prueba</h3><p class="small" style="margin:0 0 4px">Escribe una respuesta y presiona Revisar. Si todavía no es correcta, aparece una pista.</p>
 <div class="cyq" data-a="10" data-hint="El exponente vive en el reloj de 12: 2026 = 168 · 12 + 10." data-kind="num" data-show="10, porque 2^2026 ≡ 2^10 = 1024 ≡ 10 (mod 13)"><label for="cy81">2<sup>2026</sup> mod 13 = ?</label><div class="row2"><input autocomplete="off" id="cy81"><button class="ck">Revisar</button></div><div aria-live="polite" class="fb"></div></div>
@@ -189,7 +189,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 </div>
 </div></section>
 <section class="band alt" id="lamplab"><div class="wrap">
-<h2>¿Y si…? Cambia la lámpara <span class="path core">Esencial</span></h2>
+<h2>¿Y si…? Cambia la lámpara <span class="path ext">Semestre</span></h2>
 <p>Cambia una cosa de la lámpara del faro (el reloj, el multiplicador o la marca que espera la guardiana), predice qué pasos lista la bitácora y luego mira cómo se llena. Revisa y luego descubre por qué. En el segundo modo, lee una página de la bitácora y encuentra la lámpara que la escribió; varias lámparas escriben la misma página, y esa es justo la idea del Teorema 8.2.</p>
 <div class="wi" id="whatif-lamp"><p class="small">Este laboratorio necesita JavaScript.</p></div>
 </div></section>
@@ -197,7 +197,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <div>
 <h2>El teorema de Euler: cualquier reloj <span class="path core">Esencial</span></h2>
 <p>Para <i class="v">m</i> ≥ 2, la <b>función φ de Euler</b> φ(<i class="v">m</i>) cuenta las unidades del reloj de <i class="v">m</i>: las marcas 1 ≤ <i class="v">a</i> ≤ <i class="v">m</i> con mcd(<i class="v">a</i>, <i class="v">m</i>) = 1 (Teorema 6.5). Para un primo, φ(<i class="v">p</i>) = <i class="v">p</i> − 1.</p>
-<div class="box thm"><h3>Teorema 8.6 (contar unidades)</h3>
+<div class="box thm"><h3 id="std-phi">Teorema 8.6 (contar unidades) <a class="std" href="glossary.html#g-phi"><span class="std-k">nombre estándar</span> la función φ de Euler</a></h3>
 <p style="margin:0">(a) φ(<i class="v">p</i><sup><i class="v">e</i></sup>) = <i class="v">p</i><sup><i class="v">e</i></sup> − <i class="v">p</i><sup><i class="v">e</i>−1</sup> para un primo <i class="v">p</i>. (b) Si mcd(<i class="v">m</i>, <i class="v">n</i>) = 1, entonces φ(<i class="v">mn</i>) = φ(<i class="v">m</i>)φ(<i class="v">n</i>). Así que para <i class="v">m</i> = <i class="v">p</i><sub>1</sub><sup><i class="v">e</i><sub>1</sub></sup>⋯<i class="v">p</i><sub>r</sub><sup><i class="v">e</i><sub>r</sub></sup>, φ(<i class="v">m</i>) = <i class="v">m</i>(1 − 1/<i class="v">p</i><sub>1</sub>)⋯(1 − 1/<i class="v">p</i><sub>r</sub>).</p></div>
 <div class="pf"><p><b>Demostración.</b> (a) El único primo que puede dividir a la vez a <i class="v">a</i> y a <i class="v">p</i><sup><i class="v">e</i></sup> es <i class="v">p</i>, así que las no unidades entre 1, …, <i class="v">p</i><sup><i class="v">e</i></sup> son los múltiplos de <i class="v">p</i>: hay <i class="v">p</i><sup><i class="v">e</i>−1</sup> de ellos.</p>
 <p>(b) Parte el reloj (Capítulo 7): cada marca <i class="v">x</i> del reloj de <i class="v">mn</i> es exactamente un par (<i class="v">x</i> mod <i class="v">m</i>, <i class="v">x</i> mod <i class="v">n</i>). Un primo divide a <i class="v">mn</i> exactamente cuando divide a <i class="v">m</i> o a <i class="v">n</i> (Lema 5.4), así que mcd(<i class="v">x</i>, <i class="v">mn</i>) = 1 exactamente cuando mcd(<i class="v">x</i>, <i class="v">m</i>) = 1 y mcd(<i class="v">x</i>, <i class="v">n</i>) = 1; y mcd(<i class="v">x</i>, <i class="v">m</i>) depende solo de <i class="v">x</i> mod <i class="v">m</i> (Capítulo 6, problema de Navegante 4). Así que las unidades del reloj de <i class="v">mn</i> son los pares (unidad, unidad): φ(<i class="v">m</i>)φ(<i class="v">n</i>) de ellos.</p></div>
@@ -225,7 +225,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <p>Para un <i class="v">k</i> de 300 dígitos, <i class="v">L</i> es de unos 1,000: unas 2,000 multiplicaciones en lugar de 10<sup>300</sup>. Esto es lo que hace posible el Capítulo 9.</p>
 </div>
 <div>
-<h3>Pruébalo: la escalera de cuadrados</h3>
+<h3 id="std-sqmult">Pruébalo: la escalera de cuadrados <a class="std" href="glossary.html#g-sqmult"><span class="std-k">nombre estándar</span> cuadrados repetidos</a></h3>
 <p class="small" style="margin-top:0">Números de hasta 60 dígitos. Las filas con un 1 en el dígito binario se usan en el producto.</p>
 <div class="ctrl" style="margin-top:0">
 <div><label for="fa">a</label><input autocomplete="off" class="code" id="fa" inputmode="numeric" spellcheck="false" style="width:7em" type="text" value="7"></div>
@@ -239,7 +239,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 </div></section>
 <section class="band" id="arena"><div class="wrap game">
 <div>
-<h2>Arena: el Faro Mentiroso <span class="path core">Esencial</span></h2>
+<h2 id="std-fermattest">Arena: el Faro Mentiroso <a class="std" href="glossary.html#g-fermattest"><span class="std-k">nombre estándar</span> la prueba de primalidad de Fermat</a> <span class="path core">Esencial</span></h2>
 <p>Un barco llega con un número <i class="v">n</i> en la vela. La prueba de la guardiana: elige una base <i class="v">a</i> y calcula <i class="v">a</i><sup><i class="v">n</i>−1</sup> mod <i class="v">n</i>. Si <i class="v">n</i> es primo, la respuesta es 1 (Fermat). Si la respuesta no es 1, <i class="v">a</i> es un <b>testigo</b>: <i class="v">n</i> es compuesto con toda seguridad. Todo el salón juega en equipo, contra El Gran Pesado:</p>
 <figure class="spot"><img alt="Acuarela de un velero de noche con 341 en la vela. Dos señales dicen 2 a la 340 ≡ 1, con luz verde, y 3 a la 340 ≡ 56, con luz roja. Un letrero dice 341 = 11 · 31." height="600" loading="lazy" src="../art/spots/c8_liar.jpg" width="1200"><figcaption>La base 2 se deja engañar por 341. La base 3 lo atrapa.</figcaption></figure>
 <ul class="log2">
@@ -274,15 +274,16 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <ol aria-label="Pruebas en este barco" class="log" id="alog"></ol>
 </div>
 </div></section>
+<section class="band" id="boss"><div class="wrap"><aside aria-labelledby="boss-h" class="box boss"><span class="nk">Problema jefe</span><h3 id="boss-h">La lámpara de fin de año</h3><p>Sin computadora, encuentra 3<sup>2026</sup> en el reloj de 13 y en el reloj de 7, y luego en el reloj de 91. Después demuestra que el barco 1105 = 5 · 13 · 17 es un mentiroso para toda base: pasa la prueba de Fermat para toda base que no comparta factores con él.</p><p class="small">Toda la clase juega contra El Gran Pesado: todas las tripulaciones lo trabajan juntas, y cuando todas lo tienen, la siguiente tierra se abre en el mapa de la clase.</p><details><summary>Clave de respuestas</summary><p>3<sup>3</sup> = 27 ≡ 1 (mod 13) y 2026 = 3 · 675 + 1, así que 3<sup>2026</sup> ≡ 3 (mod 13). Por Fermat, 3<sup>6</sup> ≡ 1 (mod 7), y 2026 = 6 · 337 + 4, así que 3<sup>2026</sup> ≡ 3<sup>4</sup> = 81 ≡ 4 (mod 7). El número del reloj de 91 que es 3 en el reloj de 13 y 4 en el reloj de 7 es 81 (Capítulo 7). Para 1105: 1104 es divisible entre 4, 12 y 16, es decir, entre 5 − 1, 13 − 1 y 17 − 1, así que se aplica la Proposición 8.9.</p></details></aside></div></section>
 <section class="band alt" id="liars"><div class="wrap two">
 <div>
 <h2>Misión secundaria: atrapar mentirosos <span class="path ext">Semestre</span></h2>
 <p>Un <i class="v">n</i> compuesto con 2<sup><i class="v">n</i>−1</sup> ≡ 1 (mod <i class="v">n</i>) es un <b>pseudoprimo</b> en base 2; el más pequeño es 341 = 11 · 31, así que la Profecía 8.2 está <b>rota</b>. Un <i class="v">n</i> compuesto con <i class="v">a</i><sup><i class="v">n</i>−1</sup> ≡ 1 para <i class="v">todo</i> <i class="v">a</i> coprimo con <i class="v">n</i> es un <b>número de Carmichael</b>; el más pequeño es 561 = 3 · 11 · 17, así que la Profecía 8.4 también está <b>rota</b>.</p>
-<div class="box thm"><h3>Proposición 8.9 (cómo miente el 561)</h3>
+<div class="box thm"><h3 id="std-korselt">Proposición 8.9 (cómo miente el 561) <a class="std" href="glossary.html#g-korselt"><span class="std-k">nombre estándar</span> el criterio de Korselt (números de Carmichael)</a></h3>
 <p style="margin:0">Sea <i class="v">n</i> = <i class="v">p</i><sub>1</sub><i class="v">p</i><sub>2</sub>⋯<i class="v">p</i><sub>r</sub> un producto de primos distintos, con <i class="v">p</i><sub>i</sub> − 1 | <i class="v">n</i> − 1 para todo <i class="v">i</i>. Entonces <i class="v">a</i><sup><i class="v">n</i>−1</sup> ≡ 1 (mod <i class="v">n</i>) para todo <i class="v">a</i> coprimo con <i class="v">n</i>.</p></div>
 <div class="pf"><p><b>Demostración.</b> Fija <i class="v">i</i>. Como <i class="v">p</i><sub>i</sub> ∤ <i class="v">a</i>, Fermat da <i class="v">a</i><sup><i class="v">p</i><sub>i</sub>−1</sup> ≡ 1 (mod <i class="v">p</i><sub>i</sub>), y como <i class="v">p</i><sub>i</sub> − 1 | <i class="v">n</i> − 1, también <i class="v">a</i><sup><i class="v">n</i>−1</sup> ≡ 1 (mod <i class="v">p</i><sub>i</sub>) (Teorema 8.2). Así que cada <i class="v">p</i><sub>i</sub> divide a <i class="v">a</i><sup><i class="v">n</i>−1</sup> − 1, y los <i class="v">p</i><sub>i</sub> son coprimos dos a dos, así que su producto también (Lema 7.1, usado <i class="v">r</i> − 1 veces).</p></div>
 <p>Para 561: 2, 10 y 16 dividen a 560. (Korselt demostró en 1899 que el recíproco también vale: estos son exactamente los números de Carmichael.)</p>
-<div class="box thm"><h3>Proposición 8.10 (la prueba de la raíz cuadrada)</h3>
+<div class="box thm"><h3 id="std-millerrabin">Proposición 8.10 (la prueba de la raíz cuadrada) <a class="std" href="glossary.html#g-millerrabin"><span class="std-k">nombre estándar</span> la idea detrás de la prueba de Miller–Rabin</a></h3>
 <p style="margin:0">Sea <i class="v">p</i> un primo impar, <i class="v">p</i> − 1 = 2<sup><i class="v">s</i></sup><i class="v">d</i> con <i class="v">d</i> impar, y <i class="v">p</i> ∤ <i class="v">a</i>. En la lista <i class="v">a</i><sup><i class="v">d</i></sup>, <i class="v">a</i><sup>2<i class="v">d</i></sup>, <i class="v">a</i><sup>4<i class="v">d</i></sup>, …, <i class="v">a</i><sup>2<sup><i class="v">s</i></sup><i class="v">d</i></sup> (cada una el cuadrado de la anterior) mod <i class="v">p</i>, o la primera entrada es 1, o aparece un −1 en algún lugar antes del primer 1.</p></div>
 <div class="pf"><p><b>Demostración.</b> La última entrada es <i class="v">a</i><sup><i class="v">p</i>−1</sup> ≡ 1 (Fermat). Si la primera entrada no es 1, mira el primer 1 de la lista: la entrada justo antes es una raíz cuadrada de 1 que no es 1. En un reloj primo las únicas raíces cuadradas de 1 son ±1 (Capítulo 6, problema de Navegante 3), así que esa entrada es −1.</p></div>
 <p><b>Atrapar al 561.</b> 560 = 16 · 35. Con <i class="v">a</i> = 2 la lista es 2<sup>35</sup> ≡ 263, luego 166, luego 67, luego 1. La entrada antes del primer 1 es 67, no ±1: una raíz cuadrada de 1 rara (Corolario 7.7), así que 561 es compuesto. Mejor aún, mcd(67 − 1, 561) = 33 y mcd(67 + 1, 561) = 17 son factores. Repetir esta prueba con varias bases al azar es la <b>prueba de Miller–Rabin</b>, que se usa para encontrar los primos de las claves de internet; para un <i class="v">n</i> compuesto, al menos tres cuartas partes de las bases lo atrapan (se demuestra en cursos más avanzados).</p>
@@ -425,8 +426,8 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <section class="band"><div class="wrap pager"><a href="ch7.html">← Capítulo 7: Las Islas del Calendario</a><a href="index.html">Contenido</a><a href="ch9.html">Capítulo 9: Mareas Secretas →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 8 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=592b3bcdf0"></script>
-<script src="hands.js?v=f6e701d051"></script>
+<script src="book.js?v=d82a0d4aa5"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$,esc,gcd,mod}=MW;
@@ -632,10 +633,10 @@ MW.cells($('#cells'),CELLS,{status:$('#pystat')});
 window.CH8={LH,lhReset,lhFlash,lhReport,powm,chain,gcd,mod};/* for hands-ch8.js */
 }
 </script>
-<script src="hands-ch8.js?v=02f4ea4940"></script>
+<script src="hands-ch8.js?v=af3962e578"></script>
 <script src="whatif.js?v=ca893fea99"></script>
 <script src="whatif-ch8.js?v=3f8f968daf"></script>
-<script src="notes.js?v=dfdd5812a1"></script>
-<script src="practice.js?v=abb284ee81"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
 </body>
 </html>

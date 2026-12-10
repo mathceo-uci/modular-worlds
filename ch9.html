@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="book.css?v=0fca042d4f">
+<link rel="stylesheet" href="book.css?v=1ad5849aa3">
 <link rel="stylesheet" href="hands.css?v=523d18459a">
 <link rel="stylesheet" href="whatif.css?v=1bc66bfaf7">
 <style>
@@ -54,7 +54,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <body>
 
 <nav class="toc" aria-label="Chapter sections"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Landing</a><a href="#explore">Explore</a><a href="#prophecies">Prophecies</a><a href="#theory">The tide turns back</a><a href="#whatif">What if?</a><a href="#tidelab">Change the tide</a><a href="#dh">Two shores</a><a href="#arena">Notice board</a><a href="#seals">Seals</a><a href="#culture">Culture</a><a href="#problems">Problems</a><a href="#code">Code quest</a><a href="#logbook">Logbook</a><!-- story:nav --><a href="#shiplog">Ship's log</a><!-- /story:nav -->
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Landing</a><a href="#explore">Explore</a><a href="#prophecies">Prophecies</a><a href="#theory">The tide turns back</a><a href="#whatif">What if?</a><a href="#tidelab">Change the tide</a><a href="#dh">Two shores</a><a href="#arena">Notice board</a><a href="#boss">Boss</a><a href="#seals">Seals</a><a href="#culture">Culture</a><a href="#problems">Problems</a><a href="#code">Code quest</a><a href="#logbook">Logbook</a><!-- story:nav --><a href="#shiplog">Ship's log</a><!-- /story:nav -->
 </div></nav>
 
 <figure class="opener"><img src="art/ch9.jpg" width="1600" height="800" alt="Watercolor of the Secret Tides at dawn: a wide turquoise bay between two rocky shores, with a ring of 33 numbered posts standing in the water. Glowing jellyfish drift between the posts, each carrying a small glass bead. On the left shore, a wooden notice board on stilts is covered with paper locks, each showing two numbers. A sign on the rocks reads: SECRET TIDES, ANYONE CAN LOCK, ONE CAN OPEN. The crew's small boat is tied to a jetty on the right."></figure>
@@ -78,7 +78,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 </div>
 
 <section class="forge" aria-labelledby="tw-h">
-<h3 id="tw-h" style="margin:0 0 4px">The tide wheel</h3>
+<h3 id="tw-h" style="margin:0 0 4px">The tide wheel <a class="std" href="glossary.html#g-tide"><span class="std-k">standard name</span> the power map <i class="v">m</i> ↦ <i class="v">m</i><sup><i class="v">e</i></sup> (mod <i class="v">n</i>)</a></h3>
 <p class="small" style="margin:0">A ring of <i class="v">n</i> posts. The tide carries each bead <i class="v">m</i> to <i class="v">m</i><sup><i class="v">e</i></sup>, landing on the <i class="v">n</i>-clock. Does every post get exactly one bead? Is there a tide <i class="v">d</i> that brings every bead home? Tap a post to follow its bead.</p>
 <div class="ctrl" style="margin-top:8px">
 <div><label for="tn">Posts (n)</label><input id="tn" type="number" min="2" max="60" value="33"></div>
@@ -131,14 +131,14 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <div>
 <h2>The tide turns back: RSA <span class="path core">Core</span></h2>
 <p>A <b>lock</b> is a pair of public numbers (<i class="v">n</i>, <i class="v">e</i>). To lock a message <i class="v">m</i> (a mark of the <i class="v">n</i>-clock), anyone computes <i class="v">c</i> = <i class="v">m</i><sup><i class="v">e</i></sup> mod <i class="v">n</i>, with fast powers (Proposition 8.8). The owner keeps one more number, <i class="v">d</i>, and unlocks with <i class="v">c</i><sup><i class="v">d</i></sup> mod <i class="v">n</i>. Why does that give <i class="v">m</i> back?</p>
-<div class="box thm"><h3>Lemma 9.1 (one prime tide)</h3>
+<div class="box thm"><h3 id="std-onetide">Lemma 9.1 (one prime tide) <a class="std" href="glossary.html#g-onetide"><span class="std-k">standard name</span> <i class="v">m</i><sup><i class="v">k</i>(<i class="v">p</i>−1)+1</sup> ≡ <i class="v">m</i> (mod <i class="v">p</i>), from Fermat's little theorem</a></h3>
 <p style="margin:0">Let <i class="v">p</i> be prime and <i class="v">ed</i> ≡ 1 (mod <i class="v">p</i> − 1), with <i class="v">e</i>, <i class="v">d</i> ≥ 1. Then <i class="v">m</i><sup><i class="v">ed</i></sup> ≡ <i class="v">m</i> (mod <i class="v">p</i>) for every integer <i class="v">m</i>.</p></div>
 <div class="pf"><p><b>Proof.</b> Write <i class="v">ed</i> = 1 + <i class="v">k</i>(<i class="v">p</i> − 1) with <i class="v">k</i> ≥ 0. If <i class="v">p</i> | <i class="v">m</i>, both sides are ≡ 0. Otherwise Fermat (Theorem 8.3) gives <i class="v">m</i><sup><i class="v">p</i>−1</sup> ≡ 1, so <i class="v">m</i><sup><i class="v">ed</i></sup> = <i class="v">m</i> · (<i class="v">m</i><sup><i class="v">p</i>−1</sup>)<sup><i class="v">k</i></sup> ≡ <i class="v">m</i> · 1 = <i class="v">m</i>.</p></div>
-<div class="box thm"><h3>Theorem 9.2 (RSA works)</h3>
+<div class="box thm"><h3 id="std-rsa">Theorem 9.2 (RSA works) <a class="std" href="glossary.html#g-rsa"><span class="std-k">standard name</span> correctness of RSA decryption</a></h3>
 <p style="margin:0">Let <i class="v">n</i> = <i class="v">pq</i> with <i class="v">p</i> ≠ <i class="v">q</i> primes, and <i class="v">ed</i> ≡ 1 (mod φ(<i class="v">n</i>)), where φ(<i class="v">n</i>) = (<i class="v">p</i> − 1)(<i class="v">q</i> − 1). Then (<i class="v">m</i><sup><i class="v">e</i></sup>)<sup><i class="v">d</i></sup> ≡ <i class="v">m</i> (mod <i class="v">n</i>) for every integer <i class="v">m</i>, including the <i class="v">m</i> that share a factor with <i class="v">n</i>.</p></div>
 <div class="pf"><p><b>Proof.</b> <i class="v">p</i> − 1 divides φ(<i class="v">n</i>), which divides <i class="v">ed</i> − 1, so <i class="v">ed</i> ≡ 1 (mod <i class="v">p</i> − 1), and Lemma 9.1 gives <i class="v">p</i> | <i class="v">m</i><sup><i class="v">ed</i></sup> − <i class="v">m</i>. In the same way <i class="v">q</i> | <i class="v">m</i><sup><i class="v">ed</i></sup> − <i class="v">m</i>. Since gcd(<i class="v">p</i>, <i class="v">q</i>) = 1, Lemma 7.1 gives <i class="v">pq</i> | <i class="v">m</i><sup><i class="v">ed</i></sup> − <i class="v">m</i>.</p></div>
 <p>Euler's theorem (8.7) alone would prove this only for <i class="v">m</i> coprime to <i class="v">n</i>. Working one prime clock at a time covers every bead, even 0, 3 and 11 on the 33-clock. On the 33-clock, φ(33) = 20 and 3 · 7 = 21 ≡ 1, so the tide 7 undoes the tide 3: Prophecy 9.1 is <b>fulfilled</b>.</p>
-<div class="box thm"><h3>Proposition 9.3 (making a key)</h3>
+<div class="box thm"><h3 id="std-keygen">Proposition 9.3 (making a key) <a class="std" href="glossary.html#g-keygen"><span class="std-k">standard name</span> RSA key generation: the private exponent is the inverse of <i class="v">e</i> mod φ(<i class="v">n</i>)</a></h3>
 <p style="margin:0">If gcd(<i class="v">e</i>, φ(<i class="v">n</i>)) = 1, there is a <i class="v">d</i> with 1 ≤ <i class="v">d</i> &lt; φ(<i class="v">n</i>) and <i class="v">ed</i> ≡ 1 (mod φ(<i class="v">n</i>)), and Euclid's algorithm run backwards finds it. Then <i class="v">m</i> ↦ <i class="v">m</i><sup><i class="v">e</i></sup> is a shuffle of the <i class="v">n</i>-clock: every mark is hit exactly once.</p></div>
 <div class="pf"><p><b>Proof.</b> <i class="v">e</i> has an inverse modulo φ(<i class="v">n</i>) (Theorem 6.5), computed from Bézout's identity (Theorem 3.2) by Euclid backwards; take the representative from 1 to φ(<i class="v">n</i>) − 1. By Theorem 9.2, raising to <i class="v">d</i> undoes raising to <i class="v">e</i>, so two different marks can never land on the same mark, and <i class="v">n</i> marks with no collisions fill all <i class="v">n</i> places.</p></div>
 <div class="box tool"><h3>The RSA recipe</h3>
@@ -235,7 +235,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <li>Ana picks a secret <i class="v">a</i> and shouts <i class="v">A</i> = <i class="v">g</i><sup><i class="v">a</i></sup> mod <i class="v">p</i>. Diego picks a secret <i class="v">b</i> and shouts <i class="v">B</i> = <i class="v">g</i><sup><i class="v">b</i></sup> mod <i class="v">p</i>.</li>
 <li>Ana computes <i class="v">B</i><sup><i class="v">a</i></sup>, Diego computes <i class="v">A</i><sup><i class="v">b</i></sup>. They get the same number.</li>
 </ol>
-<div class="box thm"><h3>Proposition 9.5 (a common secret)</h3>
+<div class="box thm"><h3 id="std-dh">Proposition 9.5 (a common secret) <a class="std" href="glossary.html#g-dh"><span class="std-k">standard name</span> Diffie–Hellman key exchange</a></h3>
 <p style="margin:0">For every modulus <i class="v">p</i> and integers <i class="v">g</i>, <i class="v">a</i>, <i class="v">b</i> ≥ 0: (<i class="v">g</i><sup><i class="v">b</i></sup>)<sup><i class="v">a</i></sup> ≡ (<i class="v">g</i><sup><i class="v">a</i></sup>)<sup><i class="v">b</i></sup> ≡ <i class="v">g</i><sup><i class="v">ab</i></sup> (mod <i class="v">p</i>), and the left side can be computed from <i class="v">B</i> = <i class="v">g</i><sup><i class="v">b</i></sup> mod <i class="v">p</i> alone.</p></div>
 <div class="pf"><p><b>Proof.</b> As integers, (<i class="v">g</i><sup><i class="v">b</i></sup>)<sup><i class="v">a</i></sup> = <i class="v">g</i><sup><i class="v">ab</i></sup> = (<i class="v">g</i><sup><i class="v">a</i></sup>)<sup><i class="v">b</i></sup>. Since <i class="v">B</i> ≡ <i class="v">g</i><sup><i class="v">b</i></sup>, the clock rules (Theorem 6.2) give <i class="v">B</i><sup><i class="v">a</i></sup> ≡ (<i class="v">g</i><sup><i class="v">b</i></sup>)<sup><i class="v">a</i></sup>.</p></div>
 <p>The proof is two lines; the safety is not a theorem at all. An eavesdropper sees <i class="v">p</i>, <i class="v">g</i>, <i class="v">A</i> and <i class="v">B</i>. To get the key it seems she must find an exponent <i class="v">a</i> with <i class="v">g</i><sup><i class="v">a</i></sup> ≡ <i class="v">A</i>: a <b>discrete logarithm</b>. For a prime with hundreds of digits, nobody knows a fast way. (The Game Room's <a href="games.html">log tables</a> turned products into sums with these same exponents.)</p>
@@ -273,7 +273,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <li>Every lock you open scores the room 3, and its sealed notice is read aloud.</li>
 <li><b>Declare safe</b> (pick one lock): if it shares no prime with any other lock on the board, the room scores 2. If it does, the Market scores 4.</li>
 </ul>
-<div class="box thm"><h3>Proposition 9.6 (one gcd opens two locks)</h3>
+<div class="box thm"><h3 id="std-sharedprime">Proposition 9.6 (one gcd opens two locks) <a class="std" href="glossary.html#g-sharedprime"><span class="std-k">standard name</span> the shared-prime (common factor) attack on RSA</a></h3>
 <p style="margin:0">If <i class="v">n</i><sub>1</sub> = <i class="v">pq</i><sub>1</sub> and <i class="v">n</i><sub>2</sub> = <i class="v">pq</i><sub>2</sub>, where <i class="v">p</i>, <i class="v">q</i><sub>1</sub>, <i class="v">q</i><sub>2</sub> are three different primes, then gcd(<i class="v">n</i><sub>1</sub>, <i class="v">n</i><sub>2</sub>) = <i class="v">p</i>.</p></div>
 <div class="pf"><p><b>Proof.</b> The gcd divides <i class="v">n</i><sub>1</sub>, so it is 1, <i class="v">p</i>, <i class="v">q</i><sub>1</sub> or <i class="v">pq</i><sub>1</sub> (Corollary 5.6), and it is a multiple of <i class="v">p</i>, which divides both. It is not <i class="v">pq</i><sub>1</sub>: then <i class="v">q</i><sub>1</sub> would divide <i class="v">n</i><sub>2</sub>, whose only primes are <i class="v">p</i> and <i class="v">q</i><sub>2</sub> (Theorem 5.5). So it is <i class="v">p</i>.</p></div>
 
@@ -296,10 +296,12 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <ol class="log" id="alog" aria-label="Moves on this board"></ol>
 </div>
 </div></section>
+<section class="band" id="boss"><div class="wrap"><aside class="box boss" aria-labelledby="boss-h"><span class="nk">Boss Problem</span><h3 id="boss-h">The Market's last lock</h3><p>The Hilbert Market posts a lock: <i class="v">n</i> = 143, <i class="v">e</i> = 7. A sealed message arrives: 48. Find the return tide <i class="v">d</i> and read the message. Then explain why <i class="v">e</i> = 6 could never be a lock on this clock. Last, a second stall posts <i class="v">n</i> = 221. Without digging for factors, break both locks at once.</p><p class="small">The whole class plays against El Gran Pesado: every crew works on it together, and when every crew has it, the next land opens on the class map.</p><details><summary>Answer key</summary><p>143 = 11 · 13, so φ(143) = 10 · 12 = 120. gcd(7, 120) = 1, and 7 · 103 = 721 = 6 · 120 + 1, so <i class="v">d</i> = 103 (Proposition 9.3). Then 48<sup>103</sup> ≡ 9 (mod 143) (Theorem 9.2), and indeed 9<sup>7</sup> ≡ 48. The message is 9. <i class="v">e</i> = 6 shares the factor 6 with φ = 120, so it has no inverse mod 120; worse, 1<sup>6</sup> = 142<sup>6</sup> = 1 (since 142 ≡ −1), so two messages seal the same way and no return tide can tell them apart. Finally, gcd(143, 221) = 13 (Euclid: 221 = 143 + 78, 143 = 78 + 65, 78 = 65 + 13, 65 = 5 · 13), so 143 = 11 · 13 and 221 = 13 · 17: one gcd opens both locks (Proposition 9.6).</p></details></aside></div></section>
+
 
 <section class="band" id="seals"><div class="wrap two">
 <div>
-<h2>Side quest: seals and signatures <span class="path ext">Semester</span></h2>
+<h2 id="std-signature">Side quest: seals and signatures <a class="std" href="glossary.html#g-signature"><span class="std-k">standard name</span> RSA digital signatures</a> <span class="path ext">Semester</span></h2>
 <p>Run RSA backwards. The owner of a lock "unlocks" a message that was never locked: <i class="v">s</i> = <i class="v">m</i><sup><i class="v">d</i></sup> mod <i class="v">n</i>. Only the owner can make <i class="v">s</i>, but anyone can check it with the public <i class="v">e</i>. That is a <b>signature</b>, the digital wax seal.</p>
 <div class="box thm"><h3>Proposition 9.7 (checking a seal)</h3>
 <p style="margin:0">With <i class="v">n</i>, <i class="v">e</i>, <i class="v">d</i> as in Theorem 9.2 and <i class="v">s</i> = <i class="v">m</i><sup><i class="v">d</i></sup> mod <i class="v">n</i>, we have <i class="v">s</i><sup><i class="v">e</i></sup> ≡ <i class="v">m</i> (mod <i class="v">n</i>).</p></div>
@@ -442,11 +444,11 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 </div></section>
 <!-- /story:log -->
 
-<section class="band"><div class="wrap pager"><a href="ch8.html">← Chapter 8: Fermat's Lighthouse</a><a href="index.html">Contents</a><a href="index.html#map">Chapter 10: Return to Earth (coming) →</a></div></section>
+<section class="band"><div class="wrap pager"><a href="ch8.html">← Chapter 8: Fermat's Lighthouse</a><a href="index.html">Contents</a><a href="ch10.html">Chapter 10: Return to Earth →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Chapter 9 · draft · UCI Math CEO<br><span class="credit">Watercolor style after Roberto Forero's illustrations for Math CEO.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
-<script src="book.js?v=6d79fd461d"></script>
+<script src="book.js?v=d82a0d4aa5"></script>
 <script src="hands.js?v=a399e3dae4"></script>
 <script>
 {

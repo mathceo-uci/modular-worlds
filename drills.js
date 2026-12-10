@@ -56,6 +56,15 @@ const SK=[
   return {q:`Factor ${n} into primes. Type it like 2^3 * 3 * 5 (or 2 2 2 3 5).`,f:[['factorization','',1]],ok:v=>{const t=norm(v[0]).replace(/[·×x]/g,'*');let prod=1;const parts=t.split(/[*\s]+/).filter(Boolean);if(!parts.length)return false;
     for(const p of parts){const m=p.match(/^(\d+)(?:\^(\d+))?$/);if(!m)return false;const b=+m[1],e=m[2]?+m[2]:1;if(!isP(b))return false;prod*=Math.pow(b,e)}return prod===n},
   sol:`${n} = ${fstr(f)}\nIt has ${f.reduce((a,[,e])=>a*(e+1),1)} divisors (Corollary 5.6).`}}},
+{ch:'ch6',t:'Land it on the clock',gen(){const m=R(5,13),a=pick([R(-300,-1),R(20,5000)]);const r=((a%m)+m)%m;const q=(a-r)/m;
+  return {q:`Where does ${a} land on the ${m}-clock? Give the mark from 0 to ${m-1}.`,f:[['mark on the clock','']],ok:x=>N(x[0])===r,
+  sol:`${a} = ${q<0?'('+q+')':q} · ${m} + ${r}, so ${a} ≡ ${r} (mod ${m}) (Theorem 6.1).`}}},
+{ch:'ch6',t:'Find the inverse',gen(){const m=pick([7,9,10,11,12,13,14,15,17,20,21,26]);const a=R(2,m-1);const g=gcd(a,m);const x=g===1?((egcd(a,m)[1]%m)+m)%m:null;
+  return {q:`Find the inverse of ${a} on the ${m}-clock (a mark x from 1 to ${m-1} with ${a}x ≡ 1), or type none.`,f:[['x or none','',1]],ok:v=>x===null?['none','ninguno','ninguna','nessuno','nenhum','nenhuma'].includes(norm(v[0])):N(v[0])===x,
+  sol:x===null?`gcd(${a}, ${m}) = ${g}, not 1, so ${a} has no inverse mod ${m} (Theorem 6.5).`:`gcd(${a}, ${m}) = 1, so the inverse exists (Theorem 6.5).\n${a} · ${x} = ${a*x} = ${Math.floor(a*x/m)} · ${m} + 1, so ${a}⁻¹ ≡ ${x} (mod ${m}).`}}},
+{ch:'ch6',t:'Open the gate',gen(){const m=pick([8,9,10,12,14,15,18,20]);const a=R(2,m-1),b=R(0,m-1);const g=gcd(a,m);const sols=[];for(let x=0;x<m;x++)if((a*x-b)%m===0)sols.push(x);
+  return {q:`How many marks x on the ${m}-clock solve ${a}x ≡ ${b} (mod ${m})? Type 0 if none.`,f:[['number of solutions','']],ok:v=>N(v[0])===sols.length,
+  sol:`gcd(${a}, ${m}) = ${g}. `+(b%g?`${g} does not divide ${b}, so there are no solutions (Theorem 6.7).`:`${g} divides ${b}, so there are exactly ${g} solutions (Theorem 6.7): ${sols.join(', ')}.`)}}},
 {ch:'ch7',t:'Read two clocks',gen(){const ps=[[3,5],[4,7],[5,6],[3,8],[7,9],[4,9],[5,8],[4,6],[6,10],[6,9],[8,12]];const [m,n]=pick(ps);const a=R(0,m-1),b=R(0,n-1);const g=gcd(m,n),L=m*n/g;let x=null;for(let t=0;t<L;t++)if(t%m===a&&t%n===b){x=t;break}
   return {q:`Find the smallest x ≥ 0 with x ≡ ${a} (mod ${m}) and x ≡ ${b} (mod ${n}), or type never.`,f:[['x or never','',1]],ok:v=>x===null?norm(v[0])==='never':N(v[0])===x,
   sol:`gcd(${m}, ${n}) = ${g}`+(x===null?`, and ${g} does not divide ${a} − ${b}: never (Theorem 7.3).`:`, which divides ${a} − ${b}.\nList x ≡ ${b} (mod ${n}): ${Array.from({length:Math.min(8,L/n)},(_,i)=>b+i*n).join(', ')}, …\nThe first one ≡ ${a} (mod ${m}) is ${x}. All solutions: x ≡ ${x} (mod ${L}).`)}}},
@@ -86,7 +95,19 @@ So p and q are the roots of x² − ${p+q}x + ${n}: ${p} and ${q} (Proposition 9
 {ch:'ch9',t:'Shared prime',gen(){const P=[101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199];const s=pick(P);let a,b;do{a=pick(P);b=pick(P)}while(a===s||b===s||a===b);const n1=s*a,n2=s*b;const [g,L]=euclidSteps(Math.max(n1,n2),Math.min(n1,n2));
   return {q:`Two posted locks: n₁ = ${n1} and n₂ = ${n2}. Find gcd(n₁, n₂), the prime they share.`,f:[['gcd','']],ok:x=>N(x[0])===g,
   sol:`${L.join('\n')}
-So gcd = ${g}, and both locks split: ${n1} = ${g} · ${n1/g}, ${n2} = ${g} · ${n2/g} (Proposition 9.6).`}}}];
+So gcd = ${g}, and both locks split: ${n1} = ${g} · ${n1/g}, ${n2} = ${g} · ${n2/g} (Proposition 9.6).`}}},
+{ch:'ch10',t:'Split into two squares',gen(){const P=[5,13,17,29,37,41,53,61,73,89,97,101,109,113,137,149,157,173,181,193,197];const p=pick(P);let a=1;while(Math.round(Math.sqrt(p-a*a))**2!==p-a*a)a++;const b=Math.round(Math.sqrt(p-a*a));
+  return {q:`${p} is a prime in the Book. Write ${p} = a² + b² with 0 < a < b.`,f:[['a',''],['b','']],ok:x=>N(x[0])===a&&N(x[1])===b,
+  sol:`Try b from the top: ${p} − b² must be a square.
+${p} = ${a*a} + ${b*b} = ${a}² + ${b}² (Theorem 10.5; the split is unique by Proposition 10.6).`}}},
+{ch:'ch10',t:'Square root of −1',gen(){const p=pick([5,13,17,29,37,41,53,61,73,89,97]);let x=1;while((x*x+1)%p)x++;
+  return {q:`Find the smallest x ≥ 1 with x² ≡ −1 (mod ${p}).`,f:[['x','']],ok:x0=>N(x0[0])===x,
+  sol:`${p} ≡ 1 (mod 4), so a square root of −1 exists (Corollary 10.3).
+${x}² = ${x*x} = ${(x*x+1)/p} · ${p} − 1, so ${x}² ≡ −1. The other root is ${p} − ${x} = ${p-x}.`}}},
+{ch:'ch10',t:'Count the splits',gen(){const n=pick([R(20,200),pick([25,50,65,85,125,130,145,169,185,200,221,325])]);const L=[];for(let a=0;2*a*a<=n;a++){const b=Math.round(Math.sqrt(n-a*a));if(b*b===n-a*a)L.push([a,b])}const f=fac(n);
+  return {q:`In how many ways is ${n} = a² + b² with 0 ≤ a ≤ b? (Type 0 if none.)`,f:[['ways','']],ok:x=>N(x[0])===L.length,
+  sol:`${n} = ${fstr(f)}.
+`+(L.length?L.map(([a,b])=>`${n} = ${a}² + ${b}²`).join('\n'):`A prime ≡ 3 (mod 4) appears to an odd power, so there is no split (Theorem 10.7).`)}}}];
 
 document.querySelectorAll('.skills').forEach(box=>{
   SK.filter(s=>s.ch===box.dataset.ch).forEach((s,si)=>{

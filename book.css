@@ -171,6 +171,11 @@ footer .credit{font-size:13px}
 .path.core{background:var(--sea-soft);color:var(--sea);border:1px solid var(--sea)}
 .path.ext{background:var(--bg);color:var(--brass);border:1.5px dashed var(--brass)}
 .path.opt{background:var(--bg);color:var(--mute);border:1px solid var(--mute)}
+/* standard name beside a story name (tools/std_names.py, glossary.html) */
+.std{display:inline-block;font-family:Roboto,sans-serif;font-size:13px;font-weight:500;line-height:1.35;letter-spacing:0;text-transform:none;vertical-align:middle;margin:2px 0 2px 8px;padding:2px 10px;border:1px dashed var(--sea);border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none;white-space:normal}
+.std-k{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sea);margin-right:5px}
+.std:hover,.std:focus-visible{background:var(--sea-soft);text-decoration:none}
+@media print{.std{border-style:solid}}
 details.sched{margin:0}
 details.sched summary{cursor:pointer;font-weight:700;color:var(--sea);font-size:17px}
 details.sched .two{margin-top:12px}
@@ -180,6 +185,9 @@ details.sched li{margin:4px 0}
 .box.note{background:var(--panel);border:2px dashed var(--brass)}
 .box.note .nk{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--brass);margin-bottom:2px}
 .box.note h3{margin-top:0}
+.box.boss{background:var(--panel);border:2px solid var(--brass)}
+.box.boss .nk{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--brass);margin-bottom:2px}
+.box.boss h3{margin-top:0}
 .guess{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
 .guess .q{font-weight:500}
 .reveal[hidden]{display:none}

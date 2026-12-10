@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=0fca042d4f" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
 <style>
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;margin-top:12px}
 .fcard{background:var(--panel);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line,#ddd)}
@@ -34,7 +34,7 @@
 </head>
 <body>
 <nav aria-label="Secciones de la Estación de Campo" class="toc"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#about">La estación</a><a href="#ch0">Cap. 0</a><a href="#ch1">Cap. 1</a><a href="#ch2">Cap. 2</a><a href="#ch3">Cap. 3</a><a href="#ch4">Cap. 4</a><a href="#ch5">Cap. 5</a><a href="#ch6">Cap. 6</a><a href="#ch7">Cap. 7</a><a href="#ch8">Cap. 8</a><a href="#ch9">Cap. 9</a>
+<a class="brand" href="index.html">Modular Worlds</a><a href="#about">La estación</a><a href="#ch0">Cap. 0</a><a href="#ch1">Cap. 1</a><a href="#ch2">Cap. 2</a><a href="#ch3">Cap. 3</a><a href="#ch4">Cap. 4</a><a href="#ch5">Cap. 5</a><a href="#ch6">Cap. 6</a><a href="#ch7">Cap. 7</a><a href="#ch8">Cap. 8</a><a href="#ch9">Cap. 9</a><a href="#ch10">Cap. 10</a>
 </div></nav>
 <header class="band hero" id="about"><div class="wrap">
 <div>
@@ -442,9 +442,47 @@
 </div>
 <p class="small" style="margin-top:16px">Llegan más tarjetas con el Capítulo 10: triángulos rectángulos.</p>
 </div></section>
+<section class="band" id="ch10"><div class="wrap">
+<h2>Capítulo 10 · Regreso a la Tierra: círculos y cristales</h2>
+<div class="fgrid">
+<article class="fcard" id="gcircle">
+<span class="ftag">Un problema abierto</span>
+<h3>Contar baldosas dentro de un círculo</h3>
+<p>¿Cuántas esquinas de baldosa quedan dentro o sobre un círculo de radio <i class="v">R</i> alrededor del perno? Más o menos el área, π<i class="v">R</i>², porque a cada esquina le toca una baldosa. Gauss demostró hacia 1800 que el error es a lo sumo del orden de <i class="v">R</i>. Desde entonces los matemáticos han bajado la cota a más o menos <i class="v">R</i><sup>0.63</sup>, y conjeturan que la verdad es <i class="v">R</i><sup>0.5</sup> (por un factor diminuto). Nadie lo ha demostrado: el problema del círculo de Gauss sigue abierto.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="gcr">Radio R</label><input id="gcr" max="3000" min="1" style="width:6em" type="number" value="45"></div><button id="gcgo">Cuenta las esquinas</button></div>
+<div aria-live="polite" class="out" id="gcout"></div>
+</div>
+<p class="back"><b>De vuelta a las matemáticas:</b> las esquinas sobre el círculo de radio² <i class="v">n</i> son las descomposiciones <i class="v">n</i> = <i class="v">a</i>² + <i class="v">b</i>² del <a href="ch10.html#theory">Teorema 10.5</a> y el <a href="ch10.html#which">Teorema 10.7</a>; la cuenta de adentro las suma para cada <i class="v">n</i> ≤ <i class="v">R</i>².</p>
+<p class="fq"><b>Pregunta de campo:</b> el error cambia de signo una y otra vez a medida que <i class="v">R</i> crece. Encuentra dos radios donde la cuenta queda por encima de π<i class="v">R</i>² y dos donde queda por debajo.</p>
+</article>
+<article class="fcard" id="xrings">
+<span class="ftag">Química y física</span>
+<h3>El anillo que falta en un cristal</h3>
+<p>Haz pasar rayos X por un polvo de cristales cúbicos diminutos y la película muestra anillos brillantes. En la red cúbica más simple, cada anillo viene de una familia de planos atómicos rotulada con números enteros (<i class="v">h</i>, <i class="v">k</i>, <i class="v">l</i>), y su posición depende solo de <i class="v">h</i>² + <i class="v">k</i>² + <i class="v">l</i>². Los cristalógrafos aprenden a esperar un hueco: nunca hay anillo para 7, 15 ni 23, porque ninguna suma de tres cuadrados es 7 más que un múltiplo de 8.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="xrn">Anillos hasta</label><input id="xrn" max="200" min="8" style="width:5em" type="number" value="40"></div><button id="xrgo">Enumera los anillos</button></div>
+<div aria-live="polite" class="out" id="xrout"></div>
+</div>
+<p class="back"><b>De vuelta a las matemáticas:</b> esta es la carta de los tres cuadrados de <a href="ch10.html#whatif">«¿Y si…? Cambia la puerta»</a>: los cuadrados en el reloj de 8 son 0, 1 y 4.</p>
+<p class="fq"><b>Pregunta de campo:</b> los cristales reales, como la sal de mesa, esconden más anillos que este (sus átomos ocupan posiciones extra). Busca «extinciones sistemáticas» (en inglés, “systematic absences”) y averigua qué valores de <i class="v">h</i>² + <i class="v">k</i>² + <i class="v">l</i>² sobreviven en un cristal cúbico centrado en las caras.</p>
+</article>
+<article class="fcard" id="phyp">
+<span class="ftag">Constructores y agrimensores</span>
+<h3>Ángulos rectos a partir de una puerta</h3>
+<p>Los constructores trazan un ángulo recto con una cuerda anudada en 3, 4 y 5 unidades, porque 3² + 4² = 5². Cada puerta da una cuerda así: si <i class="v">p</i> = <i class="v">a</i>² + <i class="v">b</i>², entonces <i class="v">p</i>² = (<i class="v">a</i>² − <i class="v">b</i>²)² + (2<i class="v">ab</i>)², que es el Lema 10.1 con las dos puertas iguales. Así que todo primo del Libro es el lado largo de un triángulo rectángulo con lados enteros.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="php">Un primo del Libro</label><input id="php" max="9973" min="5" style="width:6em" type="number" value="13"></div><button id="phgo">Arma el triángulo</button></div>
+<div aria-live="polite" class="out" id="phout"></div>
+</div>
+<p class="back"><b>De vuelta a las matemáticas:</b> el <a href="ch10.html#theory">Lema 10.1</a> y el <a href="ch10.html#theory">Teorema 10.5</a>.</p>
+<p class="fq"><b>Pregunta de campo:</b> la cuerda para 5 es 3, 4, 5. ¿Qué cuerda da el 2029 de la Bóveda? ¿Es práctica?</p>
+</article>
+</div>
+</div></section>
 <section class="band"><div class="wrap pager"><a href="index.html">← Contenido</a><a href="lab.html">El Laboratorio de Pruebas</a><a href="rooms.html">El Estudio →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · La Estación de Campo · borrador · UCI Math CEO</div></footer>
-<script src="book.js?v=592b3bcdf0"></script>
+<script src="book.js?v=d82a0d4aa5"></script>
 <script>
 {
 const {$,gcd}=MW;
@@ -631,6 +669,23 @@ function sqF(){const n=parseInt($('#sqn').value,10),a=parseInt($('#sqa').value,1
   if(h===n-1){$('#sqout').textContent=t+' x ≡ −1: prueba con otra a.';return}
   $('#sqout').textContent=t+` x² ≡ 1 pero x ≢ ±1, así que mcd(${h} − 1, ${n}) = ${g(h-1,n)} y mcd(${h} + 1, ${n}) = ${g(h+1,n)} son factores.`}
 $('#sqgo').addEventListener('click',sqF);sqF();
+
+/* ---------- ch10 ---------- */
+function gcF(){const R=Math.max(1,Math.min(3000,parseInt($('#gcr').value,10)||45));let N=0;
+  for(let x=-R;x<=R;x++){N+=2*Math.floor(Math.sqrt(R*R-x*x)+1e-9)+1}
+  const A=Math.PI*R*R,e=N-A;$('#gcout').textContent=`Esquinas dentro o sobre el círculo: ${N}.\nπR² = ${A.toFixed(1)}. Error: ${e>=0?'+':''}${e.toFixed(1)}`+(Math.abs(e)>1&&R>1?`, más o menos R^${(Math.log(Math.abs(e))/Math.log(R)).toFixed(2)}.`:'.')}
+$('#gcgo').addEventListener('click',gcF);gcF();
+function xrF(){const n=Math.max(8,Math.min(200,parseInt($('#xrn').value,10)||40));const ok=new Set();
+  for(let h=0;h*h<=n;h++)for(let k=h;h*h+k*k<=n;k++)for(let l=k;h*h+k*k+l*l<=n;l++)ok.add(h*h+k*k+l*l);
+  const rings=[],miss=[];for(let m=1;m<=n;m++)(ok.has(m)?rings:miss).push(m);
+  $('#xrout').textContent=`Anillos en h² + k² + l² = ${rings.join(', ')}.\nFaltan: ${miss.join(', ')}. Cada uno es 4^a·(8b + 7).`}
+$('#xrgo').addEventListener('click',xrF);xrF();
+function phF(){const p=Math.max(2,Math.min(9973,parseInt($('#php').value,10)||13));
+  const pr=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
+  if(!pr(p)||p%4!==1){$('#phout').textContent=`${p} no es un primo del Libro. Prueba con 5, 13, 17, 29, 2029.`;return}
+  let a=1;while(Math.round(Math.sqrt(p-a*a))**2!==p-a*a)a++;const b=Math.round(Math.sqrt(p-a*a));
+  const x=Math.abs(a*a-b*b),y=2*a*b;$('#phout').textContent=`${p} = ${a}² + ${b}², así que ${p}² = ${x}² + ${y}²\n(${x*x} + ${y*y} = ${p*p}). Una cuerda anudada en ${Math.min(x,y)}, ${Math.max(x,y)} y ${p} forma un ángulo recto.`}
+$('#phgo').addEventListener('click',phF);phF();
 
 }
 </script>

@@ -28,7 +28,7 @@
     { n: 7, page: 'ch7', en: 'As Ilhas do Calendário', es: 'Las Islas del Calendario' },
     { n: 8, page: 'ch8', en: "O Farol de Fermat", es: 'El Faro de Fermat' },
     { n: 9, page: 'ch9', en: 'Marés Secretas', es: 'Mareas Secretas' },
-    { n: 10, page: '', en: 'Retorno à Terra', es: 'Regreso a la Tierra' }
+    { n: 10, page: 'ch10', en: 'Retorno à Terra', es: 'Regreso a la Tierra' }
   ];
   const ROOMS = [
     { page: 'lab', en: 'O Laboratório de Demonstrações', es: 'El Laboratorio de Pruebas' },
@@ -292,7 +292,7 @@
   const room = ROOMS.find(r => r.page === pageId);
   const textOf = (h, l) => {
     const s = h.querySelector(`[lang=${l}]`), c = (s || h).cloneNode(true);
-    c.querySelectorAll('.path,.pz-tag,.small' + (s ? '' : ',[lang]')).forEach(x => x.remove());
+    c.querySelectorAll('.path,.std,.pz-tag,.small' + (s ? '' : ',[lang]')).forEach(x => x.remove());
     return c.textContent.replace(/\s+/g, ' ').trim();
   };
   const headingNames = h => { const en = textOf(h, 'en'), es = h.querySelector('[lang=es]') ? textOf(h, 'es') : en; return { en, es }; };

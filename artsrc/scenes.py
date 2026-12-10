@@ -533,7 +533,7 @@ def archipelago(unlocked=5):
             m = p.ellipse_mask(x, y, 5, 5)
             if i < unlocked - 1: p.wash(m, '#fff6e0', 0.0); p.lift(m, 0.95)
             else: p.lift(m, 0.5)
-    cols = ['#e7b97a', '#5aa86a', '#d4b06a', '#5b4a74', '#8aa848', '#a8b4d8', '#4fb3a8', '#e8c98a', '#7f93b8', '#e0a878']
+    cols = ['#e7b97a', '#5aa86a', '#d4b06a', '#5b4a74', '#8aa848', '#a8b4d8', '#4fb3a8', '#e8c98a', '#7f93b8', '#e0a878', '#9ac48a']
     for i, b in enumerate(isl):
         m = p.poly_mask(b); x, y = pts[i]
         if i < unlocked:
@@ -607,6 +607,23 @@ def archipelago(unlocked=5):
         for k in range(4):
             p.ink([(jx - 10 + k * 7, jy), (jx - 11 + k * 7, jy + 9), (jx - 9 + k * 7, jy + 18)], 1.0, '#a8407a', 0.7, 0.4)
         p.light(gaussian(p.ellipse_mask(jx, jy - 8, 4, 4), 2), '#fff3a0', 0.9)
+    if unlocked > 10:  # Return to Earth: the round Vault, its circle door glowing at 8 points, a rain cloud above
+        x, y = pts[10]; y += 6
+        dome = [(x - 40 + 80 * t, y + 22 - 52 * math.sin(math.pi * t) ** 0.8) for t in np.linspace(0, 1, 30)]
+        quad(p, dome + [(x + 40, y + 26), (x - 40, y + 26)], '#9a94b0', 0.85, lw=1.3)
+        door = [(x + 17 * math.cos(t), y + 2 + 17 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 50)]
+        p.wash(p.poly_mask(door), '#e8c98a', 0.7, wobble=0.6)
+        p.ink(door, 1.6, '#4a3418', 0.85, closed=True)
+        for a2, b2 in ((2, 45), (45, 2)):
+            for sx_ in (1, -1):
+                for sy_ in (1, -1):
+                    ang = math.atan2(sy_ * b2, sx_ * a2)
+                    p.light(gaussian(p.ellipse_mask(x + 17 * math.cos(ang), y + 2 + 17 * math.sin(ang), 2.6, 2.6), 1.2), '#ffd25a', 0.95)
+        cx2, cy2 = x + 78, y - 52
+        for dx, dy, r in ((-16, 4, 15), (0, -6, 19), (18, 3, 14)):
+            p.wash(p.ellipse_mask(cx2 + dx, cy2 + dy, r, r * 0.8), '#8f9aab', 0.95, wobble=1.0)
+        for k in range(5):
+            p.ink([(cx2 - 18 + k * 9, cy2 + 16), (cx2 - 21 + k * 9, cy2 + 30)], 1.2, '#5a7aa0', 0.75, 0.3)
     # fog over the locked lands
     for i in range(unlocked, 11):
         x, y = pts[i]
@@ -622,7 +639,10 @@ def archipelago(unlocked=5):
         p.wash(p.ellipse_mask(x, cy, 26, 26), '#9a6b12' if i < unlocked else '#9a96a8', 0.9 if i < unlocked else 0.5, wobble=1.2, edge=0.8)
         p.text((x, cy + 1), str(i), 30, RB, '#ffffff', 0.95)
     # ship heading to the next land
-    sx, sy = (pts[unlocked - 1][0] + pts[unlocked][0]) / 2, (pts[unlocked - 1][1] + pts[unlocked][1]) / 2 - (60 if unlocked < 10 else -15)   # keep the mast off the Ch 8 label
+    if unlocked > 10:   # the voyage is over: the ship is moored beside the last island
+        sx, sy = pts[10][0] - 150, pts[10][1] + 30
+    else:
+        sx, sy = (pts[unlocked - 1][0] + pts[unlocked][0]) / 2, (pts[unlocked - 1][1] + pts[unlocked][1]) / 2 - (60 if unlocked < 10 else -15)   # keep the mast off the Ch 8 label
     boat(p, sx, sy, 110, hull='#7a3b1a', flag='#c8401a')
     # title and compass
     p.lift(gaussian(p.rect_mask(40, 40, 760, 122), 10), 0.92)
@@ -1112,6 +1132,79 @@ def ch9():
     p.text((315, 746), 'anyone can lock, one can open', 22, ROBOTO + 'Roboto-Italic.ttf', '#5a3a24', 0.9)
     p.border(16)
     return p.save(OUT + 'ch9.jpg')
+
+def ch10():
+    """Return to Earth: inside the Vault. A tiled floor seen at an angle, a brass pin, the door circle of
+    radius^2 2029 cut into it, glowing at its 8 lattice points (+-2, +-45) and (+-45, +-2); a plate reads 2029."""
+    p = Painting(W, H, seed=1010)
+    CX, CY, T, Q = 800, 500, 14.0, 0.43      # floor centre, px per tile across, vertical squash
+    RX, RY = 52 * T, 52 * T * Q              # the room's floor edge
+    P = lambda x, y: (CX + x * T, CY - y * T * Q)
+    yy, xx = p.grid()
+    base = lambda x: 175 + 150 * ((x - CX) / 800.0) ** 2      # where the round wall meets the floor
+    floor = (yy > base(xx)).astype(np.float32)
+    platem = p.rect_mask(1180, 52, 1420, 150)
+    rnd = random.Random(1012)
+    stones = ['#8f8aa8', '#a49cb8', '#7f7a9c', '#9a94b0', '#8a86a0']
+    wall = np.clip(1 - floor, 0, 1)
+    # skylight glow at the top centre: lift first, then a cool wash
+    sky = gaussian(p.ellipse_mask(CX, -20, 260, 120), 50)
+    for row in range(0, 16):
+        y = row * 33 - 6 + rnd.uniform(-2, 2)
+        x = -rnd.uniform(0, 90)
+        while x < W:
+            w = rnd.uniform(80, 160)
+            bend = lambda xx_: 150 * ((xx_ - CX) / 800.0) ** 2 * max(0.0, y) / 175.0
+            if y + bend(x + w / 2) < base(x + w / 2) + 10:
+                j = lambda: rnd.uniform(-3, 3)
+                q = [(x + 2 + j(), y + 2 + bend(x) + j()), (x + w - 2 + j(), y + 2 + bend(x + w) + j()), (x + w - 2 + j(), y + 31 + bend(x + w) + j()), (x + 2 + j(), y + 31 + bend(x) + j())]
+                p.wash(p.poly_mask(q) * wall, rnd.choice(stones), rnd.uniform(0.5, 0.72), wobble=1.2, halo=0, reserve=platem)
+            x += w
+    p.lift(sky / max(sky.max(), 1e-6) * wall, 0.55)
+    p.wash(sky / max(sky.max(), 1e-6) * wall, '#d8e2f0', 0.35, wobble=2, halo=0)
+    # floor: warm wet-in-wet washes, a shadow along the wall, a soft pool of skylight in the middle
+    p.wash(floor, '#ecd3a0', 0.55, wobble=2, mix='#dcb47a', halo=0, bloom=0.3)
+    shade = np.clip(1 - (yy - base(xx)) / 50.0, 0, 1) * floor
+    p.wash(shade, '#9c7a52', 0.3, wobble=2, halo=0)
+    pool = gaussian(p.ellipse_mask(CX, CY - 40, 300, 120), 70)
+    p.lift(pool / max(pool.max(), 1e-6) * floor, 0.35)
+    for k in range(-70, 71):
+        x = CX + k * T
+        if 0 <= x <= W:
+            p.ink([(x, base(x)), (x + rnd.uniform(-1, 1), (base(x) + H) / 2), (x, H)], 0.9, '#7a5a32', 0.28, jitter=0.4)
+    for k in range(-60, 60):
+        y = CY - k * T * Q
+        if y <= 175 or y > H:
+            continue
+        w = 800 * math.sqrt((y - 175) / 150.0)
+        p.ink([(max(0, CX - w), y), (CX, y + rnd.uniform(-1, 1)), (min(W, CX + w), y)], 0.9, '#7a5a32', 0.28, jitter=0.4)
+    p.ink([(x, base(x)) for x in np.linspace(0, W, 120)], 2.2, '#4a3418', 0.55)
+    # the door: a double groove on the circle of radius sqrt(2029)
+    R = math.sqrt(2029)
+    ring = [P(R * math.cos(t), R * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 400)]
+    p.ink(ring, 4.2, '#4a3418', 0.85, closed=True, jitter=0.8)
+    ring2 = [P((R - 0.6) * math.cos(t), (R - 0.6) * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 400)]
+    p.ink(ring2, 1.4, '#6a4a2a', 0.5, closed=True, jitter=0.6)
+    lat = [(x, y) for x in range(-46, 47) for y in range(-46, 47) if x * x + y * y == 2029]
+    assert sorted(lat) == sorted([(sx * a, sy * b) for a, b in ((2, 45), (45, 2)) for sx in (1, -1) for sy in (1, -1)])
+    for x, y in lat:
+        px, py = P(x, y)
+        g = gaussian(p.ellipse_mask(px, py, 30, 18), 10)
+        p.lift(g / max(g.max(), 1e-6), 0.9)
+        p.wash(gaussian(p.ellipse_mask(px, py, 26, 15), 8), '#ffd66a', 0.6, wobble=0.5, halo=0)
+        p.wash(p.ellipse_mask(px, py, 8, 6), '#f5a623', 0.95, wobble=0.3, halo=0)
+        p.ink([(px + 8 * math.cos(t), py + 6 * math.sin(t)) for t in np.linspace(0, 6.3, 30)], 1.3, '#4a3418', 0.7)
+    # the brass pin
+    p.wash(p.ellipse_mask(CX, CY, 9, 6), '#b8862b', 0.95, wobble=0.3, halo=0)
+    p.ink([(CX + 9 * math.cos(t), CY + 6 * math.sin(t)) for t in np.linspace(0, 6.3, 30)], 1.5, '#1d2433', 0.8)
+    # the brass plate, lettering last
+    pl = [(1180, 54), (1420, 50), (1422, 150), (1182, 152)]
+    p.wash(p.poly_mask(pl), '#d9a441', 0.85, wobble=0.8, halo=0)
+    p.ink(pl, 2.0, '#4a3418', 0.85, closed=True)
+    p.text((1300, 101), '2029', 64, MARKER, '#2b1d0e', 0.95)
+    p.border(16)
+    return p.save(OUT + 'ch10.jpg')
+
 
 if __name__ == '__main__':
     which = sys.argv[1:] or ['ch3']

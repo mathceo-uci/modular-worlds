@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Return to Earth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="book.css?v=1ad5849aa3">
+<link rel="stylesheet" href="hands.css?v=523d18459a">
+<link rel="stylesheet" href="whatif.css?v=1bc66bfaf7">
+<style>
+.door{width:100%;max-width:440px;aspect-ratio:1;display:block;margin:6px auto 0;touch-action:none}
+.door .tile{fill:none;stroke:var(--line);stroke-width:1}
+.door .axis{stroke:var(--mute);stroke-width:1.5}
+.door .corner{fill:var(--mute);opacity:.35}
+.door .ring{fill:none;stroke:var(--sea);stroke-width:2.5}
+.door .ring.dark{stroke:var(--mute);stroke-dasharray:6 5}
+.door .hit{fill:var(--brass);stroke:var(--ink);stroke-width:1.5}
+.door .pin{fill:var(--ember)}
+.door text{font-family:"Roboto Mono",monospace;font-size:12px;fill:var(--ink)}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:4px 0 0;justify-content:center}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--brass);border:1.5px solid var(--ink)}
+.legend2 i.dk{background:none;border:2px dashed var(--mute);border-radius:50%}
+.status.st2{white-space:pre-line;text-align:left;font-family:"Roboto Mono",monospace;font-size:15px;font-weight:400;background:var(--code);border-radius:10px;padding:10px 12px}
+.score{display:flex;justify-content:center;gap:24px;font-size:17px;margin:6px 0}
+.score b{font-family:"Roboto Flex",sans-serif;font-size:26px}
+input.code{font-family:"Roboto Mono",monospace;width:9em;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.ladder{border-collapse:collapse;font-family:"Roboto Mono",monospace;font-size:14px;width:auto;margin:8px 0}
+.ladder th,.ladder td{border:1px solid var(--line);padding:4px 8px;text-align:right}
+.ladder th{background:var(--panel);color:var(--mute);font-weight:500}
+.ladder tr.win td{background:var(--brass-soft);font-weight:700}
+.reg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.reg h4{margin:0 0 4px}
+.reg ul{margin:0;padding-left:18px;font-family:"Roboto Mono",monospace;font-size:14px;columns:2}
+@media (max-width:640px){.reg{grid-template-columns:1fr}.reg ul{columns:1}}
+.big{font-family:"Roboto Flex",sans-serif;font-weight:900;font-size:44px;text-align:center;margin:4px 0}
+.vault{border-collapse:collapse;width:100%;font-size:15px}
+.vault th,.vault td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.vault th{color:var(--mute);font-weight:500}
+.vault .ok{font-weight:700;color:var(--sea)}
+.vault .no{font-weight:700;color:var(--ember)}
+</style>
+</head>
+<body>
+
+<nav class="toc" aria-label="Chapter sections"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Landing</a><a href="#explore">Explore</a><a href="#prophecies">Prophecies</a><a href="#theory">The door</a><a href="#whatif">What if?</a><a href="#which">Which numbers</a><a href="#arena">Last weigh-in</a><a href="#boss">Boss</a><a href="#earth">Back on Earth</a><a href="#culture">Culture</a><a href="#problems">Problems</a><a href="#code">Code quest</a><a href="#logbook">Logbook</a><!-- story:nav --><a href="#shiplog">Ship's log</a><!-- /story:nav -->
+</div></nav>
+
+<figure class="opener"><img src="art/ch10.jpg" width="1600" height="800" alt="Watercolor of the inside of the Vault: a curved wall of violet-grey stones and a floor of tiny square sand-colored tiles with a small brass pin in the middle. A large circle is cut into the floor around the pin, seen at an angle. It glows gold at eight points where it crosses tile corners, in pairs at the top, bottom, left and right. Pale light falls on the wall from above. A brass plate on the wall reads 2029."></figure>
+<header class="band hero" id="landing"><div class="wrap">
+<div>
+<div class="kicker">Chapter 10</div>
+<h1>Return to Earth</h1>
+<p class="lede">The last island is the Vault itself. Its door is a circle cut into a tiled floor, and it opens only where the circle passes exactly through tile corners. Which circles can do that is a question Fermat answered in a letter in 1640 and Euler proved a century later: the answer is the last Vault card, and the way home.</p>
+<!-- story:recap -->
+<p class="recap">Last time: Diego's ticket and Neto's 1974 ticket shared the prime 61, and both opened to the same number, 341. There was never a ticket home, only a receipt. Three days left, and one Vault card still sealed.</p>
+<!-- /story:recap -->
+<div class="episode" aria-label="Episode 10 opening scene">
+<p class="stage">Day 70, before dawn. A round room with a floor of square tiles, each one step wide. A brass pin in the middle. Around it, a circle cut into the stone. A brass plate on the wall: 2029.</p>
+<p><span class="who">Mateo:</span> The circle's radius squared is 2029. If it passes through a tile corner, that corner is a whole number of steps across and up from the pin.</p>
+<p><span class="who">Lucía:</span> So we need 2029 = <i class="v">x</i>² + <i class="v">y</i>². Two squares. That's card V7.</p>
+<p><span class="who">Kevin:</span> 2029 is prime, and it leaves remainder 1 when divided by 4. The card says it splits. A card is not a proof.</p>
+<p><span class="who">Neto</span> <span class="stage">(holding the lamp, not stepping onto the tiles)</span>: My crew stood right here. We had a proof. We had paid for it.</p>
+<p><span class="who">Sofía</span> <span class="stage">(opening her notebook to a clean page)</span>: Then this time we write our own, and we start from the beginning.</p>
+<p><span class="who">Ana:</span> Chalk, everyone. All six of us, every line.</p>
+</div>
+</div>
+
+<section class="forge" aria-labelledby="dc-h">
+<h3 id="dc-h" style="margin:0 0 4px">The door circle <a class="std" href="glossary.html#g-door"><span class="std-k">standard name</span> lattice points on the circle <i class="v">x</i>² + <i class="v">y</i>² = <i class="v">n</i></a></h3>
+<p class="small" style="margin:0">The pin sits on a tile corner. A circle of radius² <i class="v">n</i> around it lights up wherever it passes exactly through a tile corner (<i class="v">x</i>, <i class="v">y</i>), that is, wherever <i class="v">x</i>² + <i class="v">y</i>² = <i class="v">n</i>. Change <i class="v">n</i> (drag the label, or type) and find the circles that light up.</p>
+<div class="ctrl" style="margin-top:8px">
+<div><label for="dn">Radius² (n)</label><input id="dn" type="number" min="1" max="2500" value="25"></div>
+<button id="dprev">← Previous lit circle</button>
+<button class="primary" id="dnext">Next lit circle →</button>
+<button id="dprime">Next prime</button>
+<button id="d2029">The Vault's 2029</button>
+</div>
+<svg class="door" id="dsvg" viewBox="0 0 400 400" role="img" aria-label="Door circle"></svg>
+<div class="legend2"><span><i></i>a tile corner on the circle</span><span><i class="dk"></i>a circle that touches no corner</span></div>
+<div class="status st2" id="dstat" aria-live="polite" style="margin-top:10px"></div>
+</section>
+</div></header>
+
+<section class="band"><div class="wrap"><details class="box sched"><summary>Two schedules: quarter (3 sessions) or semester (3 sessions)</summary>
+<p class="small" style="margin:8px 0 0">Sections marked <span class="path core">Core</span> are taught on both schedules. <span class="path ext">Semester</span> sections are taught in class on the semester schedule and are reading on the quarter schedule. <span class="path opt">Optional</span> code quests can replace Navigator problems on either schedule.</p>
+<div class="two"><div><h3 style="margin:0">Quarter (10 weeks)</h3><ol><li>The door circle, Explore 1–4, prophecies, two doors make a door (10.1), the pairing dance (10.2), the square root of −1 (10.3)</li><li>The pigeonhole box (10.4), the door opens (10.5), the "what if" lab: change the door (20 min)</li><li>Arena: the last weigh-in (20 min), back on Earth, culture, logbook</li></ol></div>
+<div><h3 style="margin:0">Semester (15–16 weeks)</h3><ol><li>Door circle, Explore and prophecies, 10.1 to 10.3</li><li>10.4 and 10.5, the "what if" lab, one split only (10.6), which numbers (10.7)</li><li>The windmill, Arena, back on Earth, culture, logbook</li></ol></div></div>
+<p class="small" style="margin:10px 0 0">Each session is 50 minutes. <a href="index.html#instructors">Both full schedules</a></p>
+</details></div></section>
+
+<section class="band" id="explore"><div class="wrap two">
+<div>
+<h2>Explore: which circles light up? <span class="path core">Core</span></h2>
+<ol>
+<li>Press "Next lit circle" from <i class="v">n</i> = 1 up to 50. List the <i class="v">n</i> that light up. Which of them are prime?</li>
+<li>The register on the right sorts the primes below 200 into "lights up" and "stays dark". Before you look, guess the rule. Then check it against Chapter 1's Book of Water.</li>
+<li>Find a prime that stays dark and is not 3 more than a multiple of 4. (Can you?) Prove that no circle with <i class="v">n</i> ≡ 3 (mod 4) lights up. (You did this in Chapter 6.)</li>
+<li>5 = 1² + 2² and 13 = 2² + 3² both light up. Does 5 · 13 = 65? In how many ways? Try 5 · 5, 13 · 17, 5 · 13 · 17.</li>
+<li>9, 49 and 441 light up although 3 and 7 stay dark. What do 9, 49 and 441 have in common? Does 21 light up?</li>
+</ol>
+</div>
+<aside class="box tool">
+<h3>Proof toolkit: the pigeonhole principle</h3>
+<p>If you put more than <i class="v">k</i> things into <i class="v">k</i> boxes, some box holds at least two. It sounds too simple to prove anything. It proves that something exists without telling you where it is, and that is exactly what the door proof needs.</p>
+<p style="margin:0"><b>Example.</b> Among any 8 whole numbers, two leave the same remainder when divided by 7: 8 numbers, 7 possible remainders. So their difference is a multiple of 7, though nobody said which two.</p>
+</aside>
+</div>
+<div class="wrap" style="margin-top:14px"><div class="box"><h3 style="margin-top:0">The door register: primes below 200</h3><div class="reg" id="dreg"></div></div></div>
+</section>
+
+<section class="band alt" id="prophecies"><div class="wrap">
+<h2>Prophecies to seal <span class="path core">Core</span></h2>
+<p>Pick a confidence for each card before you read on. Your choices stay in this browser only. Each card names the section that settles it.</p>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" id="theory"><div class="wrap two">
+<div>
+<h2>The door: every Book prime is a sum of two squares <span class="path core">Core</span></h2>
+<p>Chapter 6 proved one half of card V7: a sum of two squares is never 3 on the 4-clock, so an odd prime that splits into two squares is in the Book. This section proves the other half. The plan has four steps, and each step is a piece of the voyage: an identity Diophantus knew, a pairing on the clock (Chapter 6), a square root of −1 (Chapter 8), and a box argument.</p>
+<div class="box thm"><h3 id="std-diophantus">Lemma 10.1 (two doors make a door) <a class="std" href="glossary.html#g-diophantus"><span class="std-k">standard name</span> the Brahmagupta–Fibonacci (Diophantus) identity</a></h3>
+<p style="margin:0">For all integers <i class="v">a</i>, <i class="v">b</i>, <i class="v">c</i>, <i class="v">d</i>: (<i class="v">a</i>² + <i class="v">b</i>²)(<i class="v">c</i>² + <i class="v">d</i>²) = (<i class="v">ac</i> − <i class="v">bd</i>)² + (<i class="v">ad</i> + <i class="v">bc</i>)². So a product of two sums of two squares is a sum of two squares.</p></div>
+<div class="pf"><p><b>Proof.</b> Expand the right side: <i class="v">a</i>²<i class="v">c</i>² − 2<i class="v">abcd</i> + <i class="v">b</i>²<i class="v">d</i>² + <i class="v">a</i>²<i class="v">d</i>² + 2<i class="v">abcd</i> + <i class="v">b</i>²<i class="v">c</i>². The middle terms cancel, and what is left is <i class="v">a</i>²<i class="v">c</i>² + <i class="v">a</i>²<i class="v">d</i>² + <i class="v">b</i>²<i class="v">c</i>² + <i class="v">b</i>²<i class="v">d</i>², which is the left side.</p></div>
+<p>With 5 = 1² + 2² and 13 = 2² + 3²: 65 = (2 − 6)² + (3 + 4)² = 4² + 7². Changing the sign of <i class="v">b</i> gives the other split, (2 + 6)² + (3 − 4)² = 8² + 1². Prophecy 10.3 is <b>fulfilled</b>.</p>
+<div class="box thm"><h3 id="std-wilson">Theorem 10.2 (the pairing dance) <a class="std" href="glossary.html#g-wilson"><span class="std-k">standard name</span> Wilson's theorem</a></h3>
+<p style="margin:0">If <i class="v">p</i> is prime, then (<i class="v">p</i> − 1)! ≡ −1 (mod <i class="v">p</i>).</p></div>
+<div class="pf"><p><b>Proof.</b> For <i class="v">p</i> = 2, 1! = 1 ≡ −1. Let <i class="v">p</i> be odd. Every mark 1, 2, …, <i class="v">p</i> − 1 has exactly one inverse among them (Theorem 6.5). A mark is its own inverse when <i class="v">x</i>² ≡ 1, that is, <i class="v">p</i> | (<i class="v">x</i> − 1)(<i class="v">x</i> + 1), so <i class="v">p</i> divides <i class="v">x</i> − 1 or <i class="v">x</i> + 1 (Lemma 5.4): <i class="v">x</i> = 1 or <i class="v">x</i> = <i class="v">p</i> − 1. Every other mark dances with a partner different from itself, and each pair multiplies to 1. So (<i class="v">p</i> − 1)! ≡ 1 · (<i class="v">p</i> − 1) · 1 ⋯ 1 ≡ −1.</p></div>
+<p>On the 13-clock the pairs are 2·7, 3·9, 4·10, 5·8, 6·11, each ≡ 1, and 1 and 12 dance alone: 12! ≡ 12 ≡ −1.</p>
+<div class="box thm"><h3 id="std-minusone">Corollary 10.3 (the square root of −1) <a class="std" href="glossary.html#g-minusone"><span class="std-k">standard name</span> −1 is a quadratic residue mod <i class="v">p</i> iff <i class="v">p</i> ≡ 1 (mod 4)</a></h3>
+<p style="margin:0">Let <i class="v">p</i> be an odd prime. The congruence <i class="v">x</i>² ≡ −1 (mod <i class="v">p</i>) has a solution if and only if <i class="v">p</i> ≡ 1 (mod 4). When <i class="v">p</i> = 4<i class="v">k</i> + 1, one solution is <i class="v">x</i> = (2<i class="v">k</i>)!.</p></div>
+<div class="pf"><p><b>Proof.</b> "Only if" is Proposition 8.5. For "if", let <i class="v">p</i> = 4<i class="v">k</i> + 1 and pair each <i class="v">j</i> from 1 to 2<i class="v">k</i> with <i class="v">p</i> − <i class="v">j</i>, which runs from <i class="v">p</i> − 1 down to 2<i class="v">k</i> + 1. Then (<i class="v">p</i> − 1)! = ∏ <i class="v">j</i>(<i class="v">p</i> − <i class="v">j</i>) ≡ ∏ <i class="v">j</i>(−<i class="v">j</i>) = (−1)<sup>2<i class="v">k</i></sup>((2<i class="v">k</i>)!)² = ((2<i class="v">k</i>)!)². By Theorem 10.2 the left side is ≡ −1.</p></div>
+<p>For 13 = 4 · 3 + 1: 6! = 720 = 55 · 13 + 5, and 5² = 25 ≡ −1. This finishes Chapter 6's Cartographer problem 3.</p>
+<div class="box thm"><h3 id="std-thue">Lemma 10.4 (the pigeonhole box) <a class="std" href="glossary.html#g-thue"><span class="std-k">standard name</span> Thue's lemma</a></h3>
+<p style="margin:0">Let <i class="v">p</i> be prime and <i class="v">x</i> an integer not divisible by <i class="v">p</i>. There are integers <i class="v">u</i>, <i class="v">v</i>, not both 0, with |<i class="v">u</i>| &lt; √<i class="v">p</i>, |<i class="v">v</i>| &lt; √<i class="v">p</i> and <i class="v">u</i> ≡ <i class="v">xv</i> (mod <i class="v">p</i>).</p></div>
+<div class="pf"><p><b>Proof.</b> Let <i class="v">m</i> = ⌊√<i class="v">p</i>⌋. A prime is not a square, so <i class="v">m</i> &lt; √<i class="v">p</i> &lt; <i class="v">m</i> + 1. Look at the pairs (<i class="v">s</i>, <i class="v">t</i>) with 0 ≤ <i class="v">s</i>, <i class="v">t</i> ≤ <i class="v">m</i>. There are (<i class="v">m</i> + 1)² &gt; <i class="v">p</i> of them, and only <i class="v">p</i> marks on the clock, so two different pairs (<i class="v">s</i>, <i class="v">t</i>) and (<i class="v">s</i>′, <i class="v">t</i>′) give the same mark of <i class="v">s</i> − <i class="v">xt</i> (the pigeonhole principle). Put <i class="v">u</i> = <i class="v">s</i> − <i class="v">s</i>′ and <i class="v">v</i> = <i class="v">t</i> − <i class="v">t</i>′. They are not both 0, each lies between −<i class="v">m</i> and <i class="v">m</i>, and <i class="v">u</i> − <i class="v">xv</i> = (<i class="v">s</i> − <i class="v">xt</i>) − (<i class="v">s</i>′ − <i class="v">xt</i>′) ≡ 0.</p></div>
+<div class="box thm"><h3 id="std-fermat2sq">Theorem 10.5 (the door opens: Vault card V7) <a class="std" href="glossary.html#g-fermat2sq"><span class="std-k">standard name</span> Fermat's theorem on sums of two squares</a></h3>
+<p style="margin:0">Every prime <i class="v">p</i> ≡ 1 (mod 4) is a sum of two squares. Together with Proposition 6.4: an odd prime is a sum of two squares if and only if it is in the Book of Water.</p></div>
+<div class="pf"><p><b>Proof.</b> By Corollary 10.3 there is an <i class="v">x</i> with <i class="v">x</i>² ≡ −1 (mod <i class="v">p</i>); <i class="v">p</i> does not divide <i class="v">x</i>. Lemma 10.4 gives <i class="v">u</i>, <i class="v">v</i>, not both 0, with <i class="v">u</i> ≡ <i class="v">xv</i> and |<i class="v">u</i>|, |<i class="v">v</i>| &lt; √<i class="v">p</i>. Then <i class="v">u</i>² ≡ <i class="v">x</i>²<i class="v">v</i>² ≡ −<i class="v">v</i>², so <i class="v">p</i> | <i class="v">u</i>² + <i class="v">v</i>². But 0 &lt; <i class="v">u</i>² + <i class="v">v</i>² &lt; <i class="v">p</i> + <i class="v">p</i> = 2<i class="v">p</i>, and the only multiple of <i class="v">p</i> strictly between 0 and 2<i class="v">p</i> is <i class="v">p</i>. So <i class="v">p</i> = <i class="v">u</i>² + <i class="v">v</i>².</p></div>
+<p>Vault card V7 is <b>fulfilled</b>, and with it Prophecy 10.1. Every card in the Vault has now been settled by a proof, or broken by a counterexample, honestly.</p>
+</div>
+<div>
+<h3>Try it: open a door</h3>
+<p class="small" style="margin-top:0">Type a prime in the Book. The page finds a square root of −1 with Corollary 10.3, then searches the pigeonhole box for <i class="v">u</i> ≡ <i class="v">xv</i> with both small. Up to about a million.</p>
+<div class="ctrl" style="margin-top:0">
+<div><label for="op">Prime p</label><input id="op" class="code" type="text" inputmode="numeric" value="2029" autocomplete="off" spellcheck="false"></div>
+<button class="primary" id="ogo">Open the door</button>
+</div>
+<div class="status st2" id="ores" aria-live="polite"></div>
+<div class="scroll"><table class="ladder" id="otab"></table></div>
+<div class="box tool"><h3>Reading the box</h3><p style="margin:0">Each row tries one <i class="v">v</i> and writes <i class="v">xv</i> mod <i class="v">p</i> as a number between −<i class="v">p</i>/2 and <i class="v">p</i>/2. The lemma promises a row where that number is smaller than √<i class="v">p</i> too. On that row, <i class="v">u</i>² + <i class="v">v</i>² is a multiple of <i class="v">p</i> smaller than 2<i class="v">p</i>: it is <i class="v">p</i> itself.</p></div>
+<div class="box lab"><h3>Lab note: why (2<i class="v">k</i>)! and not a search</h3><p style="margin:0">Corollary 10.3 builds the square root of −1 instead of hunting for it: about <i class="v">p</i>/2 multiplications. For a prime with 300 digits that is still hopeless. Real computers pick a random <i class="v">a</i> and compute <i class="v">a</i><sup>(<i class="v">p</i>−1)/4</sup> with fast powers (Proposition 8.8). Half the time the answer is a square root of −1, and you can check it with one more squaring.</p></div>
+<div class="box thm"><h3>The Vault, card by card</h3>
+<table class="vault" id="vtab"><tr><th scope="col">Card</th><th scope="col">The prophecy</th><th scope="col">Settled by</th></tr></table>
+</div>
+</div>
+</div></section>
+
+<section class="band alt"><div class="wrap"><h2>Worked examples and check yourself</h2><div class="exgrid">
+<div class="ex"><h3>Example 10.1: two doors make a door</h3><p><b>Question.</b> Write 221 = 13 · 17 as a sum of two squares in two ways.</p><p><b>Solution.</b> 13 = 2² + 3² and 17 = 1² + 4². Lemma 10.1 with (<i class="v">a</i>, <i class="v">b</i>, <i class="v">c</i>, <i class="v">d</i>) = (2, 3, 1, 4): (2 − 12)² + (8 + 3)² = 10² + 11² = 221. With <i class="v">b</i> = −3: (2 + 12)² + (8 − 3)² = 14² + 5² = 221. <b>221 = 10² + 11² = 5² + 14².</b></p></div>
+<div class="ex"><h3>Example 10.2: a square root of −1</h3><p><b>Question.</b> Find <i class="v">x</i> with <i class="v">x</i>² ≡ −1 (mod 29).</p><p><b>Solution.</b> 29 = 4 · 7 + 1, so <i class="v">x</i> = 14!. Work on the 29-clock: 1 · 2 · 3 · 4 · 5 = 120 ≡ 4; · 6 = 24; · 7 = 168 ≡ 23; · 8 = 184 ≡ 10; · 9 = 90 ≡ 3; · 10 = 30 ≡ 1; · 11 = 11; · 12 = 132 ≡ 16; · 13 = 208 ≡ 5; · 14 = 70 ≡ 12. Check: 12² = 144 = 5 · 29 − 1. <b><i class="v">x</i> = 12</b>.</p></div>
+<div class="ex"><h3>Example 10.3: the box</h3><p><b>Question.</b> Use <i class="v">x</i> = 12 to split 29.</p><p><b>Solution.</b> √29 ≈ 5.4. Try <i class="v">v</i> = 1, 2, …: 12 · 1 = 12 ≡ 12 (too big); 12 · 2 = 24 ≡ −5. So <i class="v">u</i> = −5, <i class="v">v</i> = 2, and both are below 5.4. <b>29 = 5² + 2²</b>.</p></div>
+</div>
+<div class="box cy"><h3>Check yourself</h3><p class="small" style="margin:0 0 4px">Type an answer and press Check. A hint appears if it is not right yet.</p>
+<div class="cyq" data-kind="num" data-a="4" data-hint="Try the squares 1, 4, 9, 16 on the 17-clock." data-show="4, since 16 ≡ −1 (mod 17)"><label for="cy101">The smallest <i class="v">x</i> ≥ 1 with <i class="v">x</i>² ≡ −1 (mod 17) is ?</label><div class="row2"><input id="cy101" autocomplete="off"><button class="ck">Check</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="cyq" data-kind="num" data-a="10" data-hint="Theorem 10.2: (p − 1)! ≡ −1 (mod p). Write −1 as a mark from 0 to 10." data-show="10, since 10! ≡ −1 (mod 11)"><label for="cy102">10! mod 11 = ?</label><div class="row2"><input id="cy102" autocomplete="off"><button class="ck">Check</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="cyq" data-kind="num" data-a="5" data-hint="Try b = 1, 2, 3, … and check whether 29 − b² is a square." data-show="5, since 29 = 2² + 5²"><label for="cy103">29 = <i class="v">a</i>² + <i class="v">b</i>² with 0 &lt; <i class="v">a</i> &lt; <i class="v">b</i>. <i class="v">b</i> = ?</label><div class="row2"><input id="cy103" autocomplete="off"><button class="ck">Check</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="cyq" data-kind="num" data-a="7" data-hint="Lemma 10.1 with 5 = 1² + 2² and 13 = 2² + 3², or just try b from 1 to 8." data-show="7, since 65 = 4² + 7² = 1² + 8²"><label for="cy104">65 = 1² + 8², and also 65 = 4² + <i class="v">b</i>². <i class="v">b</i> = ?</label><div class="row2"><input id="cy104" autocomplete="off"><button class="ck">Check</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="cyq" data-kind="num" data-a="3" data-hint="Squares of whole numbers, 0 allowed. 21 = 3 · 7 and 63 = 9 · 7." data-show="3: 25 = 3² + 4², 45 = 3² + 6², 49 = 0² + 7²; 21 and 63 stay dark"><label for="cy105">How many of 21, 25, 45, 49, 63 are sums of two squares?</label><div class="row2"><input id="cy105" autocomplete="off"><button class="ck">Check</button></div><div class="fb" aria-live="polite"></div></div>
+</div></div></section>
+
+<section class="band" id="whatif"><div class="wrap">
+<h2>What if? Change the door <span class="path core">Core</span></h2>
+<p>The door's formula is <i class="v">x</i>² + <i class="v">y</i>², and its primes are 2 and the Book. Change one thing in the formula: a coefficient, a sign, a third square. Predict which primes land on the new page, watch it fill, revise, then see why. In the second mode, read a page of primes and find a formula that wrote it; two different formulas write the same page, and that is the point.</p>
+<div class="wi" id="whatif-door"><p class="small">This lab needs JavaScript.</p></div>
+<div class="box tool" style="margin-top:14px"><h3>For instructors</h3><p style="margin:0">Use 8 columns for <i class="v">x</i>² + 2<i class="v">y</i>² and 3 or 6 for <i class="v">x</i>² + 3<i class="v">y</i>². Each explanation proves the easy half on a clock (as Chapter 6 did for V7) and says honestly where the other half needs more than this book. The difference of squares is the one change with a complete short proof both ways; it makes a good closing discussion: why does subtraction have no Book?</p></div>
+</div></section>
+
+<section class="band alt" id="which"><div class="wrap two">
+<div>
+<h2>Which numbers are doors? <span class="path ext">Semester</span></h2>
+<div class="box thm"><h3>Proposition 10.6 (one split only)</h3>
+<p style="margin:0">A prime <i class="v">p</i> is a sum of two squares of positive integers in at most one way, apart from the order of the two squares.</p></div>
+<div class="pf"><p><b>Proof.</b> Suppose <i class="v">p</i> = <i class="v">a</i>² + <i class="v">b</i>² = <i class="v">c</i>² + <i class="v">d</i>² with <i class="v">a</i>, <i class="v">b</i>, <i class="v">c</i>, <i class="v">d</i> ≥ 1. Then (<i class="v">ac</i> + <i class="v">bd</i>)(<i class="v">ad</i> + <i class="v">bc</i>) = <i class="v">cd</i>(<i class="v">a</i>² + <i class="v">b</i>²) + <i class="v">ab</i>(<i class="v">c</i>² + <i class="v">d</i>²) = <i class="v">p</i>(<i class="v">ab</i> + <i class="v">cd</i>), so <i class="v">p</i> divides one of the two factors (Lemma 5.4). By Lemma 10.1, <i class="v">p</i>² = (<i class="v">ac</i> + <i class="v">bd</i>)² + (<i class="v">ad</i> − <i class="v">bc</i>)² = (<i class="v">ad</i> + <i class="v">bc</i>)² + (<i class="v">ac</i> − <i class="v">bd</i>)², so each factor is at most <i class="v">p</i>. If <i class="v">p</i> | <i class="v">ac</i> + <i class="v">bd</i>, then <i class="v">ac</i> + <i class="v">bd</i> = <i class="v">p</i> and <i class="v">ad</i> = <i class="v">bc</i>. Since gcd(<i class="v">a</i>, <i class="v">b</i>) = 1 (a common factor would divide <i class="v">p</i>), <i class="v">a</i> | <i class="v">c</i>, and in the same way <i class="v">c</i> | <i class="v">a</i>: so <i class="v">a</i> = <i class="v">c</i> and <i class="v">b</i> = <i class="v">d</i>. If <i class="v">p</i> | <i class="v">ad</i> + <i class="v">bc</i>, the same argument gives <i class="v">a</i> = <i class="v">d</i> and <i class="v">b</i> = <i class="v">c</i>.</p></div>
+<p>So the door of 2029 touches exactly 8 corners: (±2, ±45) and (±45, ±2). Prophecy 10.2 is <b>fulfilled</b>. For numbers that are not prime it fails: 65 = 1² + 8² = 4² + 7².</p>
+<div class="box thm"><h3 id="std-sum2sq">Theorem 10.7 (which numbers are doors) <a class="std" href="glossary.html#g-sum2sq"><span class="std-k">standard name</span> the sum of two squares theorem</a></h3>
+<p style="margin:0">A positive integer <i class="v">n</i> is a sum of two squares if and only if every prime <i class="v">q</i> ≡ 3 (mod 4) appears in the factorization of <i class="v">n</i> to an even power.</p></div>
+<div class="pf"><p><b>Proof.</b> <i>If.</i> Write <i class="v">n</i> = <i class="v">s</i>²<i class="v">r</i>, where <i class="v">r</i> is a product of 2's and primes in the Book (the primes ≡ 3 mod 4 all went into <i class="v">s</i>²). Each prime factor of <i class="v">r</i> is a sum of two squares (2 = 1² + 1², Theorem 10.5), so <i class="v">r</i> is one too by Lemma 10.1, and <i class="v">n</i> = (<i class="v">sa</i>)² + (<i class="v">sb</i>)² if <i class="v">r</i> = <i class="v">a</i>² + <i class="v">b</i>².</p>
+<p><i>Only if.</i> Let <i class="v">q</i> ≡ 3 (mod 4) be prime and <i class="v">q</i> | <i class="v">a</i>² + <i class="v">b</i>². If <i class="v">q</i> did not divide <i class="v">b</i>, then with <i class="v">b</i>′ the inverse of <i class="v">b</i>, (<i class="v">ab</i>′)² ≡ −1 (mod <i class="v">q</i>), which Corollary 10.3 forbids. So <i class="v">q</i> | <i class="v">b</i>, then <i class="v">q</i> | <i class="v">a</i>, and <i class="v">q</i>² | <i class="v">a</i>² + <i class="v">b</i>², with (<i class="v">a</i>/<i class="v">q</i>)² + (<i class="v">b</i>/<i class="v">q</i>)² = <i class="v">n</i>/<i class="v">q</i>². Repeat until <i class="v">q</i> is gone: it left in pairs.</p></div>
+<p>9 = 0² + 3², 45 = 3² + 6² and 441 = 0² + 21² are doors, though 3 and 7 are not: Prophecy 10.4 is <b>broken</b>, and Theorem 10.7 is its repair.</p>
+</div>
+<div>
+<h2 style="font-size:1.4em" id="std-windmill">Side quest: the windmill <a class="std" href="glossary.html#g-windmill"><span class="std-k">standard name</span> Zagier's one-sentence proof</a> <span class="path ext">Semester</span></h2>
+<p>In 1990 Don Zagier published a proof of Theorem 10.5 that is one sentence long. Let <i class="v">p</i> = 4<i class="v">k</i> + 1 and let <i class="v">S</i> be the set of triples of positive integers (<i class="v">x</i>, <i class="v">y</i>, <i class="v">z</i>) with <i class="v">x</i>² + 4<i class="v">yz</i> = <i class="v">p</i>. The map</p>
+<p style="text-align:center">(<i class="v">x</i>, <i class="v">y</i>, <i class="v">z</i>) ↦ (<i class="v">x</i> + 2<i class="v">z</i>, <i class="v">z</i>, <i class="v">y</i> − <i class="v">x</i> − <i class="v">z</i>) if <i class="v">x</i> &lt; <i class="v">y</i> − <i class="v">z</i>; (2<i class="v">y</i> − <i class="v">x</i>, <i class="v">y</i>, <i class="v">x</i> − <i class="v">y</i> + <i class="v">z</i>) if <i class="v">y</i> − <i class="v">z</i> &lt; <i class="v">x</i> &lt; 2<i class="v">y</i>; (<i class="v">x</i> − 2<i class="v">y</i>, <i class="v">x</i> − <i class="v">y</i> + <i class="v">z</i>, <i class="v">y</i>) if <i class="v">x</i> &gt; 2<i class="v">y</i></p>
+<p>sends <i class="v">S</i> to itself, undoes itself when applied twice, and fixes exactly one triple, (1, 1, <i class="v">k</i>). So it pairs off the other triples, and <i class="v">S</i> has an odd number of elements. Then the simpler swap (<i class="v">x</i>, <i class="v">y</i>, <i class="v">z</i>) ↦ (<i class="v">x</i>, <i class="v">z</i>, <i class="v">y</i>) must fix some triple too, and a triple with <i class="v">y</i> = <i class="v">z</i> says <i class="v">p</i> = <i class="v">x</i>² + (2<i class="v">y</i>)².</p>
+<p class="small">Checking those three claims is a page of algebra: a good Cartographer afternoon. The name comes from the pictures: each triple is a square with four <i class="v">y</i> × <i class="v">z</i> rectangles around it, like the sails of a windmill.</p>
+<div class="ctrl"><div><label for="wp">p (in the Book, up to 400)</label><input id="wp" type="number" min="5" max="397" value="13"></div><button class="primary" id="wgo">Pair the triples</button></div>
+<div class="status st2" id="wout" aria-live="polite"></div>
+<div class="box note"><span class="nk">Optional</span><h3>Why the door is a factorization</h3><p style="margin:0">Allow the number <i class="v">i</i> with <i class="v">i</i>² = −1, and look at numbers <i class="v">a</i> + <i class="v">bi</i> with whole <i class="v">a</i>, <i class="v">b</i> (Gaussian integers, after Gauss, 1832). Then <i class="v">a</i>² + <i class="v">b</i>² = (<i class="v">a</i> + <i class="v">bi</i>)(<i class="v">a</i> − <i class="v">bi</i>). The prime 2029 breaks: 2029 = (2 + 45<i class="v">i</i>)(2 − 45<i class="v">i</i>). The prime 7 does not break at all. Lemma 10.1 is just |<i class="v">zw</i>|² = |<i class="v">z</i>|²|<i class="v">w</i>|². In this new world, factorization is unique again, the way Chapter 5 wanted it: a second course in number theory starts here.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="arena"><div class="wrap game">
+<div>
+<h2>Arena: the last weigh-in <span class="path core">Core</span></h2>
+<p>In Chapter 1, El Gran Pesado weighed molecules on a scale and the crews had to say what the Book could hold. Now Neto, without the mask, plays one more time, against the whole room. He names a number. The room answers with a split <i class="v">a</i>² + <i class="v">b</i>² or calls "¡Imposible!".</p>
+<ul class="log2">
+<li><b>A correct split:</b> the room scores 2.</li>
+<li><b>"¡Imposible!" with the reason:</b> the room scores 3. The reason must name a prime ≡ 3 (mod 4) that divides the number to an odd power (Theorem 10.7), or say that the number is 3 on the 4-clock.</li>
+<li><b>Wrong:</b> Neto scores 3. A split that does not add up, or "¡Imposible!" for a number that has a split.</li>
+<li><b>Ask Lucía</b> (factors the number): Neto scores 1.</li>
+</ul>
+<div class="box tool" style="margin-top:18px">
+<h3>Strategy questions (Navigator)</h3>
+<p style="margin:0">Which numbers can you call "¡Imposible!" without factoring at all? When a number is a product of two doors you already know, how do you split it without searching? (Lemma 10.1.) Neto always offers 1105 last. Why?</p>
+</div>
+</div>
+<div>
+<div class="score" aria-live="polite"><span>Room <b id="aroom">0</b></span><span>Neto <b id="aneto">0</b></span></div>
+<div class="big" id="anum" aria-live="polite">–</div>
+<div class="ctrl" style="margin-top:0;justify-content:center">
+<div><label for="aa">a</label><input id="aa" class="code" type="text" inputmode="numeric" style="width:6em" autocomplete="off"></div>
+<div><label for="ab">b</label><input id="ab" class="code" type="text" inputmode="numeric" style="width:6em" autocomplete="off"></div>
+<button class="primary" id="asplit">Split</button>
+</div>
+<div class="ctrl" style="margin-top:0;justify-content:center">
+<div><label for="aq">Reason: a prime q (or 4)</label><input id="aq" class="code" type="text" inputmode="numeric" style="width:6em" autocomplete="off"></div>
+<button class="n" id="aimp">¡Imposible!</button>
+</div>
+<div class="ctrl" style="margin-top:0;justify-content:center"><button id="anext">Next number</button><button id="ahint">Ask Lucía</button></div>
+<div class="status st2" id="astat" aria-live="polite"></div>
+<ol class="log" id="alog" aria-label="Rounds so far"></ol>
+</div>
+</div></section>
+
+<section class="band alt" id="earth"><div class="wrap two">
+<div>
+<h2>Back on Earth: the real weights <span class="path core">Core</span></h2>
+<p>In the Modular Archipelago, oxygen weighed 5, nitrogen 7 and hydrogen any even number, so water H–O–H weighed 4<i class="v">n</i> + 1 and the Book of Water held 9, 13, 17, … Back on Earth the weights are the chemist's: hydrogen about 1, carbon 12, nitrogen 14, oxygen 16, in units of one twelfth of a carbon-12 atom.</p>
+<ul class="log2">
+<li>Water: 1 + 16 + 1 = <b>18</b>. Ammonia NH₃: 14 + 3 = <b>17</b>. Methane CH₄: 12 + 4 = <b>16</b>. Carbon dioxide CO₂: 12 + 32 = <b>44</b>.</li>
+<li>Which of these are doors? 18 = 3² + 3², 17 = 1² + 4², 16 = 0² + 4². But 44 = 4 · 11, and 11 ≡ 3 (mod 4) divides it once: by Theorem 10.7 carbon dioxide stays dark.</li>
+<li>Real atoms are not whole numbers either: hydrogen is 1.008 and oxygen 15.999, because nature mixes isotopes and binding costs a little mass (Einstein's <i class="v">E</i> = <i class="v">mc</i>²). Chemists round on purpose, the way this book changed the weights on purpose.</li>
+</ul>
+<p>The archipelago was a model. It kept one thing from real chemistry, that molecules are built from parts whose weights add, and changed everything else so that remainders would do the work. Every theorem you proved there is true here: Euclid, Bézout, unique factorization, the clock rules, Fermat, RSA and the door. What changes from world to world is the story; what you proved comes home with you.</p>
+</div>
+<aside class="box thm">
+<h3>Discuss with your crew</h3>
+<p>Which rule of the archipelago would you like to keep on Earth? Which model in another class (a map, an economy, a climate model) changes reality on purpose, and what does it gain?</p>
+<p style="margin:0">The whole voyage went from games to conjectures to proofs. Pick one theorem from this book you could now explain to a friend who never took the course, and explain it in five sentences.</p>
+</aside>
+</div></section>
+
+<section class="band" id="culture"><div class="wrap two">
+<div>
+<h2>Culture: a door that took fifteen centuries <span class="path core">Core</span></h2>
+<p><b>Alexandria, around 250 CE.</b> In his <i>Arithmetica</i>, Diophantus remarks that 65 is a sum of two squares in two ways because 65 = 5 · 13 and both 5 and 13 are: the identity of Lemma 10.1, used without being written down. In India, Brahmagupta (628 CE) stated a general version for <i class="v">x</i>² + <i class="v">Ny</i>², and in Pisa, Leonardo Fibonacci proved Lemma 10.1 in his <i>Book of Squares</i> (1225).</p>
+<p><b>Toulouse, Christmas 1640.</b> In a letter to Marin Mersenne dated 25 December 1640, Pierre de Fermat claimed Theorem 10.5 and said he had a proof by "infinite descent". He never wrote it down. Albert Girard had stated the result a few years earlier.</p>
+<p><b>St. Petersburg and Berlin, 1747 to 1749.</b> Leonhard Euler worked on the proof for years in letters to Christian Goldbach and finished it in a letter of 12 April 1749. Lagrange gave another proof in 1775, and Gauss explained the whole family in his <i>Disquisitiones Arithmeticae</i> (1801). Wilson's theorem is older than Wilson: Ibn al-Haytham knew it around 1000 CE, Edward Waring published it in 1770 crediting his student John Wilson, and Lagrange proved it in 1771. The pigeonhole proof of Lemma 10.4 is due to the Norwegian Axel Thue (1902).</p>
+<p><b>Bonn, 1990.</b> Don Zagier's one-sentence proof (the windmill) appeared in the <i>American Mathematical Monthly</i>, polishing an idea of Roger Heath-Brown (1984). Twenty years earlier, in the same journal, Olga Taussky-Todd, a number theorist who had worked on aircraft flutter during the Second World War and later taught at Caltech, wrote a long survey called "Sums of squares" that connects this chapter to matrices and to algebra beyond the integers.</p>
+</div>
+<aside class="box thm">
+<h3>Discuss with your crew</h3>
+<p>Fermat claimed many theorems with "proofs" nobody ever saw. Some were right (this one), and one was wrong: he believed every number 2<sup>2<sup><i class="v">n</i></sup></sup> + 1 is prime, and Euler found 641 dividing 2³² + 1. Does a claim without a proof count as a discovery? Who should get the credit: the person who guessed, or the person who proved?</p>
+<p style="margin:0">Neto's crew paid for a proof and the lock jammed. The Vault in this story only opens for proofs a crew wrote itself. What would change in a classroom, or in a research field, if that were the rule?</p>
+</aside>
+</div></section>
+
+<section class="band alt" id="problems"><div class="wrap">
+<h2>Problems <span class="path core">Core</span></h2>
+<p>Deckhand problems are for everyone. Navigator and Cartographer problems are where you stretch.</p>
+<div class="tiers">
+<div class="tier"><h3>Deckhand</h3><ol>
+<li>Write 37, 41 and 53 as sums of two squares.
+<details><summary>Answer</summary>37 = 1² + 6², 41 = 4² + 5², 53 = 2² + 7².</details></li>
+<li>Use Lemma 10.1 to write 5 · 29 = 145 as a sum of two squares in two ways.
+<details><summary>Answer</summary>5 = 1² + 2², 29 = 2² + 5²: (2 − 10)² + (5 + 4)² = 8² + 9², and (2 + 10)² + (5 − 4)² = 12² + 1².</details></li>
+<li>Check Theorem 10.2 for <i class="v">p</i> = 7 by pairing each mark with its inverse.
+<details><summary>Answer</summary>2·4 = 8 ≡ 1 and 3·5 = 15 ≡ 1; 1 and 6 are their own inverses. 6! ≡ 1·6 ≡ −1 (mod 7). Indeed 720 = 103·7 − 1.</details></li>
+<li>Find <i class="v">x</i> with <i class="v">x</i>² ≡ −1 (mod 37).
+<details><summary>Answer</summary>6² = 36 ≡ −1. (Corollary 10.3 gives 18!, which is ≡ ±6.)</details></li>
+<li>Which of 98, 99, 100, 101, 102 are sums of two squares?
+<details><summary>Answer</summary>98 = 7²·2 = 7² + 7²; 99 = 9·11 has 11 once: no; 100 = 6² + 8²; 101 = 1² + 10²; 102 = 2·3·17 has 3 once: no.</details></li>
+<li>Explain why no number of the form 4<i class="v">k</i> + 3 is a sum of two squares, and why some numbers of the form 4<i class="v">k</i> + 1, such as 21, are not either.
+<details><summary>Answer</summary>Squares are 0 or 1 on the 4-clock (Proposition 6.4). 21 = 3·7: both primes ≡ 3 (mod 4) appear once (Theorem 10.7).</details></li>
+</ol></div>
+<div class="tier"><h3>Navigator</h3><ol>
+<li>Prove that a sum of two squares of odd numbers is never a square.
+<details><summary>Hint</summary>Odd² ≡ 1 (mod 4), so the sum is ≡ 2 (mod 4), and squares are 0 or 1.</details></li>
+<li>Show that if <i class="v">n</i> is a sum of two squares, so is 2<i class="v">n</i>. (Find the formula.)
+<details><summary>Hint</summary>2(a² + b²) = (a + b)² + (a − b)². It is Lemma 10.1 with 2 = 1² + 1².</details></li>
+<li>Find the smallest number that is a sum of two positive squares in three different ways.
+<details><summary>Answer</summary>325 = 5²·13 = 1² + 18² = 6² + 17² = 10² + 15².</details></li>
+<li>For <i class="v">p</i> = 4<i class="v">k</i> + 3, show that ((2<i class="v">k</i> + 1)!)² ≡ 1 (mod <i class="v">p</i>). Why doesn't this give a square root of −1?
+<details><summary>Hint</summary>Pair j with p − j as in Corollary 10.3. Now there are 2k + 1 pairs, an odd number of minus signs: (p − 1)! ≡ −((2k + 1)!)², so ((2k + 1)!)² ≡ 1.</details></li>
+<li>Run the pigeonhole box by hand for <i class="v">p</i> = 41 and <i class="v">x</i> = 9 (check that 9² ≡ −1 first).
+<details><summary>Answer</summary>81 = 2·41 − 1. √41 ≈ 6.4. v = 1: 9; v = 2: 18; v = 3: 27 ≡ −14; v = 4: 36 ≡ −5. So u = −5, v = 4: 25 + 16 = 41.</details></li>
+<li>Show that 1105 = 5 · 13 · 17 is a sum of two positive squares in four ways.
+<details><summary>Answer</summary>1105 = 4² + 33² = 9² + 32² = 12² + 31² = 23² + 24². Each choice of signs in Lemma 10.1, applied twice, gives one of them.</details></li>
+</ol></div>
+<div class="tier"><h3>Cartographer</h3><ol>
+<li><b>The windmill.</b> Check the three claims of Zagier's proof: the map sends <i class="v">S</i> to <i class="v">S</i>, applying it twice gives back the triple, and (1, 1, <i class="v">k</i>) is its only fixed point. Then explain why the swap must have a fixed point.</li>
+<li><b>Counting corners.</b> Let <i class="v">r</i>(<i class="v">n</i>) be the number of tile corners on the circle of radius² <i class="v">n</i> (signs and order count, so <i class="v">r</i>(5) = 8). Compute <i class="v">r</i>(<i class="v">n</i>) for <i class="v">n</i> = 1 to 30 with the code quest, and compare with 4 times (number of divisors ≡ 1 mod 4 minus number of divisors ≡ 3 mod 4). State a conjecture (it is a theorem of Jacobi, 1829).</li>
+<li><b>Fermat's descent.</b> Prove Theorem 10.5 a different way: start from <i class="v">x</i>² + 1 = <i class="v">mp</i> with <i class="v">m</i> &lt; <i class="v">p</i>, and show how to replace <i class="v">m</i> by a smaller multiplier, using Lemma 10.1, until <i class="v">m</i> = 1.</li>
+</ol></div>
+</div>
+
+<!-- story:problem -->
+<div class="box storyp">
+<h3>Story problem: the counterfeit corner <span class="small">(Navigator)</span></h3>
+
+<p>The Market's 1974 “proof” of card V7 ended with a drawing: the door of radius² 2029 passing through the tile corner (10, 43). Neto's crew stood on that corner, and nothing happened. Fifty-two years later, Mateo finds that 1037² leaves remainder −1 on the 2029-clock.</p>
+<ol><li>Is (10, 43) on the circle?<details><summary>Answer</summary>No: 10² + 43² = 100 + 1849 = 1949, not 2029. The drawing was wrong.</details></li><li>Check Mateo's number: show that 1037² = 530 · 2029 − 1.<details><summary>Answer</summary>1037² = 1,075,369 and 530 · 2029 = 1,075,370.</details></li><li>Lucía's box: compute 1037 · 2 on the 2029-clock. Why is the answer small enough, and what split does it give?<details><summary>Answer</summary>2074 − 2029 = 45. √2029 ≈ 45.04, so u = 45, v = 2 fit in the box, and 45² + 2² = 2029 (Theorem 10.5).</details></li><li>How many corners does the door touch, and why can't there be a ninth?<details><summary>Answer</summary>8: (±2, ±45) and (±45, ±2). A prime splits in only one way (Proposition 10.6).</details></li></ol>
+
+<p class="small">Optional. Ana's last log, right below the Logbook, tells how the crew did it, so skipping it costs nothing.</p>
+</div>
+<!-- /story:problem --></div></section>
+
+<section class="band" id="boss"><div class="wrap"><aside class="box boss" aria-labelledby="boss-h"><span class="nk">Boss Problem</span><h3 id="boss-h">The 2029 door</h3><p>The Vault's plate says 2029. Show that 2029 is prime and in the Book. Check that <i class="v">x</i> = 1037 satisfies <i class="v">x</i>² ≡ −1 (mod 2029). Then use the pigeonhole box (Lemma 10.4) to find the two squares, and prove that the circle touches exactly 8 tile corners.</p><p class="small">The whole class plays against the Vault: every crew works on it together, and when every crew has it, the door opens on the class map.</p><details><summary>Answer key</summary><p>√2029 ≈ 45.04, and no prime up to 43 divides 2029 (check 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43), so it is prime; 2029 = 4 · 507 + 1. 1037² = 1,075,369 = 530 · 2029 − 1. For the box, √2029 ≈ 45.04, so both numbers must be at most 45. Row <i class="v">v</i> = 1 gives 1037 ≡ −992 (too big); row <i class="v">v</i> = 2 gives 2074 ≡ 45, small enough. So <i class="v">u</i> = 45, <i class="v">v</i> = 2 and 45² + 2² = 2025 + 4 = 2029. By Proposition 10.6 this is the only split into positive squares, so the corners are (±2, ±45) and (±45, ±2): 8 of them.</p></details></aside></div></section>
+
+<section class="band alt" id="code"><div class="wrap">
+<h2>Code quest: doors in Python <span class="path opt">Optional</span></h2>
+<p>These cells run real Python in your browser. The first run loads Python (about 10 MB, once). Edit anything and run again.</p>
+<div id="cells"></div>
+<p class="small" id="pystat" aria-live="polite"></p>
+</div></section>
+
+<section class="band"><div class="wrap"><div class="box thm"><h3>Proof Lab</h3><p style="margin:0">Produce every theorem of this chapter in the notebook: two doors make a door, the pairing dance, the square root of −1, the pigeonhole box, and the door itself. Each recipe ends with a lab report. <a class="btn" href="lab.html#ch10">Open this chapter’s recipes</a></p></div></div></section>
+
+<section class="band alt" id="logbook"><div class="wrap two">
+<div>
+<h2>Logbook <span class="path core">Core</span></h2>
+<ul class="log2">
+<li><b>Two doors make a door (10.1):</b> (<i class="v">a</i>² + <i class="v">b</i>²)(<i class="v">c</i>² + <i class="v">d</i>²) = (<i class="v">ac</i> − <i class="v">bd</i>)² + (<i class="v">ad</i> + <i class="v">bc</i>)².</li>
+<li><b>Wilson (10.2):</b> (<i class="v">p</i> − 1)! ≡ −1 (mod <i class="v">p</i>): every mark pairs with its inverse except 1 and −1.</li>
+<li><b>The square root of −1 (10.3):</b> exists mod an odd prime exactly when <i class="v">p</i> ≡ 1 (mod 4), and (2<i class="v">k</i>)! is one.</li>
+<li><b>The pigeonhole box (10.4):</b> more pairs than marks forces two pairs onto one mark, giving small <i class="v">u</i> ≡ <i class="v">xv</i>.</li>
+<li><b>The door (10.5):</b> every prime ≡ 1 (mod 4) is a sum of two squares. Vault card V7.</li>
+<li><b>Semester (10.6, 10.7):</b> a prime splits in only one way; <i class="v">n</i> is a door exactly when each prime ≡ 3 (mod 4) appears to an even power.</li>
+</ul>
+</div>
+<div>
+<h3>Prophecies opened in this chapter</h3>
+<ul class="log2">
+<li>"Every prime in the Book of Water is a sum of two squares" (V7): <b>fulfilled</b> (Theorem 10.5).</li>
+<li>"A prime that is a sum of two squares splits in only one way": <b>fulfilled</b> (Proposition 10.6).</li>
+<li>"The product of two sums of two squares is a sum of two squares": <b>fulfilled</b> (Lemma 10.1).</li>
+<li>"If <i class="v">n</i> is a sum of two squares, so is every prime factor of <i class="v">n</i>": <b>broken</b> (9 = 0² + 3²). Repaired by Theorem 10.7.</li>
+</ul>
+<p class="stage" style="margin-top:16px">The chalk lines cover half the floor. Kevin reads them from the first to the last and finds nothing to doubt. Somewhere under the tiles, a lock that has waited fifty-two years turns over.</p>
+</div>
+</div></section>
+<!-- story:log -->
+<section class="band story" id="shiplog" aria-labelledby="shiplog-h"><div class="wrap two">
+<div class="shiplog">
+<h2 id="shiplog-h">Ship's log <span class="path story">Story</span></h2>
+<p class="logby">Ana · the Vault, day 70</p>
+
+<p>The Vault is a round room with a floor of square tiles, each one step wide. In the middle there is a brass pin. Around it, a circle is cut into the stone, and the circle is the door. The plate beside it says one number: 2029, the radius squared.</p><p>Card V7 was the last one still sealed. Every prime in the Book is a sum of two squares. Neto's crew bought a proof of it. We wrote ours on the floor in chalk, all six of us, while Neto held the lamp.</p><p>Mateo found a number that squares to −1 on the 2029-clock: 1037. Lucía boxed the pairs, and two of them fell into the same box. Kevin checked every line twice, found nothing to doubt, and looked almost disappointed. Then he said it out loud: “Proved.”</p><p>The circle lit up at the eight tile corners it touches: 2 across and 45 up, and the other seven ways to turn that around. The door opened.</p><p>Neto didn't move. Nobody passes alone, so he thought he would stay. I went back for him. “You made the rule,” I said. “Nobody passes alone.”</p><p>Then rain. The crosswalk. The puddle, only a puddle. My phone said 11:52 PM, the same night. Diego was already calling home. Lucía picked up a water bottle and said “eighteen” like the name of an old friend. Mateo counted the steps to the bus stop. Kevin didn't argue with anything, which was a first.</p><p>An old man in a raincoat stood under the streetlight, folding a mask into his pocket. For us, one night. For him, fifty-two years. He asked what year it was. Sofía told him, and then she gave him her notebook.</p><p>“Every proof is in there,” she said. “So nobody has to tell you twice.”</p><p>Sofía never told us what she was writing. Now we know. You have been reading it.</p>
+
+</div>
+<aside class="fguide" aria-labelledby="fg-h">
+<h3 id="fg-h">Field guide: Ring snails <span class="small">(corner markers)</span></h3>
+<img src="art/creature10.jpg" width="1200" height="800" loading="lazy" alt="Watercolor of three small snails crawling in circles around a brass pin on a floor of square tiles. The snail on the circle of radius² 5 has left 8 glowing dots at tile corners, the snail on radius² 25 has left 12, and the snail on radius² 21 has left none.">
+<p>Snails of the Vault floor. A snail crawls once around the pin on the circle of radius² <i class="v">n</i> and leaves a glowing dot at every tile corner it crosses: every corner (<i class="v">x</i>, <i class="v">y</i>) with <i class="v">x</i>² + <i class="v">y</i>² = <i class="v">n</i>. Some snails cross the whole floor and leave no dot at all.</p>
+<ol><li>How many dots does the snail on radius² 25 leave?<details><summary>Answer</summary>12: (±5, 0), (0, ±5), (±3, ±4) and (±4, ±3), since 25 = 0² + 5² = 3² + 4².</details></li><li>Why does the snail on radius² 21 leave none?<details><summary>Answer</summary>21 = 3·7, and the primes 3 and 7 are ≡ 3 (mod 4) and appear once (Theorem 10.7).</details></li><li>A snail crawls the Vault's door, radius² 2029. How many dots?<details><summary>Answer</summary>8: 2029 = 2² + 45² in only one way (Proposition 10.6), so (±2, ±45) and (±45, ±2).</details></li></ol>
+
+</aside>
+</div></section>
+<!-- /story:log -->
+
+<section class="band"><div class="wrap pager"><a href="ch9.html">← Chapter 9: Secret Tides</a><a href="index.html">Contents</a><a href="journal.html">Your travel journal →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds, Chapter 10 · draft · UCI Math CEO<br><span class="credit">Watercolor style after Roberto Forero's illustrations for Math CEO.</span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
+<script src="book.js?v=d82a0d4aa5"></script>
+<script src="hands.js?v=a399e3dae4"></script>
+<script>
+{
+const {$,esc}=MW;
+const isPrime=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
+const isqrt=n=>{let r=Math.floor(Math.sqrt(n));while(r*r>n)r--;while((r+1)*(r+1)<=n)r++;return r};
+/* all splits n = a² + b² with 0 <= a <= b */
+const splits=n=>{const out=[];for(let a=0;2*a*a<=n;a++){const b=isqrt(n-a*a);if(b*b===n-a*a)out.push([a,b])}return out};
+/* number of lattice points on x² + y² = n */
+const corners=n=>splits(n).reduce((s,[a,b])=>s+(a===0?4:a===b?4:8),0);
+function fac(n){const f=[];for(let p=2;p*p<=n;p++){let e=0;while(n%p===0){n/=p;e++}if(e)f.push([p,e])}if(n>1)f.push([n,1]);return f}
+const fstr=f=>f.map(([p,e])=>e>1?`${p}^${e}`:String(p)).join(' · ');
+const int=(id,lo,hi,def)=>{let v=parseInt($(id).value,10);if(!Number.isFinite(v))v=def;v=Math.max(lo,Math.min(hi,v));$(id).value=v;return v};
+
+/* ---------- the door circle ---------- */
+function doorDraw(n){
+  const R=Math.sqrt(n),G=Math.max(3,Math.ceil(R)+1),c=200,sc=180/G;
+  const P=(x,y)=>[c+x*sc,c-y*sc];let s='';
+  if(G<=26){for(let k=-G;k<=G;k++){const [x1,y1]=P(k,-G),[x2,y2]=P(k,G),[x3,y3]=P(-G,k),[x4,y4]=P(G,k);
+    s+=`<line class="tile" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line class="tile" x1="${x3}" y1="${y3}" x2="${x4}" y2="${y4}"/>`}}
+  else{for(let k=-G;k<=G;k+=5){const [x1,y1]=P(k,-G),[x2,y2]=P(k,G),[x3,y3]=P(-G,k),[x4,y4]=P(G,k);
+    s+=`<line class="tile" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line class="tile" x1="${x3}" y1="${y3}" x2="${x4}" y2="${y4}"/>`}}
+  s+=`<line class="axis" x1="${c-G*sc}" y1="${c}" x2="${c+G*sc}" y2="${c}"/><line class="axis" x1="${c}" y1="${c-G*sc}" x2="${c}" y2="${c+G*sc}"/>`;
+  const sp=splits(n),lit=sp.length>0;
+  s+=`<circle class="ring${lit?'':' dark'}" cx="${c}" cy="${c}" r="${R*sc}"/>`;
+  const pts=[];for(const [a,b] of sp)for(const [x,y] of [[a,b],[b,a]])for(const sx of [1,-1])for(const sy of [1,-1]){const k=`${sx*x},${sy*y}`;if(!pts.includes(k))pts.push(k)}
+  const r=Math.max(3.5,Math.min(7,sc*0.35));
+  for(const k of pts){const [x,y]=k.split(',').map(Number);const [px,py]=P(x,y);s+=`<circle class="hit" cx="${px}" cy="${py}" r="${r}"/>`}
+  s+=`<circle class="pin" cx="${c}" cy="${c}" r="4"/>`;
+  if(sp.length){const [a,b]=sp[sp.length-1];const [px,py]=P(a,b);s+=`<text x="${Math.min(px+8,330)}" y="${Math.max(py-8,14)}">(${a}, ${b})</text>`}
+  $('#dsvg').innerHTML=s;
+  $('#dsvg').setAttribute('aria-label',`Door circle of radius squared ${n}. `+(lit?`It passes through ${pts.length} tile corners.`:'It passes through no tile corner.'));
+  const PRIME_WORD='(a prime number)';
+  const f=fac(n);let t=`n = ${n}`+(n>1&&!isPrime(n)?` = ${fstr(f)}`:'')+(isPrime(n)?' '+PRIME_WORD:'')+`, n mod 4 = ${n%4}.\n`;
+  if(lit)t+=`Lit: `+sp.map(([a,b])=>`${n} = ${a}² + ${b}²`).join(', ')+`.\nThe circle touches ${pts.length} tile corners.`;
+  else{t+='Dark: no tile corner lies on this circle.';const bad=f.find(([p,e])=>p%4===3&&e%2===1);if(n%4===3)t+='\nOn the 4-clock it is 3, and a sum of two squares never is.';else if(bad)t+=`\nThe prime ${bad[0]} ≡ 3 (mod 4) divides it ${bad[1]===1?'once':bad[1]+' times'}.`}
+  $('#dstat').textContent=t}
+function dSet(){doorDraw(int('#dn',1,2500,25))}
+$('#dn').addEventListener('change',dSet);$('#dn').addEventListener('input',()=>{const v=parseInt($('#dn').value,10);if(v>=1&&v<=2500)doorDraw(v)});
+$('#dnext').addEventListener('click',()=>{let n=int('#dn',1,2500,25);do n++;while(n<2500&&!splits(n).length);$('#dn').value=n;dSet()});
+$('#dprev').addEventListener('click',()=>{let n=int('#dn',1,2500,25);do n--;while(n>1&&!splits(n).length);$('#dn').value=Math.max(1,n);dSet()});
+$('#dprime').addEventListener('click',()=>{let n=int('#dn',1,2500,25);do n++;while(n<2500&&!isPrime(n));$('#dn').value=n;dSet()});
+$('#d2029').addEventListener('click',()=>{$('#dn').value=2029;dSet()});
+dSet();
+
+/* ---------- register ---------- */
+{const lit=[],dark=[];for(let p=2;p<200;p++)if(isPrime(p)){const s=splits(p);(s.length?lit:dark).push(s.length?`${p} = ${s[0][0]}² + ${s[0][1]}²`:String(p))}
+ $('#dreg').innerHTML=`<div><h4>Lights up (${lit.length})</h4><ul>${lit.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>Stays dark (${dark.length})</h4><ul>${dark.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`}
+
+/* ---------- prophecies ---------- */
+MW.cards($('#cards'),[
+ {id:'p101',t:'Every prime in the Book of Water (every prime that leaves remainder 1 when divided by 4) is a sum of two squares. This is Vault card V7.',s:'Will be settled by Theorem 10.5'},
+ {id:'p102',t:'A prime that is a sum of two squares of positive integers can be split in only one way, apart from order.',s:'Will be settled by Proposition 10.6'},
+ {id:'p103',t:'The product of two sums of two squares is again a sum of two squares.',s:'Will be settled by Lemma 10.1'},
+ {id:'p104',t:'If n is a sum of two squares, then so is every prime factor of n.',s:'Will be settled by Theorem 10.7'}],'mw-ch10',i=>'Prophecy 10.'+(i+1));
+
+/* ---------- open a door ---------- */
+const mulm=(a,b,m)=>Number(BigInt(a)*BigInt(b)%BigInt(m));
+$('#ogo').addEventListener('click',()=>{const t=$('#op').value.replace(/[\s,]/g,'');$('#otab').innerHTML='';
+  if(!/^\d{1,7}$/.test(t)){$('#ores').textContent='Type a whole number up to about a million.';return}
+  const p=+t;if(p>2000000){$('#ores').textContent='Up to about a million, please: the factorial gets slow.';return}
+  if(!isPrime(p)){$('#ores').textContent=`${p} is not prime${p>1?` (${fstr(fac(p))})`:''}. The door proof is for primes; Theorem 10.7 handles the rest.`;return}
+  if(p===2){$('#ores').textContent='2 = 1² + 1². The one even prime opens its own door.';return}
+  if(p%4===3){$('#ores').textContent=`${p} ≡ 3 (mod 4): no square root of −1 exists (Proposition 8.5), and no split either (Proposition 6.4). This door stays shut.`;return}
+  const k=(p-1)/4;let x=1;for(let j=2;j<=2*k;j++)x=mulm(x,j,p);
+  const m=isqrt(p);let rows='<tr><th scope="col">v</th><th scope="col">xv mod p</th><th scope="col">as −p/2 … p/2</th><th scope="col">small?</th></tr>',found=null,shown=0;
+  for(let v=1;v<=m;v++){let w=mulm(x,v,p);const sw=w>p/2?w-p:w;const ok=Math.abs(sw)<=m;
+    if(shown<12||ok){rows+=`<tr${ok?' class="win"':''}><td>${v}</td><td>${w}</td><td>${sw}</td><td>${ok?'yes':'no'}</td></tr>`;shown++}
+    else if(shown===12){rows+='<tr><td colspan="4">…</td></tr>';shown++}
+    if(ok){found=[sw,v];break}}
+  $('#otab').innerHTML=rows;
+  let s=`${p} = 4 · ${k} + 1, so x = (2·${k})! = ${2*k}! ≡ ${x} (mod ${p}).\nCheck: ${x}² ≡ ${mulm(x,x,p)} ≡ −1.\n√${p} ≈ ${Math.sqrt(p).toFixed(2)}, so the box allows |u|, |v| ≤ ${m}.`;
+  if(found){const [u,v]=found;s+=`\nu = ${u}, v = ${v}: u² + v² = ${u*u} + ${v*v} = ${u*u+v*v}. The door opens: ${p} = ${Math.abs(u)}² + ${v}².`}
+  $('#ores').textContent=s});
+$('#ogo').click();
+
+/* ---------- vault table ---------- */
+{const V=[['V1','The product of two Book weights is in the Book.','Theorem 1.3',1],['V2','Any two Books meet: they share at least one weight.','Theorem 2.3 (4n + 1 and 4n + 3 never meet)',0],['V3','Every weight can be balanced with oxygen (5) and nitrogen (7) weights.','Corollary 3.3',1],['V4','Past some weight, every weight can be built from oxygen (5) and nitrogen (7) atoms.','Corollary 4.4 (past 23)',1],['V5','Every Book weight breaks into Book primes in only one way.','441 = 9 · 49 = 21 · 21',0],['V6','Every date of the Tzolk’in eventually meets every date of the Haab’.','Proposition 7.5',0],['V7','Every prime number in the Book of Water is a sum of two squares.','Theorem 10.5',1]];
+ $('#vtab').innerHTML+=V.map(([c,t,s,ok])=>`<tr><td>${c}</td><td>${esc(t)}</td><td><span class="${ok?'ok':'no'}">${ok?'Fulfilled':'Broken'}</span> · ${esc(s)}</td></tr>`).join('')}
+
+/* ---------- windmill ---------- */
+function zag([x,y,z]){if(x<y-z)return[x+2*z,z,y-x-z];if(x<2*y)return[2*y-x,y,x-y+z];return[x-2*y,x-y+z,y]}
+$('#wgo').addEventListener('click',()=>{const p=int('#wp',5,397,13);
+  if(!isPrime(p)||p%4!==1){$('#wout').textContent=`${p} is not a prime in the Book. Try 5, 13, 17, 29, …`;return}
+  const S=[];for(let x=1;x*x<p;x+=2){const r=(p-x*x)/4;for(let y=1;y<=r;y++)if(r%y===0)S.push([x,y,r/y])}
+  const key=t=>t.join(','),done=new Set();const lines=[];let fixed=null,swap=null;
+  for(const t of S){if(done.has(key(t)))continue;const u=zag(t);done.add(key(t));done.add(key(u));
+    if(key(u)===key(t))fixed=t;else if(lines.length<10)lines.push(`(${t}) ↔ (${u})`)}
+  for(const t of S)if(t[1]===t[2])swap=t;
+  let s=`S has ${S.length} triples (x odd, x² + 4yz = ${p}).\nThe windmill pairs them off`+(S.length>21?' (first 10 pairs):':':')+'\n'+lines.join('\n');
+  if(fixed)s+=`\nAlone: (${fixed}), the only fixed point.`;
+  if(swap)s+=`\nSo the count is odd, and the swap y ↔ z must fix a triple: (${swap}), giving ${p} = ${swap[0]}² + (2·${swap[1]})² = ${swap[0]}² + ${2*swap[1]}².`;
+  $('#wout').textContent=s});
+$('#wgo').click();
+
+/* ---------- arena: the last weigh-in ---------- */
+const AR={room:0,neto:0,n:0,done:true,hinted:false,i:0};
+const POOL=[];for(let n=10;n<=500;n++)POOL.push(n);
+function aNext(){AR.i++;AR.n=AR.i>=8?1105:POOL[Math.floor(Math.random()*POOL.length)];AR.done=false;AR.hinted=false;
+  $('#anum').textContent=AR.n;$('#aa').value='';$('#ab').value='';$('#aq').value='';$('#astat').textContent=`Neto names ${AR.n}. Split it, or call "¡Imposible!" with a reason.`}
+function score(){$('#aroom').textContent=AR.room;$('#aneto').textContent=AR.neto}
+function log(t){const li=document.createElement('li');li.textContent=t;$('#alog').prepend(li)}
+$('#asplit').addEventListener('click',()=>{if(AR.done){aNext();return}const a=parseInt($('#aa').value,10),b=parseInt($('#ab').value,10);
+  if(!Number.isFinite(a)||!Number.isFinite(b)){$('#astat').textContent='Type a and b first.';return}
+  if(a*a+b*b===AR.n){AR.room+=2;AR.done=true;$('#astat').textContent=`${a}² + ${b}² = ${a*a} + ${b*b} = ${AR.n}. The room scores 2.`;log(`${AR.n} = ${a}² + ${b}²: room +2`)}
+  else{AR.neto+=3;AR.done=true;const sp=splits(AR.n);$('#astat').textContent=`${a}² + ${b}² = ${a*a+b*b}, not ${AR.n}. Neto scores 3.`+(sp.length?` (One split: ${sp[0][0]}² + ${sp[0][1]}².)`:` (In fact ${AR.n} has no split.)`);log(`${AR.n}: wrong split, Neto +3`)}
+  score()});
+$('#aimp').addEventListener('click',()=>{if(AR.done){aNext();return}const q=parseInt($('#aq').value,10),n=AR.n,sp=splits(n);
+  if(sp.length){AR.neto+=3;AR.done=true;$('#astat').textContent=`¡Posible! ${n} = ${sp[0][0]}² + ${sp[0][1]}². Neto scores 3.`;log(`${n}: called impossible, Neto +3`);score();return}
+  let e=0,m=n;if(q>1)while(m%q===0){m/=q;e++}
+  const good=(q===4&&n%4===3)||(q>2&&isPrime(q)&&q%4===3&&e%2===1);
+  if(good){AR.room+=3;$('#astat').textContent=q===4?`${n} ≡ 3 (mod 4): squares are 0 or 1 there, so two of them never make 3. The room scores 3.`:`${q} ≡ 3 (mod 4) divides ${n} ${e===1?'once':e+' times'}, an odd power (Theorem 10.7). The room scores 3.`;log(`${n}: ¡Imposible! (${q}) room +3`)}
+  else{AR.room+=1;$('#astat').textContent=`Right, ${n} has no split, but that reason doesn't prove it. The room scores 1. A reason that works: `+(n%4===3?'4 (it is 3 on the 4-clock).':`${fac(n).find(([p,k])=>p%4===3&&k%2===1)[0]}.`);log(`${n}: impossible, weak reason, room +1`)}
+  AR.done=true;score()});
+$('#anext').addEventListener('click',aNext);
+$('#ahint').addEventListener('click',()=>{if(AR.done||AR.hinted)return;AR.hinted=true;AR.neto+=1;score();$('#astat').textContent=`Lucía: ${AR.n} = ${fstr(fac(AR.n))}. (Neto scores 1.)`});
+aNext();
+
+/* ---------- code quest ---------- */
+const CELLS=[
+{t:'Cell 1 · Which numbers light up?',c:`from math import isqrt
+
+def splits(n):
+    return [(a, isqrt(n - a*a)) for a in range(isqrt(n // 2) + 1)
+            if isqrt(n - a*a) ** 2 == n - a*a]
+
+def is_prime(n):
+    return n > 1 and all(n % k for k in range(2, isqrt(n) + 1))
+
+for p in [p for p in range(2, 120) if is_prime(p)]:
+    print(p, p % 4, splits(p))`},
+{t:'Cell 2 · Open a door: Wilson, then the box',c:`from math import isqrt, factorial
+
+p = 2029
+k = (p - 1) // 4
+x = factorial(2 * k) % p          # Corollary 10.3
+print("x =", x, " x^2 mod p =", x * x % p)
+
+m = isqrt(p)
+for v in range(1, m + 1):         # Lemma 10.4, one row at a time
+    u = x * v % p
+    if u > p // 2:
+        u -= p
+    if abs(u) <= m:
+        print("u =", u, " v =", v, " u^2 + v^2 =", u*u + v*v)
+        break`},
+{t:'Cell 3 · A faster square root of −1',c:`import random
+
+def sqrt_minus_one(p):
+    while True:
+        a = random.randrange(2, p - 1)
+        x = pow(a, (p - 1) // 4, p)   # fast powers (Proposition 8.8)
+        if x * x % p == p - 1:
+            return x
+
+p = 1000000000000000000000000000057   # a 31-digit prime in the Book
+x = sqrt_minus_one(p)
+print(x, (x * x + 1) % p)`},
+{t:'Cell 4 · Counting corners: r(n)',c:`from math import isqrt
+
+def r(n):                     # tile corners on the circle x^2 + y^2 = n
+    return sum(1 for x in range(-isqrt(n), isqrt(n) + 1)
+                 for y in range(-isqrt(n), isqrt(n) + 1) if x*x + y*y == n)
+
+def jacobi(n):                # 4 (d1 - d3): Cartographer problem 2
+    d = [k for k in range(1, n + 1) if n % k == 0]
+    return 4 * (sum(k % 4 == 1 for k in d) - sum(k % 4 == 3 for k in d))
+
+for n in range(1, 31):
+    print(n, r(n), jacobi(n))`}];
+MW.cells($('#cells'),CELLS,{status:$('#pystat')});
+window.CH10={splits,corners,doorDraw};
+}
+</script>
+<script src="whatif.js?v=ca893fea99"></script>
+<script src="whatif-ch10.js?v=981b2b6936"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
+</body>
+</html>

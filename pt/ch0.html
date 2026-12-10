@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=0fca042d4f" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
 <link href="../hands.css?v=523d18459a" rel="stylesheet">
 <style>
 .dance{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;align-items:flex-start;min-height:110px;padding:16px;background:var(--panel);border-radius:12px}
@@ -54,7 +54,7 @@
 </head>
 <body>
 <nav aria-label="Seções do capítulo" class="toc"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#prologue">Prólogo</a><a href="#landing">Desembarque</a><a href="#prophecies">Profecias</a><a href="#t1">Pares</a><a href="#t2">Piso quebrado</a><a href="#t3">Diagonal</a><a href="#t4">Caixas</a><a href="#t5">Cem portas</a><a href="#mod3">Trios (mod 3)</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#studio">Ateliê</a><a href="#code">Missão de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diário de bordo</a><!-- /story:nav -->
+<a class="brand" href="index.html">Modular Worlds</a><a href="#prologue">Prólogo</a><a href="#landing">Desembarque</a><a href="#prophecies">Profecias</a><a href="#t1">Pares</a><a href="#t2">Piso quebrado</a><a href="#t3">Diagonal</a><a href="#t4">Caixas</a><a href="#t5">Cem portas</a><a href="#boss">Chefão</a><a href="#mod3">Trios (mod 3)</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#studio">Ateliê</a><a href="#code">Missão de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diário de bordo</a><!-- /story:nav -->
 </div></nav>
 <figure class="opener"><img alt="Aquarela do Salão das Cem Portas ao pôr do sol: uma longa parede de portas em arco, numeradas e de cores vivas, some ao longe; as portas 1, 4 e 9 estão abertas e, na frente, uma praça quadriculada está sem dois ladrilhos de cantos opostos. Bandeirinhas de papel picado cruzam o céu." height="800" src="../art/ch0.jpg" width="1600"></figure>
 <!-- prologue -->
@@ -140,7 +140,7 @@
 <p class="small" style="margin:10px 0 0">Cada aula tem 50 minutos. <a href="index.html#instructors">Os dois calendários completos</a></p>
 </details></div></section>
 <section class="band alt" id="prophecies"><div class="wrap">
-<h2>Profecias para selar <span class="path core">Essencial</span></h2>
+<h2 id="std-conjecture">Profecias para selar <a class="std" href="glossary.html#g-conjecture"><span class="std-k">nome padrão</span> conjecturas</a> <span class="path core">Essencial</span></h2>
 <p>Cada prova decide uma carta. Marque a confiança da sua tripulação antes de começar: um “vai quebrar” certeiro vale tanto quanto um “verdadeiro” certeiro. As escolhas ficam neste navegador.</p>
 <div class="cards" id="cards"></div>
 </div></section>
@@ -156,7 +156,7 @@
 <p><span class="who">Diego</span> <span class="stage">(olhando o letreiro do porto, uma molécula de água desenhada em luzes)</span>: É a mesma coisa que os átomos. Em Mojadito, cada mão tem que segurar exatamente uma outra mão.</p>
 </div>
 <p>Um número é <b>par</b> se todos os seus dançarinos formam pares: <i class="v">n</i> = 2<i class="v">k</i> para algum inteiro <i class="v">k</i>. É <b>ímpar</b> se sobra exatamente um: <i class="v">n</i> = 2<i class="v">k</i> + 1. Todo inteiro é um ou outro, nunca os dois (o algoritmo da divisão do Capítulo 1 demonstra isso).</p>
-<div class="box thm"><h3>Teorema 0.1 (as regras da praça)</h3>
+<div class="box thm"><h3 id="std-parity">Teorema 0.1 (as regras da praça) <a class="std" href="glossary.html#g-parity"><span class="std-k">nome padrão</span> paridade de somas e produtos</a></h3>
 <p style="margin:0">par + par = par, ímpar + ímpar = par, par + ímpar = ímpar; ímpar × ímpar = ímpar, e par × qualquer coisa = par.</p></div>
 <div class="pf"><p><b>Demonstração de ímpar + ímpar.</b> Escreva os dois números ímpares como 2<i class="v">j</i> + 1 e 2<i class="v">k</i> + 1, usando <b>letras diferentes</b> (eles não precisam ser iguais). A soma é 2<i class="v">j</i> + 2<i class="v">k</i> + 2 = 2(<i class="v">j</i> + <i class="v">k</i> + 1), que é par: os dois dançarinos que sobraram formam par entre si.</p></div>
 <div class="pf"><p><b>Demonstração de ímpar × ímpar.</b> (2<i class="v">j</i> + 1)(2<i class="v">k</i> + 1) = 4<i class="v">jk</i> + 2<i class="v">j</i> + 2<i class="v">k</i> + 1 = 2(2<i class="v">jk</i> + <i class="v">j</i> + <i class="v">k</i>) + 1.</p></div><p class="small" style="margin-top:6px">Prefere imagens? <a href="#picture">Forme pares com os pontos de uma grade ímpar × ímpar</a> e veja um ponto ficar para trás.</p>
@@ -173,7 +173,7 @@
 <div>
 <h3>Átomos que dão as mãos</h3>
 <p>Na química de Mojadito, o hidrogênio tem 1 mão, o oxigênio 2, o nitrogênio 3 e o carbono 4. Uma molécula está completa quando cada mão segura exatamente uma outra mão. Cada ligação é um aperto de mão e usa duas mãos, então:</p>
-<div class="box thm"><h3>Teorema 0.1′ (a regra dos apertos de mão)</h3>
+<div class="box thm"><h3 id="std-handshake">Teorema 0.1′ (a regra dos apertos de mão) <a class="std" href="glossary.html#g-handshake"><span class="std-k">nome padrão</span> o lema do aperto de mãos</a></h3>
 <p style="margin:0">Numa molécula completa, o número total de mãos é par. Então os átomos com um número ímpar de mãos (H e N) sempre aparecem em quantidade par.</p></div>
 <p>Água: 1 + 2 + 1 = 4. Amônia: 3 + 1 + 1 + 1 = 6. Um nitrogênio com dois hidrogênios: 3 + 1 + 1 = 5, ímpar, então essa molécula nunca pode ser completada, por mais que você tente. Um total par é necessário, mas não basta: um nitrogênio e um hidrogênio dão 4 e mesmo assim não podem ser completados. Por que não?</p>
 </div>
@@ -206,7 +206,7 @@
 <section class="band trial alt" id="t2"><div class="wrap two">
 <div>
 <div class="kicker">Prova 2</div>
-<h2>O Piso Quebrado: demonstrando o “impossível” <span class="path core">Essencial</span></h2>
+<h2 id="std-invariant">O Piso Quebrado: demonstrando o “impossível” <a class="std" href="glossary.html#g-invariant"><span class="std-k">nome padrão</span> invariantes e argumentos de coloração</a> <span class="path core">Essencial</span></h2>
 <div class="scene">
 <p class="stage">Um pátio de ladrilhos, 8 por 8, com dois ladrilhos de cantos opostos quebrados. Uma pilha de tapetes, cada um com exatamente dois ladrilhos de comprimento.</p>
 <figure class="spot"><img alt="Aquarela de um pátio quadriculado 8 por 8 em azul e creme, com os dois ladrilhos de cantos opostos quebrados; os dois cantos quebrados eram azuis. Um tapete coral está sobre um ladrilho azul e um creme, e tapetes enrolados esperam dos dois lados." height="600" loading="lazy" src="../art/spots/c0_floor.jpg" width="1200"><figcaption>Cada tapete cobre um ladrilho escuro e um claro. Os dois cantos quebrados eram escuros.</figcaption></figure>
@@ -269,10 +269,10 @@
 <p><span class="who">Ana:</span> E se uma caixa de 12 cabe certinho no porão do navio, e caixas de 3 cabem dentro da de 12…</p>
 </div>
 <p>Escreva <i class="v">d</i> | <i class="v">a</i> (“<i class="v">d</i> divide <i class="v">a</i>”) quando <i class="v">a</i> = <i class="v">dk</i> para algum inteiro <i class="v">k</i>: <i class="v">a</i> lanternas enchem caixas de tamanho <i class="v">d</i> certinho. Então <i class="v">a</i> é um <b>múltiplo</b> de <i class="v">d</i>, e <i class="v">d</i> é um <b>divisor</b> de <i class="v">a</i>. Cuidado com os casos extremos: todo <i class="v">d</i> divide 0 (zero caixas), e 0 divide só o 0.</p>
-<div class="box thm"><h3>Teorema 0.4 (caixas dentro de caixas)</h3>
+<div class="box thm"><h3 id="std-transitive">Teorema 0.4 (caixas dentro de caixas) <a class="std" href="glossary.html#g-transitive"><span class="std-k">nome padrão</span> a divisibilidade é transitiva</a></h3>
 <p style="margin:0">Se <i class="v">a</i> | <i class="v">b</i> e <i class="v">b</i> | <i class="v">c</i>, então <i class="v">a</i> | <i class="v">c</i>.</p></div>
 <div class="pf"><p><b>Demonstração.</b> <i class="v">b</i> = <i class="v">aj</i> e <i class="v">c</i> = <i class="v">bk</i> para inteiros <i class="v">j</i>, <i class="v">k</i>. Então <i class="v">c</i> = (<i class="v">aj</i>)<i class="v">k</i> = <i class="v">a</i>(<i class="v">jk</i>).</p></div>
-<div class="box thm"><h3>Teorema 0.5 (misturando cargas)</h3>
+<div class="box thm"><h3 id="std-lincomb">Teorema 0.5 (misturando cargas) <a class="std" href="glossary.html#g-lincomb"><span class="std-k">nome padrão</span> um divisor comum divide toda combinação linear</a></h3>
 <p style="margin:0">Se <i class="v">d</i> | <i class="v">a</i> e <i class="v">d</i> | <i class="v">b</i>, então <i class="v">d</i> | <i class="v">ax</i> + <i class="v">by</i> para todos os inteiros <i class="v">x</i>, <i class="v">y</i>.</p></div>
 <div class="pf"><p><b>Demonstração.</b> <i class="v">a</i> = <i class="v">dj</i>, <i class="v">b</i> = <i class="v">dk</i>, então <i class="v">ax</i> + <i class="v">by</i> = <i class="v">d</i>(<i class="v">jx</i> + <i class="v">ky</i>).</p></div>
 </div>
@@ -301,7 +301,7 @@
 <section class="band trial" id="t5"><div class="wrap two">
 <div>
 <div class="kicker">Prova 5, a última</div>
-<h2>O Salão das Cem Portas <span class="path core">Essencial</span></h2>
+<h2 id="std-lockers">O Salão das Cem Portas <a class="std" href="glossary.html#g-lockers"><span class="std-k">nome padrão</span> o problema dos armários</a> <span class="path core">Essencial</span></h2>
 <div class="scene">
 <p class="stage">Um corredor de 100 portas fechadas, numeradas de 1 a 100. Os 100 aprendizes de El Gran Pesado esperam na fila.</p>
 <p><span class="who">El Gran Pesado:</span> O aprendiz 1 vira todas as portas. O aprendiz 2 vira uma porta sim, uma não. O aprendiz 3, uma a cada três. E assim por diante até o aprendiz 100. Antes que eles comecem: quais portas terminam abertas? Acertem e o navio é de vocês.</p>
@@ -327,10 +327,11 @@
 </div>
 </div></section>
 <section class="band"><div class="wrap"><h2>Teste-se: as portas abertas</h2><div class="box cy"><h3>Teste-se</h3><p class="small" style="margin:0 0 4px">Digite uma resposta e aperte Conferir. Aparece uma dica se ainda não estiver certo.</p><div class="cyq" data-a="9" data-hint="Forme os pares: 1·36, 2·18, 3·12, 4·9, e 6·6 forma par consigo mesmo." data-kind="num" data-show="9: 1, 2, 3, 4, 6, 9, 12, 18, 36"><label for="cy7">Quantos divisores 36 tem?</label><div class="row2"><input autocomplete="off" id="cy7"><button class="ck">Conferir</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="fechada" data-hint="Uma porta termina aberta exatamente quando seu número é um quadrado perfeito." data-kind="word" data-show="fechada: 50 não é um quadrado, então tem um número par de divisores"><label for="cy8">Porta 50: aberta ou fechada no final?</label><div class="row2"><input autocomplete="off" id="cy8"><button class="ck">Conferir</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="4" data-hint="Exatamente 3 divisores: 1, p e p², para um primo p." data-kind="num" data-show="4: as portas 4, 9, 25 e 49"><label for="cy9">Quantos números de porta de 1 a 100 têm exatamente 3 divisores?</label><div class="row2"><input autocomplete="off" id="cy9"><button class="ck">Conferir</button></div><div aria-live="polite" class="fb"></div></div></div></div></section>
+<section class="band" id="boss"><div class="wrap"><aside aria-labelledby="boss-h" class="box boss"><span class="nk">Problema chefão</span><h3 id="boss-h">A dança que não pode acontecer</h3><p>El Gran Pesado anuncia a dança de encerramento: 7 pessoas, e cada uma vai dançar com exatamente 3 parceiros, uma vez com cada. Demonstre que essa dança nunca pode acontecer. Depois demonstre a regra geral: em qualquer dança, o número de pessoas com um número ímpar de parceiros é par.</p><p class="small">A turma toda joga contra El Gran Pesado: todas as tripulações trabalham juntas, e quando todas resolvem, a próxima terra se abre no mapa da turma.</p><details><summary>Gabarito</summary><p>Conte os pares duas vezes, uma a partir de cada pessoa: os números de parceiros somam 2 × (número de pares), um número par (é a regra do aperto de mãos, Teorema 0.1′). Sete pessoas com 3 parceiros cada dão 7 · 3 = 21, que é ímpar: contradição. Em geral, os números pares somam um número par, então os ímpares também precisam somar par, e uma soma de ímpares é par só quando há uma quantidade par deles (Teorema 0.1).</p></details></aside></div></section>
 <section class="band trial alt" id="mod3"><div class="wrap two">
 <div>
 <div class="kicker">Missão extra · antes de o navio partir</div>
-<h2>Os Trios de Dona Trina: dois jeitos de errar <span class="path ext">Semestre</span></h2>
+<h2 id="std-mod3">Os Trios de Dona Trina: dois jeitos de errar <a class="std" href="glossary.html#g-mod3"><span class="std-k">nome padrão</span> restos módulo 3 (congruência mod 3)</a> <span class="path ext">Semestre</span></h2>
 <div class="scene">
 <p class="stage">A festa está acabando. Na última barraca, uma velha engarrafadora enche frascos de vidro que estalam com luz azul. A placa dela diz: “Trina. Ozônio. Só trios.”</p>
 <figure class="spot"><img alt="Aquarela de três prateleiras de frascos de vidro brilhando à noite, cada frasco com três fichas O vermelhas. Cada prateleira tem quatro frascos cheios. A prateleira com o rótulo 12 não tem sobra, a do 13 tem uma ficha O solta e a do 14 tem duas." height="600" loading="lazy" src="../art/spots/c0_trios.jpg" width="1200"><figcaption>Embalar de três em três erra de dois jeitos: um átomo a mais ou dois.</figcaption></figure>
@@ -342,7 +343,7 @@
 <div class="math">3k um múltiplo de 3 (sem sobra) 3k + 1 um a mais (sobra um átomo) 3k + 2 dois a mais, que é um a menos que um trio: 3k − 1</div>
 <p>Dois números são <b>congruentes mod 3</b>, e escrevemos <i class="v">a</i> ≡ <i class="v">b</i> (mod 3), quando 3 | <i class="v">a</i> − <i class="v">b</i>: eles deixam a mesma sobra. Assim 7 ≡ 1, 8 ≡ 2 ≡ −1 e 2027 ≡ 2 (mod 3). Esta é uma primeira olhada na ideia que comanda todo o capítulo do Porto do Relógio.</p>
 <p><b>Veja numa roda.</b> Ponha 3 posições numa roda, 0, 1 e 2, e deixe um pino andar 7 passos a partir do 0: ele dá duas voltas e para no 1, então 7 ≡ 1 (mod 3). Teste qualquer número, até negativo, na <a href="spinner.html?simple=1&amp;n=3&amp;a=7">Roda dos Restos</a>.</p>
-<div class="box thm"><h3>Teorema 0.7 (quadrados em trios)</h3>
+<div class="box thm"><h3 id="std-sqmod3">Teorema 0.7 (quadrados em trios) <a class="std" href="glossary.html#g-sqmod3"><span class="std-k">nome padrão</span> quadrados módulo 3</a></h3>
 <p style="margin:0">O quadrado de qualquer inteiro é congruente a 0 ou 1 mod 3, nunca a 2. Em particular, se 3 | <i class="v">n</i>², então 3 | <i class="v">n</i>.</p></div>
 <div class="pf"><p><b>Demonstração (por casos).</b> Se <i class="v">n</i> = 3<i class="v">k</i>, então <i class="v">n</i>² = 3(3<i class="v">k</i>²). Se <i class="v">n</i> = 3<i class="v">k</i> + 1, então <i class="v">n</i>² = 9<i class="v">k</i>² + 6<i class="v">k</i> + 1 = 3(3<i class="v">k</i>² + 2<i class="v">k</i>) + 1. Se <i class="v">n</i> = 3<i class="v">k</i> + 2, então <i class="v">n</i>² = 9<i class="v">k</i>² + 12<i class="v">k</i> + 4 = 3(3<i class="v">k</i>² + 4<i class="v">k</i> + 1) + 1. Os dois jeitos de errar um múltiplo de 3 dão sobra 1 depois de elevar ao quadrado, então um quadrado com sobra 0 tem que vir de <i class="v">n</i> = 3<i class="v">k</i>.</p></div>
 <div class="box tool"><h3>Caixa de ferramentas de demonstração: demonstração por casos</h3>
@@ -359,7 +360,7 @@
 <p aria-live="polite" class="verdict" id="tout" style="margin-top:10px"></p>
 </div>
 <div class="forge" style="margin-top:16px">
-<h3 style="margin:0 0 4px">Jogo: o Último Átomo</h3>
+<h3 id="std-lastatom" style="margin:0 0 4px">Jogo: o Último Átomo <a class="std" href="glossary.html#g-lastatom"><span class="std-k">nome padrão</span> um jogo de subtração</a></h3>
 <p class="small" style="margin:0 0 8px">Pegue 1 ou 2 átomos de oxigênio da bandeja. Quem pegar o último átomo ganha. Você joga primeiro contra Dona Trina, que sabe exatamente o que está fazendo.</p>
 <div class="big" id="lpile"></div>
 <div class="moves" style="justify-content:center"><button class="o" id="l1">Pegar 1</button><button class="o" id="l2">Pegar 2</button></div>
@@ -455,8 +456,8 @@
 <section class="band"><div class="wrap pager"><a href="index.html">Sumário</a><a href="ch1.html">Capítulo 1: Mojadito, Porto de Origem →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 0 · rascunho · UCI Math CEO<br><span class="credit">Estilo aquarela inspirado nas ilustrações de Roberto Forero para o Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=413defbe48"></script>
-<script src="hands.js?v=67cfda1914"></script>
+<script src="book.js?v=d82a0d4aa5"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$}=MW;
@@ -609,9 +610,9 @@ for n in range(1, 31):
 print("pilhas perdedoras:", lose)`}],{status:$('#pystat')});
 }
 </script>
-<script src="notes.js?v=011c114ea0"></script>
-<script src="hands-ch0.js?v=79d3c37c6b"></script>
-<script src="practice.js?v=0feca3eda1"></script>
-<script src="pairgrid.js?v=59367b09e5"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="hands-ch0.js?v=ed0feaaf96"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
+<script src="pairgrid.js?v=f3906c89d6"></script>
 </body>
 </html>

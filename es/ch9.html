@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=0fca042d4f" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
 <link href="../hands.css?v=523d18459a" rel="stylesheet">
 <link href="../whatif.css?v=1bc66bfaf7" rel="stylesheet">
 <style>
@@ -54,7 +54,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 </head>
 <body>
 <nav aria-label="Secciones del capítulo" class="toc"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Desembarco</a><a href="#explore">Explora</a><a href="#prophecies">Profecías</a><a href="#theory">La marea regresa</a><a href="#whatif">¿Y si…?</a><a href="#tidelab">Cambia la marea</a><a href="#dh">Dos orillas</a><a href="#arena">Tablero de avisos</a><a href="#seals">Sellos</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#code">Misión de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Bitácora del barco</a><!-- /story:nav -->
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Desembarco</a><a href="#explore">Explora</a><a href="#prophecies">Profecías</a><a href="#theory">La marea regresa</a><a href="#whatif">¿Y si…?</a><a href="#tidelab">Cambia la marea</a><a href="#dh">Dos orillas</a><a href="#arena">Tablero de avisos</a><a href="#boss">Jefe</a><a href="#seals">Sellos</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#code">Misión de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Bitácora del barco</a><!-- /story:nav -->
 </div></nav>
 <figure class="opener"><img alt="Acuarela de las Mareas Secretas al amanecer: una amplia bahía turquesa entre dos orillas rocosas, con un anillo de 33 postes numerados que salen del agua. Entre los postes flotan medusas luminosas, cada una con una pequeña cuenta de vidrio. En la orilla izquierda, un tablero de avisos de madera sobre pilotes está cubierto de candados de papel, cada uno con dos números. Un letrero en las rocas dice: SECRET TIDES, ANYONE CAN LOCK, ONE CAN OPEN (MAREAS SECRETAS: CUALQUIERA CIERRA, UNO SOLO ABRE). El botecito de la tripulación está amarrado a un muelle a la derecha." height="800" src="../art/ch9.jpg" width="1600"></figure>
 <header class="band hero" id="landing"><div class="wrap">
@@ -76,7 +76,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 </div>
 </div>
 <section aria-labelledby="tw-h" class="forge">
-<h3 id="tw-h" style="margin:0 0 4px">La rueda de mareas</h3>
+<h3 id="tw-h" style="margin:0 0 4px">La rueda de mareas <a class="std" href="glossary.html#g-tide"><span class="std-k">nombre estándar</span> la función potencia <i class="v">m</i> ↦ <i class="v">m</i><sup><i class="v">e</i></sup> (mod <i class="v">n</i>)</a></h3>
 <p class="small" style="margin:0">Un anillo de <i class="v">n</i> postes. La marea lleva cada cuenta <i class="v">m</i> a <i class="v">m</i><sup><i class="v">e</i></sup>, y cae en el reloj de <i class="v">n</i>. ¿Cada poste recibe exactamente una cuenta? ¿Hay una marea <i class="v">d</i> que traiga todas las cuentas de vuelta a casa? Toca un poste para seguir su cuenta.</p>
 <div class="ctrl" style="margin-top:8px">
 <div><label for="tn">Postes (n)</label><input id="tn" max="60" min="2" type="number" value="33"></div>
@@ -125,14 +125,14 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <div>
 <h2>La marea regresa: RSA <span class="path core">Esencial</span></h2>
 <p>Un <b>candado</b> es un par de números públicos (<i class="v">n</i>, <i class="v">e</i>). Para cerrar un mensaje <i class="v">m</i> (una marca del reloj de <i class="v">n</i>), cualquiera calcula <i class="v">c</i> = <i class="v">m</i><sup><i class="v">e</i></sup> mod <i class="v">n</i>, con potencias rápidas (Proposición 8.8). El dueño guarda un número más, <i class="v">d</i>, y abre con <i class="v">c</i><sup><i class="v">d</i></sup> mod <i class="v">n</i>. ¿Por qué eso devuelve <i class="v">m</i>?</p>
-<div class="box thm"><h3>Lema 9.1 (la marea de un primo)</h3>
+<div class="box thm"><h3 id="std-onetide">Lema 9.1 (la marea de un primo) <a class="std" href="glossary.html#g-onetide"><span class="std-k">nombre estándar</span> <i class="v">m</i><sup><i class="v">k</i>(<i class="v">p</i>−1)+1</sup> ≡ <i class="v">m</i> (mod <i class="v">p</i>), por el pequeño teorema de Fermat</a></h3>
 <p style="margin:0">Sea <i class="v">p</i> primo y <i class="v">ed</i> ≡ 1 (mod <i class="v">p</i> − 1), con <i class="v">e</i>, <i class="v">d</i> ≥ 1. Entonces <i class="v">m</i><sup><i class="v">ed</i></sup> ≡ <i class="v">m</i> (mod <i class="v">p</i>) para todo entero <i class="v">m</i>.</p></div>
 <div class="pf"><p><b>Demostración.</b> Escribe <i class="v">ed</i> = 1 + <i class="v">k</i>(<i class="v">p</i> − 1) con <i class="v">k</i> ≥ 0. Si <i class="v">p</i> | <i class="v">m</i>, ambos lados son ≡ 0. Si no, Fermat (Teorema 8.3) da <i class="v">m</i><sup><i class="v">p</i>−1</sup> ≡ 1, así que <i class="v">m</i><sup><i class="v">ed</i></sup> = <i class="v">m</i> · (<i class="v">m</i><sup><i class="v">p</i>−1</sup>)<sup><i class="v">k</i></sup> ≡ <i class="v">m</i> · 1 = <i class="v">m</i>.</p></div>
-<div class="box thm"><h3>Teorema 9.2 (RSA funciona)</h3>
+<div class="box thm"><h3 id="std-rsa">Teorema 9.2 (RSA funciona) <a class="std" href="glossary.html#g-rsa"><span class="std-k">nombre estándar</span> corrección del descifrado RSA</a></h3>
 <p style="margin:0">Sea <i class="v">n</i> = <i class="v">pq</i> con <i class="v">p</i> ≠ <i class="v">q</i> primos, y <i class="v">ed</i> ≡ 1 (mod φ(<i class="v">n</i>)), donde φ(<i class="v">n</i>) = (<i class="v">p</i> − 1)(<i class="v">q</i> − 1). Entonces (<i class="v">m</i><sup><i class="v">e</i></sup>)<sup><i class="v">d</i></sup> ≡ <i class="v">m</i> (mod <i class="v">n</i>) para todo entero <i class="v">m</i>, incluidos los <i class="v">m</i> que comparten un factor con <i class="v">n</i>.</p></div>
 <div class="pf"><p><b>Demostración.</b> <i class="v">p</i> − 1 divide a φ(<i class="v">n</i>), que divide a <i class="v">ed</i> − 1, así que <i class="v">ed</i> ≡ 1 (mod <i class="v">p</i> − 1), y el Lema 9.1 da <i class="v">p</i> | <i class="v">m</i><sup><i class="v">ed</i></sup> − <i class="v">m</i>. Del mismo modo, <i class="v">q</i> | <i class="v">m</i><sup><i class="v">ed</i></sup> − <i class="v">m</i>. Como mcd(<i class="v">p</i>, <i class="v">q</i>) = 1, el Lema 7.1 da <i class="v">pq</i> | <i class="v">m</i><sup><i class="v">ed</i></sup> − <i class="v">m</i>.</p></div>
 <p>El teorema de Euler (8.7) por sí solo demostraría esto únicamente para los <i class="v">m</i> coprimos con <i class="v">n</i>. Trabajar un reloj primo a la vez cubre todas las cuentas, incluso 0, 3 y 11 en el reloj de 33. En el reloj de 33, φ(33) = 20 y 3 · 7 = 21 ≡ 1, así que la marea 7 deshace la marea 3: la Profecía 9.1 se <b>cumple</b>.</p>
-<div class="box thm"><h3>Proposición 9.3 (hacer una llave)</h3>
+<div class="box thm"><h3 id="std-keygen">Proposición 9.3 (hacer una llave) <a class="std" href="glossary.html#g-keygen"><span class="std-k">nombre estándar</span> generación de claves RSA: el exponente privado es el inverso de <i class="v">e</i> mod φ(<i class="v">n</i>)</a></h3>
 <p style="margin:0">Si mcd(<i class="v">e</i>, φ(<i class="v">n</i>)) = 1, existe un <i class="v">d</i> con 1 ≤ <i class="v">d</i> &lt; φ(<i class="v">n</i>) y <i class="v">ed</i> ≡ 1 (mod φ(<i class="v">n</i>)), y el algoritmo de Euclides hacia atrás lo encuentra. Entonces <i class="v">m</i> ↦ <i class="v">m</i><sup><i class="v">e</i></sup> es una revoltura del reloj de <i class="v">n</i>: a cada marca le llega exactamente una.</p></div>
 <div class="pf"><p><b>Demostración.</b> <i class="v">e</i> tiene inverso módulo φ(<i class="v">n</i>) (Teorema 6.5), que se calcula con la identidad de Bézout (Teorema 3.2) usando Euclides hacia atrás; toma el representante entre 1 y φ(<i class="v">n</i>) − 1. Por el Teorema 9.2, elevar a <i class="v">d</i> deshace elevar a <i class="v">e</i>, así que dos marcas distintas nunca pueden caer en la misma marca, y <i class="v">n</i> marcas sin choques llenan los <i class="v">n</i> lugares.</p></div>
 <div class="box tool"><h3>La receta de RSA</h3>
@@ -225,7 +225,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <li>Ana elige un secreto <i class="v">a</i> y grita <i class="v">A</i> = <i class="v">g</i><sup><i class="v">a</i></sup> mod <i class="v">p</i>. Diego elige un secreto <i class="v">b</i> y grita <i class="v">B</i> = <i class="v">g</i><sup><i class="v">b</i></sup> mod <i class="v">p</i>.</li>
 <li>Ana calcula <i class="v">B</i><sup><i class="v">a</i></sup>, Diego calcula <i class="v">A</i><sup><i class="v">b</i></sup>. Les sale el mismo número.</li>
 </ol>
-<div class="box thm"><h3>Proposición 9.5 (un secreto en común)</h3>
+<div class="box thm"><h3 id="std-dh">Proposición 9.5 (un secreto en común) <a class="std" href="glossary.html#g-dh"><span class="std-k">nombre estándar</span> intercambio de claves de Diffie–Hellman</a></h3>
 <p style="margin:0">Para todo módulo <i class="v">p</i> y enteros <i class="v">g</i>, <i class="v">a</i>, <i class="v">b</i> ≥ 0: (<i class="v">g</i><sup><i class="v">b</i></sup>)<sup><i class="v">a</i></sup> ≡ (<i class="v">g</i><sup><i class="v">a</i></sup>)<sup><i class="v">b</i></sup> ≡ <i class="v">g</i><sup><i class="v">ab</i></sup> (mod <i class="v">p</i>), y el lado izquierdo se puede calcular solo a partir de <i class="v">B</i> = <i class="v">g</i><sup><i class="v">b</i></sup> mod <i class="v">p</i>.</p></div>
 <div class="pf"><p><b>Demostración.</b> Como enteros, (<i class="v">g</i><sup><i class="v">b</i></sup>)<sup><i class="v">a</i></sup> = <i class="v">g</i><sup><i class="v">ab</i></sup> = (<i class="v">g</i><sup><i class="v">a</i></sup>)<sup><i class="v">b</i></sup>. Como <i class="v">B</i> ≡ <i class="v">g</i><sup><i class="v">b</i></sup>, las reglas del reloj (Teorema 6.2) dan <i class="v">B</i><sup><i class="v">a</i></sup> ≡ (<i class="v">g</i><sup><i class="v">b</i></sup>)<sup><i class="v">a</i></sup>.</p></div>
 <p>La demostración ocupa dos renglones; la seguridad no es ningún teorema. Una espía ve <i class="v">p</i>, <i class="v">g</i>, <i class="v">A</i> y <i class="v">B</i>. Para obtener la llave, parece que tiene que encontrar un exponente <i class="v">a</i> con <i class="v">g</i><sup><i class="v">a</i></sup> ≡ <i class="v">A</i>: un <b>logaritmo discreto</b>. Para un primo con cientos de dígitos, nadie conoce una forma rápida. (Las <a href="games.html">tablas de logaritmos</a> de la Sala de Juegos convertían productos en sumas con estos mismos exponentes.)</p>
@@ -262,7 +262,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <li>Cada candado que abren le da 3 al salón, y su aviso sellado se lee en voz alta.</li>
 <li><b>Declarar seguro</b> (elige un candado): si no comparte ningún primo con otro candado del tablero, el salón gana 2. Si sí comparte, el Mercado gana 4.</li>
 </ul>
-<div class="box thm"><h3>Proposición 9.6 (un mcd abre dos candados)</h3>
+<div class="box thm"><h3 id="std-sharedprime">Proposición 9.6 (un mcd abre dos candados) <a class="std" href="glossary.html#g-sharedprime"><span class="std-k">nombre estándar</span> el ataque por primo compartido (factor común) a RSA</a></h3>
 <p style="margin:0">Si <i class="v">n</i><sub>1</sub> = <i class="v">pq</i><sub>1</sub> y <i class="v">n</i><sub>2</sub> = <i class="v">pq</i><sub>2</sub>, donde <i class="v">p</i>, <i class="v">q</i><sub>1</sub>, <i class="v">q</i><sub>2</sub> son tres primos distintos, entonces mcd(<i class="v">n</i><sub>1</sub>, <i class="v">n</i><sub>2</sub>) = <i class="v">p</i>.</p></div>
 <div class="pf"><p><b>Demostración.</b> El mcd divide a <i class="v">n</i><sub>1</sub>, así que es 1, <i class="v">p</i>, <i class="v">q</i><sub>1</sub> o <i class="v">pq</i><sub>1</sub> (Corolario 5.6), y es múltiplo de <i class="v">p</i>, que divide a ambos. No es <i class="v">pq</i><sub>1</sub>: si lo fuera, <i class="v">q</i><sub>1</sub> dividiría a <i class="v">n</i><sub>2</sub>, cuyos únicos primos son <i class="v">p</i> y <i class="v">q</i><sub>2</sub> (Teorema 5.5). Así que es <i class="v">p</i>.</p></div>
 <p>Euclides da un puñado de pasos incluso con números de 600 dígitos; excavar en busca de un factor de un número así duraría más que el universo. Un candado es tan seguro como la <b>aleatoriedad</b> de sus primos, no tanto como el tamaño de su <i class="v">n</i>: la Profecía 9.4 se <b>rompe</b>.</p>
@@ -284,9 +284,10 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <ol aria-label="Jugadas en este tablero" class="log" id="alog"></ol>
 </div>
 </div></section>
+<section class="band" id="boss"><div class="wrap"><aside aria-labelledby="boss-h" class="box boss"><span class="nk">Problema jefe</span><h3 id="boss-h">El último candado del Mercado</h3><p>El Mercado de Hilbert publica un candado: <i class="v">n</i> = 143, <i class="v">e</i> = 7. Llega un mensaje sellado: 48. Encuentra la marea de regreso <i class="v">d</i> y lee el mensaje. Luego explica por qué <i class="v">e</i> = 6 nunca podría ser un candado en este reloj. Por último, otro puesto publica <i class="v">n</i> = 221. Sin cavar en busca de factores, abre los dos candados a la vez.</p><p class="small">Toda la clase juega contra El Gran Pesado: todas las tripulaciones lo trabajan juntas, y cuando todas lo tienen, la siguiente tierra se abre en el mapa de la clase.</p><details><summary>Clave de respuestas</summary><p>143 = 11 · 13, así que φ(143) = 10 · 12 = 120. mcd(7, 120) = 1, y 7 · 103 = 721 = 6 · 120 + 1, así que <i class="v">d</i> = 103 (Proposición 9.3). Entonces 48<sup>103</sup> ≡ 9 (mod 143) (Teorema 9.2), y en efecto 9<sup>7</sup> ≡ 48. El mensaje es 9. <i class="v">e</i> = 6 comparte el factor 6 con φ = 120, así que no tiene inverso mod 120; peor aún, 1<sup>6</sup> = 142<sup>6</sup> = 1 (pues 142 ≡ −1), así que dos mensajes se sellan igual y ninguna marea de regreso puede distinguirlos. Por último, mcd(143, 221) = 13 (Euclid: 221 = 143 + 78, 143 = 78 + 65, 78 = 65 + 13, 65 = 5 · 13), así que 143 = 11 · 13 y 221 = 13 · 17: un mcd abre los dos candados (Proposición 9.6).</p></details></aside></div></section>
 <section class="band" id="seals"><div class="wrap two">
 <div>
-<h2>Misión secundaria: sellos y firmas <span class="path ext">Semestre</span></h2>
+<h2 id="std-signature">Misión secundaria: sellos y firmas <a class="std" href="glossary.html#g-signature"><span class="std-k">nombre estándar</span> firmas digitales RSA</a> <span class="path ext">Semestre</span></h2>
 <p>Corre RSA al revés. El dueño de un candado «abre» un mensaje que nunca se cerró: <i class="v">s</i> = <i class="v">m</i><sup><i class="v">d</i></sup> mod <i class="v">n</i>. Solo el dueño puede hacer <i class="v">s</i>, pero cualquiera puede comprobarlo con la <i class="v">e</i> pública. Eso es una <b>firma</b>, el sello de cera digital.</p>
 <div class="box thm"><h3>Proposición 9.7 (comprobar un sello)</h3>
 <p style="margin:0">Con <i class="v">n</i>, <i class="v">e</i>, <i class="v">d</i> como en el Teorema 9.2 y <i class="v">s</i> = <i class="v">m</i><sup><i class="v">d</i></sup> mod <i class="v">n</i>, tenemos <i class="v">s</i><sup><i class="v">e</i></sup> ≡ <i class="v">m</i> (mod <i class="v">n</i>).</p></div>
@@ -406,11 +407,11 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 </aside>
 </div></section>
 <!-- /story:log -->
-<section class="band"><div class="wrap pager"><a href="ch8.html">← Capítulo 8: El Faro de Fermat</a><a href="index.html">Contenido</a><a href="index.html#map">Capítulo 10: Regreso a la Tierra (próximamente) →</a></div></section>
+<section class="band"><div class="wrap pager"><a href="ch8.html">← Capítulo 8: El Faro de Fermat</a><a href="index.html">Contenido</a><a href="ch10.html">Capítulo 10: Regreso a la Tierra →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 9 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=592b3bcdf0"></script>
-<script src="hands.js?v=f6e701d051"></script>
+<script src="book.js?v=d82a0d4aa5"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$,esc,gcd,mod}=MW;
@@ -660,7 +661,7 @@ window.CH9={TW,twSet,twDraw,twReport,powm,powB,back};
 </script>
 <script src="whatif.js?v=ca893fea99"></script>
 <script src="whatif-ch9.js?v=c84392963a"></script>
-<script src="notes.js?v=dfdd5812a1"></script>
-<script src="practice.js?v=abb284ee81"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
 </body>
 </html>

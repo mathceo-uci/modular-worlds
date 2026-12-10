@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=0fca042d4f" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
 <style>
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;margin-top:12px}
 .fcard{background:var(--panel);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line,#ddd)}
@@ -34,7 +34,7 @@
 </head>
 <body>
 <nav aria-label="Sezioni della Stazione sul Campo" class="toc"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#about">La stazione</a><a href="#ch0">Cap 0</a><a href="#ch1">Cap 1</a><a href="#ch2">Cap 2</a><a href="#ch3">Cap 3</a><a href="#ch4">Cap 4</a><a href="#ch5">Cap 5</a><a href="#ch6">Cap 6</a><a href="#ch7">Cap 7</a><a href="#ch8">Cap 8</a><a href="#ch9">Cap 9</a>
+<a class="brand" href="index.html">Modular Worlds</a><a href="#about">La stazione</a><a href="#ch0">Cap 0</a><a href="#ch1">Cap 1</a><a href="#ch2">Cap 2</a><a href="#ch3">Cap 3</a><a href="#ch4">Cap 4</a><a href="#ch5">Cap 5</a><a href="#ch6">Cap 6</a><a href="#ch7">Cap 7</a><a href="#ch8">Cap 8</a><a href="#ch9">Cap 9</a><a href="#ch10">Cap 10</a>
 </div></nav>
 <header class="band hero" id="about"><div class="wrap">
 <div>
@@ -442,9 +442,47 @@
 </div>
 <p class="small" style="margin-top:16px">Altre schede arrivano con il Capitolo 10: i triangoli rettangoli.</p>
 </div></section>
+<section class="band" id="ch10"><div class="wrap">
+<h2>Capitolo 10 · Ritorno sulla Terra: cerchi e cristalli</h2>
+<div class="fgrid">
+<article class="fcard" id="gcircle">
+<span class="ftag">Un problema aperto</span>
+<h3>Contare le piastrelle dentro un cerchio</h3>
+<p>Quanti angoli di piastrella stanno dentro o sopra un cerchio di raggio <i class="v">R</i> attorno al chiodo? Più o meno quanto l’area, π<i class="v">R</i>², perché ogni angolo possiede una piastrella. Gauss dimostrò intorno al 1800 che l’errore è al massimo circa <i class="v">R</i>. Da allora i matematici hanno abbassato il limite fino a circa <i class="v">R</i><sup>0,63</sup>, e congetturano che la verità sia <i class="v">R</i><sup>0,5</sup> (per un fattore minuscolo). Nessuno l’ha dimostrato: il problema del cerchio di Gauss è ancora aperto.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="gcr">Raggio R</label><input id="gcr" max="3000" min="1" style="width:6em" type="number" value="45"></div><button id="gcgo">Conta gli angoli</button></div>
+<div aria-live="polite" class="out" id="gcout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> gli angoli sul cerchio di raggio² <i class="v">n</i> sono le scomposizioni <i class="v">n</i> = <i class="v">a</i>² + <i class="v">b</i>² del <a href="ch10.html#theory">Teorema 10.5</a> e del <a href="ch10.html#which">Teorema 10.7</a>; il conteggio interno le somma per ogni <i class="v">n</i> ≤ <i class="v">R</i>².</p>
+<p class="fq"><b>Domanda sul campo:</b> l’errore cambia segno più e più volte man mano che <i class="v">R</i> cresce. Trova due raggi in cui il conteggio sta sopra π<i class="v">R</i>² e due in cui sta sotto.</p>
+</article>
+<article class="fcard" id="xrings">
+<span class="ftag">Chimica e fisica</span>
+<h3>L’anello mancante in un cristallo</h3>
+<p>Fai passare dei raggi X attraverso una polvere di minuscoli cristalli cubici e sulla pellicola compaiono anelli luminosi. Per il reticolo cubico più semplice, ogni anello viene da una famiglia di piani atomici etichettati da numeri interi (<i class="v">h</i>, <i class="v">k</i>, <i class="v">l</i>), e la sua posizione dipende solo da <i class="v">h</i>² + <i class="v">k</i>² + <i class="v">l</i>². I cristallografi imparano ad aspettarsi un buco: non c’è mai un anello per 7, 15 o 23, perché nessuna somma di tre quadrati è 7 più un multiplo di 8.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="xrn">Anelli fino a</label><input id="xrn" max="200" min="8" style="width:5em" type="number" value="40"></div><button id="xrgo">Elenca gli anelli</button></div>
+<div aria-live="polite" class="out" id="xrout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> questa è la scheda dei tre quadrati di <a href="ch10.html#whatif">«E se…? Cambia la porta»</a>: i quadrati sull’orologio da 8 sono 0, 1 e 4.</p>
+<p class="fq"><b>Domanda sul campo:</b> i cristalli veri, come il sale da cucina, nascondono più anelli di così (i loro atomi stanno in posizioni in più). Cerca «estinzioni sistematiche» e scopri quali <i class="v">h</i>² + <i class="v">k</i>² + <i class="v">l</i>² sopravvivono per un cristallo cubico a facce centrate.</p>
+</article>
+<article class="fcard" id="phyp">
+<span class="ftag">Muratori e geometri</span>
+<h3>Angoli retti da una porta</h3>
+<p>I muratori tracciano un angolo retto con una corda annodata a 3, 4 e 5 unità, perché 3² + 4² = 5². Ogni porta dà una corda così: se <i class="v">p</i> = <i class="v">a</i>² + <i class="v">b</i>², allora <i class="v">p</i>² = (<i class="v">a</i>² − <i class="v">b</i>²)² + (2<i class="v">ab</i>)², che è il Lemma 10.1 con le due porte uguali. Quindi ogni primo del Libro è il lato lungo di un triangolo rettangolo con lati interi.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="php">Un primo del Libro</label><input id="php" max="9973" min="5" style="width:6em" type="number" value="13"></div><button id="phgo">Costruisci il triangolo</button></div>
+<div aria-live="polite" class="out" id="phout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> <a href="ch10.html#theory">Lemma 10.1</a> e <a href="ch10.html#theory">Teorema 10.5</a>.</p>
+<p class="fq"><b>Domanda sul campo:</b> la corda per 5 è 3, 4, 5. Quale corda dà il 2029 del Caveau? È pratica?</p>
+</article>
+</div>
+</div></section>
 <section class="band"><div class="wrap pager"><a href="index.html">← Indice</a><a href="lab.html">Il Laboratorio delle Dimostrazioni</a><a href="rooms.html">Lo Studio →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · La Stazione sul Campo · bozza · UCI Math CEO</div></footer>
-<script src="book.js?v=a598d5bb3a"></script>
+<script src="book.js?v=d82a0d4aa5"></script>
 <script>
 {
 const {$,gcd}=MW;
@@ -631,6 +669,23 @@ function sqF(){const n=parseInt($('#sqn').value,10),a=parseInt($('#sqa').value,1
   if(h===n-1){$('#sqout').textContent=t+' x ≡ −1: prova un\'altra a.';return}
   $('#sqout').textContent=t+` x² ≡ 1 ma x ≢ ±1, quindi MCD(${h} − 1, ${n}) = ${g(h-1,n)} e MCD(${h} + 1, ${n}) = ${g(h+1,n)} sono fattori.`}
 $('#sqgo').addEventListener('click',sqF);sqF();
+
+/* ---------- ch10 ---------- */
+function gcF(){const R=Math.max(1,Math.min(3000,parseInt($('#gcr').value,10)||45));let N=0;
+  for(let x=-R;x<=R;x++){N+=2*Math.floor(Math.sqrt(R*R-x*x)+1e-9)+1}
+  const A=Math.PI*R*R,e=N-A;$('#gcout').textContent=`Angoli dentro o sopra il cerchio: ${N}.\nπR² = ${A.toFixed(1)}. Errore: ${e>=0?'+':''}${e.toFixed(1)}`+(Math.abs(e)>1&&R>1?`, circa R^${(Math.log(Math.abs(e))/Math.log(R)).toFixed(2)}.`:'.')}
+$('#gcgo').addEventListener('click',gcF);gcF();
+function xrF(){const n=Math.max(8,Math.min(200,parseInt($('#xrn').value,10)||40));const ok=new Set();
+  for(let h=0;h*h<=n;h++)for(let k=h;h*h+k*k<=n;k++)for(let l=k;h*h+k*k+l*l<=n;l++)ok.add(h*h+k*k+l*l);
+  const rings=[],miss=[];for(let m=1;m<=n;m++)(ok.has(m)?rings:miss).push(m);
+  $('#xrout').textContent=`Anelli a h² + k² + l² = ${rings.join(', ')}.\nMancano: ${miss.join(', ')}. Ognuno è 4^a·(8b + 7).`}
+$('#xrgo').addEventListener('click',xrF);xrF();
+function phF(){const p=Math.max(2,Math.min(9973,parseInt($('#php').value,10)||13));
+  const pr=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
+  if(!pr(p)||p%4!==1){$('#phout').textContent=`${p} non è un primo del Libro. Prova 5, 13, 17, 29, 2029.`;return}
+  let a=1;while(Math.round(Math.sqrt(p-a*a))**2!==p-a*a)a++;const b=Math.round(Math.sqrt(p-a*a));
+  const x=Math.abs(a*a-b*b),y=2*a*b;$('#phout').textContent=`${p} = ${a}² + ${b}², quindi ${p}² = ${x}² + ${y}²\n(${x*x} + ${y*y} = ${p*p}). Una corda annodata a ${Math.min(x,y)}, ${Math.max(x,y)} e ${p} forma un angolo retto.`}
+$('#phgo').addEventListener('click',phF);phF();
 
 }
 </script>

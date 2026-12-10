@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="book.css?v=0fca042d4f">
+<link rel="stylesheet" href="book.css?v=1ad5849aa3">
 <link rel="stylesheet" href="hands.css?v=523d18459a">
 <style>
 .dial{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:6px auto 0}
@@ -48,7 +48,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <body>
 
 <nav class="toc" aria-label="Chapter sections"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Landing</a><a href="#explore">Explore</a><a href="#prophecies">Prophecies</a><a href="#theory">Clock arithmetic</a><a href="#remember">What the clock remembers</a><a href="#inverse">Undoing the clock</a><a href="#arena">The Clockmaker's Lock</a><a href="#digits">Check digits</a><a href="#luhn">Luhn</a><a href="#culture">Culture</a><a href="#problems">Problems</a><a href="#code">Code quest</a><a href="#logbook">Logbook</a><!-- story:nav --><a href="#shiplog">Ship's log</a><!-- /story:nav -->
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Landing</a><a href="#explore">Explore</a><a href="#prophecies">Prophecies</a><a href="#theory">Clock arithmetic</a><a href="#remember">What the clock remembers</a><a href="#inverse">Undoing the clock</a><a href="#arena">The Clockmaker's Lock</a><a href="#boss">Boss</a><a href="#digits">Check digits</a><a href="#luhn">Luhn</a><a href="#culture">Culture</a><a href="#problems">Problems</a><a href="#code">Code quest</a><a href="#logbook">Logbook</a><!-- story:nav --><a href="#shiplog">Ship's log</a><!-- /story:nav -->
 </div></nav>
 
 <figure class="opener"><img src="art/ch6.jpg" width="1600" height="800" alt="Watercolor of Clockwork Harbor at dusk: a chain of small round islands in a teal sea, each crowned by a clock tower whose face has a different number of marks, 4, 7, 9, 10, 11 and 12. Brass gears half-sunk in the shallows turn the tide. In the foreground a stone gate with a round dial lock is carved: 3x ≡ 4 (mod 7). A sign on the jetty reads: CLOCKWORK HARBOR, EVERY NUMBER COMES BACK AROUND."></figure>
@@ -73,7 +73,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 </div>
 
 <section class="forge" aria-labelledby="cw-h">
-<h3 id="cw-h" style="margin:0 0 4px">The clock wheel</h3>
+<h3 id="cw-h" style="margin:0 0 4px">The clock wheel <a class="std" href="glossary.html#g-clockwheel"><span class="std-k">standard name</span> adding a step modulo <i class="v">m</i></a></h3>
 <p class="small" style="margin:0">A clock with <i class="v">m</i> marks. Start somewhere, then hop forward by the same step again and again. Which marks do you ever land on? Grab the hand and drag it to the dashed ring to hop; drag the ± knob on the rim to add or remove marks.</p>
 <div class="ctrl" style="margin-top:8px">
 <div><label for="cm">Marks (m)</label><input id="cm" type="number" min="2" max="24" value="12"></div>
@@ -101,7 +101,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 
 <section class="band" id="explore"><div class="wrap two">
 <div>
-<h2>Explore: hop around the clock <span class="path core">Core</span></h2>
+<h2 id="std-modarith">Explore: hop around the clock <a class="std" href="glossary.html#g-modarith"><span class="std-k">standard name</span> arithmetic modulo <i class="v">m</i></a> <span class="path core">Core</span></h2>
 <p>On a clock with <i class="v">m</i> marks, labelled 0 to <i class="v">m</i> − 1, a number lands on its <b>remainder</b> when divided by <i class="v">m</i> (the division algorithm, Theorem 1.1). So 25 lands on 1 on the 12-clock, because 25 = 2 · 12 + 1. A negative number lands by going backwards: −1 lands on 11.</p>
 <figure class="spot"><img src="art/spots/c6_wrap.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of a 12-mark clock. A coral ribbon with 25 hop dots winds twice around the center and ends at mark 1, which is gold. A board reads 25 = 2 · 12 + 1."><figcaption>25 hops: twice around the 12-clock, then 1 more.</figcaption></figure>
 <ol>
@@ -131,11 +131,11 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <p>Let <i class="v">m</i> ≥ 2 be an integer, the <b>modulus</b>. We say <i class="v">a</i> is <b>congruent</b> to <i class="v">b</i> modulo <i class="v">m</i>, and write</p>
 <div class="math">a ≡ b (mod m)    when    m | a − b.</div>
 <p>You met this in Chapter 0 for <i class="v">m</i> = 3, with Doña Trina's trios, and Chapter 4 sorted tolls into columns by their remainder. The columns now get their name: the <b>congruence class</b> of <i class="v">a</i> is the set of all integers congruent to <i class="v">a</i>, one mark on the clock.</p>
-<div class="box thm"><h3>Theorem 6.1 (same mark, same class)</h3>
+<div class="box thm"><h3 id="std-equiv">Theorem 6.1 (same mark, same class) <a class="std" href="glossary.html#g-equiv"><span class="std-k">standard name</span> congruence is an equivalence relation</a></h3>
 <p style="margin:0">(a) <i class="v">a</i> ≡ <i class="v">b</i> (mod <i class="v">m</i>) exactly when <i class="v">a</i> and <i class="v">b</i> leave the same remainder when divided by <i class="v">m</i>. (b) Congruence behaves like equality: <i class="v">a</i> ≡ <i class="v">a</i>; if <i class="v">a</i> ≡ <i class="v">b</i> then <i class="v">b</i> ≡ <i class="v">a</i>; if <i class="v">a</i> ≡ <i class="v">b</i> and <i class="v">b</i> ≡ <i class="v">c</i> then <i class="v">a</i> ≡ <i class="v">c</i>. So the integers split into exactly <i class="v">m</i> classes, one for each remainder 0, 1, …, <i class="v">m</i> − 1.</p></div>
 <div class="pf"><p><b>Proof.</b> (a) Write <i class="v">a</i> = <i class="v">qm</i> + <i class="v">r</i> and <i class="v">b</i> = <i class="v">q'm</i> + <i class="v">r'</i> with 0 ≤ <i class="v">r</i>, <i class="v">r'</i> &lt; <i class="v">m</i>. Then <i class="v">a</i> − <i class="v">b</i> = (<i class="v">q</i> − <i class="v">q'</i>)<i class="v">m</i> + (<i class="v">r</i> − <i class="v">r'</i>). If <i class="v">r</i> = <i class="v">r'</i>, this is a multiple of <i class="v">m</i>. Conversely, if <i class="v">m</i> | <i class="v">a</i> − <i class="v">b</i>, then <i class="v">m</i> | <i class="v">r</i> − <i class="v">r'</i>, and |<i class="v">r</i> − <i class="v">r'</i>| &lt; <i class="v">m</i>, so <i class="v">r</i> − <i class="v">r'</i> = 0.</p>
 <p>(b) Each property is now a property of "same remainder", and equality of remainders is reflexive, symmetric and transitive. By the division algorithm, every integer has exactly one remainder, so it lies in exactly one of the <i class="v">m</i> classes.</p></div>
-<div class="box thm"><h3>Theorem 6.2 (the clock rules)</h3>
+<div class="box thm"><h3 id="std-compat">Theorem 6.2 (the clock rules) <a class="std" href="glossary.html#g-compat"><span class="std-k">standard name</span> congruence respects +, −, ×</a></h3>
 <p style="margin:0">If <i class="v">a</i> ≡ <i class="v">b</i> and <i class="v">c</i> ≡ <i class="v">d</i> (mod <i class="v">m</i>), then <i class="v">a</i> + <i class="v">c</i> ≡ <i class="v">b</i> + <i class="v">d</i>, <i class="v">a</i> − <i class="v">c</i> ≡ <i class="v">b</i> − <i class="v">d</i>, and <i class="v">ac</i> ≡ <i class="v">bd</i> (mod <i class="v">m</i>). In particular <i class="v">a</i><sup><i class="v">k</i></sup> ≡ <i class="v">b</i><sup><i class="v">k</i></sup> (mod <i class="v">m</i>) for every <i class="v">k</i> ≥ 1.</p></div>
 <div class="pf"><p><b>Proof.</b> We know <i class="v">m</i> | <i class="v">a</i> − <i class="v">b</i> and <i class="v">m</i> | <i class="v">c</i> − <i class="v">d</i>. Sums: (<i class="v">a</i> + <i class="v">c</i>) − (<i class="v">b</i> + <i class="v">d</i>) = (<i class="v">a</i> − <i class="v">b</i>) + (<i class="v">c</i> − <i class="v">d</i>), a sum of multiples of <i class="v">m</i> (Chapter 1: crates add up). Differences are the same. Products, with a trick: add and subtract <i class="v">ad</i>,</p>
 <div class="math">ac − bd = a(c − d) + d(a − b),</div>
@@ -153,7 +153,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <li><b>The Book of Ammonia</b> (13, 19, 25, …) is the class of 1 mod 6. A weight in both Books is ≡ 1 mod 4 and ≡ 1 mod 6, and Chapter 2 found that these are the weights ≡ 1 mod 12. Which pairs of clocks can always be read together is the question of the Calendar Isles (Chapter 7).</li>
 </ul>
 </div>
-<h3>Try it: the clock calculator</h3>
+<h3 id="std-powmod">Try it: the clock calculator <a class="std" href="glossary.html#g-powmod"><span class="std-k">standard name</span> modular exponentiation</a></h3>
 <p class="small" style="margin-top:0">Compute <i class="v">a</i><sup><i class="v">k</i></sup> on the <i class="v">m</i>-clock by multiplying one step at a time and landing on the dial after every step. The numbers never grow past <i class="v">m</i>².</p>
 <div class="ctrl" style="margin-top:0">
 <div><label for="pa">a</label><input id="pa" type="number" value="7" min="-9999" max="9999"></div>
@@ -169,7 +169,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 
 <section class="band alt" id="remember"><div class="wrap two">
 <div>
-<h2>Side quest: what the clock remembers <span class="path ext">Semester</span></h2>
+<h2 id="std-divrules">Side quest: what the clock remembers <a class="std" href="glossary.html#g-divrules"><span class="std-k">standard name</span> divisibility rules</a> <span class="path ext">Semester</span></h2>
 <p>A number written in base ten is a sum of digits times powers of 10. On the 9-clock, 10 ≡ 1, and on the 11-clock, 10 ≡ −1. Theorem 6.2 does the rest.</p>
 <figure class="spot"><img src="art/spots/c6_nines.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of an open ledger. The left page shows 1234 times 5678 equals 7006652, handwritten. The right page shows the nines cross in red with 1 and 8 on the sides and 8 above and below."><figcaption>Casting out nines: 1 × 8 = 8 on the 9-clock, and the answer lands on 8 too.</figcaption></figure>
 <div class="box thm"><h3>Corollary 6.3 (casting out nines and elevens)</h3>
@@ -185,7 +185,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <ul class="log2">
 <li><b>Prophecy 6.4 is fulfilled:</b> no square lands on 3 on the 4-clock.</li>
 <li><b>Chapter 1's legend</b> "every odd square from 9 up is in the Book" is now a theorem: odd squares are ≡ 1 mod 8, so certainly ≡ 1 mod 4.</li>
-<li><b>Half of Vault card V7.</b> A sum of two squares lands on 0 + 0, 0 + 1 or 1 + 1 on the 4-clock, never on 3. So a prime that is a sum of two squares (other than 2 = 1 + 1) must be ≡ 1 mod 4: it must be in the Book of Water. Card V7 claims the converse, that <i class="v">every</i> prime in the Book is a sum of two squares. That half waits for Chapter 10.</li>
+<li><b>Half of Vault card V7.</b> A sum of two squares lands on 0 + 0, 0 + 1 or 1 + 1 on the 4-clock, never on 3. So a prime that is a sum of two squares (other than 2 = 1 + 1) must be ≡ 1 mod 4: it must be in the Book of Water. Card V7 claims the converse, that <i class="v">every</i> prime in the Book is a sum of two squares. That half waits for Chapter 10, where a door with the number 2029 on it depends on it. (2029 is prime and ≡ 1 mod 4: try to split it now.)</li>
 <li><b>Three squares:</b> by the same count mod 8, a sum of three squares never lands on 7. So 7, 15, 23, … are never sums of three squares. (Legendre proved that the numbers that are not sums of three squares are exactly those of the form 4<sup><i class="v">a</i></sup>(8<i class="v">b</i> + 7).)</li>
 </ul>
 <div class="box tool"><h3>Studio corner</h3><p style="margin:0">Join each point <i class="v">k</i> on a clock of 200 points to 2<i class="v">k</i> and a heart appears: the <a href="studio.html#circle">times-table circle</a>. Walk the 12-note piano clock by steps of 7 (the circle of fifths) and you hear every note before coming home, because gcd(7, 12) = 1: <a href="sound.html#clock">the note clock</a>. Weave the clock's remainders into cloth: <a href="studio.html#weave">residue weave</a>.</p></div>
@@ -200,21 +200,21 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <p>so you cannot cancel the 2: Prophecy 6.1 is <b>broken</b>. Worse, 2 · 2 ≡ 0 (mod 4): two marks that are not 0 multiply to 0. To undo "times <i class="v">a</i>" we need a number that multiplies <i class="v">a</i> back to 1.</p>
 <p>An <b>inverse</b> of <i class="v">a</i> modulo <i class="v">m</i> is an integer <i class="v">x</i> with <i class="v">ax</i> ≡ 1 (mod <i class="v">m</i>). We write <i class="v">x</i> = <i class="v">a</i><sup>−1</sup> (mod <i class="v">m</i>); it is a whole number, not a fraction. On the 7-clock, 3<sup>−1</sup> = 5, because 3 · 5 = 15 ≡ 1.</p>
 <figure class="spot"><img src="art/spots/c6_steps.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of two 12-mark clocks. On the left, hops of 5 draw a twelve-pointed star through every mark, all gold. On the right, hops of 3 draw a square through 0, 3, 6 and 9 only."><figcaption>Hops of 5 reach every mark (gcd 1). Hops of 3 never reach 1 (gcd 3).</figcaption></figure>
-<div class="box thm"><h3>Theorem 6.5 (who can be undone)</h3>
+<div class="box thm"><h3 id="std-units">Theorem 6.5 (who can be undone) <a class="std" href="glossary.html#g-units"><span class="std-k">standard name</span> units modulo <i class="v">m</i></a></h3>
 <p style="margin:0"><i class="v">a</i> has an inverse modulo <i class="v">m</i> if and only if gcd(<i class="v">a</i>, <i class="v">m</i>) = 1. The inverse is unique on the clock: any two inverses are congruent mod <i class="v">m</i>.</p></div>
 <div class="pf"><p><b>Proof.</b> If gcd(<i class="v">a</i>, <i class="v">m</i>) = 1, Bézout (Theorem 3.2) gives integers <i class="v">x</i>, <i class="v">y</i> with <i class="v">ax</i> + <i class="v">my</i> = 1. Then <i class="v">ax</i> − 1 = −<i class="v">my</i> is a multiple of <i class="v">m</i>, so <i class="v">ax</i> ≡ 1. Conversely, if <i class="v">ax</i> ≡ 1, then <i class="v">ax</i> − 1 = <i class="v">mk</i> for some <i class="v">k</i>, and any common divisor of <i class="v">a</i> and <i class="v">m</i> divides <i class="v">ax</i> − <i class="v">mk</i> = 1.</p>
 <p>Uniqueness: if <i class="v">ax</i> ≡ 1 ≡ <i class="v">ax'</i>, multiply both sides by <i class="v">x</i>: <i class="v">x'</i> ≡ (<i class="v">xa</i>)<i class="v">x'</i> = <i class="v">x</i>(<i class="v">ax'</i>) ≡ <i class="v">x</i>.</p></div>
-<div class="box thm"><h3>Corollary 6.6 (cancelling, repaired)</h3>
+<div class="box thm"><h3 id="std-cancel">Corollary 6.6 (cancelling, repaired) <a class="std" href="glossary.html#g-cancel"><span class="std-k">standard name</span> the cancellation law</a></h3>
 <p style="margin:0">(a) If gcd(<i class="v">c</i>, <i class="v">m</i>) = 1 and <i class="v">ac</i> ≡ <i class="v">bc</i> (mod <i class="v">m</i>), then <i class="v">a</i> ≡ <i class="v">b</i> (mod <i class="v">m</i>). (b) If <i class="v">p</i> is prime, every <i class="v">a</i> ≢ 0 (mod <i class="v">p</i>) has an inverse mod <i class="v">p</i>.</p></div>
 <div class="pf"><p><b>Proof.</b> (a) Multiply both sides by <i class="v">c</i><sup>−1</sup> (Theorem 6.5 and Theorem 6.2). (b) The only positive divisors of <i class="v">p</i> are 1 and <i class="v">p</i>, and <i class="v">p</i> ∤ <i class="v">a</i>, so gcd(<i class="v">a</i>, <i class="v">p</i>) = 1.</p></div>
 <p>So Prophecy 6.2 is <b>broken</b> on the 4-clock (2 has no inverse) but <b>fulfilled</b> on every prime clock. That is why the 7-clock was so generous in Explore 3.</p>
-<div class="box thm"><h3>Theorem 6.7 (the gate theorem)</h3>
+<div class="box thm"><h3 id="std-lincong">Theorem 6.7 (the gate theorem) <a class="std" href="glossary.html#g-lincong"><span class="std-k">standard name</span> solving linear congruences <i class="v">a</i><i class="v">x</i> ≡ <i class="v">b</i></a></h3>
 <p style="margin:0">Let <i class="v">g</i> = gcd(<i class="v">a</i>, <i class="v">m</i>). The congruence <i class="v">ax</i> ≡ <i class="v">b</i> (mod <i class="v">m</i>) has a solution if and only if <i class="v">g</i> | <i class="v">b</i>. In that case it has exactly <i class="v">g</i> solutions on the <i class="v">m</i>-clock: if <i class="v">x</i><sub>0</sub> is one, they are <i class="v">x</i><sub>0</sub>, <i class="v">x</i><sub>0</sub> + <i class="v">m</i>/<i class="v">g</i>, <i class="v">x</i><sub>0</sub> + 2<i class="v">m</i>/<i class="v">g</i>, …, <i class="v">x</i><sub>0</sub> + (<i class="v">g</i> − 1)<i class="v">m</i>/<i class="v">g</i>.</p></div>
 <div class="pf"><p><b>Proof.</b> <i class="v">ax</i> ≡ <i class="v">b</i> (mod <i class="v">m</i>) means <i class="v">ax</i> − <i class="v">my</i> = <i class="v">b</i> for some integer <i class="v">y</i>: a linear Diophantine equation. By Chapter 4 it is solvable exactly when <i class="v">g</i> | <i class="v">b</i>, and by Theorem 4.2 every solution has <i class="v">x</i> = <i class="v">x</i><sub>0</sub> + <i class="v">t</i> · <i class="v">m</i>/<i class="v">g</i> for an integer <i class="v">t</i>. Two of these values land on the same mark exactly when <i class="v">m</i> divides (<i class="v">t</i> − <i class="v">t'</i>) · <i class="v">m</i>/<i class="v">g</i>, that is, when <i class="v">g</i> | <i class="v">t</i> − <i class="v">t'</i>. So <i class="v">t</i> = 0, 1, …, <i class="v">g</i> − 1 give all the different marks.</p></div>
 <p><b>The jetty gate:</b> 3<i class="v">x</i> ≡ 4 (mod 7). Here gcd(3, 7) = 1, so there is one solution: multiply by 3<sup>−1</sup> = 5 to get <i class="v">x</i> ≡ 20 ≡ 6. Check: 3 · 6 = 18 ≡ 4.</p>
 </div>
 <div>
-<h3>Try it: the times table of a clock</h3>
+<h3 id="std-multtable">Try it: the times table of a clock <a class="std" href="glossary.html#g-multtable"><span class="std-k">standard name</span> the multiplication table modulo <i class="v">m</i></a></h3>
 <div class="ctrl" style="margin-top:0">
 <div><label for="tm">Clock (m)</label><select id="tm"></select></div>
 </div>
@@ -271,6 +271,8 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <ol class="log" id="llog" aria-label="Moves at this gate"></ol>
 </div>
 </div></section>
+<section class="band" id="boss"><div class="wrap"><aside class="box boss" aria-labelledby="boss-h"><span class="nk">Boss Problem</span><h3 id="boss-h">The harbor's last gate</h3><p>The last gate of the harbor has a 50-mark dial and three inscriptions: 35<i class="v">x</i> ≡ 10, 35<i class="v">x</i> ≡ 12 and 17<i class="v">x</i> ≡ 9 (mod 50). For each one, say how many marks solve it and find them all, or prove that none does.</p><p class="small">The whole class plays against El Gran Pesado: every crew works on it together, and when every crew has it, the next land opens on the class map.</p><details><summary>Answer key</summary><p>gcd(35, 50) = 5 divides 10, so 35<i class="v">x</i> ≡ 10 has 5 solutions (Theorem 6.7): divide by 5 to get 7<i class="v">x</i> ≡ 2 (mod 10); 7 · 3 = 21 ≡ 1, so <i class="v">x</i> ≡ 6 (mod 10): 6, 16, 26, 36, 46. 35<i class="v">x</i> ≡ 12 has none, since 5 does not divide 12. gcd(17, 50) = 1 and 17 · 3 = 51 ≡ 1, so 17<sup>−1</sup> = 3 and <i class="v">x</i> ≡ 27 (check: 17 · 27 = 459 = 9 · 50 + 9).</p></details></aside></div></section>
+
 
 <section class="band" id="digits"><div class="wrap two">
 <div>
@@ -328,7 +330,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <div class="box lab"><h3>Lab note: ID numbers in the lab</h3>
 <p style="margin:0">The CAS check digit uses weights 1, 2, 3, 4, … on the 10-clock. Weights 2, 4, 5, 6 and 8 are not units mod 10, so some typos slip through: the fifth digit to the left of the check digit has weight 5, so it can be off by 2 and nobody notices. Chemists rely on other checks too, like the formula and the name. Navigator problem 5 finds every blind spot.</p></div>
 <div class="box tool"><h3>Field Station</h3><p style="margin:0">Where check digits are used: barcodes and books, card numbers, chemical IDs, and a computer clock that runs out in 2038. <a class="btn" href="field.html#ch6">Open the Field Station</a></p></div>
-<div class="box tool"><h3>Studio corner</h3><p style="margin:0">Inverses in disguise: the <a href="cipher.html#affine">affine cipher</a> multiplies letters on the 26-clock, and a key can be undone exactly when it has an inverse. Scramble a picture by multiplying pixel positions in the <a href="pixels.html#scramble">Pixel Room</a>, and see why only some multipliers can be unscrambled.</p></div>
+<div class="box tool"><h3>Studio corner</h3><p style="margin:0">Inverses in disguise: the <a href="cipher.html#affine">affine cipher</a> multiplies letters on the 26-clock, and a key can be undone exactly when it has an inverse. Scramble a picture by multiplying pixel positions in the <a href="studio.html#scramble">Pixel Room</a>, and see why only some multipliers can be unscrambled.</p></div>
 </div>
 </div></section>
 
@@ -455,7 +457,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <footer class="band"><div class="wrap">Modular Worlds, Chapter 6 · draft · UCI Math CEO<br><span class="credit">Watercolor style after Roberto Forero's illustrations for Math CEO.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
-<script src="book.js?v=6d79fd461d"></script>
+<script src="book.js?v=d82a0d4aa5"></script>
 <script src="hands.js?v=a399e3dae4"></script>
 <script>
 {

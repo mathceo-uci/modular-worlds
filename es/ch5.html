@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=0fca042d4f" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
 <link href="../hands.css?v=523d18459a" rel="stylesheet">
 <style>
 .sieve{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:10px 0}
@@ -46,7 +46,7 @@
 </head>
 <body>
 <nav aria-label="Secciones del capítulo" class="toc"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Desembarco</a><a href="#explore">Explora</a><a href="#prophecies">Profecías</a><a href="#theory">Primos para siempre</a><a href="#fta">De una sola manera</a><a href="#arena">Mercado de Hilbert</a><a href="#doors">Puertas y números perfectos</a><a href="#count">¿Cuántos?</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#code">Misión de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Bitácora del barco</a><!-- /story:nav -->
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Desembarco</a><a href="#explore">Explora</a><a href="#prophecies">Profecías</a><a href="#theory">Primos para siempre</a><a href="#fta">De una sola manera</a><a href="#arena">Mercado de Hilbert</a><a href="#boss">Jefe</a><a href="#doors">Puertas y números perfectos</a><a href="#count">¿Cuántos?</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#code">Misión de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Bitácora del barco</a><!-- /story:nav -->
 </div></nav>
 <figure class="opener"><img alt="Acuarela de los Picos Primos al amanecer: un anillo de seis montañas azul violeta, cada cumbre con un poco de nieve y un banderín numerado 2, 3, 5, 7, 11 y 13, bajo un suave cielo de amanecer durazno y rosa con un sol amarillo. En los campos verdes en terrazas, abajo, una cuadrícula de parcelas numeradas del 1 al 30 está marcada con cruces, salvo por piedras redondas en los primos. Un letrero junto al sendero dice: PICOS PRIMOS, MERCADO DE HILBERT 1, 5, 9, 13, …, cada piedra irrompible." height="800" src="../art/ch5.jpg" width="1600"></figure>
 <header class="band hero" id="landing"><div class="wrap">
@@ -70,7 +70,7 @@
 </div>
 </div>
 <section aria-labelledby="sv-h" class="forge">
-<h3 id="sv-h" style="margin:0 0 4px">Los campos de la criba</h3>
+<h3 id="sv-h" style="margin:0 0 4px">Los campos de la criba <a class="std" href="glossary.html#g-sieve"><span class="std-k">nombre estándar</span> la criba de Eratóstenes</a></h3>
 <p class="small" style="margin:0">Encuentra el siguiente número que nadie ha tachado. Es primo. Luego tacha todos sus múltiplos. Repite.</p>
 <div class="ctrl" style="margin-top:8px">
 <div><label for="sN">Campos</label><select id="sN"><option value="50">1 a 50</option><option value="100">1 a 100</option><option selected value="120">1 a 120</option><option value="200">1 a 200</option><option value="1000">1 a 1000 (compacta)</option></select></div>
@@ -143,7 +143,7 @@
 <section class="band"><div class="wrap"><h2>Ejemplo resuelto y ponte a prueba: ¿es primo?</h2><div class="exgrid"><div class="ex"><h3>Ejemplo 5.1: ¿es primo 437?</h3><p><b>Solución.</b> √437 ≈ 20.9, así que por la Proposición 5.3 solo probamos los primos 2, 3, 5, 7, 11, 13, 17, 19. El último funciona: 437 = 19 · 23. Compuesto.</p></div></div><div class="box cy"><h3>Ponte a prueba</h3><p class="small" style="margin:0 0 4px">Escribe una respuesta y presiona Comprobar. Si todavía no es correcta, aparece una pista.</p><div class="cyq" data-a="17" data-hint="Prueba los primos hasta √391 ≈ 19.8." data-kind="num" data-show="17 (391 = 17 · 23)"><label for="cy26">¿Cuál es el menor factor primo de 391?</label><div class="row2"><input autocomplete="off" id="cy26"><button class="ck">Comprobar</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="sí" data-hint="Prueba los primos hasta 31, ya que 31² = 961 y 37² = 1369." data-kind="word" data-show="sí"><label for="cy27">¿Es primo 997? (sí o no)</label><div class="row2"><input autocomplete="off" id="cy27"><button class="ck">Comprobar</button></div><div aria-live="polite" class="fb"></div></div></div></div></section>
 <section class="band alt" id="fta"><div class="wrap two">
 <div>
-<h2>De una sola manera: la ley de la montaña <span class="path core">Esencial</span></h2>
+<h2 id="std-fta">De una sola manera: la ley de la montaña <a class="std" href="glossary.html#g-fta"><span class="std-k">nombre estándar</span> factorización única</a> <span class="path core">Esencial</span></h2>
 <p>En el Examen de Entrada rompiste la profecía "si <i class="v">a</i> | <i class="v">bc</i> entonces <i class="v">a</i> | <i class="v">b</i> o <i class="v">a</i> | <i class="v">c</i>" (6 divide a 4 · 9 pero ni a 4 ni a 9). Aquí está su reparación.</p>
 <div class="box thm"><h3>Lema 5.4 (lema de Euclides para primos)</h3>
 <p style="margin:0">Si un primo <i class="v">p</i> divide a <i class="v">ab</i>, entonces <i class="v">p</i> | <i class="v">a</i> o <i class="v">p</i> | <i class="v">b</i>. Más en general, si <i class="v">p</i> divide a un producto de varios números, divide a alguno de ellos.</p></div>
@@ -155,7 +155,7 @@
 <p><b>Unicidad.</b> Supón que algún número tiene dos factorizaciones en primos distintas, y sea <i class="v">n</i> el menor de esos números: <i class="v">n</i> = <i class="v">p</i><sub>1</sub>⋯<i class="v">p</i><sub>r</sub> = <i class="v">q</i><sub>1</sub>⋯<i class="v">q</i><sub>s</sub>. El primo <i class="v">p</i><sub>1</sub> divide al producto de las <i class="v">q</i>, así que por el Lema 5.4 divide a algún <i class="v">q</i><sub>j</sub>. Como <i class="v">q</i><sub>j</sub> es primo, <i class="v">p</i><sub>1</sub> = <i class="v">q</i><sub>j</sub>. Cancélalo en ambos lados: <i class="v">n</i>/<i class="v">p</i><sub>1</sub> es menor que <i class="v">n</i> y todavía tiene dos factorizaciones distintas. Eso contradice la elección de <i class="v">n</i>.</p></div>
 </div>
 <div>
-<h3>Dónde hace trampa el Mercado</h3>
+<h3 id="std-hilbert">Dónde hace trampa el Mercado <a class="std" href="glossary.html#g-hilbert"><span class="std-k">nombre estándar</span> números de Hilbert, donde falla la factorización única</a></h3>
 <p>El Mercado de Hilbert solo comercia con <b>pesos del Libro</b>, los números 1, 5, 9, 13, 17, 21, … que dejan residuo 1 al dividirlos entre 4. El producto de dos pesos del Libro es otra vez un peso del Libro, así que el Mercado puede multiplicar. Llama <b>primo del Libro</b> a un peso del Libro mayor que 1 que no es producto de dos pesos del Libro más pequeños.</p>
 <figure class="spot"><img alt="Acuarela de un puesto de mercado con un toldo a rayas. Una piedra con la etiqueta 441 está sobre dos canastas: una tiene las piedras doradas 9 y 49, la otra las piedras doradas 21 y 21." height="600" loading="lazy" src="../art/spots/c5_market.jpg" width="1200"><figcaption>En el Mercado de Hilbert, 441 se rompe de dos maneras: 9 · 49 y 21 · 21.</figcaption></figure>
 <p>Entonces 9, 21 y 49 son todos primos del Libro (3 y 7 no son pesos del Libro), y</p>
@@ -191,6 +191,7 @@
 <ul aria-label="Maneras encontradas" class="found" id="hfound"></ul>
 </div>
 </div></section>
+<section class="band" id="boss"><div class="wrap"><aside aria-labelledby="boss-h" class="box boss"><span class="nk">Problema jefe</span><h3 id="boss-h">Los picos del otro tipo</h3><p>Demuestra que hay infinitos primos que dejan residuo 3 al dividirlos entre 4. Pista del Mercado de Hilbert: ¿qué tipo de número obtienes al multiplicar números que dejan residuo 1?</p><p class="small">Toda la clase juega contra El Gran Pesado: todas las tripulaciones lo trabajan juntas, y cuando todas lo tienen, la siguiente tierra se abre en el mapa de la clase.</p><details><summary>Clave de respuestas</summary><p>Supón que <i class="v">p</i><sub>1</sub>, …, <i class="v">p</i><sub><i class="v">k</i></sub> fueran todos, y sea <i class="v">N</i> = 4<i class="v">p</i><sub>1</sub>⋯<i class="v">p</i><sub><i class="v">k</i></sub> − 1, que deja residuo 3. <i class="v">N</i> es impar, así que todo factor primo deja residuo 1 o 3. Un producto de números de la forma 4<i class="v">m</i> + 1 vuelve a tener esa forma (el álgebra del Teorema 1.3), así que no todos los factores primos de <i class="v">N</i> dejan residuo 1: algún primo <i class="v">q</i> que deja residuo 3 divide a <i class="v">N</i>. Pero <i class="v">q</i> es uno de los <i class="v">p</i><sub><i class="v">i</i></sub>, así que divide a 4<i class="v">p</i><sub>1</sub>⋯<i class="v">p</i><sub><i class="v">k</i></sub> − <i class="v">N</i> = 1: contradicción.</p></details></aside></div></section>
 <section class="band alt" id="doors"><div class="wrap two">
 <div>
 <h2>Misión secundaria: regresan las Cien Puertas <span class="path ext">Semestre</span></h2>
@@ -237,7 +238,7 @@
 <tbody><tr><td>100</td><td>25</td><td>22</td></tr><tr><td>1,000</td><td>168</td><td>145</td></tr><tr><td>10,000</td><td>1,229</td><td>1,086</td></tr><tr><td>100,000</td><td>9,592</td><td>8,686</td></tr></tbody></table>
 </div>
 <div>
-<h3>Pruébalo: cuenta los picos</h3>
+<h3 id="std-primepi">Pruébalo: cuenta los picos <a class="std" href="glossary.html#g-primepi"><span class="std-k">nombre estándar</span> la función contadora de primos π(<i class="v">x</i>)</a></h3>
 <div class="ctrl" style="margin-top:0">
 <div><label for="px">x hasta</label><select id="px"><option value="100">100</option><option value="1000">1,000</option><option selected value="10000">10,000</option><option value="100000">100,000</option></select></div>
 </div>
@@ -254,7 +255,7 @@
 <p><b>Bagdad, siglo IX.</b> Thābit ibn Qurra encontró una regla que construye pares de números <b>amigos</b>, dos números en los que cada uno es la suma de los divisores propios del otro, como 220 y 284.</p>
 <p><b>París y Berlín, de 1644 a 1849.</b> Marin Mersenne hizo una lista de exponentes <i class="v">p</i> que, según él, hacen primo a 2<sup><i class="v">p</i></sup> − 1, con algunos errores. Leonhard Euler demostró que todo número perfecto par viene de un primo de Mersenne; la demostración se publicó después de su muerte.</p>
 <p><b>Gotinga, de 1792 a 1896.</b> Siendo adolescente, Carl Friedrich Gauss contó primos en tablas y adivinó el Teorema de los Números Primos. Jacques Hadamard y Charles de la Vallée Poussin lo demostraron, cada uno por su lado, en 1896.</p>
-<p><b>Hoy.</b> En noviembre de 2026, el mayor primo conocido es 2<sup>136,279,841</sup> − 1, con 41,024,320 dígitos. Luke Durant lo encontró en octubre de 2024 a través de GIMPS, un proyecto de voluntarios que busca primos de Mersenne.</p>
+<p><b>Hoy.</b> En noviembre de 2026, el mayor primo conocido es 2<sup>136,279,841</sup> − 1, con 41,024,320 dígitos. Luke Durant lo encontró en octubre de 2024 a través de <a href="https://www.mersenne.org/">GIMPS</a>, un proyecto de voluntarios que busca primos de Mersenne. Los récords caen: revisa la página de GIMPS para ver el más reciente.</p>
 </div>
 <aside class="box thm">
 <h3>Discútelo con tu tripulación</h3>
@@ -329,8 +330,8 @@
 <section class="band"><div class="wrap pager"><a href="ch4.html">← Capítulo 4: El Delta Diofántico</a><a href="index.html">Contenido</a><a href="ch6.html">Capítulo 6: El Puerto del Reloj →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 5 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=592b3bcdf0"></script>
-<script src="hands.js?v=f6e701d051"></script>
+<script src="book.js?v=d82a0d4aa5"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$,esc}=MW;
@@ -561,8 +562,8 @@ const SETUP=`def sieve(n):
 MW.cells($('#cells'),CELLS,{setup:SETUP,status:$('#pystat')});
 }
 </script>
-<script src="notes.js?v=dfdd5812a1"></script>
-<script src="hands-ch5.js?v=7bca684a55"></script>
-<script src="practice.js?v=abb284ee81"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="hands-ch5.js?v=bac44e9ea1"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
 </body>
 </html>

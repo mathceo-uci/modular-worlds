@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="book.css?v=0fca042d4f">
+<link rel="stylesheet" href="book.css?v=1ad5849aa3">
 <link rel="stylesheet" href="hands.css?v=523d18459a">
 <style>
 .bk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -19,7 +19,7 @@
 <body>
 
 <nav class="toc" aria-label="Chapter sections"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Landing</a><a href="#explore">Explore</a><a href="#prophecies">Prophecies</a><a href="#theory">Theory</a><a href="#arena">Arena</a><a href="#culture">Culture</a><a href="#problems">Problems</a><a href="#code">Code quest</a><a href="#logbook">Logbook</a><!-- story:nav --><a href="#shiplog">Ship's log</a><!-- /story:nav --><a href="studio.html">Studio</a>
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Landing</a><a href="#explore">Explore</a><a href="#prophecies">Prophecies</a><a href="#theory">Theory</a><a href="#arena">Arena</a><a href="#boss">Boss</a><a href="#culture">Culture</a><a href="#problems">Problems</a><a href="#code">Code quest</a><a href="#logbook">Logbook</a><!-- story:nav --><a href="#shiplog">Ship's log</a><!-- /story:nav --><a href="studio.html">Studio</a>
 </div></nav>
 
 <figure class="opener"><img src="art/ch2.jpg" width="1600" height="800" alt="Watercolor of Ammonia Bay: steam rises from vents on golden cliffs above a turquoise bay. A boardwalk runs past posts numbered 13 to 25; blue lanterns hang on 13, 17, 21 and 25, green lanterns on 13, 19 and 25, and posts 13 and 25, which have both, glow gold. An ammonia molecule, N with three H, floats by the words AMMONIA BAY."></figure>
@@ -43,7 +43,7 @@
 </div>
 
 <section class="forge" aria-labelledby="col-h">
-<h3 id="col-h" style="margin:0 0 4px">Book collision</h3>
+<h3 id="col-h" style="margin:0 0 4px">Book collision <a class="std" href="glossary.html#g-collision"><span class="std-k">standard name</span> common terms of two arithmetic progressions</a></h3>
 <p class="small" style="margin:0 0 10px">Each Book starts at a weight and climbs by a step. Shared weights light up.</p>
 <div class="bk">
 <div class="pan"><h3>Book A</h3>
@@ -75,7 +75,7 @@
 
 <section class="band" id="explore"><div class="wrap two">
 <div>
-<h2>Explore: when do two Books meet? <span class="path core">Core</span></h2>
+<h2 id="std-simulcong">Explore: when do two Books meet? <a class="std" href="glossary.html#g-simulcong"><span class="std-k">standard name</span> a pair of simultaneous congruences</a> <span class="path core">Core</span></h2>
 <p>Water's Book is 9, 13, 17, … (start 9, step 4). Ammonia's Book is 13, 19, 25, … (start 13, step 6), because 7 + 3<i class="v">h</i> grows by 6 when each hydrogen grows by 2.</p>
 <figure class="spot"><img src="art/spots/c2_ammonia.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of three ammonia molecules over a yellow, steamy bay: a blue N chip weighing 7 with three pink H chips. The hydrogens weigh 2, then 4, then 6, and the boards below read 13, 19 and 25."><figcaption>Three hydrogens, each 2 heavier: the ammonia Book grows by 6.</figcaption></figure>
 <ol>
@@ -108,12 +108,12 @@
 <div class="box thm"><h3>Theorem 2.1 (common multiples)</h3>
 <p style="margin:0">Every common multiple of <i class="v">a</i> and <i class="v">b</i> is a multiple of lcm(<i class="v">a</i>, <i class="v">b</i>).</p></div>
 <div class="pf"><p><b>Proof.</b> Let <i class="v">L</i> = lcm(<i class="v">a</i>, <i class="v">b</i>) and let <i class="v">M</i> be a common multiple. Divide: <i class="v">M</i> = <i class="v">qL</i> + <i class="v">r</i> with 0 ≤ <i class="v">r</i> &lt; <i class="v">L</i> (Theorem 1.1). Both <i class="v">a</i> and <i class="v">b</i> divide <i class="v">M</i> and <i class="v">qL</i>, so they divide <i class="v">r</i>. If <i class="v">r</i> &gt; 0 it would be a positive common multiple smaller than <i class="v">L</i>. So <i class="v">r</i> = 0.</p></div>
-<div class="box thm"><h3>Theorem 2.2 (once met, always met)</h3>
+<div class="box thm"><h3 id="std-period">Theorem 2.2 (once met, always met) <a class="std" href="glossary.html#g-period"><span class="std-k">standard name</span> common terms repeat with period lcm</a></h3>
 <p style="margin:0">If <i class="v">x</i> is in two Books with steps <i class="v">d</i> and <i class="v">e</i>, then the shared weights from <i class="v">x</i> on are exactly <i class="v">x</i>, <i class="v">x</i> + <i class="v">L</i>, <i class="v">x</i> + 2<i class="v">L</i>, …, where <i class="v">L</i> = lcm(<i class="v">d</i>, <i class="v">e</i>).</p></div>
 <div class="pf"><p><b>Proof.</b> A number <i class="v">y</i> ≥ <i class="v">x</i> is in both Books exactly when <i class="v">d</i> | <i class="v">y</i> − <i class="v">x</i> and <i class="v">e</i> | <i class="v">y</i> − <i class="v">x</i> (it is already past both starts). By Theorem 2.1 that happens exactly when <i class="v">L</i> | <i class="v">y</i> − <i class="v">x</i>.</p></div>
 </div>
 <div>
-<div class="box thm"><h3>Theorem 2.3 (a test for never)</h3>
+<div class="box thm"><h3 id="std-gcdtest">Theorem 2.3 (a test for never) <a class="std" href="glossary.html#g-gcdtest"><span class="std-k">standard name</span> a necessary condition: gcd divides the difference of the starts</a></h3>
 <p style="margin:0">If the Books with starts <i class="v">s</i>, <i class="v">t</i> and steps <i class="v">d</i>, <i class="v">e</i> share a weight, then gcd(<i class="v">d</i>, <i class="v">e</i>) divides <i class="v">s</i> − <i class="v">t</i>.</p></div>
 <div class="pf"><p><b>Proof.</b> If <i class="v">s</i> + <i class="v">id</i> = <i class="v">t</i> + <i class="v">je</i>, then <i class="v">s</i> − <i class="v">t</i> = <i class="v">je</i> − <i class="v">id</i>. Let <i class="v">g</i> = gcd(<i class="v">d</i>, <i class="v">e</i>). It divides <i class="v">d</i> and <i class="v">e</i>, so it divides <i class="v">je</i> − <i class="v">id</i>.</p></div>
 <p><b>Using it backwards (the contrapositive):</b> if gcd(<i class="v">d</i>, <i class="v">e</i>) does not divide <i class="v">s</i> − <i class="v">t</i>, the Books never meet. For 4<i class="v">n</i> + 1 and 4<i class="v">n</i> + 3: gcd(4, 4) = 4 does not divide 2. Vault card V2 is <b>broken</b>.</p>
@@ -151,6 +151,8 @@
 <div style="text-align:center"><button id="rnext">Next pair</button></div>
 </div>
 </div></section>
+<section class="band" id="boss"><div class="wrap"><aside class="box boss" aria-labelledby="boss-h"><span class="nk">Boss Problem</span><h3 id="boss-h">Three Books in the harbor</h3><p>El Gran Pesado opens three Books: A starts at 5 with step 6, B starts at 7 with step 10, C starts at 1 with step 15. Which pairs of Books ever share a weight? For each pair that does, give the first shared weight and all the others; for each pair that doesn't, prove it never will. Is there a weight in all three?</p><p class="small">The whole class plays against El Gran Pesado: every crew works on it together, and when every crew has it, the next land opens on the class map.</p><details><summary>Answer key</summary><p>A and B: gcd(6, 10) = 2 divides 7 − 5 = 2, and 17 is in both (17 = 5 + 2 · 6 = 7 + 10), so the shared weights are 17, 47, 77, …, every lcm(6, 10) = 30 (Theorem 2.2). A and C: gcd(6, 15) = 3 does not divide 5 − 1 = 4, so never (Theorem 2.3). B and C: gcd(10, 15) = 5 does not divide 7 − 1 = 6, so never. So no weight is in all three.</p></details></aside></div></section>
+
 
 <section class="band" id="culture"><div class="wrap two">
 <div>
@@ -174,6 +176,7 @@
 <details><summary>Answer</summary>3 and 18; 6 and 36; 1 and 91.</details></li><li>Do the Books (start 5, step 6) and (start 8, step 9) meet? If so, where first?
 <details><summary>Answer</summary>Yes: gcd(6, 9) = 3 divides 3. First shared weight 17, then every 18.</details></li><li>Carbon weighs 3 in a far land, so methane (one carbon, four equal even hydrogens) weighs 3 + 4<i class="v">h</i>. Show that methane never shares a weight with water.<details><summary>Answer</summary>Methane weighs 3 + 4<i class="v">h</i>, which leaves remainder 3 when divided by 4. Water weights leave remainder 1.</details></li><li>Find gcd(84, 120) and lcm(84, 120).<details><summary>Answer</summary>12 and 840.</details></li><li>Find gcd(17, 51) and lcm(17, 51).<details><summary>Answer</summary>17 and 51, since 17 | 51.</details></li><li>Two lighthouses flash together, then every 8 and every 12 seconds. When do they next flash together?<details><summary>Answer</summary>After lcm(8, 12) = 24 seconds.</details></li><li>Do the Books (start 4, step 10) and (start 9, step 15) meet? Where first?<details><summary>Answer</summary>Yes: 4, 14, 24 and 9, 24. First at 24, then every 30.</details></li><li>Do the Books (start 2, step 8) and (start 5, step 12) meet?<details><summary>Answer</summary>Never: gcd(8, 12) = 4 does not divide 5 − 2 = 3.</details></li><li>List every positive number that divides both 60 and 84.<details><summary>Answer</summary>1, 2, 3, 4, 6, 12: the divisors of gcd(60, 84) = 12.</details></li><li>Find two different pairs of numbers with gcd 6 and lcm 72.<details><summary>Answer</summary>For example 6 and 72, or 18 and 24.</details></li><li>List the first three weights shared by the Books (start 3, step 5) and (start 1, step 7).<details><summary>Answer</summary>8, 43, 78: every lcm(5, 7) = 35 from 8.</details></li></ol></div><div class="tier"><h3>Navigator</h3><ol><li>Prove that if <i class="v">a</i> | <i class="v">b</i>, then lcm(<i class="v">a</i>, <i class="v">b</i>) = <i class="v">b</i> and gcd(<i class="v">a</i>, <i class="v">b</i>) = <i class="v">a</i>.<details><summary>Hint</summary>If <i class="v">b</i> = <i class="v">a</i><i class="v">k</i>, then <i class="v">a</i> divides both numbers and no bigger number divides <i class="v">a</i>. And <i class="v">b</i> is a multiple of both.</details></li><li>Prove that a number is in both the water and ammonia Books if and only if it is at least 13 and leaves remainder 1 when divided by 12.<details><summary>Hint</summary>Shared weights start at 13 and repeat every lcm(4, 6) = 12 (Theorem 2.2).</details></li><li>Three Books: water (step 4), ammonia (step 6) and a Book with start 13 and step 10. Find all their shared weights and prove your answer.
 <details><summary>Answer</summary>13, 73, 133, …: every 60 = lcm(4, 6, 10), starting at 13.</details></li><li>Prove that two consecutive shared weights of two Books (steps <i class="v">d</i> and <i class="v">e</i>) differ by exactly lcm(<i class="v">d</i>, <i class="v">e</i>).<details><summary>Hint</summary>The difference of two shared weights is a common multiple of <i class="v">d</i> and <i class="v">e</i> (Theorem 2.1).</details></li><li>Prove that gcd(<i class="v">n</i>, <i class="v">n</i> + 1) = 1 for every positive <i class="v">n</i>.<details><summary>Hint</summary>A common divisor divides the difference, which is 1.</details></li><li>Prove: if gcd(<i class="v">a</i>, <i class="v">b</i>) = <i class="v">d</i>, then gcd(<i class="v">a</i>/<i class="v">d</i>, <i class="v">b</i>/<i class="v">d</i>) = 1.<details><summary>Hint</summary>If <i class="v">k</i> divides both <i class="v">a</i>/<i class="v">d</i> and <i class="v">b</i>/<i class="v">d</i>, then <i class="v">k</i><i class="v">d</i> divides <i class="v">a</i> and <i class="v">b</i>.</details></li></ol></div><div class="tier"><h3>Cartographer</h3><ol><li>Conjecture a formula linking gcd(<i class="v">a</i>, <i class="v">b</i>), lcm(<i class="v">a</i>, <i class="v">b</i>) and <i class="v">ab</i>. Test it on twenty pairs. (You will prove it in Chapter 5.)</li><li>Prove the converse of Theorem 2.3 for the special case gcd(<i class="v">d</i>, <i class="v">e</i>) = 1 and <i class="v">e</i> ≤ 5, by checking remainders.</li><li>Which pairs of Books meet at their very first pages? Describe all of them.</li></ol></div></div>
+<aside class="box tool" style="margin-top:20px"><h3>Puzzle break</h3><p style="margin:0"><a href="games.html#fog">Factor Fog</a>: a secret number hides in the fog, and each lamp you light shows its gcd with your guess. Which first guess tells you the most, and why?</p></aside>
 </div></section>
 
 <section class="band" id="code"><div class="wrap">
@@ -231,7 +234,7 @@
 <footer class="band"><div class="wrap">Modular Worlds, Chapter 2 · draft · UCI Math CEO<br><span class="credit">Watercolor style after Roberto Forero's illustrations for Math CEO.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
-<script src="book.js?v=6d79fd461d"></script>
+<script src="book.js?v=d82a0d4aa5"></script>
 <script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
