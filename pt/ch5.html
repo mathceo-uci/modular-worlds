@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=0fca042d4f" rel="stylesheet">
+<link href="../book.css?v=6ec1c9ec35" rel="stylesheet">
 <link href="../hands.css?v=523d18459a" rel="stylesheet">
 <style>
 .sieve{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:10px 0}
@@ -70,7 +70,7 @@
 </div>
 </div>
 <section aria-labelledby="sv-h" class="forge">
-<h3 id="sv-h" style="margin:0 0 4px">Os campos do crivo</h3>
+<h3 id="sv-h" style="margin:0 0 4px">Os campos do crivo <a class="std" href="glossary.html#g-sieve"><span class="std-k">nome padrão</span> o crivo de Eratóstenes</a></h3>
 <p class="small" style="margin:0">Encontre o próximo número que ninguém riscou. Ele é primo. Depois risque todos os múltiplos dele. Repita.</p>
 <div class="ctrl" style="margin-top:8px">
 <div><label for="sN">Campos</label><select id="sN"><option value="50">1 a 50</option><option value="100">1 a 100</option><option selected value="120">1 a 120</option><option value="200">1 a 200</option><option value="1000">1 a 1000 (compacto)</option></select></div>
@@ -143,7 +143,7 @@
 <section class="band"><div class="wrap"><h2>Exemplo resolvido e teste-se: testando primos</h2><div class="exgrid"><div class="ex"><h3>Exemplo 5.1: 437 é primo?</h3><p><b>Solução.</b> √437 ≈ 20,9, então, pela Proposição 5.3, só testamos os primos 2, 3, 5, 7, 11, 13, 17, 19. O último funciona: 437 = 19 · 23. Composto.</p></div></div><div class="box cy"><h3>Teste-se</h3><p class="small" style="margin:0 0 4px">Digite uma resposta e aperte Conferir. Aparece uma dica se ainda não estiver certo.</p><div class="cyq" data-a="17" data-hint="Teste os primos até √391 ≈ 19,8." data-kind="num" data-show="17 (391 = 17 · 23)"><label for="cy26">Qual é o menor fator primo de 391?</label><div class="row2"><input autocomplete="off" id="cy26"><button class="ck">Conferir</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="sim" data-hint="Teste os primos até 31, já que 31² = 961 e 37² = 1369." data-kind="word" data-show="sim"><label for="cy27">997 é primo? (sim ou não)</label><div class="row2"><input autocomplete="off" id="cy27"><button class="ck">Conferir</button></div><div aria-live="polite" class="fb"></div></div></div></div></section>
 <section class="band alt" id="fta"><div class="wrap two">
 <div>
-<h2>Um jeito só: a lei da montanha <span class="path core">Essencial</span></h2>
+<h2 id="std-fta">Um jeito só: a lei da montanha <a class="std" href="glossary.html#g-fta"><span class="std-k">nome padrão</span> fatoração única</a> <span class="path core">Essencial</span></h2>
 <p>No Exame de Admissão você quebrou a profecia “se <i class="v">a</i> | <i class="v">bc</i>, então <i class="v">a</i> | <i class="v">b</i> ou <i class="v">a</i> | <i class="v">c</i>” (6 divide 4 · 9, mas não divide nem 4 nem 9). Aqui está o conserto.</p>
 <div class="box thm"><h3>Lema 5.4 (lema de Euclides para primos)</h3>
 <p style="margin:0">Se um primo <i class="v">p</i> divide <i class="v">ab</i>, então <i class="v">p</i> | <i class="v">a</i> ou <i class="v">p</i> | <i class="v">b</i>. Mais geralmente, se <i class="v">p</i> divide um produto de vários números, divide um deles.</p></div>
@@ -155,7 +155,7 @@
 <p><b>Unicidade.</b> Suponha que algum número tenha duas fatorações em primos diferentes, e seja <i class="v">n</i> o menor desses números: <i class="v">n</i> = <i class="v">p</i><sub>1</sub>⋯<i class="v">p</i><sub>r</sub> = <i class="v">q</i><sub>1</sub>⋯<i class="v">q</i><sub>s</sub>. O primo <i class="v">p</i><sub>1</sub> divide o produto dos <i class="v">q</i>, então, pelo Lema 5.4, divide algum <i class="v">q</i><sub>j</sub>. Como <i class="v">q</i><sub>j</sub> é primo, <i class="v">p</i><sub>1</sub> = <i class="v">q</i><sub>j</sub>. Cancele-o dos dois lados: <i class="v">n</i>/<i class="v">p</i><sub>1</sub> é menor que <i class="v">n</i> e ainda tem duas fatorações diferentes. Isso contradiz a escolha de <i class="v">n</i>.</p></div>
 </div>
 <div>
-<h3>Onde o Mercado trapaceia</h3>
+<h3 id="std-hilbert">Onde o Mercado trapaceia <a class="std" href="glossary.html#g-hilbert"><span class="std-k">nome padrão</span> números de Hilbert, onde a fatoração única falha</a></h3>
 <p>O Mercado de Hilbert só negocia <b>pesos do Livro</b>, os números 1, 5, 9, 13, 17, 21, … que deixam resto 1 na divisão por 4. Um produto de dois pesos do Livro é de novo um peso do Livro, então o Mercado consegue multiplicar. Chame um peso do Livro de <b>primo do Livro</b> se ele é maior que 1 e não é produto de dois pesos do Livro menores.</p>
 <figure class="spot"><img alt="Aquarela de uma barraca de mercado com toldo listrado. Uma pedra com o rótulo 441 fica acima de dois cestos: um tem as pedras douradas 9 e 49, o outro as pedras douradas 21 e 21." height="600" loading="lazy" src="../art/spots/c5_market.jpg" width="1200"><figcaption>No Mercado de Hilbert, o 441 se quebra de dois jeitos: 9 · 49 e 21 · 21.</figcaption></figure>
 <p>Então 9, 21 e 49 são todos primos do Livro (3 e 7 não são pesos do Livro), e</p>
@@ -237,7 +237,7 @@
 <tbody><tr><td>100</td><td>25</td><td>22</td></tr><tr><td>1,000</td><td>168</td><td>145</td></tr><tr><td>10,000</td><td>1,229</td><td>1,086</td></tr><tr><td>100,000</td><td>9,592</td><td>8,686</td></tr></tbody></table>
 </div>
 <div>
-<h3>Experimente: conte os picos</h3>
+<h3 id="std-primepi">Experimente: conte os picos <a class="std" href="glossary.html#g-primepi"><span class="std-k">nome padrão</span> a função de contagem de primos π(<i class="v">x</i>)</a></h3>
 <div class="ctrl" style="margin-top:0">
 <div><label for="px">x até</label><select id="px"><option value="100">100</option><option value="1000">1,000</option><option selected value="10000">10,000</option><option value="100000">100,000</option></select></div>
 </div>
@@ -329,8 +329,8 @@
 <section class="band"><div class="wrap pager"><a href="ch4.html">← Capítulo 4: O Delta Diofantino</a><a href="index.html">Sumário</a><a href="ch6.html">Capítulo 6: O Porto do Relógio →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 5 · rascunho · UCI Math CEO<br><span class="credit">Estilo aquarela inspirado nas ilustrações de Roberto Forero para o Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=17c5a967e8"></script>
-<script src="hands.js?v=67cfda1914"></script>
+<script src="book.js?v=c37de007f1"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$,esc}=MW;
@@ -561,8 +561,8 @@ const SETUP=`def sieve(n):
 MW.cells($('#cells'),CELLS,{setup:SETUP,status:$('#pystat')});
 }
 </script>
-<script src="notes.js?v=011c114ea0"></script>
-<script src="hands-ch5.js?v=38ab199785"></script>
-<script src="practice.js?v=0feca3eda1"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="hands-ch5.js?v=bac44e9ea1"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
 </body>
 </html>

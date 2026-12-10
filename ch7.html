@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="book.css?v=0fca042d4f">
+<link rel="stylesheet" href="book.css?v=6ec1c9ec35">
 <link rel="stylesheet" href="hands.css?v=523d18459a">
 <link rel="stylesheet" href="whatif.css?v=1bc66bfaf7">
 <style>
@@ -62,7 +62,7 @@
 </div>
 
 <section class="forge" aria-labelledby="tw-h">
-<h3 id="tw-h" style="margin:0 0 4px">The two-dial tower</h3>
+<h3 id="tw-h" style="margin:0 0 4px">The two-dial tower <a class="std" href="glossary.html#g-twodial"><span class="std-k">standard name</span> two congruences at once</a></h3>
 <p class="small" style="margin:0">Day 0 reads (0, 0). Each day both dials move one mark. The grid has a row for each mark of the first dial and a column for each mark of the second; each day writes its number into the cell of the pair it shows. Which cells ever get a number?</p>
 <div class="ctrl" style="margin-top:8px">
 <div><label for="tm1">First dial (m)</label><input id="tm1" type="number" min="2" max="16" value="3"></div>
@@ -90,7 +90,7 @@
 
 <section class="band" id="explore"><div class="wrap two">
 <div>
-<h2>Explore: read two clocks at once <span class="path core">Core</span></h2>
+<h2 id="std-syscong">Explore: read two clocks at once <a class="std" href="glossary.html#g-syscong"><span class="std-k">standard name</span> systems of congruences</a> <span class="path core">Core</span></h2>
 <p>A day <i class="v">x</i> shows the pair (<i class="v">x</i> mod <i class="v">m</i>, <i class="v">x</i> mod <i class="v">n</i>) on a tower with an <i class="v">m</i>-dial and an <i class="v">n</i>-dial. Day 0 shows (0, 0).</p>
 <figure class="spot"><img src="art/spots/c7_tower.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of a stepped stone tower by the sea with two dials. The 3-dial points to 2 and the 5-dial points to 3. The sign on top reads 8."><figcaption>Day 8 on the tower: 2 on the 3-dial, 3 on the 5-dial.</figcaption></figure>
 <ol>
@@ -120,7 +120,7 @@
 <p>A <b>system of congruences</b> asks for one integer <i class="v">x</i> that lands on a given mark of each clock:</p>
 <div class="math">x ≡ a (mod m)    and    x ≡ b (mod n).</div>
 <p>We start with clocks that share no factor, like 3 and 5. The first fact says that two such clocks together act like one big clock: if two days look the same on both dials, they look the same on the <i class="v">mn</i>-clock.</p>
-<div class="box thm"><h3>Lemma 7.1 (two clocks agree)</h3>
+<div class="box thm"><h3 id="std-coprimediv">Lemma 7.1 (two clocks agree) <a class="std" href="glossary.html#g-coprimediv"><span class="std-k">standard name</span> coprime divisors multiply</a></h3>
 <p style="margin:0">If gcd(<i class="v">m</i>, <i class="v">n</i>) = 1, <i class="v">m</i> | <i class="v">d</i> and <i class="v">n</i> | <i class="v">d</i>, then <i class="v">mn</i> | <i class="v">d</i>.</p></div>
 <div class="pf"><p><b>Proof.</b> Write <i class="v">d</i> = <i class="v">mk</i>. Then <i class="v">n</i> | <i class="v">mk</i> and gcd(<i class="v">n</i>, <i class="v">m</i>) = 1, so <i class="v">n</i> | <i class="v">k</i> by Euclid's lemma (Lemma 4.1). Write <i class="v">k</i> = <i class="v">nj</i>: then <i class="v">d</i> = <i class="v">mnj</i>.</p></div>
 <p>Without gcd 1 the lemma fails: 4 | 12 and 6 | 12, but 24 ∤ 12. That is why the 4-and-6 tower returns to (0, 0) after only 12 days.</p>
@@ -211,12 +211,12 @@
 <section class="band" id="general"><div class="wrap two">
 <div>
 <h2>When the clocks disagree <span class="path core">Core</span></h2>
-<div class="box thm"><h3>Theorem 7.3 (reading two clocks)</h3>
+<div class="box thm"><h3 id="std-gencrt">Theorem 7.3 (reading two clocks) <a class="std" href="glossary.html#g-gencrt"><span class="std-k">standard name</span> the Chinese Remainder Theorem for moduli that are not coprime</a></h3>
 <p style="margin:0">Let <i class="v">g</i> = gcd(<i class="v">m</i>, <i class="v">n</i>) and <i class="v">L</i> = lcm(<i class="v">m</i>, <i class="v">n</i>). The system <i class="v">x</i> ≡ <i class="v">a</i> (mod <i class="v">m</i>), <i class="v">x</i> ≡ <i class="v">b</i> (mod <i class="v">n</i>) has a solution if and only if <i class="v">g</i> | <i class="v">a</i> − <i class="v">b</i>. In that case its solutions are exactly one class mod <i class="v">L</i>.</p></div>
 <div class="pf"><p><b>Proof.</b> If <i class="v">x</i> is a solution, <i class="v">g</i> divides both <i class="v">x</i> − <i class="v">a</i> and <i class="v">x</i> − <i class="v">b</i>, so it divides their difference <i class="v">a</i> − <i class="v">b</i>. Conversely, suppose <i class="v">a</i> − <i class="v">b</i> = <i class="v">gk</i>. Bézout gives <i class="v">mu</i> + <i class="v">nv</i> = <i class="v">g</i>. Put <i class="v">x</i> = <i class="v">a</i> − <i class="v">muk</i>. Then <i class="v">x</i> ≡ <i class="v">a</i> (mod <i class="v">m</i>), and <i class="v">x</i> − <i class="v">b</i> = <i class="v">gk</i> − <i class="v">muk</i> = <i class="v">nvk</i>, so <i class="v">x</i> ≡ <i class="v">b</i> (mod <i class="v">n</i>).</p>
 <p>Two solutions differ by a common multiple of <i class="v">m</i> and <i class="v">n</i>, which is a multiple of <i class="v">L</i> (Theorem 2.1); and adding a multiple of <i class="v">L</i> keeps a solution a solution.</p></div>
 <p>This is Chapter 2's test for "never" (Theorem 2.3), now with a guarantee in the other direction and a formula. When <i class="v">g</i> = 1 it is Theorem 7.2.</p>
-<div class="box thm"><h3>Corollary 7.4 (many clocks)</h3>
+<div class="box thm"><h3 id="std-manycrt">Corollary 7.4 (many clocks) <a class="std" href="glossary.html#g-manycrt"><span class="std-k">standard name</span> the Chinese Remainder Theorem for several moduli</a></h3>
 <p style="margin:0">If the moduli <i class="v">m</i><sub>1</sub>, …, <i class="v">m</i><sub>r</sub> are <b>pairwise coprime</b> (every two of them have gcd 1), the system <i class="v">x</i> ≡ <i class="v">a</i><sub>i</sub> (mod <i class="v">m</i><sub>i</sub>), <i class="v">i</i> = 1, …, <i class="v">r</i>, has exactly one solution mod <i class="v">m</i><sub>1</sub><i class="v">m</i><sub>2</sub>⋯<i class="v">m</i><sub>r</sub>.</p></div>
 <div class="pf"><p><b>Proof.</b> Induction on <i class="v">r</i>. Solve the first <i class="v">r</i> − 1 congruences: by induction they are equivalent to one congruence <i class="v">x</i> ≡ <i class="v">c</i> (mod <i class="v">M</i>) with <i class="v">M</i> = <i class="v">m</i><sub>1</sub>⋯<i class="v">m</i><sub>r−1</sub>. A prime dividing both <i class="v">M</i> and <i class="v">m</i><sub>r</sub> would divide some <i class="v">m</i><sub>i</sub> (Lemma 5.4) and <i class="v">m</i><sub>r</sub>, which is impossible; so gcd(<i class="v">M</i>, <i class="v">m</i><sub>r</sub>) = 1. Now apply Theorem 7.2 to <i class="v">x</i> ≡ <i class="v">c</i> (mod <i class="v">M</i>) and <i class="v">x</i> ≡ <i class="v">a</i><sub>r</sub> (mod <i class="v">m</i><sub>r</sub>).</p></div>
 <p><b>"Pairwise" matters.</b> The moduli 4, 6 and 9 have no factor common to all three, yet <i class="v">x</i> ≡ 1 (mod 4), <i class="v">x</i> ≡ 0 (mod 6) has no solution at all: Prophecy 7.3 is <b>broken</b>.</p>
@@ -310,9 +310,9 @@
 
 <section class="band alt" id="roots"><div class="wrap two">
 <div>
-<h2>Side quest: splitting a clock <span class="path ext">Semester</span></h2>
+<h2 id="std-crtiso">Side quest: splitting a clock <a class="std" href="glossary.html#g-crtiso"><span class="std-k">standard name</span> ℤ/<i class="v">mn</i>ℤ ≅ ℤ/<i class="v">m</i>ℤ × ℤ/<i class="v">n</i>ℤ</a> <span class="path ext">Semester</span></h2>
 <p>The Chinese Remainder Theorem says more than "there is a solution". When gcd(<i class="v">m</i>, <i class="v">n</i>) = 1, the <i class="v">mn</i>-clock <i>is</i> the pair of clocks: each mark <i class="v">x</i> corresponds to exactly one pair (<i class="v">x</i> mod <i class="v">m</i>, <i class="v">x</i> mod <i class="v">n</i>), and adding or multiplying marks is the same as adding or multiplying the pairs one dial at a time (Theorem 6.2 on each dial). So a question about the big clock splits into two questions about small ones.</p>
-<div class="box thm"><h3>Proposition 7.6 (solutions multiply)</h3>
+<div class="box thm"><h3 id="std-rootsmult">Proposition 7.6 (solutions multiply) <a class="std" href="glossary.html#g-rootsmult"><span class="std-k">standard name</span> the number of roots is multiplicative</a></h3>
 <p style="margin:0">Let gcd(<i class="v">m</i>, <i class="v">n</i>) = 1 and let <i class="v">f</i>(<i class="v">x</i>) be a polynomial with integer coefficients. If <i class="v">f</i>(<i class="v">x</i>) ≡ 0 has <i class="v">s</i> solutions on the <i class="v">m</i>-clock and <i class="v">t</i> solutions on the <i class="v">n</i>-clock, then it has exactly <i class="v">st</i> solutions on the <i class="v">mn</i>-clock.</p></div>
 <div class="pf"><p><b>Proof.</b> <i class="v">mn</i> | <i class="v">f</i>(<i class="v">x</i>) exactly when <i class="v">m</i> | <i class="v">f</i>(<i class="v">x</i>) and <i class="v">n</i> | <i class="v">f</i>(<i class="v">x</i>) (Lemma 7.1). Whether <i class="v">m</i> | <i class="v">f</i>(<i class="v">x</i>) depends only on <i class="v">x</i> mod <i class="v">m</i> (Theorem 6.2), and similarly for <i class="v">n</i>. So <i class="v">x</i> is a solution on the <i class="v">mn</i>-clock exactly when its pair of marks is (a solution mod <i class="v">m</i>, a solution mod <i class="v">n</i>). There are <i class="v">st</i> such pairs, and each pair is exactly one mark of the <i class="v">mn</i>-clock (Theorem 7.2).</p></div>
 <div class="box thm"><h3>Corollary 7.7 (four square roots of 1)</h3>
@@ -450,7 +450,7 @@
 <footer class="band"><div class="wrap">Modular Worlds, Chapter 7 · draft · UCI Math CEO<br><span class="credit">Watercolor style after Roberto Forero's illustrations for Math CEO.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
-<script src="book.js?v=910ea83bf6"></script>
+<script src="book.js?v=c37de007f1"></script>
 <script src="hands.js?v=a399e3dae4"></script>
 <script>
 {

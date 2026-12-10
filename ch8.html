@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="book.css?v=0fca042d4f">
+<link rel="stylesheet" href="book.css?v=6ec1c9ec35">
 <link rel="stylesheet" href="hands.css?v=523d18459a">
 <link rel="stylesheet" href="whatif.css?v=1bc66bfaf7">
 <style>
@@ -63,7 +63,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 </div>
 
 <section class="forge" aria-labelledby="lh-h">
-<h3 id="lh-h" style="margin:0 0 4px">The lighthouse lamp</h3>
+<h3 id="lh-h" style="margin:0 0 4px">The lighthouse lamp <a class="std" href="glossary.html#g-lamp"><span class="std-k">standard name</span> powers modulo <i class="v">m</i></a></h3>
 <p class="small" style="margin:0">A ring of <i class="v">m</i> lamps. The beam starts at lamp 1 and multiplies by <i class="v">a</i> at each flash, landing on the <i class="v">m</i>-clock. Does it come home to 1? After how many flashes?</p>
 <div class="ctrl" style="margin-top:8px">
 <div><label for="la">Multiplier (a)</label><input id="la" type="number" min="-99" max="999" value="2"></div>
@@ -89,7 +89,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 
 <section class="band" id="explore"><div class="wrap two">
 <div>
-<h2>Explore: when does the lamp come home? <span class="path core">Core</span></h2>
+<h2 id="std-order">Explore: when does the lamp come home? <a class="std" href="glossary.html#g-order"><span class="std-k">standard name</span> the order of <i class="v">a</i> modulo <i class="v">m</i></a> <span class="path core">Core</span></h2>
 <ol>
 <li>On the 13-ring, try every multiplier from 2 to 12. How many flashes until the beam is home at 1? Make a list. Which numbers appear, and what do they have in common with 12?</li>
 <li>Do the same on the 7-ring and the 11-ring. Make a conjecture about the number of flashes on a ring with a prime number <i class="v">p</i> of lamps.</li>
@@ -115,7 +115,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <div>
 <h2>The lamp comes home: orders and Fermat <span class="path core">Core</span></h2>
 <figure class="spot"><img src="art/spots/c8_pigeons.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of a dovecote with a red roof and seven round holes numbered 0 to 6. Eight doves have come home: one in each hole, and two in hole 3."><figcaption>Eight doves, seven holes: some hole holds two.</figcaption></figure>
-<div class="box thm"><h3>Lemma 8.1 (every lamp comes home)</h3>
+<div class="box thm"><h3 id="std-finord">Lemma 8.1 (every lamp comes home) <a class="std" href="glossary.html#g-finord"><span class="std-k">standard name</span> every unit has finite order</a></h3>
 <p style="margin:0">If gcd(<i class="v">a</i>, <i class="v">m</i>) = 1, there is a <i class="v">k</i> ≥ 1 with <i class="v">a</i><sup><i class="v">k</i></sup> ≡ 1 (mod <i class="v">m</i>).</p></div>
 <div class="pf"><p><b>Proof.</b> The powers <i class="v">a</i>, <i class="v">a</i>², …, <i class="v">a</i><sup><i class="v">m</i>+1</sup> are <i class="v">m</i> + 1 numbers on a clock of <i class="v">m</i> marks, so two land on the same mark (pigeonhole): <i class="v">a</i><sup><i class="v">i</i></sup> ≡ <i class="v">a</i><sup><i class="v">j</i></sup> with <i class="v">i</i> &lt; <i class="v">j</i>. Since <i class="v">a</i> has an inverse (Theorem 6.5), cancel <i class="v">a</i><sup><i class="v">i</i></sup> (Corollary 6.6): <i class="v">a</i><sup><i class="v">j</i>−<i class="v">i</i></sup> ≡ 1.</p></div>
 <p>The smallest such <i class="v">k</i> is the <b>order</b> of <i class="v">a</i> modulo <i class="v">m</i>, written ord<sub><i class="v">m</i></sub>(<i class="v">a</i>): the number of flashes before the lamp is home. If gcd(<i class="v">a</i>, <i class="v">m</i>) &gt; 1, no power of <i class="v">a</i> is ≡ 1 (it would be an inverse), and the lamp never comes home.</p>
@@ -127,7 +127,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <div class="pf"><p><b>Proof.</b> Multiply each of 1, 2, …, <i class="v">p</i> − 1 by <i class="v">a</i>. None of the products is ≡ 0 (Lemma 5.4), and no two are congruent: if <i class="v">ia</i> ≡ <i class="v">ja</i>, cancel <i class="v">a</i> (Corollary 6.6) to get <i class="v">i</i> ≡ <i class="v">j</i>. So <i class="v">a</i>, 2<i class="v">a</i>, …, (<i class="v">p</i> − 1)<i class="v">a</i> land on the marks 1, 2, …, <i class="v">p</i> − 1 in some order. Multiply each list together:</p>
 <div class="math">a^(p−1) · (p − 1)!  ≡  (p − 1)!   (mod p).</div>
 <p>(<i class="v">p</i> − 1)! is a product of numbers not divisible by <i class="v">p</i>, so it is not divisible by <i class="v">p</i> (Lemma 5.4) and can be cancelled. For the second form, multiply by <i class="v">a</i>; if <i class="v">p</i> | <i class="v">a</i>, both sides are ≡ 0.</p></div>
-<div class="box thm"><h3>Corollary 8.4 (the exponent clock)</h3>
+<div class="box thm"><h3 id="std-expred">Corollary 8.4 (the exponent clock) <a class="std" href="glossary.html#g-expred"><span class="std-k">standard name</span> reducing exponents (mod <i class="v">p</i> − 1)</a></h3>
 <p style="margin:0">If <i class="v">p</i> ∤ <i class="v">a</i>, then ord<sub><i class="v">p</i></sub>(<i class="v">a</i>) divides <i class="v">p</i> − 1, and <i class="v">a</i><sup><i class="v">k</i></sup> ≡ <i class="v">a</i><sup><i class="v">r</i></sup> (mod <i class="v">p</i>) whenever <i class="v">k</i> ≡ <i class="v">r</i> (mod <i class="v">p</i> − 1).</p></div>
 <div class="pf"><p><b>Proof.</b> Theorem 8.3 says <i class="v">a</i><sup><i class="v">p</i>−1</sup> ≡ 1; apply Theorem 8.2.</p></div>
 <p>Chapter 6 warned that "exponents live on a different clock". Now we know which one: on a prime clock <i class="v">p</i>, exponents live on the (<i class="v">p</i> − 1)-clock. The keeper's question: 2026 ≡ 10 (mod 12), so 2<sup>2026</sup> ≡ 2<sup>10</sup> = 1024 ≡ 10 (mod 13).</p>
@@ -149,7 +149,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <section class="band alt"><div class="wrap"><h2>Worked examples and check yourself</h2><div class="exgrid">
 <div class="ex"><h3>Example 8.1: shrink the exponent</h3><p><b>Question.</b> Find 3<sup>100</sup> mod 7.</p><p><b>Solution.</b> 7 is prime and 7 ∤ 3, so exponents live on the 6-clock (Corollary 8.4). 100 = 16 · 6 + 4, so 3<sup>100</sup> ≡ 3⁴ = 81 = 11 · 7 + 4. <b>Answer: 4.</b></p></div>
 <div class="ex"><h3>Example 8.2: find an order fast</h3><p><b>Question.</b> Find ord<sub>11</sub>(2).</p><p><b>Solution.</b> The order divides 10, so it is 1, 2, 5 or 10. 2² = 4 and 2⁵ = 32 ≡ 10 ≢ 1. Only 10 is left. <b>ord<sub>11</sub>(2) = 10</b>, so 2 is a primitive root mod 11. Only the divisors of <i class="v">p</i> − 1 needed checking.</p></div>
-<div class="ex"><h3>Example 8.3: a liar</h3><p><b>Question.</b> Is 341 prime? It passes 2<sup>340</sup> ≡ 1 (mod 341).</p><p><b>Solution.</b> 341 = 11 · 31. Since 2¹⁰ = 1024 = 3 · 341 + 1, 2¹⁰ ≡ 1 and so 2<sup>340</sup> = (2¹⁰)<sup>34</sup> ≡ 1. Fermat's test with base 2 is fooled. Base 3 is not: 3<sup>340</sup> ≡ 56 (mod 341), which proves 341 is composite without finding a factor.</p></div>
+<div class="ex"><h3 id="std-pseudo">Example 8.3: a liar <a class="std" href="glossary.html#g-pseudo"><span class="std-k">standard name</span> a Fermat pseudoprime</a></h3><p><b>Question.</b> Is 341 prime? It passes 2<sup>340</sup> ≡ 1 (mod 341).</p><p><b>Solution.</b> 341 = 11 · 31. Since 2¹⁰ = 1024 = 3 · 341 + 1, 2¹⁰ ≡ 1 and so 2<sup>340</sup> = (2¹⁰)<sup>34</sup> ≡ 1. Fermat's test with base 2 is fooled. Base 3 is not: 3<sup>340</sup> ≡ 56 (mod 341), which proves 341 is composite without finding a factor.</p></div>
 </div>
 <div class="box cy"><h3>Check yourself</h3><p class="small" style="margin:0 0 4px">Type an answer and press Check. A hint appears if it is not right yet.</p>
 <div class="cyq" data-kind="num" data-a="10" data-hint="The exponent lives on the 12-clock: 2026 = 168 · 12 + 10." data-show="10, since 2^2026 ≡ 2^10 = 1024 ≡ 10 (mod 13)"><label for="cy81">2<sup>2026</sup> mod 13 = ?</label><div class="row2"><input id="cy81" autocomplete="off"><button class="ck">Check</button></div><div class="fb" aria-live="polite"></div></div>
@@ -207,7 +207,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <div>
 <h2>Euler's theorem: any clock <span class="path core">Core</span></h2>
 <p>For <i class="v">m</i> ≥ 2, <b>Euler's φ function</b> φ(<i class="v">m</i>) counts the units on the <i class="v">m</i>-clock: the marks 1 ≤ <i class="v">a</i> ≤ <i class="v">m</i> with gcd(<i class="v">a</i>, <i class="v">m</i>) = 1 (Theorem 6.5). For a prime, φ(<i class="v">p</i>) = <i class="v">p</i> − 1.</p>
-<div class="box thm"><h3>Theorem 8.6 (counting units)</h3>
+<div class="box thm"><h3 id="std-phi">Theorem 8.6 (counting units) <a class="std" href="glossary.html#g-phi"><span class="std-k">standard name</span> Euler's φ function</a></h3>
 <p style="margin:0">(a) φ(<i class="v">p</i><sup><i class="v">e</i></sup>) = <i class="v">p</i><sup><i class="v">e</i></sup> − <i class="v">p</i><sup><i class="v">e</i>−1</sup> for a prime <i class="v">p</i>. (b) If gcd(<i class="v">m</i>, <i class="v">n</i>) = 1, then φ(<i class="v">mn</i>) = φ(<i class="v">m</i>)φ(<i class="v">n</i>). So for <i class="v">m</i> = <i class="v">p</i><sub>1</sub><sup><i class="v">e</i><sub>1</sub></sup>⋯<i class="v">p</i><sub>r</sub><sup><i class="v">e</i><sub>r</sub></sup>, φ(<i class="v">m</i>) = <i class="v">m</i>(1 − 1/<i class="v">p</i><sub>1</sub>)⋯(1 − 1/<i class="v">p</i><sub>r</sub>).</p></div>
 <div class="pf"><p><b>Proof.</b> (a) The only prime that can divide both <i class="v">a</i> and <i class="v">p</i><sup><i class="v">e</i></sup> is <i class="v">p</i>, so the non-units among 1, …, <i class="v">p</i><sup><i class="v">e</i></sup> are the multiples of <i class="v">p</i>: there are <i class="v">p</i><sup><i class="v">e</i>−1</sup> of them.</p>
 <p>(b) Split the clock (Chapter 7): each mark <i class="v">x</i> of the <i class="v">mn</i>-clock is exactly one pair (<i class="v">x</i> mod <i class="v">m</i>, <i class="v">x</i> mod <i class="v">n</i>). A prime divides <i class="v">mn</i> exactly when it divides <i class="v">m</i> or <i class="v">n</i> (Lemma 5.4), so gcd(<i class="v">x</i>, <i class="v">mn</i>) = 1 exactly when gcd(<i class="v">x</i>, <i class="v">m</i>) = 1 and gcd(<i class="v">x</i>, <i class="v">n</i>) = 1; and gcd(<i class="v">x</i>, <i class="v">m</i>) depends only on <i class="v">x</i> mod <i class="v">m</i> (Chapter 6, Navigator problem 4). So the units of the <i class="v">mn</i>-clock are the pairs (unit, unit): φ(<i class="v">m</i>)φ(<i class="v">n</i>) of them.</p></div>
@@ -236,7 +236,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <p>For <i class="v">k</i> with 300 digits, <i class="v">L</i> is about 1,000: about 2,000 multiplications instead of 10<sup>300</sup>. This is what makes Chapter 9 possible.</p>
 </div>
 <div>
-<h3>Try it: the squaring ladder</h3>
+<h3 id="std-sqmult">Try it: the squaring ladder <a class="std" href="glossary.html#g-sqmult"><span class="std-k">standard name</span> repeated squaring</a></h3>
 <p class="small" style="margin-top:0">Numbers up to 60 digits. Rows with a 1 in the binary digit are used in the product.</p>
 <div class="ctrl" style="margin-top:0">
 <div><label for="fa">a</label><input id="fa" class="code" type="text" inputmode="numeric" value="7" style="width:7em" autocomplete="off" spellcheck="false"></div>
@@ -251,7 +251,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 
 <section class="band" id="arena"><div class="wrap game">
 <div>
-<h2>Arena: the Liar's Lighthouse <span class="path core">Core</span></h2>
+<h2 id="std-fermattest">Arena: the Liar's Lighthouse <a class="std" href="glossary.html#g-fermattest"><span class="std-k">standard name</span> the Fermat primality test</a> <span class="path core">Core</span></h2>
 <p>A ship sails in with a number <i class="v">n</i> on its sail. The keeper's test: pick a base <i class="v">a</i> and compute <i class="v">a</i><sup><i class="v">n</i>−1</sup> mod <i class="v">n</i>. If <i class="v">n</i> is prime, the answer is 1 (Fermat). If the answer is not 1, <i class="v">a</i> is a <b>witness</b>: <i class="v">n</i> is certainly composite. The whole room plays together, against El Gran Pesado:</p>
 <figure class="spot"><img src="art/spots/c8_liar.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of a sailboat at night with 341 on its sail. Two signals read 2 to the 340 ≡ 1, with a green light, and 3 to the 340 ≡ 56, with a red light. A board reads 341 = 11 · 31."><figcaption>Base 2 is fooled by 341. Base 3 catches it.</figcaption></figure>
 <ul class="log2">
@@ -291,11 +291,11 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <div>
 <h2>Side quest: catching liars <span class="path ext">Semester</span></h2>
 <p>A composite <i class="v">n</i> with 2<sup><i class="v">n</i>−1</sup> ≡ 1 (mod <i class="v">n</i>) is a <b>pseudoprime</b> to base 2; the smallest is 341 = 11 · 31, so Prophecy 8.2 is <b>broken</b>. A composite <i class="v">n</i> with <i class="v">a</i><sup><i class="v">n</i>−1</sup> ≡ 1 for <i class="v">every</i> <i class="v">a</i> coprime to <i class="v">n</i> is a <b>Carmichael number</b>; the smallest is 561 = 3 · 11 · 17, so Prophecy 8.4 is <b>broken</b> too.</p>
-<div class="box thm"><h3>Proposition 8.9 (how 561 lies)</h3>
+<div class="box thm"><h3 id="std-korselt">Proposition 8.9 (how 561 lies) <a class="std" href="glossary.html#g-korselt"><span class="std-k">standard name</span> Korselt's criterion (Carmichael numbers)</a></h3>
 <p style="margin:0">Let <i class="v">n</i> = <i class="v">p</i><sub>1</sub><i class="v">p</i><sub>2</sub>⋯<i class="v">p</i><sub>r</sub> be a product of different primes, with <i class="v">p</i><sub>i</sub> − 1 | <i class="v">n</i> − 1 for every <i class="v">i</i>. Then <i class="v">a</i><sup><i class="v">n</i>−1</sup> ≡ 1 (mod <i class="v">n</i>) for every <i class="v">a</i> coprime to <i class="v">n</i>.</p></div>
 <div class="pf"><p><b>Proof.</b> Fix <i class="v">i</i>. Since <i class="v">p</i><sub>i</sub> ∤ <i class="v">a</i>, Fermat gives <i class="v">a</i><sup><i class="v">p</i><sub>i</sub>−1</sup> ≡ 1 (mod <i class="v">p</i><sub>i</sub>), and since <i class="v">p</i><sub>i</sub> − 1 | <i class="v">n</i> − 1, also <i class="v">a</i><sup><i class="v">n</i>−1</sup> ≡ 1 (mod <i class="v">p</i><sub>i</sub>) (Theorem 8.2). So every <i class="v">p</i><sub>i</sub> divides <i class="v">a</i><sup><i class="v">n</i>−1</sup> − 1, and the <i class="v">p</i><sub>i</sub> are pairwise coprime, so their product does (Lemma 7.1, used <i class="v">r</i> − 1 times).</p></div>
 <p>For 561: 2, 10 and 16 all divide 560. (Korselt proved in 1899 that the converse holds too: these are exactly the Carmichael numbers.)</p>
-<div class="box thm"><h3>Proposition 8.10 (the square-root check)</h3>
+<div class="box thm"><h3 id="std-millerrabin">Proposition 8.10 (the square-root check) <a class="std" href="glossary.html#g-millerrabin"><span class="std-k">standard name</span> the idea behind the Miller–Rabin test</a></h3>
 <p style="margin:0">Let <i class="v">p</i> be an odd prime, <i class="v">p</i> − 1 = 2<sup><i class="v">s</i></sup><i class="v">d</i> with <i class="v">d</i> odd, and <i class="v">p</i> ∤ <i class="v">a</i>. In the list <i class="v">a</i><sup><i class="v">d</i></sup>, <i class="v">a</i><sup>2<i class="v">d</i></sup>, <i class="v">a</i><sup>4<i class="v">d</i></sup>, …, <i class="v">a</i><sup>2<sup><i class="v">s</i></sup><i class="v">d</i></sup> (each the square of the one before) mod <i class="v">p</i>, either the first entry is 1, or a −1 appears somewhere before the first 1.</p></div>
 <div class="pf"><p><b>Proof.</b> The last entry is <i class="v">a</i><sup><i class="v">p</i>−1</sup> ≡ 1 (Fermat). If the first entry is not 1, look at the first 1 in the list: the entry just before it is a square root of 1 that is not 1. On a prime clock the only square roots of 1 are ±1 (Chapter 6, Navigator problem 3), so that entry is −1.</p></div>
 <p><b>Catching 561.</b> 560 = 16 · 35. With <i class="v">a</i> = 2 the list is 2<sup>35</sup> ≡ 263, then 166, then 67, then 1. The entry before the first 1 is 67, not ±1: a strange square root of 1 (Corollary 7.7), so 561 is composite. Better still, gcd(67 − 1, 561) = 33 and gcd(67 + 1, 561) = 17 are factors. Repeating this check with several random bases is the <b>Miller–Rabin test</b>, used to find the primes in internet keys; for a composite <i class="v">n</i>, at least three quarters of the bases catch it (proved in more advanced courses).</p>
@@ -461,7 +461,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <footer class="band"><div class="wrap">Modular Worlds, Chapter 8 · draft · UCI Math CEO<br><span class="credit">Watercolor style after Roberto Forero's illustrations for Math CEO.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
-<script src="book.js?v=910ea83bf6"></script>
+<script src="book.js?v=c37de007f1"></script>
 <script src="hands.js?v=a399e3dae4"></script>
 <script>
 {

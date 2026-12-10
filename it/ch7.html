@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=0fca042d4f" rel="stylesheet">
+<link href="../book.css?v=6ec1c9ec35" rel="stylesheet">
 <link href="../hands.css?v=523d18459a" rel="stylesheet">
 <link href="../whatif.css?v=1bc66bfaf7" rel="stylesheet">
 <style>
@@ -60,7 +60,7 @@
 </div>
 </div>
 <section aria-labelledby="tw-h" class="forge">
-<h3 id="tw-h" style="margin:0 0 4px">La torre a due quadranti</h3>
+<h3 id="tw-h" style="margin:0 0 4px">La torre a due quadranti <a class="std" href="glossary.html#g-twodial"><span class="std-k">nome standard</span> due congruenze insieme</a></h3>
 <p class="small" style="margin:0">Il giorno 0 segna (0, 0). Ogni giorno entrambi i quadranti avanzano di una tacca. La griglia ha una riga per ogni tacca del primo quadrante e una colonna per ogni tacca del secondo; ogni giorno scrive il suo numero nella casella della coppia che mostra. Quali caselle ricevono prima o poi un numero?</p>
 <div class="ctrl" style="margin-top:8px">
 <div><label for="tm1">Primo quadrante (m)</label><input id="tm1" max="16" min="2" type="number" value="3"></div>
@@ -86,7 +86,7 @@
 </details></div></section>
 <section class="band" id="explore"><div class="wrap two">
 <div>
-<h2>Esplora: leggi due orologi alla volta <span class="path core">Essenziale</span></h2>
+<h2 id="std-syscong">Esplora: leggi due orologi alla volta <a class="std" href="glossary.html#g-syscong"><span class="std-k">nome standard</span> sistemi di congruenze</a> <span class="path core">Essenziale</span></h2>
 <p>Un giorno <i class="v">x</i> mostra la coppia (<i class="v">x</i> mod <i class="v">m</i>, <i class="v">x</i> mod <i class="v">n</i>) su una torre con un quadrante da <i class="v">m</i> e uno da <i class="v">n</i>. Il giorno 0 mostra (0, 0).</p>
 <figure class="spot"><img alt="Acquerello di una torre di pietra a gradoni in riva al mare con due quadranti. Il quadrante da 3 indica 2 e quello da 5 indica 3. Il cartello in cima dice 8." height="600" loading="lazy" src="../art/spots/c7_tower.jpg" width="1200"><figcaption>Il giorno 8 sulla torre: 2 sul quadrante da 3, 3 sul quadrante da 5.</figcaption></figure>
 <ol>
@@ -114,7 +114,7 @@
 <p>Un <b>sistema di congruenze</b> chiede un unico intero <i class="v">x</i> che atterri su una tacca data di ciascun orologio:</p>
 <div class="math">x ≡ a (mod m) e x ≡ b (mod n).</div>
 <p>Cominciamo con orologi senza fattori in comune, come 3 e 5. Il primo fatto dice che due orologi così, insieme, si comportano come un unico grande orologio: se due giorni sembrano uguali su entrambi i quadranti, sembrano uguali sull'orologio da <i class="v">mn</i>.</p>
-<div class="box thm"><h3>Lemma 7.1 (due orologi d'accordo)</h3>
+<div class="box thm"><h3 id="std-coprimediv">Lemma 7.1 (due orologi d'accordo) <a class="std" href="glossary.html#g-coprimediv"><span class="std-k">nome standard</span> divisori coprimi si moltiplicano</a></h3>
 <p style="margin:0">Se MCD(<i class="v">m</i>, <i class="v">n</i>) = 1, <i class="v">m</i> | <i class="v">d</i> e <i class="v">n</i> | <i class="v">d</i>, allora <i class="v">mn</i> | <i class="v">d</i>.</p></div>
 <div class="pf"><p><b>Dimostrazione.</b> Scriviamo <i class="v">d</i> = <i class="v">mk</i>. Allora <i class="v">n</i> | <i class="v">mk</i> e MCD(<i class="v">n</i>, <i class="v">m</i>) = 1, quindi <i class="v">n</i> | <i class="v">k</i> per il lemma di Euclide (Lemma 4.1). Scriviamo <i class="v">k</i> = <i class="v">nj</i>: allora <i class="v">d</i> = <i class="v">mnj</i>.</p></div>
 <p>Senza MCD 1 il lemma non vale: 4 | 12 e 6 | 12, ma 24 ∤ 12. Ecco perché la torre con 4 e 6 torna a (0, 0) dopo soli 12 giorni.</p>
@@ -201,12 +201,12 @@
 <section class="band" id="general"><div class="wrap two">
 <div>
 <h2>Quando gli orologi non vanno d'accordo <span class="path core">Essenziale</span></h2>
-<div class="box thm"><h3>Teorema 7.3 (leggere due orologi)</h3>
+<div class="box thm"><h3 id="std-gencrt">Teorema 7.3 (leggere due orologi) <a class="std" href="glossary.html#g-gencrt"><span class="std-k">nome standard</span> il teorema cinese del resto per moduli non coprimi</a></h3>
 <p style="margin:0">Siano <i class="v">g</i> = MCD(<i class="v">m</i>, <i class="v">n</i>) e <i class="v">L</i> = mcm(<i class="v">m</i>, <i class="v">n</i>). Il sistema <i class="v">x</i> ≡ <i class="v">a</i> (mod <i class="v">m</i>), <i class="v">x</i> ≡ <i class="v">b</i> (mod <i class="v">n</i>) ha una soluzione se e solo se <i class="v">g</i> | <i class="v">a</i> − <i class="v">b</i>. In tal caso le sue soluzioni formano esattamente una classe mod <i class="v">L</i>.</p></div>
 <div class="pf"><p><b>Dimostrazione.</b> Se <i class="v">x</i> è una soluzione, <i class="v">g</i> divide sia <i class="v">x</i> − <i class="v">a</i> sia <i class="v">x</i> − <i class="v">b</i>, quindi divide la loro differenza <i class="v">a</i> − <i class="v">b</i>. Viceversa, supponiamo <i class="v">a</i> − <i class="v">b</i> = <i class="v">gk</i>. Bézout dà <i class="v">mu</i> + <i class="v">nv</i> = <i class="v">g</i>. Poniamo <i class="v">x</i> = <i class="v">a</i> − <i class="v">muk</i>. Allora <i class="v">x</i> ≡ <i class="v">a</i> (mod <i class="v">m</i>), e <i class="v">x</i> − <i class="v">b</i> = <i class="v">gk</i> − <i class="v">muk</i> = <i class="v">nvk</i>, quindi <i class="v">x</i> ≡ <i class="v">b</i> (mod <i class="v">n</i>).</p>
 <p>Due soluzioni differiscono per un multiplo comune di <i class="v">m</i> e <i class="v">n</i>, che è un multiplo di <i class="v">L</i> (Teorema 2.1); e aggiungere un multiplo di <i class="v">L</i> a una soluzione dà ancora una soluzione.</p></div>
 <p>È il test del «mai» del Capitolo 2 (Teorema 2.3), ora con una garanzia nell'altra direzione e una formula. Quando <i class="v">g</i> = 1 è il Teorema 7.2.</p>
-<div class="box thm"><h3>Corollario 7.4 (tanti orologi)</h3>
+<div class="box thm"><h3 id="std-manycrt">Corollario 7.4 (tanti orologi) <a class="std" href="glossary.html#g-manycrt"><span class="std-k">nome standard</span> il teorema cinese del resto per più moduli</a></h3>
 <p style="margin:0">Se i moduli <i class="v">m</i><sub>1</sub>, …, <i class="v">m</i><sub>r</sub> sono <b>coprimi a due a due</b> (due qualsiasi di essi hanno MCD 1), il sistema <i class="v">x</i> ≡ <i class="v">a</i><sub>i</sub> (mod <i class="v">m</i><sub>i</sub>), <i class="v">i</i> = 1, …, <i class="v">r</i>, ha esattamente una soluzione mod <i class="v">m</i><sub>1</sub><i class="v">m</i><sub>2</sub>⋯<i class="v">m</i><sub>r</sub>.</p></div>
 <div class="pf"><p><b>Dimostrazione.</b> Induzione su <i class="v">r</i>. Risolvi le prime <i class="v">r</i> − 1 congruenze: per induzione sono equivalenti a una sola congruenza <i class="v">x</i> ≡ <i class="v">c</i> (mod <i class="v">M</i>) con <i class="v">M</i> = <i class="v">m</i><sub>1</sub>⋯<i class="v">m</i><sub>r−1</sub>. Un primo che divide sia <i class="v">M</i> sia <i class="v">m</i><sub>r</sub> dividerebbe qualche <i class="v">m</i><sub>i</sub> (Lemma 5.4) e <i class="v">m</i><sub>r</sub>, il che è impossibile; quindi MCD(<i class="v">M</i>, <i class="v">m</i><sub>r</sub>) = 1. Ora applica il Teorema 7.2 a <i class="v">x</i> ≡ <i class="v">c</i> (mod <i class="v">M</i>) e <i class="v">x</i> ≡ <i class="v">a</i><sub>r</sub> (mod <i class="v">m</i><sub>r</sub>).</p></div>
 <p><b>«A due a due» conta.</b> I moduli 4, 6 e 9 non hanno un fattore comune a tutti e tre, eppure <i class="v">x</i> ≡ 1 (mod 4), <i class="v">x</i> ≡ 0 (mod 6) non ha nessuna soluzione: la Profezia 7.3 è <b>infranta</b>.</p>
@@ -296,9 +296,9 @@
 </div></section>
 <section class="band alt" id="roots"><div class="wrap two">
 <div>
-<h2>Missione secondaria: spezzare un orologio <span class="path ext">Semestre</span></h2>
+<h2 id="std-crtiso">Missione secondaria: spezzare un orologio <a class="std" href="glossary.html#g-crtiso"><span class="std-k">nome standard</span> ℤ/<i class="v">mn</i>ℤ ≅ ℤ/<i class="v">m</i>ℤ × ℤ/<i class="v">n</i>ℤ</a> <span class="path ext">Semestre</span></h2>
 <p>Il Teorema cinese del resto dice più di «c'è una soluzione». Quando MCD(<i class="v">m</i>, <i class="v">n</i>) = 1, l'orologio da <i class="v">mn</i> <i>è</i> la coppia di orologi: ogni tacca <i class="v">x</i> corrisponde esattamente a una coppia (<i class="v">x</i> mod <i class="v">m</i>, <i class="v">x</i> mod <i class="v">n</i>), e sommare o moltiplicare tacche è lo stesso che sommare o moltiplicare le coppie un quadrante alla volta (Teorema 6.2 su ciascun quadrante). Quindi una domanda sull'orologio grande si spezza in due domande su orologi piccoli.</p>
-<div class="box thm"><h3>Proposizione 7.6 (le soluzioni si moltiplicano)</h3>
+<div class="box thm"><h3 id="std-rootsmult">Proposizione 7.6 (le soluzioni si moltiplicano) <a class="std" href="glossary.html#g-rootsmult"><span class="std-k">nome standard</span> il numero di radici è moltiplicativo</a></h3>
 <p style="margin:0">Siano MCD(<i class="v">m</i>, <i class="v">n</i>) = 1 e <i class="v">f</i>(<i class="v">x</i>) un polinomio a coefficienti interi. Se <i class="v">f</i>(<i class="v">x</i>) ≡ 0 ha <i class="v">s</i> soluzioni sull'orologio da <i class="v">m</i> e <i class="v">t</i> soluzioni sull'orologio da <i class="v">n</i>, allora ha esattamente <i class="v">st</i> soluzioni sull'orologio da <i class="v">mn</i>.</p></div>
 <div class="pf"><p><b>Dimostrazione.</b> <i class="v">mn</i> | <i class="v">f</i>(<i class="v">x</i>) esattamente quando <i class="v">m</i> | <i class="v">f</i>(<i class="v">x</i>) e <i class="v">n</i> | <i class="v">f</i>(<i class="v">x</i>) (Lemma 7.1). Se <i class="v">m</i> | <i class="v">f</i>(<i class="v">x</i>) dipende solo da <i class="v">x</i> mod <i class="v">m</i> (Teorema 6.2), e lo stesso vale per <i class="v">n</i>. Quindi <i class="v">x</i> è una soluzione sull'orologio da <i class="v">mn</i> esattamente quando la sua coppia di tacche è (una soluzione mod <i class="v">m</i>, una soluzione mod <i class="v">n</i>). Ci sono <i class="v">st</i> coppie così, e ogni coppia è esattamente una tacca dell'orologio da <i class="v">mn</i> (Teorema 7.2).</p></div>
 <div class="box thm"><h3>Corollario 7.7 (quattro radici quadrate di 1)</h3>
@@ -415,8 +415,8 @@
 <section class="band"><div class="wrap pager"><a href="ch6.html">← Capitolo 6: Il Porto dell'Orologio</a><a href="index.html">Indice</a><a href="ch8.html">Capitolo 8: Il Faro di Fermat →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capitolo 7 · bozza · UCI Math CEO<br><span class="credit">Stile ad acquerello ispirato alle illustrazioni di Roberto Forero per Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=aa854c31d5"></script>
-<script src="hands.js?v=7607a83346"></script>
+<script src="book.js?v=c37de007f1"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$,esc,gcd,lcm,egcd,mod}=MW;
@@ -632,11 +632,11 @@ for m in range(3, 200, 2):
 MW.cells($('#cells'),CELLS,{status:$('#pystat')});
 }
 </script>
-<script src="whatif.js?v=6d90d0db21"></script>
-<script src="whatif-ch7.js?v=8969fc6373"></script>
-<script src="cicada-lab.js?v=1afa987048"></script>
-<script src="notes.js?v=f2d6d2acfc"></script>
-<script src="hands-ch7.js?v=8891971195"></script>
-<script src="practice.js?v=e12c5cc4fc"></script>
+<script src="whatif.js?v=ca893fea99"></script>
+<script src="whatif-ch7.js?v=6c347f3f39"></script>
+<script src="cicada-lab.js?v=8b39d790f1"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="hands-ch7.js?v=b3951576e5"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
 </body>
 </html>

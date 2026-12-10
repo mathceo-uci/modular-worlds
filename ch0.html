@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="book.css?v=0fca042d4f">
+<link rel="stylesheet" href="book.css?v=6ec1c9ec35">
 <link rel="stylesheet" href="hands.css?v=523d18459a">
 <style>
 .dance{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;align-items:flex-start;min-height:110px;padding:16px;background:var(--panel);border-radius:12px}
@@ -145,7 +145,7 @@
 
 
 <section class="band alt" id="prophecies"><div class="wrap">
-<h2>Prophecies to seal <span class="path core">Core</span></h2>
+<h2 id="std-conjecture">Prophecies to seal <a class="std" href="glossary.html#g-conjecture"><span class="std-k">standard name</span> conjectures</a> <span class="path core">Core</span></h2>
 <p>Each trial settles one card. Mark your crew's confidence before you start: a correct "it will break" is worth as much as a correct "true". Choices stay in this browser.</p>
 <div class="cards" id="cards"></div>
 </div></section>
@@ -162,7 +162,7 @@
 <p><span class="who">Diego</span> <span class="stage">(watching the harbor sign, a water molecule drawn in lights)</span>: Same thing as the atoms. In Mojadito every hand has to hold exactly one other hand.</p>
 </div>
 <p>A number is <b>even</b> if its dancers all pair up: <i class="v">n</i> = 2<i class="v">k</i> for some integer <i class="v">k</i>. It is <b>odd</b> if exactly one is left over: <i class="v">n</i> = 2<i class="v">k</i> + 1. Every integer is one or the other, never both (Chapter 1's division algorithm proves it).</p>
-<div class="box thm"><h3>Theorem 0.1 (the plaza rules)</h3>
+<div class="box thm"><h3 id="std-parity">Theorem 0.1 (the plaza rules) <a class="std" href="glossary.html#g-parity"><span class="std-k">standard name</span> parity of sums and products</a></h3>
 <p style="margin:0">even + even = even, odd + odd = even, even + odd = odd; odd × odd = odd, and even × anything = even.</p></div>
 <div class="pf"><p><b>Proof of odd + odd.</b> Write the two odd numbers as 2<i class="v">j</i> + 1 and 2<i class="v">k</i> + 1, using <b>different letters</b> (they need not be equal). Their sum is 2<i class="v">j</i> + 2<i class="v">k</i> + 2 = 2(<i class="v">j</i> + <i class="v">k</i> + 1), which is even: the two leftover dancers pair with each other.</p></div>
 <div class="pf"><p><b>Proof of odd × odd.</b> (2<i class="v">j</i> + 1)(2<i class="v">k</i> + 1) = 4<i class="v">jk</i> + 2<i class="v">j</i> + 2<i class="v">k</i> + 1 = 2(2<i class="v">jk</i> + <i class="v">j</i> + <i class="v">k</i>) + 1.</p></div><p class="small" style="margin-top:6px">Prefer pictures? <a href="#picture">Pair the dots of an odd × odd grid</a> and watch one dot stay behind.</p>
@@ -179,7 +179,7 @@
 <div>
 <h3>Atoms that hold hands</h3>
 <p>In Mojadito's chemistry, hydrogen has 1 hand, oxygen 2, nitrogen 3 and carbon 4. A molecule is finished when every hand holds exactly one other hand. Each bond is one handshake and uses two hands, so:</p>
-<div class="box thm"><h3>Theorem 0.1′ (the handshake rule)</h3>
+<div class="box thm"><h3 id="std-handshake">Theorem 0.1′ (the handshake rule) <a class="std" href="glossary.html#g-handshake"><span class="std-k">standard name</span> the handshake lemma</a></h3>
 <p style="margin:0">In a finished molecule, the total number of hands is even. So the atoms with an odd number of hands (H and N) always come in an even number.</p></div>
 <p>Water: 1 + 2 + 1 = 4. Ammonia: 3 + 1 + 1 + 1 = 6. One nitrogen with two hydrogens: 3 + 1 + 1 = 5, odd, so that molecule can never be finished, however you try. An even total is necessary but not enough: one nitrogen and one hydrogen give 4, and still cannot be finished. Why not?</p>
 </div>
@@ -216,7 +216,7 @@
 <section class="band trial alt" id="t2"><div class="wrap two">
 <div>
 <div class="kicker">Trial 2</div>
-<h2>The Broken Floor: proving "impossible" <span class="path core">Core</span></h2>
+<h2 id="std-invariant">The Broken Floor: proving "impossible" <a class="std" href="glossary.html#g-invariant"><span class="std-k">standard name</span> invariants and coloring arguments</a> <span class="path core">Core</span></h2>
 <div class="scene">
 <p class="stage">A tiled courtyard, 8 by 8, with two opposite corner tiles smashed. A pile of rugs, each exactly two tiles long.</p>
 <figure class="spot"><img src="art/spots/c0_floor.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of an 8 by 8 checkerboard courtyard in blue and cream with the two opposite corner tiles smashed; both broken corners were blue. One coral rug lies across a blue and a cream tile, and rolled rugs wait on both sides."><figcaption>Every rug covers one dark tile and one light tile. Both smashed corners were dark.</figcaption></figure>
@@ -281,10 +281,10 @@
 <p><span class="who">Ana:</span> And if a crate of 12 fits in the ship's hold exactly, and crates of 3 fit inside the 12…</p>
 </div>
 <p>Write <i class="v">d</i> | <i class="v">a</i> ("<i class="v">d</i> divides <i class="v">a</i>") when <i class="v">a</i> = <i class="v">dk</i> for some integer <i class="v">k</i>: <i class="v">a</i> lanterns fill crates of size <i class="v">d</i> exactly. Then <i class="v">a</i> is a <b>multiple</b> of <i class="v">d</i>, and <i class="v">d</i> is a <b>divisor</b> of <i class="v">a</i>. Watch the edge cases: every <i class="v">d</i> divides 0 (zero crates), and 0 divides only 0.</p>
-<div class="box thm"><h3>Theorem 0.4 (crates inside crates)</h3>
+<div class="box thm"><h3 id="std-transitive">Theorem 0.4 (crates inside crates) <a class="std" href="glossary.html#g-transitive"><span class="std-k">standard name</span> divisibility is transitive</a></h3>
 <p style="margin:0">If <i class="v">a</i> | <i class="v">b</i> and <i class="v">b</i> | <i class="v">c</i>, then <i class="v">a</i> | <i class="v">c</i>.</p></div>
 <div class="pf"><p><b>Proof.</b> <i class="v">b</i> = <i class="v">aj</i> and <i class="v">c</i> = <i class="v">bk</i> for integers <i class="v">j</i>, <i class="v">k</i>. Then <i class="v">c</i> = (<i class="v">aj</i>)<i class="v">k</i> = <i class="v">a</i>(<i class="v">jk</i>).</p></div>
-<div class="box thm"><h3>Theorem 0.5 (mixing loads)</h3>
+<div class="box thm"><h3 id="std-lincomb">Theorem 0.5 (mixing loads) <a class="std" href="glossary.html#g-lincomb"><span class="std-k">standard name</span> a common divisor divides every linear combination</a></h3>
 <p style="margin:0">If <i class="v">d</i> | <i class="v">a</i> and <i class="v">d</i> | <i class="v">b</i>, then <i class="v">d</i> | <i class="v">ax</i> + <i class="v">by</i> for all integers <i class="v">x</i>, <i class="v">y</i>.</p></div>
 <div class="pf"><p><b>Proof.</b> <i class="v">a</i> = <i class="v">dj</i>, <i class="v">b</i> = <i class="v">dk</i>, so <i class="v">ax</i> + <i class="v">by</i> = <i class="v">d</i>(<i class="v">jx</i> + <i class="v">ky</i>).</p></div>
 </div>
@@ -315,7 +315,7 @@
 <section class="band trial" id="t5"><div class="wrap two">
 <div>
 <div class="kicker">Trial 5, the last one</div>
-<h2>The Hall of a Hundred Doors <span class="path core">Core</span></h2>
+<h2 id="std-lockers">The Hall of a Hundred Doors <a class="std" href="glossary.html#g-lockers"><span class="std-k">standard name</span> the locker problem</a> <span class="path core">Core</span></h2>
 <div class="scene">
 <p class="stage">A corridor of 100 closed doors, numbered 1 to 100. El Gran Pesado's 100 apprentices wait in line.</p>
 <p><span class="who">El Gran Pesado:</span> Apprentice 1 flips every door. Apprentice 2 flips every second door. Apprentice 3, every third. And so on to apprentice 100. Before they start: which doors end up open? Answer right and the ship is yours.</p>
@@ -346,7 +346,7 @@
 <section class="band trial alt" id="mod3"><div class="wrap two">
 <div>
 <div class="kicker">Side quest · before the ship leaves</div>
-<h2>Doña Trina's Trios: two ways to miss <span class="path ext">Semester</span></h2>
+<h2 id="std-mod3">Doña Trina's Trios: two ways to miss <a class="std" href="glossary.html#g-mod3"><span class="std-k">standard name</span> remainders mod 3 (congruence mod 3)</a> <span class="path ext">Semester</span></h2>
 <div class="scene">
 <p class="stage">The festival is ending. At the last stall, an old bottler fills glass flasks that crackle with blue light. Her sign reads: "Trina. Ozone. Trios only."</p>
 <figure class="spot"><img src="art/spots/c0_trios.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of three shelves of glowing glass flasks at night, each flask holding three red O chips. Every shelf has four full flasks. The shelf labeled 12 has nothing left over, the shelf labeled 13 has one loose O chip, and the shelf labeled 14 has two."><figcaption>Packing in threes misses in two ways: one extra atom or two.</figcaption></figure>
@@ -360,7 +360,7 @@
 3k + 2    two extra, which is   one short of a trio: 3k − 1</div>
 <p>Two numbers are <b>congruent mod 3</b>, written <i class="v">a</i> ≡ <i class="v">b</i> (mod 3), when 3 | <i class="v">a</i> − <i class="v">b</i>: they leave the same leftover. So 7 ≡ 1, 8 ≡ 2 ≡ −1 and 2027 ≡ 2 (mod 3). This is a first look at the idea that runs the whole Clockwork Harbor chapter.</p>
 <p><b>See it on a wheel.</b> Put 3 spots on a wheel, 0, 1 and 2, and let a pin walk 7 steps from 0: it laps twice and lands on 1, so 7 ≡ 1 (mod 3). Try any number, even a negative one, on the <a href="spinner.html?simple=1&amp;n=3&amp;a=7">Remainder Wheel</a>.</p>
-<div class="box thm"><h3>Theorem 0.7 (squares in trios)</h3>
+<div class="box thm"><h3 id="std-sqmod3">Theorem 0.7 (squares in trios) <a class="std" href="glossary.html#g-sqmod3"><span class="std-k">standard name</span> squares mod 3</a></h3>
 <p style="margin:0">The square of any integer is congruent to 0 or 1 mod 3, never 2. In particular, if 3 | <i class="v">n</i>², then 3 | <i class="v">n</i>.</p></div>
 <div class="pf"><p><b>Proof (by cases).</b> If <i class="v">n</i> = 3<i class="v">k</i>, then <i class="v">n</i>² = 3(3<i class="v">k</i>²). If <i class="v">n</i> = 3<i class="v">k</i> + 1, then <i class="v">n</i>² = 9<i class="v">k</i>² + 6<i class="v">k</i> + 1 = 3(3<i class="v">k</i>² + 2<i class="v">k</i>) + 1. If <i class="v">n</i> = 3<i class="v">k</i> + 2, then <i class="v">n</i>² = 9<i class="v">k</i>² + 12<i class="v">k</i> + 4 = 3(3<i class="v">k</i>² + 4<i class="v">k</i> + 1) + 1. Both ways of missing a multiple of 3 give leftover 1 after squaring, so a square with leftover 0 must come from <i class="v">n</i> = 3<i class="v">k</i>.</p></div>
 <div class="box tool"><h3>Proof toolkit: proof by cases</h3>
@@ -377,7 +377,7 @@
 <p class="verdict" id="tout" aria-live="polite" style="margin-top:10px"></p>
 </div>
 <div class="forge" style="margin-top:16px">
-<h3 style="margin:0 0 4px">Game: the Last Atom</h3>
+<h3 style="margin:0 0 4px" id="std-lastatom">Game: the Last Atom <a class="std" href="glossary.html#g-lastatom"><span class="std-k">standard name</span> a subtraction game</a></h3>
 <p class="small" style="margin:0 0 8px">Take 1 or 2 oxygen atoms from the tray. Whoever takes the last atom wins. You move first against Doña Trina, who knows exactly what she is doing.</p>
 <div class="big" id="lpile"></div>
 <div class="moves" style="justify-content:center"><button class="o" id="l1">Take 1</button><button class="o" id="l2">Take 2</button></div>
@@ -487,7 +487,7 @@
 <footer class="band"><div class="wrap">Modular Worlds, Chapter 0 · draft · UCI Math CEO<br><span class="credit">Watercolor style after Roberto Forero's illustrations for Math CEO.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
-<script src="book.js?v=910ea83bf6"></script>
+<script src="book.js?v=c37de007f1"></script>
 <script src="hands.js?v=a399e3dae4"></script>
 <script>
 {

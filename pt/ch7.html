@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=0fca042d4f" rel="stylesheet">
+<link href="../book.css?v=6ec1c9ec35" rel="stylesheet">
 <link href="../hands.css?v=523d18459a" rel="stylesheet">
 <link href="../whatif.css?v=1bc66bfaf7" rel="stylesheet">
 <style>
@@ -60,7 +60,7 @@
 </div>
 </div>
 <section aria-labelledby="tw-h" class="forge">
-<h3 id="tw-h" style="margin:0 0 4px">A torre de dois mostradores</h3>
+<h3 id="tw-h" style="margin:0 0 4px">A torre de dois mostradores <a class="std" href="glossary.html#g-twodial"><span class="std-k">nome padrão</span> duas congruências ao mesmo tempo</a></h3>
 <p class="small" style="margin:0">O dia 0 marca (0, 0). A cada dia, os dois mostradores andam uma marca. A grade tem uma linha para cada marca do primeiro mostrador e uma coluna para cada marca do segundo; cada dia escreve seu número na célula do par que mostra. Quais células chegam a receber um número?</p>
 <div class="ctrl" style="margin-top:8px">
 <div><label for="tm1">Primeiro mostrador (m)</label><input id="tm1" max="16" min="2" type="number" value="3"></div>
@@ -86,7 +86,7 @@
 </details></div></section>
 <section class="band" id="explore"><div class="wrap two">
 <div>
-<h2>Explore: leia dois relógios ao mesmo tempo <span class="path core">Essencial</span></h2>
+<h2 id="std-syscong">Explore: leia dois relógios ao mesmo tempo <a class="std" href="glossary.html#g-syscong"><span class="std-k">nome padrão</span> sistemas de congruências</a> <span class="path core">Essencial</span></h2>
 <p>Um dia <i class="v">x</i> mostra o par (<i class="v">x</i> mod <i class="v">m</i>, <i class="v">x</i> mod <i class="v">n</i>) numa torre com um mostrador de <i class="v">m</i> e um de <i class="v">n</i>. O dia 0 mostra (0, 0).</p>
 <figure class="spot"><img alt="Aquarela de uma torre de pedra em degraus à beira-mar com dois mostradores. O mostrador de 3 aponta para 2 e o de 5 aponta para 3. A placa no alto diz 8." height="600" loading="lazy" src="../art/spots/c7_tower.jpg" width="1200"><figcaption>Dia 8 na torre: 2 no mostrador de 3, 3 no mostrador de 5.</figcaption></figure>
 <ol>
@@ -114,7 +114,7 @@
 <p>Um <b>sistema de congruências</b> pede um único inteiro <i class="v">x</i> que caia numa marca dada de cada relógio:</p>
 <div class="math">x ≡ a (mod m) e x ≡ b (mod n).</div>
 <p>Começamos com relógios sem fator em comum, como 3 e 5. O primeiro fato diz que dois relógios assim, juntos, agem como um relógio grande: se dois dias parecem iguais nos dois mostradores, eles parecem iguais no relógio de <i class="v">mn</i>.</p>
-<div class="box thm"><h3>Lema 7.1 (dois relógios concordam)</h3>
+<div class="box thm"><h3 id="std-coprimediv">Lema 7.1 (dois relógios concordam) <a class="std" href="glossary.html#g-coprimediv"><span class="std-k">nome padrão</span> divisores coprimos se multiplicam</a></h3>
 <p style="margin:0">Se mdc(<i class="v">m</i>, <i class="v">n</i>) = 1, <i class="v">m</i> | <i class="v">d</i> e <i class="v">n</i> | <i class="v">d</i>, então <i class="v">mn</i> | <i class="v">d</i>.</p></div>
 <div class="pf"><p><b>Demonstração.</b> Escreva <i class="v">d</i> = <i class="v">mk</i>. Então <i class="v">n</i> | <i class="v">mk</i> e mdc(<i class="v">n</i>, <i class="v">m</i>) = 1, logo <i class="v">n</i> | <i class="v">k</i> pelo lema de Euclides (Lema 4.1). Escreva <i class="v">k</i> = <i class="v">nj</i>: então <i class="v">d</i> = <i class="v">mnj</i>.</p></div>
 <p>Sem mdc 1 o lema falha: 4 | 12 e 6 | 12, mas 24 ∤ 12. É por isso que a torre de 4 e 6 volta a (0, 0) depois de só 12 dias.</p>
@@ -201,12 +201,12 @@
 <section class="band" id="general"><div class="wrap two">
 <div>
 <h2>Quando os relógios discordam <span class="path core">Essencial</span></h2>
-<div class="box thm"><h3>Teorema 7.3 (lendo dois relógios)</h3>
+<div class="box thm"><h3 id="std-gencrt">Teorema 7.3 (lendo dois relógios) <a class="std" href="glossary.html#g-gencrt"><span class="std-k">nome padrão</span> o teorema chinês do resto para módulos não coprimos</a></h3>
 <p style="margin:0">Sejam <i class="v">g</i> = mdc(<i class="v">m</i>, <i class="v">n</i>) e <i class="v">L</i> = mmc(<i class="v">m</i>, <i class="v">n</i>). O sistema <i class="v">x</i> ≡ <i class="v">a</i> (mod <i class="v">m</i>), <i class="v">x</i> ≡ <i class="v">b</i> (mod <i class="v">n</i>) tem solução se e somente se <i class="v">g</i> | <i class="v">a</i> − <i class="v">b</i>. Nesse caso, suas soluções formam exatamente uma classe mod <i class="v">L</i>.</p></div>
 <div class="pf"><p><b>Demonstração.</b> Se <i class="v">x</i> é uma solução, <i class="v">g</i> divide <i class="v">x</i> − <i class="v">a</i> e <i class="v">x</i> − <i class="v">b</i>, então divide a diferença <i class="v">a</i> − <i class="v">b</i>. Reciprocamente, suponha <i class="v">a</i> − <i class="v">b</i> = <i class="v">gk</i>. Bézout dá <i class="v">mu</i> + <i class="v">nv</i> = <i class="v">g</i>. Tome <i class="v">x</i> = <i class="v">a</i> − <i class="v">muk</i>. Então <i class="v">x</i> ≡ <i class="v">a</i> (mod <i class="v">m</i>), e <i class="v">x</i> − <i class="v">b</i> = <i class="v">gk</i> − <i class="v">muk</i> = <i class="v">nvk</i>, logo <i class="v">x</i> ≡ <i class="v">b</i> (mod <i class="v">n</i>).</p>
 <p>Duas soluções diferem por um múltiplo comum de <i class="v">m</i> e <i class="v">n</i>, que é um múltiplo de <i class="v">L</i> (Teorema 2.1); e somar um múltiplo de <i class="v">L</i> mantém uma solução como solução.</p></div>
 <p>Este é o teste do “nunca” do Capítulo 2 (Teorema 2.3), agora com uma garantia na outra direção e uma fórmula. Quando <i class="v">g</i> = 1, ele é o Teorema 7.2.</p>
-<div class="box thm"><h3>Corolário 7.4 (muitos relógios)</h3>
+<div class="box thm"><h3 id="std-manycrt">Corolário 7.4 (muitos relógios) <a class="std" href="glossary.html#g-manycrt"><span class="std-k">nome padrão</span> o teorema chinês do resto para vários módulos</a></h3>
 <p style="margin:0">Se os módulos <i class="v">m</i><sub>1</sub>, …, <i class="v">m</i><sub>r</sub> são <b>primos entre si dois a dois</b> (quaisquer dois deles têm mdc 1), o sistema <i class="v">x</i> ≡ <i class="v">a</i><sub>i</sub> (mod <i class="v">m</i><sub>i</sub>), <i class="v">i</i> = 1, …, <i class="v">r</i>, tem exatamente uma solução mod <i class="v">m</i><sub>1</sub><i class="v">m</i><sub>2</sub>⋯<i class="v">m</i><sub>r</sub>.</p></div>
 <div class="pf"><p><b>Demonstração.</b> Indução em <i class="v">r</i>. Resolva as primeiras <i class="v">r</i> − 1 congruências: por indução, elas equivalem a uma única congruência <i class="v">x</i> ≡ <i class="v">c</i> (mod <i class="v">M</i>) com <i class="v">M</i> = <i class="v">m</i><sub>1</sub>⋯<i class="v">m</i><sub>r−1</sub>. Um primo que dividisse <i class="v">M</i> e <i class="v">m</i><sub>r</sub> dividiria algum <i class="v">m</i><sub>i</sub> (Lema 5.4) e <i class="v">m</i><sub>r</sub>, o que é impossível; então mdc(<i class="v">M</i>, <i class="v">m</i><sub>r</sub>) = 1. Agora aplique o Teorema 7.2 a <i class="v">x</i> ≡ <i class="v">c</i> (mod <i class="v">M</i>) e <i class="v">x</i> ≡ <i class="v">a</i><sub>r</sub> (mod <i class="v">m</i><sub>r</sub>).</p></div>
 <p><b>“Dois a dois” importa.</b> Os módulos 4, 6 e 9 não têm fator comum aos três, mas <i class="v">x</i> ≡ 1 (mod 4), <i class="v">x</i> ≡ 0 (mod 6) não tem solução nenhuma: a Profecia 7.3 está <b>quebrada</b>.</p>
@@ -296,9 +296,9 @@
 </div></section>
 <section class="band alt" id="roots"><div class="wrap two">
 <div>
-<h2>Missão extra: partindo um relógio <span class="path ext">Semestre</span></h2>
+<h2 id="std-crtiso">Missão extra: partindo um relógio <a class="std" href="glossary.html#g-crtiso"><span class="std-k">nome padrão</span> ℤ/<i class="v">mn</i>ℤ ≅ ℤ/<i class="v">m</i>ℤ × ℤ/<i class="v">n</i>ℤ</a> <span class="path ext">Semestre</span></h2>
 <p>O Teorema Chinês do Resto diz mais do que “existe uma solução”. Quando mdc(<i class="v">m</i>, <i class="v">n</i>) = 1, o relógio de <i class="v">mn</i> <i>é</i> o par de relógios: cada marca <i class="v">x</i> corresponde a exatamente um par (<i class="v">x</i> mod <i class="v">m</i>, <i class="v">x</i> mod <i class="v">n</i>), e somar ou multiplicar marcas é o mesmo que somar ou multiplicar os pares, um mostrador de cada vez (Teorema 6.2 em cada mostrador). Assim, uma pergunta sobre o relógio grande se parte em duas perguntas sobre relógios pequenos.</p>
-<div class="box thm"><h3>Proposição 7.6 (as soluções se multiplicam)</h3>
+<div class="box thm"><h3 id="std-rootsmult">Proposição 7.6 (as soluções se multiplicam) <a class="std" href="glossary.html#g-rootsmult"><span class="std-k">nome padrão</span> o número de raízes é multiplicativo</a></h3>
 <p style="margin:0">Seja mdc(<i class="v">m</i>, <i class="v">n</i>) = 1 e seja <i class="v">f</i>(<i class="v">x</i>) um polinômio com coeficientes inteiros. Se <i class="v">f</i>(<i class="v">x</i>) ≡ 0 tem <i class="v">s</i> soluções no relógio de <i class="v">m</i> e <i class="v">t</i> soluções no relógio de <i class="v">n</i>, então tem exatamente <i class="v">st</i> soluções no relógio de <i class="v">mn</i>.</p></div>
 <div class="pf"><p><b>Demonstração.</b> <i class="v">mn</i> | <i class="v">f</i>(<i class="v">x</i>) exatamente quando <i class="v">m</i> | <i class="v">f</i>(<i class="v">x</i>) e <i class="v">n</i> | <i class="v">f</i>(<i class="v">x</i>) (Lema 7.1). Se <i class="v">m</i> | <i class="v">f</i>(<i class="v">x</i>) ou não depende só de <i class="v">x</i> mod <i class="v">m</i> (Teorema 6.2), e o mesmo vale para <i class="v">n</i>. Então <i class="v">x</i> é solução no relógio de <i class="v">mn</i> exatamente quando seu par de marcas é (uma solução mod <i class="v">m</i>, uma solução mod <i class="v">n</i>). Existem <i class="v">st</i> pares assim, e cada par é exatamente uma marca do relógio de <i class="v">mn</i> (Teorema 7.2).</p></div>
 <div class="box thm"><h3>Corolário 7.7 (quatro raízes quadradas de 1)</h3>
@@ -415,8 +415,8 @@
 <section class="band"><div class="wrap pager"><a href="ch6.html">← Capítulo 6: O Porto do Relógio</a><a href="index.html">Sumário</a><a href="ch8.html">Capítulo 8: O Farol de Fermat →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 7 · rascunho · UCI Math CEO<br><span class="credit">Estilo aquarela inspirado nas ilustrações de Roberto Forero para o Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=17c5a967e8"></script>
-<script src="hands.js?v=67cfda1914"></script>
+<script src="book.js?v=c37de007f1"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$,esc,gcd,lcm,egcd,mod}=MW;
@@ -632,11 +632,11 @@ for m in range(3, 200, 2):
 MW.cells($('#cells'),CELLS,{status:$('#pystat')});
 }
 </script>
-<script src="whatif.js?v=967fbfb39a"></script>
-<script src="whatif-ch7.js?v=3a86b8a4d5"></script>
-<script src="cicada-lab.js?v=6d1aead491"></script>
-<script src="notes.js?v=011c114ea0"></script>
-<script src="hands-ch7.js?v=4d20d81944"></script>
-<script src="practice.js?v=0feca3eda1"></script>
+<script src="whatif.js?v=ca893fea99"></script>
+<script src="whatif-ch7.js?v=6c347f3f39"></script>
+<script src="cicada-lab.js?v=8b39d790f1"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="hands-ch7.js?v=b3951576e5"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
 </body>
 </html>

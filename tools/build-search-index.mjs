@@ -64,7 +64,8 @@ function extract() {
   let lastTop = '', lastTopEs = '';
   const headIn = (el, wantEs) => {
     const c = el.cloneNode(true);
-    c.querySelectorAll('.path, .sr-only, [aria-hidden=true]').forEach(x => x.remove());
+    c.querySelectorAll('.path, .sr-only, [aria-hidden=true], .std-k').forEach(x => x.remove());
+    c.querySelectorAll('.std').forEach(x => x.before(' · '));
     c.querySelectorAll('[lang]').forEach(x => { if (isEs(x.getAttribute('lang')) !== wantEs) x.remove(); });
     c.querySelectorAll('[lang], [class*=tag]').forEach(x => { x.before(' '); x.append(' '); });
     return clean(c.textContent);

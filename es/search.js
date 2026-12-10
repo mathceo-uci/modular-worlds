@@ -296,7 +296,7 @@
     if (nh) {
       const heads = [...document.querySelectorAll('h1,h2,h3,h4')];
       /* the result link names the English heading; compare it with the heading's English text */
-      const clean = el => { const c = el.cloneNode(true); c.querySelectorAll('.path, [lang^=es]').forEach(x => x.remove()); return squash(c.textContent); };
+      const clean = el => { const c = el.cloneNode(true); c.querySelectorAll('.path, [lang^=es], .std-k').forEach(x => x.remove()); c.querySelectorAll('.std').forEach(x => x.before(' · ')); return squash(c.textContent); };
       head = heads.find(x => scope.contains(x) && clean(x) === nh) || heads.find(x => clean(x) === nh) || null;
     }
     const ts = q ? terms(q).flatMap(alts) : [];

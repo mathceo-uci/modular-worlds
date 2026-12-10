@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="book.css?v=0fca042d4f">
+<link rel="stylesheet" href="book.css?v=6ec1c9ec35">
 <link rel="stylesheet" href="hands.css?v=523d18459a">
 <link rel="stylesheet" href="whatif.css?v=1bc66bfaf7">
 <style>
@@ -51,7 +51,7 @@
 </div>
 
 <section class="forge" aria-labelledby="book-h">
-<h3 id="book-h" style="margin:0 0 4px">The Infinite Book of Water</h3>
+<h3 id="book-h" style="margin:0 0 4px">The Infinite Book of Water <a class="std" href="glossary.html#g-bookwater"><span class="std-k">standard name</span> the arithmetic progression 9, 13, 17, …</a></h3>
 <p class="small" style="margin:0">Change the hydrogen weight. Watch the molecule's weight and its place in the Book.</p>
 <div class="mol" id="mol" role="img" aria-label="Water molecule"></div>
 <div class="hstep">
@@ -85,7 +85,7 @@
 <h3>Try it: the molecule builder</h3>
 <p>Build water from the same chips as the classroom kit: a red oxygen chip (5) between two pink hydrogen chips. Each molecule you finish lands on the strip of weights below.</p>
 <div class="hands-box" id="hands-molecule"></div>
-<h3>Legend tester</h3>
+<h3 id="std-legend">Legend tester <a class="std" href="glossary.html#g-legend"><span class="std-k">standard name</span> testing a conjecture on examples</a></h3>
 <div class="ctrl" style="margin-top:0">
 <div><label for="leg">Legend</label><select id="leg">
 <option value="sum">The sum of two Book weights is in the Book</option>
@@ -111,7 +111,7 @@
 </div></section>
 
 <section class="band alt" id="vault"><div class="wrap">
-<h2>The Prophecy Vault <span class="path core">Core</span></h2>
+<h2 id="std-vault">The Prophecy Vault <a class="std" href="glossary.html#g-vault"><span class="std-k">standard name</span> open conjectures, settled later by proof</a> <span class="path core">Core</span></h2>
 <p>Seal these prophecies for the whole voyage. Mark how sure your crew is now; you will open each one in the chapter that gives you the tools. Your choices stay in this browser only. Some will break. A broken prophecy you predicted would break is a win.</p>
 <figure class="spot"><img src="art/spots/c1_vault.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of a stone vault with a round brass door and two shelves holding seven paper scrolls labeled V1 to V7, each sealed with red wax."><figcaption>Seven prophecies, sealed until a later chapter opens them.</figcaption></figure>
 <div class="cards" id="cards"></div>
@@ -127,12 +127,12 @@
 <p style="margin:0">For any integer <i class="v">a</i> and any integer <i class="v">b</i> &gt; 0, there are unique integers <i class="v">q</i> and <i class="v">r</i> with <i class="v">a</i> = <i class="v">qb</i> + <i class="v">r</i> and 0 ≤ <i class="v">r</i> &lt; <i class="v">b</i>.</p></div>
 <div class="pf"><p><b>Proof.</b> <i>Existence.</i> The set {<i class="v">a</i> − <i class="v">kb</i> : <i class="v">k</i> an integer} contains nonnegative numbers (take <i class="v">k</i> very negative). By the well-ordering principle it has a smallest nonnegative member <i class="v">r</i> = <i class="v">a</i> − <i class="v">qb</i>. If <i class="v">r</i> ≥ <i class="v">b</i>, then <i class="v">r</i> − <i class="v">b</i> = <i class="v">a</i> − (<i class="v">q</i> + 1)<i class="v">b</i> would be a smaller nonnegative member. So 0 ≤ <i class="v">r</i> &lt; <i class="v">b</i>.</p>
 <p><i>Uniqueness.</i> If <i class="v">qb</i> + <i class="v">r</i> = <i class="v">q'b</i> + <i class="v">r'</i> with both remainders in [0, <i class="v">b</i>), then <i class="v">b</i> | <i class="v">r</i> − <i class="v">r'</i>, and |<i class="v">r</i> − <i class="v">r'</i>| &lt; <i class="v">b</i>, so <i class="v">r</i> = <i class="v">r'</i> and then <i class="v">q</i> = <i class="v">q'</i>.</p></div>
-<div class="box thm"><h3>Theorem 1.2 (what the Book contains)</h3>
+<div class="box thm"><h3 id="std-class1mod4">Theorem 1.2 (what the Book contains) <a class="std" href="glossary.html#g-class1mod4"><span class="std-k">standard name</span> the congruence class of 1 (mod 4), from 9 up</a></h3>
 <p style="margin:0">A number <i class="v">W</i> is in the Book of Water if and only if <i class="v">W</i> = 4<i class="v">m</i> + 1 for some integer <i class="v">m</i> ≥ 2. Then each hydrogen weighs <i class="v">h</i> = (<i class="v">W</i> − 5)/2.</p></div>
 <div class="pf"><p><b>Proof.</b> If <i class="v">h</i> = 2<i class="v">k</i> with <i class="v">k</i> ≥ 1, the weight is 2<i class="v">h</i> + 5 = 4<i class="v">k</i> + 5 = 4(<i class="v">k</i> + 1) + 1, with <i class="v">m</i> = <i class="v">k</i> + 1 ≥ 2. Conversely, if <i class="v">W</i> = 4<i class="v">m</i> + 1 with <i class="v">m</i> ≥ 2, take <i class="v">h</i> = 2(<i class="v">m</i> − 1), a positive even number, and check that 2<i class="v">h</i> + 5 = <i class="v">W</i>.</p></div>
 </div>
 <div>
-<div class="box thm"><h3>Theorem 1.3 (Vault card V1)</h3>
+<div class="box thm"><h3 id="std-closure">Theorem 1.3 (Vault card V1) <a class="std" href="glossary.html#g-closure"><span class="std-k">standard name</span> closed under multiplication</a></h3>
 <p style="margin:0">The product of two Book weights is a Book weight.</p></div>
 <div class="pf"><p><b>Proof.</b> (4<i class="v">m</i> + 1)(4<i class="v">n</i> + 1) = 16<i class="v">mn</i> + 4<i class="v">m</i> + 4<i class="v">n</i> + 1 = 4(4<i class="v">mn</i> + <i class="v">m</i> + <i class="v">n</i>) + 1, and 4<i class="v">mn</i> + <i class="v">m</i> + <i class="v">n</i> ≥ 2 when <i class="v">m</i>, <i class="v">n</i> ≥ 2. By Theorem 1.2 the product is in the Book.</p></div>
 <div class="box tool"><h3>Proof toolkit: induction</h3>
@@ -201,7 +201,7 @@
 <p class="small">Short answers for every Deckhand problem and hints for the Navigator problems open with a click. For unlimited drills with instant checking, use the <a href="practice.html#ch1">Practice Deck</a>.</p><div class="tiers full"><div class="tier"><h3>Deckhand</h3><ol><li>Is 2025 in the Book? If so, what does each hydrogen weigh? Is 2026?
 <details><summary>Answer</summary>2025 = 4·506 + 1, so yes, with h = 1010. 2026 is even, so no.</details></li><li>Find <i class="v">q</i> and <i class="v">r</i> in the division algorithm for <i class="v">a</i> = −17, <i class="v">b</i> = 5.
 <details><summary>Answer</summary>−17 = (−4)·5 + 3, so q = −4, r = 3 (the remainder must be between 0 and 4).</details></li><li>Prove that the sum of two odd numbers is even.<details><summary>Answer</summary>(2<i class="v">a</i> + 1) + (2<i class="v">b</i> + 1) = 2(<i class="v">a</i> + <i class="v">b</i> + 1).</details></li><li>Prove that no Book weight is the sum of two Book weights.<details><summary>Answer</summary>(4<i class="v">a</i> + 1) + (4<i class="v">b</i> + 1) = 4(<i class="v">a</i> + <i class="v">b</i>) + 2 leaves remainder 2, not 1.</details></li><li>Find <i class="v">q</i> and <i class="v">r</i> for 100 ÷ 7 and for −100 ÷ 7.<details><summary>Answer</summary>100 = 14 · 7 + 2 and −100 = (−15) · 7 + 5.</details></li><li>Which of 45, 63, 85, 99, 121 are water weights?<details><summary>Answer</summary>45, 85 and 121 (remainder 1 when divided by 4). 63 and 99 leave remainder 3.</details></li><li>Prove by induction that 1 + 2 + … + <i class="v">n</i> = <i class="v">n</i>(<i class="v">n</i> + 1)/2.<details><summary>Answer</summary>Step: <i class="v">n</i>(<i class="v">n</i> + 1)/2 + (<i class="v">n</i> + 1) = (<i class="v">n</i> + 1)(<i class="v">n</i> + 2)/2.</details></li><li>Prove by induction that 2<sup><i class="v">n</i></sup> &gt; <i class="v">n</i> for every <i class="v">n</i> ≥ 1.<details><summary>Answer</summary>Step: 2<sup><i class="v">n</i>+1</sup> = 2 · 2<sup><i class="v">n</i></sup> &gt; 2<i class="v">n</i> ≥ <i class="v">n</i> + 1.</details></li><li>What remainders can a perfect square leave when divided by 4?<details><summary>Answer</summary>Only 0 or 1: (2<i class="v">k</i>)² = 4<i class="v">k</i>² and (2<i class="v">k</i> + 1)² = 4(<i class="v">k</i>² + <i class="v">k</i>) + 1.</details></li><li>Today is Friday. What day is it 100 days from now?<details><summary>Answer</summary>100 = 14 · 7 + 2, so two days after Friday: Sunday.</details></li><li>Show that 9 · 13 is a water weight, then prove that every product of two water weights is one.<details><summary>Answer</summary>117 = 4 · 29 + 1. In general (4<i class="v">a</i> + 1)(4<i class="v">b</i> + 1) = 4(4<i class="v">a</i><i class="v">b</i> + <i class="v">a</i> + <i class="v">b</i>) + 1.</details></li><li>Write −7 in the form 3<i class="v">k</i> + <i class="v">r</i> with <i class="v">r</i> = 0, 1 or 2.<details><summary>Answer</summary>−7 = 3 · (−3) + 2.</details></li></ol></div><div class="tier"><h3>Navigator</h3><ol><li>Prove that the square of any odd number leaves remainder 1 when divided by 8.<details><summary>Hint</summary>(2<i class="v">k</i> + 1)² = 4<i class="v">k</i>(<i class="v">k</i> + 1) + 1, and <i class="v">k</i>(<i class="v">k</i> + 1) is even.</details></li><li>Prove by induction that 4<sup><i class="v">n</i></sup> − 1 is divisible by 3 for every <i class="v">n</i> ≥ 1.<details><summary>Hint</summary>4<sup><i class="v">n</i>+1</sup> − 1 = 4(4<sup><i class="v">n</i></sup> − 1) + 3.</details></li><li>Prove: if <i class="v">d</i> | <i class="v">a</i> and <i class="v">d</i> | <i class="v">b</i>, then <i class="v">d</i> | (<i class="v">ax</i> + <i class="v">by</i>) for all integers <i class="v">x</i>, <i class="v">y</i>.<details><summary>Hint</summary><i class="v">a</i> = <i class="v">d</i><i class="v">s</i> and <i class="v">b</i> = <i class="v">d</i><i class="v">t</i>, so <i class="v">a</i><i class="v">x</i> + <i class="v">b</i><i class="v">y</i> = <i class="v">d</i>(<i class="v">s</i><i class="v">x</i> + <i class="v">t</i><i class="v">y</i>).</details></li><li>Repair the broken legend "every odd number from 9 up is in the Book" into a true statement, and prove it.<details><summary>Hint</summary>The repair: every number from 9 up that leaves remainder 1 when divided by 4.</details></li><li>Prove by induction that 1² + 2² + … + <i class="v">n</i>² = <i class="v">n</i>(<i class="v">n</i> + 1)(2<i class="v">n</i> + 1)/6.<details><summary>Hint</summary>In the step, factor out (<i class="v">n</i> + 1) and check that <i class="v">n</i>(2<i class="v">n</i> + 1) + 6(<i class="v">n</i> + 1) = (<i class="v">n</i> + 2)(2<i class="v">n</i> + 3).</details></li><li>Prove by strong induction that every <i class="v">n</i> ≥ 8 can be written as 3<i class="v">a</i> + 5<i class="v">b</i> with <i class="v">a</i>, <i class="v">b</i> ≥ 0.<details><summary>Hint</summary>Check 8, 9 and 10 by hand. After that, <i class="v">n</i> = (<i class="v">n</i> − 3) + 3.</details></li><li>Prove that no perfect square leaves remainder 3 when divided by 4.<details><summary>Hint</summary>Use the Deckhand problem about remainders of squares.</details></li></ol></div><div class="tier"><h3>Cartographer</h3><ol><li>Which squares are in the Book? Prove your answer.
-<details><summary>Hint</summary>Look at odd and even squares separately; Navigator 1 helps.</details></li><li>Call a Book weight a <b>Book prime</b> if it is not the product of two Book weights (81 = 9·9 is not one; 21 is). List the Book primes below 200. Do you notice anything strange about 441?</li><li>Mojadito gets a new rule: the two hydrogens may weigh different even numbers. Which weights are possible now?</li></ol></div></div>
+<details><summary>Hint</summary>Look at odd and even squares separately; Navigator 1 helps.</details></li><li id="std-hilbertprime">Call a Book weight a <b>Book prime</b> <a class="std" href="glossary.html#g-hilbertprime"><span class="std-k">standard name</span> Hilbert prime</a> if it is not the product of two Book weights (81 = 9·9 is not one; 21 is). List the Book primes below 200. Do you notice anything strange about 441?</li><li>Mojadito gets a new rule: the two hydrogens may weigh different even numbers. Which weights are possible now?</li></ol></div></div>
 <aside class="box tool" style="margin-top:20px"><h3>Puzzle break</h3><p style="margin:0"><a href="games.html#prog">Progression Four</a>: Connect Four on the number line. Why can a game for three in progression on 1–9 never end in a draw, when one on 1–8 can? All the Game Room puzzles are in English and Spanish.</p></aside>
 </div></section>
 
@@ -255,7 +255,7 @@
 <footer class="band"><div class="wrap">Modular Worlds, Chapter 1 · draft · UCI Math CEO<br><span class="credit">Watercolor style after Roberto Forero's illustrations for Math CEO.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
-<script src="book.js?v=910ea83bf6"></script>
+<script src="book.js?v=c37de007f1"></script>
 <script src="hands.js?v=a399e3dae4"></script>
 <script src="whatif.js?v=ca893fea99"></script>
 <script src="whatif-ch1.js?v=42e09ea2f3" defer></script>

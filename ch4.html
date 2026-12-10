@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="book.css?v=0fca042d4f">
+<link rel="stylesheet" href="book.css?v=6ec1c9ec35">
 <link rel="stylesheet" href="hands.css?v=523d18459a">
 <style>
 .tolls{display:grid;gap:4px;margin:10px 0}
@@ -60,7 +60,7 @@
 </div>
 
 <section class="forge" aria-labelledby="tb-h">
-<h3 id="tb-h" style="margin:0 0 4px">The toll board</h3>
+<h3 id="tb-h" style="margin:0 0 4px">The toll board <a class="std" href="glossary.html#g-coin"><span class="std-k">standard name</span> the coin problem (Frobenius problem)</a></h3>
 <p class="small" style="margin:0">Each column holds the tolls with the same leftover mod the smaller coin. Press a toll to see how to pay it. Drag the corner handle sideways to restack the board in more or fewer columns (a new smaller coin), or up and down to change the bigger coin.</p>
 <div class="ctrl" style="margin-top:8px">
 <div><label for="tpair">Coins</label><select id="tpair"><option value="5,7">5 and 7 (the Delta)</option><option value="3,5">3 and 5</option><option value="4,7">4 and 7</option><option value="3,8">3 and 8</option><option value="5,8">5 and 8</option><option value="6,9">6 and 9</option></select></div>
@@ -114,7 +114,7 @@
 <div class="box thm"><h3>Lemma 4.1 (Euclid's lemma)</h3>
 <p style="margin:0">If <i class="v">a</i> | <i class="v">bc</i> and gcd(<i class="v">a</i>, <i class="v">b</i>) = 1, then <i class="v">a</i> | <i class="v">c</i>.</p></div>
 <div class="pf"><p><b>Proof.</b> By Bézout, <i class="v">ax</i> + <i class="v">by</i> = 1 for some integers <i class="v">x</i>, <i class="v">y</i>. Multiply by <i class="v">c</i>: <i class="v">acx</i> + <i class="v">bcy</i> = <i class="v">c</i>. The number <i class="v">a</i> divides <i class="v">acx</i>, and it divides <i class="v">bcy</i> because <i class="v">a</i> | <i class="v">bc</i>. So <i class="v">a</i> divides their sum, <i class="v">c</i>.</p></div>
-<div class="box thm"><h3>Theorem 4.2 (every solution)</h3>
+<div class="box thm"><h3 id="std-gensol">Theorem 4.2 (every solution) <a class="std" href="glossary.html#g-gensol"><span class="std-k">standard name</span> the general solution of <i class="v">a</i><i class="v">x</i> + <i class="v">b</i><i class="v">y</i> = <i class="v">c</i></a></h3>
 <p style="margin:0">Let <i class="v">d</i> = gcd(<i class="v">a</i>, <i class="v">b</i>) and suppose (<i class="v">x</i><sub>0</sub>, <i class="v">y</i><sub>0</sub>) solves <i class="v">ax</i> + <i class="v">by</i> = <i class="v">c</i>. Then the solutions are exactly</p>
 <div class="math" style="margin:8px 0 0">x = x₀ + (b/d)·t,   y = y₀ − (a/d)·t,   t any integer.</div></div>
 <div class="pf"><p><b>Proof.</b> These all work: the extra terms add <i class="v">a</i>(<i class="v">b</i>/<i class="v">d</i>)<i class="v">t</i> − <i class="v">b</i>(<i class="v">a</i>/<i class="v">d</i>)<i class="v">t</i> = 0. Conversely, take any solution (<i class="v">x</i>, <i class="v">y</i>). Subtracting, <i class="v">a</i>(<i class="v">x</i> − <i class="v">x</i><sub>0</sub>) = <i class="v">b</i>(<i class="v">y</i><sub>0</sub> − <i class="v">y</i>). Divide by <i class="v">d</i>: (<i class="v">a</i>/<i class="v">d</i>)(<i class="v">x</i> − <i class="v">x</i><sub>0</sub>) = (<i class="v">b</i>/<i class="v">d</i>)(<i class="v">y</i><sub>0</sub> − <i class="v">y</i>). Now <i class="v">a</i>/<i class="v">d</i> and <i class="v">b</i>/<i class="v">d</i> are coprime, so by Euclid's lemma <i class="v">b</i>/<i class="v">d</i> divides <i class="v">x</i> − <i class="v">x</i><sub>0</sub>. Call the quotient <i class="v">t</i>; substituting back gives <i class="v">y</i> = <i class="v">y</i><sub>0</sub> − (<i class="v">a</i>/<i class="v">d</i>)<i class="v">t</i>.</p></div>
@@ -151,13 +151,13 @@ oxygen:   2y = 2z + w</div>
 <h2>The toll theorem <span class="path core">Core</span></h2>
 <p>From now on the coins <i class="v">a</i>, <i class="v">b</i> are coprime, and a toll is <b>payable</b> if <i class="v">t</i> = <i class="v">ax</i> + <i class="v">by</i> with <i class="v">x</i>, <i class="v">y</i> ≥ 0. Write <i class="v">N</i> = <i class="v">ab</i> − <i class="v">a</i> − <i class="v">b</i>; for the Delta, <i class="v">N</i> = 35 − 5 − 7 = 23.</p>
 <figure class="spot"><img src="art/spots/c4_mirror.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of two strings of lanterns over a night sea. The top string is numbered 0 to 11 and the bottom string 23 down to 12, so each column holds t and 23 − t. In every column exactly one lantern is lit: lit are 0, 5, 7, 10, 12, 14, 15, 17, 19, 20, 21 and 22."><figcaption>In every column, exactly one of t and 23 − t is payable.</figcaption></figure>
-<div class="box thm"><h3>Theorem 4.3 (the mirror)</h3>
+<div class="box thm"><h3 id="std-mirror">Theorem 4.3 (the mirror) <a class="std" href="glossary.html#g-mirror"><span class="std-k">standard name</span> symmetry of the representable numbers</a></h3>
 <p style="margin:0">For every integer <i class="v">t</i>, exactly one of <i class="v">t</i> and <i class="v">N</i> − <i class="v">t</i> is payable.</p></div>
 <div class="pf"><p><b>Proof.</b> By Theorem 4.2 the solutions of <i class="v">ax</i> + <i class="v">by</i> = <i class="v">t</i> have <i class="v">x</i> going up in steps of <i class="v">b</i>, so exactly one solution has 0 ≤ <i class="v">x</i> ≤ <i class="v">b</i> − 1. Call it the <i>standard</i> solution. Every other solution has a larger <i class="v">x</i> and a smaller <i class="v">y</i>, or a negative <i class="v">x</i>. So <i class="v">t</i> is payable exactly when its standard solution has <i class="v">y</i> ≥ 0.</p>
 <p>Now compute <i class="v">N</i> − <i class="v">t</i> = <i class="v">ab</i> − <i class="v">a</i> − <i class="v">b</i> − <i class="v">ax</i> − <i class="v">by</i> = <i class="v">a</i>(<i class="v">b</i> − 1 − <i class="v">x</i>) + <i class="v">b</i>(−1 − <i class="v">y</i>). Since 0 ≤ <i class="v">b</i> − 1 − <i class="v">x</i> ≤ <i class="v">b</i> − 1, this is the standard solution for <i class="v">N</i> − <i class="v">t</i>. It is payable exactly when −1 − <i class="v">y</i> ≥ 0, that is, when <i class="v">y</i> &lt; 0: exactly when <i class="v">t</i> is not payable.</p></div>
 </div>
 <div>
-<div class="box thm"><h3>Corollary 4.4 (Sylvester's toll theorem)</h3>
+<div class="box thm"><h3 id="std-frobenius">Corollary 4.4 (Sylvester's toll theorem) <a class="std" href="glossary.html#g-frobenius"><span class="std-k">standard name</span> the Frobenius number <i class="v">a</i><i class="v">b</i> − <i class="v">a</i> − <i class="v">b</i></a></h3>
 <p style="margin:0">For coprime coins <i class="v">a</i>, <i class="v">b</i>: the largest unpayable toll is <i class="v">ab</i> − <i class="v">a</i> − <i class="v">b</i>, and exactly (<i class="v">a</i> − 1)(<i class="v">b</i> − 1)/2 tolls are unpayable.</p></div>
 <div class="pf"><p><b>Proof.</b> Negative tolls are never payable. So for <i class="v">t</i> &gt; <i class="v">N</i>, the mirror <i class="v">N</i> − <i class="v">t</i> is negative and unpayable, which makes <i class="v">t</i> payable. And <i class="v">N</i> itself is unpayable, because its mirror 0 is payable (pay nothing). So <i class="v">N</i> is the last unpayable toll.</p>
 <p>Every unpayable toll lies in 0, 1, …, <i class="v">N</i>, and the mirror pairs these <i class="v">N</i> + 1 numbers so that each pair has one payable and one unpayable toll. So exactly (<i class="v">N</i> + 1)/2 = (<i class="v">a</i> − 1)(<i class="v">b</i> − 1)/2 are unpayable. For the Delta, that is 4·6/2 = 12.</p></div>
@@ -169,7 +169,7 @@ oxygen:   2y = 2z + w</div>
 
 <section class="band" id="arena"><div class="wrap game">
 <div>
-<h2>Arena: the Mint Game <span class="path core">Core</span></h2>
+<h2 id="std-sylver">Arena: the Mint Game <a class="std" href="glossary.html#g-sylver"><span class="std-k">standard name</span> Sylver coinage (Conway's game)</a> <span class="path core">Core</span></h2>
 <p>El Gran Pesado runs the Delta mint. The coins on the table make some tolls payable. Players take turns <b>minting a new coin</b>: its value must be a toll that is still unpayable. After each new coin, more tolls become payable. Whoever is forced to mint the 1-coin loses (with a 1-coin, every toll is payable and the mint goes broke).</p>
 <p>You mint first. El Gran Pesado never makes a mistake.</p>
 <div class="ctrl" style="margin-top:6px">
@@ -283,7 +283,7 @@ oxygen:   2y = 2z + w</div>
 <footer class="band"><div class="wrap">Modular Worlds, Chapter 4 · draft · UCI Math CEO<br><span class="credit">Watercolor style after Roberto Forero's illustrations for Math CEO.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
-<script src="book.js?v=910ea83bf6"></script>
+<script src="book.js?v=c37de007f1"></script>
 <script src="hands.js?v=a399e3dae4"></script>
 <script>
 {

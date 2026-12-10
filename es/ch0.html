@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=0fca042d4f" rel="stylesheet">
+<link href="../book.css?v=6ec1c9ec35" rel="stylesheet">
 <link href="../hands.css?v=523d18459a" rel="stylesheet">
 <style>
 .dance{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;align-items:flex-start;min-height:110px;padding:16px;background:var(--panel);border-radius:12px}
@@ -140,7 +140,7 @@
 <p class="small" style="margin:10px 0 0">Cada sesión dura 50 minutos. <a href="index.html#instructors">Los dos calendarios completos</a></p>
 </details></div></section>
 <section class="band alt" id="prophecies"><div class="wrap">
-<h2>Profecías para sellar <span class="path core">Esencial</span></h2>
+<h2 id="std-conjecture">Profecías para sellar <a class="std" href="glossary.html#g-conjecture"><span class="std-k">nombre estándar</span> conjeturas</a> <span class="path core">Esencial</span></h2>
 <p>Cada prueba resuelve una carta. Marquen la confianza de su tripulación antes de empezar: un "se va a romper" correcto vale tanto como un "verdadero" correcto. Las elecciones se quedan en este navegador.</p>
 <div class="cards" id="cards"></div>
 </div></section>
@@ -156,7 +156,7 @@
 <p><span class="who">Diego</span> <span class="stage">(mirando el letrero del puerto, una molécula de agua dibujada con luces)</span>: Es lo mismo que con los átomos. En Mojadito cada mano tiene que tomar exactamente otra mano.</p>
 </div>
 <p>Un número es <b>par</b> si todos sus bailarines se emparejan: <i class="v">n</i> = 2<i class="v">k</i> para algún entero <i class="v">k</i>. Es <b>impar</b> si sobra exactamente uno: <i class="v">n</i> = 2<i class="v">k</i> + 1. Todo entero es uno u otro, nunca ambos (el algoritmo de la división del Capítulo 1 lo demuestra).</p>
-<div class="box thm"><h3>Teorema 0.1 (las reglas de la plaza)</h3>
+<div class="box thm"><h3 id="std-parity">Teorema 0.1 (las reglas de la plaza) <a class="std" href="glossary.html#g-parity"><span class="std-k">nombre estándar</span> paridad de sumas y productos</a></h3>
 <p style="margin:0">par + par = par, impar + impar = par, par + impar = impar; impar × impar = impar, y par × lo que sea = par.</p></div>
 <div class="pf"><p><b>Demostración de impar + impar.</b> Escribe los dos números impares como 2<i class="v">j</i> + 1 y 2<i class="v">k</i> + 1, usando <b>letras distintas</b> (no tienen por qué ser iguales). Su suma es 2<i class="v">j</i> + 2<i class="v">k</i> + 2 = 2(<i class="v">j</i> + <i class="v">k</i> + 1), que es par: los dos bailarines que sobraban se emparejan entre sí.</p></div>
 <div class="pf"><p><b>Demostración de impar × impar.</b> (2<i class="v">j</i> + 1)(2<i class="v">k</i> + 1) = 4<i class="v">jk</i> + 2<i class="v">j</i> + 2<i class="v">k</i> + 1 = 2(2<i class="v">jk</i> + <i class="v">j</i> + <i class="v">k</i>) + 1.</p></div><p class="small" style="margin-top:6px">¿Prefieres dibujos? <a href="#picture">Empareja los puntos de una cuadrícula impar × impar</a> y mira cómo un punto se queda atrás.</p>
@@ -173,7 +173,7 @@
 <div>
 <h3>Átomos que se toman de la mano</h3>
 <p>En la química de Mojadito, el hidrógeno tiene 1 mano, el oxígeno 2, el nitrógeno 3 y el carbono 4. Una molécula está terminada cuando cada mano toma exactamente otra mano. Cada enlace es un apretón de manos y usa dos manos, así que:</p>
-<div class="box thm"><h3>Teorema 0.1′ (la regla del apretón de manos)</h3>
+<div class="box thm"><h3 id="std-handshake">Teorema 0.1′ (la regla del apretón de manos) <a class="std" href="glossary.html#g-handshake"><span class="std-k">nombre estándar</span> el lema del apretón de manos</a></h3>
 <p style="margin:0">En una molécula terminada, el número total de manos es par. Así que los átomos con un número impar de manos (H y N) siempre vienen en cantidad par.</p></div>
 <p>Agua: 1 + 2 + 1 = 4. Amoníaco: 3 + 1 + 1 + 1 = 6. Un nitrógeno con dos hidrógenos: 3 + 1 + 1 = 5, impar, así que esa molécula nunca se puede terminar, por más que lo intentes. Un total par es necesario pero no suficiente: un nitrógeno y un hidrógeno dan 4, y aun así no se pueden terminar. ¿Por qué no?</p>
 </div>
@@ -206,7 +206,7 @@
 <section class="band trial alt" id="t2"><div class="wrap two">
 <div>
 <div class="kicker">Prueba 2</div>
-<h2>El Piso Roto: demostrar lo "imposible" <span class="path core">Esencial</span></h2>
+<h2 id="std-invariant">El Piso Roto: demostrar lo "imposible" <a class="std" href="glossary.html#g-invariant"><span class="std-k">nombre estándar</span> invariantes y argumentos de coloración</a> <span class="path core">Esencial</span></h2>
 <div class="scene">
 <p class="stage">Un patio con baldosas, de 8 por 8, con dos baldosas de esquinas opuestas rotas. Una pila de alfombras, cada una de exactamente dos baldosas de largo.</p>
 <figure class="spot"><img alt="Acuarela de un patio de 8 por 8 como tablero de ajedrez, en azul y crema, con las dos baldosas de esquinas opuestas rotas; las dos esquinas rotas eran azules. Una alfombra coral cubre una baldosa azul y una crema, y alfombras enrolladas esperan a ambos lados." height="600" loading="lazy" src="../art/spots/c0_floor.jpg" width="1200"><figcaption>Cada alfombra cubre una baldosa oscura y una clara. Las dos esquinas rotas eran oscuras.</figcaption></figure>
@@ -269,10 +269,10 @@
 <p><span class="who">Ana:</span> Y si una caja de 12 cabe exacta en la bodega del barco, y las cajas de 3 caben dentro de la de 12…</p>
 </div>
 <p>Escribe <i class="v">d</i> | <i class="v">a</i> ("<i class="v">d</i> divide a <i class="v">a</i>") cuando <i class="v">a</i> = <i class="v">dk</i> para algún entero <i class="v">k</i>: <i class="v">a</i> faroles llenan cajas de tamaño <i class="v">d</i> exactamente. Entonces <i class="v">a</i> es un <b>múltiplo</b> de <i class="v">d</i>, y <i class="v">d</i> es un <b>divisor</b> de <i class="v">a</i>. Ojo con los casos extremos: todo <i class="v">d</i> divide a 0 (cero cajas), y 0 solo divide a 0.</p>
-<div class="box thm"><h3>Teorema 0.4 (cajas dentro de cajas)</h3>
+<div class="box thm"><h3 id="std-transitive">Teorema 0.4 (cajas dentro de cajas) <a class="std" href="glossary.html#g-transitive"><span class="std-k">nombre estándar</span> la divisibilidad es transitiva</a></h3>
 <p style="margin:0">Si <i class="v">a</i> | <i class="v">b</i> y <i class="v">b</i> | <i class="v">c</i>, entonces <i class="v">a</i> | <i class="v">c</i>.</p></div>
 <div class="pf"><p><b>Demostración.</b> <i class="v">b</i> = <i class="v">aj</i> y <i class="v">c</i> = <i class="v">bk</i> para enteros <i class="v">j</i>, <i class="v">k</i>. Entonces <i class="v">c</i> = (<i class="v">aj</i>)<i class="v">k</i> = <i class="v">a</i>(<i class="v">jk</i>).</p></div>
-<div class="box thm"><h3>Teorema 0.5 (mezclar cargas)</h3>
+<div class="box thm"><h3 id="std-lincomb">Teorema 0.5 (mezclar cargas) <a class="std" href="glossary.html#g-lincomb"><span class="std-k">nombre estándar</span> un divisor común divide toda combinación lineal</a></h3>
 <p style="margin:0">Si <i class="v">d</i> | <i class="v">a</i> y <i class="v">d</i> | <i class="v">b</i>, entonces <i class="v">d</i> | <i class="v">ax</i> + <i class="v">by</i> para todos los enteros <i class="v">x</i>, <i class="v">y</i>.</p></div>
 <div class="pf"><p><b>Demostración.</b> <i class="v">a</i> = <i class="v">dj</i>, <i class="v">b</i> = <i class="v">dk</i>, así que <i class="v">ax</i> + <i class="v">by</i> = <i class="v">d</i>(<i class="v">jx</i> + <i class="v">ky</i>).</p></div>
 </div>
@@ -301,7 +301,7 @@
 <section class="band trial" id="t5"><div class="wrap two">
 <div>
 <div class="kicker">Prueba 5, la última</div>
-<h2>El Salón de las Cien Puertas <span class="path core">Esencial</span></h2>
+<h2 id="std-lockers">El Salón de las Cien Puertas <a class="std" href="glossary.html#g-lockers"><span class="std-k">nombre estándar</span> el problema de los casilleros</a> <span class="path core">Esencial</span></h2>
 <div class="scene">
 <p class="stage">Un pasillo con 100 puertas cerradas, numeradas del 1 al 100. Los 100 aprendices de El Gran Pesado esperan en fila.</p>
 <p><span class="who">El Gran Pesado:</span> El aprendiz 1 voltea todas las puertas. El aprendiz 2 voltea una de cada dos. El aprendiz 3, una de cada tres. Y así hasta el aprendiz 100. Antes de que empiecen: ¿qué puertas quedan abiertas? Respondan bien y el barco es suyo.</p>
@@ -330,7 +330,7 @@
 <section class="band trial alt" id="mod3"><div class="wrap two">
 <div>
 <div class="kicker">Misión secundaria · antes de que zarpe el barco</div>
-<h2>Los Tríos de Doña Trina: dos maneras de fallar <span class="path ext">Semestre</span></h2>
+<h2 id="std-mod3">Los Tríos de Doña Trina: dos maneras de fallar <a class="std" href="glossary.html#g-mod3"><span class="std-k">nombre estándar</span> residuos módulo 3 (congruencia mod 3)</a> <span class="path ext">Semestre</span></h2>
 <div class="scene">
 <p class="stage">La fiesta se está acabando. En el último puesto, una vieja embotelladora llena matraces de vidrio que chisporrotean con luz azul. Su letrero dice: "Trina. Ozono. Solo tríos."</p>
 <figure class="spot"><img alt="Acuarela de tres repisas de matraces de vidrio brillantes de noche, cada matraz con tres fichas rojas de O. Cada repisa tiene cuatro matraces llenos. La repisa con la etiqueta 12 no tiene sobrante, la de 13 tiene una ficha de O suelta y la de 14 tiene dos." height="600" loading="lazy" src="../art/spots/c0_trios.jpg" width="1200"><figcaption>Al empacar de tres en tres se falla de dos maneras: sobra un átomo o sobran dos.</figcaption></figure>
@@ -344,7 +344,7 @@
 3k + 2    dos de más, o sea     uno de menos para un trío: 3k − 1</div>
 <p>Dos números son <b>congruentes módulo 3</b>, y se escribe <i class="v">a</i> ≡ <i class="v">b</i> (mod 3), cuando 3 | <i class="v">a</i> − <i class="v">b</i>: dejan el mismo sobrante. Así, 7 ≡ 1, 8 ≡ 2 ≡ −1 y 2027 ≡ 2 (mod 3). Es un primer vistazo a la idea que mueve todo el capítulo del Puerto del Reloj.</p>
 <p><b>Míralo en una rueda.</b> Pon 3 lugares en una rueda, 0, 1 y 2, y deja que un alfiler camine 7 pasos desde 0: da dos vueltas y cae en 1, así que 7 ≡ 1 (mod 3). Prueba cualquier número, incluso uno negativo, en la <a href="spinner.html?simple=1&amp;n=3&amp;a=7">Rueda de residuos</a>.</p>
-<div class="box thm"><h3>Teorema 0.7 (cuadrados en tríos)</h3>
+<div class="box thm"><h3 id="std-sqmod3">Teorema 0.7 (cuadrados en tríos) <a class="std" href="glossary.html#g-sqmod3"><span class="std-k">nombre estándar</span> cuadrados módulo 3</a></h3>
 <p style="margin:0">El cuadrado de cualquier entero es congruente con 0 o 1 módulo 3, nunca con 2. En particular, si 3 | <i class="v">n</i>², entonces 3 | <i class="v">n</i>.</p></div>
 <div class="pf"><p><b>Demostración (por casos).</b> Si <i class="v">n</i> = 3<i class="v">k</i>, entonces <i class="v">n</i>² = 3(3<i class="v">k</i>²). Si <i class="v">n</i> = 3<i class="v">k</i> + 1, entonces <i class="v">n</i>² = 9<i class="v">k</i>² + 6<i class="v">k</i> + 1 = 3(3<i class="v">k</i>² + 2<i class="v">k</i>) + 1. Si <i class="v">n</i> = 3<i class="v">k</i> + 2, entonces <i class="v">n</i>² = 9<i class="v">k</i>² + 12<i class="v">k</i> + 4 = 3(3<i class="v">k</i>² + 4<i class="v">k</i> + 1) + 1. Las dos maneras de fallar un múltiplo de 3 dejan sobrante 1 al elevar al cuadrado, así que un cuadrado con sobrante 0 tiene que venir de <i class="v">n</i> = 3<i class="v">k</i>.</p></div>
 <div class="box tool"><h3>Caja de herramientas de demostración: demostración por casos</h3>
@@ -361,7 +361,7 @@
 <p aria-live="polite" class="verdict" id="tout" style="margin-top:10px"></p>
 </div>
 <div class="forge" style="margin-top:16px">
-<h3 style="margin:0 0 4px">Juego: el Último Átomo</h3>
+<h3 id="std-lastatom" style="margin:0 0 4px">Juego: el Último Átomo <a class="std" href="glossary.html#g-lastatom"><span class="std-k">nombre estándar</span> un juego de sustracción</a></h3>
 <p class="small" style="margin:0 0 8px">Toma 1 o 2 átomos de oxígeno de la bandeja. Quien tome el último átomo gana. Tú empiezas contra Doña Trina, que sabe perfectamente lo que hace.</p>
 <div class="big" id="lpile"></div>
 <div class="moves" style="justify-content:center"><button class="o" id="l1">Tomar 1</button><button class="o" id="l2">Tomar 2</button></div>
@@ -457,8 +457,8 @@
 <section class="band"><div class="wrap pager"><a href="index.html">Contenido</a><a href="ch1.html">Capítulo 1: Mojadito, Puerto de Origen →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 0 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=f79bb46f0f"></script>
-<script src="hands.js?v=f6e701d051"></script>
+<script src="book.js?v=c37de007f1"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$}=MW;
@@ -611,9 +611,9 @@ for n in range(1, 31):
 print("montones perdedores:", lose)`}],{status:$('#pystat')});
 }
 </script>
-<script src="notes.js?v=dfdd5812a1"></script>
-<script src="hands-ch0.js?v=1b512ff967"></script>
-<script src="practice.js?v=abb284ee81"></script>
-<script src="pairgrid.js?v=236e9a3bc5"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="hands-ch0.js?v=ed0feaaf96"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
+<script src="pairgrid.js?v=f3906c89d6"></script>
 </body>
 </html>

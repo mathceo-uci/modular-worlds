@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="book.css?v=0fca042d4f">
+<link rel="stylesheet" href="book.css?v=6ec1c9ec35">
 <link rel="stylesheet" href="hands.css?v=523d18459a">
 <style>
 .sieve{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:10px 0}
@@ -72,7 +72,7 @@
 </div>
 
 <section class="forge" aria-labelledby="sv-h">
-<h3 id="sv-h" style="margin:0 0 4px">The sieve fields</h3>
+<h3 id="sv-h" style="margin:0 0 4px">The sieve fields <a class="std" href="glossary.html#g-sieve"><span class="std-k">standard name</span> the sieve of Eratosthenes</a></h3>
 <p class="small" style="margin:0">Find the next number nobody has crossed out. It is prime. Then cross out all its multiples. Repeat.</p>
 <div class="ctrl" style="margin-top:8px">
 <div><label for="sN">Fields</label><select id="sN"><option value="50">1 to 50</option><option value="100">1 to 100</option><option value="120" selected>1 to 120</option><option value="200">1 to 200</option><option value="1000">1 to 1000 (compact)</option></select></div>
@@ -151,7 +151,7 @@
 
 <section class="band alt" id="fta"><div class="wrap two">
 <div>
-<h2>One way only: the law of the mountain <span class="path core">Core</span></h2>
+<h2 id="std-fta">One way only: the law of the mountain <a class="std" href="glossary.html#g-fta"><span class="std-k">standard name</span> unique factorization</a> <span class="path core">Core</span></h2>
 <p>In the Entrance Exam you broke the prophecy "if <i class="v">a</i> | <i class="v">bc</i> then <i class="v">a</i> | <i class="v">b</i> or <i class="v">a</i> | <i class="v">c</i>" (6 divides 4 · 9 but neither 4 nor 9). Here is its repair.</p>
 <div class="box thm"><h3>Lemma 5.4 (Euclid's lemma for primes)</h3>
 <p style="margin:0">If a prime <i class="v">p</i> divides <i class="v">ab</i>, then <i class="v">p</i> | <i class="v">a</i> or <i class="v">p</i> | <i class="v">b</i>. More generally, if <i class="v">p</i> divides a product of several numbers, it divides one of them.</p></div>
@@ -163,7 +163,7 @@
 <p><b>Uniqueness.</b> Suppose some number has two different prime factorizations, and let <i class="v">n</i> be the smallest such number: <i class="v">n</i> = <i class="v">p</i><sub>1</sub>⋯<i class="v">p</i><sub>r</sub> = <i class="v">q</i><sub>1</sub>⋯<i class="v">q</i><sub>s</sub>. The prime <i class="v">p</i><sub>1</sub> divides the product of the <i class="v">q</i>'s, so by Lemma 5.4 it divides some <i class="v">q</i><sub>j</sub>. Since <i class="v">q</i><sub>j</sub> is prime, <i class="v">p</i><sub>1</sub> = <i class="v">q</i><sub>j</sub>. Cancel it from both sides: <i class="v">n</i>/<i class="v">p</i><sub>1</sub> is smaller than <i class="v">n</i> and still has two different factorizations. That contradicts the choice of <i class="v">n</i>.</p></div>
 </div>
 <div>
-<h3>Where the Market cheats</h3>
+<h3 id="std-hilbert">Where the Market cheats <a class="std" href="glossary.html#g-hilbert"><span class="std-k">standard name</span> Hilbert numbers, where unique factorization fails</a></h3>
 <p>The Hilbert Market only deals in <b>Book weights</b>, the numbers 1, 5, 9, 13, 17, 21, … that leave remainder 1 when divided by 4. A product of two Book weights is a Book weight again, so the Market can multiply. Call a Book weight a <b>Book prime</b> if it is bigger than 1 and is not a product of two smaller Book weights.</p>
 <figure class="spot"><img src="art/spots/c5_market.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of a market stall with a striped awning. A stone labeled 441 sits above two baskets: one holds gold stones 9 and 49, the other gold stones 21 and 21."><figcaption>In the Hilbert Market, 441 breaks two ways: 9 · 49 and 21 · 21.</figcaption></figure>
 <p>Then 9, 21 and 49 are all Book primes (3 and 7 are not Book weights), and</p>
@@ -250,7 +250,7 @@
 <tbody><tr><td>100</td><td>25</td><td>22</td></tr><tr><td>1,000</td><td>168</td><td>145</td></tr><tr><td>10,000</td><td>1,229</td><td>1,086</td></tr><tr><td>100,000</td><td>9,592</td><td>8,686</td></tr></tbody></table>
 </div>
 <div>
-<h3>Try it: count the peaks</h3>
+<h3 id="std-primepi">Try it: count the peaks <a class="std" href="glossary.html#g-primepi"><span class="std-k">standard name</span> the prime-counting function π(<i class="v">x</i>)</a></h3>
 <div class="ctrl" style="margin-top:0">
 <div><label for="px">x up to</label><select id="px"><option value="100">100</option><option value="1000">1,000</option><option value="10000" selected>10,000</option><option value="100000">100,000</option></select></div>
 </div>
@@ -358,7 +358,7 @@
 <footer class="band"><div class="wrap">Modular Worlds, Chapter 5 · draft · UCI Math CEO<br><span class="credit">Watercolor style after Roberto Forero's illustrations for Math CEO.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
-<script src="book.js?v=910ea83bf6"></script>
+<script src="book.js?v=c37de007f1"></script>
 <script src="hands.js?v=a399e3dae4"></script>
 <script>
 {

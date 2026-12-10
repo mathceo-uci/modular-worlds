@@ -292,7 +292,7 @@
   const room = ROOMS.find(r => r.page === pageId);
   const textOf = (h, l) => {
     const s = h.querySelector(`[lang=${l}]`), c = (s || h).cloneNode(true);
-    c.querySelectorAll('.path,.pz-tag,.small' + (s ? '' : ',[lang]')).forEach(x => x.remove());
+    c.querySelectorAll('.path,.std,.pz-tag,.small' + (s ? '' : ',[lang]')).forEach(x => x.remove());
     return c.textContent.replace(/\s+/g, ' ').trim();
   };
   const headingNames = h => { const en = textOf(h, 'en'), es = h.querySelector('[lang=es]') ? textOf(h, 'es') : en; return { en, es }; };

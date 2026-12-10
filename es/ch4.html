@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=0fca042d4f" rel="stylesheet">
+<link href="../book.css?v=6ec1c9ec35" rel="stylesheet">
 <link href="../hands.css?v=523d18459a" rel="stylesheet">
 <style>
 .tolls{display:grid;gap:4px;margin:10px 0}
@@ -58,7 +58,7 @@
 </div>
 </div>
 <section aria-labelledby="tb-h" class="forge">
-<h3 id="tb-h" style="margin:0 0 4px">El tablero de peajes</h3>
+<h3 id="tb-h" style="margin:0 0 4px">El tablero de peajes <a class="std" href="glossary.html#g-coin"><span class="std-k">nombre estándar</span> el problema de las monedas (problema de Frobenius)</a></h3>
 <p class="small" style="margin:0">Cada columna tiene los peajes con el mismo residuo módulo la moneda menor. Pulsa un peaje para ver cómo pagarlo. Arrastra la esquina hacia los lados para reacomodar el tablero en más o menos columnas (una nueva moneda menor), o hacia arriba y abajo para cambiar la moneda mayor.</p>
 <div class="ctrl" style="margin-top:8px">
 <div><label for="tpair">Monedas</label><select id="tpair"><option value="5,7">5 y 7 (el Delta)</option><option value="3,5">3 y 5</option><option value="4,7">4 y 7</option><option value="3,8">3 y 8</option><option value="5,8">5 y 8</option><option value="6,9">6 y 9</option></select></div>
@@ -108,7 +108,7 @@
 <div class="box thm"><h3>Lema 4.1 (lema de Euclides)</h3>
 <p style="margin:0">Si <i class="v">a</i> | <i class="v">bc</i> y mcd(<i class="v">a</i>, <i class="v">b</i>) = 1, entonces <i class="v">a</i> | <i class="v">c</i>.</p></div>
 <div class="pf"><p><b>Demostración.</b> Por Bézout, <i class="v">ax</i> + <i class="v">by</i> = 1 para algunos enteros <i class="v">x</i>, <i class="v">y</i>. Multiplica por <i class="v">c</i>: <i class="v">acx</i> + <i class="v">bcy</i> = <i class="v">c</i>. El número <i class="v">a</i> divide a <i class="v">acx</i>, y divide a <i class="v">bcy</i> porque <i class="v">a</i> | <i class="v">bc</i>. Así que <i class="v">a</i> divide a su suma, <i class="v">c</i>.</p></div>
-<div class="box thm"><h3>Teorema 4.2 (todas las soluciones)</h3>
+<div class="box thm"><h3 id="std-gensol">Teorema 4.2 (todas las soluciones) <a class="std" href="glossary.html#g-gensol"><span class="std-k">nombre estándar</span> la solución general de <i class="v">a</i><i class="v">x</i> + <i class="v">b</i><i class="v">y</i> = <i class="v">c</i></a></h3>
 <p style="margin:0">Sea <i class="v">d</i> = mcd(<i class="v">a</i>, <i class="v">b</i>) y supón que (<i class="v">x</i><sub>0</sub>, <i class="v">y</i><sub>0</sub>) resuelve <i class="v">ax</i> + <i class="v">by</i> = <i class="v">c</i>. Entonces las soluciones son exactamente</p>
 <div class="math" style="margin:8px 0 0">x = x₀ + (b/d)·t, y = y₀ − (a/d)·t, con t cualquier entero.</div></div>
 <div class="pf"><p><b>Demostración.</b> Todas estas funcionan: los términos extra suman <i class="v">a</i>(<i class="v">b</i>/<i class="v">d</i>)<i class="v">t</i> − <i class="v">b</i>(<i class="v">a</i>/<i class="v">d</i>)<i class="v">t</i> = 0. Recíprocamente, toma cualquier solución (<i class="v">x</i>, <i class="v">y</i>). Restando, <i class="v">a</i>(<i class="v">x</i> − <i class="v">x</i><sub>0</sub>) = <i class="v">b</i>(<i class="v">y</i><sub>0</sub> − <i class="v">y</i>). Divide entre <i class="v">d</i>: (<i class="v">a</i>/<i class="v">d</i>)(<i class="v">x</i> − <i class="v">x</i><sub>0</sub>) = (<i class="v">b</i>/<i class="v">d</i>)(<i class="v">y</i><sub>0</sub> − <i class="v">y</i>). Ahora <i class="v">a</i>/<i class="v">d</i> y <i class="v">b</i>/<i class="v">d</i> son coprimos, así que por el lema de Euclides <i class="v">b</i>/<i class="v">d</i> divide a <i class="v">x</i> − <i class="v">x</i><sub>0</sub>. Llama <i class="v">t</i> al cociente; sustituyendo de vuelta se obtiene <i class="v">y</i> = <i class="v">y</i><sub>0</sub> − (<i class="v">a</i>/<i class="v">d</i>)<i class="v">t</i>.</p></div>
@@ -141,13 +141,13 @@
 <h2>El teorema del peaje <span class="path core">Esencial</span></h2>
 <p>De aquí en adelante las monedas <i class="v">a</i>, <i class="v">b</i> son coprimas, y un peaje es <b>pagable</b> si <i class="v">t</i> = <i class="v">ax</i> + <i class="v">by</i> con <i class="v">x</i>, <i class="v">y</i> ≥ 0. Escribe <i class="v">N</i> = <i class="v">ab</i> − <i class="v">a</i> − <i class="v">b</i>; para el Delta, <i class="v">N</i> = 35 − 5 − 7 = 23.</p>
 <figure class="spot"><img alt="Acuarela de dos hileras de faroles sobre un mar de noche. La hilera de arriba está numerada del 0 al 11 y la de abajo del 23 bajando al 12, así que cada columna tiene t y 23 − t. En cada columna hay exactamente un farol encendido: los encendidos son 0, 5, 7, 10, 12, 14, 15, 17, 19, 20, 21 y 22." height="600" loading="lazy" src="../art/spots/c4_mirror.jpg" width="1200"><figcaption>En cada columna, exactamente uno de t y 23 − t se puede pagar.</figcaption></figure>
-<div class="box thm"><h3>Teorema 4.3 (el espejo)</h3>
+<div class="box thm"><h3 id="std-mirror">Teorema 4.3 (el espejo) <a class="std" href="glossary.html#g-mirror"><span class="std-k">nombre estándar</span> simetría de los números representables</a></h3>
 <p style="margin:0">Para todo entero <i class="v">t</i>, exactamente uno de <i class="v">t</i> y <i class="v">N</i> − <i class="v">t</i> es pagable.</p></div>
 <div class="pf"><p><b>Demostración.</b> Por el Teorema 4.2, en las soluciones de <i class="v">ax</i> + <i class="v">by</i> = <i class="v">t</i> la <i class="v">x</i> sube en pasos de <i class="v">b</i>, así que exactamente una solución tiene 0 ≤ <i class="v">x</i> ≤ <i class="v">b</i> − 1. Llámala la solución <i>estándar</i>. Toda otra solución tiene una <i class="v">x</i> mayor y una <i class="v">y</i> menor, o una <i class="v">x</i> negativa. Así que <i class="v">t</i> es pagable exactamente cuando su solución estándar tiene <i class="v">y</i> ≥ 0.</p>
 <p>Ahora calcula <i class="v">N</i> − <i class="v">t</i> = <i class="v">ab</i> − <i class="v">a</i> − <i class="v">b</i> − <i class="v">ax</i> − <i class="v">by</i> = <i class="v">a</i>(<i class="v">b</i> − 1 − <i class="v">x</i>) + <i class="v">b</i>(−1 − <i class="v">y</i>). Como 0 ≤ <i class="v">b</i> − 1 − <i class="v">x</i> ≤ <i class="v">b</i> − 1, esta es la solución estándar para <i class="v">N</i> − <i class="v">t</i>. Es pagable exactamente cuando −1 − <i class="v">y</i> ≥ 0, es decir, cuando <i class="v">y</i> &lt; 0: exactamente cuando <i class="v">t</i> no es pagable.</p></div>
 </div>
 <div>
-<div class="box thm"><h3>Corolario 4.4 (el teorema del peaje de Sylvester)</h3>
+<div class="box thm"><h3 id="std-frobenius">Corolario 4.4 (el teorema del peaje de Sylvester) <a class="std" href="glossary.html#g-frobenius"><span class="std-k">nombre estándar</span> el número de Frobenius <i class="v">a</i><i class="v">b</i> − <i class="v">a</i> − <i class="v">b</i></a></h3>
 <p style="margin:0">Para monedas coprimas <i class="v">a</i>, <i class="v">b</i>: el mayor peaje impagable es <i class="v">ab</i> − <i class="v">a</i> − <i class="v">b</i>, y hay exactamente (<i class="v">a</i> − 1)(<i class="v">b</i> − 1)/2 peajes impagables.</p></div>
 <div class="pf"><p><b>Demostración.</b> Los peajes negativos nunca son pagables. Así que para <i class="v">t</i> &gt; <i class="v">N</i>, el espejo <i class="v">N</i> − <i class="v">t</i> es negativo e impagable, lo que hace que <i class="v">t</i> sea pagable. Y <i class="v">N</i> mismo es impagable, porque su espejo 0 es pagable (no pagas nada). Así que <i class="v">N</i> es el último peaje impagable.</p>
 <p>Todo peaje impagable está entre 0, 1, …, <i class="v">N</i>, y el espejo empareja estos <i class="v">N</i> + 1 números de modo que cada par tiene un peaje pagable y uno impagable. Así que exactamente (<i class="v">N</i> + 1)/2 = (<i class="v">a</i> − 1)(<i class="v">b</i> − 1)/2 son impagables. Para el Delta, eso da 4·6/2 = 12.</p></div>
@@ -158,7 +158,7 @@
 </div></section>
 <section class="band" id="arena"><div class="wrap game">
 <div>
-<h2>Arena: el Juego de la Casa de Moneda <span class="path core">Esencial</span></h2>
+<h2 id="std-sylver">Arena: el Juego de la Casa de Moneda <a class="std" href="glossary.html#g-sylver"><span class="std-k">nombre estándar</span> Sylver coinage (el juego de Conway)</a> <span class="path core">Esencial</span></h2>
 <p>El Gran Pesado dirige la Casa de Moneda del Delta. Las monedas en la mesa hacen pagables algunos peajes. Por turnos, los jugadores <b>acuñan una moneda nueva</b>: su valor debe ser un peaje que todavía sea impagable. Después de cada moneda nueva, más peajes se vuelven pagables. Quien se vea obligado a acuñar la moneda de 1 pierde (con una moneda de 1, todo peaje es pagable y la Casa de Moneda quiebra).</p>
 <p>Tú acuñas primero. El Gran Pesado nunca se equivoca.</p>
 <div class="ctrl" style="margin-top:6px">
@@ -256,8 +256,8 @@
 <section class="band"><div class="wrap pager"><a href="ch3.html">← Capítulo 3: La Forja de Euclides</a><a href="index.html">Contenido</a><a href="ch5.html">Capítulo 5: Los Picos Primos →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 4 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=f79bb46f0f"></script>
-<script src="hands.js?v=f6e701d051"></script>
+<script src="book.js?v=c37de007f1"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$,esc,gcd,egcd}=MW;
@@ -442,6 +442,6 @@ def unpayable(coins, limit=500):
 MW.cells($('#cells'),CELLS,{setup:SETUP,status:$('#pystat')});
 }
 </script>
-<script src="practice.js?v=abb284ee81"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
 </body>
 </html>

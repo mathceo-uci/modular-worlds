@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=0fca042d4f" rel="stylesheet">
+<link href="../book.css?v=6ec1c9ec35" rel="stylesheet">
 <link href="../hands.css?v=523d18459a" rel="stylesheet">
 <style>
 .dial{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:6px auto 0}
@@ -71,7 +71,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 </div>
 </div>
 <section aria-labelledby="cw-h" class="forge">
-<h3 id="cw-h" style="margin:0 0 4px">A roda do relógio</h3>
+<h3 id="cw-h" style="margin:0 0 4px">A roda do relógio <a class="std" href="glossary.html#g-clockwheel"><span class="std-k">nome padrão</span> somar um passo módulo <i class="v">m</i></a></h3>
 <p class="small" style="margin:0">Um relógio com <i class="v">m</i> marcas. Comece em algum lugar e salte para a frente com o mesmo passo, de novo e de novo. Em quais marcas você chega a cair? Pegue o ponteiro e arraste até o anel tracejado para saltar; arraste o botão ± da borda para acrescentar ou tirar marcas.</p>
 <div class="ctrl" style="margin-top:8px">
 <div><label for="cm">Marcas (m)</label><input id="cm" max="24" min="2" type="number" value="12"></div>
@@ -96,7 +96,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 </details></div></section>
 <section class="band" id="explore"><div class="wrap two">
 <div>
-<h2>Explore: saltando pelo relógio <span class="path core">Essencial</span></h2>
+<h2 id="std-modarith">Explore: saltando pelo relógio <a class="std" href="glossary.html#g-modarith"><span class="std-k">nome padrão</span> aritmética módulo <i class="v">m</i></a> <span class="path core">Essencial</span></h2>
 <p>Num relógio com <i class="v">m</i> marcas, numeradas de 0 a <i class="v">m</i> − 1, um número cai no seu <b>resto</b> da divisão por <i class="v">m</i> (o algoritmo da divisão, Teorema 1.1). Então 25 cai no 1 no relógio de 12, porque 25 = 2 · 12 + 1. Um número negativo cai andando para trás: −1 cai no 11.</p>
 <figure class="spot"><img alt="Aquarela de um relógio de 12 marcas. Uma fita coral com 25 pontinhos de salto dá duas voltas ao redor do centro e termina na marca 1, que é dourada. Uma placa diz 25 = 2 · 12 + 1." height="600" loading="lazy" src="../art/spots/c6_wrap.jpg" width="1200"><figcaption>25 saltos: duas voltas no relógio de 12, e mais 1.</figcaption></figure>
 <ol>
@@ -124,11 +124,11 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <p>Seja <i class="v">m</i> ≥ 2 um inteiro, o <b>módulo</b>. Dizemos que <i class="v">a</i> é <b>congruente</b> a <i class="v">b</i> módulo <i class="v">m</i>, e escrevemos</p>
 <div class="math">a ≡ b (mod m) quando m | a − b.</div>
 <p>Você viu isso no Capítulo 0 para <i class="v">m</i> = 3, com os trios da Dona Trina, e o Capítulo 4 separou pedágios em colunas pelo resto. Agora as colunas ganham um nome: a <b>classe de congruência</b> de <i class="v">a</i> é o conjunto de todos os inteiros congruentes a <i class="v">a</i>, uma marca no relógio.</p>
-<div class="box thm"><h3>Teorema 6.1 (mesma marca, mesma classe)</h3>
+<div class="box thm"><h3 id="std-equiv">Teorema 6.1 (mesma marca, mesma classe) <a class="std" href="glossary.html#g-equiv"><span class="std-k">nome padrão</span> a congruência é uma relação de equivalência</a></h3>
 <p style="margin:0">(a) <i class="v">a</i> ≡ <i class="v">b</i> (mod <i class="v">m</i>) exatamente quando <i class="v">a</i> e <i class="v">b</i> deixam o mesmo resto na divisão por <i class="v">m</i>. (b) A congruência se comporta como a igualdade: <i class="v">a</i> ≡ <i class="v">a</i>; se <i class="v">a</i> ≡ <i class="v">b</i> então <i class="v">b</i> ≡ <i class="v">a</i>; se <i class="v">a</i> ≡ <i class="v">b</i> e <i class="v">b</i> ≡ <i class="v">c</i> então <i class="v">a</i> ≡ <i class="v">c</i>. Assim os inteiros se dividem em exatamente <i class="v">m</i> classes, uma para cada resto 0, 1, …, <i class="v">m</i> − 1.</p></div>
 <div class="pf"><p><b>Demonstração.</b> (a) Escreva <i class="v">a</i> = <i class="v">qm</i> + <i class="v">r</i> e <i class="v">b</i> = <i class="v">q'm</i> + <i class="v">r'</i> com 0 ≤ <i class="v">r</i>, <i class="v">r'</i> &lt; <i class="v">m</i>. Então <i class="v">a</i> − <i class="v">b</i> = (<i class="v">q</i> − <i class="v">q'</i>)<i class="v">m</i> + (<i class="v">r</i> − <i class="v">r'</i>). Se <i class="v">r</i> = <i class="v">r'</i>, isso é um múltiplo de <i class="v">m</i>. Reciprocamente, se <i class="v">m</i> | <i class="v">a</i> − <i class="v">b</i>, então <i class="v">m</i> | <i class="v">r</i> − <i class="v">r'</i>, e |<i class="v">r</i> − <i class="v">r'</i>| &lt; <i class="v">m</i>, logo <i class="v">r</i> − <i class="v">r'</i> = 0.</p>
 <p>(b) Cada propriedade agora é uma propriedade de “mesmo resto”, e a igualdade de restos é reflexiva, simétrica e transitiva. Pelo algoritmo da divisão, todo inteiro tem exatamente um resto, então ele está em exatamente uma das <i class="v">m</i> classes.</p></div>
-<div class="box thm"><h3>Teorema 6.2 (as regras do relógio)</h3>
+<div class="box thm"><h3 id="std-compat">Teorema 6.2 (as regras do relógio) <a class="std" href="glossary.html#g-compat"><span class="std-k">nome padrão</span> a congruência respeita +, −, ×</a></h3>
 <p style="margin:0">Se <i class="v">a</i> ≡ <i class="v">b</i> e <i class="v">c</i> ≡ <i class="v">d</i> (mod <i class="v">m</i>), então <i class="v">a</i> + <i class="v">c</i> ≡ <i class="v">b</i> + <i class="v">d</i>, <i class="v">a</i> − <i class="v">c</i> ≡ <i class="v">b</i> − <i class="v">d</i> e <i class="v">ac</i> ≡ <i class="v">bd</i> (mod <i class="v">m</i>). Em particular, <i class="v">a</i><sup><i class="v">k</i></sup> ≡ <i class="v">b</i><sup><i class="v">k</i></sup> (mod <i class="v">m</i>) para todo <i class="v">k</i> ≥ 1.</p></div>
 <div class="pf"><p><b>Demonstração.</b> Sabemos que <i class="v">m</i> | <i class="v">a</i> − <i class="v">b</i> e <i class="v">m</i> | <i class="v">c</i> − <i class="v">d</i>. Somas: (<i class="v">a</i> + <i class="v">c</i>) − (<i class="v">b</i> + <i class="v">d</i>) = (<i class="v">a</i> − <i class="v">b</i>) + (<i class="v">c</i> − <i class="v">d</i>), uma soma de múltiplos de <i class="v">m</i> (Capítulo 1: caixas se somam). Diferenças, do mesmo jeito. Produtos, com um truque: some e subtraia <i class="v">ad</i>,</p>
 <div class="math">ac − bd = a(c − d) + d(a − b),</div>
@@ -146,7 +146,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <li><b>O Livro da Amônia</b> (13, 19, 25, …) é a classe do 1 mod 6. Um peso nos dois Livros é ≡ 1 mod 4 e ≡ 1 mod 6, e o Capítulo 2 descobriu que esses são os pesos ≡ 1 mod 12. Quais pares de relógios podem sempre ser lidos juntos é a pergunta das Ilhas do Calendário (Capítulo 7).</li>
 </ul>
 </div>
-<h3>Experimente: a calculadora do relógio</h3>
+<h3 id="std-powmod">Experimente: a calculadora do relógio <a class="std" href="glossary.html#g-powmod"><span class="std-k">nome padrão</span> exponenciação modular</a></h3>
 <p class="small" style="margin-top:0">Calcule <i class="v">a</i><sup><i class="v">k</i></sup> no relógio de <i class="v">m</i> multiplicando um passo de cada vez e caindo no mostrador depois de cada passo. Os números nunca passam de <i class="v">m</i>².</p>
 <div class="ctrl" style="margin-top:0">
 <div><label for="pa">a</label><input id="pa" max="9999" min="-9999" type="number" value="7"></div>
@@ -161,7 +161,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 </div></section>
 <section class="band alt" id="remember"><div class="wrap two">
 <div>
-<h2>Missão extra: o que o relógio lembra <span class="path ext">Semestre</span></h2>
+<h2 id="std-divrules">Missão extra: o que o relógio lembra <a class="std" href="glossary.html#g-divrules"><span class="std-k">nome padrão</span> critérios de divisibilidade</a> <span class="path ext">Semestre</span></h2>
 <p>Um número escrito na base dez é uma soma de algarismos vezes potências de 10. No relógio de 9, 10 ≡ 1, e no relógio de 11, 10 ≡ −1. O Teorema 6.2 faz o resto.</p>
 <figure class="spot"><img alt="Aquarela de um livro-caixa aberto. A página da esquerda mostra, à mão, 1234 vezes 5678 igual a 7006652. A página da direita mostra a cruz da prova dos noves em vermelho, com 1 e 8 nos lados e 8 em cima e embaixo." height="600" loading="lazy" src="../art/spots/c6_nines.jpg" width="1200"><figcaption>A prova dos noves: 1 × 8 = 8 no relógio de 9, e a resposta também cai no 8.</figcaption></figure>
 <div class="box thm"><h3>Corolário 6.3 (a prova dos noves e dos onzes)</h3>
@@ -191,21 +191,21 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <p>então você não pode cancelar o 2: a Profecia 6.1 está <b>quebrada</b>. Pior, 2 · 2 ≡ 0 (mod 4): duas marcas que não são 0 se multiplicam e dão 0. Para desfazer “vezes <i class="v">a</i>” precisamos de um número que multiplique <i class="v">a</i> de volta para 1.</p>
 <p>Um <b>inverso</b> de <i class="v">a</i> módulo <i class="v">m</i> é um inteiro <i class="v">x</i> com <i class="v">ax</i> ≡ 1 (mod <i class="v">m</i>). Escrevemos <i class="v">x</i> = <i class="v">a</i><sup>−1</sup> (mod <i class="v">m</i>); é um número inteiro, não uma fração. No relógio de 7, 3<sup>−1</sup> = 5, porque 3 · 5 = 15 ≡ 1.</p>
 <figure class="spot"><img alt="Aquarela de dois relógios de 12 marcas. À esquerda, saltos de 5 desenham uma estrela de doze pontas passando por todas as marcas, todas douradas. À direita, saltos de 3 desenham um quadrado passando só por 0, 3, 6 e 9." height="600" loading="lazy" src="../art/spots/c6_steps.jpg" width="1200"><figcaption>Saltos de 5 alcançam todas as marcas (mdc 1). Saltos de 3 nunca alcançam o 1 (mdc 3).</figcaption></figure>
-<div class="box thm"><h3>Teorema 6.5 (quem pode ser desfeito)</h3>
+<div class="box thm"><h3 id="std-units">Teorema 6.5 (quem pode ser desfeito) <a class="std" href="glossary.html#g-units"><span class="std-k">nome padrão</span> unidades módulo <i class="v">m</i></a></h3>
 <p style="margin:0"><i class="v">a</i> tem inverso módulo <i class="v">m</i> se e somente se mdc(<i class="v">a</i>, <i class="v">m</i>) = 1. O inverso é único no relógio: quaisquer dois inversos são congruentes mod <i class="v">m</i>.</p></div>
 <div class="pf"><p><b>Demonstração.</b> Se mdc(<i class="v">a</i>, <i class="v">m</i>) = 1, Bézout (Teorema 3.2) dá inteiros <i class="v">x</i>, <i class="v">y</i> com <i class="v">ax</i> + <i class="v">my</i> = 1. Então <i class="v">ax</i> − 1 = −<i class="v">my</i> é múltiplo de <i class="v">m</i>, logo <i class="v">ax</i> ≡ 1. Reciprocamente, se <i class="v">ax</i> ≡ 1, então <i class="v">ax</i> − 1 = <i class="v">mk</i> para algum <i class="v">k</i>, e qualquer divisor comum de <i class="v">a</i> e <i class="v">m</i> divide <i class="v">ax</i> − <i class="v">mk</i> = 1.</p>
 <p>Unicidade: se <i class="v">ax</i> ≡ 1 ≡ <i class="v">ax'</i>, multiplique os dois lados por <i class="v">x</i>: <i class="v">x'</i> ≡ (<i class="v">xa</i>)<i class="v">x'</i> = <i class="v">x</i>(<i class="v">ax'</i>) ≡ <i class="v">x</i>.</p></div>
-<div class="box thm"><h3>Corolário 6.6 (cancelamento, consertado)</h3>
+<div class="box thm"><h3 id="std-cancel">Corolário 6.6 (cancelamento, consertado) <a class="std" href="glossary.html#g-cancel"><span class="std-k">nome padrão</span> a lei do cancelamento</a></h3>
 <p style="margin:0">(a) Se mdc(<i class="v">c</i>, <i class="v">m</i>) = 1 e <i class="v">ac</i> ≡ <i class="v">bc</i> (mod <i class="v">m</i>), então <i class="v">a</i> ≡ <i class="v">b</i> (mod <i class="v">m</i>). (b) Se <i class="v">p</i> é primo, todo <i class="v">a</i> ≢ 0 (mod <i class="v">p</i>) tem inverso mod <i class="v">p</i>.</p></div>
 <div class="pf"><p><b>Demonstração.</b> (a) Multiplique os dois lados por <i class="v">c</i><sup>−1</sup> (Teorema 6.5 e Teorema 6.2). (b) Os únicos divisores positivos de <i class="v">p</i> são 1 e <i class="v">p</i>, e <i class="v">p</i> ∤ <i class="v">a</i>, logo mdc(<i class="v">a</i>, <i class="v">p</i>) = 1.</p></div>
 <p>Então a Profecia 6.2 está <b>quebrada</b> no relógio de 4 (o 2 não tem inverso), mas se <b>cumpre</b> em todo relógio primo. É por isso que o relógio de 7 foi tão generoso no Explore 3.</p>
-<div class="box thm"><h3>Teorema 6.7 (o teorema do portão)</h3>
+<div class="box thm"><h3 id="std-lincong">Teorema 6.7 (o teorema do portão) <a class="std" href="glossary.html#g-lincong"><span class="std-k">nome padrão</span> resolver congruências lineares <i class="v">a</i><i class="v">x</i> ≡ <i class="v">b</i></a></h3>
 <p style="margin:0">Seja <i class="v">g</i> = mdc(<i class="v">a</i>, <i class="v">m</i>). A congruência <i class="v">ax</i> ≡ <i class="v">b</i> (mod <i class="v">m</i>) tem solução se e somente se <i class="v">g</i> | <i class="v">b</i>. Nesse caso, ela tem exatamente <i class="v">g</i> soluções no relógio de <i class="v">m</i>: se <i class="v">x</i><sub>0</sub> é uma, elas são <i class="v">x</i><sub>0</sub>, <i class="v">x</i><sub>0</sub> + <i class="v">m</i>/<i class="v">g</i>, <i class="v">x</i><sub>0</sub> + 2<i class="v">m</i>/<i class="v">g</i>, …, <i class="v">x</i><sub>0</sub> + (<i class="v">g</i> − 1)<i class="v">m</i>/<i class="v">g</i>.</p></div>
 <div class="pf"><p><b>Demonstração.</b> <i class="v">ax</i> ≡ <i class="v">b</i> (mod <i class="v">m</i>) significa <i class="v">ax</i> − <i class="v">my</i> = <i class="v">b</i> para algum inteiro <i class="v">y</i>: uma equação diofantina linear. Pelo Capítulo 4 ela tem solução exatamente quando <i class="v">g</i> | <i class="v">b</i>, e pelo Teorema 4.2 toda solução tem <i class="v">x</i> = <i class="v">x</i><sub>0</sub> + <i class="v">t</i> · <i class="v">m</i>/<i class="v">g</i> para um inteiro <i class="v">t</i>. Dois desses valores caem na mesma marca exatamente quando <i class="v">m</i> divide (<i class="v">t</i> − <i class="v">t'</i>) · <i class="v">m</i>/<i class="v">g</i>, isto é, quando <i class="v">g</i> | <i class="v">t</i> − <i class="v">t'</i>. Então <i class="v">t</i> = 0, 1, …, <i class="v">g</i> − 1 dão todas as marcas diferentes.</p></div>
 <p><b>O portão do píer:</b> 3<i class="v">x</i> ≡ 4 (mod 7). Aqui mdc(3, 7) = 1, então há uma solução: multiplique por 3<sup>−1</sup> = 5 e obtenha <i class="v">x</i> ≡ 20 ≡ 6. Conferindo: 3 · 6 = 18 ≡ 4.</p>
 </div>
 <div>
-<h3>Experimente: a tabuada de um relógio</h3>
+<h3 id="std-multtable">Experimente: a tabuada de um relógio <a class="std" href="glossary.html#g-multtable"><span class="std-k">nome padrão</span> a tabuada módulo <i class="v">m</i></a></h3>
 <div class="ctrl" style="margin-top:0">
 <div><label for="tm">Relógio (m)</label><select id="tm"></select></div>
 </div>
@@ -422,8 +422,8 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <section class="band"><div class="wrap pager"><a href="ch5.html">← Capítulo 5: Os Picos Primos</a><a href="index.html">Sumário</a><a href="ch7.html">Capítulo 7: As Ilhas do Calendário →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 6 · rascunho · UCI Math CEO<br><span class="credit">Estilo aquarela inspirado nas ilustrações de Roberto Forero para o Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=17c5a967e8"></script>
-<script src="hands.js?v=67cfda1914"></script>
+<script src="book.js?v=c37de007f1"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$,esc,gcd,egcd,mod}=MW;

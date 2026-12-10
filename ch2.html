@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="book.css?v=0fca042d4f">
+<link rel="stylesheet" href="book.css?v=6ec1c9ec35">
 <link rel="stylesheet" href="hands.css?v=523d18459a">
 <style>
 .bk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -43,7 +43,7 @@
 </div>
 
 <section class="forge" aria-labelledby="col-h">
-<h3 id="col-h" style="margin:0 0 4px">Book collision</h3>
+<h3 id="col-h" style="margin:0 0 4px">Book collision <a class="std" href="glossary.html#g-collision"><span class="std-k">standard name</span> common terms of two arithmetic progressions</a></h3>
 <p class="small" style="margin:0 0 10px">Each Book starts at a weight and climbs by a step. Shared weights light up.</p>
 <div class="bk">
 <div class="pan"><h3>Book A</h3>
@@ -75,7 +75,7 @@
 
 <section class="band" id="explore"><div class="wrap two">
 <div>
-<h2>Explore: when do two Books meet? <span class="path core">Core</span></h2>
+<h2 id="std-simulcong">Explore: when do two Books meet? <a class="std" href="glossary.html#g-simulcong"><span class="std-k">standard name</span> a pair of simultaneous congruences</a> <span class="path core">Core</span></h2>
 <p>Water's Book is 9, 13, 17, … (start 9, step 4). Ammonia's Book is 13, 19, 25, … (start 13, step 6), because 7 + 3<i class="v">h</i> grows by 6 when each hydrogen grows by 2.</p>
 <figure class="spot"><img src="art/spots/c2_ammonia.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of three ammonia molecules over a yellow, steamy bay: a blue N chip weighing 7 with three pink H chips. The hydrogens weigh 2, then 4, then 6, and the boards below read 13, 19 and 25."><figcaption>Three hydrogens, each 2 heavier: the ammonia Book grows by 6.</figcaption></figure>
 <ol>
@@ -108,12 +108,12 @@
 <div class="box thm"><h3>Theorem 2.1 (common multiples)</h3>
 <p style="margin:0">Every common multiple of <i class="v">a</i> and <i class="v">b</i> is a multiple of lcm(<i class="v">a</i>, <i class="v">b</i>).</p></div>
 <div class="pf"><p><b>Proof.</b> Let <i class="v">L</i> = lcm(<i class="v">a</i>, <i class="v">b</i>) and let <i class="v">M</i> be a common multiple. Divide: <i class="v">M</i> = <i class="v">qL</i> + <i class="v">r</i> with 0 ≤ <i class="v">r</i> &lt; <i class="v">L</i> (Theorem 1.1). Both <i class="v">a</i> and <i class="v">b</i> divide <i class="v">M</i> and <i class="v">qL</i>, so they divide <i class="v">r</i>. If <i class="v">r</i> &gt; 0 it would be a positive common multiple smaller than <i class="v">L</i>. So <i class="v">r</i> = 0.</p></div>
-<div class="box thm"><h3>Theorem 2.2 (once met, always met)</h3>
+<div class="box thm"><h3 id="std-period">Theorem 2.2 (once met, always met) <a class="std" href="glossary.html#g-period"><span class="std-k">standard name</span> common terms repeat with period lcm</a></h3>
 <p style="margin:0">If <i class="v">x</i> is in two Books with steps <i class="v">d</i> and <i class="v">e</i>, then the shared weights from <i class="v">x</i> on are exactly <i class="v">x</i>, <i class="v">x</i> + <i class="v">L</i>, <i class="v">x</i> + 2<i class="v">L</i>, …, where <i class="v">L</i> = lcm(<i class="v">d</i>, <i class="v">e</i>).</p></div>
 <div class="pf"><p><b>Proof.</b> A number <i class="v">y</i> ≥ <i class="v">x</i> is in both Books exactly when <i class="v">d</i> | <i class="v">y</i> − <i class="v">x</i> and <i class="v">e</i> | <i class="v">y</i> − <i class="v">x</i> (it is already past both starts). By Theorem 2.1 that happens exactly when <i class="v">L</i> | <i class="v">y</i> − <i class="v">x</i>.</p></div>
 </div>
 <div>
-<div class="box thm"><h3>Theorem 2.3 (a test for never)</h3>
+<div class="box thm"><h3 id="std-gcdtest">Theorem 2.3 (a test for never) <a class="std" href="glossary.html#g-gcdtest"><span class="std-k">standard name</span> a necessary condition: gcd divides the difference of the starts</a></h3>
 <p style="margin:0">If the Books with starts <i class="v">s</i>, <i class="v">t</i> and steps <i class="v">d</i>, <i class="v">e</i> share a weight, then gcd(<i class="v">d</i>, <i class="v">e</i>) divides <i class="v">s</i> − <i class="v">t</i>.</p></div>
 <div class="pf"><p><b>Proof.</b> If <i class="v">s</i> + <i class="v">id</i> = <i class="v">t</i> + <i class="v">je</i>, then <i class="v">s</i> − <i class="v">t</i> = <i class="v">je</i> − <i class="v">id</i>. Let <i class="v">g</i> = gcd(<i class="v">d</i>, <i class="v">e</i>). It divides <i class="v">d</i> and <i class="v">e</i>, so it divides <i class="v">je</i> − <i class="v">id</i>.</p></div>
 <p><b>Using it backwards (the contrapositive):</b> if gcd(<i class="v">d</i>, <i class="v">e</i>) does not divide <i class="v">s</i> − <i class="v">t</i>, the Books never meet. For 4<i class="v">n</i> + 1 and 4<i class="v">n</i> + 3: gcd(4, 4) = 4 does not divide 2. Vault card V2 is <b>broken</b>.</p>
@@ -231,7 +231,7 @@
 <footer class="band"><div class="wrap">Modular Worlds, Chapter 2 · draft · UCI Math CEO<br><span class="credit">Watercolor style after Roberto Forero's illustrations for Math CEO.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
-<script src="book.js?v=910ea83bf6"></script>
+<script src="book.js?v=c37de007f1"></script>
 <script src="hands.js?v=a399e3dae4"></script>
 <script>
 {

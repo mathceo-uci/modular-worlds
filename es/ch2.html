@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=0fca042d4f" rel="stylesheet">
+<link href="../book.css?v=6ec1c9ec35" rel="stylesheet">
 <link href="../hands.css?v=523d18459a" rel="stylesheet">
 <style>
 .bk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -41,7 +41,7 @@
 </div>
 </div>
 <section aria-labelledby="col-h" class="forge">
-<h3 id="col-h" style="margin:0 0 4px">Choque de Libros</h3>
+<h3 id="col-h" style="margin:0 0 4px">Choque de Libros <a class="std" href="glossary.html#g-collision"><span class="std-k">nombre estándar</span> términos comunes de dos progresiones aritméticas</a></h3>
 <p class="small" style="margin:0 0 10px">Cada Libro empieza en un peso y sube de paso en paso. Los pesos compartidos se iluminan.</p>
 <div class="bk">
 <div class="pan"><h3>Libro A</h3>
@@ -71,7 +71,7 @@
 </details></div></section>
 <section class="band" id="explore"><div class="wrap two">
 <div>
-<h2>Explora: ¿cuándo se encuentran dos Libros? <span class="path core">Esencial</span></h2>
+<h2 id="std-simulcong">Explora: ¿cuándo se encuentran dos Libros? <a class="std" href="glossary.html#g-simulcong"><span class="std-k">nombre estándar</span> un par de congruencias simultáneas</a> <span class="path core">Esencial</span></h2>
 <p>El Libro del agua es 9, 13, 17, … (inicio 9, paso 4). El Libro del amoníaco es 13, 19, 25, … (inicio 13, paso 6), porque 7 + 3<i class="v">h</i> crece de 6 en 6 cuando cada hidrógeno crece de 2 en 2.</p>
 <figure class="spot"><img alt="Acuarela de tres moléculas de amoníaco sobre una bahía amarilla y humeante: una ficha azul de N que pesa 7 con tres fichas rosas de H. Los hidrógenos pesan 2, luego 4, luego 6, y los letreros de abajo dicen 13, 19 y 25." height="600" loading="lazy" src="../art/spots/c2_ammonia.jpg" width="1200"><figcaption>Tres hidrógenos, cada uno 2 más pesado: el Libro del amoníaco crece de 6 en 6.</figcaption></figure>
 <ol>
@@ -102,12 +102,12 @@
 <div class="box thm"><h3>Teorema 2.1 (múltiplos comunes)</h3>
 <p style="margin:0">Todo múltiplo común de <i class="v">a</i> y <i class="v">b</i> es múltiplo de mcm(<i class="v">a</i>, <i class="v">b</i>).</p></div>
 <div class="pf"><p><b>Demostración.</b> Sea <i class="v">L</i> = mcm(<i class="v">a</i>, <i class="v">b</i>) y sea <i class="v">M</i> un múltiplo común. Divide: <i class="v">M</i> = <i class="v">qL</i> + <i class="v">r</i> con 0 ≤ <i class="v">r</i> &lt; <i class="v">L</i> (Teorema 1.1). Tanto <i class="v">a</i> como <i class="v">b</i> dividen a <i class="v">M</i> y a <i class="v">qL</i>, así que dividen a <i class="v">r</i>. Si <i class="v">r</i> &gt; 0, sería un múltiplo común positivo menor que <i class="v">L</i>. Así que <i class="v">r</i> = 0.</p></div>
-<div class="box thm"><h3>Teorema 2.2 (una vez que se encuentran, siempre se encuentran)</h3>
+<div class="box thm"><h3 id="std-period">Teorema 2.2 (una vez que se encuentran, siempre se encuentran) <a class="std" href="glossary.html#g-period"><span class="std-k">nombre estándar</span> los términos comunes se repiten con período mcm</a></h3>
 <p style="margin:0">Si <i class="v">x</i> está en dos Libros con pasos <i class="v">d</i> y <i class="v">e</i>, entonces los pesos compartidos a partir de <i class="v">x</i> son exactamente <i class="v">x</i>, <i class="v">x</i> + <i class="v">L</i>, <i class="v">x</i> + 2<i class="v">L</i>, …, donde <i class="v">L</i> = mcm(<i class="v">d</i>, <i class="v">e</i>).</p></div>
 <div class="pf"><p><b>Demostración.</b> Un número <i class="v">y</i> ≥ <i class="v">x</i> está en los dos Libros exactamente cuando <i class="v">d</i> | <i class="v">y</i> − <i class="v">x</i> y <i class="v">e</i> | <i class="v">y</i> − <i class="v">x</i> (ya pasó los dos inicios). Por el Teorema 2.1, eso pasa exactamente cuando <i class="v">L</i> | <i class="v">y</i> − <i class="v">x</i>.</p></div>
 </div>
 <div>
-<div class="box thm"><h3>Teorema 2.3 (una prueba para el nunca)</h3>
+<div class="box thm"><h3 id="std-gcdtest">Teorema 2.3 (una prueba para el nunca) <a class="std" href="glossary.html#g-gcdtest"><span class="std-k">nombre estándar</span> condición necesaria: el mcd divide la diferencia de los inicios</a></h3>
 <p style="margin:0">Si los Libros con inicios <i class="v">s</i>, <i class="v">t</i> y pasos <i class="v">d</i>, <i class="v">e</i> comparten un peso, entonces mcd(<i class="v">d</i>, <i class="v">e</i>) divide a <i class="v">s</i> − <i class="v">t</i>.</p></div>
 <div class="pf"><p><b>Demostración.</b> Si <i class="v">s</i> + <i class="v">id</i> = <i class="v">t</i> + <i class="v">je</i>, entonces <i class="v">s</i> − <i class="v">t</i> = <i class="v">je</i> − <i class="v">id</i>. Sea <i class="v">g</i> = mcd(<i class="v">d</i>, <i class="v">e</i>). Divide a <i class="v">d</i> y a <i class="v">e</i>, así que divide a <i class="v">je</i> − <i class="v">id</i>.</p></div>
 <p><b>Al revés (el contrarrecíproco):</b> si mcd(<i class="v">d</i>, <i class="v">e</i>) no divide a <i class="v">s</i> − <i class="v">t</i>, los Libros nunca se encuentran. Para 4<i class="v">n</i> + 1 y 4<i class="v">n</i> + 3: mcd(4, 4) = 4 no divide a 2. La carta de la Bóveda V2 está <b>rota</b>.</p>
@@ -210,8 +210,8 @@
 <section class="band"><div class="wrap pager"><a href="ch1.html">← Capítulo 1: Mojadito</a><a href="index.html">Contenido</a><a href="ch3.html">Capítulo 3: La Forja de Euclides →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 2 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=f79bb46f0f"></script>
-<script src="hands.js?v=f6e701d051"></script>
+<script src="book.js?v=c37de007f1"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$,gcd,lcm}=MW;
@@ -284,8 +284,8 @@ for a, b in [(4, 6), (6, 9), (12, 18), (7, 13), (20, 30), (21, 6)]:
 {status:$('#pystat')});
 }
 </script>
-<script src="notes.js?v=dfdd5812a1"></script>
-<script src="hands-ch2.js?v=7d837572c3"></script>
-<script src="practice.js?v=abb284ee81"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="hands-ch2.js?v=0cafe6acc5"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
 </body>
 </html>

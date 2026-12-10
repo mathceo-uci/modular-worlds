@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="book.css?v=0fca042d4f">
+<link rel="stylesheet" href="book.css?v=6ec1c9ec35">
 <link rel="stylesheet" href="hands.css?v=523d18459a">
 </head>
 <body>
@@ -41,7 +41,7 @@
 </div>
 
 <section class="forge" aria-labelledby="forge-h">
-<h3 id="forge-h" style="margin:0 0 4px">The smiths' balance</h3>
+<h3 id="forge-h" style="margin:0 0 4px">The smiths' balance <a class="std" href="glossary.html#g-balance"><span class="std-k">standard name</span> integer linear combinations <i class="v">a</i><i class="v">x</i> + <i class="v">b</i><i class="v">y</i></a></h3>
 <p class="small" style="margin:0">Put weights on either pan. The bead sits on the left.</p>
 <div class="fig"><svg id="bal" role="img" aria-label="Two-pan balance"></svg></div>
 <div class="status" id="bstat" aria-live="polite"></div>
@@ -105,7 +105,7 @@
 <p>Write <i class="v">d</i> | <i class="v">a</i> ("<i class="v">d</i> divides <i class="v">a</i>") when <i class="v">a</i> = <i class="v">dk</i> for some integer <i class="v">k</i>. For integers <i class="v">a</i>, <i class="v">b</i> not both 0, the <b>greatest common divisor</b> gcd(<i class="v">a</i>, <i class="v">b</i>) is the largest integer that divides both.</p>
 <figure class="spot"><img src="art/spots/c3_rods.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of three measuring rods. The rod of 18 is made of three gold segments of 6, the rod of 12 of two segments of 6, and the rod of 6 is a single segment."><figcaption>A rod of 6 measures both 18 and 12, and no longer rod does.</figcaption></figure>
 <p>Listing divisors works for small numbers and fails fast for big ones. The smiths' trick is to shrink the problem without changing the answer.</p>
-<div class="box thm"><h3>Lemma 3.1 (the forge lemma)</h3>
+<div class="box thm"><h3 id="std-euclidstep">Lemma 3.1 (the forge lemma) <a class="std" href="glossary.html#g-euclidstep"><span class="std-k">standard name</span> the step of the Euclidean algorithm</a></h3>
 <p style="margin:0">If <i class="v">a</i> = <i class="v">qb</i> + <i class="v">r</i>, then gcd(<i class="v">a</i>, <i class="v">b</i>) = gcd(<i class="v">b</i>, <i class="v">r</i>).</p></div>
 <div class="pf"><p><b>Proof.</b> We show the two pairs have exactly the same common divisors; then their greatest ones agree. If <i class="v">d</i> | <i class="v">a</i> and <i class="v">d</i> | <i class="v">b</i>, then <i class="v">d</i> divides <i class="v">a</i> − <i class="v">qb</i> = <i class="v">r</i>. Conversely, if <i class="v">d</i> | <i class="v">b</i> and <i class="v">d</i> | <i class="v">r</i>, then <i class="v">d</i> divides <i class="v">qb</i> + <i class="v">r</i> = <i class="v">a</i>.</p></div>
 <figure class="spot"><img src="art/spots/c3_quilt.jpg" width="1200" height="600" loading="lazy" alt="Watercolor of a 21 by 8 rectangle of tiles cut into squares: two red squares of side 8, an orange 5, a yellow 3, a teal 2 and two blue squares of side 1. A board reads gcd(21, 8) = 1."><figcaption>Cut off the biggest square you can, again and again. The last square is the gcd.</figcaption></figure>
@@ -118,7 +118,7 @@
 <p><b>Why it stops:</b> the remainders strictly decrease (0 ≤ <i class="v">r</i> &lt; <i class="v">b</i>) and stay nonnegative, and a decreasing list of nonnegative integers cannot go on forever (the well-ordering principle). By Lemma 3.1, every line has the same gcd as the first, and the last pair (18, 0) has gcd 18.</p>
 </div>
 <div>
-<h3>Run Euclid backwards</h3>
+<h3 id="std-exteuclid">Run Euclid backwards <a class="std" href="glossary.html#g-exteuclid"><span class="std-k">standard name</span> the extended Euclidean algorithm</a></h3>
 <p>Each remainder is a combination of the two numbers above it. Substitute upward:</p>
 <div class="math">18 = 54 − 1·36
    = 54 − (198 − 3·54)  = 4·54 − 198
@@ -126,12 +126,12 @@
 <div class="box thm"><h3>Theorem 3.2 (Bézout's identity)</h3>
 <p style="margin:0">For integers <i class="v">a</i>, <i class="v">b</i> not both 0, there are integers <i class="v">x</i>, <i class="v">y</i> with <i class="v">ax</i> + <i class="v">by</i> = gcd(<i class="v">a</i>, <i class="v">b</i>). In fact, gcd(<i class="v">a</i>, <i class="v">b</i>) is the <b>smallest positive</b> number of the form <i class="v">ax</i> + <i class="v">by</i>.</p></div>
 <div class="pf"><p><b>Proof.</b> Let <i class="v">s</i> be the smallest positive value of <i class="v">ax</i> + <i class="v">by</i> (it exists by well-ordering). Divide: <i class="v">a</i> = <i class="v">qs</i> + <i class="v">r</i> with 0 ≤ <i class="v">r</i> &lt; <i class="v">s</i>. Then <i class="v">r</i> = <i class="v">a</i> − <i class="v">qs</i> is also of the form <i class="v">ax</i> + <i class="v">by</i>, and smaller than <i class="v">s</i>, so <i class="v">r</i> = 0 and <i class="v">s</i> | <i class="v">a</i>. Likewise <i class="v">s</i> | <i class="v">b</i>, so <i class="v">s</i> ≤ gcd(<i class="v">a</i>, <i class="v">b</i>). And every common divisor of <i class="v">a</i> and <i class="v">b</i> divides <i class="v">ax</i> + <i class="v">by</i> = <i class="v">s</i>, so gcd(<i class="v">a</i>, <i class="v">b</i>) ≤ <i class="v">s</i>.</p></div>
-<div class="box thm"><h3>Corollary 3.3 (the smiths' legend)</h3>
+<div class="box thm"><h3 id="std-bezoutsolv">Corollary 3.3 (the smiths' legend) <a class="std" href="glossary.html#g-bezoutsolv"><span class="std-k">standard name</span> when a linear Diophantine equation has solutions</a></h3>
 <p style="margin:0">A bead of weight <i class="v">t</i> can be balanced with weights <i class="v">a</i> and <i class="v">b</i> if and only if gcd(<i class="v">a</i>, <i class="v">b</i>) | <i class="v">t</i>. Since gcd(5, 7) = 1 and 1 = 3·5 − 2·7, every bead can be balanced: multiply the recipe for 1 by <i class="v">t</i>.</p></div>
 </div>
 </div>
 
-<h3 style="margin-top:20px">Try it: the square cutter</h3>
+<h3 style="margin-top:20px" id="std-squarecut">Try it: the square cutter <a class="std" href="glossary.html#g-squarecut"><span class="std-k">standard name</span> the Euclidean algorithm in geometric form</a></h3>
 <p>Euclid's algorithm is a pair of scissors. Cut the biggest squares you can off a rectangle, then do the same to the piece that is left. Drag the gold knob to choose where to cut, and let go to cut. The last square tells you the gcd.</p>
 <div class="hands-box" id="hands-cutter"></div>
 <h3 style="margin-top:20px">Try it: Euclid, forwards and backwards</h3>
@@ -253,7 +253,7 @@
 <footer class="band"><div class="wrap">Modular Worlds, Chapter 3 · draft · UCI Math CEO<br><span class="credit">Watercolor style after Roberto Forero's illustrations for Math CEO.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
-<script src="book.js?v=910ea83bf6"></script>
+<script src="book.js?v=c37de007f1"></script>
 <script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
