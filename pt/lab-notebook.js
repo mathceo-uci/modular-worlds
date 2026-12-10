@@ -1,5 +1,5 @@
 /* Modular Worlds · Proof Lab notebook recipes.
-   One recipe per theorem of Chapters 0–8 that the flask bench does not already produce.
+   One recipe per theorem of Chapters 0–9 that the flask bench does not already produce.
    Each step: [statement, reason, [[wrong statement, Kevin's feedback], ...]].
    kevin: [question, right answer, [[wrong answer, feedback], ...]]: one inspection question after the last step.
    dist: the Distillate (the proof in plain words). Wrong reasons are drawn from the other steps of the same proof. */
@@ -528,5 +528,73 @@ window.MW_NB=[
   ["O item anterior a ele, y = a^(2ʲ⁻¹d), tem y² ≡ 1 e y ≢ 1.","Cada item é o quadrado do anterior, e y vem antes do primeiro 1",[["y ≡ 1.","Aí o primeiro 1 viria antes."],["y² ≡ −1.","y² é o próximo item, que é 1."]]],
   ["Num relógio primo as únicas raízes quadradas de 1 são 1 e −1, então y ≡ −1.","Lema 5.4 (Capítulo 6, problema Navegador 3)",[["y pode ser qualquer número.","Num relógio primo, só ±1 elevados ao quadrado dão 1."],["y ≡ 0.","0² = 0, não 1."]]]],
  kevin:["Para 561 e a = 2, a lista é 263, 166, 67, 1. O que ela mostra?","67² ≡ 1, mas 67 ≢ ±1, então 561 não é primo; e mdc(67 − 1, 561) = 33 é um fator.",[["561 é primo, porque a lista termina em 1.","Para um primo, um −1 tem que vir logo antes do primeiro 1 (ou a lista começa em 1)."]]],
- dist:"A lista termina em 1 por Fermat. Se ela não começa em 1, o item logo antes do primeiro 1 é uma raiz quadrada de 1 que não é 1, e num relógio primo isso só pode ser menos um."}
+ dist:"A lista termina em 1 por Fermat. Se ela não começa em 1, o item logo antes do primeiro 1 é uma raiz quadrada de 1 que não é 1, e num relógio primo isso só pode ser menos um."},
+
+/* ---------- Chapter 9 ---------- */
+{id:"n9t",chn:9,ref:"Lema 9.1",title:"Uma maré com um só primo",method:"Fermat, deixando os múltiplos de p à parte",
+ stmt:"Seja p primo e ed ≡ 1 (mod p − 1), com e, d ≥ 1. Então m^(ed) ≡ m (mod p) para todo inteiro m.",given:"p é primo; ed ≡ 1 (mod p − 1)",
+ steps:[
+  ["Escreva ed = 1 + k(p − 1) com k ≥ 0.","Definição de congruência; ed ≥ 1",[["Escreva ed = p − 1.","ed é 1 a mais que um múltiplo de p − 1, não o próprio p − 1."],["Escreva ed = 1 + kp.","O módulo é p − 1, não p."]]],
+  ["Se p | m, os dois lados são ≡ 0 (mod p).","Uma potência de um múltiplo de p é múltiplo de p (ed ≥ 1)",[["Se p | m, então m^(ed) ≡ 1.","m^(ed) é múltiplo de p: é ≡ 0."],["Se p | m, o lema falha.","Os dois lados são 0, então vale."]]],
+  ["Se p ∤ m, então m^(p−1) ≡ 1 (mod p).","Pequeno teorema de Fermat (Teorema 8.3)",[["mᵖ ≡ 1.","Fermat dá m^(p−1) ≡ 1, e mᵖ ≡ m."],["m^(p−1) ≡ 1 para todo m.","Não quando p | m: esse caso foi resolvido primeiro."]]],
+  ["Então m^(ed) = m · (m^(p−1))ᵏ ≡ m · 1ᵏ = m.","Regras do relógio (Teorema 6.2)",[["Então m^(ed) ≡ 1.","Sobra um fator m."],["Então m^(ed) ≡ k.","(m^(p−1))ᵏ é uma potência, ≡ 1."]]]],
+ kevin:["O lema precisa de mdc(m, p) = 1?","Não: quando p | m os dois lados são 0. É por isso que o RSA funciona para toda mensagem.",[["Sim, Fermat precisa disso.","Fermat só é usado no caso p ∤ m."]]],
+ dist:"Um expoente que é 1 a mais que um múltiplo de p − 1 fica um passo depois de uma volta completa do relógio de Fermat, então toda marca diferente de zero volta para casa; os múltiplos de p ficam no 0 e ali continuam."},
+
+{id:"n9r",chn:9,ref:"Teorema 9.2",title:"O RSA funciona",method:"Um relógio primo de cada vez, depois cola",
+ stmt:"Seja n = pq com p ≠ q primos e ed ≡ 1 (mod (p − 1)(q − 1)). Então (mᵉ)ᵈ ≡ m (mod n) para todo inteiro m.",given:"n = pq, p ≠ q primos; φ(n) = (p − 1)(q − 1) divide ed − 1",
+ steps:[
+  ["p − 1 divide φ(n), que divide ed − 1, então ed ≡ 1 (mod p − 1).","Caixas de caixas (a divisibilidade é transitiva)",[["ed ≡ 1 (mod p).","O relógio dos expoentes para p tem p − 1 marcas."],["φ(n) divide p − 1.","Backwards: p − 1 divides φ(n)."]]],
+  ["Então p | m^(ed) − m.","Lema 9.1",[["Então p | m^(ed).","O Lema 9.1 dá m^(ed) ≡ m, não ≡ 0."],["Então n | m^(ed) − m.","Até aqui, só o relógio de p."]]],
+  ["Do mesmo jeito, q | m^(ed) − m.","Lema 9.1 com q",[["q divide m.","Não precisa: o Lema 9.1 vale para todo m."],["q | m^(ed) − 1.","Não quando q | m."]]],
+  ["mdc(p, q) = 1, então pq | m^(ed) − m.","Lema 7.1 (dois relógios concordam)",[["p e q dividem, então p + q também divide.","O Lema 7.1 dá o produto, e só para módulos coprimos."],["pq divide porque p e q dividem, para quaisquer p, q.","Precisa de mdc(p, q) = 1: é por isso que p ≠ q."]]]],
+ kevin:["Por que não usar direto o teorema de Euler no relógio de n?","Euler precisa de mdc(m, n) = 1. Trabalhar um primo de cada vez também cobre m = p, q, 0, …",[["Euler cobre todo m.","Só as unidades: 3 não é unidade mod 33."]]],
+ dist:"Em cada relógio primo, o expoente ed fica um passo depois de uma volta completa do relógio de Fermat, então toda mensagem volta. Dois primos diferentes são coprimos, então voltar nos dois relógios significa voltar no grande."},
+
+{id:"n9k",chn:9,ref:"Proposição 9.3",title:"Fazendo uma chave",method:"Inverso no relógio de φ",
+ stmt:"Se mdc(e, φ(n)) = 1, existe um d com 1 ≤ d < φ(n) e ed ≡ 1 (mod φ(n)); então m ↦ mᵉ embaralha o relógio de n.",given:"n = pq; mdc(e, φ(n)) = 1",
+ steps:[
+  ["e tem um inverso d módulo φ(n), calculado com Euclides de trás para frente.","Teorema 6.5 e Bézout (Teorema 3.2)",[["d = 1/e.","Num relógio, inversos se acham com Bézout, não dividindo."],["e tem inverso porque e é primo.","O que importa é mdc(e, φ) = 1: e = 9 funciona quando φ = 20."]]],
+  ["Pegue o representante de d entre 1 e φ(n) − 1.","Cada classe tem uma marca no relógio; d ≢ 0 porque ed ≡ 1",[["d pode ser 0.","Aí ed ≡ 0, não 1."],["d tem que ser igual a e.","Only when e² ≡ 1."]]],
+  ["Pelo Teorema 9.2, (mᵉ)ᵈ ≡ m para todo m.","ed ≡ 1 (mod φ(n))",[["(mᵉ)ᵈ ≡ 1.","Ele devolve m, não 1."],["Só para m coprimo com n.","O Teorema 9.2 cobre todo m."]]],
+  ["Se aᵉ ≡ bᵉ, eleve a d: a ≡ b. Então nenhuma marca cai junto com outra, e n marcas preenchem todos os n lugares.","Regras do relógio; princípio da casa dos pombos",[["Algumas marcas podem ficar de fora.","n marcas sem colisões em n lugares: nenhum fica vazio."],["Então mᵉ ≡ m.","A maré move as marcas; ela as embaralha."]]]],
+ kevin:["No relógio de 33, ache d para e = 3.","φ(33) = 20, e 3 · 7 = 21 ≡ 1, então d = 7.",[["d = 11, já que 3 · 11 = 33.","O inverso vive no relógio de 20, não no de 33."]]],
+ dist:"Quando e não tem nada em comum com φ(n), Bézout dá a ele um inverso d no relógio de φ. Elevar a d traz toda mensagem de volta, então elevar a e nunca pode mandar duas mensagens para o mesmo lugar."},
+
+{id:"n9f",chn:9,ref:"Proposição 9.4",title:"φ(n) entrega os primos",method:"Soma e produto",
+ stmt:"Se n = pq e φ(n) são conhecidos, então p e q são as raízes de x² − (n − φ(n) + 1)x + n = 0.",given:"n = pq; φ(n) = (p − 1)(q − 1)",
+ steps:[
+  ["φ(n) = (p − 1)(q − 1) = n − (p + q) + 1.","Expanda",[["φ(n) = n − pq + 1.","Expandindo dá −p − q, não −pq."],["φ(n) = n − 1.","Só se n for primo."]]],
+  ["Então p + q = n − φ(n) + 1, e pq = n.","Reorganize",[["p − q = n − φ(n) + 1.","É a soma."],["p + q = φ(n) − n.","Confira os sinais: 61 + 53 = 3233 − 3120 + 1."]]],
+  ["(x − p)(x − q) = x² − (p + q)x + pq = x² − (n − φ(n) + 1)x + n.","Expanda",[["(x − p)(x − q) = x² + (p + q)x + pq.","O sinal do meio é menos."],["(x − p)(x − q) = x² − pqx + p + q.","A soma e o produto estão trocados."]]]],
+ kevin:["n = 391, φ = 352. Ache p e q.","p + q = 40, pq = 391: 17 e 23.",[["p + q = 352.","p + q = n − φ + 1 = 40."]]],
+ dist:"φ(n) difere de n exatamente por p + q − 1, então conhecê-lo dá a soma dos primos. Com a soma e o produto, os primos são as duas raízes de uma equação do segundo grau."},
+
+{id:"n9d",chn:9,ref:"Proposição 9.5",title:"Um segredo em comum",method:"Regras dos expoentes, depois o relógio",
+ stmt:"(gᵇ)ᵃ ≡ (gᵃ)ᵇ ≡ g^(ab) (mod p), e Bᵃ mod p calcula isso a partir de B = gᵇ mod p.",given:"B ≡ gᵇ (mod p)",
+ steps:[
+  ["Como inteiros, (gᵇ)ᵃ = g^(ab) = (gᵃ)ᵇ.","Regras dos expoentes",[["(gᵇ)ᵃ = g^(a+b).","Potência de potência multiplica os expoentes."],["(gᵇ)ᵃ = gᵇ · gᵃ.","Isso seria g^(a+b)."]]],
+  ["B ≡ gᵇ, então Bᵃ ≡ (gᵇ)ᵃ (mod p).","Regras do relógio para potências (Teorema 6.2)",[["Bᵃ ≡ gᵃ.","B representa gᵇ."],["Bᵃ ≡ B · a.","Potências, não produtos."]]],
+  ["Então o Bᵃ da Ana e o Aᵇ do Diego são a mesma marca, g^(ab) mod p.","As duas primeiras linhas, e o mesmo para A",[["Eles são diferentes, a não ser que a = b.","g^(ab) é o mesmo, seja qual for a ordem."],["Eles só são iguais se p for primo.","A álgebra funciona em todo relógio; o primo é pela segurança."]]]],
+ kevin:["p = 23, g = 5, a = 6, b = 15. Qual é a chave?","A = 8, B = 19, e 19⁶ ≡ 8¹⁵ ≡ 2 (mod 23).",[["8 · 19 mod 23.","Multiplicar os números gritados dá g^(a+b), não g^(ab)."]]],
+ dist:"Elevar a a e depois a b é o mesmo que elevar a b e depois a a, e as regras do relógio deixam cada pessoa trabalhar com o número que a outra gritou."},
+
+{id:"n9g",chn:9,ref:"Proposição 9.6",title:"Um mdc abre dois cadeados",method:"Divisores a partir dos primos",
+ stmt:"Se n₁ = pq₁ e n₂ = pq₂ com p, q₁, q₂ três primos diferentes, então mdc(n₁, n₂) = p.",given:"p, q₁, q₂ primos diferentes",
+ steps:[
+  ["O mdc divide n₁, então é 1, p, q₁ ou pq₁.","Divisores a partir dos primos (Corolário 5.6)",[["O mdc é 1 porque os números são diferentes.","Números diferentes podem ter fatores em comum."],["O mdc pode ser qualquer número até n₁.","Só divisores de n₁."]]],
+  ["p divide n₁ e n₂, então p divide o mdc.","Todo divisor comum divide o mdc",[["p só divide n₁.","n₂ = pq₂."],["q₁ divide os dois.","q₁ divides n₁ only."]]],
+  ["q₁ não divide n₂ = pq₂, já que os primos dele são só p e q₂.","Fatoração única (Teorema 5.5)",[["q₁ divide n₂ porque é primo.","Os primos de n₂ são só p e q₂."],["q₁ pode dividir q₂.","Primos diferentes nunca se dividem."]]],
+  ["Então o mdc é um múltiplo de p que não é múltiplo de q₁: é p.","A lista da primeira linha",[["Então o mdc é pq₁.","q₁ não divide n₂."],["Então o mdc é 1.","p divide."]]]],
+ kevin:["mdc(3233, 4331)?","61: 3233 = 61 · 53 e 4331 = 61 · 71.",[["1: os dois são produtos de dois primos.","Eles compartilham o primo 61."]]],
+ dist:"Um primo compartilhado divide os dois cadeados, e nada maior consegue: o mdc só pode ser montado com os primos do primeiro cadeado, e o outro primo dele não está no segundo."},
+
+{id:"n9s",chn:9,ref:"Proposição 9.7",title:"Conferindo um selo",method:"RSA ao contrário",
+ stmt:"Com n, e, d como no Teorema 9.2 e s = mᵈ mod n, temos sᵉ ≡ m (mod n).",given:"ed ≡ 1 (mod φ(n)); s ≡ mᵈ",
+ steps:[
+  ["sᵉ ≡ (mᵈ)ᵉ (mod n).","Regras do relógio para potências (Teorema 6.2)",[["sᵉ ≡ mᵉ.","s representa mᵈ."],["sᵉ ≡ m · d · e.","Potências, não produtos."]]],
+  ["(mᵈ)ᵉ = m^(de) = (mᵉ)ᵈ.","Exponent rules: de = ed",[["(mᵈ)ᵉ = m^(d+e).","Potência de potência multiplica os expoentes."],["(mᵈ)ᵉ precisa de um teorema diferente do de (mᵉ)ᵈ.","São o mesmo número."]]],
+  ["(mᵉ)ᵈ ≡ m, então sᵉ ≡ m.","O RSA funciona (Teorema 9.2)",[["(mᵉ)ᵈ ≡ 1.","Ele devolve m."],["Só se mdc(m, n) = 1.","O Teorema 9.2 cobre todo m."]]]],
+ kevin:["O cadeado (55, 3) sela 8 com s = 2. É autêntico?","2³ = 8: o selo confere.",[["Você precisa de d para conferir.","Conferir usa só o e público."]]],
+ dist:"Trancar e destrancar são ambos potências, e potências comutam, então destrancar primeiro e trancar depois também traz a mensagem de volta. Só o dono consegue destrancar, mas qualquer um consegue trancar."}
 ];

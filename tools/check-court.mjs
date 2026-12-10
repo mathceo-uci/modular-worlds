@@ -12,7 +12,7 @@ const W = { // witnesses for the false claims (as shown, after the A/B swap in c
   one: { A: { n: 1 }, B: { n: 1 } }, euclidplus: { A: { k: 6 }, B: { k: 6 } }, patterns: { A: { n: 40, p: 2 }, B: { n: 1, p: 11 } },
   cancel: { A: { m: 12, c: 4 }, B: { m: 7, c: 3 } }, half: { B: { m: 12, a: 2 } }, zero: { A: { m: 12, a: 3, b: 4 } },
   sync: { A: { m: 12, n: 18, r: 1, s: 2 } }, broods: { A: { a: 12, b: 18 } }, fermat: { A: { n: 341, a: 2 } },
-  sqrt1: { A: { n: 8 } }, exponent: { A: { a: 2, e: 5, m: 3 } }
+  sqrt1: { A: { n: 8 } }, exponent: { A: { a: 2, e: 5, m: 3 } }, tide: { B: { p: 3, q: 11, e: 5 } }
 };
 const right = { A: ['A', 'both'], B: ['B', 'both'] };
 let bad = 0; const ids = new Set();

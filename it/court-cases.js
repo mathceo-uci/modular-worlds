@@ -53,7 +53,9 @@
     trece: { en: 'Trece la cicala', es: 'Trece, la cigarra', img: img(7) },
     dieci: { en: 'Diecisiete la cicala', es: 'Diecisiete, la cigarra', img: img(7) },
     mecha: { en: 'Mecha la falena del faro', es: 'Mecha, la polilla del faro', img: img(8) },
-    pavesa: { en: 'Pavesa la falena del faro', es: 'Pavesa, la polilla del faro', img: img(8) }
+    pavesa: { en: 'Pavesa la falena del faro', es: 'Pavesa, la polilla del faro', img: img(8) },
+    perla: { en: 'Perla la medusa di marea', es: 'Perla, la medusa de marea', img: img(9) },
+    ola: { en: 'Ola la medusa di marea', es: 'Ola, la medusa de marea', img: img(9) }
   };
   const lab = (ch, en, es) => ({ href: `lab.html#ch${ch}`, en: en || `Laboratorio delle Dimostrazioni, Capitolo ${ch}`, es: es || `Laboratorio de Pruebas, capítulo ${ch}` });
 
@@ -544,7 +546,29 @@
         { t: ['Gli esponenti si possono ridurre mod m quando m è primo.', 'Los exponentes se reducen módulo m cuando m es primo.'], fb: ['3 è primo e 2⁵ ≢ 2² (mod 3).', '3 es primo y 2⁵ ≢ 2² (mód 3).'] },
         { t: ['Gli esponenti non si possono mai ridurre.', 'Los exponentes nunca se pueden reducir.'], fb: ['2⁵ ≡ 2¹ (mod 3) funziona, ed Euler spiega perché.', '2⁵ ≡ 2¹ (mód 3) funciona, y Euler dice por qué.'] },
         { ok: true, t: ['Quando MCD(a, m) = 1, gli esponenti si possono ridurre mod φ(m) (Euler), non mod m.', 'Cuando mcd(a, m) = 1, los exponentes se reducen módulo φ(m) (Euler), no módulo m.'] }
-      ], proof: lab(8) }
+      ], proof: lab(8) },
+
+    /* ---------------- Chapter 9 ---------------- */
+    { id: 'tide', ch: 9, topic: ['Annullare una marea', 'Deshacer una marea'],
+      A: { who: C.ola, say: ['Sull\'orologio da pq, la marea m ↦ mᵉ si può annullare esattamente quando MCD(e, (p − 1)(q − 1)) = 1.', 'En el reloj de pq, la marea m ↦ mᵉ se puede deshacer exactamente cuando mcd(e, (p − 1)(q − 1)) = 1.'], because: ['Allora e ha un inverso d sull\'orologio da φ; altrimenti due perline si scontrano.', 'Entonces e tiene un inverso d en el reloj de φ, y si no, dos cuentas chocan.'] },
+      B: { who: C.perla, say: ['Ogni marea si può annullare, purché e non abbia fattori in comune con n.', 'Toda marea se puede deshacer, siempre que e no comparta factores con n.'], because: ['Le potenze spostano solo le perline lungo l\'anello.', 'Las potencias solo mueven las cuentas por el anillo.'] },
+      verdict: 'A',
+      vars: [['p', 3], ['q', 11], ['e', 5]], gen: () => { const p = pick([2, 3, 5, 7, 11, 13]); let q; do { q = pick([2, 3, 5, 7, 11, 13, 17]); } while (q === p); return { p, q, e: rnd(2, 15) }; },
+      test: ({ p, q, e }) => {
+        if (!isPrime(p) || !isPrime(q) || p === q || e < 1) return { A: na('Scegli due primi diversi p, q ed e ≥ 1.', 'Elige dos primos distintos p, q y e ≥ 1.'), B: na('Scegli due primi diversi p, q ed e ≥ 1.', 'Elige dos primos distintos p, q y e ≥ 1.') };
+        const n = p * q, f = (p - 1) * (q - 1), hit = new Set(); for (let m = 0; m < n; m++) hit.add(powmod(m, e, n));
+        const sh = hit.size === n, line = `Sull'orologio da ${n}, m ↦ m^${e} raggiunge ${hit.size} su ${n} pali`, lineEs = `En el reloj de ${n}, m ↦ m^${e} llega a ${hit.size} de ${n} postes`;
+        const A = (gcd(e, f) === 1) === sh ? ok(`${line}; MCD(${e}, ${f}) = ${gcd(e, f)}.`, `${lineEs}; mcd(${e}, ${f}) = ${gcd(e, f)}.`) : no(`${line}.`, `${lineEs}.`);
+        const B = gcd(e, n) !== 1 ? na(`gcd(${e}, ${n}) ≠ 1, quindi la regola di Perla non dice niente.`, `mcd(${e}, ${n}) ≠ 1, así que la regla de Perla no dice nada.`) : sh ? ok(`${line}: una permutazione.`, `${lineEs}: una permutación.`) : no(`${line}: le perline si scontrano, anche se MCD(${e}, ${n}) = 1.`, `${lineEs}: las cuentas chocan, aunque mcd(${e}, ${n}) = 1.`);
+        return { A, B };
+      },
+      why: ['Se MCD(e, φ) = 1, Euclide all\'indietro dà d con ed ≡ 1 (mod φ), e il Teorema 9.2 dice che la marea d riporta a casa ogni perlina. Se un primo r divide sia e sia p − 1, esiste una perlina x ≢ 1 con xʳ ≡ 1, quindi xᵉ ≡ 1ᵉ: due perline si scontrano. Essere coprimo con n riguarda le perline, non l\'esponente: sull\'orologio da 33, MCD(5, 33) = 1, eppure 4⁵ ≡ 1⁵ ≡ 1.',
+            'Si mcd(e, φ) = 1, Euclides hacia atrás da d con ed ≡ 1 (mód φ), y el Teorema 9.2 dice que la marea d devuelve toda cuenta a casa. Si un primo r divide a e y a p − 1, existe una cuenta x ≢ 1 con xʳ ≡ 1, así que xᵉ ≡ 1ᵉ: dos cuentas chocan. Ser coprimo con n tiene que ver con las cuentas, no con el exponente: en el reloj de 33, mcd(5, 33) = 1, y aun así 4⁵ ≡ 1⁵ ≡ 1.'],
+      treaty: [
+        { t: ['Ogni marea dispari si può annullare.', 'Toda marea impar se puede deshacer.'], fb: ['5 è dispari, e 4⁵ ≡ 1⁵ (mod 33).', '5 es impar, y 4⁵ ≡ 1⁵ (mód 33).'] },
+        { ok: true, t: ['Sull\'orologio da pq (p ≠ q primi), m ↦ mᵉ si può annullare esattamente quando MCD(e, (p − 1)(q − 1)) = 1; la marea di ritorno è d = e⁻¹ mod (p − 1)(q − 1).', 'En el reloj de pq (p ≠ q primos), m ↦ mᵉ se puede deshacer exactamente cuando mcd(e, (p − 1)(q − 1)) = 1; la marea de vuelta es d = e⁻¹ mód (p − 1)(q − 1).'] },
+        { t: ['Una marea si può annullare esattamente quando MCD(e, n) = 1.', 'Una marea se puede deshacer exactamente cuando mcd(e, n) = 1.'], fb: ['MCD(5, 33) = 1, ma la marea 5 non è una permutazione dell\'orologio da 33.', 'mcd(5, 33) = 1, pero la marea 5 no permuta el reloj de 33.'] }
+      ], proof: lab(9) }
   ];
 
   /* Some cases are written with the right creature second but shown with it first, so that

@@ -34,7 +34,7 @@
 </head>
 <body>
 <nav aria-label="Secciones de la Estación de Campo" class="toc"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#about">La estación</a><a href="#ch0">Cap. 0</a><a href="#ch1">Cap. 1</a><a href="#ch2">Cap. 2</a><a href="#ch3">Cap. 3</a><a href="#ch4">Cap. 4</a><a href="#ch5">Cap. 5</a><a href="#ch6">Cap. 6</a><a href="#ch7">Cap. 7</a><a href="#ch8">Cap. 8</a>
+<a class="brand" href="index.html">Modular Worlds</a><a href="#about">La estación</a><a href="#ch0">Cap. 0</a><a href="#ch1">Cap. 1</a><a href="#ch2">Cap. 2</a><a href="#ch3">Cap. 3</a><a href="#ch4">Cap. 4</a><a href="#ch5">Cap. 5</a><a href="#ch6">Cap. 6</a><a href="#ch7">Cap. 7</a><a href="#ch8">Cap. 8</a><a href="#ch9">Cap. 9</a>
 </div></nav>
 <header class="band hero" id="about"><div class="wrap">
 <div>
@@ -401,11 +401,50 @@
 <p class="fq"><b>Pregunta de campo:</b> ¿cuántos candidatos impares necesitó la cacería para 100 dígitos? Compara con 2.3 · 100 / 2 ≈ 115.</p>
 </article>
 </div>
-<p class="small" style="margin-top:16px">Llegan más tarjetas con cada capítulo: sitios web seguros (Capítulo 9) y triángulos rectángulos (Capítulo 10).</p>
+</div></section>
+<!-- ============ Chapter 9 ============ -->
+<section class="band alt" id="ch9"><div class="wrap">
+<h2>Capítulo 9 · Mareas Secretas: candados y llaves</h2>
+<div class="fgrid">
+<article class="fcard" id="padlock">
+<span class="ftag">Internet</span>
+<h3>El candado de tu navegador</h3>
+<p>Cuando una dirección web empieza con https, tu navegador y el sitio primero acuerdan una llave secreta en público, con un intercambio de Diffie–Hellman. Luego el sitio demuestra quién es con una firma de un certificado, muy a menudo una firma RSA con un candado <i class="v">n</i> de 2048 dígitos binarios. Después de eso, la conversación queda cerrada con la llave compartida.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="pdb">Dígitos binarios de n</label><input id="pdb" max="8192" min="16" style="width:6em" type="number" value="2048"></div><button id="pdgo">¿Qué tan grande es eso?</button></div>
+<div aria-live="polite" class="out" id="pdout"></div>
+</div>
+<p class="back"><b>De vuelta a las matemáticas:</b> el intercambio de llaves es la <a href="ch9.html#dh">Proposición 9.5</a>, y el sello del sitio se verifica con la <a href="ch9.html#seals">Proposición 9.7</a>. Ambos funcionan con elevar al cuadrado y multiplicar (<a href="ch8.html#fast">Proposición 8.8</a>).</p>
+<p class="fq"><b>Pregunta de campo:</b> haz clic en el candado junto a una dirección web. ¿Quién firmó el certificado del sitio, y quién firmó el certificado de quien lo firmó?</p>
+</article>
+<article class="fcard" id="psqs">
+<span class="ftag">Investigación en seguridad</span>
+<h3>Abrir candados reales con Euclides</h3>
+<p>En 2012, Nadia Heninger, Zakir Durumeric, Eric Wustrow y J. Alex Halderman reunieron los candados RSA públicos de millones de dispositivos de internet y corrieron una versión rápida en lote del algoritmo de Euclides sobre todos ellos. Abrieron los candados de cerca del 0.5% de los sitios web seguros que alcanzaron y de cerca del 0.03% de los servidores de acceso remoto. Muchos venían de routers y firewalls pequeños que generaban sus primos justo al encenderse, antes de juntar suficiente aleatoriedad, así que dispositivos distintos eligieron los mismos primos.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="psk">Dispositivos</label><input id="psk" max="400" min="5" style="width:5em" type="number" value="40"></div><div><label for="psp">Primos que conoce el generador flojo</label><input id="psp" max="200" min="4" style="width:5em" type="number" value="30"></div><button id="psgo">Haz candados y luego corre Euclides</button></div>
+<div aria-live="polite" class="out" id="psout"></div>
+</div>
+<p class="back"><b>De vuelta a las matemáticas:</b> dos candados que comparten un primo se abren con un solo mcd (<a href="ch9.html#arena">Proposición 9.6</a>), y Euclides es rápido incluso con números de cientos de dígitos (<a href="ch3.html">Capítulo 3</a>).</p>
+<p class="fq"><b>Pregunta de campo:</b> con 40 dispositivos y 30 primos, ¿más o menos cuántos candados comparten un primo con otro? ¿Por qué la respuesta se dispara cuando crece el número de dispositivos? (Piensa en el problema del cumpleaños.)</p>
+</article>
+<article class="fcard" id="shor">
+<span class="ftag">Computación cuántica</span>
+<h3>Órdenes que rompen candados</h3>
+<p>En 1994, Peter Shor mostró que una computadora cuántica podría encontrar muy rápido el orden de un número en un reloj, y que los órdenes dan factores. La parte cuántica solo encuentra el orden; el resto es este libro. El NIST publicó en agosto de 2024 sus primeros estándares de candados que resisten computadoras cuánticas, y están construidos sobre otras matemáticas.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="sqn">n</label><input id="sqn" max="1000000" min="6" style="width:8em" type="number" value="91"></div><div><label for="sqa">a</label><input id="sqa" max="999999" min="2" style="width:6em" type="number" value="3"></div><button id="sqgo">Encuentra el orden, luego los factores</button></div>
+<div aria-live="polite" class="out" id="sqout"></div>
+</div>
+<p class="back"><b>De vuelta a las matemáticas:</b> si ord<sub><i class="v">n</i></sub>(<i class="v">a</i>) = <i class="v">r</i> es par, entonces <i class="v">x</i> = <i class="v">a</i><sup><i class="v">r</i>/2</sup> cumple <i class="v">x</i>² ≡ 1. Si <i class="v">x</i> ≢ ±1, entonces mcd(<i class="v">x</i> − 1, <i class="v">n</i>) es un factor: una raíz cuadrada rara de 1 (<a href="ch7.html">Corolario 7.7</a>, <a href="ch8.html#liars">la prueba de la raíz cuadrada</a>).</p>
+<p class="fq"><b>Pregunta de campo:</b> para <i class="v">n</i> = 91, ¿qué bases <i class="v">a</i> dan un orden impar, o <i class="v">x</i> ≡ −1? ¿Qué fracción de las bases funciona?</p>
+</article>
+</div>
+<p class="small" style="margin-top:16px">Llegan más tarjetas con el Capítulo 10: triángulos rectángulos.</p>
 </div></section>
 <section class="band"><div class="wrap pager"><a href="index.html">← Contenido</a><a href="lab.html">El Laboratorio de Pruebas</a><a href="rooms.html">El Estudio →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · La Estación de Campo · borrador · UCI Math CEO</div></footer>
-<script src="book.js?v=f79bb46f0f"></script>
+<script src="book.js?v=6d79fd461d"></script>
 <script>
 {
 const {$,gcd}=MW;
@@ -570,6 +609,28 @@ function kpF(){const d=Math.floor(num('#kpd'));if(!(d>=5&&d<=200)){$('#kpout').t
     if([2n,3n,5n,7n,11n,13n,17n,19n,23n,29n].every(a=>mr(n,a)))break}
   $('#kpout').textContent=`Encontrado (probablemente primo, pasó 10 bases):\n${n}\nCandidatos impares probados: ${tries} (${smallOut} descartados rápido por primos pequeños)\nTiempo: ${Math.round(performance.now()-t0)} ms`},30)}
 $('#kpgo').addEventListener('click',kpF);
+
+/* ---------- Chapter 9 ---------- */
+function pdF(){const b=Math.max(16,Math.min(8192,parseInt($('#pdb').value,10)||2048));const dig=Math.floor(b*Math.log10(2))+1;
+  $('#pdout').textContent=`Un n de ${b} dígitos binarios tiene unos ${dig} dígitos decimales. Cada primo tiene unos ${Math.round(dig/2)}. Buscar un factor probaría unos 10^${Math.round(dig/2)} divisores.`}
+$('#pdgo').addEventListener('click',pdF);pdF();
+function psF(){const k=Math.max(5,Math.min(400,parseInt($('#psk').value,10)||40)),np=Math.max(4,Math.min(200,parseInt($('#psp').value,10)||30));
+  const P=[];for(let x=1009;P.length<np;x+=2){let ok=true;for(let d=3;d*d<=x;d+=2)if(x%d===0){ok=false;break}if(ok)P.push(x)}
+  const L=[];for(let i=0;i<k;i++){const p=P[Math.floor(Math.random()*np)];let q;do{q=P[Math.floor(Math.random()*np)]}while(q===p);L.push(p*q)}
+  const g=(a,b)=>{while(b)[a,b]=[b,a%b];return a};let opened=0,same=0;const ex=[];
+  L.forEach((n,i)=>{const share=L.find((m,j)=>j!==i&&m!==n&&g(m,n)>1);if(L.some((m,j)=>j!==i&&m===n))same++;else if(share){opened++;if(ex.length<3){const p=g(share,n);ex.push(`${n} = ${p} · ${n/p}`)}}});
+  $('#psout').textContent=`${k} dispositivos, ${np} primos. Euclides abrió ${opened} candados`+(ex.length?`, por ejemplo ${ex.join(', ')}`:'')+`.`+(same?` ${same} dispositivos hasta recibieron exactamente el mismo candado que otro.`:'')}
+$('#psgo').addEventListener('click',psF);psF();
+function sqF(){const n=parseInt($('#sqn').value,10),a=parseInt($('#sqa').value,10);const g=(x,y)=>{while(y)[x,y]=[y,x%y];return x};
+  if(!(n>=6&&n<=1000000&&a>=2)){$('#sqout').textContent='Elige n de 6 a 1,000,000 y a ≥ 2.';return}
+  const d=g(a,n);if(d>1){$('#sqout').textContent=`¡Suerte! mcd(${a}, ${n}) = ${d} ya es un factor.`;return}
+  let r=1,x=a%n;while(x!==1){x=x*a%n;r++;if(r>n){break}}
+  let t=`ord_${n}(${a}) = ${r}.`;
+  if(r%2){$('#sqout').textContent=t+' Impar: prueba con otra a.';return}
+  let h=1;for(let i=0;i<r/2;i++)h=h*a%n;t+=` x = ${a}^${r/2} ≡ ${h}.`;
+  if(h===n-1){$('#sqout').textContent=t+' x ≡ −1: prueba con otra a.';return}
+  $('#sqout').textContent=t+` x² ≡ 1 pero x ≢ ±1, así que mcd(${h} − 1, ${n}) = ${g(h-1,n)} y mcd(${h} + 1, ${n}) = ${g(h+1,n)} son factores.`}
+$('#sqgo').addEventListener('click',sqF);sqF();
 
 }
 </script>

@@ -47,3 +47,10 @@ assert 341 == 11 * 31 and pow(2, 10, 341) == 1 and pow(2, 340, 341) == 1 and pow
 # arc (STORY.md): Ch 9 shared prime, Ch 10 door
 assert gcd(61 * 53, 61 * 71) == 61 and 2029 == 2 ** 2 + 45 ** 2 and all(2029 % d for d in range(2, 46))
 print('all story numbers check out')
+# Ch 9 tide jellies and the two tickets
+assert [pow(m, 3, 33) for m in (2, 4, 5)] == [8, 31, 26] and all(pow(m, 21, 33) == m for m in range(33)) and 3 * 7 % 20 == 1
+assert pow(1, 2, 33) == pow(32, 2, 33) == 1
+assert gcd(3233, 4331) == 61 and 3233 == 61 * 53 and 4331 == 61 * 71 and 65537 % 3120 == 17 and 17 * 2753 == 15 * 3120 + 1
+assert pow(65537, -1, 4200) == 2273 and pow(341, 65537, 3233) == 1083 and pow(341, 65537, 4331) == 3462
+assert pow(1083, 2753, 3233) == 341 and pow(3462, 2273, 4331) == 341
+print('chapter 9 numbers check out')

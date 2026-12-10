@@ -40,7 +40,7 @@
 <p>Written for math and computer science majors in a lower-division course. No proofs course is needed: the proof toolkit is built in, one chapter at a time.</p>
 <div class="row" style="margin-top:8px"><a class="btn primary" href="ch0.html#prologue">Start with the Prologue</a><a class="btn" href="ch3.html">Jump to Euclid's Forge</a></div>
 </div>
-<div class="map"><img src="art/map.jpg" width="1600" height="1200" alt="Watercolor map of the Modular Archipelago: eleven islands numbered 0 to 10 joined by a dotted route. Islands 0 to 8 are painted in color with small landmarks: the doors of the Entrance Exam, Mojadito's houses, Ammonia Bay's steam, Euclid's Forge, the Delta's channels, three peaks with a pennant, a clock tower, two calendar dials and a red-and-white lighthouse. Islands 9 and 10, Secret Tides and Return to Earth, are still pale in the fog. The crew's ship sails from Fermat's Lighthouse toward Secret Tides."></div>
+<div class="map"><img src="art/map.jpg" width="1600" height="1200" alt="Watercolor map of the Modular Archipelago: eleven islands numbered 0 to 10 joined by a dotted route. Islands 0 to 9 are painted in color with small landmarks: the doors of the Entrance Exam, Mojadito's houses, Ammonia Bay's steam, Euclid's Forge, the Delta's channels, three peaks with a pennant, a clock tower, two calendar dials, a red-and-white lighthouse, and a notice board with a jellyfish beside it. Island 10, Return to Earth, is still pale in the fog. The crew's ship sails from Secret Tides toward Return to Earth."></div>
 </div></header>
 
 <section class="band" id="map-list"><div class="wrap" id="map">
@@ -80,13 +80,13 @@
 </div>
 <aside class="box instr">
 <h3>Status of this draft</h3>
-<p style="margin:0">Chapters 0–8 and the Week 3 guide are drafts for review. Episode videos with the college-age crew are in production. Grading and exams are still being decided.</p>
+<p style="margin:0">Chapters 0–9 and the Week 3 guide are drafts for review. Episode videos with the college-age crew are in production. Grading and exams are still being decided.</p>
 </aside>
 </div></section>
 
 <footer class="band"><div class="wrap">Modular Worlds · draft · UCI Math CEO<br><span class="credit">Watercolor style after Roberto Forero's illustrations for Math CEO.</span></div></footer>
 
-<script src="book.js?v=910ea83bf6"></script>
+<script src="book.js?v=6d79fd461d"></script>
 <script>
 {
 const {$,esc,css}=MW;
@@ -100,7 +100,7 @@ const CH=[
  ['Clockwork Harbor','Congruences, inverses, check digits','ch6.html','Week 6'],
  ['The Calendar Isles','The Chinese Remainder Theorem and the Maya Calendar Round','ch7.html','Week 7'],
  ["Fermat's Lighthouse","Orders, Fermat's and Euler's theorems, fast powers",'ch8.html','Week 8'],
- ['Secret Tides','RSA and Diffie–Hellman: cryptography and privacy','','Week 9'],
+ ['Secret Tides','RSA and Diffie–Hellman: cryptography and privacy','ch9.html','Week 9'],
  ['Return to Earth','Sums of two squares, and the Vault opens','','Week 10']];
 $('#chapters').innerHTML=CH.map((c,i)=>c[2]?`<a class="chap" href="${c[2]}"><div class="n">Chapter ${i} · ${esc(c[3]||'')}</div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><span class="badge">Ready to read</span></a>`
  :`<div class="chap soon"><div class="n">Chapter ${i} · ${esc(c[3]||'')}</div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><span class="badge">Coming</span></div>`).join('');

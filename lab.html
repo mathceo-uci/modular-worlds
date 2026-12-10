@@ -88,7 +88,7 @@
 
 <header class="band hero"><div class="wrap two">
 <div>
-<div class="kicker">Companion to Chapters 0–8 · every theorem has a recipe</div>
+<div class="kicker">Companion to Chapters 0–9 · every theorem has a recipe</div>
 <h1>The Proof Lab</h1>
 <p class="lede">Behind the harbor in Mojadito, Lucía found an old laboratory. Every flask holds a number, and the shelves are labelled with recipes: <i>produce an even from two odds</i>, <i>produce a full trio from one extra and one short</i>, and later in the voyage, <i>pack crates of d into crates of d</i>. The rules of the lab are the rules of arithmetic. Follow them, and you produce a proof.</p>
 <p>Each recipe can be produced in more than one way. Find a route, pass Kevin's safety inspection, and the lab writes up your report.</p>
@@ -103,7 +103,7 @@
 
 <section class="band" id="recipes"><div class="wrap">
 <h2>Recipes</h2>
-<p>Every theorem in Chapters 0–8 has a recipe. <b>Bench</b> recipes are produced with flasks and moves; proving one adds it to your lab rules, so later bench recipes can use it. <b>Notebook</b> recipes are produced line by line: pick the next line of the proof, then the reason that makes it true. Your progress stays in this browser only. <span id="tally"></span></p>
+<p>Every theorem in Chapters 0–9 has a recipe. <b>Bench</b> recipes are produced with flasks and moves; proving one adds it to your lab rules, so later bench recipes can use it. <b>Notebook</b> recipes are produced line by line: pick the next line of the proof, then the reason that makes it true. Your progress stays in this browser only. <span id="tally"></span></p>
 <div class="chf" id="chf" role="group" aria-label="Show recipes from"></div>
 <div class="claims" id="claims"></div>
 </div></section>
@@ -175,9 +175,9 @@
 <section class="band alt"><div class="wrap pager"><a href="ch0.html">← Chapter 0: The Entrance Exam</a><a href="index.html">Contents</a><a href="studio.html">The Studio →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · The Proof Lab · draft · UCI Math CEO</div></footer>
 
-<script src="book.js?v=910ea83bf6"></script>
+<script src="book.js?v=6d79fd461d"></script>
 <script src="hands.js?v=a399e3dae4"></script>
-<script src="lab-notebook.js?v=732c3e7c37"></script>
+<script src="lab-notebook.js?v=0280dab06b"></script>
 <script>
 {
 const {$,esc}=MW;
@@ -319,7 +319,7 @@ function setAsk(h){$('#ask').innerHTML=h}
 function proven(id){return P.proven.includes(id)}
 
 const REFS={c2:'Theorem 0.1',c3:'Theorem 0.1',c4:'Theorem 0.1',c5:'Theorem 0.1',c6:'Theorem 0.1',c15:'Theorem 0.1',c11:'Theorem 0.4',c12:'Theorem 0.5',c13:'Lemma 3.1, one half',c14:'Lemma 4.1',c18:'Theorem 6.2',c19:'Theorem 6.2',c20:'Lemma 7.1',c21:'Theorem 8.2, first step'};
-const CHN=['Chapter 0 · Parity and trios','Chapter 1 · Divisibility','Chapter 2 · Ammonia Bay','Chapter 3 · Euclid’s Forge','Chapter 4 · Diophantine Delta','Chapter 5 · Prime Peaks','Chapter 6 · Clockwork Harbor','Chapter 7 · The Calendar Isles','Chapter 8 · Fermat’s Lighthouse'];
+const CHN=['Chapter 0 · Parity and trios','Chapter 1 · Divisibility','Chapter 2 · Ammonia Bay','Chapter 3 · Euclid’s Forge','Chapter 4 · Diophantine Delta','Chapter 5 · Prime Peaks','Chapter 6 · Clockwork Harbor','Chapter 7 · The Calendar Isles','Chapter 8 · Fermat’s Lighthouse','Chapter 9 · Secret Tides'];
 CLAIMS.forEach(c=>{c.chn=+c.ch.match(/(\d+)/)[1];c.kind='bench';c.ref=REFS[c.id]||''});
 const NB=(window.MW_NB||[]).map(r=>Object.assign(r,{kind:'nb',ch:CHN[r.chn],routes:['nb'],g:null}));
 const ALL=CLAIMS.map((c,i)=>[c.chn,0,i,c]).concat(NB.map((c,i)=>[c.chn,1,i,c])).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]).map(x=>x[3]);

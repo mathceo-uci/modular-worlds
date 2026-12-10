@@ -27,7 +27,7 @@
     { n: 6, page: 'ch6', en: 'O Porto do Relógio', es: 'El Puerto del Reloj' },
     { n: 7, page: 'ch7', en: 'As Ilhas do Calendário', es: 'Las Islas del Calendario' },
     { n: 8, page: 'ch8', en: "O Farol de Fermat", es: 'El Faro de Fermat' },
-    { n: 9, page: '', en: 'Marés Secretas', es: 'Mareas Secretas' },
+    { n: 9, page: 'ch9', en: 'Marés Secretas', es: 'Mareas Secretas' },
     { n: 10, page: '', en: 'Retorno à Terra', es: 'Regreso a la Tierra' }
   ];
   const ROOMS = [

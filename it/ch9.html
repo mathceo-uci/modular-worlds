@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Maree Segrete</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=0fca042d4f" rel="stylesheet">
+<link href="../hands.css?v=523d18459a" rel="stylesheet">
+<link href="../whatif.css?v=1bc66bfaf7" rel="stylesheet">
+<style>
+.dial{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:6px auto 0}
+.dial .rim{fill:var(--panel);stroke:var(--line);stroke-width:2}
+.dial .tick{fill:var(--bg);stroke:var(--mute);stroke-width:1.5;cursor:pointer}
+.dial .tick.hit{fill:var(--sea-soft);stroke:var(--sea);stroke-width:2.5}
+.dial .tick.twice{fill:var(--ember-soft);stroke:var(--ember);stroke-width:4}
+.dial .tick.sel{fill:var(--brass-soft);stroke:var(--brass);stroke-width:4}
+.dial text{font-family:"Roboto Mono",monospace;font-size:13px;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.dial text.miss{fill:var(--mute)}
+.dial .tide{fill:none;stroke:var(--sea);stroke-width:1.4;opacity:.45}
+.dial .tide.sel{stroke:var(--brass);stroke-width:3.5;opacity:1}
+.dial .tide.back{stroke:var(--ember);stroke-dasharray:6 5}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:4px 0 0;justify-content:center}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--mute);background:var(--bg)}
+.legend2 i.hit{background:var(--sea-soft);border:2.5px solid var(--sea)}
+.legend2 i.twice{background:var(--ember-soft);border:4px solid var(--ember)}
+.legend2 i.sel{background:var(--brass-soft);border:4px solid var(--brass)}
+.status.st2{white-space:pre-line;text-align:left;font-family:"Roboto Mono",monospace;font-size:15px;font-weight:400;background:var(--code);border-radius:10px;padding:10px 12px}
+.score{display:flex;justify-content:center;gap:24px;font-size:17px;margin:6px 0}
+.score b{font-family:"Roboto Flex",sans-serif;font-size:26px}
+input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.ladder{border-collapse:collapse;font-family:"Roboto Mono",monospace;font-size:14px;width:auto;margin:8px 0}
+.ladder th,.ladder td{border:1px solid var(--line);padding:4px 8px;text-align:right}
+.ladder th{background:var(--panel);color:var(--mute);font-weight:500}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.lockc{border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg);color:var(--ink);text-align:left;font:inherit;min-height:44px;cursor:pointer}
+.lockc[aria-pressed="true"]{border-color:var(--brass);background:var(--brass-soft)}
+.lockc .nm{font-family:"Roboto Flex",sans-serif;font-weight:900;font-size:15px;display:block}
+.lockc .nn{font-family:"Roboto Mono",monospace;font-size:16px;font-weight:500;display:block}
+.lockc .st{font-size:13px;color:var(--mute);display:block;margin-top:2px}
+.lockc.open{border-style:dashed;border-color:var(--sea)}
+.lockc.open .st{color:var(--ink);font-weight:500}
+.lockc.safe .st{color:var(--ink)}
+.chan{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px;align-items:stretch;margin:8px 0}
+.chan>div{border-radius:10px;padding:8px 10px;background:var(--panel);font-size:15px}
+.chan .pub{background:var(--code);font-family:"Roboto Mono",monospace;font-size:14px;white-space:pre-line}
+.chan h4{margin:0 0 4px;font-size:15px}
+@media (max-width:640px){.chan{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav aria-label="Sezioni del capitolo" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Approdo</a><a href="#explore">Esplora</a><a href="#prophecies">Profezie</a><a href="#theory">La marea torna indietro</a><a href="#whatif">E se…?</a><a href="#tidelab">Cambia la marea</a><a href="#dh">Due sponde</a><a href="#arena">Bacheca</a><a href="#seals">Sigilli</a><a href="#culture">Cultura</a><a href="#problems">Problemi</a><a href="#code">Missione codice</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diario di bordo</a><!-- /story:nav -->
+</div></nav>
+<figure class="opener"><img alt="Acquerello delle Maree Segrete all'alba: un'ampia baia turchese tra due rive rocciose, con un anello di 33 pali numerati piantati nell'acqua. Meduse luminose fluttuano tra i pali, ognuna con una piccola perlina di vetro. Sulla riva sinistra, una bacheca di legno su palafitte è coperta di lucchetti di carta, ognuno con due numeri. Un cartello sugli scogli dice: SECRET TIDES, ANYONE CAN LOCK, ONE CAN OPEN (MAREE SEGRETE, CHIUNQUE PUÒ CHIUDERE, UNO SOLO PUÒ APRIRE). La piccola barca dell'equipaggio è legata a un pontile sulla destra." height="800" src="../art/ch9.jpg" width="1600"></figure>
+<header class="band hero" id="landing"><div class="wrap">
+<div>
+<div class="kicker">Capitolo 9</div>
+<h1>Maree Segrete</h1>
+<p class="lede">Una baia dove la marea non gira: eleva a potenza ogni perlina che trasporta. Chiunque può mandare al largo una perlina. Solo chi sa come è stato costruito l'orologio può aspettare la marea che la riporta indietro. Quel divario è il modo in cui internet custodisce i segreti, ed è sicuro esattamente quanto i primi che ci stanno dietro.</p>
+<!-- story:recap -->
+<p class="recap">La volta scorsa: El Gran Pesado si è tolto la maschera. È Ernesto «Neto» Peña, bloccato qui dal 1974, e il «primo» 341 sul suo biglietto era un bugiardo: 341 = 11·31. La guardiana ha dato all'equipaggio la chiave pubblica del Mercato.</p>
+<!-- /story:recap -->
+<div aria-label="Scena d'apertura dell'Episodio 9" class="episode">
+<p class="stage">Alba. Trentatré pali stanno in cerchio nella baia, numerati da 0 a 32. Tra un palo e l'altro fluttuano meduse, ognuna con una perlina di vetro che ha dentro un numero. Sulla riva, la bacheca del Mercato: una fila di lucchetti di carta, ognuno con stampati due numeri.</p>
+<p><span class="who">Lucía:</span> Guardate la medusa con la perlina 2. È uscita con la marea ed è tornata portando 8. Quella con la perlina 4 è tornata con 31.</p>
+<p><span class="who">Mateo:</span> Due al cubo fa 8. Quattro al cubo fa 64, che su un orologio da 33 è 31. La marea eleva tutto al cubo.</p>
+<p><span class="who">Kevin:</span> Allora nessuno può leggere una perlina dopo la marea. Su un orologio non esistono radici cubiche.</p>
+<p><span class="who">Neto</span> <span class="stage">(ora senza maschera, seduto su una cassa)</span>: C'è una marea che riporta a casa ogni perlina. Il Mercato sa quanto aspettarla. Nel 1974, io no.</p>
+<p><span class="who">Diego</span> <span class="stage">(tirando fuori un foglio piegato dalla giacca)</span>: Il Mercato mi ha venduto questo. Un biglietto per tornare a casa, dicevano. È sigillato con uno dei loro lucchetti. Solo loro possono aprirlo.</p>
+<p><span class="who">Ana:</span> Allora impariamo ad aprirlo. Tutti insieme, qui, dove tutti possono vedere.</p>
+</div>
+</div>
+<section aria-labelledby="tw-h" class="forge">
+<h3 id="tw-h" style="margin:0 0 4px">La ruota delle maree</h3>
+<p class="small" style="margin:0">Un anello di <i class="v">n</i> pali. La marea porta ogni perlina <i class="v">m</i> in <i class="v">m</i><sup><i class="v">e</i></sup>, atterrando sull'orologio da <i class="v">n</i>. Ogni palo riceve esattamente una perlina? Esiste una marea <i class="v">d</i> che riporta a casa ogni perlina? Tocca un palo per seguire la sua perlina.</p>
+<div class="ctrl" style="margin-top:8px">
+<div><label for="tn">Pali (n)</label><input id="tn" max="60" min="2" type="number" value="33"></div>
+<div><label for="te">Marea (e)</label><input id="te" max="99" min="1" type="number" value="3"></div>
+<div><label for="tm">Segui la perlina</label><input id="tm" max="59" min="0" type="number" value="2"></div>
+</div>
+<div class="ctrl">
+<button class="primary" id="tout">Marea in uscita</button>
+<button id="tback">Marea di ritorno</button>
+<button id="tall">Mostra tutte le perline</button>
+</div>
+<svg aria-label="Ruota delle maree" class="dial" id="twheel" role="img" viewbox="0 0 400 400"></svg>
+<div class="legend2"><span><i class="sel"></i>la perlina che segui</span><span><i class="hit"></i>riceve una perlina</span><span><i class="twice"></i>ne riceve due o più</span><span><i></i>non ne riceve nessuna</span></div>
+<div aria-live="polite" class="status st2" id="tstat" style="margin-top:10px"></div>
+</section>
+</div></header>
+<section class="band"><div class="wrap"><details class="box sched"><summary>Due calendari: trimestre (3 lezioni) o semestre (3 lezioni)</summary>
+<p class="small" style="margin:8px 0 0">Le sezioni segnate <span class="path core">Essenziale</span> si fanno in entrambi i calendari. Le sezioni <span class="path ext">Semestre</span> si fanno in classe nel calendario semestrale e sono letture nel calendario trimestrale. Le missioni codice <span class="path opt">Facoltativo</span> possono sostituire i problemi Navigatore in entrambi i calendari. Nel calendario trimestrale, le note di laboratorio, le note paradosso, gli angoli dello Studio, le domande di strategia e i problemi Navigatore o Cartografo sono approfondimenti che gli studenti scelgono.</p>
+<div class="two"><div><h3 style="margin:0">Trimestre (10 settimane)</h3><ol><li>La ruota delle maree, Esplora 1–4, profezie, RSA funziona (9.1, 9.2), costruire una chiave (9.3)</li><li>Il laboratorio «e se»: quali maree si possono annullare? (20 min), Diffie–Hellman (9.5), il generatore di chiavi</li><li>Arena: la bacheca del Mercato (25 min), cultura (10 min), registro</li></ol></div>
+<div><h3 style="margin:0">Semestre (15–16 settimane)</h3><ol><li>Ruota delle maree, Esplora e profezie, RSA funziona (9.1, 9.2), costruire una chiave (9.3, 9.4)</li><li>I due laboratori «e se», Diffie–Hellman (9.5), Arena (9.6)</li><li>Sigilli e firme (9.7), discussione di cultura, registro</li></ol></div></div>
+<p class="small" style="margin:10px 0 0">Ogni lezione dura 50 minuti. <a href="index.html#instructors">Entrambi i calendari completi</a></p>
+</details></div></section>
+<section class="band" id="explore"><div class="wrap two">
+<div>
+<h2>Esplora: quali maree tornano indietro? <span class="path core">Essenziale</span></h2>
+<ol>
+<li>Sull'orologio da 33 con marea <i class="v">e</i> = 3, segui le perline 2, 4 e 5. Ogni palo riceve esattamente una perlina? (Premi «Mostra tutte le perline».)</li>
+<li>Cerca una marea <i class="v">d</i> che riporti a casa ogni perlina: eleva alla <i class="v">d</i> dopo aver elevato alla 3. Prova <i class="v">d</i> = 2, 3, 4, … Quanto vale 3<i class="v">d</i> per quelle che funzionano, e che cosa c'entra con 20 = (3 − 1)(11 − 1)?</li>
+<li>Ora prova <i class="v">e</i> = 2 sull'orologio da 33. Quanti pali ricevono una perlina? Quali perline si scontrano? Spiega perché nessuna marea può annullare questa.</li>
+<li>Sull'orologio da 35, elenca le maree <i class="v">e</i> da 2 a 12 che si possono annullare. Confronta con (5 − 1)(7 − 1) = 24.</li>
+<li>Sull'orologio da 9, segui la perlina 3 con ogni marea <i class="v">e</i> ≥ 2. Può mai tornare a casa? Che cosa c'è di diverso in 9 = 3 · 3?</li>
+</ol>
+</div>
+<aside class="box tool">
+<h3>Cassetta degli attrezzi per dimostrare: un orologio primo alla volta</h3>
+<p>Per dimostrare qualcosa sull'orologio da <i class="v">pq</i>, dimostralo separatamente sull'orologio da <i class="v">p</i> e su quello da <i class="v">q</i>, poi incolla: se <i class="v">p</i> e <i class="v">q</i> dividono entrambi un numero, lo divide anche <i class="v">pq</i> (Lemma 7.1). Su un orologio primo hai Fermat.</p>
+<p style="margin:0"><b>Esempio.</b> 5<sup>21</sup> ≡ 5 (mod 33)? Sull'orologio da 3, gli esponenti vivono sull'orologio da 2 e 21 ≡ 1, quindi 5<sup>21</sup> ≡ 5. Sull'orologio da 11, gli esponenti vivono sull'orologio da 10 e di nuovo 21 ≡ 1. Sia 3 sia 11 dividono 5<sup>21</sup> − 5, quindi lo divide anche 33.</p>
+</aside>
+</div></section>
+<section class="band alt" id="prophecies"><div class="wrap">
+<h2>Profezie da sigillare <span class="path core">Essenziale</span></h2>
+<p>Scegli un livello di fiducia per ogni carta prima di andare avanti. Le tue scelte restano solo in questo browser. Ogni carta indica la sezione che la risolve.</p>
+<div class="cards" id="cards"></div>
+</div></section>
+<section class="band" id="theory"><div class="wrap two">
+<div>
+<h2>La marea torna indietro: RSA <span class="path core">Essenziale</span></h2>
+<p>Un <b>lucchetto</b> è una coppia di numeri pubblici (<i class="v">n</i>, <i class="v">e</i>). Per chiudere un messaggio <i class="v">m</i> (una tacca dell'orologio da <i class="v">n</i>), chiunque calcola <i class="v">c</i> = <i class="v">m</i><sup><i class="v">e</i></sup> mod <i class="v">n</i>, con le potenze veloci (Proposizione 8.8). Il proprietario tiene per sé un altro numero, <i class="v">d</i>, e apre con <i class="v">c</i><sup><i class="v">d</i></sup> mod <i class="v">n</i>. Perché così si riottiene <i class="v">m</i>?</p>
+<div class="box thm"><h3>Lemma 9.1 (una marea su un orologio primo)</h3>
+<p style="margin:0">Sia <i class="v">p</i> primo e <i class="v">ed</i> ≡ 1 (mod <i class="v">p</i> − 1), con <i class="v">e</i>, <i class="v">d</i> ≥ 1. Allora <i class="v">m</i><sup><i class="v">ed</i></sup> ≡ <i class="v">m</i> (mod <i class="v">p</i>) per ogni intero <i class="v">m</i>.</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> Scrivi <i class="v">ed</i> = 1 + <i class="v">k</i>(<i class="v">p</i> − 1) con <i class="v">k</i> ≥ 0. Se <i class="v">p</i> | <i class="v">m</i>, entrambi i membri sono ≡ 0. Altrimenti Fermat (Teorema 8.3) dà <i class="v">m</i><sup><i class="v">p</i>−1</sup> ≡ 1, quindi <i class="v">m</i><sup><i class="v">ed</i></sup> = <i class="v">m</i> · (<i class="v">m</i><sup><i class="v">p</i>−1</sup>)<sup><i class="v">k</i></sup> ≡ <i class="v">m</i> · 1 = <i class="v">m</i>.</p></div>
+<div class="box thm"><h3>Teorema 9.2 (RSA funziona)</h3>
+<p style="margin:0">Sia <i class="v">n</i> = <i class="v">pq</i> con <i class="v">p</i> ≠ <i class="v">q</i> primi, e <i class="v">ed</i> ≡ 1 (mod φ(<i class="v">n</i>)), dove φ(<i class="v">n</i>) = (<i class="v">p</i> − 1)(<i class="v">q</i> − 1). Allora (<i class="v">m</i><sup><i class="v">e</i></sup>)<sup><i class="v">d</i></sup> ≡ <i class="v">m</i> (mod <i class="v">n</i>) per ogni intero <i class="v">m</i>, compresi gli <i class="v">m</i> che hanno un fattore in comune con <i class="v">n</i>.</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> <i class="v">p</i> − 1 divide φ(<i class="v">n</i>), che divide <i class="v">ed</i> − 1, quindi <i class="v">ed</i> ≡ 1 (mod <i class="v">p</i> − 1), e il Lemma 9.1 dà <i class="v">p</i> | <i class="v">m</i><sup><i class="v">ed</i></sup> − <i class="v">m</i>. Allo stesso modo <i class="v">q</i> | <i class="v">m</i><sup><i class="v">ed</i></sup> − <i class="v">m</i>. Poiché MCD(<i class="v">p</i>, <i class="v">q</i>) = 1, il Lemma 7.1 dà <i class="v">pq</i> | <i class="v">m</i><sup><i class="v">ed</i></sup> − <i class="v">m</i>.</p></div>
+<p>Il teorema di Euler (8.7) da solo lo dimostrerebbe solo per gli <i class="v">m</i> coprimi con <i class="v">n</i>. Lavorare un orologio primo alla volta copre ogni perlina, anche 0, 3 e 11 sull'orologio da 33. Sull'orologio da 33, φ(33) = 20 e 3 · 7 = 21 ≡ 1, quindi la marea 7 annulla la marea 3: la Profezia 9.1 <b>si avvera</b>.</p>
+<div class="box thm"><h3>Proposizione 9.3 (costruire una chiave)</h3>
+<p style="margin:0">Se MCD(<i class="v">e</i>, φ(<i class="v">n</i>)) = 1, esiste un <i class="v">d</i> con 1 ≤ <i class="v">d</i> &lt; φ(<i class="v">n</i>) e <i class="v">ed</i> ≡ 1 (mod φ(<i class="v">n</i>)), e l'algoritmo di Euclide eseguito all'indietro lo trova. Allora <i class="v">m</i> ↦ <i class="v">m</i><sup><i class="v">e</i></sup> è un rimescolamento dell'orologio da <i class="v">n</i>: ogni tacca viene colpita esattamente una volta.</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> <i class="v">e</i> ha un inverso modulo φ(<i class="v">n</i>) (Teorema 6.5), calcolato dall'identità di Bézout (Teorema 3.2) con Euclide all'indietro; prendi il rappresentante da 1 a φ(<i class="v">n</i>) − 1. Per il Teorema 9.2, elevare alla <i class="v">d</i> annulla l'elevare alla <i class="v">e</i>, quindi due tacche diverse non possono mai atterrare sulla stessa tacca, e <i class="v">n</i> tacche senza collisioni riempiono tutti gli <i class="v">n</i> posti.</p></div>
+<div class="box tool"><h3>La ricetta di RSA</h3>
+<ol style="margin:0;padding-left:20px">
+<li><b>Costruisci il lucchetto (in privato).</b> Scegli due primi grandi <i class="v">p</i> ≠ <i class="v">q</i> (la caccia del Capitolo 8). Calcola <i class="v">n</i> = <i class="v">pq</i> e φ = (<i class="v">p</i> − 1)(<i class="v">q</i> − 1). Scegli <i class="v">e</i> con MCD(<i class="v">e</i>, φ) = 1 (65537 è la scelta abituale) e calcola <i class="v">d</i>.</li>
+<li><b>Pubblica</b> (<i class="v">n</i>, <i class="v">e</i>). Tieni <i class="v">d</i>, e dimentica <i class="v">p</i>, <i class="v">q</i> e φ.</li>
+<li><b>Chiunque chiude:</b> <i class="v">c</i> = <i class="v">m</i><sup><i class="v">e</i></sup> mod <i class="v">n</i>. <b>Solo tu apri:</b> <i class="v">c</i><sup><i class="v">d</i></sup> mod <i class="v">n</i> = <i class="v">m</i>.</li>
+</ol></div>
+</div>
+<div>
+<h3>Provalo: il generatore di chiavi</h3>
+<p class="small" style="margin-top:0">Primi fino a 12 cifre. La tabella è l'algoritmo di Euclide su φ ed <i class="v">e</i>; leggendola all'indietro si ottiene <i class="v">d</i>.</p>
+<div class="ctrl" style="margin-top:0">
+<div><label for="kp">p</label><input autocomplete="off" class="code" id="kp" inputmode="numeric" spellcheck="false" style="width:8em" type="text" value="61"></div>
+<div><label for="kq">q</label><input autocomplete="off" class="code" id="kq" inputmode="numeric" spellcheck="false" style="width:8em" type="text" value="53"></div>
+<div><label for="ke">e</label><input autocomplete="off" class="code" id="ke" inputmode="numeric" spellcheck="false" style="width:7em" type="text" value="17"></div>
+<button class="primary" id="krun">Crea la chiave</button>
+</div>
+<div class="scroll"><table class="ladder" id="ktab"></table></div>
+<div aria-live="polite" class="status st2" id="kres"></div>
+<div class="ctrl"><div><label for="km">Messaggio m</label><input autocomplete="off" class="code" id="km" inputmode="numeric" spellcheck="false" style="width:9em" type="text" value="341"></div><button id="klock">Chiudi, poi apri</button></div>
+<div aria-live="polite" class="status st2" id="kmsg"></div>
+<div class="box thm"><h3>Proposizione 9.4 (φ(<i class="v">n</i>) tradisce i primi)</h3>
+<p style="margin:0">Se si conoscono <i class="v">n</i> = <i class="v">pq</i> e φ(<i class="v">n</i>), allora <i class="v">p</i> e <i class="v">q</i> sono le due radici di <i class="v">x</i>² − (<i class="v">n</i> − φ(<i class="v">n</i>) + 1)<i class="v">x</i> + <i class="v">n</i> = 0.</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> φ(<i class="v">n</i>) = (<i class="v">p</i> − 1)(<i class="v">q</i> − 1) = <i class="v">n</i> − (<i class="v">p</i> + <i class="v">q</i>) + 1, quindi <i class="v">p</i> + <i class="v">q</i> = <i class="v">n</i> − φ(<i class="v">n</i>) + 1, e <i class="v">pq</i> = <i class="v">n</i>. Un'equazione di secondo grado le cui radici hanno somma <i class="v">s</i> e prodotto <i class="v">n</i> è (<i class="v">x</i> − <i class="v">p</i>)(<i class="v">x</i> − <i class="v">q</i>) = <i class="v">x</i>² − <i class="v">sx</i> + <i class="v">n</i>.</p></div>
+<p>Per 3233 e φ = 3120: <i class="v">s</i> = 114, e <i class="v">x</i>² − 114<i class="v">x</i> + 3233 = 0 ha radici (114 ± 8)/2 = 61 e 53. Quindi conoscere φ(<i class="v">n</i>) equivale a conoscere i primi: la Profezia 9.3 <b>si avvera</b>, ed è per questo che il proprietario dimentica φ. Tutti credono, ma nessuno l'ha dimostrato, che trovare <i class="v">d</i> a partire solo da (<i class="v">n</i>, <i class="v">e</i>) sia difficile quanto fattorizzare <i class="v">n</i>.</p>
+<div class="box lab"><h3>Nota di laboratorio: reazioni a senso unico</h3><p style="margin:0">Mescolare due soluzioni richiede un secondo; separarle di nuovo può richiedere una colonna di distillazione. I chimici chiamano «praticamente irreversibile» una reazione facile in un verso e difficile nell'altro, a meno che tu non abbia il catalizzatore giusto. Moltiplicare due primi è il verso facile, fattorizzare quello difficile, e <i class="v">d</i> è il catalizzatore: con lui, il verso difficile diventa solo un'altra potenza veloce.</p></div>
+</div>
+</div></section>
+<section class="band alt"><div class="wrap"><h2>Esempi svolti e mettiti alla prova</h2><div class="exgrid">
+<div class="ex"><h3>Esempio 9.1: una marea e il suo ritorno</h3><p><b>Domanda.</b> Sull'orologio da 33, chiudi la perlina 5 con <i class="v">e</i> = 3, poi aprila.</p><p><b>Soluzione.</b> 5³ = 125 = 3 · 33 + 26, quindi <i class="v">c</i> = 26. φ(33) = 20 e 3 · 7 = 21 ≡ 1, quindi <i class="v">d</i> = 7. 26 ≡ −7, quindi 26⁷ ≡ −7⁷, e 7² = 49 ≡ 16, 7⁴ ≡ 256 ≡ 25, 7⁷ = 7⁴ · 7² · 7 ≡ 25 · 16 · 7 = 2800 ≡ 28. Quindi 26⁷ ≡ −28 ≡ 5. <b>La perlina 5 è a casa.</b></p></div>
+<div class="ex"><h3>Esempio 9.2: Euclide all'indietro</h3><p><b>Domanda.</b> Trova <i class="v">d</i> per <i class="v">n</i> = 3233 = 61 · 53 ed <i class="v">e</i> = 17.</p><p><b>Soluzione.</b> φ = 60 · 52 = 3120. Euclide: 3120 = 183 · 17 + 9, 17 = 1 · 9 + 8, 9 = 1 · 8 + 1. All'indietro: 1 = 9 − 8 = 9 − (17 − 9) = 2 · 9 − 17 = 2(3120 − 183 · 17) − 17 = 2 · 3120 − 367 · 17. Quindi 17 · (−367) ≡ 1, e <b><i class="v">d</i> = 3120 − 367 = 2753</b>.</p></div>
+<div class="ex"><h3>Esempio 9.3: una marea che non può tornare</h3><p><b>Domanda.</b> Perché <i class="v">e</i> = 2 è inutile come lucchetto sull'orologio da 33?</p><p><b>Soluzione.</b> 1² = 1 e 32² = (−1)² = 1: due perline diverse arrivano allo stesso palo, quindi nessuno, nemmeno il proprietario, può dire quale sia stata mandata. Anzi, 1, 10, 23 e 32 al quadrato danno tutti 1 (Corollario 7.7). Qui MCD(2, φ(33)) = MCD(2, 20) = 2, e la Proposizione 9.3 non si applica.</p></div>
+</div>
+<div class="box cy"><h3>Mettiti alla prova</h3><p class="small" style="margin:0 0 4px">Scrivi una risposta e premi Controlla. Se non è ancora giusta, compare un suggerimento.</p>
+<div class="cyq" data-a="40" data-hint="φ(55) = (5 − 1)(11 − 1)." data-kind="num" data-show="40 = 4 · 10"><label for="cy91">Per il lucchetto (55, 3), quanto vale φ(55)?</label><div class="row2"><input autocomplete="off" id="cy91"><button class="ck">Controlla</button></div><div aria-live="polite" class="fb"></div></div>
+<div class="cyq" data-a="27" data-hint="Ti serve 3d ≡ 1 (mod 40). Prova d = 27." data-kind="num" data-show="27, perché 3 · 27 = 81 = 2 · 40 + 1"><label for="cy92">Per il lucchetto (55, 3), qual è il numero di apertura <i class="v">d</i> (tra 1 e 39)?</label><div class="row2"><input autocomplete="off" id="cy92"><button class="ck">Controlla</button></div><div aria-live="polite" class="fb"></div></div>
+<div class="cyq" data-a="13" data-hint="7³ = 343. Togli multipli di 55." data-kind="num" data-show="13, perché 343 = 6 · 55 + 13"><label for="cy93">Chiudi il messaggio 7 con (55, 3). <i class="v">c</i> = ?</label><div class="row2"><input autocomplete="off" id="cy93"><button class="ck">Controlla</button></div><div aria-live="polite" class="fb"></div></div>
+<div class="cyq" data-a="97" data-hint="Esegui Euclide: 8633 = 1 · 8051 + 582, poi continua." data-kind="num" data-show="97: 8633 = 89 · 97 e 8051 = 83 · 97"><label for="cy94">MCD(8633, 8051) = ?</label><div class="row2"><input autocomplete="off" id="cy94"><button class="ck">Controlla</button></div><div aria-live="polite" class="fb"></div></div>
+<div class="cyq" data-a="4" data-hint="Ana manda 2³ = 8, Diego manda 2⁴ = 16 ≡ 5. La chiave è 2¹² mod 11." data-kind="num" data-show="4, perché 2¹⁰ ≡ 1 (Fermat) e 2¹² ≡ 2² = 4"><label for="cy95">Diffie–Hellman con <i class="v">p</i> = 11, <i class="v">g</i> = 2, segreti <i class="v">a</i> = 3 e <i class="v">b</i> = 4. La chiave condivisa è ?</label><div class="row2"><input autocomplete="off" id="cy95"><button class="ck">Controlla</button></div><div aria-live="polite" class="fb"></div></div>
+</div></div></section>
+<section class="band" id="whatif"><div class="wrap two">
+<div aria-labelledby="wi-h" class="whatif">
+<span class="wk">E se…? · cambia una condizione</span>
+<h2 id="wi-h" style="margin-top:0">E se la marea ha un fattore in comune con φ? <span class="path core">Essenziale</span></h2>
+<p class="small" style="margin:0">La Proposizione 9.3 richiede MCD(<i class="v">e</i>, φ(<i class="v">n</i>)) = 1. Togli quell'unica condizione e guarda cosa si rompe. Le tue risposte restano solo in questo browser.</p>
+<ol class="wsteps">
+<li><h4>Prima del cambiamento</h4><p style="margin:0">Sull'orologio da 33, la marea 3 manda le 33 perline su 33 pali diversi, e la marea 7 le riporta tutte a casa. MCD(3, 20) = 1.</p></li>
+<li><h4>Cambia una condizione: la marea 5</h4>
+<p style="margin:0 0 6px">Ora MCD(5, 20) = 5. Sull'orologio da 33, la marea <i class="v">m</i> ↦ <i class="v">m</i>⁵ manda comunque 33 perline da qualche parte. Quanti pali diversi ricevono una perlina? Fai una congettura prima di guardare.</p>
+<div class="ctrl" style="margin:0"><div><label for="wq1">La mia congettura (da 1 a 33)</label><input id="wq1" max="33" min="1" type="number"></div><button class="primary" id="wlock">Blocca la risposta</button></div>
+<div aria-live="polite" class="nout" hidden id="wout1"></div></li>
+<li hidden id="ws3"><h4>Una valanga di esempi</h4>
+<p style="margin:0 0 6px">Ogni riga è un orologio <i class="v">n</i> = <i class="v">pq</i> e una marea <i class="v">e</i>. «Pali colpiti» conta i pali diversi che ricevono una perlina.</p>
+<div class="ctrl" style="margin:0"><button id="wmore">Mostra altre 8 righe</button></div>
+<div class="scroll"><table class="tbl" id="wtab"></table></div></li>
+<li hidden id="ws4"><h4>Rivedi: quando si può annullare la marea?</h4>
+<p style="margin:0">Quale regola prevede, su ogni riga, se tutti gli <i class="v">n</i> pali vengono colpiti?</p>
+<div aria-label="Regola per un rimescolamento" class="wchoice" role="radiogroup">
+<label><input name="wrule" type="radio" value="a"> <span>quando <i class="v">e</i> è dispari</span></label>
+<label><input name="wrule" type="radio" value="b"> <span>quando <i class="v">e</i> è primo</span></label>
+<label><input name="wrule" type="radio" value="c"> <span>quando MCD(<i class="v">e</i>, <i class="v">n</i>) = 1</span></label>
+<label><input name="wrule" type="radio" value="d"> <span>quando MCD(<i class="v">e</i>, (<i class="v">p</i> − 1)(<i class="v">q</i> − 1)) = 1</span></label>
+</div>
+<button class="primary" id="wcheck">Prova la mia regola sulla tabella</button>
+<div aria-live="polite" class="nout" hidden id="wout4"></div></li>
+<li hidden id="ws5"><h4>Perché</h4>
+<p style="margin:0">Se MCD(<i class="v">e</i>, φ) = 1, la Proposizione 9.3 dà la marea di ritorno <i class="v">d</i>. Altrimenti, qualche primo <i class="v">r</i> divide <i class="v">e</i> e, diciamo, <i class="v">p</i> − 1. Ogni orologio primo ha una radice primitiva <i class="v">g</i> (Gauss; Capitolo 8, problema da Cartografo 1), e <i class="v">y</i> = <i class="v">g</i><sup>(<i class="v">p</i>−1)/<i class="v">r</i></sup> ha ordine <i class="v">r</i> mod <i class="v">p</i>. Prendi la perlina <i class="v">x</i> con <i class="v">x</i> ≡ <i class="v">y</i> (mod <i class="v">p</i>) e <i class="v">x</i> ≡ 1 (mod <i class="v">q</i>) (Teorema cinese del resto). Allora <i class="v">x</i> ≢ 1 ma <i class="v">x</i><sup><i class="v">e</i></sup> ≡ 1 = 1<sup><i class="v">e</i></sup>: due perline si scontrano, e nessuna marea può rimediare. Per 33 ed <i class="v">e</i> = 5: 4⁵ = 1024 ≡ 1 (mod 33). La Profezia 9.2 è <b>infranta</b>, e MCD(<i class="v">e</i>, φ) = 1 è la sua riparazione.</p></li>
+</ol>
+</div>
+<div>
+<div class="box tool"><h3>Per i docenti</h3><p style="margin:0">Questo laboratorio segue lo schema «e se» del libro: cambia una condizione, fai una congettura, riempi la tabella, rivedi, spiega. Quasi tutti gli equipaggi scommettono su 33 («le potenze rimescolano e basta») o su 33/5. La prima riga smentisce già le regole (a), (b) e (c): 5 è dispari, primo e coprimo con 33, eppure le perline si scontrano. Chiedi agli equipaggi di dire quale riga fa cadere ciascuna regola sbagliata prima di premere il pulsante.</p></div>
+<aside aria-labelledby="n-zero" class="box note"><span class="nk">Nota paradosso</span><h3 id="n-zero">Un messaggio che ha un fattore in comune con il lucchetto</h3><p>Chiudi il messaggio 11 con (33, 3): 11³ = 1331 = 40 · 33 + 11. La marea lascia 11 esattamente dov'era! E 11 ha in comune con 33 il fattore 11.</p>
+<div class="guess" data-for="rv-zero" data-right="a"><span class="q">Dopo aver aperto con <i class="v">d</i> = 7, torna indietro ogni messaggio, anche quelli che hanno un fattore in comune con <i class="v">n</i>?</span><button aria-pressed="false" data-g="a">Sì, tutti</button><button aria-pressed="false" data-g="b">No, quelli si perdono</button></div>
+<div class="reveal" hidden id="rv-zero"><p class="verdict" data-msg="Il Teorema 9.2 lavora un orologio primo alla volta, e su un orologio primo un multiplo di p resta semplicemente 0. Quindi ogni perlina torna a casa. Ma un messaggio che ha un fattore in comune con n è pericoloso in un altro modo: MCD(c, n) rivela a chiunque un primo di n."></p>
+<div class="ctrl"><div><label for="zm">Prova un messaggio sull'orologio da 33</label><input id="zm" max="32" min="0" type="number" value="11"></div><button id="zgo">Chiudi e apri</button></div><div aria-live="polite" class="nout" id="zout"></div></div></aside>
+</div>
+</div></section>
+<section class="band alt" id="tidelab"><div class="wrap">
+<h2>E se…? Cambia la marea <span class="path ext">Semestre</span></h2>
+<p>La pagina elenca ogni marea <i class="v">e</i> che riporta a casa <b>tutte</b> le perline in un colpo solo: <i class="v">m</i><sup><i class="v">e</i></sup> ≡ <i class="v">m</i> (mod <i class="v">n</i>) per ogni <i class="v">m</i>. Sull'orologio da 15 quella pagina è il Libro dell'Acqua. Cambia l'orologio, prevedi la pagina, guardala riempirsi, rivedi, poi scopri perché. Nella seconda modalità, leggi una pagina e trova l'orologio che l'ha scritta; diversi orologi scrivono la stessa pagina, ed è proprio questo il punto.</p>
+<div class="wi" id="whatif-tide"><p class="small">Questo laboratorio ha bisogno di JavaScript.</p></div>
+</div></section>
+<section class="band" id="dh"><div class="wrap two">
+<div>
+<h2>Due sponde, un segreto: Diffie–Hellman <span class="path core">Essenziale</span></h2>
+<p>RSA ha bisogno di un lucchetto che qualcuno ha già costruito. E se Ana e Diego, su due sponde, volessero un numero segreto che conoscono solo loro due, e ogni parola che dicono viaggiasse in mare aperto?</p>
+<ol class="log2">
+<li>Si accordano in pubblico su un primo <i class="v">p</i> e una tacca <i class="v">g</i> (meglio se una radice primitiva, Capitolo 8).</li>
+<li>Ana sceglie un segreto <i class="v">a</i> e grida <i class="v">A</i> = <i class="v">g</i><sup><i class="v">a</i></sup> mod <i class="v">p</i>. Diego sceglie un segreto <i class="v">b</i> e grida <i class="v">B</i> = <i class="v">g</i><sup><i class="v">b</i></sup> mod <i class="v">p</i>.</li>
+<li>Ana calcola <i class="v">B</i><sup><i class="v">a</i></sup>, Diego calcola <i class="v">A</i><sup><i class="v">b</i></sup>. Ottengono lo stesso numero.</li>
+</ol>
+<div class="box thm"><h3>Proposizione 9.5 (un segreto comune)</h3>
+<p style="margin:0">Per ogni modulo <i class="v">p</i> e interi <i class="v">g</i>, <i class="v">a</i>, <i class="v">b</i> ≥ 0: (<i class="v">g</i><sup><i class="v">b</i></sup>)<sup><i class="v">a</i></sup> ≡ (<i class="v">g</i><sup><i class="v">a</i></sup>)<sup><i class="v">b</i></sup> ≡ <i class="v">g</i><sup><i class="v">ab</i></sup> (mod <i class="v">p</i>), e il membro di sinistra si può calcolare soltanto da <i class="v">B</i> = <i class="v">g</i><sup><i class="v">b</i></sup> mod <i class="v">p</i>.</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> Come interi, (<i class="v">g</i><sup><i class="v">b</i></sup>)<sup><i class="v">a</i></sup> = <i class="v">g</i><sup><i class="v">ab</i></sup> = (<i class="v">g</i><sup><i class="v">a</i></sup>)<sup><i class="v">b</i></sup>. Poiché <i class="v">B</i> ≡ <i class="v">g</i><sup><i class="v">b</i></sup>, le regole dell'orologio (Teorema 6.2) danno <i class="v">B</i><sup><i class="v">a</i></sup> ≡ (<i class="v">g</i><sup><i class="v">b</i></sup>)<sup><i class="v">a</i></sup>.</p></div>
+<p>La dimostrazione è di due righe; la sicurezza invece non è affatto un teorema. Chi origlia vede <i class="v">p</i>, <i class="v">g</i>, <i class="v">A</i> e <i class="v">B</i>. Per ottenere la chiave sembra che debba trovare un esponente <i class="v">a</i> con <i class="v">g</i><sup><i class="v">a</i></sup> ≡ <i class="v">A</i>: un <b>logaritmo discreto</b>. Per un primo con centinaia di cifre, nessuno conosce un modo veloce. (Le <a href="games.html">tavole dei logaritmi</a> della Sala Giochi trasformavano prodotti in somme proprio con questi esponenti.)</p>
+<div class="box tool"><h3>Angolo dello Studio: mescolare i colori</h3><p style="margin:0">L'immagine classica: entrambi partono dallo stesso giallo pubblico. Ognuno ci mescola un colore segreto e invia la miscela. Poi ognuno aggiunge il proprio colore segreto a quello che ha ricevuto, e tutti e due finiscono con lo stesso marrone. Mescolare è facile; separare un colore è difficile. Provalo con colori veri nello <a href="studio.html">Studio degli Artisti</a>: un compagno che vede solo le due miscele riesce a indovinare il tuo colore segreto?</p></div>
+</div>
+<div>
+<h3>Provalo: grida da una parte all'altra della baia</h3>
+<div class="ctrl" style="margin-top:0">
+<div><label for="dp">Primo p</label><input autocomplete="off" class="code" id="dp" inputmode="numeric" spellcheck="false" style="width:8em" type="text" value="23"></div>
+<div><label for="dg">g</label><input autocomplete="off" class="code" id="dg" inputmode="numeric" spellcheck="false" style="width:5em" type="text" value="5"></div>
+</div>
+<div class="ctrl" style="margin-top:0">
+<div><label for="da">Segreto di Ana a</label><input autocomplete="off" class="code" id="da" inputmode="numeric" spellcheck="false" style="width:7em" type="text" value="6"></div>
+<div><label for="db">Segreto di Diego b</label><input autocomplete="off" class="code" id="db" inputmode="numeric" spellcheck="false" style="width:7em" type="text" value="15"></div>
+<button class="primary" id="dgo">Grida</button>
+</div>
+<div aria-live="polite" class="chan">
+<div><h4>La sponda di Ana</h4><div id="dana"></div></div>
+<div class="pub"><h4 style="font-family:Roboto,sans-serif">In mare aperto</h4><div id="dpub"></div></div>
+<div><h4>La sponda di Diego</h4><div id="ddie"></div></div>
+</div>
+<div class="ctrl"><button id="deve">Origlia: prova ogni esponente</button></div>
+<div aria-live="polite" class="status st2" id="dres"></div>
+<p class="small">Prova <i class="v">p</i> = 23, poi 2027 (<i class="v">g</i> = 2), poi un primo di 13 cifre come 1000000000039 (<i class="v">g</i> = 3). Il grido resta istantaneo; chi origlia si arrende dopo un milione di tentativi.</p>
+</div>
+</div></section>
+<section class="band alt" id="arena"><div class="wrap game">
+<div>
+<h2>Arena: la bacheca del Mercato <span class="path core">Essenziale</span></h2>
+<p>Il Mercato appende i suoi lucchetti (<i class="v">n</i>, 65537) a una bacheca e giura che nessuno si può aprire. Ogni <i class="v">n</i> è il prodotto di due primi di tre cifre. Ma il Mercato fabbrica i suoi primi di fretta. Tutta la classe gioca insieme, contro il Mercato:</p>
+<ul class="log2">
+<li><b>Euclide su una coppia</b> (scegli due lucchetti): un MCD. Costa 1 alla classe: il Mercato segna 1.</li>
+<li><b>Scava</b> (scegli un lucchetto): prova ogni divisore finché uno funziona. Costa 4: il Mercato segna 4.</li>
+<li>Ogni lucchetto che apri fa segnare 3 alla classe, e il suo avviso sigillato viene letto ad alta voce.</li>
+<li><b>Dichiara sicuro</b> (scegli un lucchetto): se non ha primi in comune con nessun altro lucchetto della bacheca, la classe segna 2. Se ne ha, il Mercato segna 4.</li>
+</ul>
+<div class="box thm"><h3>Proposizione 9.6 (un MCD apre due lucchetti)</h3>
+<p style="margin:0">Se <i class="v">n</i><sub>1</sub> = <i class="v">pq</i><sub>1</sub> e <i class="v">n</i><sub>2</sub> = <i class="v">pq</i><sub>2</sub>, dove <i class="v">p</i>, <i class="v">q</i><sub>1</sub>, <i class="v">q</i><sub>2</sub> sono tre primi diversi, allora MCD(<i class="v">n</i><sub>1</sub>, <i class="v">n</i><sub>2</sub>) = <i class="v">p</i>.</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> Il MCD divide <i class="v">n</i><sub>1</sub>, quindi è 1, <i class="v">p</i>, <i class="v">q</i><sub>1</sub> o <i class="v">pq</i><sub>1</sub> (Corollario 5.6), ed è un multiplo di <i class="v">p</i>, che li divide entrambi. Non è <i class="v">pq</i><sub>1</sub>: altrimenti <i class="v">q</i><sub>1</sub> dividerebbe <i class="v">n</i><sub>2</sub>, i cui unici primi sono <i class="v">p</i> e <i class="v">q</i><sub>2</sub> (Teorema 5.5). Quindi è <i class="v">p</i>.</p></div>
+<p>Euclide fa una manciata di passi anche per numeri di 600 cifre; scavare in cerca di un fattore di un numero così durerebbe più dell'universo. Un lucchetto è sicuro quanto la <b>casualità</b> dei suoi primi, non quanto è grande il suo <i class="v">n</i>: la Profezia 9.4 è <b>infranta</b>.</p>
+<div class="box tool" style="margin-top:18px">
+<h3>Domande di strategia (Cartografo)</h3>
+<p style="margin:0">Con <i class="v">k</i> lucchetti sulla bacheca, su quante coppie potresti eseguire Euclide? Trova un modo per confrontare un lucchetto con tutti gli altri con un solo MCD. (Prima moltiplica tra loro tutti gli altri.) Nel 2012 alcuni ricercatori hanno controllato così milioni di lucchetti veri.</p>
+</div>
+</div>
+<div>
+<div aria-live="polite" class="score"><span>Classe <b id="aroom">0</b></span><span>Mercato <b id="amkt">0</b></span></div>
+<div aria-label="Lucchetti sulla bacheca" class="board" id="aboard" role="group"></div>
+<div class="ctrl" style="margin-top:0">
+<button class="primary" id="agcd">Euclide sulla coppia</button>
+<button id="adig">Scava</button>
+<button class="n" id="asafe">Dichiara sicuro</button>
+</div>
+<div class="ctrl" style="margin-top:0"><button id="anew">Nuova bacheca</button><button id="ahint">Chiedi a Lucía</button></div>
+<div aria-live="polite" class="status st2" id="astat"></div>
+<ol aria-label="Mosse su questa bacheca" class="log" id="alog"></ol>
+</div>
+</div></section>
+<section class="band" id="seals"><div class="wrap two">
+<div>
+<h2>Missione secondaria: sigilli e firme <span class="path ext">Semestre</span></h2>
+<p>Esegui RSA al contrario. Il proprietario di un lucchetto «apre» un messaggio che non è mai stato chiuso: <i class="v">s</i> = <i class="v">m</i><sup><i class="v">d</i></sup> mod <i class="v">n</i>. Solo il proprietario può creare <i class="v">s</i>, ma chiunque può verificarlo con la <i class="v">e</i> pubblica. Questa è una <b>firma</b>, il sigillo di ceralacca digitale.</p>
+<div class="box thm"><h3>Proposizione 9.7 (verificare un sigillo)</h3>
+<p style="margin:0">Con <i class="v">n</i>, <i class="v">e</i>, <i class="v">d</i> come nel Teorema 9.2 e <i class="v">s</i> = <i class="v">m</i><sup><i class="v">d</i></sup> mod <i class="v">n</i>, si ha <i class="v">s</i><sup><i class="v">e</i></sup> ≡ <i class="v">m</i> (mod <i class="v">n</i>).</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> <i class="v">s</i><sup><i class="v">e</i></sup> ≡ (<i class="v">m</i><sup><i class="v">d</i></sup>)<sup><i class="v">e</i></sup> = <i class="v">m</i><sup><i class="v">de</i></sup> = (<i class="v">m</i><sup><i class="v">e</i></sup>)<sup><i class="v">d</i></sup> ≡ <i class="v">m</i>, per le regole dell'orologio e il Teorema 9.2.</p></div>
+<p>Un falsario che cambia <i class="v">m</i> deve trovare un nuovo <i class="v">s</i> con <i class="v">s</i><sup><i class="v">e</i></sup> ≡ <i class="v">m</i>: una radice <i class="v">e</i>-esima sull'orologio, che sembra richiedere <i class="v">d</i>. Le firme fermano anche il trucco che fa crollare Diffie–Hellman: qualcuno nel mezzo che grida il proprio <i class="v">A</i> a Diego e il proprio <i class="v">B</i> ad Ana (problema da Navigatore 6). Se ogni grido porta un sigillo, l'impostore viene scoperto.</p>
+</div>
+<div>
+<h3>Provalo: questo sigillo è autentico?</h3>
+<p class="small" style="margin-top:0">Il lucchetto pubblico del Mercato è (3233, 17). Verifica i sigilli sui fogli che ha distribuito.</p>
+<div class="ctrl" style="margin-top:0"><button id="sdiego">Il biglietto di Diego</button><button id="sforge">Un avviso sulla bacheca</button></div>
+<div class="ctrl" style="margin-top:0">
+<div><label for="sm">Messaggio m</label><input autocomplete="off" class="code" id="sm" inputmode="numeric" spellcheck="false" style="width:7em" type="text" value="341"></div>
+<div><label for="ss">Sigillo s</label><input autocomplete="off" class="code" id="ss" inputmode="numeric" spellcheck="false" style="width:7em" type="text" value="2567"></div>
+<button class="primary" id="scheck">Verifica s<sup>17</sup> mod 3233</button>
+</div>
+<div aria-live="polite" class="status st2" id="sres"></div>
+<div class="box tool"><h3>Stazione sul Campo</h3><p style="margin:0">Il lucchetto nel tuo browser, uno studio del 2012 che ha aperto decine di migliaia di lucchetti veri con Euclide, e come un computer quantistico trasformerebbe gli ordini del Capitolo 8 in fattori. <a class="btn" href="field.html#ch9">Apri la Stazione sul Campo</a></p></div>
+<div class="box thm"><h3>La marea nel Libro</h3>
+<ul class="log2" style="margin:0;padding-left:20px">
+<li>Sull'orologio da 15, le maree che riportano a casa ogni perlina sono 1, 5, 9, 13, …: esattamente i numeri 4<i class="v">k</i> + 1 del Libro dell'Acqua (la regola della carta del Caveau V1). Il laboratorio «Cambia la marea» mostra perché: mcm(3 − 1, 5 − 1) = 4.</li>
+<li>Una carta del Caveau è ancora sigillata. A differenza dei biglietti del Mercato, non ha nessuna chiave da rubare: solo una dimostrazione la apre, nel Capitolo 10.</li>
+</ul></div>
+</div>
+</div></section>
+<section class="band alt" id="culture"><div class="wrap two">
+<div>
+<h2>Cultura: chi custodiva i segreti <span class="path core">Essenziale</span></h2>
+<p><b>Cheltenham, dal 1970 al 1974.</b> Al GCHQ, l'agenzia britannica per le intercettazioni, intorno al 1970 James Ellis sostenne che doveva essere possibile cifrare senza una chiave segreta condivisa. Nel 1973 Clifford Cocks, fresco di laurea in matematica, trovò un modo per farlo che è essenzialmente RSA, e nel 1974 il suo collega Malcolm Williamson trovò un metodo molto simile a Diffie–Hellman. Era tutto segreto di Stato. Il mondo lo seppe solo nel dicembre 1997, un mese dopo la morte di Ellis.</p>
+<p><b>Stanford e MIT, dal 1976 al 1977.</b> Whitfield Diffie e Martin Hellman, partendo da idee di Ralph Merkle, pubblicarono «New Directions in Cryptography» nel novembre 1976. Pochi mesi dopo Ron Rivest, Adi Shamir e Leonard Adleman al MIT trovarono il lucchetto di questo capitolo. Martin Gardner lo descrisse su <i>Scientific American</i> nell'agosto 1977, con una sfida: un messaggio chiuso con un <i class="v">n</i> di 129 cifre. Rivest stimò che fattorizzare un numero di quella grandezza avrebbe richiesto circa 40 milioni di miliardi di anni.</p>
+<p><b>Tutta internet, 1994.</b> La sfida cadde nell'aprile 1994, grazie a Derek Atkins, Michael Graff, Arjen Lenstra e Paul Leyland, con più di 600 volontari che prestarono circa 1.600 computer per sei mesi. Il messaggio diceva «The magic words are squeamish ossifrage» («Le parole magiche sono ossifraga schizzinosa»). I nuovi metodi di fattorizzazione contarono quanto i computer più veloci. Lo stesso anno Peter Shor mostrò che un computer quantistico potrebbe fattorizzare velocemente, trovando ordini (Capitolo 8). Nell'agosto 2024 l'agenzia statunitense per gli standard, il NIST, ha pubblicato i suoi primi lucchetti progettati per resistere ai computer quantistici.</p>
+</div>
+<aside class="box thm">
+<h3>Discutine con il tuo equipaggio</h3>
+<p>La stessa matematica protegge un bonifico bancario, le fonti di un giornalista, i messaggi di una famiglia e i piani di un criminale. Alcuni governi hanno chiesto una «chiave di scorta» per la polizia. Chi dovrebbe poter leggere un messaggio sigillato? Può un lucchetto avere una chiave di scorta che solo le persone giuste possono usare?</p>
+<p style="margin:0">Cocks e Williamson non poterono dirlo a nessuno per 24 anni, e Diffie, Hellman, Rivest, Shamir e Adleman ricevettero il merito e i premi. Ellis non vide mai la sua idea riconosciuta in pubblico. Che cosa devi a un'idea di cui non puoi parlare, e alle persone che l'hanno avuta per prime?</p>
+</aside>
+</div></section>
+<section class="band" id="problems"><div class="wrap">
+<h2>Problemi <span class="path core">Essenziale</span></h2>
+<p>I problemi Mozzo sono per tutti. I problemi Navigatore e Cartografo sono quelli in cui ti metti alla prova più a fondo.</p>
+<div class="tiers">
+<div class="tier"><h3>Mozzo</h3><ol>
+<li>Costruisci la chiave per <i class="v">p</i> = 5, <i class="v">q</i> = 11, <i class="v">e</i> = 3. Chiudi il messaggio 7, poi aprilo.<details><summary>Risposta</summary><i class="v">n</i> = 55, φ = 40, <i class="v">d</i> = 27 (3 · 27 = 81 ≡ 1). 7³ = 343 ≡ 13, e 13²⁷ ≡ 7 (mod 55).</details></li>
+<li>Trova MCD(8633, 8051) con l'algoritmo di Euclide, e fattorizza entrambi i numeri.<details><summary>Risposta</summary>8633 = 8051 + 582, 8051 = 13 · 582 + 485, 582 = 485 + 97, 485 = 5 · 97. MCD = 97, quindi 8633 = 89 · 97 e 8051 = 83 · 97.</details></li>
+<li>Quali maree <i class="v">e</i> da 2 a 12 si possono usare come lucchetti sull'orologio da 35?<details><summary>Risposta</summary>φ(35) = 24 = 2³ · 3, quindi <i class="v">e</i> deve essere coprimo con 6: 5, 7 e 11.</details></li>
+<li>Diffie–Hellman con <i class="v">p</i> = 11, <i class="v">g</i> = 2, <i class="v">a</i> = 3, <i class="v">b</i> = 4: trova <i class="v">A</i>, <i class="v">B</i> e la chiave condivisa.<details><summary>Risposta</summary><i class="v">A</i> = 8, <i class="v">B</i> = 16 ≡ 5, chiave 5³ = 125 ≡ 4 = 8⁴ mod 11.</details></li>
+<li><i class="v">n</i> = 391 e φ(<i class="v">n</i>) = 352. Trova i primi.<details><summary>Risposta</summary><i class="v">p</i> + <i class="v">q</i> = 391 − 352 + 1 = 40 e <i class="v">pq</i> = 391: <i class="v">x</i>² − 40<i class="v">x</i> + 391 = (<i class="v">x</i> − 17)(<i class="v">x</i> − 23).</details></li>
+<li>Il proprietario di (55, 3) sigilla il messaggio 8 con <i class="v">s</i> = 2. Verifica il sigillo.<details><summary>Risposta</summary>2³ = 8 ≡ 8 (mod 55): autentico. (Infatti 8²⁷ ≡ 2 mod 55.)</details></li>
+</ol></div>
+<div class="tier"><h3>Navigatore</h3><ol>
+<li>Dimostra che RSA funziona ancora quando <i class="v">ed</i> ≡ 1 solo modulo mcm(<i class="v">p</i> − 1, <i class="v">q</i> − 1). Per 3233 ed <i class="v">e</i> = 17, trova il <i class="v">d</i> più piccolo.<details><summary>Suggerimento</summary>Il Lemma 9.1 richiede solo p − 1 | ed − 1. mcm(60, 52) = 780 e 17 · 413 = 7021 = 9 · 780 + 1, quindi d = 413 funziona.</details></li>
+<li>Perché deve essere <i class="v">p</i> ≠ <i class="v">q</i>? Mostra che con <i class="v">n</i> = <i class="v">p</i>², il messaggio <i class="v">m</i> = <i class="v">p</i> non torna mai indietro, per nessuna coppia <i class="v">e</i>, <i class="v">d</i> con <i class="v">ed</i> ≥ 2.<details><summary>Suggerimento</summary>p<sup>ed</sup> è un multiplo di p², quindi atterra su 0, non su p. Prova la perlina 3 sull'orologio da 9.</details></li>
+<li>Mostra che le maree <i class="v">e</i> = 1 ed <i class="v">e</i> = φ(<i class="v">n</i>) + 1 sono inutili come lucchetti.<details><summary>Suggerimento</summary>Entrambe lasciano ogni perlina dov'è (Teorema 9.2 con d = 1).</details></li>
+<li>Con <i class="v">e</i> = 3, il messaggio 12 viene chiuso con <i class="v">n</i> = 3233. Mostra che chiunque può leggerlo senza fattorizzare. Quali messaggi sono al sicuro da questo trucco?<details><summary>Risposta</summary>12³ = 1728 &lt; 3233, quindi c = 1728 è un cubo qualsiasi: la sua radice cubica è 12. I messaggi con m³ &gt; n atterrano dopo aver fatto il giro. I sistemi veri riempiono i messaggi con cifre casuali.</details></li>
+<li>Lo stesso messaggio <i class="v">m</i> viene mandato con <i class="v">e</i> = 3 a tre amici con lucchetti <i class="v">n</i><sub>1</sub>, <i class="v">n</i><sub>2</sub>, <i class="v">n</i><sub>3</sub> (coprimi a due a due). Mostra che chi origlia può leggere <i class="v">m</i>.<details><summary>Suggerimento</summary>Il Teorema cinese del resto (Capitolo 7) dà m³ mod n₁n₂n₃, e m³ &lt; n₁n₂n₃ perché m è più piccolo di ciascun nᵢ. Prendi una normale radice cubica.</details></li>
+<li>Il Mercato si mette tra Ana e Diego in Diffie–Hellman. Spiega come può leggere ogni messaggio senza risolvere un logaritmo discreto. Come lo fermano i sigilli (Proposizione 9.7)?<details><summary>Suggerimento</summary>Crea un proprio segreto c, manda g^c a entrambi, e condivide una chiave con ciascuno. Poi legge e richiude ogni messaggio. I gridi sigillati non si possono falsificare.</details></li>
+</ol></div>
+<div class="tier"><h3>Cartografo</h3><ol>
+<li><b>Il viceversa.</b> Dimostra che se MCD(<i class="v">e</i>, (<i class="v">p</i> − 1)(<i class="v">q</i> − 1)) &gt; 1, la marea <i class="v">m</i> ↦ <i class="v">m</i><sup><i class="v">e</i></sup> non è un rimescolamento dell'orologio da <i class="v">pq</i>. (Completa la spiegazione dell'«e se». Per <i class="v">r</i> = 2 non ti servono le radici primitive: usa −1.)</li>
+<li><b>Euclide in blocco.</b> Con <i class="v">k</i> lucchetti, confronta il costo di tutti gli MCD a coppie con il costo di un MCD per lucchetto contro il prodotto di tutti gli altri. La Missione codice, cella 3, fa la prima cosa: modificala perché faccia la seconda. Perché il prodotto è così grande, e perché questo non importa molto?</li>
+<li><b>Primi troppo vicini.</b> Se <i class="v">p</i> e <i class="v">q</i> sono vicini, allora <i class="v">n</i> = <i class="v">a</i>² − <i class="v">b</i>² con <i class="v">a</i> = (<i class="v">p</i> + <i class="v">q</i>)/2 appena sopra √<i class="v">n</i>. Fattorizza 10403 e 1022117 provando <i class="v">a</i> = ⌈√<i class="v">n</i>⌉, ⌈√<i class="v">n</i>⌉ + 1, … (metodo di Fermat). Perché i primi veri devono essere lontani tra loro?</li>
+</ol></div>
+</div>
+<!-- story:problem -->
+<div class="box storyp">
+<h3>Problema della storia: due biglietti <span class="small">(Navigatore)</span></h3>
+<figure class="epvideo probvideo"><video aria-label="Video del problema della storia, Capitolo 9: l'impostazione viene letta ad alta voce (in inglese) mentre i dati compaiono su una lavagna, poi le domande. Nessuna risposta. Sottotitoli sullo schermo e il testo completo qui sotto." controls playsinline poster="../video/prob9-en.jpg" preload="none"><source src="../video/prob9-en.mp4" type="video/mp4"></video><figcaption>▶ Guarda il problema (95 s, letto in inglese, sottotitoli sullo schermo, senza risposte).</figcaption></figure>
+<p>Il biglietto di Diego è chiuso con (3233, 65537) e il suo numero sigillato è 1083. Il biglietto di Neto del 1974 è chiuso con (4331, 65537) e il suo numero sigillato è 3462. Il Mercato giura che nessuno può fattorizzare i suoi lucchetti.</p>
+<ol><li>Esegui l'algoritmo di Euclide su 3233 e 4331. Che cosa trovi?<details><summary>Risposta</summary>4331 = 3233 + 1098, 3233 = 2·1098 + 1037, 1098 = 1037 + 61, 1037 = 17·61. Quindi MCD = 61, e 3233 = 61·53, 4331 = 61·71.</details></li><li>Trova φ(3233), mostra che 65537 ≡ 17 (mod φ(3233)), e trova il numero di apertura d per il biglietto di Diego.<details><summary>Risposta</summary>φ = 60·52 = 3120 e 65537 = 21·3120 + 17. Euclide all'indietro: 17·2753 = 46801 = 15·3120 + 1, quindi d = 2753.</details></li><li>Apri il biglietto di Diego: calcola 1083^2753 mod 3233 (potenze veloci, oppure il generatore di chiavi). Dove hai già visto questo numero?<details><summary>Risposta</summary>341: il bugiardo timbrato sulla «dimostrazione» del Mercato del 1974 (Capitolo 8).</details></li><li>Apri anche il biglietto di Neto.<details><summary>Risposta</summary>φ(4331) = 60·70 = 4200, d = 65537⁻¹ mod 4200 = 2273, e 3462^2273 ≡ 341 (mod 4331). Lo stesso numero.</details></li></ol>
+<p class="small">Facoltativo. La risposta fa parte della storia nel prossimo capitolo, quindi saltarlo non costa niente.</p>
+</div>
+<!-- /story:problem --></div></section>
+<section class="band alt" id="code"><div class="wrap">
+<h2>Missione codice: le maree in Python <span class="path opt">Facoltativo</span></h2>
+<p>Queste celle eseguono vero Python nel tuo browser. La prima esecuzione carica Python (circa 10 MB, una volta sola). Modifica quello che vuoi ed esegui di nuovo.<code>pow(e, -1, phi)</code>esegue Euclide all'indietro al posto tuo.</p>
+<div id="cells"></div>
+<p aria-live="polite" class="small" id="pystat"></p>
+</div></section>
+<section class="band"><div class="wrap"><div class="box thm"><h3>Laboratorio delle Dimostrazioni</h3><p style="margin:0">Produci nel quaderno ogni teorema di questo capitolo: una marea su un orologio primo, RSA funziona, costruire una chiave, φ tradisce i primi, il segreto comune, un MCD apre due lucchetti, e verificare un sigillo. Ogni ricetta finisce con una relazione di laboratorio. <a class="btn" href="lab.html#ch9">Apri le ricette di questo capitolo</a></p></div></div></section>
+<section class="band alt" id="logbook"><div class="wrap two">
+<div>
+<h2>Registro <span class="path core">Essenziale</span></h2>
+<ul class="log2">
+<li><b>RSA (9.1, 9.2):</b> se <i class="v">ed</i> ≡ 1 (mod (<i class="v">p</i> − 1)(<i class="v">q</i> − 1)), allora <i class="v">m</i><sup><i class="v">ed</i></sup> ≡ <i class="v">m</i> (mod <i class="v">pq</i>) per ogni <i class="v">m</i>: dimostralo su ciascun orologio primo, poi incolla.</li>
+<li><b>Chiavi (9.3, 9.4):</b> <i class="v">d</i> esiste quando MCD(<i class="v">e</i>, φ) = 1 e si ottiene con Euclide all'indietro; conoscere φ(<i class="v">n</i>) equivale a conoscere <i class="v">p</i> e <i class="v">q</i>.</li>
+<li><b>E se:</b> una marea con MCD(<i class="v">e</i>, φ) &gt; 1 fa scontrare le perline e non si può mai annullare.</li>
+<li><b>Diffie–Hellman (9.5):</b> (<i class="v">g</i><sup><i class="v">a</i></sup>)<sup><i class="v">b</i></sup> = (<i class="v">g</i><sup><i class="v">b</i></sup>)<sup><i class="v">a</i></sup>: un segreto condiviso a partire da gridi pubblici, sicuro finché i logaritmi discreti restano difficili.</li>
+<li><b>Primi condivisi (9.6):</b> un MCD apre due lucchetti che hanno un primo in comune. La sicurezza viene da primi casuali, non da primi grandi.</li>
+<li><b>Sigilli (9.7):</b> <i class="v">s</i> = <i class="v">m</i><sup><i class="v">d</i></sup> si verifica con <i class="v">s</i><sup><i class="v">e</i></sup> ≡ <i class="v">m</i>.</li>
+</ul>
+</div>
+<div>
+<h3>Profezie aperte in questo capitolo</h3>
+<ul class="log2">
+<li>«Sull'orologio da 33, elevare al cubo e poi alla settima restituisce ogni tacca, anche 0, 3 e 11»: <b>si avvera</b> (Teorema 9.2).</li>
+<li>«Ogni marea sull'orologio da 33 si può annullare con un'altra marea»: <b>infranta</b> (<i class="v">e</i> = 2 ed <i class="v">e</i> = 5). Riparata: esattamente quando MCD(<i class="v">e</i>, 20) = 1.</li>
+<li>«Chiunque conosca <i class="v">n</i> = <i class="v">pq</i> e φ(<i class="v">n</i>) può trovare <i class="v">p</i> e <i class="v">q</i>»: <b>si avvera</b> (Proposizione 9.4).</li>
+<li>«Un lucchetto il cui <i class="v">n</i> è troppo grande per fattorizzarlo scavando è sicuro»: <b>infranta</b> (Proposizione 9.6 e l'Arena).</li>
+</ul>
+<p class="stage" style="margin-top:16px">Verso sera la bacheca è spoglia. Ogni lucchetto appeso dal Mercato giace aperto sulla sabbia, e ognuno, letto ad alta voce, dice una versione della stessa cosa. Neto piega il suo vecchio biglietto in una barchetta di carta e la posa sull'acqua. «Prossima fermata», dice, «l'ultima isola. E stavolta nessuno compra niente.»</p>
+</div>
+</div></section>
+<!-- story:log -->
+<section aria-labelledby="shiplog-h" class="band story" id="shiplog"><div class="wrap two">
+<div class="shiplog">
+<h2 id="shiplog-h">Diario di bordo <span class="path story">Storia</span></h2>
+<p class="logby">Lucía · le Maree Segrete</p>
+<figure class="epvideo logvideo"><video aria-label="Diario di bordo, Capitolo 9, letto da Lucía in inglese. Narrato sopra gli acquerelli del capitolo; i sottotitoli sono sullo schermo e il testo completo è subito sotto." controls playsinline poster="../video/log9-en.jpg" preload="none"><source src="../video/log9-en.mp4" type="video/mp4"></video><figcaption>▶ Guarda il diario di bordo (85 s, letto da Lucía in inglese, sottotitoli sullo schermo).</figcaption></figure>
+<p>Diego ha aperto il suo biglietto sulla spiaggia, davanti a tutti noi. È stata un'idea sua, non nostra.</p><p>Sopra c'era stampato il lucchetto del Mercato: 3233 e 65537. Neto conserva ancora il suo biglietto del 1974, morbido come stoffa. Il suo lucchetto dice 4331 e lo stesso 65537. Nessuno può fattorizzare a mano numeri così, dice il Mercato. Mateo non ci ha provato. Ha eseguito Euclide sui due numeri. Quattro righe, ed è saltato fuori un primo da entrambi.</p><p>Due biglietti a cinquantadue anni di distanza, fatti con lo stesso primo. Il Mercato non si è mai preso la briga di tirare di nuovo i dadi.</p><p>Dopo, le maree hanno fatto il resto. Entrambi i biglietti si sono aperti sullo stesso numero. Neto lo sapeva prima che finissimo l'ultima potenza. Lo vede ogni notte dal 1974.</p><p>Diego si è messo a ridere, e poi non riusciva più a smettere, e poi rideva anche Ana. Non c'è mai stato nessun biglietto. C'era solo uno scontrino.</p><p>Mancano tre giorni. Sei carte del Caveau aperte, una ancora sigillata. E più niente da comprare.</p>
+</div>
+<aside aria-labelledby="fg-h" class="fguide">
+<h3 id="fg-h">Guida sul campo: Meduse della marea <span class="small">(portatrici sigillate)</span></h3>
+<img alt="Acquerello di tre meduse traslucide in una baia turchese. Ognuna porta una perlina di vetro. Piccole etichette mostrano la perlina con cui ciascuna è partita e quella che ha riportato sull'orologio da 33: 2 diventa 8, 4 diventa 31, 5 diventa 26." height="800" loading="lazy" src="../art/creature9.jpg" width="1200">
+<p>Meduse delle Maree Segrete. Una medusa che lascia il palo <i class="v">m</i> della baia dai 33 pali con la marea in uscita torna portando <i class="v">m</i>³, atterrando sull'orologio da 33. Nessuno può capire da dove è partita, a meno di aspettare la settima marea.</p>
+<ol><li>Una medusa lascia il palo 2. Quale perlina riporta? E una medusa che lascia il palo 5?<details><summary>Risposta</summary>2³ = 8, e 5³ = 125 = 3·33 + 26, quindi 26.</details></li><li>Perché elevare alla settima riporta a casa ogni medusa?<details><summary>Risposta</summary>3·7 = 21 ≡ 1 (mod 20), e 20 = (3 − 1)(11 − 1), quindi <i class="v">m</i>²¹ ≡ <i class="v">m</i> (mod 33) per ogni <i class="v">m</i> (Teorema 9.2).</details></li><li>Perché una medusa che eleva al quadrato la sua perlina non si potrebbe mai rintracciare all'indietro?<details><summary>Risposta</summary>1² ≡ 32² ≡ 1 (mod 33): due perline diverse arrivano come la stessa perlina, quindi niente può distinguerle. MCD(2, 20) = 2.</details></li></ol>
+<!-- court:overheard --><div class="overheard"><p><b>Sentito sull'isola.</b> Perla: «Sull'orologio da 33, qualsiasi marea e che non ha fattori in comune con 33 si può annullare.» Ola: «Solo quando e non ha fattori in comune con 20.» Chi ha ragione? <a href="games.html#court-tide">Decidilo nel Tribunale delle Creature →</a></p></div><!-- /court:overheard -->
+</aside>
+</div></section>
+<!-- /story:log -->
+<section class="band"><div class="wrap pager"><a href="ch8.html">← Capitolo 8: Il Faro di Fermat</a><a href="index.html">Indice</a><a href="index.html#map">Capitolo 10: Ritorno sulla Terra (in arrivo) →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds, Capitolo 9 · bozza · UCI Math CEO<br><span class="credit">Stile ad acquerello ispirato alle illustrazioni di Roberto Forero per Math CEO.</span></div></footer>
+<script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="book.js?v=6d79fd461d"></script>
+<script src="hands.js?v=a399e3dae4"></script>
+<script>
+{
+const {$,esc,gcd,mod}=MW;
+const int=(id,lo,hi,def)=>{let v=parseInt($(id).value,10);if(!Number.isFinite(v))v=def;v=Math.max(lo,Math.min(hi,v));$(id).value=v;return v};
+const phi=m=>{let r=m,n=m;for(let p=2;p*p<=n;p++)if(n%p===0){while(n%p===0)n/=p;r-=r/p}if(n>1)r-=r/n;return r};
+function fac(n){const f=[];for(let p=2;p*p<=n;p++){let e=0;while(n%p===0){n/=p;e++}if(e)f.push([p,e])}if(n>1)f.push([n,1]);return f}
+const fstr=f=>f.map(([p,e])=>e>1?`${p}^${e}`:String(p)).join(' · ');
+const powm=(a,k,m)=>{let r=1n,b=BigInt(a)%BigInt(m),e=BigInt(k);const M=BigInt(m);if(b<0n)b+=M;while(e>0n){if(e&1n)r=r*b%M;b=b*b%M;e>>=1n}return Number(r%M)};
+const powB=(b,e,m)=>{b%=m;if(b<0n)b+=m;let r=1n%m;while(e>0n){if(e&1n)r=r*b%m;b=b*b%m;e>>=1n}return r};
+const gcdB=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b]}return a};
+const isPrimeB=n=>{if(n<2n)return false;for(const p of [2n,3n,5n,7n,11n,13n])if(n%p===0n)return n===p;for(let d=17n;d*d<=n;d+=2n)if(n%d===0n)return false;return true};
+const rdB=id=>{const t=$(id).value.replace(/[\s,]/g,'');return /^\d{1,13}$/.test(t)?BigInt(t):null};
+/* the tide that brings every bead home: smallest d >= 1 with m^(ed) ≡ m for all m, or 0 */
+function back(n,e){for(let d=1;d<=4*n;d++){let ok=true;for(let m=0;m<n&&ok;m++)if(powm(m,e*d,n)!==m)ok=false;if(ok)return d}return 0}
+
+/* ---------- tide wheel ---------- */
+const TW={n:33,e:3,m:2,phase:0,all:false};
+function twImg(){const im=[];for(let m=0;m<TW.n;m++)im.push(powm(m,TW.e,TW.n));return im}
+function twDraw(){const n=TW.n,cx=200,cy=200,R=158;const P=k=>{const a=-Math.PI/2+2*Math.PI*k/n;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]};
+  const im=twImg(),cnt=new Array(n).fill(0);im.forEach(t=>cnt[t]++);
+  let s=`<circle class="rim" cx="${cx}" cy="${cy}" r="${R+22}"/>`;const r=n>40?9:n>24?12:15;
+  const chord=(a,b,cls)=>{if(a===b){const [x,y]=P(a);return `<circle class="tide ${cls}" cx="${x+(x-cx)*0.13}" cy="${y+(y-cy)*0.13}" r="${r*0.9}"/>`}
+    const [x1,y1]=P(a),[x2,y2]=P(b);const mx=(x1+x2)/2,my=(y1+y2)/2,qx=cx+(mx-cx)*0.35,qy=cy+(my-cy)*0.35;
+    /* stop the line at the badge edge so numbers are never covered */
+    const cut=(x,y,tx,ty)=>{const L=Math.hypot(tx-x,ty-y)||1;return[x+(tx-x)*r/L,y+(ty-y)*r/L]};
+    const [ax,ay]=cut(x1,y1,qx,qy),[bx,by]=cut(x2,y2,qx,qy);return `<path class="tide ${cls}" d="M${ax} ${ay} Q${qx} ${qy} ${bx} ${by}"/>`};
+  if(TW.all)for(let m=0;m<n;m++)if(m!==TW.m)s+=chord(m,im[m],'');
+  const c=im[TW.m];if(TW.phase>=1)s+=chord(TW.m,c,'sel');
+  const d=back(n,TW.e);if(TW.phase>=2&&d)s+=chord(c,powm(c,d,n),'sel back');
+  for(let k=0;k<n;k++){const [x,y]=P(k);const cl=k===TW.m||(TW.phase>=1&&k===c)?'tick sel':!TW.all?'tick':cnt[k]>1?'tick twice':cnt[k]===1?'tick hit':'tick';
+    s+=`<circle class="${cl}" data-k="${k}" cx="${x}" cy="${y}" r="${r}" tabindex="-1"/><text x="${x}" y="${y}" class="${TW.all&&!cnt[k]?'miss':''}">${k}</text>`}
+  $('#twheel').innerHTML=s;
+  const hit=cnt.filter(x=>x>0).length;
+  $('#twheel').setAttribute('aria-label',`Ruota delle maree con ${n} pali e marea ${TW.e}. Si segue la perlina ${TW.m}`+(TW.phase>=1?`, portata in ${c}`:'')+(TW.all?`. ${hit} su ${n} pali ricevono una perlina.`:'.'))}
+function twReport(){const n=TW.n,e=TW.e,im=twImg(),c=im[TW.m],hit=new Set(im).size,d=back(n,e),ph=phi(n);
+  let t=`Perlina ${TW.m} esce con la marea: ${TW.m}^${e} ≡ ${c} (mod ${n}).`;
+  if(TW.phase>=2){t+=d?`\nMarea di ritorno ${d}: ${c}^${d} ≡ ${powm(c,d,n)}. La perlina ${TW.m} è a casa.`:`\nSu questo orologio nessuna marea riporta a casa ogni perlina.`}
+  if(TW.all){t+=`\n${hit} su ${n} pali ricevono una perlina.`;
+    if(hit===n)t+=` Un rimescolamento: ogni palo ne riceve esattamente una.`;
+    else{const seen=new Map();let pair=null;for(let m=0;m<n&&!pair;m++){if(seen.has(im[m]))pair=[seen.get(im[m]),m];else seen.set(im[m],m)}
+      if(pair)t+=`\nCollisione: ${pair[0]}^${e} ≡ ${pair[1]}^${e} ≡ ${im[pair[0]]}. Quando due perline si incontrano, nessuna marea può più distinguerle.`}}
+  const f=fac(n),sq=f.every(([,k])=>k===1);
+  t+=`\n${n} = ${fstr(f)}, φ(${n}) = ${ph}, MCD(${e}, ${ph}) = ${gcd(e,ph)}.`;
+  if(d)t+=` La marea di ritorno è ${d}: ${e} · ${d} = ${e*d}${sq&&d>1?`, e ogni perlina torna a casa perché ${e*d} ≡ 1 sull'orologio degli esponenti di ciascun primo`:''}.`;
+  else if(!sq)t+=` ${n} ha un primo ripetuto: una perlina come ${f.find(([,k])=>k>1)[0]} può affondare a 0 e non tornare mai più.`;
+  $('#tstat').textContent=t}
+function twSet(){TW.n=int('#tn',2,60,33);TW.e=int('#te',1,99,3);$('#tm').max=TW.n-1;TW.m=int('#tm',0,TW.n-1,2);TW.phase=0;twDraw();
+  $('#tstat').textContent=`Perlina ${TW.m} aspetta al palo ${TW.m}. Premi «Marea in uscita».`}
+$('#tout').addEventListener('click',()=>{TW.phase=1;twDraw();twReport()});
+$('#tback').addEventListener('click',()=>{TW.phase=2;twDraw();twReport()});
+$('#tall').addEventListener('click',()=>{TW.all=!TW.all;$('#tall').textContent=TW.all?'Nascondi le altre perline':'Mostra tutte le perline';twDraw();twReport()});
+$('#twheel').addEventListener('click',ev=>{const k=ev.target.dataset&&ev.target.dataset.k;if(k===undefined)return;$('#tm').value=k;TW.m=+k;TW.phase=1;twDraw();twReport()});
+['#tn','#te','#tm'].forEach(id=>$(id).addEventListener('change',twSet));twSet();
+
+/* ---------- prophecies ---------- */
+MW.cards($('#cards'),[
+ {id:'p91',t:'Sull\'orologio da 33, elevare al cubo ogni tacca e poi elevare alla settima restituisce ogni tacca, compresi 0, 3 e 11.',s:'Si risolverà con il Teorema 9.2'},
+ {id:'p92',t:'Per ogni esponente e, la marea m ↦ m^e sull\'orologio da 33 si può annullare con un\'altra marea.',s:'Si risolverà con il laboratorio «e se»'},
+ {id:'p93',t:'Chiunque conosca n = pq e φ(n) può trovare p e q.',s:'Si risolverà con la Proposizione 9.4'},
+ {id:'p94',t:'Un lucchetto il cui n è troppo grande per fattorizzarlo provando i divisori è sicuro.',s:'Si risolverà nell\'Arena'}],'mw-ch9',i=>'Profezia 9.'+(i+1));
+
+/* ---------- key maker ---------- */
+let KEY=null;
+$('#krun').addEventListener('click',()=>{const p=rdB('#kp'),q=rdB('#kq'),e=rdB('#ke');KEY=null;$('#ktab').innerHTML='';$('#kmsg').textContent='';
+  if(p===null||q===null||e===null){$('#kres').textContent='Scrivi numeri interi con al massimo 13 cifre.';return}
+  if(!isPrimeB(p)||!isPrimeB(q)){$('#kres').textContent=`${isPrimeB(p)?q:p} non è primo. Scegli due primi (prova 61 e 53, oppure 1009 e 1013).`;return}
+  if(p===q){$('#kres').textContent='Scegli due primi diversi (il problema da Navigatore 2 spiega perché).';return}
+  const n=p*q,ph=(p-1n)*(q-1n);
+  if(e<2n||gcdB(e,ph)!==1n){$('#kres').textContent=`n = ${n}, φ = ${ph}.\nMCD(${e}, ${ph}) = ${gcdB(e,ph)}: questa marea non si può annullare. Scegli una e che non abbia fattori in comune con φ (Proposizione 9.3).`;return}
+  /* Euclid table on (φ, e), with the Bézout coefficient of e on each row */
+  let a=ph,b=e,s0=0n,s1=1n;const rows=[];
+  while(b>0n){const qq=a/b,r=a%b;rows.push([a,qq,b,r]);[a,b]=[b,r];[s0,s1]=[s1,s0-qq*s1]}
+  const d=((s0%ph)+ph)%ph;
+  let h='<caption class="small" style="caption-side:top;text-align:left">Euclide su φ ed e</caption><thead><tr><th scope="col">a</th><th scope="col">= q ×</th><th scope="col">b</th><th scope="col">+ r</th></tr></thead><tbody>';
+  rows.slice(0,30).forEach(([x,y,z,w])=>h+=`<tr><td>${x}</td><td>${y}</td><td>${z}</td><td>${w}</td></tr>`);
+  $('#ktab').innerHTML=h+'</tbody>';KEY={n,e,d};
+  $('#kres').textContent=`Lucchetto pubblico: n = ${p} × ${q} = ${n}, e = ${e}.\nPrivato: φ = ${ph}; Euclide all'indietro dà d = ${d}, perché ${e} × ${d} = ${e*d} = ${(e*d)/ph} · ${ph} + 1.\n${String(n).length} cifre in n. Ora dimentica p, q e φ.`});
+$('#klock').addEventListener('click',()=>{if(!KEY){$('#kmsg').textContent='Prima crea una chiave.';return}const m=rdB('#km');
+  if(m===null||m>=KEY.n){$('#kmsg').textContent=`Il messaggio deve essere un numero intero da 0 a ${KEY.n-1n}.`;return}
+  const c=powB(m,KEY.e,KEY.n),b=powB(c,KEY.d,KEY.n);
+  $('#kmsg').textContent=`Chiudi (chiunque): ${m}^${KEY.e} mod ${KEY.n} = ${c}\nApri (solo tu): ${c}^${KEY.d} mod ${KEY.n} = ${b}`+(b===m?'\nIl messaggio è tornato.':'')+(gcdB(m,KEY.n)>1n&&m>0n?`\nQuesto messaggio ha in comune il fattore ${gcdB(m,KEY.n)} con n. Torna comunque indietro (Teorema 9.2), ma MCD(c, n) tradisce il primo.`:'')});
+$('#krun').click();$('#klock').click();
+
+/* ---------- what if: gcd(e, φ) > 1 ---------- */
+const store=MW.store('mw-ch9-whatif');
+const SEMI=[];{const P=[2,3,5,7,11,13];for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)SEMI.push([P[i],P[j]])}
+const hits=(n,e)=>{const s=new Set();for(let m=0;m<n;m++)s.add(powm(m,e,n));return s.size};
+const WROWS=[[3,11,5],[3,11,3],[3,11,2],[5,7,5],[5,7,7],[3,7,2],[3,5,3],[2,7,5]];
+function wTable(){let h='<caption class="small" style="caption-side:top;text-align:left">Maree sugli orologi n = pq</caption><thead><tr><th scope="col">n = pq</th><th scope="col">e</th><th scope="col">(p − 1)(q − 1)</th><th scope="col">pali colpiti</th><th scope="col">annullabile?</th></tr></thead><tbody>';
+  WROWS.forEach(([p,q,e])=>{const n=p*q,ph=(p-1)*(q-1),k=hits(n,e);h+=`<tr><td>${n} = ${p} · ${q}</td><td>${e}</td><td>${ph}</td><td class="mark">${k} su ${n}</td><td>${k===n?'sì, un rimescolamento':'no, collisioni'}</td></tr>`});
+  $('#wtab').innerHTML=h+'</tbody>'}
+$('#wlock').addEventListener('click',()=>{const v=parseInt($('#wq1').value,10);$('#wout1').hidden=false;if(!Number.isFinite(v)){$('#wout1').textContent='Prima scrivi un numero da 1 a 33: la tua ipotesi sincera.';return}
+  store.data.q1=v;store.save();const real=hits(33,5);const posts=[...new Set(Array.from({length:33},(_,m)=>powm(m,5,33)))].sort((a,b)=>a-b);
+  $('#wout1').textContent=`La tua congettura: ${v}. Solo ${real} pali ricevono una perlina: ${posts.join(', ')}. Per esempio 1⁵ ≡ 4⁵ ≡ 1 (mod 33).`+(v===real?' Ci hai preso.':' La marea 5 non si può annullare.');
+  $('#ws3').hidden=false;$('#ws4').hidden=false;wTable()});
+$('#wmore').addEventListener('click',()=>{let added=0,g=0;while(added<8&&g++<300){const [p,q]=SEMI[Math.floor(Math.random()*SEMI.length)],e=2+Math.floor(Math.random()*11);if(WROWS.some(r=>r[0]===p&&r[1]===q&&r[2]===e))continue;WROWS.push([p,q,e]);added++}wTable()});
+const RU={a:(p,q,e)=>e%2===1,b:(p,q,e)=>fac(e).length===1&&fac(e)[0][1]===1,c:(p,q,e)=>gcd(e,p*q)===1,d:(p,q,e)=>gcd(e,(p-1)*(q-1))===1};
+$('#wcheck').addEventListener('click',()=>{const r=document.querySelector('input[name="wrule"]:checked');$('#wout4').hidden=false;if(!r){$('#wout4').textContent='Prima scegli una regola.';return}
+  const bad=WROWS.find(([p,q,e])=>RU[r.value](p,q,e)!==(hits(p*q,e)===p*q));
+  if(bad){const [p,q,e]=bad,k=hits(p*q,e);$('#wout4').textContent=`La riga n = ${p*q}, e = ${e} la smentisce: secondo la tua regola è ${RU[r.value](p,q,e)?'annullabile':'non annullabile'}, ma vengono colpiti ${k} su ${p*q} pali (${k===p*q?'un rimescolamento':'collisioni'}). Rivedi e prova di nuovo.`}
+  else{$('#wout4').textContent=`La tua regola è giusta su tutte le ${WROWS.length} righe. Aggiungi altre righe per provare a smentirla, poi leggi perché non si smentisce mai.`;$('#ws5').hidden=false}});
+if(store.data.q1!==undefined)$('#wq1').value=store.data.q1;
+
+/* paradox: messages that share a factor with n */
+$('#zgo').addEventListener('click',()=>{const m=int('#zm',0,32,11),c=powm(m,3,33),b=powm(c,7,33),g=gcd(m,33);
+  $('#zout').textContent=`${m}³ ≡ ${c} (mod 33), poi ${c}⁷ ≡ ${b}.`+(b===m?' A casa.':'')+(g>1&&m>0?` ${m} ha il fattore ${g} in comune con 33, e MCD(${c}, 33) = ${gcd(c,33)} lo mostra a tutti.`:'')});
+
+/* ---------- Diffie–Hellman ---------- */
+let DH=null;
+$('#dgo').addEventListener('click',()=>{const p=rdB('#dp'),g=rdB('#dg'),a=rdB('#da'),b=rdB('#db');DH=null;$('#dres').textContent='';
+  if([p,g,a,b].some(x=>x===null)){$('#dpub').textContent='Scrivi numeri interi con al massimo 13 cifre.';$('#dana').textContent=$('#ddie').textContent='';return}
+  if(!isPrimeB(p)){$('#dpub').textContent=`${p} non è primo. Prova 23, 2027 o 1000000000039.`;$('#dana').textContent=$('#ddie').textContent='';return}
+  const A=powB(g,a,p),B=powB(g,b,p),KA=powB(B,a,p),KB=powB(A,b,p);DH={p,g,A,B,K:KA};
+  $('#dana').innerHTML=`Segreto a = ${a}<br>Sente B = ${B}<br>Chiave: ${B}<sup>${a}</sup> ≡ <b>${KA}</b>`;
+  $('#ddie').innerHTML=`Segreto b = ${b}<br>Sente A = ${A}<br>Chiave: ${A}<sup>${b}</sup> ≡ <b>${KB}</b>`;
+  $('#dpub').textContent=`p = ${p}, g = ${g}\nAna grida A = ${g}^a mod p = ${A}\nDiego grida B = ${g}^b mod p = ${B}`;
+  $('#dres').textContent=KA===KB?`Stessa chiave su entrambe le sponde: ${KA}. Nessuno dei due segreti è mai stato gridato.`:''});
+$('#deve').addEventListener('click',()=>{if(!DH){$('#dres').textContent='Prima grida.';return}const {p,g,A}=DH;let x=1n,v=g%p;const LIM=1000000n;
+  while(x<=LIM&&v!==A){v=v*g%p;x++}
+  if(v===A&&x<=LIM)$('#dres').textContent=`Chi origlia ha provato gli esponenti 1, 2, 3, … e ha trovato ${g}^${x} ≡ ${A} dopo ${x} tentativi. Con questo calcola la chiave: ${powB(DH.B,x,p)}.`;
+  else $('#dres').textContent=`Un milione di tentativi e ancora nessun esponente. Il primo ha ${String(p).length} cifre; quelli veri ne hanno circa 600, e i metodi migliori che si conoscono sono ancora troppo lenti.`});
+$('#dgo').click();
+
+/* ---------- arena: the Market's notice board ---------- */
+const E=65537n;
+const WORDS=['BUYNOW','TRUSTUS','NOREFUND','FOGFREE','SOLDOUT','LASTONE','SAFEBET','SIGNHERE','GUARANTEED','HOMESOON'];
+const PPOOL=[101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199];
+const FIXED=[[101,163],[103,127],[101,179],[107,131],[127,191],[109,149],[113,197],[149,173]];
+const enc=w=>{const b=[];for(let i=0;i<w.length;i+=2){const s=w.slice(i,i+2).padEnd(2,'@');b.push(BigInt((s.charCodeAt(0)-64)*100+(s.charCodeAt(1)-64)))}return b};/* A=01 … Z=26, two letters per block, 00 pads */
+const dec=b=>b.map(x=>{const v=Number(x),c=k=>k?String.fromCharCode(64+k):'';return c(Math.floor(v/100))+c(v%100)}).join('');
+const AS={room:0,mkt:0};let BOARD=[],SEL=[];
+function aScore(r,m){AS.room+=r;AS.mkt+=m;$('#aroom').textContent=AS.room;$('#amkt').textContent=AS.mkt}
+function aLog(t){const li=document.createElement('li');li.textContent=t;$('#alog').prepend(li)}
+function aBuild(pairs){const words=WORDS.slice().sort(()=>Math.random()-.5);
+  BOARD=pairs.map(([p,q],i)=>{const n=BigInt(p*q),w=words[i%words.length];return{i,p,q,n,w,c:enc(w).map(m=>powB(m,E,n)),open:false,safe:false}});SEL=[];aDraw();
+  $('#astat').textContent='Scegli un lucchetto (Scava, Dichiara sicuro) o due lucchetti (Euclide sulla coppia).';$('#alog').innerHTML=''}
+function aDraw(){$('#aboard').innerHTML=BOARD.map(L=>{const pr=SEL.includes(L.i);
+  const st=L.open?`${L.p} · ${L.q}: “${dec(L.c.map(c=>powB(c,dInv(L),L.n)))}”`:L.safe?'dichiarato sicuro':`Avviso sigillato: ${L.c.slice(0,2).join(' ')}…`;
+  return `<button type="button" class="lockc${L.open?' open':''}${L.safe?' safe':''}" data-i="${L.i}" aria-pressed="${pr}"><span class="nm">Lucchetto ${L.i+1}</span><span class="nn">n = ${L.n}</span><span class="st">${esc(st)}</span></button>`}).join('')}
+function dInv(L){const ph=BigInt((L.p-1)*(L.q-1));let a=ph,b=E%ph,s0=0n,s1=1n;while(b>0n){const qq=a/b;[a,b]=[b,a-qq*b];[s0,s1]=[s1,s0-qq*s1]}return((s0%ph)+ph)%ph}
+function aOpen(L,how){if(L.open)return 0;L.open=true;const d=dInv(L);aLog(`Lucchetto ${L.i+1} aperto (${how}): ${L.n} = ${L.p} · ${L.q}, d = ${d}. Avviso: “${dec(L.c.map(c=>powB(c,d,L.n)))}”.`);return 3}
+$('#aboard').addEventListener('click',ev=>{const b=ev.target.closest('.lockc');if(!b)return;const i=+b.dataset.i;
+  if(SEL.includes(i))SEL=SEL.filter(x=>x!==i);else{SEL.push(i);if(SEL.length>2)SEL.shift()}aDraw();
+  const t=SEL.map(k=>`Lucchetto ${k+1}`).join(' e ');$('#astat').textContent=SEL.length?`Selezionati: ${t}.`:'Nessuno selezionato.';
+  const nb=$('#aboard').querySelector(`[data-i="${i}"]`);if(nb)nb.focus()});
+$('#agcd').addEventListener('click',()=>{if(SEL.length!==2){$('#astat').textContent='Scegli esattamente due lucchetti per Euclide.';return}
+  const [A,B]=SEL.map(k=>BOARD[k]);aScore(0,1);const g=gcdB(A.n,B.n);
+  if(g===1n){aLog(`Euclide sui lucchetti ${A.i+1} e ${B.i+1}: MCD = 1. Mercato +1.`);$('#astat').textContent=`gcd(${A.n}, ${B.n}) = 1. Questi due non hanno primi in comune.`;return}
+  let pts=aOpen(A,'primo condiviso')+aOpen(B,'primo condiviso');aScore(pts,0);aDraw();
+  $('#astat').textContent=`gcd(${A.n}, ${B.n}) = ${g}! Entrambi i lucchetti si spezzano: ${A.n} = ${g} · ${A.n/g} e ${B.n} = ${g} · ${B.n/g}. Classe +${pts}, Mercato +1.`});
+$('#adig').addEventListener('click',()=>{if(SEL.length!==1){$('#astat').textContent='Scegli esattamente un lucchetto da scavare.';return}const L=BOARD[SEL[0]];
+  if(L.open){$('#astat').textContent='Quel lucchetto è già aperto.';return}aScore(0,4);const pts=aOpen(L,'scavando');aScore(pts,0);aDraw();
+  $('#astat').textContent=`Lo scavo ha provato ${Math.min(L.p,L.q)-1} possibili divisori: ${L.n} = ${L.p} · ${L.q}. Classe +3, Mercato +4. Su un vero lucchetto da 600 cifre, lo scavo non finisce mai.`});
+$('#asafe').addEventListener('click',()=>{if(SEL.length!==1){$('#astat').textContent='Scegli esattamente un lucchetto da dichiarare sicuro.';return}const L=BOARD[SEL[0]];
+  if(L.open||L.safe){$('#astat').textContent='Quel lucchetto è già stato deciso.';return}
+  const share=BOARD.find(M=>M!==L&&gcdB(M.n,L.n)>1n);
+  if(share){aScore(0,4);aLog(`Lucchetto ${L.i+1} dichiarato sicuro: sbagliato. Mercato +4.`);$('#astat').textContent=`Non è sicuro: il lucchetto ${L.i+1} ha un primo in comune con il lucchetto ${share.i+1}. Mercato +4.`}
+  else{L.safe=true;aScore(2,0);aLog(`Lucchetto ${L.i+1} dichiarato sicuro: giusto. Classe +2.`);$('#astat').textContent=`Giusto: nessun altro lucchetto su questa bacheca ha un primo in comune con il lucchetto ${L.i+1}. Classe +2. (Al sicuro da Euclide, almeno.)`}
+  aDraw()});
+$('#anew').addEventListener('click',()=>{const P=PPOOL.slice().sort(()=>Math.random()-.5);const pairs=[];let k=0;
+  for(let i=0;i<8;i++){if(i>0&&Math.random()<0.45){const prev=pairs[Math.floor(Math.random()*pairs.length)];pairs.push([prev[Math.floor(Math.random()*2)],P[k++]])}else pairs.push([P[k++],P[k++]])}
+  aBuild(pairs)});
+$('#ahint').addEventListener('click',()=>{const k=BOARD.length;$('#astat').textContent=`Lucía: «${k} lucchetti formano ${k*(k-1)/2} coppie, e ogni Euclide costa solo 1. Scavare costa 4. E un lucchetto è sicuro solo se non ha primi in comune con nessuno, quindi confrontalo con tutti prima di dichiararlo.»`});
+aBuild(FIXED);
+
+/* ---------- seals ---------- */
+$('#sdiego').addEventListener('click',()=>{$('#sm').value='341';$('#ss').value='2567';$('#scheck').click()});
+$('#sforge').addEventListener('click',()=>{$('#sm').value='1974';$('#ss').value='1234';$('#scheck').click()});
+$('#scheck').addEventListener('click',()=>{const m=rdB('#sm'),s=rdB('#ss');if(m===null||s===null||m>=3233n||s>=3233n){$('#sres').textContent='Scrivi numeri interi da 0 a 3232.';return}
+  const v=powB(s,17n,3233n);$('#sres').textContent=`${s}^17 mod 3233 = ${v}.\n`+(v===m?`Corrisponde al messaggio ${m}: solo chi possiede d può aver creato questo sigillo.`:`Non corrisponde a ${m}: questo sigillo è falso, oppure il messaggio è stato cambiato.`)});
+$('#sdiego').click();
+
+/* ---------- code quest ---------- */
+const CELLS=[
+{t:'Cella 1 · Crea una chiave',c:`from math import gcd
+
+p, q = 61, 53            # try two bigger primes
+e = 65537
+n = p * q
+phi = (p - 1) * (q - 1)
+assert gcd(e, phi) == 1
+d = pow(e, -1, phi)      # Euclid backwards
+print("public lock:", (n, e))
+print("private d:", d, " check:", e * d % phi)`},
+{t:'Cella 2 · Chiudi e apri una parola',c:`n, e, d = 3233, 17, 2753
+
+def to_blocks(word):                      # "HI" -> 0809: A=01 ... Z=26, two letters per block
+    word = word.upper()
+    if len(word) % 2:
+        word += "@"                       # "@" is 00: padding
+    return [(ord(word[i]) - 64) * 100 + ord(word[i + 1]) - 64 for i in range(0, len(word), 2)]
+
+def to_word(blocks):
+    return "".join(chr(64 + k) for b in blocks for k in (b // 100, b % 100) if k)
+
+sealed = [pow(m, e, n) for m in to_blocks("TIDES")]
+print("sealed:", sealed)
+print("opened:", to_word([pow(c, d, n) for c in sealed]))`},
+{t:'Cella 3 · Un generatore di primi pigro, smascherato da Euclide',c:`import random
+from math import gcd
+
+def is_prime(n):
+    return n > 1 and all(n % k for k in range(2, int(n ** 0.5) + 1))
+
+POOL = [p for p in range(1000, 2000) if is_prime(p)][:40]   # too few primes!
+locks = set()
+while len(locks) < 30:
+    p, q = random.sample(POOL, 2)
+    locks.add(p * q)
+locks = sorted(locks)
+
+opened = {}
+for i, n in enumerate(locks):
+    for m in locks[i + 1:]:
+        g = gcd(n, m)                      # one Euclid per pair
+        if g > 1:
+            opened[n] = (g, n // g)
+            opened[m] = (g, m // g)
+for n, (p, q) in sorted(opened.items())[:8]:
+    print(n, "=", p, "*", q)
+print(len(opened), "of", len(locks), "locks opened without digging")`},
+{t:'Cella 4 · Diffie–Hellman e chi origlia',c:`import time
+p, g = 1000000007, 5
+a, b = 1234567, 7654321             # secrets (try a bigger a)
+A, B = pow(g, a, p), pow(g, b, p)  # shouted
+print("keys:", pow(B, a, p), pow(A, b, p))
+
+start = time.time()
+x, v = 1, g
+while v != A:                       # try every exponent
+    v = v * g % p
+    x += 1
+print("eavesdropper found a =", x, "in", round(time.time() - start, 2), "seconds")`},
+{t:'Cella 5 · Da n e φ(n) ai primi',c:`from math import isqrt
+
+def split(n, phi):
+    s = n - phi + 1                 # p + q
+    r = isqrt(s * s - 4 * n)        # p - q
+    return (s + r) // 2, (s - r) // 2
+
+print(split(3233, 3120))
+print(split(391, 352))
+print(split(1022117, 1020096))`}];
+MW.cells($('#cells'),CELLS,{status:$('#pystat')});
+window.CH9={TW,twSet,twDraw,twReport,powm,powB,back};
+}
+</script>
+<script src="whatif.js?v=ca893fea99"></script>
+<script src="whatif-ch9.js?v=c84392963a"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
+</body>
+</html>

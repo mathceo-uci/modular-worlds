@@ -27,7 +27,7 @@
     { n: 6, page: 'ch6', en: 'Clockwork Harbor', es: 'El Puerto del Reloj' },
     { n: 7, page: 'ch7', en: 'The Calendar Isles', es: 'Las Islas del Calendario' },
     { n: 8, page: 'ch8', en: "Fermat's Lighthouse", es: 'El Faro de Fermat' },
-    { n: 9, page: '', en: 'Secret Tides', es: 'Mareas Secretas' },
+    { n: 9, page: 'ch9', en: 'Secret Tides', es: 'Mareas Secretas' },
     { n: 10, page: '', en: 'Return to Earth', es: 'Regreso a la Tierra' }
   ];
   const ROOMS = [

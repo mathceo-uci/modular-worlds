@@ -39,7 +39,7 @@
 <p>Scritto per studenti di matematica e informatica in un corso dei primi anni. Non serve un corso sulle dimostrazioni: la cassetta degli attrezzi per dimostrare è inclusa, un capitolo alla volta.</p>
 <div class="row" style="margin-top:8px"><a class="btn primary" href="ch0.html#prologue">Comincia dal Prologo</a><a class="btn" href="ch3.html">Salta alla Forgia di Euclide</a></div>
 </div>
-<div class="map"><img alt="Mappa ad acquerello dell'Arcipelago Modulare: undici isole numerate da 0 a 10 unite da una rotta tratteggiata. Le isole da 0 a 8 sono dipinte a colori con piccoli punti di riferimento: le porte dell'Esame d'Ingresso, le case di Mojadito, il vapore della Baia dell'Ammoniaca, la Forgia di Euclide, i canali del Delta, tre vette con un gagliardetto, una torre dell'orologio, due quadranti del calendario e un faro bianco e rosso. Le isole 9 e 10, Maree Segrete e Ritorno sulla Terra, sono ancora pallide nella nebbia. La nave dell'equipaggio salpa dal Faro di Fermat verso Maree Segrete." height="1200" src="../art/map.jpg" width="1600"></div>
+<div class="map"><img alt="Mappa ad acquerello dell'Arcipelago Modulare: undici isole numerate da 0 a 10 unite da una rotta tratteggiata. Le isole da 0 a 9 sono dipinte a colori con piccoli punti di riferimento: le porte dell'Esame d'Ingresso, le case di Mojadito, il vapore della Baia dell'Ammoniaca, la Forgia di Euclide, i canali del Delta, tre vette con un gagliardetto, una torre dell'orologio, due quadranti del calendario, un faro bianco e rosso e una bacheca con una medusa accanto. L'isola 10, Ritorno sulla Terra, è ancora pallida nella nebbia. La nave dell'equipaggio salpa da Maree Segrete verso Ritorno sulla Terra." height="1200" src="../art/map.jpg" width="1600"></div>
 </div></header>
 <section class="band" id="map-list"><div class="wrap" id="map">
 <h2>Il viaggio, capitolo per capitolo</h2>
@@ -72,11 +72,11 @@
 </div>
 <aside class="box instr">
 <h3>Stato di questa bozza</h3>
-<p style="margin:0">I Capitoli 0–8 e la guida della Settimana 3 sono bozze in revisione. I video degli episodi con l'equipaggio in età universitaria sono in produzione. Valutazione ed esami sono ancora da decidere.</p>
+<p style="margin:0">I Capitoli 0–9 e la guida della Settimana 3 sono bozze in revisione. I video degli episodi con l'equipaggio in età universitaria sono in produzione. Valutazione ed esami sono ancora da decidere.</p>
 </aside>
 </div></section>
 <footer class="band"><div class="wrap">Modular Worlds · bozza · UCI Math CEO<br><span class="credit">Stile ad acquerello ispirato alle illustrazioni di Roberto Forero per Math CEO.</span></div></footer>
-<script src="book.js?v=aa854c31d5"></script>
+<script src="book.js?v=6d79fd461d"></script>
 <script>
 {
 const {$,esc,css}=MW;
@@ -90,7 +90,7 @@ const CH=[
  ['Il Porto dell\'Orologio','Congruenze, inversi, cifre di controllo','ch6.html','Settimana 6'],
  ['Le Isole del Calendario','Il Teorema cinese del resto e la Ruota calendariale maya','ch7.html','Settimana 7'],
  ["Il Faro di Fermat","Ordini, i teoremi di Fermat e di Euler, potenze veloci",'ch8.html','Settimana 8'],
- ['Maree Segrete','RSA e Diffie–Hellman: crittografia e privacy','','Settimana 9'],
+ ['Maree Segrete','RSA e Diffie–Hellman: crittografia e privacy','ch9.html','Settimana 9'],
  ['Ritorno sulla Terra','Somme di due quadrati, e il Caveau si apre','','Settimana 10']];
 $('#chapters').innerHTML=CH.map((c,i)=>c[2]?`<a class="chap" href="${c[2]}"><div class="n">Capitolo ${i} · ${esc(c[3]||'')}</div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><span class="badge">Pronto da leggere</span></a>`
  :`<div class="chap soon"><div class="n">Capitolo ${i} · ${esc(c[3]||'')}</div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><span class="badge">In arrivo</span></div>`).join('');

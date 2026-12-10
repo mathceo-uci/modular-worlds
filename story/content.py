@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Story slots for Modular Worlds, Chapters 0-8 (English and Spanish).
+"""Story slots for Modular Worlds, Chapters 0-9 (English and Spanish).
 
 Each chapter has up to four pieces (see STORY.md):
   recap    one line above the landing scene ("Last time")
@@ -419,5 +419,67 @@ qs=[
  "Mod 31: 3³⁴⁰ = (3³⁰)¹¹·3¹⁰ ≡ 3¹⁰ by Fermat. 3⁵ = 243 ≡ 26 ≡ −5, so 3¹⁰ ≡ 25, not 1. (In fact 3³⁴⁰ ≡ 56 mod 341.)",
  "Muestra que 3³⁴⁰ no es ≡ 1 (mod 341), así que una segunda prueba habría descubierto la mentira.",
  "Mod 31: 3³⁴⁰ = (3³⁰)¹¹·3¹⁰ ≡ 3¹⁰ por Fermat. 3⁵ = 243 ≡ 26 ≡ −5, así que 3¹⁰ ≡ 25, no 1. (De hecho 3³⁴⁰ ≡ 56 mod 341.)"),
+]),
+)
+
+# ---------------------------------------------------------------- Chapter 9
+CH[9] = dict(
+recap=("Last time: El Gran Pesado took off his mask. He is Ernesto “Neto” Peña, stranded since 1974, and the “prime” 341 on his ticket was a liar: 341 = 11·31. The keeper gave the crew the Market's public key.",
+       "La vez pasada: El Gran Pesado se quitó la máscara. Es Ernesto “Neto” Peña, varado desde 1974, y el “primo” 341 de su boleto era mentiroso: 341 = 11·31. La guardiana le dio a la tripulación la llave pública del Mercado."),
+log=dict(by='Lucía', where='the Secret Tides', es_where='las Mareas Secretas',
+en=[
+"Diego opened his ticket on the beach, in front of all of us. That was his idea, not ours.",
+"The Market's lock was printed on it: 3233 and 65537. Neto still keeps his own ticket from 1974, soft as cloth. Its lock says 4331 and the same 65537. Nobody can factor numbers like that by hand, the Market says. Mateo didn't try. He ran Euclid on the two of them. Four lines, and a prime fell out of both.",
+"Two tickets fifty-two years apart, made with the same prime. The Market never bothered to roll new dice.",
+"After that the tides did the rest. Both tickets opened to the same number. Neto knew it before we finished the last power. He has seen it every night since 1974.",
+"Diego laughed, and then he couldn't stop, and then Ana was laughing too. There was never a ticket. There was only a receipt.",
+"Three days left. Six Vault cards open, one still sealed. And nothing left to buy.",
+],
+es=[
+"Diego abrió su boleto en la playa, delante de todos. Fue idea suya, no nuestra.",
+"El candado del Mercado venía impreso: 3233 y 65537. Neto todavía guarda su propio boleto de 1974, suave como tela. Su candado dice 4331 y el mismo 65537. Nadie puede factorizar números así a mano, dice el Mercado. Mateo no lo intentó. Pasó a Euclides por los dos. Cuatro líneas, y de ambos cayó un primo.",
+"Dos boletos con cincuenta y dos años de diferencia, hechos con el mismo primo. El Mercado nunca se molestó en tirar los dados de nuevo.",
+"Después las mareas hicieron el resto. Los dos boletos se abrieron en el mismo número. Neto lo supo antes de que termináramos la última potencia. Lo ha visto todas las noches desde 1974.",
+"Diego se rió, y luego no podía parar, y luego Ana también se reía. Nunca hubo un boleto. Solo hubo un recibo.",
+"Quedan tres días. Seis cartas de la Bóveda abiertas, una todavía sellada. Y ya no queda nada que comprar.",
+]),
+guide=dict(name='Tide jellies', es_name='Medusas de marea', latin='sealed carriers', es_latin='mensajeras selladas', img='art/creature9.jpg',
+alt="Watercolor of three translucent jellyfish in a turquoise bay. Each carries a glass bead. Small labels show the bead each one left with and brought back on the 33-clock: 2 becomes 8, 4 becomes 31, 5 becomes 26.",
+en=f"Jellyfish of the Secret Tides. A jelly that leaves post {V('m')} of the 33-post bay with the outgoing tide comes back carrying {V('m')}³, landing on the 33-clock. Nobody can read where it started, unless they wait for the seventh tide.",
+es=f"Medusas de las Mareas Secretas. Una medusa que sale del poste {V('m')} de la bahía de 33 postes con la marea de salida vuelve cargando {V('m')}³, en el reloj de 33. Nadie puede saber de dónde salió, a menos que espere la séptima marea.",
+qs=[
+("A jelly leaves post 2. Which bead does it bring back? And a jelly that leaves post 5?",
+ "2³ = 8, and 5³ = 125 = 3·33 + 26, so 26.",
+ "Una medusa sale del poste 2. ¿Qué cuenta trae de vuelta? ¿Y una que sale del poste 5?",
+ "2³ = 8, y 5³ = 125 = 3·33 + 26, así que 26."),
+("Why does raising to the 7th power bring every jelly home?",
+ f"3·7 = 21 ≡ 1 (mod 20), and 20 = (3 − 1)(11 − 1), so {V('m')}²¹ ≡ {V('m')} (mod 33) for every {V('m')} (Theorem 9.2).",
+ "¿Por qué elevar a la 7 devuelve a casa a toda medusa?",
+ f"3·7 = 21 ≡ 1 (mód 20), y 20 = (3 − 1)(11 − 1), así que {V('m')}²¹ ≡ {V('m')} (mód 33) para toda {V('m')} (Teorema 9.2)."),
+("Why could a jelly that squares its bead never be traced back?",
+ "1² ≡ 32² ≡ 1 (mod 33): two different beads arrive as the same bead, so nothing can tell them apart. gcd(2, 20) = 2.",
+ "¿Por qué una medusa que eleva su cuenta al cuadrado nunca se podría rastrear?",
+ "1² ≡ 32² ≡ 1 (mód 33): dos cuentas distintas llegan como la misma cuenta, así que nada las distingue. mcd(2, 20) = 2."),
+]),
+problem=dict(title='Story problem: two tickets', es_title='Problema de la historia: dos boletos', tier='Navigator', es_tier='Navegante',
+en="Diego's ticket is locked with (3233, 65537) and its sealed number is 1083. Neto's 1974 ticket is locked with (4331, 65537) and its sealed number is 3462. The Market swears nobody can factor its locks.",
+es="El boleto de Diego está cerrado con (3233, 65537) y su número sellado es 1083. El boleto de Neto, de 1974, está cerrado con (4331, 65537) y su número sellado es 3462. El Mercado jura que nadie puede factorizar sus candados.",
+qs=[
+("Run Euclid's algorithm on 3233 and 4331. What do you find?",
+ "4331 = 3233 + 1098, 3233 = 2·1098 + 1037, 1098 = 1037 + 61, 1037 = 17·61. So gcd = 61, and 3233 = 61·53, 4331 = 61·71.",
+ "Aplica el algoritmo de Euclides a 3233 y 4331. ¿Qué encuentras?",
+ "4331 = 3233 + 1098, 3233 = 2·1098 + 1037, 1098 = 1037 + 61, 1037 = 17·61. Así que mcd = 61, y 3233 = 61·53, 4331 = 61·71."),
+("Find φ(3233), show that 65537 ≡ 17 (mod φ(3233)), and find the unlocking number d for Diego's ticket.",
+ "φ = 60·52 = 3120 and 65537 = 21·3120 + 17. Euclid backwards: 17·2753 = 46801 = 15·3120 + 1, so d = 2753.",
+ "Halla φ(3233), muestra que 65537 ≡ 17 (mód φ(3233)) y halla el número d que abre el boleto de Diego.",
+ "φ = 60·52 = 3120 y 65537 = 21·3120 + 17. Euclides hacia atrás: 17·2753 = 46801 = 15·3120 + 1, así que d = 2753."),
+("Open Diego's ticket: compute 1083^2753 mod 3233 (fast powers, or the key maker). Where have you seen this number before?",
+ "341: the liar stamped on the Market's 1974 “proof” (Chapter 8).",
+ "Abre el boleto de Diego: calcula 1083^2753 mód 3233 (potencias rápidas, o el generador de llaves). ¿Dónde has visto este número antes?",
+ "341: el mentiroso sellado en la “demostración” de 1974 del Mercado (Capítulo 8)."),
+("Open Neto's ticket too.",
+ "φ(4331) = 60·70 = 4200, d = 65537⁻¹ mod 4200 = 2273, and 3462^2273 ≡ 341 (mod 4331). The same number.",
+ "Abre también el boleto de Neto.",
+ "φ(4331) = 60·70 = 4200, d = 65537⁻¹ mód 4200 = 2273, y 3462^2273 ≡ 341 (mód 4331). El mismo número."),
 ]),
 )
