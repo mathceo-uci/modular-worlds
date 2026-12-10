@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=6ec1c9ec35" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
 <link href="../hands.css?v=523d18459a" rel="stylesheet">
 <style>
 .dial{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:6px auto 0}
@@ -48,7 +48,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 </head>
 <body>
 <nav aria-label="Secciones del capítulo" class="toc"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Desembarco</a><a href="#explore">Explora</a><a href="#prophecies">Profecías</a><a href="#theory">Aritmética del reloj</a><a href="#remember">Lo que el reloj recuerda</a><a href="#inverse">Deshacer el reloj</a><a href="#arena">La Cerradura del Relojero</a><a href="#digits">Dígitos de control</a><a href="#luhn">Luhn</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#code">Misión de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Bitácora del barco</a><!-- /story:nav -->
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Desembarco</a><a href="#explore">Explora</a><a href="#prophecies">Profecías</a><a href="#theory">Aritmética del reloj</a><a href="#remember">Lo que el reloj recuerda</a><a href="#inverse">Deshacer el reloj</a><a href="#arena">La Cerradura del Relojero</a><a href="#boss">Jefe</a><a href="#digits">Dígitos de control</a><a href="#luhn">Luhn</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#code">Misión de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Bitácora del barco</a><!-- /story:nav -->
 </div></nav>
 <figure class="opener"><img alt="Acuarela del Puerto del Reloj al atardecer: una cadena de pequeñas islas redondas en un mar verde azulado, cada una coronada por una torre de reloj cuya esfera tiene un número distinto de marcas: 4, 7, 9, 10, 11 y 12. Engranes de latón medio hundidos en la orilla mueven la marea. En primer plano, una puerta de piedra con una cerradura de esfera redonda lleva grabado: 3x ≡ 4 (mod 7). Un letrero en el muelle dice: PUERTO DEL RELOJ, TODO NÚMERO DA LA VUELTA." height="800" src="../art/ch6.jpg" width="1600"></figure>
 <header class="band hero" id="landing"><div class="wrap">
@@ -261,6 +261,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <ol aria-label="Jugadas en esta puerta" class="log" id="llog"></ol>
 </div>
 </div></section>
+<section class="band" id="boss"><div class="wrap"><aside aria-labelledby="boss-h" class="box boss"><span class="nk">Problema jefe</span><h3 id="boss-h">La última puerta del puerto</h3><p>La última puerta del puerto tiene un dial de 50 marcas y tres inscripciones: 35<i class="v">x</i> ≡ 10, 35<i class="v">x</i> ≡ 12 y 17<i class="v">x</i> ≡ 9 (mod 50). Para cada una, di cuántas marcas la resuelven y encuéntralas todas, o demuestra que ninguna la resuelve.</p><p class="small">Toda la clase juega contra El Gran Pesado: todas las tripulaciones lo trabajan juntas, y cuando todas lo tienen, la siguiente tierra se abre en el mapa de la clase.</p><details><summary>Clave de respuestas</summary><p>mcd(35, 50) = 5 divide a 10, así que 35<i class="v">x</i> ≡ 10 tiene 5 soluciones (Teorema 6.7): divide entre 5 para obtener 7<i class="v">x</i> ≡ 2 (mod 10); 7 · 3 = 21 ≡ 1, así que <i class="v">x</i> ≡ 6 (mod 10): 6, 16, 26, 36, 46. 35<i class="v">x</i> ≡ 12 no tiene ninguna, porque 5 no divide a 12. mcd(17, 50) = 1 y 17 · 3 = 51 ≡ 1, así que 17<sup>−1</sup> = 3 y <i class="v">x</i> ≡ 27 (comprobación: 17 · 27 = 459 = 9 · 50 + 9).</p></details></aside></div></section>
 <section class="band" id="digits"><div class="wrap two">
 <div>
 <h2>Dígitos de control: el reloj que atrapa errores <span class="path core">Esencial</span></h2>
@@ -316,7 +317,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <div class="box lab"><h3>Nota del Laboratorio: números de identificación en el laboratorio</h3>
 <p style="margin:0">El dígito de control CAS usa pesos 1, 2, 3, 4, … en el reloj de 10. Los pesos 2, 4, 5, 6 y 8 no son unidades mod 10, así que algunos errores se cuelan: el quinto dígito a la izquierda del dígito de control tiene peso 5, así que puede estar mal por 2 y nadie lo nota. Los químicos también se apoyan en otras verificaciones, como la fórmula y el nombre. El problema de Navegante 5 encuentra todos los puntos ciegos.</p></div>
 <div class="box tool"><h3>Estación de Campo</h3><p style="margin:0">Dónde se usan los dígitos de control: códigos de barras y libros, números de tarjeta, identificadores químicos, y un reloj de computadora que se acaba en 2038. <a class="btn" href="field.html#ch6">Abrir la Estación de Campo</a></p></div>
-<div class="box tool"><h3>Rincón del Estudio</h3><p style="margin:0">Inversos disfrazados: el <a href="cipher.html#affine">cifrado afín</a> multiplica letras en el reloj de 26, y una clave se puede deshacer exactamente cuando tiene inverso. Revuelve una imagen multiplicando las posiciones de los píxeles en la <a href="pixels.html#scramble">Sala de Píxeles</a>, y descubre por qué solo algunos multiplicadores se pueden desrevolver.</p></div>
+<div class="box tool"><h3>Rincón del Estudio</h3><p style="margin:0">Inversos disfrazados: el <a href="cipher.html#affine">cifrado afín</a> multiplica letras en el reloj de 26, y una clave se puede deshacer exactamente cuando tiene inverso. Revuelve una imagen multiplicando las posiciones de los píxeles en la <a href="studio.html#scramble">Sala de Píxeles</a>, y descubre por qué solo algunos multiplicadores se pueden desrevolver.</p></div>
 </div>
 </div></section>
 <section class="band" id="culture"><div class="wrap two">

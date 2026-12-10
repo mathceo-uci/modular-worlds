@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=6ec1c9ec35" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
 <link href="../hands.css?v=523d18459a" rel="stylesheet">
 <style>
 .dial{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:6px auto 0}
@@ -48,7 +48,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 </head>
 <body>
 <nav aria-label="Sezioni del capitolo" class="toc"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Approdo</a><a href="#explore">Esplora</a><a href="#prophecies">Profezie</a><a href="#theory">Aritmetica dell'orologio</a><a href="#remember">Cosa ricorda l'orologio</a><a href="#inverse">Disfare l'orologio</a><a href="#arena">Il Lucchetto dell'Orologiaio</a><a href="#digits">Cifre di controllo</a><a href="#luhn">Luhn</a><a href="#culture">Cultura</a><a href="#problems">Problemi</a><a href="#code">Missione codice</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diario di bordo</a><!-- /story:nav -->
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Approdo</a><a href="#explore">Esplora</a><a href="#prophecies">Profezie</a><a href="#theory">Aritmetica dell'orologio</a><a href="#remember">Cosa ricorda l'orologio</a><a href="#inverse">Disfare l'orologio</a><a href="#arena">Il Lucchetto dell'Orologiaio</a><a href="#boss">Boss</a><a href="#digits">Cifre di controllo</a><a href="#luhn">Luhn</a><a href="#culture">Cultura</a><a href="#problems">Problemi</a><a href="#code">Missione codice</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diario di bordo</a><!-- /story:nav -->
 </div></nav>
 <figure class="opener"><img alt="Acquerello del Porto dell'Orologio al tramonto: una catena di piccole isole rotonde in un mare verde acqua, ognuna sormontata da una torre dell'orologio il cui quadrante ha un numero diverso di tacche, 4, 7, 9, 10, 11 e 12. Ingranaggi d'ottone mezzi sommersi nelle secche fanno girare la marea. In primo piano, un cancello di pietra con una serratura a quadrante rotondo porta l'incisione: 3x ≡ 4 (mod 7). Un cartello sul molo dice: CLOCKWORK HARBOR, EVERY NUMBER COMES BACK AROUND (Porto dell'Orologio, ogni numero ritorna)." height="800" src="../art/ch6.jpg" width="1600"></figure>
 <header class="band hero" id="landing"><div class="wrap">
@@ -261,6 +261,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <ol aria-label="Mosse a questo cancello" class="log" id="llog"></ol>
 </div>
 </div></section>
+<section class="band" id="boss"><div class="wrap"><aside aria-labelledby="boss-h" class="box boss"><span class="nk">Problema boss</span><h3 id="boss-h">L'ultima porta del porto</h3><p>L'ultima porta del porto ha un quadrante da 50 tacche e tre iscrizioni: 35<i class="v">x</i> ≡ 10, 35<i class="v">x</i> ≡ 12 e 17<i class="v">x</i> ≡ 9 (mod 50). Per ciascuna, di' quante tacche la risolvono e trovale tutte, oppure dimostra che nessuna la risolve.</p><p class="small">Tutta la classe gioca contro El Gran Pesado: tutti gli equipaggi ci lavorano insieme, e quando tutti ce l'hanno, la terra successiva si apre sulla mappa della classe.</p><details><summary>Soluzioni</summary><p>gcd(35, 50) = 5 divide 10, quindi 35<i class="v">x</i> ≡ 10 ha 5 soluzioni (Teorema 6.7): dividi per 5 e ottieni 7<i class="v">x</i> ≡ 2 (mod 10); 7 · 3 = 21 ≡ 1, quindi <i class="v">x</i> ≡ 6 (mod 10): 6, 16, 26, 36, 46. 35<i class="v">x</i> ≡ 12 non ne ha, perché 5 non divide 12. gcd(17, 50) = 1 e 17 · 3 = 51 ≡ 1, quindi 17<sup>−1</sup> = 3 e <i class="v">x</i> ≡ 27 (verifica: 17 · 27 = 459 = 9 · 50 + 9).</p></details></aside></div></section>
 <section class="band" id="digits"><div class="wrap two">
 <div>
 <h2>Cifre di controllo: l'orologio che scova gli errori <span class="path core">Essenziale</span></h2>
@@ -316,7 +317,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <div class="box lab"><h3>Nota di laboratorio: numeri identificativi in laboratorio</h3>
 <p style="margin:0">La cifra di controllo CAS usa i pesi 1, 2, 3, 4, … sull'orologio da 10. I pesi 2, 4, 5, 6 e 8 non sono unità mod 10, quindi alcuni errori passano inosservati: la quinta cifra a sinistra della cifra di controllo ha peso 5, quindi può sbagliare di 2 senza che nessuno se ne accorga. I chimici si affidano anche ad altri controlli, come la formula e il nome. Il problema Navigatore 5 trova tutti i punti ciechi.</p></div>
 <div class="box tool"><h3>Stazione sul Campo</h3><p style="margin:0">Dove si usano le cifre di controllo: codici a barre e libri, numeri di carta, identificativi chimici, e un orologio dei computer che si esaurisce nel 2038. <a class="btn" href="field.html#ch6">Apri la Stazione sul Campo</a></p></div>
-<div class="box tool"><h3>Angolo dello Studio</h3><p style="margin:0">Inversi in incognito: il <a href="cipher.html#affine">cifrario affine</a> moltiplica le lettere sull'orologio da 26, e una chiave si può disfare esattamente quando ha un inverso. Mescola un'immagine moltiplicando le posizioni dei pixel nella <a href="pixels.html#scramble">Sala dei Pixel</a>, e scopri perché solo alcuni moltiplicatori si possono rimettere in ordine.</p></div>
+<div class="box tool"><h3>Angolo dello Studio</h3><p style="margin:0">Inversi in incognito: il <a href="cipher.html#affine">cifrario affine</a> moltiplica le lettere sull'orologio da 26, e una chiave si può disfare esattamente quando ha un inverso. Mescola un'immagine moltiplicando le posizioni dei pixel nella <a href="studio.html#scramble">Sala dei Pixel</a>, e scopri perché solo alcuni moltiplicatori si possono rimettere in ordine.</p></div>
 </div>
 </div></section>
 <section class="band" id="culture"><div class="wrap two">

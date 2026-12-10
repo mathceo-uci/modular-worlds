@@ -54,6 +54,15 @@ const SK=[
   return {q:`Fatore ${n} em primos. Digite assim: 2^3 * 3 * 5 (ou 2 2 2 3 5).`,f:[['factorization','',1]],ok:v=>{const t=norm(v[0]).replace(/[·×x]/g,'*');let prod=1;const parts=t.split(/[*\s]+/).filter(Boolean);if(!parts.length)return false;
     for(const p of parts){const m=p.match(/^(\d+)(?:\^(\d+))?$/);if(!m)return false;const b=+m[1],e=m[2]?+m[2]:1;if(!isP(b))return false;prod*=Math.pow(b,e)}return prod===n},
   sol:`${n} = ${fstr(f)}\nEle tem ${f.reduce((a,[,e])=>a*(e+1),1)} divisores (Corolário 5.6).`}}},
+{ch:'ch6',t:'Coloque no relógio',gen(){const m=R(5,13),a=pick([R(-300,-1),R(20,5000)]);const r=((a%m)+m)%m;const q=(a-r)/m;
+  return {q:`Onde cai ${a} no relógio de ${m}? Dê a marca de 0 a ${m-1}.`,f:[['marca no relógio','']],ok:x=>N(x[0])===r,
+  sol:`${a} = ${q<0?'('+q+')':q} · ${m} + ${r}, então ${a} ≡ ${r} (mod ${m}) (Teorema 6.1).`}}},
+{ch:'ch6',t:'Encontre o inverso',gen(){const m=pick([7,9,10,11,12,13,14,15,17,20,21,26]);const a=R(2,m-1);const g=gcd(a,m);const x=g===1?((egcd(a,m)[1]%m)+m)%m:null;
+  return {q:`Encontre o inverso de ${a} no relógio de ${m} (uma marca x de 1 a ${m-1} com ${a}x ≡ 1), ou digite nenhum.`,f:[['x ou nenhum','',1]],ok:v=>x===null?['none','ninguno','ninguna','nessuno','nenhum','nenhuma'].includes(norm(v[0])):N(v[0])===x,
+  sol:x===null?`gcd(${a}, ${m}) = ${g}, não 1, então ${a} não tem inverso mod ${m} (Teorema 6.5).`:`gcd(${a}, ${m}) = 1, então o inverso existe (Teorema 6.5).\n${a} · ${x} = ${a*x} = ${Math.floor(a*x/m)} · ${m} + 1, então ${a}⁻¹ ≡ ${x} (mod ${m}).`}}},
+{ch:'ch6',t:'Abra o portão',gen(){const m=pick([8,9,10,12,14,15,18,20]);const a=R(2,m-1),b=R(0,m-1);const g=gcd(a,m);const sols=[];for(let x=0;x<m;x++)if((a*x-b)%m===0)sols.push(x);
+  return {q:`Quantas marcas x do relógio de ${m} resolvem ${a}x ≡ ${b} (mod ${m})? Digite 0 se não houver nenhuma.`,f:[['número de soluções','']],ok:v=>N(v[0])===sols.length,
+  sol:`gcd(${a}, ${m}) = ${g}. `+(b%g?`${g} não divide ${b}, então não há soluções (Teorema 6.7).`:`${g} divide ${b}, então há exatamente ${g} soluções (Teorema 6.7): ${sols.join(', ')}.`)}}},
 {ch:'ch7',t:'Leia dois relógios',gen(){const ps=[[3,5],[4,7],[5,6],[3,8],[7,9],[4,9],[5,8],[4,6],[6,10],[6,9],[8,12]];const [m,n]=pick(ps);const a=R(0,m-1),b=R(0,n-1);const g=gcd(m,n),L=m*n/g;let x=null;for(let t=0;t<L;t++)if(t%m===a&&t%n===b){x=t;break}
   return {q:`Encontre o menor x ≥ 0 com x ≡ ${a} (mod ${m}) e x ≡ ${b} (mod ${n}), ou digite never (nunca).`,f:[['x ou never (nunca)','',1]],ok:v=>x===null?norm(v[0])==='never':N(v[0])===x,
   sol:`gcd(${m}, ${n}) = ${g}`+(x===null?`, e ${g} não divide ${a} − ${b}: nunca (Teorema 7.3).`:`, que divide ${a} − ${b}.\nListe x ≡ ${b} (mod ${n}): ${Array.from({length:Math.min(8,L/n)},(_,i)=>b+i*n).join(', ')}, …\nO primeiro ≡ ${a} (mod ${m}) é ${x}. Todas as soluções: x ≡ ${x} (mod ${L}).`)}}},

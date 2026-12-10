@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=6ec1c9ec35" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
 <link href="../hands.css?v=523d18459a" rel="stylesheet">
 <style>
 .dance{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;align-items:flex-start;min-height:110px;padding:16px;background:var(--panel);border-radius:12px}
@@ -54,7 +54,7 @@
 </head>
 <body>
 <nav aria-label="Seções do capítulo" class="toc"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#prologue">Prólogo</a><a href="#landing">Desembarque</a><a href="#prophecies">Profecias</a><a href="#t1">Pares</a><a href="#t2">Piso quebrado</a><a href="#t3">Diagonal</a><a href="#t4">Caixas</a><a href="#t5">Cem portas</a><a href="#mod3">Trios (mod 3)</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#studio">Ateliê</a><a href="#code">Missão de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diário de bordo</a><!-- /story:nav -->
+<a class="brand" href="index.html">Modular Worlds</a><a href="#prologue">Prólogo</a><a href="#landing">Desembarque</a><a href="#prophecies">Profecias</a><a href="#t1">Pares</a><a href="#t2">Piso quebrado</a><a href="#t3">Diagonal</a><a href="#t4">Caixas</a><a href="#t5">Cem portas</a><a href="#boss">Chefão</a><a href="#mod3">Trios (mod 3)</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#studio">Ateliê</a><a href="#code">Missão de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diário de bordo</a><!-- /story:nav -->
 </div></nav>
 <figure class="opener"><img alt="Aquarela do Salão das Cem Portas ao pôr do sol: uma longa parede de portas em arco, numeradas e de cores vivas, some ao longe; as portas 1, 4 e 9 estão abertas e, na frente, uma praça quadriculada está sem dois ladrilhos de cantos opostos. Bandeirinhas de papel picado cruzam o céu." height="800" src="../art/ch0.jpg" width="1600"></figure>
 <!-- prologue -->
@@ -327,6 +327,7 @@
 </div>
 </div></section>
 <section class="band"><div class="wrap"><h2>Teste-se: as portas abertas</h2><div class="box cy"><h3>Teste-se</h3><p class="small" style="margin:0 0 4px">Digite uma resposta e aperte Conferir. Aparece uma dica se ainda não estiver certo.</p><div class="cyq" data-a="9" data-hint="Forme os pares: 1·36, 2·18, 3·12, 4·9, e 6·6 forma par consigo mesmo." data-kind="num" data-show="9: 1, 2, 3, 4, 6, 9, 12, 18, 36"><label for="cy7">Quantos divisores 36 tem?</label><div class="row2"><input autocomplete="off" id="cy7"><button class="ck">Conferir</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="fechada" data-hint="Uma porta termina aberta exatamente quando seu número é um quadrado perfeito." data-kind="word" data-show="fechada: 50 não é um quadrado, então tem um número par de divisores"><label for="cy8">Porta 50: aberta ou fechada no final?</label><div class="row2"><input autocomplete="off" id="cy8"><button class="ck">Conferir</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="4" data-hint="Exatamente 3 divisores: 1, p e p², para um primo p." data-kind="num" data-show="4: as portas 4, 9, 25 e 49"><label for="cy9">Quantos números de porta de 1 a 100 têm exatamente 3 divisores?</label><div class="row2"><input autocomplete="off" id="cy9"><button class="ck">Conferir</button></div><div aria-live="polite" class="fb"></div></div></div></div></section>
+<section class="band" id="boss"><div class="wrap"><aside aria-labelledby="boss-h" class="box boss"><span class="nk">Problema chefão</span><h3 id="boss-h">A dança que não pode acontecer</h3><p>El Gran Pesado anuncia a dança de encerramento: 7 pessoas, e cada uma vai dançar com exatamente 3 parceiros, uma vez com cada. Demonstre que essa dança nunca pode acontecer. Depois demonstre a regra geral: em qualquer dança, o número de pessoas com um número ímpar de parceiros é par.</p><p class="small">A turma toda joga contra El Gran Pesado: todas as tripulações trabalham juntas, e quando todas resolvem, a próxima terra se abre no mapa da turma.</p><details><summary>Gabarito</summary><p>Conte os pares duas vezes, uma a partir de cada pessoa: os números de parceiros somam 2 × (número de pares), um número par (é a regra do aperto de mãos, Teorema 0.1′). Sete pessoas com 3 parceiros cada dão 7 · 3 = 21, que é ímpar: contradição. Em geral, os números pares somam um número par, então os ímpares também precisam somar par, e uma soma de ímpares é par só quando há uma quantidade par deles (Teorema 0.1).</p></details></aside></div></section>
 <section class="band trial alt" id="mod3"><div class="wrap two">
 <div>
 <div class="kicker">Missão extra · antes de o navio partir</div>

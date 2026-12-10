@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=6ec1c9ec35" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
 <link href="../hands.css?v=523d18459a" rel="stylesheet">
 <link href="../whatif.css?v=1bc66bfaf7" rel="stylesheet">
 <style>
@@ -37,7 +37,7 @@
 </head>
 <body>
 <nav aria-label="Seções do capítulo" class="toc"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Desembarque</a><a href="#explore">Explore</a><a href="#prophecies">Profecias</a><a href="#theory">Dois relógios ao mesmo tempo</a><a href="#whatif">E se…?</a><a href="#ledger">O livro de registros</a><a href="#general">Quando os relógios discordam</a><a href="#cicadas">Floresta das cigarras</a><a href="#round">A Roda Calendárica</a><a href="#arena">Número escondido</a><a href="#roots">Partindo um relógio</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#code">Missão de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diário de bordo</a><!-- /story:nav -->
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Desembarque</a><a href="#explore">Explore</a><a href="#prophecies">Profecias</a><a href="#theory">Dois relógios ao mesmo tempo</a><a href="#whatif">E se…?</a><a href="#ledger">O livro de registros</a><a href="#general">Quando os relógios discordam</a><a href="#cicadas">Floresta das cigarras</a><a href="#round">A Roda Calendárica</a><a href="#arena">Número escondido</a><a href="#boss">Chefão</a><a href="#roots">Partindo um relógio</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#code">Missão de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diário de bordo</a><!-- /story:nav -->
 </div></nav>
 <figure class="opener"><img alt="Aquarela das Ilhas do Calendário pela manhã: uma cidade portuária de blocos coloridos e planos sob um céu rosa e lavanda, com uma torre de pedra em degraus no meio. A torre tem dois mostradores redondos lado a lado, um menor com 260 marcas e um maior com 365 marcas, ligados por uma faixa de dentes de engrenagem encaixados. Duas torres menores na margem mostram mostradores de 4 e 6 marcas. Barquinhos em forma de tigela flutuam num mar azul em primeiro plano, e um disco de sol amarelo paira sobre a torre. Uma placa no píer diz: ILHAS DO CALENDÁRIO, DOIS RELÓGIOS, UM DIA." height="800" src="../art/ch7.jpg" width="1600"></figure>
 <header class="band hero" id="landing"><div class="wrap">
@@ -194,7 +194,7 @@
 </div>
 </div></section>
 <section class="band alt" id="ledger"><div class="wrap">
-<h2>E se…? Reescreva o livro de registros do porto <span class="path core">Essencial</span></h2>
+<h2>E se…? Reescreva o livro de registros do porto <span class="path ext">Semestre</span></h2>
 <p>Mude uma entrada do registro (uma marca ou um mostrador), preveja quais dias a nova página lista e depois veja ela se preencher. Organize a grade em 12 colunas e toda página fica em colunas. Revise sua conjectura e depois veja por quê. No segundo modo, leia uma página e encontre a regra que a escreveu; algumas páginas têm mais de uma resposta, e uma página está vazia.</p>
 <div class="wi" id="whatif-ledger"><p class="small">Este laboratório precisa de JavaScript.</p></div>
 </div></section>
@@ -294,6 +294,7 @@
 <ol aria-label="Perguntas e respostas neste portão" class="log" id="hlog"></ol>
 </div>
 </div></section>
+<section class="band" id="boss"><div class="wrap"><aside aria-labelledby="boss-h" class="box boss"><span class="nk">Problema chefão</span><h3 id="boss-h">O porto de Sunzi</h3><p>Um número de navios deixa 2 de sobra quando contado de três em três, 3 de cinco em cinco e 2 de sete em sete. Encontre todos esses números. Depois El Gran Pesado escreve mais dois registros: <i class="v">x</i> ≡ 3 (mod 4) com <i class="v">x</i> ≡ 5 (mod 6), e <i class="v">x</i> ≡ 2 (mod 4) com <i class="v">x</i> ≡ 3 (mod 6). Resolva cada um por completo, ou demonstre que não tem solução.</p><p class="small">A turma toda joga contra El Gran Pesado: todas as tripulações trabalham juntas, e quando todas resolvem, a próxima terra se abre no mapa da turma.</p><details><summary>Gabarito</summary><p>O primeiro é o problema de Sunzi: 23 funciona (23 = 7 · 3 + 2 = 4 · 5 + 3 = 3 · 7 + 2), e como 3, 5, 7 são coprimos dois a dois, as soluções são 23 + 105<i class="v">k</i> (Corolário 7.4). Segundo: mdc(4, 6) = 2 divide 5 − 3, então há uma classe mod 12 (Teorema 7.3), e 11 funciona: <i class="v">x</i> ≡ 11 (mod 12). Terceiro: 2 não divide 3 − 2, então não há solução: o primeiro registro diz que <i class="v">x</i> é par, e o segundo que é ímpar.</p></details></aside></div></section>
 <section class="band alt" id="roots"><div class="wrap two">
 <div>
 <h2 id="std-crtiso">Missão extra: partindo um relógio <a class="std" href="glossary.html#g-crtiso"><span class="std-k">nome padrão</span> ℤ/<i class="v">mn</i>ℤ ≅ ℤ/<i class="v">m</i>ℤ × ℤ/<i class="v">n</i>ℤ</a> <span class="path ext">Semestre</span></h2>

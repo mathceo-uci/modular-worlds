@@ -3,7 +3,7 @@
 {"en": "<a class=\"brand\" href=\"index.html\">Modular Worlds</a><a href=\"#labs\">The labs</a><a href=\"#rooms\">The rooms</a><a href=\"index.html#map\">Chapters</a>", "tr": "<a class=\"brand\" href=\"index.html\">Modular Worlds</a><a href=\"#labs\">Los laboratorios</a><a href=\"#rooms\">Las salas</a><a href=\"index.html#map\">Capítulos</a>", "k": "seg"},
 {"en": "Modular Worlds", "tr": "Modular Worlds", "k": "seg"},
 {"en": "The labs and the rooms", "tr": "Los laboratorios y las salas", "k": "seg"},
-{"en": "Below deck, the ship has three labs for learning and seven rooms for making and playing. Each room is named for one thing you do there, and each card says which chapters it goes with. The earliest rooms need nothing beyond Chapter 0.", "tr": "Bajo cubierta, el barco tiene tres laboratorios para aprender y siete salas para crear y jugar. Cada sala lleva el nombre de una cosa que haces ahí, y cada tarjeta dice con qué capítulos va. Las primeras salas no necesitan nada más allá del Capítulo 0.", "k": "seg"},
+{"en": "Below deck, the ship has three labs for learning, the Spinner Calculator for watching arithmetic land, and seven rooms for making and playing. Each room is named for one thing you do there, and each card says which chapters it goes with. The earliest rooms need nothing beyond Chapter 0.", "tr": "Bajo cubierta, el barco tiene tres laboratorios para aprender, la ruleta calculadora para ver caer la aritmética, y siete salas para crear y jugar. Cada sala lleva el nombre de una cosa que haces ahí, y cada tarjeta dice con qué capítulos va. Las primeras salas no necesitan nada más allá del Capítulo 0.", "k": "seg"},
 {"en": "Keep what you make", "tr": "Guarda lo que hagas", "k": "seg"},
 {"en": "Most rooms have a <b>Make a still</b> button. Save your favourite piece and turn it into a card in the Artists’ Studio’s Gallery for your crew’s show.", "tr": "Casi todas las salas tienen un botón <b>Hacer una imagen fija</b>. Guarda tu pieza favorita y conviértela en una tarjeta en la Galería del Estudio de los Artistas para la exposición de tu tripulación.", "k": "seg"},
 {"en": "The labs", "tr": "Los laboratorios", "k": "seg"},
@@ -14,7 +14,6 @@
 {"en": "<b>Where it is used.</b> Field cards for every chapter: parity bits, gear teeth, leap years, hash tables, cicadas.", "tr": "<b>Dónde se usa.</b> Tarjetas de campo para cada capítulo: bits de paridad, dientes de engranajes, años bisiestos, tablas hash, cigarras.", "k": "seg"},
 {"en": "The Practice Deck", "tr": "El Mazo de Práctica", "k": "seg"},
 {"en": "<b>Every answer talks back to you!</b> Fresh problems for every skill, checked instantly, with worked solutions.", "tr": "<b>¡Cada respuesta te contesta!</b> Problemas nuevos para cada habilidad, revisados al instante, con soluciones resueltas.", "k": "seg"},
-{"en": "<span class=\"ch\">Chapters 0–5, 7 and 8</span>", "tr": "<span class=\"ch\">Capítulos 0–5, 7 y 8</span>", "k": "seg"},
 {"en": "The Spinner Calculator", "tr": "La ruleta calculadora", "k": "seg"},
 {"en": "<b>Watch it land.</b> Pick <i>n</i>, then add, subtract and multiply by walking a pin around the wheel. Full laps vanish; hops draw stars. EN/ES.", "tr": "<b>Mira dónde cae.</b> Elige <i>n</i> y luego suma, resta y multiplica caminando con un alfiler alrededor de la rueda. Las vueltas completas desaparecen; los saltos dibujan estrellas. EN/ES.", "k": "seg"},
 {"en": "<span class=\"ch\">Chapter 6</span>", "tr": "<span class=\"ch\">Capítulo 6</span>", "k": "seg"},
@@ -39,5 +38,7 @@
 {"en": "<span class=\"ch\">Chapters 6 and 9</span>", "tr": "<span class=\"ch\">Capítulos 6 y 9</span>", "k": "seg"},
 {"en": "<a href=\"index.html\">← Contents</a><a href=\"studio.html\">The Artists’ Studio →</a>", "tr": "<a href=\"index.html\">← Contenido</a><a href=\"studio.html\">El Estudio de los Artistas →</a>", "k": "seg"},
 {"en": "Modular Worlds · The labs and the rooms · draft · UCI Math CEO<br><span class=\"credit\">Watercolor style after Roberto Forero's illustrations for Math CEO.</span>", "tr": "Modular Worlds · Los laboratorios y las salas · borrador · UCI Math CEO<br><span class=\"credit\">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span>", "k": "seg"},
-{"en": "Rooms", "tr": "Salas", "k": "attr"}
+{"en": "Rooms", "tr": "Salas", "k": "attr"},
+{"en": "Below deck, the ship has three labs for learning and seven rooms for making and playing. Each room is named for one thing you do there, and each card says which chapters it goes with. The earliest rooms need nothing beyond Chapter 0.", "tr": "Bajo cubierta, el barco tiene tres laboratorios para aprender y siete salas para crear y jugar. Cada sala lleva el nombre de una cosa que haces ahí, y cada tarjeta dice con qué capítulos va. Las primeras salas no necesitan nada más allá del Capítulo 0.", "k": "seg", "gone": true},
+{"en": "<span class=\"ch\">Chapters 0–5, 7 and 8</span>", "tr": "<span class=\"ch\">Capítulos 0–5, 7 y 8</span>", "k": "seg", "gone": true}
 ]

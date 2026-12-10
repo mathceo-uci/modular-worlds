@@ -1,6 +1,6 @@
 [
 {"en": "The Practice Deck", "tr": "Il Mazzo di Esercizi", "k": "seg"},
-{"en": "<a class=\"brand\" href=\"index.html\">Modular Worlds</a><a href=\"#ch0\">Ch 0</a><a href=\"#ch1\">Ch 1</a><a href=\"#ch2\">Ch 2</a><a href=\"#ch3\">Ch 3</a><a href=\"#ch4\">Ch 4</a><a href=\"#ch5\">Ch 5</a><a href=\"#ch7\">Ch 7</a><a href=\"#ch8\">Ch 8</a><a href=\"rooms.html\">Labs and rooms</a>", "tr": "<a class=\"brand\" href=\"index.html\">Modular Worlds</a><a href=\"#ch0\">Cap. 0</a><a href=\"#ch1\">Cap. 1</a><a href=\"#ch2\">Cap. 2</a><a href=\"#ch3\">Cap. 3</a><a href=\"#ch4\">Cap. 4</a><a href=\"#ch5\">Cap. 5</a><a href=\"#ch7\">Cap. 7</a><a href=\"#ch8\">Cap. 8</a><a href=\"rooms.html\">Laboratori e sale</a>", "k": "seg"},
+{"en": "<a class=\"brand\" href=\"index.html\">Modular Worlds</a><a href=\"#ch0\">Ch 0</a><a href=\"#ch1\">Ch 1</a><a href=\"#ch2\">Ch 2</a><a href=\"#ch3\">Ch 3</a><a href=\"#ch4\">Ch 4</a><a href=\"#ch5\">Ch 5</a><a href=\"#ch6\">Ch 6</a><a href=\"#ch7\">Ch 7</a><a href=\"#ch8\">Ch 8</a><a href=\"rooms.html\">Labs and rooms</a>", "tr": "<a class=\"brand\" href=\"index.html\">Modular Worlds</a><a href=\"#ch0\">Cap. 0</a><a href=\"#ch1\">Cap. 1</a><a href=\"#ch2\">Cap. 2</a><a href=\"#ch3\">Cap. 3</a><a href=\"#ch4\">Cap. 4</a><a href=\"#ch5\">Cap. 5</a><a href=\"#ch6\">Cap. 6</a><a href=\"#ch7\">Cap. 7</a><a href=\"#ch8\">Cap. 8</a><a href=\"rooms.html\">Laboratori e sale</a>", "k": "seg"},
 {"en": "The labs", "tr": "I laboratori", "k": "seg"},
 {"en": "Before every landing, the crew drills on deck. Each card below makes a fresh problem every time you press <b>New problem</b>, checks your answer instantly, and shows a worked solution when you want one.", "tr": "Prima di ogni approdo, l'equipaggio si allena sul ponte. Ogni carta qui sotto crea un problema nuovo ogni volta che premi <b>Nuovo problema</b>, verifica subito la tua risposta e ti mostra una soluzione svolta quando la vuoi.", "k": "seg"},
 {"en": "How to use it", "tr": "Come si usa", "k": "seg"},
@@ -17,11 +17,14 @@
 {"en": "<a href=\"ch4.html\">Back to the chapter</a>", "tr": "<a href=\"ch4.html\">Torna al capitolo</a>", "k": "seg"},
 {"en": "Chapter 5 · Prime Peaks", "tr": "Capitolo 5 · Le Vette Prime", "k": "seg"},
 {"en": "<a href=\"ch5.html\">Back to the chapter</a>", "tr": "<a href=\"ch5.html\">Torna al capitolo</a>", "k": "seg"},
+{"en": "Chapter 6 · Clockwork Harbor", "tr": "Capitolo 6 · Il Porto dell'Orologio", "k": "seg"},
+{"en": "<a href=\"ch6.html\">Back to the chapter</a>", "tr": "<a href=\"ch6.html\">Torna al capitolo</a>", "k": "seg"},
 {"en": "Chapter 7 · The Calendar Isles", "tr": "Capitolo 7 · Le Isole del Calendario", "k": "seg"},
 {"en": "<a href=\"ch7.html\">Back to the chapter</a>", "tr": "<a href=\"ch7.html\">Torna al capitolo</a>", "k": "seg"},
 {"en": "Chapter 8 · Fermat's Lighthouse", "tr": "Capitolo 8 · Il Faro di Fermat", "k": "seg"},
 {"en": "<a href=\"ch8.html\">Back to the chapter</a>", "tr": "<a href=\"ch8.html\">Torna al capitolo</a>", "k": "seg"},
 {"en": "<a href=\"rooms.html\">← Labs and rooms</a><a href=\"index.html\">Contents →</a>", "tr": "<a href=\"rooms.html\">← Laboratori e sale</a><a href=\"index.html\">Indice →</a>", "k": "seg"},
 {"en": "Modular Worlds · The Practice Deck · draft · UCI Math CEO", "tr": "Modular Worlds · Il Mazzo di Esercizi · bozza · UCI Math CEO", "k": "seg"},
-{"en": "Practice Deck sections", "tr": "Sezioni del Mazzo di Esercizi", "k": "attr"}
+{"en": "Practice Deck sections", "tr": "Sezioni del Mazzo di Esercizi", "k": "attr"},
+{"en": "<a class=\"brand\" href=\"index.html\">Modular Worlds</a><a href=\"#ch0\">Ch 0</a><a href=\"#ch1\">Ch 1</a><a href=\"#ch2\">Ch 2</a><a href=\"#ch3\">Ch 3</a><a href=\"#ch4\">Ch 4</a><a href=\"#ch5\">Ch 5</a><a href=\"#ch7\">Ch 7</a><a href=\"#ch8\">Ch 8</a><a href=\"rooms.html\">Labs and rooms</a>", "tr": "<a class=\"brand\" href=\"index.html\">Modular Worlds</a><a href=\"#ch0\">Cap. 0</a><a href=\"#ch1\">Cap. 1</a><a href=\"#ch2\">Cap. 2</a><a href=\"#ch3\">Cap. 3</a><a href=\"#ch4\">Cap. 4</a><a href=\"#ch5\">Cap. 5</a><a href=\"#ch7\">Cap. 7</a><a href=\"#ch8\">Cap. 8</a><a href=\"rooms.html\">Laboratori e sale</a>", "k": "seg", "gone": true}
 ]

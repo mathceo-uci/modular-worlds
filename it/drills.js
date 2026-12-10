@@ -54,6 +54,15 @@ const SK=[
   return {q:`Fattorizza ${n} in primi. Scrivilo così: 2^3 * 3 * 5 (oppure 2 2 2 3 5).`,f:[['factorization','',1]],ok:v=>{const t=norm(v[0]).replace(/[·×x]/g,'*');let prod=1;const parts=t.split(/[*\s]+/).filter(Boolean);if(!parts.length)return false;
     for(const p of parts){const m=p.match(/^(\d+)(?:\^(\d+))?$/);if(!m)return false;const b=+m[1],e=m[2]?+m[2]:1;if(!isP(b))return false;prod*=Math.pow(b,e)}return prod===n},
   sol:`${n} = ${fstr(f)}\nHa ${f.reduce((a,[,e])=>a*(e+1),1)} divisori (Corollario 5.6).`}}},
+{ch:'ch6',t:'Mettilo sull\'orologio',gen(){const m=R(5,13),a=pick([R(-300,-1),R(20,5000)]);const r=((a%m)+m)%m;const q=(a-r)/m;
+  return {q:`Dove cade ${a} sull'orologio da ${m}? Scrivi la tacca da 0 a ${m-1}.`,f:[['tacca sull\'orologio','']],ok:x=>N(x[0])===r,
+  sol:`${a} = ${q<0?'('+q+')':q} · ${m} + ${r}, quindi ${a} ≡ ${r} (mod ${m}) (Teorema 6.1).`}}},
+{ch:'ch6',t:'Trova l\'inverso',gen(){const m=pick([7,9,10,11,12,13,14,15,17,20,21,26]);const a=R(2,m-1);const g=gcd(a,m);const x=g===1?((egcd(a,m)[1]%m)+m)%m:null;
+  return {q:`Trova l'inverso di ${a} sull'orologio da ${m} (una tacca x da 1 a ${m-1} con ${a}x ≡ 1), oppure scrivi nessuno.`,f:[['x o nessuno','',1]],ok:v=>x===null?['none','ninguno','ninguna','nessuno','nenhum','nenhuma'].includes(norm(v[0])):N(v[0])===x,
+  sol:x===null?`gcd(${a}, ${m}) = ${g}, non 1, quindi ${a} non ha inverso mod ${m} (Teorema 6.5).`:`gcd(${a}, ${m}) = 1, quindi l'inverso esiste (Teorema 6.5).\n${a} · ${x} = ${a*x} = ${Math.floor(a*x/m)} · ${m} + 1, quindi ${a}⁻¹ ≡ ${x} (mod ${m}).`}}},
+{ch:'ch6',t:'Apri la porta',gen(){const m=pick([8,9,10,12,14,15,18,20]);const a=R(2,m-1),b=R(0,m-1);const g=gcd(a,m);const sols=[];for(let x=0;x<m;x++)if((a*x-b)%m===0)sols.push(x);
+  return {q:`Quante tacche x dell'orologio da ${m} risolvono ${a}x ≡ ${b} (mod ${m})? Scrivi 0 se non ce ne sono.`,f:[['numero di soluzioni','']],ok:v=>N(v[0])===sols.length,
+  sol:`gcd(${a}, ${m}) = ${g}. `+(b%g?`${g} non divide ${b}, quindi non ci sono soluzioni (Teorema 6.7).`:`${g} divide ${b}, quindi ci sono esattamente ${g} soluzioni (Teorema 6.7): ${sols.join(', ')}.`)}}},
 {ch:'ch7',t:'Leggi due orologi',gen(){const ps=[[3,5],[4,7],[5,6],[3,8],[7,9],[4,9],[5,8],[4,6],[6,10],[6,9],[8,12]];const [m,n]=pick(ps);const a=R(0,m-1),b=R(0,n-1);const g=gcd(m,n),L=m*n/g;let x=null;for(let t=0;t<L;t++)if(t%m===a&&t%n===b){x=t;break}
   return {q:`Trova il più piccolo x ≥ 0 con x ≡ ${a} (mod ${m}) e x ≡ ${b} (mod ${n}), oppure scrivi never (mai).`,f:[['x o never (mai)','',1]],ok:v=>x===null?norm(v[0])==='never':N(v[0])===x,
   sol:`gcd(${m}, ${n}) = ${g}`+(x===null?`, e ${g} non divide ${a} − ${b}: never, mai (Teorema 7.3).`:`, che divide ${a} − ${b}.\nElenca x ≡ ${b} (mod ${n}): ${Array.from({length:Math.min(8,L/n)},(_,i)=>b+i*n).join(', ')}, …\nIl primo ≡ ${a} (mod ${m}) è ${x}. Tutte le soluzioni: x ≡ ${x} (mod ${L}).`)}}},

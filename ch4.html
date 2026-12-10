@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="book.css?v=6ec1c9ec35">
+<link rel="stylesheet" href="book.css?v=1ad5849aa3">
 <link rel="stylesheet" href="hands.css?v=523d18459a">
 <style>
 .tolls{display:grid;gap:4px;margin:10px 0}
@@ -36,7 +36,7 @@
 <body>
 
 <nav class="toc" aria-label="Chapter sections"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Landing</a><a href="#explore">Explore</a><a href="#prophecies">Prophecies</a><a href="#theory">Every solution</a><a href="#tolls">The toll theorem</a><a href="#arena">Arena</a><a href="#culture">Culture</a><a href="#problems">Problems</a><a href="#code">Code quest</a><a href="#logbook">Logbook</a><!-- story:nav --><a href="#shiplog">Ship's log</a><!-- /story:nav -->
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Landing</a><a href="#explore">Explore</a><a href="#prophecies">Prophecies</a><a href="#theory">Every solution</a><a href="#toll-theorem">The toll theorem</a><a href="#arena">Arena</a><a href="#boss">Boss</a><a href="#culture">Culture</a><a href="#problems">Problems</a><a href="#code">Code quest</a><a href="#logbook">Logbook</a><!-- story:nav --><a href="#shiplog">Ship's log</a><!-- /story:nav -->
 </div></nav>
 
 <figure class="opener"><img src="art/ch4.jpg" width="1600" height="800" alt="Watercolor of the Diophantine Delta at a misty sunrise: winding channels between reed islands, ferries flying black flags, and a dock sign: FIVES AND SEVENS ONLY, NO CHANGE, with two gold coins marked 5 and 7."></figure>
@@ -146,7 +146,7 @@ oxygen:   2y = 2z + w</div>
 <section class="band"><div class="wrap"><h2>Worked examples and check yourself</h2><div class="exgrid"><div class="ex"><h3>Example 4.1: every solution</h3><p><b>Question.</b> Find all integer solutions of 5<i class="v">x</i> + 7<i class="v">y</i> = 1.</p><p><b>Solution.</b> One solution is (3, −2). By Theorem 4.2 all of them are <i class="v">x</i> = 3 + 7<i class="v">t</i>, <i class="v">y</i> = −2 − 5<i class="v">t</i>, for any integer <i class="v">t</i>.</p></div><div class="ex"><h3>Example 4.2: the nonnegative ones</h3><p><b>Question.</b> Find all solutions of 5<i class="v">x</i> + 7<i class="v">y</i> = 100 with <i class="v">x</i>, <i class="v">y</i> ≥ 0.</p><p><b>Solution.</b> Multiply Example 4.1 by 100: (300, −200), so <i class="v">x</i> = 300 + 7<i class="v">t</i>, <i class="v">y</i> = −200 − 5<i class="v">t</i>. We need <i class="v">y</i> ≥ 0, so <i class="v">t</i> ≤ −40, and <i class="v">x</i> ≥ 0, so <i class="v">t</i> ≥ −42. Three answers: (6, 10), (13, 5), (20, 0).</p></div><div class="ex"><h3>Example 4.3: no solutions at all</h3><p><b>Question.</b> Solve 4<i class="v">x</i> + 6<i class="v">y</i> = 9.</p><p><b>Solution.</b> The left side is always even and 9 is odd. In general: gcd(4, 6) = 2 does not divide 9, so there are no integer solutions.</p></div></div><div class="box cy"><h3>Check yourself</h3><p class="small" style="margin:0 0 4px">Type an answer and press Check. A hint appears if it is not right yet.</p><div class="cyq" data-kind="word" data-a="yes" data-hint="Does gcd(9, 12) divide 30?" data-show="yes: gcd(9, 12) = 3 divides 30 (for example x = 2, y = 1)"><label for="cy22">Does 9<i class="v">x</i> + 12<i class="v">y</i> = 30 have integer solutions? (yes or no)</label><div class="row2"><input id="cy22" autocomplete="off"><button class="ck">Check</button></div><div class="fb" aria-live="polite"></div></div><div class="cyq" data-kind="num" data-a="3" data-hint="Try y = 0, 3, 6: y must make 30 − 5y a multiple of 3." data-show="3: (10, 0), (5, 3), (0, 6)"><label for="cy23">How many solutions does 3<i class="v">x</i> + 5<i class="v">y</i> = 30 have with <i class="v">x</i>, <i class="v">y</i> ≥ 0?</label><div class="row2"><input id="cy23" autocomplete="off"><button class="ck">Check</button></div><div class="fb" aria-live="polite"></div></div><div class="cyq" data-kind="num" data-a="23" data-hint="Corollary 4.4: ab − a − b." data-show="23 = 36 − 4 − 9"><label for="cy24">With coins of 4 and 9, what is the largest toll you cannot pay?</label><div class="row2"><input id="cy24" autocomplete="off"><button class="ck">Check</button></div><div class="fb" aria-live="polite"></div></div><div class="cyq" data-kind="num" data-a="12" data-hint="(a − 1)(b − 1)/2." data-show="12 = 3 · 8 / 2"><label for="cy25">…and how many tolls can you not pay?</label><div class="row2"><input id="cy25" autocomplete="off"><button class="ck">Check</button></div><div class="fb" aria-live="polite"></div></div></div></div></section>
 
 
-<section class="band alt" id="tolls"><div class="wrap two">
+<section class="band alt" id="toll-theorem"><div class="wrap two">
 <div>
 <h2>The toll theorem <span class="path core">Core</span></h2>
 <p>From now on the coins <i class="v">a</i>, <i class="v">b</i> are coprime, and a toll is <b>payable</b> if <i class="v">t</i> = <i class="v">ax</i> + <i class="v">by</i> with <i class="v">x</i>, <i class="v">y</i> ≥ 0. Write <i class="v">N</i> = <i class="v">ab</i> − <i class="v">a</i> − <i class="v">b</i>; for the Delta, <i class="v">N</i> = 35 − 5 − 7 = 23.</p>
@@ -191,6 +191,8 @@ oxygen:   2y = 2z + w</div>
 <ol class="log" id="mlog" aria-label="Move history"></ol>
 </div>
 </div></section>
+<section class="band" id="boss"><div class="wrap"><aside class="box boss" aria-labelledby="boss-h"><span class="nk">Boss Problem</span><h3 id="boss-h">The new mint</h3><p>The Delta switches to coins of 7 and 11. Find the largest toll nobody can pay and prove it, count all the unpayable tolls, and find every way to pay a toll of 100 (with no change given back).</p><p class="small">The whole class plays against El Gran Pesado: every crew works on it together, and when every crew has it, the next land opens on the class map.</p><details><summary>Answer key</summary><p>By Sylvester's theorem (Corollary 4.4) the largest unpayable toll is 7 · 11 − 7 − 11 = 59, and there are (7 − 1)(11 − 1)/2 = 30 unpayable tolls. For 100 = 7<i class="v">x</i> + 11<i class="v">y</i> with <i class="v">x</i>, <i class="v">y</i> ≥ 0, try <i class="v">y</i> = 0, 1, …, 9: only <i class="v">y</i> = 4 leaves a multiple of 7 (100 − 44 = 56), so the only way is 8 coins of 7 and 4 coins of 11. By Theorem 4.2 the next solution would have <i class="v">y</i> = 11, which is too many.</p></details></aside></div></section>
+
 
 <section class="band alt" id="culture"><div class="wrap two">
 <div>

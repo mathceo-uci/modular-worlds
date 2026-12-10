@@ -8,12 +8,12 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=6ec1c9ec35" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
 <link href="../hands.css?v=523d18459a" rel="stylesheet">
 </head>
 <body>
 <nav aria-label="Secciones del capítulo" class="toc"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Desembarco</a><a href="#explore">Explora</a><a href="#prophecies">Profecías</a><a href="#theory">Teoría</a><a href="#arena">Arena</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#studio">Estudio</a><a href="#code">Misión de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Bitácora del barco</a><!-- /story:nav -->
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Desembarco</a><a href="#explore">Explora</a><a href="#prophecies">Profecías</a><a href="#theory">Teoría</a><a href="#arena">Arena</a><a href="#boss">Jefe</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#studio">Estudio</a><a href="#code">Misión de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Bitácora del barco</a><!-- /story:nav -->
 </div></nav>
 <figure class="opener"><img alt="Acuarela de la Forja de Euclides de noche: un cielo morado estrellado y luna llena sobre una playa de arena negra. Un marco de madera sostiene una balanza de dos platillos: una pequeña cuenta dorada está sola en el platillo izquierdo, que cuelga bajo, y el platillo derecho está vacío. Debajo, pesas O rojas y pesas N azules esperan en la arena, todavía sin colocar. En el acantilado de la derecha, una forja brilla naranja y lanza chispas." height="800" src="../art/ch3.jpg" width="1600"></figure>
 <header class="band hero" id="landing"><div class="wrap">
@@ -156,6 +156,7 @@
 <ol aria-label="Historial de jugadas" class="log" id="glog"></ol>
 </div>
 </div></section>
+<section class="band" id="boss"><div class="wrap"><aside aria-labelledby="boss-h" class="box boss"><span class="nk">Problema jefe</span><h3 id="boss-h">Las dos grandes pesas</h3><p>El Gran Pesado trae pesas de 391 y 299. Encuentra la cuenta más pequeña que puedes equilibrar con ellas y da su receta. Luego decide, con demostración, si se puede equilibrar una cuenta de 100 y si se puede una de 115; da una receta cada vez que la haya.</p><p class="small">Toda la clase juega contra El Gran Pesado: todas las tripulaciones lo trabajan juntas, y cuando todas lo tienen, la siguiente tierra se abre en el mapa de la clase.</p><details><summary>Clave de respuestas</summary><p>391 = 1 · 299 + 92, 299 = 3 · 92 + 23, 92 = 4 · 23, así que mcd = 23 (Lema 3.1). Hacia atrás: 23 = 299 − 3 · 92 = 299 − 3(391 − 299) = 4 · 299 − 3 · 391. Una cuenta de 100 no se puede equilibrar, porque 23 no divide a 100 (Corolario 3.3). 115 = 5 · 23, así que 115 = 20 · 299 − 15 · 391.</p></details></aside></div></section>
 <section class="band" id="culture"><div class="wrap two">
 <div>
 <h2>Cultura: un algoritmo, muchas forjas <span class="path core">Esencial</span></h2>

@@ -1,0 +1,17 @@
+# Fails a pull request (or a push to main) when the book contradicts itself: stale status text,
+# labs counted differently, references to results no chapter states, images without alt text,
+# broken local links or anchors, duplicate ids. Run locally: python3 tools/check-consistency.py
+name: Consistency check
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 tools/check-consistency.py

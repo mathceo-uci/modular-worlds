@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=6ec1c9ec35" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
 <link href="../hands.css?v=523d18459a" rel="stylesheet">
 <style>
 .sieve{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:10px 0}
@@ -46,7 +46,7 @@
 </head>
 <body>
 <nav aria-label="Seções do capítulo" class="toc"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Desembarque</a><a href="#explore">Explore</a><a href="#prophecies">Profecias</a><a href="#theory">Primos para sempre</a><a href="#fta">Um jeito só</a><a href="#arena">Mercado de Hilbert</a><a href="#doors">Portas e números perfeitos</a><a href="#count">Quantos?</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#code">Missão de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diário de bordo</a><!-- /story:nav -->
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Desembarque</a><a href="#explore">Explore</a><a href="#prophecies">Profecias</a><a href="#theory">Primos para sempre</a><a href="#fta">Um jeito só</a><a href="#arena">Mercado de Hilbert</a><a href="#boss">Chefão</a><a href="#doors">Portas e números perfeitos</a><a href="#count">Quantos?</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#code">Missão de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diário de bordo</a><!-- /story:nav -->
 </div></nav>
 <figure class="opener"><img alt="Aquarela dos Picos Primos ao amanhecer: um anel de seis montanhas azul-violeta, cada cume com um pouco de neve e uma flâmula numerada 2, 3, 5, 7, 11 e 13, sob um céu suave de amanhecer pêssego e rosa com um sol amarelo. Nos campos verdes em terraços abaixo, uma grade de lotes numerados de 1 a 30 está marcada com cruzes, menos as pedras redondas nos primos. Uma placa junto à trilha diz: PICOS PRIMOS, MERCADO DE HILBERT 1, 5, 9, 13, …, toda pedra é inquebrável." height="800" src="../art/ch5.jpg" width="1600"></figure>
 <header class="band hero" id="landing"><div class="wrap">
@@ -191,6 +191,7 @@
 <ul aria-label="Quebras encontradas" class="found" id="hfound"></ul>
 </div>
 </div></section>
+<section class="band" id="boss"><div class="wrap"><aside aria-labelledby="boss-h" class="box boss"><span class="nk">Problema chefão</span><h3 id="boss-h">Os picos do outro tipo</h3><p>Demonstre que existem infinitos primos que deixam resto 3 na divisão por 4. Dica do Mercado de Hilbert: que tipo de número você obtém ao multiplicar números que deixam resto 1?</p><p class="small">A turma toda joga contra El Gran Pesado: todas as tripulações trabalham juntas, e quando todas resolvem, a próxima terra se abre no mapa da turma.</p><details><summary>Gabarito</summary><p>Suponha que <i class="v">p</i><sub>1</sub>, …, <i class="v">p</i><sub><i class="v">k</i></sub> fossem todos, e seja <i class="v">N</i> = 4<i class="v">p</i><sub>1</sub>⋯<i class="v">p</i><sub><i class="v">k</i></sub> − 1, que deixa resto 3. <i class="v">N</i> é ímpar, então todo fator primo deixa resto 1 ou 3. Um produto de números da forma 4<i class="v">m</i> + 1 tem de novo essa forma (a álgebra do Teorema 1.3), então nem todos os fatores primos de <i class="v">N</i> deixam resto 1: algum primo <i class="v">q</i> que deixa resto 3 divide <i class="v">N</i>. Mas <i class="v">q</i> é um dos <i class="v">p</i><sub><i class="v">i</i></sub>, então divide 4<i class="v">p</i><sub>1</sub>⋯<i class="v">p</i><sub><i class="v">k</i></sub> − <i class="v">N</i> = 1: contradição.</p></details></aside></div></section>
 <section class="band alt" id="doors"><div class="wrap two">
 <div>
 <h2>Missão extra: a volta das Cem Portas <span class="path ext">Semestre</span></h2>
@@ -254,7 +255,7 @@
 <p><b>Bagdá, século IX.</b> Thābit ibn Qurra encontrou uma regra que constrói pares <b>amigáveis</b>, dois números em que cada um é a soma dos divisores próprios do outro, como 220 e 284.</p>
 <p><b>Paris e Berlim, de 1644 a 1849.</b> Marin Mersenne listou expoentes <i class="v">p</i> que, segundo ele, tornam 2<sup><i class="v">p</i></sup> − 1 primo, com alguns erros. Leonhard Euler demonstrou que todo número perfeito par vem de um primo de Mersenne; a demonstração foi publicada depois da morte dele.</p>
 <p><b>Göttingen, de 1792 a 1896.</b> Ainda adolescente, Carl Friedrich Gauss contou primos em tabelas e chutou o Teorema dos Números Primos. Jacques Hadamard e Charles de la Vallée Poussin o demonstraram, de forma independente, em 1896.</p>
-<p><b>Hoje.</b> Em novembro de 2026, o maior primo conhecido é 2<sup>136.279.841</sup> − 1, com 41.024.320 algarismos. Luke Durant o encontrou em outubro de 2024 pelo GIMPS, um projeto de voluntários que procura primos de Mersenne.</p>
+<p><b>Hoje.</b> Em novembro de 2026, o maior primo conhecido é 2<sup>136.279.841</sup> − 1, com 41.024.320 algarismos. Luke Durant o encontrou em outubro de 2024 pelo <a href="https://www.mersenne.org/">GIMPS</a>, um projeto de voluntários que procura primos de Mersenne. Os recordes caem: confira a página do GIMPS para ver o mais recente.</p>
 </div>
 <aside class="box thm">
 <h3>Discuta com sua tripulação</h3>

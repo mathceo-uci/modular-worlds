@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=6ec1c9ec35" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
 <link href="../hands.css?v=523d18459a" rel="stylesheet">
 <style>
 .dance{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;align-items:flex-start;min-height:110px;padding:16px;background:var(--panel);border-radius:12px}
@@ -54,7 +54,7 @@
 </head>
 <body>
 <nav aria-label="Sezioni del capitolo" class="toc"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#prologue">Prologo</a><a href="#landing">Approdo</a><a href="#prophecies">Profezie</a><a href="#t1">Coppie</a><a href="#t2">Pavimento rotto</a><a href="#t3">Diagonale</a><a href="#t4">Casse</a><a href="#t5">Cento porte</a><a href="#mod3">Terne (mod 3)</a><a href="#culture">Cultura</a><a href="#problems">Problemi</a><a href="#studio">Studio</a><a href="#code">Missione codice</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diario di bordo</a><!-- /story:nav -->
+<a class="brand" href="index.html">Modular Worlds</a><a href="#prologue">Prologo</a><a href="#landing">Approdo</a><a href="#prophecies">Profezie</a><a href="#t1">Coppie</a><a href="#t2">Pavimento rotto</a><a href="#t3">Diagonale</a><a href="#t4">Casse</a><a href="#t5">Cento porte</a><a href="#boss">Boss</a><a href="#mod3">Terne (mod 3)</a><a href="#culture">Cultura</a><a href="#problems">Problemi</a><a href="#studio">Studio</a><a href="#code">Missione codice</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diario di bordo</a><!-- /story:nav -->
 </div></nav>
 <figure class="opener"><img alt="Acquerello della Sala delle Cento Porte al tramonto: un lungo muro di porte ad arco numerate, dai colori vivaci, si perde in lontananza, le porte 1, 4 e 9 sono aperte, e davanti una piazza a scacchiera ha perso due piastrelle d'angolo opposte. Bandierine di papel picado sono appese nel cielo." height="800" src="../art/ch0.jpg" width="1600"></figure>
 <!-- prologue -->
@@ -327,6 +327,7 @@
 </div>
 </div></section>
 <section class="band"><div class="wrap"><h2>Mettiti alla prova: le porte aperte</h2><div class="box cy"><h3>Mettiti alla prova</h3><p class="small" style="margin:0 0 4px">Scrivi una risposta e premi Verifica. Se non è ancora giusta, compare un suggerimento.</p><div class="cyq" data-a="9" data-hint="Accoppiali: 1·36, 2·18, 3·12, 4·9, e 6·6 fa coppia con se stesso." data-kind="num" data-show="9: 1, 2, 3, 4, 6, 9, 12, 18, 36"><label for="cy7">Quanti divisori ha 36?</label><div class="row2"><input autocomplete="off" id="cy7"><button class="ck">Verifica</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="chiusa" data-hint="Una porta finisce aperta esattamente quando il suo numero è un quadrato perfetto." data-kind="word" data-show="chiusa: 50 non è un quadrato, quindi ha un numero pari di divisori"><label for="cy8">Porta 50: aperta o chiusa alla fine?</label><div class="row2"><input autocomplete="off" id="cy8"><button class="ck">Verifica</button></div><div aria-live="polite" class="fb"></div></div><div class="cyq" data-a="4" data-hint="Esattamente 3 divisori: 1, p e p², per un primo p." data-kind="num" data-show="4: le porte 4, 9, 25 e 49"><label for="cy9">Quanti numeri di porta da 1 a 100 hanno esattamente 3 divisori?</label><div class="row2"><input autocomplete="off" id="cy9"><button class="ck">Verifica</button></div><div aria-live="polite" class="fb"></div></div></div></div></section>
+<section class="band" id="boss"><div class="wrap"><aside aria-labelledby="boss-h" class="box boss"><span class="nk">Problema boss</span><h3 id="boss-h">Il ballo impossibile</h3><p>El Gran Pesado annuncia il ballo di chiusura: 7 persone, e ognuna ballerà con esattamente 3 partner, una volta con ciascuno. Dimostra che questo ballo non può mai avvenire. Poi dimostra la regola generale: in ogni ballo, il numero di persone con un numero dispari di partner è pari.</p><p class="small">Tutta la classe gioca contro El Gran Pesado: tutti gli equipaggi ci lavorano insieme, e quando tutti ce l'hanno, la terra successiva si apre sulla mappa della classe.</p><details><summary>Soluzioni</summary><p>Conta le coppie due volte, una da ciascuna persona: i numeri di partner sommano 2 × (numero di coppie), un numero pari (è la regola delle strette di mano, Teorema 0.1′). Sette persone con 3 partner ciascuna danno 7 · 3 = 21, che è dispari: contraddizione. In generale, i numeri pari sommano a un numero pari, quindi anche quelli dispari devono sommare a un pari, e una somma di dispari è pari solo quando sono in numero pari (Teorema 0.1).</p></details></aside></div></section>
 <section class="band trial alt" id="mod3"><div class="wrap two">
 <div>
 <div class="kicker">Missione secondaria · prima che la nave parta</div>

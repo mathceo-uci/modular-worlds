@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=6ec1c9ec35" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
 <link href="../hands.css?v=523d18459a" rel="stylesheet">
 <link href="../whatif.css?v=1bc66bfaf7" rel="stylesheet">
 <style>
@@ -39,7 +39,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 </head>
 <body>
 <nav aria-label="Seções do capítulo" class="toc"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Desembarque</a><a href="#explore">Explore</a><a href="#prophecies">Profecias</a><a href="#theory">A lâmpada volta para casa</a><a href="#whatif">E se…?</a><a href="#lamplab">Mude a lâmpada</a><a href="#euler">Euler</a><a href="#fast">Potências rápidas</a><a href="#arena">Mentirosos</a><a href="#liars">Pegando mentirosos</a><a href="#proofs">Mais demonstrações</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#code">Missão de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diário de bordo</a><!-- /story:nav -->
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Desembarque</a><a href="#explore">Explore</a><a href="#prophecies">Profecias</a><a href="#theory">A lâmpada volta para casa</a><a href="#whatif">E se…?</a><a href="#lamplab">Mude a lâmpada</a><a href="#euler">Euler</a><a href="#fast">Potências rápidas</a><a href="#arena">Mentirosos</a><a href="#boss">Chefão</a><a href="#liars">Pegando mentirosos</a><a href="#proofs">Mais demonstrações</a><a href="#culture">Cultura</a><a href="#problems">Problemas</a><a href="#code">Missão de código</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diário de bordo</a><!-- /story:nav -->
 </div></nav>
 <figure class="opener"><img alt="Aquarela do Farol de Fermat à noite: um farol alto e listrado numa ilha rochosa, com a sala da lanterna cercada por treze lâmpadas pequenas, uma delas acesa e lançando um facho amarelo largo sobre um mar azul-escuro. Um caminho pontilhado de luz salta de lâmpada em lâmpada ao redor do anel. Uma lua crescente paira no céu violeta, e o barquinho da tripulação espera num píer lá embaixo. Uma placa nas rochas diz: FAROL DE FERMAT, TODA LÂMPADA VOLTA PARA CASA." height="800" src="../art/ch8.jpg" width="1600"></figure>
 <header class="band hero" id="landing"><div class="wrap">
@@ -79,7 +79,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 </div></header>
 <section class="band"><div class="wrap"><details class="box sched"><summary>Dois calendários: trimestre (3 sessões) ou semestre (5 sessões)</summary>
 <p class="small" style="margin:8px 0 0">As seções marcadas <span class="path core">Essencial</span> são dadas nos dois calendários. As seções <span class="path ext">Semestre</span> são dadas em aula no calendário semestral e ficam como leitura no trimestral. As missões de código <span class="path opt">Opcional</span> podem substituir os problemas de Navegador em qualquer calendário. No calendário trimestral, as notas do Laboratório, as notas de paradoxo, os cantinhos do Ateliê, as perguntas de estratégia e os problemas de Navegador ou Cartógrafo são extensões que os estudantes escolhem.</p>
-<div class="two"><div><h3 style="margin:0">Trimestre (10 semanas)</h3><ol><li>A lâmpada do farol, Explore 1–4, profecias, ordens (8.1, 8.2), pequeno teorema de Fermat (8.3, 8.4)</li><li>O laboratório “e se…?”: o relógio é primo? (20 min), a função φ e o teorema de Euler (8.6, 8.7), potências rápidas (8.8)</li><li>Arena: o Farol dos Mentirosos (20 min), cultura (10 min), registro</li></ol></div>
+<div class="two"><div><h3 style="margin:0">Trimestre (10 semanas)</h3><ol><li>A lâmpada do farol, Explore 1–4, profecias, ordens (8.1, 8.2), pequeno teorema de Fermat (8.3, 8.4)</li><li>O laboratório “e se…?”: o relógio é primo? (20 min), a função φ e o teorema de Euler (8.6, 8.7)</li><li>Potências rápidas (8.8, 10 min), Arena: o Farol dos Mentirosos (20 min), cultura (10 min), registro</li></ol></div>
 <div><h3 style="margin:0">Semestre (15–16 semanas)</h3><ol><li>Lâmpada, Explore e profecias, ordens (8.1, 8.2)</li><li>Fermat (8.3, 8.4), raízes quadradas de −1 (8.5), exemplos resolvidos</li><li>Os dois laboratórios “e se…?”, Euler (8.6, 8.7), potências rápidas</li><li>Arena, pegando mentirosos: números de Carmichael e o teste da raiz quadrada (8.9, 8.10)</li><li>Mais duas demonstrações de Fermat (colares e o binômio de Newton), discussão de cultura</li></ol></div></div>
 <p class="small" style="margin:10px 0 0">Cada sessão tem 50 minutos. <a href="index.html#instructors">Os dois calendários completos</a></p>
 </details></div></section>
@@ -189,7 +189,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 </div>
 </div></section>
 <section class="band alt" id="lamplab"><div class="wrap">
-<h2>E se…? Mude a lâmpada <span class="path core">Essencial</span></h2>
+<h2>E se…? Mude a lâmpada <span class="path ext">Semestre</span></h2>
 <p>Mude uma coisa na lâmpada do farol (o relógio, o multiplicador ou a marca que a faroleira espera), preveja quais passos o diário lista e depois veja ele se preencher. Revise e depois veja por quê. No segundo modo, leia uma página do diário e encontre a lâmpada que a escreveu; várias lâmpadas escrevem a mesma página, e é justamente essa a ideia do Teorema 8.2.</p>
 <div class="wi" id="whatif-lamp"><p class="small">Este laboratório precisa de JavaScript.</p></div>
 </div></section>
@@ -274,6 +274,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <ol aria-label="Testes neste navio" class="log" id="alog"></ol>
 </div>
 </div></section>
+<section class="band" id="boss"><div class="wrap"><aside aria-labelledby="boss-h" class="box boss"><span class="nk">Problema chefão</span><h3 id="boss-h">A lâmpada do fim do ano</h3><p>Sem computador, encontre 3<sup>2026</sup> no relógio de 13 e no relógio de 7, e depois no relógio de 91. Depois mostre que o navio 1105 = 5 · 13 · 17 é um mentiroso para toda base: ele passa no teste de Fermat para toda base que não tem fator em comum com ele.</p><p class="small">A turma toda joga contra El Gran Pesado: todas as tripulações trabalham juntas, e quando todas resolvem, a próxima terra se abre no mapa da turma.</p><details><summary>Gabarito</summary><p>3<sup>3</sup> = 27 ≡ 1 (mod 13) e 2026 = 3 · 675 + 1, então 3<sup>2026</sup> ≡ 3 (mod 13). Por Fermat, 3<sup>6</sup> ≡ 1 (mod 7), e 2026 = 6 · 337 + 4, então 3<sup>2026</sup> ≡ 3<sup>4</sup> = 81 ≡ 4 (mod 7). O número do relógio de 91 que é 3 no relógio de 13 e 4 no relógio de 7 é 81 (Capítulo 7). Para 1105: 1104 é divisível por 4, 12 e 16, ou seja, por 5 − 1, 13 − 1 e 17 − 1, então a Proposição 8.9 se aplica.</p></details></aside></div></section>
 <section class="band alt" id="liars"><div class="wrap two">
 <div>
 <h2>Missão extra: pegando mentirosos <span class="path ext">Semestre</span></h2>

@@ -185,6 +185,9 @@ details.sched li{margin:4px 0}
 .box.note{background:var(--panel);border:2px dashed var(--brass)}
 .box.note .nk{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--brass);margin-bottom:2px}
 .box.note h3{margin-top:0}
+.box.boss{background:var(--panel);border:2px solid var(--brass)}
+.box.boss .nk{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--brass);margin-bottom:2px}
+.box.boss h3{margin-top:0}
 .guess{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
 .guess .q{font-weight:500}
 .reveal[hidden]{display:none}

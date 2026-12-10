@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="book.css?v=6ec1c9ec35">
+<link rel="stylesheet" href="book.css?v=1ad5849aa3">
 <link rel="stylesheet" href="hands.css?v=523d18459a">
 <link rel="stylesheet" href="whatif.css?v=1bc66bfaf7">
 <style>
@@ -39,7 +39,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <body>
 
 <nav class="toc" aria-label="Chapter sections"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Landing</a><a href="#explore">Explore</a><a href="#prophecies">Prophecies</a><a href="#theory">The lamp comes home</a><a href="#whatif">What if?</a><a href="#lamplab">Change the lamp</a><a href="#euler">Euler</a><a href="#fast">Fast powers</a><a href="#arena">Liars</a><a href="#liars">Catching liars</a><a href="#proofs">More proofs</a><a href="#culture">Culture</a><a href="#problems">Problems</a><a href="#code">Code quest</a><a href="#logbook">Logbook</a><!-- story:nav --><a href="#shiplog">Ship's log</a><!-- /story:nav -->
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Landing</a><a href="#explore">Explore</a><a href="#prophecies">Prophecies</a><a href="#theory">The lamp comes home</a><a href="#whatif">What if?</a><a href="#lamplab">Change the lamp</a><a href="#euler">Euler</a><a href="#fast">Fast powers</a><a href="#arena">Liars</a><a href="#boss">Boss</a><a href="#liars">Catching liars</a><a href="#proofs">More proofs</a><a href="#culture">Culture</a><a href="#problems">Problems</a><a href="#code">Code quest</a><a href="#logbook">Logbook</a><!-- story:nav --><a href="#shiplog">Ship's log</a><!-- /story:nav -->
 </div></nav>
 
 <figure class="opener"><img src="art/ch8.jpg" width="1600" height="800" alt="Watercolor of Fermat's Lighthouse at night: a tall striped lighthouse on a rocky island, its lantern room ringed by thirteen small lamps, one of them lit and throwing a wide yellow beam across a deep blue sea. A dotted path of light hops from lamp to lamp around the ring. A crescent moon disc hangs in the violet sky, and the crew's small boat waits at a jetty below. A sign on the rocks reads: FERMAT'S LIGHTHOUSE, EVERY LAMP COMES HOME."></figure>
@@ -82,7 +82,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 
 <section class="band"><div class="wrap"><details class="box sched"><summary>Two schedules: quarter (3 sessions) or semester (5 sessions)</summary>
 <p class="small" style="margin:8px 0 0">Sections marked <span class="path core">Core</span> are taught on both schedules. <span class="path ext">Semester</span> sections are taught in class on the semester schedule and are reading on the quarter schedule. <span class="path opt">Optional</span> code quests can replace Navigator problems on either schedule. On the quarter schedule, Lab notes, Paradox notes, Studio corners, strategy questions and Navigator or Cartographer problems are extensions students choose.</p>
-<div class="two"><div><h3 style="margin:0">Quarter (10 weeks)</h3><ol><li>The lighthouse lamp, Explore 1–4, prophecies, orders (8.1, 8.2), Fermat's little theorem (8.3, 8.4)</li><li>The "what if" lab: is the clock prime? (20 min), Euler's φ and theorem (8.6, 8.7), fast powers (8.8)</li><li>Arena: the Liar's Lighthouse (20 min), culture (10 min), logbook</li></ol></div>
+<div class="two"><div><h3 style="margin:0">Quarter (10 weeks)</h3><ol><li>The lighthouse lamp, Explore 1–4, prophecies, orders (8.1, 8.2), Fermat's little theorem (8.3, 8.4)</li><li>The "what if" lab: is the clock prime? (20 min), Euler's φ and theorem (8.6, 8.7)</li><li>Fast powers (8.8, 10 min), Arena: the Liar's Lighthouse (20 min), culture (10 min), logbook</li></ol></div>
 <div><h3 style="margin:0">Semester (15–16 weeks)</h3><ol><li>Lamp, Explore and prophecies, orders (8.1, 8.2)</li><li>Fermat (8.3, 8.4), square roots of −1 (8.5), worked examples</li><li>The two "what if" labs, Euler (8.6, 8.7), fast powers</li><li>Arena, catching liars: Carmichael numbers and the square-root test (8.9, 8.10)</li><li>Two more proofs of Fermat (necklaces and the binomial theorem), culture discussion</li></ol></div></div>
 <p class="small" style="margin:10px 0 0">Each session is 50 minutes. <a href="index.html#instructors">Both full schedules</a></p>
 </details></div></section>
@@ -198,7 +198,7 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 </div></section>
 
 <section class="band alt" id="lamplab"><div class="wrap">
-<h2>What if? Change the lamp <span class="path core">Core</span></h2>
+<h2>What if? Change the lamp <span class="path ext">Semester</span></h2>
 <p>Change one thing about the lighthouse lamp (the clock, the multiplier, or the mark the keeper waits for), predict which steps the logbook lists, then watch it fill. Revise, then see why. In the second mode, read a logbook page and find the lamp that wrote it; several lamps write the same page, and that is the point of Theorem 8.2.</p>
 <div class="wi" id="whatif-lamp"><p class="small">This lab needs JavaScript.</p></div>
 </div></section>
@@ -286,6 +286,8 @@ input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border
 <ol class="log" id="alog" aria-label="Tests on this ship"></ol>
 </div>
 </div></section>
+<section class="band" id="boss"><div class="wrap"><aside class="box boss" aria-labelledby="boss-h"><span class="nk">Boss Problem</span><h3 id="boss-h">The lamp at the end of the year</h3><p>Without a computer, find 3<sup>2026</sup> on the 13-clock and on the 7-clock, and then on the 91-clock. Then show that the ship 1105 = 5 · 13 · 17 is a liar for every base: it passes Fermat's test for every base that shares no factor with it.</p><p class="small">The whole class plays against El Gran Pesado: every crew works on it together, and when every crew has it, the next land opens on the class map.</p><details><summary>Answer key</summary><p>3<sup>3</sup> = 27 ≡ 1 (mod 13) and 2026 = 3 · 675 + 1, so 3<sup>2026</sup> ≡ 3 (mod 13). By Fermat, 3<sup>6</sup> ≡ 1 (mod 7), and 2026 = 6 · 337 + 4, so 3<sup>2026</sup> ≡ 3<sup>4</sup> = 81 ≡ 4 (mod 7). The number on the 91-clock that is 3 on the 13-clock and 4 on the 7-clock is 81 (Chapter 7). For 1105: 1104 is divisible by 4, 12 and 16, that is by 5 − 1, 13 − 1 and 17 − 1, so Proposition 8.9 applies.</p></details></aside></div></section>
+
 
 <section class="band alt" id="liars"><div class="wrap two">
 <div>

@@ -3,7 +3,7 @@
 {"en": "<a class=\"brand\" href=\"index.html\">Modular Worlds</a><a href=\"#labs\">The labs</a><a href=\"#rooms\">The rooms</a><a href=\"index.html#map\">Chapters</a>", "tr": "<a class=\"brand\" href=\"index.html\">Modular Worlds</a><a href=\"#labs\">I laboratori</a><a href=\"#rooms\">Le stanze</a><a href=\"index.html#map\">Capitoli</a>", "k": "seg"},
 {"en": "Modular Worlds", "tr": "Modular Worlds", "k": "seg"},
 {"en": "The labs and the rooms", "tr": "I laboratori e le stanze", "k": "seg"},
-{"en": "Below deck, the ship has three labs for learning and seven rooms for making and playing. Each room is named for one thing you do there, and each card says which chapters it goes with. The earliest rooms need nothing beyond Chapter 0.", "tr": "Sottocoperta, la nave ha tre laboratori per imparare e sette stanze per creare e giocare. Ogni stanza prende il nome da una cosa che ci fai, e ogni scheda dice con quali capitoli va. Le prime stanze non richiedono niente oltre il Capitolo 0.", "k": "seg"},
+{"en": "Below deck, the ship has three labs for learning, the Spinner Calculator for watching arithmetic land, and seven rooms for making and playing. Each room is named for one thing you do there, and each card says which chapters it goes with. The earliest rooms need nothing beyond Chapter 0.", "tr": "Sottocoperta, la nave ha tre laboratori per imparare, la Calcolatrice a Ruota per vedere dove cade l'aritmetica, e sette stanze per creare e giocare. Ogni stanza prende il nome da una cosa che ci fai, e ogni scheda dice con quali capitoli va. Le prime stanze non richiedono niente oltre il Capitolo 0.", "k": "seg"},
 {"en": "Keep what you make", "tr": "Tieni quello che crei", "k": "seg"},
 {"en": "Most rooms have a <b>Make a still</b> button. Save your favourite piece and turn it into a card in the Artists’ Studio’s Gallery for your crew’s show.", "tr": "Quasi tutte le stanze hanno un pulsante <b>Fai uno scatto</b>. Salva il tuo pezzo preferito e trasformalo in una carta nella Galleria dello Studio degli Artisti per la mostra del tuo equipaggio.", "k": "seg"},
 {"en": "The labs", "tr": "I laboratori", "k": "seg"},
@@ -14,7 +14,6 @@
 {"en": "<b>Where it is used.</b> Field cards for every chapter: parity bits, gear teeth, leap years, hash tables, cicadas.", "tr": "<b>Dove si usa.</b> Schede sul campo per ogni capitolo: bit di parità, denti degli ingranaggi, anni bisestili, tabelle hash, cicale.", "k": "seg"},
 {"en": "The Practice Deck", "tr": "Il Mazzo di Esercizi", "k": "seg"},
 {"en": "<b>Every answer talks back to you!</b> Fresh problems for every skill, checked instantly, with worked solutions.", "tr": "<b>Ogni risposta ti risponde!</b> Problemi sempre nuovi per ogni abilità, corretti all'istante, con soluzioni svolte.", "k": "seg"},
-{"en": "<span class=\"ch\">Chapters 0–5, 7 and 8</span>", "tr": "<span class=\"ch\">Capitoli 0–5, 7 e 8</span>", "k": "seg"},
 {"en": "The Spinner Calculator", "tr": "La Calcolatrice a Ruota", "k": "seg"},
 {"en": "<b>Watch it land.</b> Pick <i>n</i>, then add, subtract and multiply by walking a pin around the wheel. Full laps vanish; hops draw stars. EN/ES.", "tr": "<b>Guardala atterrare.</b> Scegli <i>n</i>, poi somma, sottrai e moltiplica facendo girare uno spillo intorno alla ruota. I giri completi spariscono; i salti disegnano stelle. EN/ES.", "k": "seg"},
 {"en": "<span class=\"ch\">Chapter 6</span>", "tr": "<span class=\"ch\">Capitolo 6</span>", "k": "seg"},
@@ -39,5 +38,7 @@
 {"en": "<span class=\"ch\">Chapters 6 and 9</span>", "tr": "<span class=\"ch\">Capitoli 6 e 9</span>", "k": "seg"},
 {"en": "<a href=\"index.html\">← Contents</a><a href=\"studio.html\">The Artists’ Studio →</a>", "tr": "<a href=\"index.html\">← Indice</a><a href=\"studio.html\">Lo Studio degli Artisti →</a>", "k": "seg"},
 {"en": "Modular Worlds · The labs and the rooms · draft · UCI Math CEO<br><span class=\"credit\">Watercolor style after Roberto Forero's illustrations for Math CEO.</span>", "tr": "Modular Worlds · I laboratori e le stanze · bozza · UCI Math CEO<br><span class=\"credit\">Stile ad acquerello ispirato alle illustrazioni di Roberto Forero per Math CEO.</span>", "k": "seg"},
-{"en": "Rooms", "tr": "Stanze", "k": "attr"}
+{"en": "Rooms", "tr": "Stanze", "k": "attr"},
+{"en": "Below deck, the ship has three labs for learning and seven rooms for making and playing. Each room is named for one thing you do there, and each card says which chapters it goes with. The earliest rooms need nothing beyond Chapter 0.", "tr": "Sottocoperta, la nave ha tre laboratori per imparare e sette stanze per creare e giocare. Ogni stanza prende il nome da una cosa che ci fai, e ogni scheda dice con quali capitoli va. Le prime stanze non richiedono niente oltre il Capitolo 0.", "k": "seg", "gone": true},
+{"en": "<span class=\"ch\">Chapters 0–5, 7 and 8</span>", "tr": "<span class=\"ch\">Capitoli 0–5, 7 e 8</span>", "k": "seg", "gone": true}
 ]

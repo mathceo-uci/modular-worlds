@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="book.css?v=6ec1c9ec35">
+<link rel="stylesheet" href="book.css?v=1ad5849aa3">
 <link rel="stylesheet" href="hands.css?v=523d18459a">
 <style>
 .dial{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:6px auto 0}
@@ -48,7 +48,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <body>
 
 <nav class="toc" aria-label="Chapter sections"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Landing</a><a href="#explore">Explore</a><a href="#prophecies">Prophecies</a><a href="#theory">Clock arithmetic</a><a href="#remember">What the clock remembers</a><a href="#inverse">Undoing the clock</a><a href="#arena">The Clockmaker's Lock</a><a href="#digits">Check digits</a><a href="#luhn">Luhn</a><a href="#culture">Culture</a><a href="#problems">Problems</a><a href="#code">Code quest</a><a href="#logbook">Logbook</a><!-- story:nav --><a href="#shiplog">Ship's log</a><!-- /story:nav -->
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Landing</a><a href="#explore">Explore</a><a href="#prophecies">Prophecies</a><a href="#theory">Clock arithmetic</a><a href="#remember">What the clock remembers</a><a href="#inverse">Undoing the clock</a><a href="#arena">The Clockmaker's Lock</a><a href="#boss">Boss</a><a href="#digits">Check digits</a><a href="#luhn">Luhn</a><a href="#culture">Culture</a><a href="#problems">Problems</a><a href="#code">Code quest</a><a href="#logbook">Logbook</a><!-- story:nav --><a href="#shiplog">Ship's log</a><!-- /story:nav -->
 </div></nav>
 
 <figure class="opener"><img src="art/ch6.jpg" width="1600" height="800" alt="Watercolor of Clockwork Harbor at dusk: a chain of small round islands in a teal sea, each crowned by a clock tower whose face has a different number of marks, 4, 7, 9, 10, 11 and 12. Brass gears half-sunk in the shallows turn the tide. In the foreground a stone gate with a round dial lock is carved: 3x ≡ 4 (mod 7). A sign on the jetty reads: CLOCKWORK HARBOR, EVERY NUMBER COMES BACK AROUND."></figure>
@@ -271,6 +271,8 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <ol class="log" id="llog" aria-label="Moves at this gate"></ol>
 </div>
 </div></section>
+<section class="band" id="boss"><div class="wrap"><aside class="box boss" aria-labelledby="boss-h"><span class="nk">Boss Problem</span><h3 id="boss-h">The harbor's last gate</h3><p>The last gate of the harbor has a 50-mark dial and three inscriptions: 35<i class="v">x</i> ≡ 10, 35<i class="v">x</i> ≡ 12 and 17<i class="v">x</i> ≡ 9 (mod 50). For each one, say how many marks solve it and find them all, or prove that none does.</p><p class="small">The whole class plays against El Gran Pesado: every crew works on it together, and when every crew has it, the next land opens on the class map.</p><details><summary>Answer key</summary><p>gcd(35, 50) = 5 divides 10, so 35<i class="v">x</i> ≡ 10 has 5 solutions (Theorem 6.7): divide by 5 to get 7<i class="v">x</i> ≡ 2 (mod 10); 7 · 3 = 21 ≡ 1, so <i class="v">x</i> ≡ 6 (mod 10): 6, 16, 26, 36, 46. 35<i class="v">x</i> ≡ 12 has none, since 5 does not divide 12. gcd(17, 50) = 1 and 17 · 3 = 51 ≡ 1, so 17<sup>−1</sup> = 3 and <i class="v">x</i> ≡ 27 (check: 17 · 27 = 459 = 9 · 50 + 9).</p></details></aside></div></section>
+
 
 <section class="band" id="digits"><div class="wrap two">
 <div>
@@ -328,7 +330,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <div class="box lab"><h3>Lab note: ID numbers in the lab</h3>
 <p style="margin:0">The CAS check digit uses weights 1, 2, 3, 4, … on the 10-clock. Weights 2, 4, 5, 6 and 8 are not units mod 10, so some typos slip through: the fifth digit to the left of the check digit has weight 5, so it can be off by 2 and nobody notices. Chemists rely on other checks too, like the formula and the name. Navigator problem 5 finds every blind spot.</p></div>
 <div class="box tool"><h3>Field Station</h3><p style="margin:0">Where check digits are used: barcodes and books, card numbers, chemical IDs, and a computer clock that runs out in 2038. <a class="btn" href="field.html#ch6">Open the Field Station</a></p></div>
-<div class="box tool"><h3>Studio corner</h3><p style="margin:0">Inverses in disguise: the <a href="cipher.html#affine">affine cipher</a> multiplies letters on the 26-clock, and a key can be undone exactly when it has an inverse. Scramble a picture by multiplying pixel positions in the <a href="pixels.html#scramble">Pixel Room</a>, and see why only some multipliers can be unscrambled.</p></div>
+<div class="box tool"><h3>Studio corner</h3><p style="margin:0">Inverses in disguise: the <a href="cipher.html#affine">affine cipher</a> multiplies letters on the 26-clock, and a key can be undone exactly when it has an inverse. Scramble a picture by multiplying pixel positions in the <a href="studio.html#scramble">Pixel Room</a>, and see why only some multipliers can be unscrambled.</p></div>
 </div>
 </div></section>
 

@@ -8,12 +8,12 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=6ec1c9ec35" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
 <link href="../hands.css?v=523d18459a" rel="stylesheet">
 </head>
 <body>
 <nav aria-label="Sezioni del capitolo" class="toc"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Approdo</a><a href="#explore">Esplora</a><a href="#prophecies">Profezie</a><a href="#theory">Teoria</a><a href="#arena">Arena</a><a href="#culture">Cultura</a><a href="#problems">Problemi</a><a href="#studio">Studio</a><a href="#code">Missione codice</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diario di bordo</a><!-- /story:nav -->
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Approdo</a><a href="#explore">Esplora</a><a href="#prophecies">Profezie</a><a href="#theory">Teoria</a><a href="#arena">Arena</a><a href="#boss">Boss</a><a href="#culture">Cultura</a><a href="#problems">Problemi</a><a href="#studio">Studio</a><a href="#code">Missione codice</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diario di bordo</a><!-- /story:nav -->
 </div></nav>
 <figure class="opener"><img alt="Acquerello della Forgia di Euclide di notte: un cielo viola stellato e la luna piena sopra una spiaggia di sabbia nera. Un telaio di legno regge una bilancia a due piatti: una piccola perlina dorata sta da sola sul piatto sinistro, che pende in basso, e il piatto destro è vuoto. Sotto, pesi O rossi e pesi N blu aspettano sulla sabbia, non ancora piazzati. Nella scogliera a destra, una forgia brilla d'arancione e sputa scintille." height="800" src="../art/ch3.jpg" width="1600"></figure>
 <header class="band hero" id="landing"><div class="wrap">
@@ -156,6 +156,7 @@
 <ol aria-label="Cronologia delle mosse" class="log" id="glog"></ol>
 </div>
 </div></section>
+<section class="band" id="boss"><div class="wrap"><aside aria-labelledby="boss-h" class="box boss"><span class="nk">Problema boss</span><h3 id="boss-h">I due grandi pesi</h3><p>El Gran Pesado porta pesi da 391 e 299. Trova la perla più piccola che puoi bilanciare con questi, e dai la sua ricetta. Poi decidi, con una dimostrazione, se si può bilanciare una perla da 100 e se si può una da 115; dai una ricetta ogni volta che c'è.</p><p class="small">Tutta la classe gioca contro El Gran Pesado: tutti gli equipaggi ci lavorano insieme, e quando tutti ce l'hanno, la terra successiva si apre sulla mappa della classe.</p><details><summary>Soluzioni</summary><p>391 = 1 · 299 + 92, 299 = 3 · 92 + 23, 92 = 4 · 23, quindi gcd = 23 (Lemma 3.1). All'indietro: 23 = 299 − 3 · 92 = 299 − 3(391 − 299) = 4 · 299 − 3 · 391. Una perla da 100 non si può bilanciare, perché 23 non divide 100 (Corollario 3.3). 115 = 5 · 23, quindi 115 = 20 · 299 − 15 · 391.</p></details></aside></div></section>
 <section class="band" id="culture"><div class="wrap two">
 <div>
 <h2>Cultura: un algoritmo, tante forge <span class="path core">Essenziale</span></h2>
