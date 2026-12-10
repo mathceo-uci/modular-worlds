@@ -14,6 +14,7 @@ CASES = {  # chapter: (case id, EN line, ES line)
     5: ('euclid', 'Roca: “If a divides bc, then a divides b or c.” Guijarro: “Only when a is prime.”', 'Roca: «Si a divide a bc, entonces a divide a b o a c». Guijarro: «Solo cuando a es primo».'),
     6: ('cancel', 'Tic: “4 · 3 ≡ 4 · 0 (mod 12), so cancel: 3 ≡ 0.” Tac: “You can never cancel on a clock.”', 'Tic: «4 · 3 ≡ 4 · 0 (mód 12), así que cancela: 3 ≡ 0». Tac: «En un reloj nunca se cancela».'),
     7: ('sync', 'Trece: “Any two dials show every pair of readings eventually.” Diecisiete: “Only some pairs.”', 'Trece: «Dos diales muestran tarde o temprano todo par de lecturas». Diecisiete: «Solo algunos pares».'),
+    9: ('tide', 'Perla: “On the 33-clock, any tide e that shares no factor with 33 can be undone.” Ola: “Only when e shares no factor with 20.”', 'Perla: «En el reloj de 33, toda marea e que no comparta factores con 33 se puede deshacer». Ola: «Solo cuando e no comparte factores con 20».'),
     8: ('fermat', 'Mecha: “2³⁴⁰ ≡ 1 (mod 341), so 341 is prime.” Pavesa: “Fermat never said that.”', 'Mecha: «2³⁴⁰ ≡ 1 (mód 341), así que 341 es primo». Pavesa: «Fermat nunca dijo eso».'),
 }
 for ch, (cid, en, es) in CASES.items():

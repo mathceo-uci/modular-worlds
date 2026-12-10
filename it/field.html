@@ -34,7 +34,7 @@
 </head>
 <body>
 <nav aria-label="Sezioni della Stazione sul Campo" class="toc"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#about">La stazione</a><a href="#ch0">Cap 0</a><a href="#ch1">Cap 1</a><a href="#ch2">Cap 2</a><a href="#ch3">Cap 3</a><a href="#ch4">Cap 4</a><a href="#ch5">Cap 5</a><a href="#ch6">Cap 6</a><a href="#ch7">Cap 7</a><a href="#ch8">Cap 8</a>
+<a class="brand" href="index.html">Modular Worlds</a><a href="#about">La stazione</a><a href="#ch0">Cap 0</a><a href="#ch1">Cap 1</a><a href="#ch2">Cap 2</a><a href="#ch3">Cap 3</a><a href="#ch4">Cap 4</a><a href="#ch5">Cap 5</a><a href="#ch6">Cap 6</a><a href="#ch7">Cap 7</a><a href="#ch8">Cap 8</a><a href="#ch9">Cap 9</a>
 </div></nav>
 <header class="band hero" id="about"><div class="wrap">
 <div>
@@ -401,11 +401,50 @@
 <p class="fq"><b>Domanda sul campo:</b> quanti candidati dispari ha richiesto la caccia per 100 cifre? Confronta con 2,3 · 100 / 2 ≈ 115.</p>
 </article>
 </div>
-<p class="small" style="margin-top:16px">Arrivano altre schede con ogni capitolo: siti sicuri (Capitolo 9) e triangoli rettangoli (Capitolo 10).</p>
+</div></section>
+<!-- ============ Chapter 9 ============ -->
+<section class="band alt" id="ch9"><div class="wrap">
+<h2>Capitolo 9 · Maree Segrete: lucchetti e chiavi</h2>
+<div class="fgrid">
+<article class="fcard" id="padlock">
+<span class="ftag">Internet</span>
+<h3>Il lucchetto del tuo browser</h3>
+<p>Quando un indirizzo web comincia con https, il tuo browser e il sito per prima cosa si accordano su una chiave segreta in pubblico, con uno scambio di Diffie–Hellman. Poi il sito dimostra chi è con una firma presa da un certificato, molto spesso una firma RSA con un lucchetto <i class="v">n</i> di 2048 cifre binarie. Da lì in poi, la conversazione è chiusa con la chiave condivisa.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="pdb">Cifre binarie di n</label><input id="pdb" max="8192" min="16" style="width:6em" type="number" value="2048"></div><button id="pdgo">Quanto è grande?</button></div>
+<div aria-live="polite" class="out" id="pdout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> lo scambio di chiavi è la <a href="ch9.html#dh">Proposizione 9.5</a>, e il sigillo del sito si controlla con la <a href="ch9.html#seals">Proposizione 9.7</a>. Entrambi girano su eleva al quadrato e moltiplica (<a href="ch8.html#fast">Proposizione 8.8</a>).</p>
+<p class="fq"><b>Domanda sul campo:</b> clicca sul lucchetto accanto a un indirizzo web. Chi ha firmato il certificato del sito, e chi ha firmato il certificato di chi l'ha firmato?</p>
+</article>
+<article class="fcard" id="psqs">
+<span class="ftag">Ricerca sulla sicurezza</span>
+<h3>Aprire lucchetti veri con Euclide</h3>
+<p>Nel 2012 Nadia Heninger, Zakir Durumeric, Eric Wustrow e J. Alex Halderman hanno raccolto i lucchetti RSA pubblici di milioni di dispositivi connessi a internet e ci hanno fatto girare sopra una versione veloce “in blocco” dell'algoritmo di Euclide. Hanno aperto i lucchetti di circa lo 0,5% dei siti sicuri raggiunti e di circa lo 0,03% dei server di accesso remoto. Molti venivano da piccoli router e firewall che generavano i loro primi appena accesi, prima di aver raccolto abbastanza casualità, così dispositivi diversi sceglievano gli stessi primi.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="psk">Dispositivi</label><input id="psk" max="400" min="5" style="width:5em" type="number" value="40"></div><div><label for="psp">Primi che il generatore pigro conosce</label><input id="psp" max="200" min="4" style="width:5em" type="number" value="30"></div><button id="psgo">Crea i lucchetti, poi lancia Euclide</button></div>
+<div aria-live="polite" class="out" id="psout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> due lucchetti che condividono un primo si aprono con un solo MCD (<a href="ch9.html#arena">Proposizione 9.6</a>), ed Euclide è veloce anche su numeri con centinaia di cifre (<a href="ch3.html">Capitolo 3</a>).</p>
+<p class="fq"><b>Domanda sul campo:</b> con 40 dispositivi e 30 primi, più o meno quanti lucchetti condividono un primo con un altro? Perché la risposta schizza in alto quando cresce il numero di dispositivi? (Pensa al paradosso del compleanno.)</p>
+</article>
+<article class="fcard" id="shor">
+<span class="ftag">Calcolo quantistico</span>
+<h3>Ordini che rompono i lucchetti</h3>
+<p>Nel 1994 Peter Shor ha mostrato che un computer quantistico potrebbe trovare molto in fretta l'ordine di un numero su un orologio, e che gli ordini danno i fattori. La parte quantistica trova solo l'ordine; il resto è questo libro. Ad agosto 2024 il NIST ha pubblicato i suoi primi standard per lucchetti che resistono ai computer quantistici, e sono costruiti su una matematica diversa.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="sqn">n</label><input id="sqn" max="1000000" min="6" style="width:8em" type="number" value="91"></div><div><label for="sqa">a</label><input id="sqa" max="999999" min="2" style="width:6em" type="number" value="3"></div><button id="sqgo">Trova l'ordine, poi i fattori</button></div>
+<div aria-live="polite" class="out" id="sqout"></div>
+</div>
+<p class="back"><b>Ritorno alla matematica:</b> se ord<sub><i class="v">n</i></sub>(<i class="v">a</i>) = <i class="v">r</i> è pari, allora <i class="v">x</i> = <i class="v">a</i><sup><i class="v">r</i>/2</sup> ha <i class="v">x</i>² ≡ 1. Se <i class="v">x</i> ≢ ±1, allora MCD(<i class="v">x</i> − 1, <i class="v">n</i>) è un fattore: una strana radice quadrata di 1 (<a href="ch7.html">Corollario 7.7</a>, <a href="ch8.html#liars">il controllo della radice quadrata</a>).</p>
+<p class="fq"><b>Domanda sul campo:</b> per <i class="v">n</i> = 91, quali basi <i class="v">a</i> danno un ordine dispari, oppure <i class="v">x</i> ≡ −1? Quale frazione delle basi funziona?</p>
+</article>
+</div>
+<p class="small" style="margin-top:16px">Altre schede arrivano con il Capitolo 10: i triangoli rettangoli.</p>
 </div></section>
 <section class="band"><div class="wrap pager"><a href="index.html">← Indice</a><a href="lab.html">Il Laboratorio delle Dimostrazioni</a><a href="rooms.html">Lo Studio →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · La Stazione sul Campo · bozza · UCI Math CEO</div></footer>
-<script src="book.js?v=c37de007f1"></script>
+<script src="book.js?v=4bb3dd49a5"></script>
 <script>
 {
 const {$,gcd}=MW;
@@ -570,6 +609,28 @@ function kpF(){const d=Math.floor(num('#kpd'));if(!(d>=5&&d<=200)){$('#kpout').t
     if([2n,3n,5n,7n,11n,13n,17n,19n,23n,29n].every(a=>mr(n,a)))break}
   $('#kpout').textContent=`Trovato (probabilmente primo, ha superato 10 basi):\n${n}\nCandidati dispari provati: ${tries} (${smallOut} rimossi subito dai piccoli primi)\nTempo: ${Math.round(performance.now()-t0)} ms`},30)}
 $('#kpgo').addEventListener('click',kpF);
+
+/* ---------- Chapter 9 ---------- */
+function pdF(){const b=Math.max(16,Math.min(8192,parseInt($('#pdb').value,10)||2048));const dig=Math.floor(b*Math.log10(2))+1;
+  $('#pdout').textContent=`Un n di ${b} cifre binarie ha circa ${dig} cifre decimali. Ogni primo ne ha circa ${Math.round(dig/2)}. Cercare un fattore a tentativi vorrebbe dire provare circa 10^${Math.round(dig/2)} divisori.`}
+$('#pdgo').addEventListener('click',pdF);pdF();
+function psF(){const k=Math.max(5,Math.min(400,parseInt($('#psk').value,10)||40)),np=Math.max(4,Math.min(200,parseInt($('#psp').value,10)||30));
+  const P=[];for(let x=1009;P.length<np;x+=2){let ok=true;for(let d=3;d*d<=x;d+=2)if(x%d===0){ok=false;break}if(ok)P.push(x)}
+  const L=[];for(let i=0;i<k;i++){const p=P[Math.floor(Math.random()*np)];let q;do{q=P[Math.floor(Math.random()*np)]}while(q===p);L.push(p*q)}
+  const g=(a,b)=>{while(b)[a,b]=[b,a%b];return a};let opened=0,same=0;const ex=[];
+  L.forEach((n,i)=>{const share=L.find((m,j)=>j!==i&&m!==n&&g(m,n)>1);if(L.some((m,j)=>j!==i&&m===n))same++;else if(share){opened++;if(ex.length<3){const p=g(share,n);ex.push(`${n} = ${p} · ${n/p}`)}}});
+  $('#psout').textContent=`${k} dispositivi, ${np} primi. Euclide ha aperto ${opened} lucchetti`+(ex.length?`, per esempio ${ex.join(', ')}`:'')+`.`+(same?` ${same} dispositivi hanno perfino ricevuto esattamente lo stesso lucchetto di un altro.`:'')}
+$('#psgo').addEventListener('click',psF);psF();
+function sqF(){const n=parseInt($('#sqn').value,10),a=parseInt($('#sqa').value,10);const g=(x,y)=>{while(y)[x,y]=[y,x%y];return x};
+  if(!(n>=6&&n<=1000000&&a>=2)){$('#sqout').textContent='Scegli n da 6 a 1.000.000 e a ≥ 2.';return}
+  const d=g(a,n);if(d>1){$('#sqout').textContent=`Che fortuna: MCD(${a}, ${n}) = ${d} è già un fattore.`;return}
+  let r=1,x=a%n;while(x!==1){x=x*a%n;r++;if(r>n){break}}
+  let t=`ord_${n}(${a}) = ${r}.`;
+  if(r%2){$('#sqout').textContent=t+' Dispari: prova un\'altra a.';return}
+  let h=1;for(let i=0;i<r/2;i++)h=h*a%n;t+=` x = ${a}^${r/2} ≡ ${h}.`;
+  if(h===n-1){$('#sqout').textContent=t+' x ≡ −1: prova un\'altra a.';return}
+  $('#sqout').textContent=t+` x² ≡ 1 ma x ≢ ±1, quindi MCD(${h} − 1, ${n}) = ${g(h-1,n)} e MCD(${h} + 1, ${n}) = ${g(h+1,n)} sono fattori.`}
+$('#sqgo').addEventListener('click',sqF);sqF();
 
 }
 </script>

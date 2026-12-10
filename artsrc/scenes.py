@@ -533,7 +533,7 @@ def archipelago(unlocked=5):
             m = p.ellipse_mask(x, y, 5, 5)
             if i < unlocked - 1: p.wash(m, '#fff6e0', 0.0); p.lift(m, 0.95)
             else: p.lift(m, 0.5)
-    cols = ['#e7b97a', '#5aa86a', '#d4b06a', '#5b4a74', '#8aa848', '#a8b4d8', '#4fb3a8', '#e8c98a', '#7f93b8']
+    cols = ['#e7b97a', '#5aa86a', '#d4b06a', '#5b4a74', '#8aa848', '#a8b4d8', '#4fb3a8', '#e8c98a', '#7f93b8', '#e0a878']
     for i, b in enumerate(isl):
         m = p.poly_mask(b); x, y = pts[i]
         if i < unlocked:
@@ -593,6 +593,20 @@ def archipelago(unlocked=5):
                  '#e8452a' if k % 2 == 0 else '#f6f1e7', 0.85 if k % 2 == 0 else 0.25, lw=1.0)
         quad(p, [(x - 11, y - 34), (x + 11, y - 34), (x, y - 50)], '#2a2a3a', 0.85, lw=1.0)
         p.light(gaussian(p.ellipse_mask(x, y - 38, 9, 9), 3), '#ffd25a', 0.9)
+    if unlocked > 9:   # Secret Tides: a notice board on two stilts with paper locks, a tide jelly in the bay
+        x, y = pts[9]; y += 10
+        for dx in (-22, 22):
+            p.ink([(x + dx, y + 30), (x + dx + 1, y - 4)], 2.2, '#5a3a22', 0.9, 0.4)
+        quad(p, [(x - 34, y - 2), (x + 34, y), (x + 33, y - 40), (x - 33, y - 42)], '#a8784a', 0.85, lw=1.2)
+        for k, (dx, dy) in enumerate([(-20, -30), (0, -32), (20, -30), (-10, -14), (12, -13)]):
+            p.lift(p.poly_mask([(x + dx - 7, y + dy + 6), (x + dx + 7, y + dy + 6), (x + dx + 7, y + dy - 5), (x + dx - 7, y + dy - 5)]), 0.9)
+            quad(p, [(x + dx - 7, y + dy + 6), (x + dx + 7, y + dy + 6), (x + dx + 7, y + dy - 5), (x + dx - 7, y + dy - 5)], '#f6f1e7', 0.25, lw=0.7)
+            p.wash(p.ellipse_mask(x + dx + 4, y + dy, 1.6, 1.6), '#c8401a', 0.9, wobble=0.3)
+        jx, jy = x + 74, y + 40
+        p.wash(p.poly_mask([(jx - 16, jy), (jx - 13, jy - 12), (jx, jy - 18), (jx + 13, jy - 12), (jx + 16, jy)]), '#e17aa8', 0.7, wobble=1.2, edge=0.9)
+        for k in range(4):
+            p.ink([(jx - 10 + k * 7, jy), (jx - 11 + k * 7, jy + 9), (jx - 9 + k * 7, jy + 18)], 1.0, '#a8407a', 0.7, 0.4)
+        p.light(gaussian(p.ellipse_mask(jx, jy - 8, 4, 4), 2), '#fff3a0', 0.9)
     # fog over the locked lands
     for i in range(unlocked, 11):
         x, y = pts[i]
@@ -608,7 +622,7 @@ def archipelago(unlocked=5):
         p.wash(p.ellipse_mask(x, cy, 26, 26), '#9a6b12' if i < unlocked else '#9a96a8', 0.9 if i < unlocked else 0.5, wobble=1.2, edge=0.8)
         p.text((x, cy + 1), str(i), 30, RB, '#ffffff', 0.95)
     # ship heading to the next land
-    sx, sy = (pts[unlocked - 1][0] + pts[unlocked][0]) / 2, (pts[unlocked - 1][1] + pts[unlocked][1]) / 2 - 60
+    sx, sy = (pts[unlocked - 1][0] + pts[unlocked][0]) / 2, (pts[unlocked - 1][1] + pts[unlocked][1]) / 2 - (60 if unlocked < 10 else -15)   # keep the mast off the Ch 8 label
     boat(p, sx, sy, 110, hull='#7a3b1a', flag='#c8401a')
     # title and compass
     p.lift(gaussian(p.rect_mask(40, 40, 760, 122), 10), 0.92)
@@ -986,6 +1000,118 @@ def ch8():
     p.text((325, 732), 'every lamp comes home', 22, ROBOTO + 'Roboto-Italic.ttf', '#5a3a24', 0.9)
     p.border(16)
     return p.save(OUT + 'ch8.jpg')
+
+
+def jelly(p, x, y, r, bell='#e98ac8', bead='#7fe0e6', seed=0, rim='#7a3a8a'):
+    """A translucent tide jelly: a lumpy domed bell with a scalloped skirt, frilly oral arms, trailing tentacles,
+    and a glass bead held under the bell."""
+    rnd = random.Random(seed)
+    lean = rnd.uniform(-0.12, 0.12)
+    for k in range(7):
+        x0 = x - r * 0.8 + r * 1.6 * k / 6
+        L = r * rnd.uniform(1.2, 1.9); ph = rnd.uniform(0, 6.3)
+        pts = [(x0 + r * 0.14 * math.sin(t * 4.5 + ph) + lean * L * t, y + r * 0.12 + t * L) for t in np.linspace(0, 1, 12)]
+        p.ink(pts, 1.4, rim, 0.45, 0.7)
+    for k in range(3):
+        x0 = x - r * 0.25 + r * 0.25 * k; L = r * rnd.uniform(0.8, 1.1); ph = rnd.uniform(0, 6.3)
+        pts = [(x0 + r * 0.1 * math.sin(t * 7 + ph) + lean * L * t, y + r * 0.1 + t * L) for t in np.linspace(0, 1, 10)]
+        p.wash(p.stroke_mask(pts, r * 0.11, r * 0.04), bell, 0.35, wobble=1.2, edge=0.7)
+    top = [(x + r * math.cos(t) * (1 + 0.04 * math.sin(5 * t + seed)), y - r * 0.92 * math.sin(t) ** 0.75 * (1 + 0.05 * math.sin(3 * t + seed)))
+           for t in np.linspace(0, math.pi, 30)]
+    skirt = [(x + r - 2 * r * u, y + r * 0.09 * abs(math.sin(u * 7 * math.pi)) + r * 0.02) for u in np.linspace(0, 1, 36)]
+    pts = top + skirt[1:-1]
+    m = p.poly_mask(pts)
+    p.lift(m, 0.9)
+    p.wash(m, bell, 0.42, wobble=1.6, edge=0.95, mix='#b9a0f0', pool=0.8)
+    inner = p.ellipse_mask(x, y - r * 0.32, r * 0.62, r * 0.42) * m
+    p.lift(gaussian(inner, r * 0.12), 0.35)
+    p.ink(top, 1.5, rim, 0.7, 0.9)
+    g = gaussian(p.ellipse_mask(x, y + r * 0.5, r * 0.5, r * 0.5), r * 0.2)
+    p.lift(g / max(g.max(), 1e-6), 0.55)
+    bm = p.ellipse_mask(x, y + r * 0.5, r * 0.24, r * 0.24)
+    p.lift(bm, 1.0)
+    p.wash(bm, bead, 0.6, wobble=0.6, edge=0.95, mix='#bff4f0')
+    p.lift(p.ellipse_mask(x - r * 0.08, y + r * 0.42, r * 0.07, r * 0.05), 1.0)
+    p.ink([(x + r * 0.24 * math.cos(t), y + r * 0.5 + r * 0.24 * math.sin(t)) for t in np.linspace(0, 6.3, 24)], 1.1, '#1d5a6a', 0.7)
+
+
+def ch9():
+    """Secret Tides: a ring of 33 numbered posts in a dawn bay; tide jellies carry glass beads.
+    The Market's notice board on the left shore shows paper locks (3233, 4331, 8633, 8051, 391, 10403)."""
+    p = Painting(W, H, seed=99)
+    SEA = 372
+    yy, xx = p.grid()
+    CX, CY, RX, RY = 910, 566, 400, 168
+    signm = p.rect_mask(70, 664, 560, 772)
+    boardm = p.rect_mask(118, 410, 402, 586)
+    sunm = p.ellipse_mask(560, 300, 54, 54)
+    res = np.clip(signm + boardm, 0, 1)
+    sky_bands(p, 0, SEA, ['#f6b3a0', '#f7c98a', '#e9a6c8', '#b9a6e0', '#f4d58a'], reserve=np.clip(res + sunm, 0, 1), n=9, gap=6, strength=0.7, seed=91)
+    p.lift(sunm, 1.0); p.wash(sunm, '#f39a2a', 0.85, wobble=0.8, edge=0.95)
+    # far headlands
+    hl = [(1180, SEA + 2), (1260, 318), (1340, 300), (1420, 292), (1520, 304), (1600, 296), (1600, SEA + 2)]
+    p.wash(p.poly_mask(hl), '#7a6aa0', 0.55, wobble=2, edge=0.7)
+    hl2 = [(0, SEA + 2), (0, 312), (90, 296), (190, 306), (300, 330), (380, SEA + 2)]
+    p.wash(p.poly_mask(hl2), '#8a6a9a', 0.5, wobble=2, edge=0.7)
+    # the bay
+    rnd9 = random.Random(93)
+    top = [(x, 572 + 0.00042 * x * x + 9 * math.sin(x / 37.0) + rnd9.uniform(-3, 3)) for x in np.linspace(0, 600, 40)]
+    shore = top + [(612, 800), (0, 800)]
+    shm = p.poly_mask(shore)
+    sea = p.rect_mask(0, SEA, W, H) * (1 - shm)
+    fill_strokes(p, sea, ['#1fa6a6', '#2bb3b0', '#178f9a', '#3cc0b8', '#1b8aa0'], SEA, H, thick=24, strength=0.7, seed=94, reserve=res, amp=3)
+    glints(p, [SEA + 14, SEA + 30, SEA + 50, SEA + 74], 560, (40, 150), amount=0.55, seed=95)
+    # left rocky shore with the notice board and the sign
+    p.lift(shm * (1 - res), 1.0)
+    fill_strokes(p, shm, ['#c89a6a', '#b0805a', '#d4a874', '#9a7a6a'], 560, 800, thick=26, strength=0.6, seed=96, reserve=res)
+    # stilts, then the board, then the paper locks (text last)
+    for sx in (150, 370):
+        p.ink([(sx, 586), (sx - 4, 650)], 5, '#4a3020', 0.9, 0.6)
+    quad(p, [(118, 410), (402, 410), (402, 586), (118, 586)], '#b07a4a', 0.85, lw=1.8)
+    quad(p, [(108, 398), (412, 398), (402, 412), (118, 412)], '#7a4a2a', 0.9, lw=1.4)
+    locks = ['3233', '4331', '8633', '8051', '391', '10403']
+    papers = []
+    for i, n in enumerate(locks):
+        cx = 190 + (i % 2) * 140; cy = 452 + (i // 2) * 46
+        pts = [(cx - 58, cy - 18), (cx + 58, cy - 17), (cx + 57, cy + 18), (cx - 57, cy + 17)]
+        pm = p.poly_mask(pts); p.lift(pm, 1.0); p.wash(pm, '#f6efd8', 0.35, wobble=1)
+        p.ink(pts, 1.1, '#5a3a24', 0.7, closed=True)
+        papers.append((cx, cy, n))
+    for cx, cy, n in papers:
+        p.text((cx - 14, cy + 1), 'n = ' + n, 17, RB, '#1d2433', 0.95)
+        p.wash(p.ellipse_mask(cx + 44, cy, 6, 6), '#c8401a', 0.9, wobble=0.3)
+    # the ring of 33 posts in perspective (back half first)
+    P = lambda k: (CX + RX * math.sin(2 * math.pi * k / 33), CY - RY * math.cos(2 * math.pi * k / 33))
+    sc = lambda y: 0.55 + 0.45 * (y - (CY - RY)) / (2 * RY)
+    p.ink([(CX + RX * math.cos(t), CY + RY * math.sin(t)) for t in np.linspace(0, 6.3, 90)], 1.6, '#e8fbf6', 0.5, 0.8)
+    order = sorted(range(33), key=lambda k: P(k)[1])
+    jel = [(CX - 170, CY - 6, 34, '#e98ac8', 1), (CX + 40, CY + 34, 40, '#f08aa8', 2), (CX + 210, CY - 48, 30, '#c79af0', 3)]
+    for k in order:
+        x, y = P(k); s = sc(y); hgt = 46 * s; w = 7 * s
+        pm = p.poly_mask([(x - w, y), (x + w, y), (x + w * 0.9, y - hgt), (x - w * 0.9, y - hgt)])
+        p.lift(pm, 1.0); p.wash(pm, '#6a4028', 0.85, wobble=0.6, edge=0.8)
+        p.ink([(x - w * 1.6, y + 2), (x + w * 1.6, y + 2)], 1.4 * s + 0.4, '#e8fbf6', 0.6, 0.5)
+    for (jx, jy, jr, jc, sd) in jel:
+        jelly(p, jx, jy, jr, bell=jc, seed=sd)
+    # number badges on the posts, last
+    for k in order:
+        x, y = P(k); s = sc(y); hgt = 46 * s; br = 12 * s + 3
+        bm = p.ellipse_mask(x, y - hgt - br * 0.9, br, br)
+        p.lift(bm, 1.0); p.wash(bm, '#fbf3dc', 0.35, wobble=0.4, edge=0.95)
+        p.text((x, y - hgt - br * 0.9 + 1), str(k), int(15 * s + 5), RB, '#1d2433', 0.97)
+    # jetty and boat on the right
+    jm = p.poly_mask([(1330, 728), (1600, 708), (1600, 730), (1330, 752)])
+    bm2 = p.poly_mask([(1360, 716), (1500, 716), (1490, 620), (1420, 610)])
+    p.lift(np.clip(jm + bm2, 0, 1), 1.0)
+    quad(p, [(1330, 728), (1600, 708), (1600, 730), (1330, 752)], '#b07a4a', 0.85, lw=1.6)
+    boat(p, 1430, 722, 110, hull='#f2a33a', sail='#f6f1e7', flag='#e8452a', seed=9)
+    # the sign
+    p.lift(signm, 1.0)
+    quad(p, [(74, 668), (556, 668), (556, 768), (74, 768)], '#f4ead2', 0.5)
+    p.text((315, 704), 'SECRET TIDES', 38, MARKER, '#1d2433', 0.92)
+    p.text((315, 746), 'anyone can lock, one can open', 22, ROBOTO + 'Roboto-Italic.ttf', '#5a3a24', 0.9)
+    p.border(16)
+    return p.save(OUT + 'ch9.jpg')
 
 if __name__ == '__main__':
     which = sys.argv[1:] or ['ch3']

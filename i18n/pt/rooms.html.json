@@ -9,7 +9,7 @@
 {"en": "The labs", "tr": "Os laboratórios", "k": "seg"},
 {"en": "The Proof Lab", "tr": "O Laboratório de Demonstrações", "k": "seg"},
 {"en": "<b>Why it is true.</b> Produce proofs step by step like a chemist: every theorem of the book has a recipe, with lab reports and Kevin’s casebook of broken proofs.", "tr": "<b>Por que é verdade.</b> Produza demonstrações passo a passo como um químico: cada teorema do livro tem uma receita, com relatórios e o Dossiê de demonstrações quebradas do Kevin.", "k": "seg"},
-{"en": "<span class=\"ch\">Chapters 0–8</span>", "tr": "<span class=\"ch\">Capítulos 0–8</span>", "k": "seg"},
+{"en": "<span class=\"ch\">Chapters 0–9</span>", "tr": "<span class=\"ch\">Capítulos 0–9</span>", "k": "seg"},
 {"en": "The Field Station", "tr": "A Estação de Campo", "k": "seg"},
 {"en": "<b>Where it is used.</b> Field cards for every chapter: parity bits, gear teeth, leap years, hash tables, cicadas.", "tr": "<b>Onde é usado.</b> Fichas de campo para cada capítulo: bits de paridade, dentes de engrenagem, anos bissextos, tabelas hash, cigarras.", "k": "seg"},
 {"en": "The Practice Deck", "tr": "O Baralho de Prática", "k": "seg"},
@@ -39,6 +39,7 @@
 {"en": "<a href=\"index.html\">← Contents</a><a href=\"studio.html\">The Artists’ Studio →</a>", "tr": "<a href=\"index.html\">← Sumário</a><a href=\"studio.html\">O Ateliê dos Artistas →</a>", "k": "seg"},
 {"en": "Modular Worlds · The labs and the rooms · draft · UCI Math CEO<br><span class=\"credit\">Watercolor style after Roberto Forero's illustrations for Math CEO.</span>", "tr": "Modular Worlds · Os laboratórios e as salas · rascunho · UCI Math CEO<br><span class=\"credit\">Estilo aquarela inspirado nas ilustrações de Roberto Forero para o Math CEO.</span>", "k": "seg"},
 {"en": "Rooms", "tr": "Salas", "k": "attr"},
+{"en": "<span class=\"ch\">Chapters 0–8</span>", "tr": "<span class=\"ch\">Capítulos 0–8</span>", "k": "seg", "gone": true},
 {"en": "Below deck, the ship has three labs for learning and seven rooms for making and playing. Each room is named for one thing you do there, and each card says which chapters it goes with. The earliest rooms need nothing beyond Chapter 0.", "tr": "Lá embaixo no convés, o navio tem três laboratórios para aprender e sete salas para criar e jogar. Cada sala tem o nome de uma coisa que você faz nela, e cada cartão diz com quais capítulos ela combina. As primeiras salas não exigem nada além do Capítulo 0.", "k": "seg", "gone": true},
 {"en": "<span class=\"ch\">Chapters 0–5, 7 and 8</span>", "tr": "<span class=\"ch\">Capítulos 0–5, 7 e 8</span>", "k": "seg", "gone": true}
 ]

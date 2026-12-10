@@ -486,7 +486,31 @@ def c8():
     return p.save(OUT + 'creature8.jpg')
 
 
-ALL = [c0, c1, c2, c3, c4, c5, c6, c7, c8]
+def c9():
+    p = Painting(W, H, seed=190)
+    sky_bands(p, 0, 800, ['#1fa6a6', '#2bb3b0', '#178f9a', '#3cc0b8', '#1b8aa0'], n=12, gap=6, strength=0.75, seed=191)
+    scenes.glints(p, [90, 120, 150], 600, (300, 420), amount=0.45, seed=192)
+    rnd = random.Random(193)
+    for _ in range(22):
+        x, y, r = rnd.uniform(40, 1160), rnd.uniform(200, 660), rnd.uniform(3, 7)
+        p.lift(p.ellipse_mask(x, y, r, r), 0.6)
+    items = [(250, 2, 8, '#e98ac8'), (600, 4, 31, '#f08aa8'), (950, 5, 26, '#c79af0')]
+    for k, (x, a, b, col) in enumerate(items):
+        scenes.jelly(p, x, 400, 92, bell=col, seed=10 + k)
+    # labels last, on lifted cards above each jelly
+    for x, a, b, col in items:
+        p.lift(p.rect_mask(x - 104, 214, x + 104, 284), 0.85)
+        p.text((x, 236), f'leaves {a}', 24, RB, INK, 0.95)
+        p.text((x, 268), f'comes back {b}', 22, RI, '#3a2a14', 0.95)
+    p.lift(p.rect_mask(330, 60, 870, 150), 0.7)
+    p.text((600, 92), 'each bead is cubed on the 33-clock', 28, RB, INK, 0.95)
+    p.text((600, 130), '3 · 7 = 21 = 20 + 1: the 7th tide brings it home', 20, RI, '#3a2a14', 0.95)
+    label(p, 'TIDE JELLIES', 'they carry sealed beads', y=740)
+    p.border(14)
+    return p.save(OUT + 'creature9.jpg')
+
+
+ALL = [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9]
 
 if __name__ == '__main__':
     for a in sys.argv[1:]:

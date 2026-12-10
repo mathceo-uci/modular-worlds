@@ -9,7 +9,7 @@
 {"en": "The labs", "tr": "I laboratori", "k": "seg"},
 {"en": "The Proof Lab", "tr": "Il Laboratorio delle Dimostrazioni", "k": "seg"},
 {"en": "<b>Why it is true.</b> Produce proofs step by step like a chemist: every theorem of the book has a recipe, with lab reports and Kevin’s casebook of broken proofs.", "tr": "<b>Perché è vero.</b> Prepara dimostrazioni passo dopo passo come un chimico: ogni teorema del libro ha una ricetta, con relazioni di laboratorio e il fascicolo di Kevin sulle dimostrazioni rotte.", "k": "seg"},
-{"en": "<span class=\"ch\">Chapters 0–8</span>", "tr": "<span class=\"ch\">Capitoli 0–8</span>", "k": "seg"},
+{"en": "<span class=\"ch\">Chapters 0–9</span>", "tr": "<span class=\"ch\">Capitoli 0–9</span>", "k": "seg"},
 {"en": "The Field Station", "tr": "La Stazione sul Campo", "k": "seg"},
 {"en": "<b>Where it is used.</b> Field cards for every chapter: parity bits, gear teeth, leap years, hash tables, cicadas.", "tr": "<b>Dove si usa.</b> Schede sul campo per ogni capitolo: bit di parità, denti degli ingranaggi, anni bisestili, tabelle hash, cicale.", "k": "seg"},
 {"en": "The Practice Deck", "tr": "Il Mazzo di Esercizi", "k": "seg"},
@@ -39,6 +39,7 @@
 {"en": "<a href=\"index.html\">← Contents</a><a href=\"studio.html\">The Artists’ Studio →</a>", "tr": "<a href=\"index.html\">← Indice</a><a href=\"studio.html\">Lo Studio degli Artisti →</a>", "k": "seg"},
 {"en": "Modular Worlds · The labs and the rooms · draft · UCI Math CEO<br><span class=\"credit\">Watercolor style after Roberto Forero's illustrations for Math CEO.</span>", "tr": "Modular Worlds · I laboratori e le stanze · bozza · UCI Math CEO<br><span class=\"credit\">Stile ad acquerello ispirato alle illustrazioni di Roberto Forero per Math CEO.</span>", "k": "seg"},
 {"en": "Rooms", "tr": "Stanze", "k": "attr"},
+{"en": "<span class=\"ch\">Chapters 0–8</span>", "tr": "<span class=\"ch\">Capitoli 0–8</span>", "k": "seg", "gone": true},
 {"en": "Below deck, the ship has three labs for learning and seven rooms for making and playing. Each room is named for one thing you do there, and each card says which chapters it goes with. The earliest rooms need nothing beyond Chapter 0.", "tr": "Sottocoperta, la nave ha tre laboratori per imparare e sette stanze per creare e giocare. Ogni stanza prende il nome da una cosa che ci fai, e ogni scheda dice con quali capitoli va. Le prime stanze non richiedono niente oltre il Capitolo 0.", "k": "seg", "gone": true},
 {"en": "<span class=\"ch\">Chapters 0–5, 7 and 8</span>", "tr": "<span class=\"ch\">Capitoli 0–5, 7 e 8</span>", "k": "seg", "gone": true}
 ]

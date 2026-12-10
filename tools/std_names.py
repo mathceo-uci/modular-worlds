@@ -90,6 +90,14 @@ TERMS = [
  ('ch8', '<h2 id="std-fermattest">Arena: the Liar\'s Lighthouse', 'fermattest', 'the Fermat primality test', 'la prueba de primalidad de Fermat', 'il test di primalità di Fermat', 'o teste de primalidade de Fermat'),
  ('ch8', 'Proposition 8.9 (how 561 lies)', 'korselt', "Korselt's criterion (Carmichael numbers)", 'el criterio de Korselt (números de Carmichael)', 'il criterio di Korselt (numeri di Carmichael)', 'o critério de Korselt (números de Carmichael)'),
  ('ch8', 'Proposition 8.10 (the square-root check)', 'millerrabin', 'the idea behind the Miller–Rabin test', 'la idea detrás de la prueba de Miller–Rabin', "l'idea alla base del test di Miller–Rabin", 'a ideia por trás do teste de Miller–Rabin'),
+
+ ('ch9', '<h3 id="tw-h" style="margin:0 0 4px">The tide wheel', 'tide', 'the power map <i class="v">m</i> ↦ <i class="v">m</i><sup><i class="v">e</i></sup> (mod <i class="v">n</i>)', 'la función potencia <i class="v">m</i> ↦ <i class="v">m</i><sup><i class="v">e</i></sup> (mod <i class="v">n</i>)', 'la funzione potenza <i class="v">m</i> ↦ <i class="v">m</i><sup><i class="v">e</i></sup> (mod <i class="v">n</i>)', 'a função potência <i class="v">m</i> ↦ <i class="v">m</i><sup><i class="v">e</i></sup> (mod <i class="v">n</i>)'),
+ ('ch9', 'Lemma 9.1 (one prime tide)', 'onetide', '<i class="v">m</i><sup><i class="v">k</i>(<i class="v">p</i>−1)+1</sup> ≡ <i class="v">m</i> (mod <i class="v">p</i>), from Fermat\'s little theorem', '<i class="v">m</i><sup><i class="v">k</i>(<i class="v">p</i>−1)+1</sup> ≡ <i class="v">m</i> (mod <i class="v">p</i>), por el pequeño teorema de Fermat', '<i class="v">m</i><sup><i class="v">k</i>(<i class="v">p</i>−1)+1</sup> ≡ <i class="v">m</i> (mod <i class="v">p</i>), dal piccolo teorema di Fermat', '<i class="v">m</i><sup><i class="v">k</i>(<i class="v">p</i>−1)+1</sup> ≡ <i class="v">m</i> (mod <i class="v">p</i>), pelo pequeno teorema de Fermat'),
+ ('ch9', 'Theorem 9.2 (RSA works)', 'rsa', 'correctness of RSA decryption', 'corrección del descifrado RSA', 'correttezza della decifratura RSA', 'correção da decifração RSA'),
+ ('ch9', 'Proposition 9.3 (making a key)', 'keygen', 'RSA key generation: the private exponent is the inverse of <i class="v">e</i> mod φ(<i class="v">n</i>)', 'generación de claves RSA: el exponente privado es el inverso de <i class="v">e</i> mod φ(<i class="v">n</i>)', 'generazione delle chiavi RSA: l\'esponente privato è l\'inverso di <i class="v">e</i> mod φ(<i class="v">n</i>)', 'geração de chaves RSA: o expoente privado é o inverso de <i class="v">e</i> mod φ(<i class="v">n</i>)'),
+ ('ch9', 'Proposition 9.5 (a common secret)', 'dh', 'Diffie–Hellman key exchange', 'intercambio de claves de Diffie–Hellman', 'scambio di chiavi Diffie–Hellman', 'troca de chaves de Diffie–Hellman'),
+ ('ch9', 'Proposition 9.6 (one gcd opens two locks)', 'sharedprime', 'the shared-prime (common factor) attack on RSA', 'el ataque por primo compartido (factor común) a RSA', "l'attacco del primo condiviso (fattore comune) a RSA", 'o ataque do primo compartilhado (fator comum) ao RSA'),
+ ('ch9', 'Side quest: seals and signatures', 'signature', 'RSA digital signatures', 'firmas digitales RSA', 'firme digitali RSA', 'assinaturas digitais RSA'),
 ]
 
 CHAPTERS = {
@@ -102,6 +110,7 @@ CHAPTERS = {
  'ch6': ('Clockwork Harbor', 'El Puerto del Reloj', "Il Porto dell'Orologio", 'O Porto do Relógio'),
  'ch7': ('The Calendar Isles', 'Las Islas del Calendario', 'Le Isole del Calendario', 'As Ilhas do Calendário'),
  'ch8': ("Fermat's Lighthouse", 'El Faro de Fermat', 'Il Faro di Fermat', 'O Farol de Fermat'),
+ 'ch9': ('Secret Tides', 'Mareas Secretas', 'Maree Segrete', 'Marés Secretas'),
 }
 CHWORD = {'en': 'Chapter', 'es': 'Capítulo', 'it': 'Capitolo', 'pt': 'Capítulo'}
 
