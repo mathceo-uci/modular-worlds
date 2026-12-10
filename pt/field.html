@@ -34,7 +34,7 @@
 </head>
 <body>
 <nav aria-label="Seções da Estação de Campo" class="toc"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#about">A estação</a><a href="#ch0">Cap. 0</a><a href="#ch1">Cap. 1</a><a href="#ch2">Cap. 2</a><a href="#ch3">Cap. 3</a><a href="#ch4">Cap. 4</a><a href="#ch5">Cap. 5</a><a href="#ch6">Cap. 6</a><a href="#ch7">Cap. 7</a><a href="#ch8">Cap. 8</a>
+<a class="brand" href="index.html">Modular Worlds</a><a href="#about">The station</a><a href="#ch0">Ch 0</a><a href="#ch1">Ch 1</a><a href="#ch2">Ch 2</a><a href="#ch3">Ch 3</a><a href="#ch4">Ch 4</a><a href="#ch5">Ch 5</a><a href="#ch6">Ch 6</a><a href="#ch7">Ch 7</a><a href="#ch8">Ch 8</a><a href="#ch9">Ch 9</a>
 </div></nav>
 <header class="band hero" id="about"><div class="wrap">
 <div>
@@ -401,11 +401,50 @@
 <p class="fq"><b>Pergunta de campo:</b> quantos candidatos ímpares a caçada precisou para 100 dígitos? Compare com 2,3 · 100 / 2 ≈ 115.</p>
 </article>
 </div>
-<p class="small" style="margin-top:16px">Mais cartões chegam a cada capítulo: sites seguros (Capítulo 9) e triângulos retângulos (Capítulo 10).</p>
+</div></section>
+<!-- ============ Chapter 9 ============ -->
+<section class="band alt" id="ch9"><div class="wrap">
+<h2>Chapter 9 · Secret Tides: locks and keys</h2>
+<div class="fgrid">
+<article class="fcard" id="padlock">
+<span class="ftag">The internet</span>
+<h3>The padlock in your browser</h3>
+<p>When a web address starts with https, your browser and the website first agree on a secret key in public, by a Diffie–Hellman exchange. The website then proves who it is with a signature from a certificate, very often an RSA signature with a lock <i class="v">n</i> of 2048 binary digits. After that, the conversation is locked with the shared key.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="pdb">Binary digits of n</label><input id="pdb" max="8192" min="16" style="width:6em" type="number" value="2048"></div><button id="pdgo">How big is that?</button></div>
+<div aria-live="polite" class="out" id="pdout"></div>
+</div>
+<p class="back"><b>Back to the math:</b> the key exchange is <a href="ch9.html#dh">Proposition 9.5</a>, and the website's seal is checked with <a href="ch9.html#seals">Proposition 9.7</a>. Both run on square and multiply (<a href="ch8.html#fast">Proposition 8.8</a>).</p>
+<p class="fq"><b>Field question:</b> click the padlock next to a web address. Who signed the site's certificate, and who signed theirs?</p>
+</article>
+<article class="fcard" id="psqs">
+<span class="ftag">Security research</span>
+<h3>Opening real locks with Euclid</h3>
+<p>In 2012 Nadia Heninger, Zakir Durumeric, Eric Wustrow and J. Alex Halderman collected the public RSA locks of millions of internet devices and ran a fast batch version of Euclid on all of them. They opened the locks of about 0.5% of the secure websites they reached and about 0.03% of the remote-login servers. Many came from small routers and firewalls that made their primes right after switching on, before they had gathered enough randomness, so different devices picked the same primes.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="psk">Devices</label><input id="psk" max="400" min="5" style="width:5em" type="number" value="40"></div><div><label for="psp">Primes the lazy generator knows</label><input id="psp" max="200" min="4" style="width:5em" type="number" value="30"></div><button id="psgo">Make locks, then run Euclid</button></div>
+<div aria-live="polite" class="out" id="psout"></div>
+</div>
+<p class="back"><b>Back to the math:</b> two locks that share a prime open with one gcd (<a href="ch9.html#arena">Proposition 9.6</a>), and Euclid is fast even on numbers with hundreds of digits (<a href="ch3.html">Chapter 3</a>).</p>
+<p class="fq"><b>Field question:</b> with 40 devices and 30 primes, about how many locks share a prime with another one? Why does the answer jump as the number of devices grows? (Think of the birthday problem.)</p>
+</article>
+<article class="fcard" id="shor">
+<span class="ftag">Quantum computing</span>
+<h3>Orders that break locks</h3>
+<p>In 1994 Peter Shor showed that a quantum computer could find the order of a number on a clock very quickly, and that orders give factors. The quantum part only finds the order; the rest is this book. NIST published its first standards for locks that resist quantum computers in August 2024, and they are built on different mathematics.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="sqn">n</label><input id="sqn" max="1000000" min="6" style="width:8em" type="number" value="91"></div><div><label for="sqa">a</label><input id="sqa" max="999999" min="2" style="width:6em" type="number" value="3"></div><button id="sqgo">Find the order, then the factors</button></div>
+<div aria-live="polite" class="out" id="sqout"></div>
+</div>
+<p class="back"><b>Back to the math:</b> if ord<sub><i class="v">n</i></sub>(<i class="v">a</i>) = <i class="v">r</i> is even, then <i class="v">x</i> = <i class="v">a</i><sup><i class="v">r</i>/2</sup> has <i class="v">x</i>² ≡ 1. If <i class="v">x</i> ≢ ±1, then gcd(<i class="v">x</i> − 1, <i class="v">n</i>) is a factor: a strange square root of 1 (<a href="ch7.html">Corollary 7.7</a>, <a href="ch8.html#liars">the square-root check</a>).</p>
+<p class="fq"><b>Field question:</b> for <i class="v">n</i> = 91, which bases <i class="v">a</i> give an odd order, or <i class="v">x</i> ≡ −1? What fraction of bases work?</p>
+</article>
+</div>
+<p class="small" style="margin-top:16px">More cards arrive with Chapter 10: right triangles.</p>
 </div></section>
 <section class="band"><div class="wrap pager"><a href="index.html">← Sumário</a><a href="lab.html">O Laboratório de Demonstrações</a><a href="rooms.html">O Ateliê →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · A Estação de Campo · rascunho · UCI Math CEO</div></footer>
-<script src="book.js?v=17c5a967e8"></script>
+<script src="book.js?v=6d79fd461d"></script>
 <script>
 {
 const {$,gcd}=MW;
@@ -570,6 +609,28 @@ function kpF(){const d=Math.floor(num('#kpd'));if(!(d>=5&&d<=200)){$('#kpout').t
     if([2n,3n,5n,7n,11n,13n,17n,19n,23n,29n].every(a=>mr(n,a)))break}
   $('#kpout').textContent=`Achado (provavelmente primo, passou em 10 bases):\n${n}\nCandidatos ímpares testados: ${tries} (${smallOut} eliminados rápido por primos pequenos)\nTempo: ${Math.round(performance.now()-t0)} ms`},30)}
 $('#kpgo').addEventListener('click',kpF);
+
+/* ---------- Chapter 9 ---------- */
+function pdF(){const b=Math.max(16,Math.min(8192,parseInt($('#pdb').value,10)||2048));const dig=Math.floor(b*Math.log10(2))+1;
+  $('#pdout').textContent=`An n of ${b} binary digits has about ${dig} decimal digits. Each prime has about ${Math.round(dig/2)}. Digging for a factor would try about 10^${Math.round(dig/2)} divisors.`}
+$('#pdgo').addEventListener('click',pdF);pdF();
+function psF(){const k=Math.max(5,Math.min(400,parseInt($('#psk').value,10)||40)),np=Math.max(4,Math.min(200,parseInt($('#psp').value,10)||30));
+  const P=[];for(let x=1009;P.length<np;x+=2){let ok=true;for(let d=3;d*d<=x;d+=2)if(x%d===0){ok=false;break}if(ok)P.push(x)}
+  const L=[];for(let i=0;i<k;i++){const p=P[Math.floor(Math.random()*np)];let q;do{q=P[Math.floor(Math.random()*np)]}while(q===p);L.push(p*q)}
+  const g=(a,b)=>{while(b)[a,b]=[b,a%b];return a};let opened=0,same=0;const ex=[];
+  L.forEach((n,i)=>{const share=L.find((m,j)=>j!==i&&m!==n&&g(m,n)>1);if(L.some((m,j)=>j!==i&&m===n))same++;else if(share){opened++;if(ex.length<3){const p=g(share,n);ex.push(`${n} = ${p} · ${n/p}`)}}});
+  $('#psout').textContent=`${k} devices, ${np} primes. Euclid opened ${opened} locks`+(ex.length?`, for example ${ex.join(', ')}`:'')+`.`+(same?` ${same} devices even got exactly the same lock as another one.`:'')}
+$('#psgo').addEventListener('click',psF);psF();
+function sqF(){const n=parseInt($('#sqn').value,10),a=parseInt($('#sqa').value,10);const g=(x,y)=>{while(y)[x,y]=[y,x%y];return x};
+  if(!(n>=6&&n<=1000000&&a>=2)){$('#sqout').textContent='Pick n from 6 to 1,000,000 and a ≥ 2.';return}
+  const d=g(a,n);if(d>1){$('#sqout').textContent=`Lucky: gcd(${a}, ${n}) = ${d} is already a factor.`;return}
+  let r=1,x=a%n;while(x!==1){x=x*a%n;r++;if(r>n){break}}
+  let t=`ord_${n}(${a}) = ${r}.`;
+  if(r%2){$('#sqout').textContent=t+' Odd: try another a.';return}
+  let h=1;for(let i=0;i<r/2;i++)h=h*a%n;t+=` x = ${a}^${r/2} ≡ ${h}.`;
+  if(h===n-1){$('#sqout').textContent=t+' x ≡ −1: try another a.';return}
+  $('#sqout').textContent=t+` x² ≡ 1 but x ≢ ±1, so gcd(${h} − 1, ${n}) = ${g(h-1,n)} and gcd(${h} + 1, ${n}) = ${g(h+1,n)} are factors.`}
+$('#sqgo').addEventListener('click',sqF);sqF();
 
 }
 </script>

@@ -72,11 +72,11 @@
 </div>
 <aside class="box instr">
 <h3>Situação deste rascunho</h3>
-<p style="margin:0">Os Capítulos 0–8 e o guia da Semana 3 são rascunhos para revisão. Os vídeos dos episódios com a tripulação universitária estão em produção. A avaliação e as provas ainda estão sendo definidas.</p>
+<p style="margin:0">Chapters 0–9 and the Week 3 guide are drafts for review. Episode videos with the college-age crew are in production. Grading and exams are still being decided.</p>
 </aside>
 </div></section>
 <footer class="band"><div class="wrap">Modular Worlds · rascunho · UCI Math CEO<br><span class="credit">Estilo aquarela inspirado nas ilustrações de Roberto Forero para o Math CEO.</span></div></footer>
-<script src="book.js?v=17c5a967e8"></script>
+<script src="book.js?v=6d79fd461d"></script>
 <script>
 {
 const {$,esc,css}=MW;
@@ -90,7 +90,7 @@ const CH=[
  ['O Porto do Relógio','Congruências, inversos, dígitos verificadores','ch6.html','Semana 6'],
  ['As Ilhas do Calendário','O Teorema Chinês do Resto e a Roda Calendárica maia','ch7.html','Semana 7'],
  ["O Farol de Fermat","Ordens, os teoremas de Fermat e de Euler, potências rápidas",'ch8.html','Semana 8'],
- ['Marés Secretas','RSA e Diffie–Hellman: criptografia e privacidade','','Semana 9'],
+ ['Marés Secretas','RSA e Diffie–Hellman: criptografia e privacidade','ch9.html','Semana 9'],
  ['Retorno à Terra','Somas de dois quadrados, e o Cofre se abre','','Semana 10']];
 $('#chapters').innerHTML=CH.map((c,i)=>c[2]?`<a class="chap" href="${c[2]}"><div class="n">Capítulo ${i} · ${esc(c[3]||'')}</div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><span class="badge">Pronto para ler</span></a>`
  :`<div class="chap soon"><div class="n">Capítulo ${i} · ${esc(c[3]||'')}</div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><span class="badge">Em breve</span></div>`).join('');

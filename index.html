@@ -80,13 +80,13 @@
 </div>
 <aside class="box instr">
 <h3>Status of this draft</h3>
-<p style="margin:0">Chapters 0–8 and the Week 3 guide are drafts for review. Episode videos with the college-age crew are in production. Grading and exams are still being decided.</p>
+<p style="margin:0">Chapters 0–9 and the Week 3 guide are drafts for review. Episode videos with the college-age crew are in production. Grading and exams are still being decided.</p>
 </aside>
 </div></section>
 
 <footer class="band"><div class="wrap">Modular Worlds · draft · UCI Math CEO<br><span class="credit">Watercolor style after Roberto Forero's illustrations for Math CEO.</span></div></footer>
 
-<script src="book.js?v=910ea83bf6"></script>
+<script src="book.js?v=6d79fd461d"></script>
 <script>
 {
 const {$,esc,css}=MW;
@@ -100,7 +100,7 @@ const CH=[
  ['Clockwork Harbor','Congruences, inverses, check digits','ch6.html','Week 6'],
  ['The Calendar Isles','The Chinese Remainder Theorem and the Maya Calendar Round','ch7.html','Week 7'],
  ["Fermat's Lighthouse","Orders, Fermat's and Euler's theorems, fast powers",'ch8.html','Week 8'],
- ['Secret Tides','RSA and Diffie–Hellman: cryptography and privacy','','Week 9'],
+ ['Secret Tides','RSA and Diffie–Hellman: cryptography and privacy','ch9.html','Week 9'],
  ['Return to Earth','Sums of two squares, and the Vault opens','','Week 10']];
 $('#chapters').innerHTML=CH.map((c,i)=>c[2]?`<a class="chap" href="${c[2]}"><div class="n">Chapter ${i} · ${esc(c[3]||'')}</div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><span class="badge">Ready to read</span></a>`
  :`<div class="chap soon"><div class="n">Chapter ${i} · ${esc(c[3]||'')}</div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><span class="badge">Coming</span></div>`).join('');

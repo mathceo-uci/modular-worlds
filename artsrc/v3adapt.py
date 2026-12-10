@@ -146,8 +146,8 @@ def balance_reserve_v3(p):
 scenes.balance_reserve = balance_reserve_v3
 
 JOBS = {'ch0': (scenes, 'ch0', 1600), 'ch2': (scenes, 'ch2', 1600), 'ch3': (scenes, 'ch3', 1600), 'ch4': (scenes, 'ch4', 1600),
-        'ch6': (scenes, 'ch6', 1600), 'ch7': (scenes, 'ch7', 1600), 'ch8': (scenes, 'ch8', 1600), 'map': (scenes, 'archipelago', 1600)}
-for k in (0, 1, 2, 3, 4, 6, 7, 8):
+        'ch6': (scenes, 'ch6', 1600), 'ch7': (scenes, 'ch7', 1600), 'ch8': (scenes, 'ch8', 1600), 'ch9': (scenes, 'ch9', 1600), 'map': (scenes, 'archipelago', 1600)}
+for k in (0, 1, 2, 3, 4, 6, 7, 8, 9):
     JOBS['creature%d' % k] = (creatures, 'c%d' % k, 1200)
 
 if __name__ == '__main__':

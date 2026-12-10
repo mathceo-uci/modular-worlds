@@ -1,5 +1,5 @@
 /* Modular Worlds · Proof Lab notebook recipes.
-   One recipe per theorem of Chapters 0–8 that the flask bench does not already produce.
+   One recipe per theorem of Chapters 0–9 that the flask bench does not already produce.
    Each step: [statement, reason, [[wrong statement, Kevin's feedback], ...]].
    kevin: [question, right answer, [[wrong answer, feedback], ...]]: one inspection question after the last step.
    dist: the Distillate (the proof in plain words). Wrong reasons are drawn from the other steps of the same proof. */
@@ -528,5 +528,73 @@ window.MW_NB=[
   ["L’elemento prima, y = a^(2ʲ⁻¹d), ha y² ≡ 1 e y ≢ 1.","Ogni elemento è il quadrato del precedente, e y viene prima del primo 1",[["y ≡ 1.","Allora il primo 1 arriverebbe prima."],["y² ≡ −1.","y² è l’elemento successivo, che è 1."]]],
   ["Su un orologio primo le uniche radici quadrate di 1 sono 1 e −1, quindi y ≡ −1.","Lemma 5.4 (Capitolo 6, problema Navigatore 3)",[["y potrebbe essere un numero qualsiasi.","Su un orologio primo solo ±1 hanno quadrato 1."],["y ≡ 0.","0² = 0, non 1."]]]],
  kevin:["Per 561 e a = 2 la lista è 263, 166, 67, 1. Che cosa mostra?","67² ≡ 1 ma 67 ≢ ±1, quindi 561 non è primo; e MCD(67 − 1, 561) = 33 è un fattore.",[["561 è primo, perché la lista finisce con 1.","Per un primo, un −1 deve venire subito prima del primo 1 (oppure la lista comincia da 1)."]]],
- dist:"La lista finisce con 1 per Fermat. Se non comincia da 1, l’elemento subito prima del primo 1 è una radice quadrata di 1 che non è 1, e su un orologio primo può essere solo meno uno."}
+ dist:"La lista finisce con 1 per Fermat. Se non comincia da 1, l’elemento subito prima del primo 1 è una radice quadrata di 1 che non è 1, e su un orologio primo può essere solo meno uno."},
+
+/* ---------- Chapter 9 ---------- */
+{id:"n9t",chn:9,ref:"Lemma 9.1",title:"One prime tide",method:"Fermat, with the multiples of p apart",
+ stmt:"Let p be prime and ed ≡ 1 (mod p − 1), with e, d ≥ 1. Then m^(ed) ≡ m (mod p) for every integer m.",given:"p is prime; ed ≡ 1 (mod p − 1)",
+ steps:[
+  ["Write ed = 1 + k(p − 1) with k ≥ 0.","Definition of congruence; ed ≥ 1",[["Write ed = p − 1.","ed is 1 more than a multiple of p − 1, not p − 1 itself."],["Write ed = 1 + kp.","The modulus is p − 1, not p."]]],
+  ["If p | m, both sides are ≡ 0 (mod p).","A power of a multiple of p is a multiple of p (ed ≥ 1)",[["If p | m, then m^(ed) ≡ 1.","m^(ed) is a multiple of p: it is ≡ 0."],["If p | m, the lemma fails.","Both sides are 0, so it holds."]]],
+  ["If p ∤ m, then m^(p−1) ≡ 1 (mod p).","Fermat’s little theorem (Theorem 8.3)",[["mᵖ ≡ 1.","Fermat gives m^(p−1) ≡ 1, and mᵖ ≡ m."],["m^(p−1) ≡ 1 for every m.","Not when p | m: that case was handled first."]]],
+  ["So m^(ed) = m · (m^(p−1))ᵏ ≡ m · 1ᵏ = m.","Regole dell’orologio (Teorema 6.2)",[["So m^(ed) ≡ 1.","There is one extra factor of m."],["So m^(ed) ≡ k.","(m^(p−1))ᵏ is a power, ≡ 1."]]]],
+ kevin:["Does the lemma need gcd(m, p) = 1?","No: when p | m both sides are 0. That is why RSA works for every message.",[["Yes, Fermat needs it.","Fermat is only used in the case p ∤ m."]]],
+ dist:"An exponent that is one more than a multiple of p − 1 is one step past a full round of Fermat’s clock, so every nonzero mark comes home; the multiples of p sit at 0 and stay there."},
+
+{id:"n9r",chn:9,ref:"Theorem 9.2",title:"RSA works",method:"One prime clock at a time, then glue",
+ stmt:"Let n = pq with p ≠ q primes and ed ≡ 1 (mod (p − 1)(q − 1)). Then (mᵉ)ᵈ ≡ m (mod n) for every integer m.",given:"n = pq, p ≠ q primes; φ(n) = (p − 1)(q − 1) divides ed − 1",
+ steps:[
+  ["p − 1 divides φ(n), which divides ed − 1, so ed ≡ 1 (mod p − 1).","Crates of crates (divisibility is transitive)",[["ed ≡ 1 (mod p).","The exponent clock for p has p − 1 marks."],["φ(n) divides p − 1.","Backwards: p − 1 divides φ(n)."]]],
+  ["So p | m^(ed) − m.","Lemma 9.1",[["So p | m^(ed).","Lemma 9.1 gives m^(ed) ≡ m, not ≡ 0."],["So n | m^(ed) − m.","So far only the p-clock."]]],
+  ["In the same way, q | m^(ed) − m.","Lemma 9.1 with q",[["q divides m.","Not needed: Lemma 9.1 holds for every m."],["q | m^(ed) − 1.","Not when q | m."]]],
+  ["gcd(p, q) = 1, so pq | m^(ed) − m.","Lemma 7.1 (due orologi d’accordo)",[["p and q both divide it, so p + q does.","Lemma 7.1 gives the product, and only for coprime moduli."],["pq divides it because p and q do, for any p, q.","It needs gcd(p, q) = 1: that is why p ≠ q."]]]],
+ kevin:["Why not just use Euler’s theorem on the n-clock?","Euler needs gcd(m, n) = 1. Working one prime at a time also covers m = p, q, 0, …",[["Euler covers every m.","Only the units: 3 is not a unit mod 33."]]],
+ dist:"On each prime clock the exponent ed is one past a full round of Fermat’s clock, so every message comes back. Two different primes are coprime, so coming back on both clocks means coming back on the big one."},
+
+{id:"n9k",chn:9,ref:"Proposition 9.3",title:"Making a key",method:"Inverse on the φ-clock",
+ stmt:"If gcd(e, φ(n)) = 1, there is a d with 1 ≤ d < φ(n) and ed ≡ 1 (mod φ(n)); then m ↦ mᵉ is a shuffle of the n-clock.",given:"n = pq; gcd(e, φ(n)) = 1",
+ steps:[
+  ["e has an inverse d modulo φ(n), computed by Euclid backwards.","Theorem 6.5 and Bézout (Theorem 3.2)",[["d = 1/e.","On a clock, inverses are found by Bézout, not by dividing."],["e has an inverse because e is prime.","gcd(e, φ) = 1 is what matters: e = 9 works when φ = 20."]]],
+  ["Take the representative of d from 1 to φ(n) − 1.","Every class has one mark on the clock; d ≢ 0 since ed ≡ 1",[["d can be 0.","Then ed ≡ 0, not 1."],["d must equal e.","Only when e² ≡ 1."]]],
+  ["By Theorem 9.2, (mᵉ)ᵈ ≡ m for every m.","ed ≡ 1 (mod φ(n))",[["(mᵉ)ᵈ ≡ 1.","It gives m back, not 1."],["Only for m coprime to n.","Theorem 9.2 covers every m."]]],
+  ["If aᵉ ≡ bᵉ, raise to d: a ≡ b. So no two marks land together, and n marks fill all n places.","Clock rules; pigeonhole",[["Some marks might be missed.","n marks with no collisions on n places: none is missed."],["So mᵉ ≡ m.","The tide moves marks; it shuffles them."]]]],
+ kevin:["On the 33-clock, find d for e = 3.","φ(33) = 20, and 3 · 7 = 21 ≡ 1, so d = 7.",[["d = 11, since 3 · 11 = 33.","The inverse lives on the 20-clock, not the 33-clock."]]],
+ dist:"When e shares nothing with φ(n), Bézout gives it an inverse d on the φ-clock. Raising to d brings every message back, so raising to e can never send two messages to the same place."},
+
+{id:"n9f",chn:9,ref:"Proposition 9.4",title:"φ(n) gives the primes away",method:"Sum and product",
+ stmt:"If n = pq and φ(n) are known, then p and q are the roots of x² − (n − φ(n) + 1)x + n = 0.",given:"n = pq; φ(n) = (p − 1)(q − 1)",
+ steps:[
+  ["φ(n) = (p − 1)(q − 1) = n − (p + q) + 1.","Sviluppa",[["φ(n) = n − pq + 1.","Expanding gives −p − q, not −pq."],["φ(n) = n − 1.","Only for a prime n."]]],
+  ["So p + q = n − φ(n) + 1, and pq = n.","Riordina",[["p − q = n − φ(n) + 1.","It is the sum."],["p + q = φ(n) − n.","Check the signs: 61 + 53 = 3233 − 3120 + 1."]]],
+  ["(x − p)(x − q) = x² − (p + q)x + pq = x² − (n − φ(n) + 1)x + n.","Sviluppa",[["(x − p)(x − q) = x² + (p + q)x + pq.","The middle sign is minus."],["(x − p)(x − q) = x² − pqx + p + q.","Sum and product are swapped."]]]],
+ kevin:["n = 391, φ = 352. Find p and q.","p + q = 40, pq = 391: 17 and 23.",[["p + q = 352.","p + q = n − φ + 1 = 40."]]],
+ dist:"φ(n) differs from n by exactly p + q − 1, so knowing it gives the sum of the primes. With their sum and their product, the primes are the two roots of a quadratic."},
+
+{id:"n9d",chn:9,ref:"Proposition 9.5",title:"A common secret",method:"Exponent rules, then the clock",
+ stmt:"(gᵇ)ᵃ ≡ (gᵃ)ᵇ ≡ g^(ab) (mod p), and Bᵃ mod p computes it from B = gᵇ mod p.",given:"B ≡ gᵇ (mod p)",
+ steps:[
+  ["As integers, (gᵇ)ᵃ = g^(ab) = (gᵃ)ᵇ.","Exponent rules",[["(gᵇ)ᵃ = g^(a+b).","A power of a power multiplies exponents."],["(gᵇ)ᵃ = gᵇ · gᵃ.","That would be g^(a+b)."]]],
+  ["B ≡ gᵇ, so Bᵃ ≡ (gᵇ)ᵃ (mod p).","Clock rules for powers (Theorem 6.2)",[["Bᵃ ≡ gᵃ.","B stands for gᵇ."],["Bᵃ ≡ B · a.","Powers, not products."]]],
+  ["So Ana’s Bᵃ and Diego’s Aᵇ are the same mark, g^(ab) mod p.","The first two lines, and the same for A",[["They differ unless a = b.","g^(ab) is the same whatever the order."],["They are the same only for prime p.","The algebra works on every clock; the prime is for safety."]]]],
+ kevin:["p = 23, g = 5, a = 6, b = 15. What is the key?","A = 8, B = 19, and 19⁶ ≡ 8¹⁵ ≡ 2 (mod 23).",[["8 · 19 mod 23.","Multiplying the shouts gives g^(a+b), not g^(ab)."]]],
+ dist:"Raising to a and then to b is the same as raising to b and then to a, and the clock rules let each person work with the number the other shouted."},
+
+{id:"n9g",chn:9,ref:"Proposition 9.6",title:"One gcd opens two locks",method:"Divisori dai primi",
+ stmt:"If n₁ = pq₁ and n₂ = pq₂ with p, q₁, q₂ three different primes, then gcd(n₁, n₂) = p.",given:"p, q₁, q₂ different primes",
+ steps:[
+  ["The gcd divides n₁, so it is 1, p, q₁ or pq₁.","Divisors from primes (Corollary 5.6)",[["The gcd is 1 because the numbers are different.","Different numbers can share factors."],["The gcd can be any number up to n₁.","Only divisors of n₁."]]],
+  ["p divides both n₁ and n₂, so p divides the gcd.","Every common divisor divides the gcd",[["p divides only n₁.","n₂ = pq₂."],["q₁ divides both.","q₁ divides n₁ only."]]],
+  ["q₁ does not divide n₂ = pq₂, since its primes are only p and q₂.","Unique factorization (Theorem 5.5)",[["q₁ divides n₂ because it is prime.","Primes of n₂ are p and q₂ only."],["q₁ might divide q₂.","Different primes never divide each other."]]],
+  ["So the gcd is a multiple of p that is not a multiple of q₁: it is p.","The list in the first line",[["So the gcd is pq₁.","q₁ does not divide n₂."],["So the gcd is 1.","p divides it."]]]],
+ kevin:["gcd(3233, 4331)?","61: 3233 = 61 · 53 and 4331 = 61 · 71.",[["1: both are products of two primes.","They share the prime 61."]]],
+ dist:"A shared prime divides both locks, and nothing bigger can: the gcd can only be built from the primes of the first lock, and its other prime is missing from the second."},
+
+{id:"n9s",chn:9,ref:"Proposition 9.7",title:"Checking a seal",method:"Run RSA backwards",
+ stmt:"With n, e, d as in Theorem 9.2 and s = mᵈ mod n, we have sᵉ ≡ m (mod n).",given:"ed ≡ 1 (mod φ(n)); s ≡ mᵈ",
+ steps:[
+  ["sᵉ ≡ (mᵈ)ᵉ (mod n).","Clock rules for powers (Theorem 6.2)",[["sᵉ ≡ mᵉ.","s stands for mᵈ."],["sᵉ ≡ m · d · e.","Powers, not products."]]],
+  ["(mᵈ)ᵉ = m^(de) = (mᵉ)ᵈ.","Exponent rules: de = ed",[["(mᵈ)ᵉ = m^(d+e).","A power of a power multiplies exponents."],["(mᵈ)ᵉ needs a different theorem from (mᵉ)ᵈ.","They are the same number."]]],
+  ["(mᵉ)ᵈ ≡ m, so sᵉ ≡ m.","RSA works (Theorem 9.2)",[["(mᵉ)ᵈ ≡ 1.","It gives m back."],["Only if gcd(m, n) = 1.","Theorem 9.2 covers every m."]]]],
+ kevin:["The lock (55, 3) seals 8 with s = 2. Real?","2³ = 8: the seal checks out.",[["You need d to check.","Checking uses only the public e."]]],
+ dist:"Locking and unlocking are both powers, and powers commute, so unlocking first and locking second also brings the message back. Only the owner can unlock, but anyone can lock."}
 ];

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Secret Tides</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=0fca042d4f" rel="stylesheet">
+<link href="../hands.css?v=523d18459a" rel="stylesheet">
+<link href="../whatif.css?v=1bc66bfaf7" rel="stylesheet">
+<style>
+.dial{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:6px auto 0}
+.dial .rim{fill:var(--panel);stroke:var(--line);stroke-width:2}
+.dial .tick{fill:var(--bg);stroke:var(--mute);stroke-width:1.5;cursor:pointer}
+.dial .tick.hit{fill:var(--sea-soft);stroke:var(--sea);stroke-width:2.5}
+.dial .tick.twice{fill:var(--ember-soft);stroke:var(--ember);stroke-width:4}
+.dial .tick.sel{fill:var(--brass-soft);stroke:var(--brass);stroke-width:4}
+.dial text{font-family:"Roboto Mono",monospace;font-size:13px;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.dial text.miss{fill:var(--mute)}
+.dial .tide{fill:none;stroke:var(--sea);stroke-width:1.4;opacity:.45}
+.dial .tide.sel{stroke:var(--brass);stroke-width:3.5;opacity:1}
+.dial .tide.back{stroke:var(--ember);stroke-dasharray:6 5}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:4px 0 0;justify-content:center}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--mute);background:var(--bg)}
+.legend2 i.hit{background:var(--sea-soft);border:2.5px solid var(--sea)}
+.legend2 i.twice{background:var(--ember-soft);border:4px solid var(--ember)}
+.legend2 i.sel{background:var(--brass-soft);border:4px solid var(--brass)}
+.status.st2{white-space:pre-line;text-align:left;font-family:"Roboto Mono",monospace;font-size:15px;font-weight:400;background:var(--code);border-radius:10px;padding:10px 12px}
+.score{display:flex;justify-content:center;gap:24px;font-size:17px;margin:6px 0}
+.score b{font-family:"Roboto Flex",sans-serif;font-size:26px}
+input.code{font-family:"Roboto Mono",monospace;width:14em;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.ladder{border-collapse:collapse;font-family:"Roboto Mono",monospace;font-size:14px;width:auto;margin:8px 0}
+.ladder th,.ladder td{border:1px solid var(--line);padding:4px 8px;text-align:right}
+.ladder th{background:var(--panel);color:var(--mute);font-weight:500}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.lockc{border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg);color:var(--ink);text-align:left;font:inherit;min-height:44px;cursor:pointer}
+.lockc[aria-pressed="true"]{border-color:var(--brass);background:var(--brass-soft)}
+.lockc .nm{font-family:"Roboto Flex",sans-serif;font-weight:900;font-size:15px;display:block}
+.lockc .nn{font-family:"Roboto Mono",monospace;font-size:16px;font-weight:500;display:block}
+.lockc .st{font-size:13px;color:var(--mute);display:block;margin-top:2px}
+.lockc.open{border-style:dashed;border-color:var(--sea)}
+.lockc.open .st{color:var(--ink);font-weight:500}
+.lockc.safe .st{color:var(--ink)}
+.chan{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px;align-items:stretch;margin:8px 0}
+.chan>div{border-radius:10px;padding:8px 10px;background:var(--panel);font-size:15px}
+.chan .pub{background:var(--code);font-family:"Roboto Mono",monospace;font-size:14px;white-space:pre-line}
+.chan h4{margin:0 0 4px;font-size:15px}
+@media (max-width:640px){.chan{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav aria-label="Sezioni del capitolo" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Landing</a><a href="#explore">Explore</a><a href="#prophecies">Prophecies</a><a href="#theory">The tide turns back</a><a href="#whatif">What if?</a><a href="#tidelab">Change the tide</a><a href="#dh">Two shores</a><a href="#arena">Notice board</a><a href="#seals">Seals</a><a href="#culture">Culture</a><a href="#problems">Problems</a><a href="#code">Code quest</a><a href="#logbook">Logbook</a><!-- story:nav --><a href="#shiplog">Diario di bordo</a><!-- /story:nav -->
+</div></nav>
+<figure class="opener"><img alt="Watercolor of the Secret Tides at dawn: a wide turquoise bay between two rocky shores, with a ring of 33 numbered posts standing in the water. Glowing jellyfish drift between the posts, each carrying a small glass bead. On the left shore, a wooden notice board on stilts is covered with paper locks, each showing two numbers. A sign on the rocks reads: SECRET TIDES, ANYONE CAN LOCK, ONE CAN OPEN. The crew's small boat is tied to a jetty on the right." height="800" src="../art/ch9.jpg" width="1600"></figure>
+<header class="band hero" id="landing"><div class="wrap">
+<div>
+<div class="kicker">Chapter 9</div>
+<h1>Secret Tides</h1>
+<p class="lede">A bay where the tide does not turn: it raises every bead it carries to a power. Anyone can send a bead out. Only someone who knows how the clock was built can wait for the tide that brings it back. That gap is how the internet keeps secrets, and it is exactly as safe as the primes behind it.</p>
+<!-- story:recap -->
+<p class="recap">Last time: El Gran Pesado took off his mask. He is Ernesto “Neto” Peña, stranded since 1974, and the “prime” 341 on his ticket was a liar: 341 = 11·31. The keeper gave the crew the Market's public key.</p>
+<!-- /story:recap -->
+<div aria-label="Episode 9 opening scene" class="episode">
+<p class="stage">Dawn. Thirty-three posts stand in a ring in the bay, numbered 0 to 32. Jellyfish drift between them, each carrying a glass bead with a number inside. On the shore, the Market's notice board: a row of paper locks, each printed with two numbers.</p>
+<p><span class="who">Lucía:</span> Watch the jelly with bead 2. It went out with the tide and came back carrying 8. The one with bead 4 came back with 31.</p>
+<p><span class="who">Mateo:</span> Two cubed is 8. Four cubed is 64, which is 31 on a 33-clock. The tide cubes everything.</p>
+<p><span class="who">Kevin:</span> Then nobody can read a bead after the tide. There are no cube roots on a clock.</p>
+<p><span class="who">Neto</span> <span class="stage">(no mask now, sitting on a crate)</span>: There is a tide that brings every bead home. The Market knows how long to wait for it. In 1974, I didn't.</p>
+<p><span class="who">Diego</span> <span class="stage">(taking a folded paper from his jacket)</span>: The Market sold me this. A ticket home, they said. It's sealed with one of their locks. Only they can open it.</p>
+<p><span class="who">Ana:</span> Then we learn to open it. All of us, here, where everyone can see.</p>
+</div>
+</div>
+<section aria-labelledby="tw-h" class="forge">
+<h3 id="tw-h" style="margin:0 0 4px">The tide wheel</h3>
+<p class="small" style="margin:0">A ring of <i class="v">n</i> posts. The tide carries each bead <i class="v">m</i> to <i class="v">m</i><sup><i class="v">e</i></sup>, landing on the <i class="v">n</i>-clock. Does every post get exactly one bead? Is there a tide <i class="v">d</i> that brings every bead home? Tap a post to follow its bead.</p>
+<div class="ctrl" style="margin-top:8px">
+<div><label for="tn">Posts (n)</label><input id="tn" max="60" min="2" type="number" value="33"></div>
+<div><label for="te">Tide (e)</label><input id="te" max="99" min="1" type="number" value="3"></div>
+<div><label for="tm">Follow bead</label><input id="tm" max="59" min="0" type="number" value="2"></div>
+</div>
+<div class="ctrl">
+<button class="primary" id="tout">Tide out</button>
+<button id="tback">Tide back</button>
+<button id="tall">Show every bead</button>
+</div>
+<svg aria-label="Tide wheel" class="dial" id="twheel" role="img" viewbox="0 0 400 400"></svg>
+<div class="legend2"><span><i class="sel"></i>the bead you follow</span><span><i class="hit"></i>receives one bead</span><span><i class="twice"></i>receives two or more</span><span><i></i>receives none</span></div>
+<div aria-live="polite" class="status st2" id="tstat" style="margin-top:10px"></div>
+</section>
+</div></header>
+<section class="band"><div class="wrap"><details class="box sched"><summary>Two schedules: quarter (3 sessions) or semester (3 sessions)</summary>
+<p class="small" style="margin:8px 0 0">Le sezioni segnate <span class="path core">Essenziale</span> si fanno in entrambi i calendari. Le sezioni <span class="path ext">Semestre</span> si fanno in classe nel calendario semestrale e sono letture nel calendario trimestrale. Le missioni codice <span class="path opt">Facoltativo</span> possono sostituire i problemi Navigatore in entrambi i calendari. Nel calendario trimestrale, le note di laboratorio, le note paradosso, gli angoli dello Studio, le domande di strategia e i problemi Navigatore o Cartografo sono approfondimenti che gli studenti scelgono.</p>
+<div class="two"><div><h3 style="margin:0">Trimestre (10 settimane)</h3><ol><li>The tide wheel, Explore 1–4, prophecies, RSA works (9.1, 9.2), making a key (9.3)</li><li>The "what if" lab: which tides can be undone? (20 min), Diffie–Hellman (9.5), the key maker</li><li>Arena: the Market's notice board (25 min), culture (10 min), logbook</li></ol></div>
+<div><h3 style="margin:0">Semestre (15–16 settimane)</h3><ol><li>Tide wheel, Explore and prophecies, RSA works (9.1, 9.2), making a key (9.3, 9.4)</li><li>The two "what if" labs, Diffie–Hellman (9.5), Arena (9.6)</li><li>Seals and signatures (9.7), culture discussion, logbook</li></ol></div></div>
+<p class="small" style="margin:10px 0 0">Ogni lezione dura 50 minuti. <a href="index.html#instructors">Entrambi i calendari completi</a></p>
+</details></div></section>
+<section class="band" id="explore"><div class="wrap two">
+<div>
+<h2>Explore: which tides come back? <span class="path core">Core</span></h2>
+<ol>
+<li>On the 33-clock with tide <i class="v">e</i> = 3, follow beads 2, 4 and 5. Does every post receive exactly one bead? (Press "Show every bead".)</li>
+<li>Look for a tide <i class="v">d</i> that brings every bead home: raise to <i class="v">d</i> after raising to 3. Try <i class="v">d</i> = 2, 3, 4, … What is 3<i class="v">d</i> for the ones that work, and what does it have to do with 20 = (3 − 1)(11 − 1)?</li>
+<li>Now try <i class="v">e</i> = 2 on the 33-clock. How many posts receive a bead? Which beads collide? Explain why no tide can undo this one.</li>
+<li>On the 35-clock, list the tides <i class="v">e</i> from 2 to 12 that can be undone. Compare with (5 − 1)(7 − 1) = 24.</li>
+<li>On the 9-clock, follow bead 3 with every tide <i class="v">e</i> ≥ 2. Can it ever come home? What is different about 9 = 3 · 3?</li>
+</ol>
+</div>
+<aside class="box tool">
+<h3>Proof toolkit: one prime clock at a time</h3>
+<p>To prove something on the <i class="v">pq</i>-clock, prove it on the <i class="v">p</i>-clock and on the <i class="v">q</i>-clock separately, then glue: if <i class="v">p</i> and <i class="v">q</i> both divide a number, so does <i class="v">pq</i> (Lemma 7.1). On a prime clock you have Fermat.</p>
+<p style="margin:0"><b>Example.</b> Is 5<sup>21</sup> ≡ 5 (mod 33)? On the 3-clock, exponents live on the 2-clock and 21 ≡ 1, so 5<sup>21</sup> ≡ 5. On the 11-clock, exponents live on the 10-clock and 21 ≡ 1 again. Both 3 and 11 divide 5<sup>21</sup> − 5, so 33 does.</p>
+</aside>
+</div></section>
+<section class="band alt" id="prophecies"><div class="wrap">
+<h2>Profezie da sigillare <span class="path core">Essenziale</span></h2>
+<p>Scegli un livello di fiducia per ogni carta prima di andare avanti. Le tue scelte restano solo in questo browser. Ogni carta indica la sezione che la risolve.</p>
+<div class="cards" id="cards"></div>
+</div></section>
+<section class="band" id="theory"><div class="wrap two">
+<div>
+<h2>The tide turns back: RSA <span class="path core">Core</span></h2>
+<p>A <b>lock</b> is a pair of public numbers (<i class="v">n</i>, <i class="v">e</i>). To lock a message <i class="v">m</i> (a mark of the <i class="v">n</i>-clock), anyone computes <i class="v">c</i> = <i class="v">m</i><sup><i class="v">e</i></sup> mod <i class="v">n</i>, with fast powers (Proposition 8.8). The owner keeps one more number, <i class="v">d</i>, and unlocks with <i class="v">c</i><sup><i class="v">d</i></sup> mod <i class="v">n</i>. Why does that give <i class="v">m</i> back?</p>
+<div class="box thm"><h3>Lemma 9.1 (one prime tide)</h3>
+<p style="margin:0">Let <i class="v">p</i> be prime and <i class="v">ed</i> ≡ 1 (mod <i class="v">p</i> − 1), with <i class="v">e</i>, <i class="v">d</i> ≥ 1. Then <i class="v">m</i><sup><i class="v">ed</i></sup> ≡ <i class="v">m</i> (mod <i class="v">p</i>) for every integer <i class="v">m</i>.</p></div>
+<div class="pf"><p><b>Proof.</b> Write <i class="v">ed</i> = 1 + <i class="v">k</i>(<i class="v">p</i> − 1) with <i class="v">k</i> ≥ 0. If <i class="v">p</i> | <i class="v">m</i>, both sides are ≡ 0. Otherwise Fermat (Theorem 8.3) gives <i class="v">m</i><sup><i class="v">p</i>−1</sup> ≡ 1, so <i class="v">m</i><sup><i class="v">ed</i></sup> = <i class="v">m</i> · (<i class="v">m</i><sup><i class="v">p</i>−1</sup>)<sup><i class="v">k</i></sup> ≡ <i class="v">m</i> · 1 = <i class="v">m</i>.</p></div>
+<div class="box thm"><h3>Theorem 9.2 (RSA works)</h3>
+<p style="margin:0">Let <i class="v">n</i> = <i class="v">pq</i> with <i class="v">p</i> ≠ <i class="v">q</i> primes, and <i class="v">ed</i> ≡ 1 (mod φ(<i class="v">n</i>)), where φ(<i class="v">n</i>) = (<i class="v">p</i> − 1)(<i class="v">q</i> − 1). Then (<i class="v">m</i><sup><i class="v">e</i></sup>)<sup><i class="v">d</i></sup> ≡ <i class="v">m</i> (mod <i class="v">n</i>) for every integer <i class="v">m</i>, including the <i class="v">m</i> that share a factor with <i class="v">n</i>.</p></div>
+<div class="pf"><p><b>Proof.</b> <i class="v">p</i> − 1 divides φ(<i class="v">n</i>), which divides <i class="v">ed</i> − 1, so <i class="v">ed</i> ≡ 1 (mod <i class="v">p</i> − 1), and Lemma 9.1 gives <i class="v">p</i> | <i class="v">m</i><sup><i class="v">ed</i></sup> − <i class="v">m</i>. In the same way <i class="v">q</i> | <i class="v">m</i><sup><i class="v">ed</i></sup> − <i class="v">m</i>. Since gcd(<i class="v">p</i>, <i class="v">q</i>) = 1, Lemma 7.1 gives <i class="v">pq</i> | <i class="v">m</i><sup><i class="v">ed</i></sup> − <i class="v">m</i>.</p></div>
+<p>Euler's theorem (8.7) alone would prove this only for <i class="v">m</i> coprime to <i class="v">n</i>. Working one prime clock at a time covers every bead, even 0, 3 and 11 on the 33-clock. On the 33-clock, φ(33) = 20 and 3 · 7 = 21 ≡ 1, so the tide 7 undoes the tide 3: Prophecy 9.1 is <b>fulfilled</b>.</p>
+<div class="box thm"><h3>Proposition 9.3 (making a key)</h3>
+<p style="margin:0">If gcd(<i class="v">e</i>, φ(<i class="v">n</i>)) = 1, there is a <i class="v">d</i> with 1 ≤ <i class="v">d</i> &lt; φ(<i class="v">n</i>) and <i class="v">ed</i> ≡ 1 (mod φ(<i class="v">n</i>)), and Euclid's algorithm run backwards finds it. Then <i class="v">m</i> ↦ <i class="v">m</i><sup><i class="v">e</i></sup> is a shuffle of the <i class="v">n</i>-clock: every mark is hit exactly once.</p></div>
+<div class="pf"><p><b>Proof.</b> <i class="v">e</i> has an inverse modulo φ(<i class="v">n</i>) (Theorem 6.5), computed from Bézout's identity (Theorem 3.2) by Euclid backwards; take the representative from 1 to φ(<i class="v">n</i>) − 1. By Theorem 9.2, raising to <i class="v">d</i> undoes raising to <i class="v">e</i>, so two different marks can never land on the same mark, and <i class="v">n</i> marks with no collisions fill all <i class="v">n</i> places.</p></div>
+<div class="box tool"><h3>The RSA recipe</h3>
+<ol style="margin:0;padding-left:20px">
+<li><b>Make the lock (in private).</b> Pick two large primes <i class="v">p</i> ≠ <i class="v">q</i> (Chapter 8's hunt). Compute <i class="v">n</i> = <i class="v">pq</i> and φ = (<i class="v">p</i> − 1)(<i class="v">q</i> − 1). Pick <i class="v">e</i> with gcd(<i class="v">e</i>, φ) = 1 (65537 is the usual choice) and compute <i class="v">d</i>.</li>
+<li><b>Publish</b> (<i class="v">n</i>, <i class="v">e</i>). Keep <i class="v">d</i>, and forget <i class="v">p</i>, <i class="v">q</i> and φ.</li>
+<li><b>Anyone locks:</b> <i class="v">c</i> = <i class="v">m</i><sup><i class="v">e</i></sup> mod <i class="v">n</i>. <b>Only you unlock:</b> <i class="v">c</i><sup><i class="v">d</i></sup> mod <i class="v">n</i> = <i class="v">m</i>.</li>
+</ol></div>
+</div>
+<div>
+<h3>Try it: the key maker</h3>
+<p class="small" style="margin-top:0">Primes up to 12 digits. The table is Euclid's algorithm on φ and <i class="v">e</i>; reading it backwards gives <i class="v">d</i>.</p>
+<div class="ctrl" style="margin-top:0">
+<div><label for="kp">p</label><input autocomplete="off" class="code" id="kp" inputmode="numeric" spellcheck="false" style="width:8em" type="text" value="61"></div>
+<div><label for="kq">q</label><input autocomplete="off" class="code" id="kq" inputmode="numeric" spellcheck="false" style="width:8em" type="text" value="53"></div>
+<div><label for="ke">e</label><input autocomplete="off" class="code" id="ke" inputmode="numeric" spellcheck="false" style="width:7em" type="text" value="17"></div>
+<button class="primary" id="krun">Make the key</button>
+</div>
+<div class="scroll"><table class="ladder" id="ktab"></table></div>
+<div aria-live="polite" class="status st2" id="kres"></div>
+<div class="ctrl"><div><label for="km">Message m</label><input autocomplete="off" class="code" id="km" inputmode="numeric" spellcheck="false" style="width:9em" type="text" value="341"></div><button id="klock">Lock, then unlock</button></div>
+<div aria-live="polite" class="status st2" id="kmsg"></div>
+<div class="box thm"><h3>Proposition 9.4 (φ(<i class="v">n</i>) gives the primes away)</h3>
+<p style="margin:0">If <i class="v">n</i> = <i class="v">pq</i> and φ(<i class="v">n</i>) are known, then <i class="v">p</i> and <i class="v">q</i> are the two roots of <i class="v">x</i>² − (<i class="v">n</i> − φ(<i class="v">n</i>) + 1)<i class="v">x</i> + <i class="v">n</i> = 0.</p></div>
+<div class="pf"><p><b>Proof.</b> φ(<i class="v">n</i>) = (<i class="v">p</i> − 1)(<i class="v">q</i> − 1) = <i class="v">n</i> − (<i class="v">p</i> + <i class="v">q</i>) + 1, so <i class="v">p</i> + <i class="v">q</i> = <i class="v">n</i> − φ(<i class="v">n</i>) + 1, and <i class="v">pq</i> = <i class="v">n</i>. A quadratic whose roots have sum <i class="v">s</i> and product <i class="v">n</i> is (<i class="v">x</i> − <i class="v">p</i>)(<i class="v">x</i> − <i class="v">q</i>) = <i class="v">x</i>² − <i class="v">sx</i> + <i class="v">n</i>.</p></div>
+<p>For 3233 and φ = 3120: <i class="v">s</i> = 114, and <i class="v">x</i>² − 114<i class="v">x</i> + 3233 = 0 has roots (114 ± 8)/2 = 61 and 53. So knowing φ(<i class="v">n</i>) is as good as knowing the primes: Prophecy 9.3 is <b>fulfilled</b>, and that is why the owner forgets φ. Everyone believes, but nobody has proved, that finding <i class="v">d</i> from (<i class="v">n</i>, <i class="v">e</i>) alone is as hard as factoring <i class="v">n</i>.</p>
+<div class="box lab"><h3>Lab note: one-way reactions</h3><p style="margin:0">Mixing two solutions takes a second; separating them again can take a distillation column. Chemists call a reaction that is easy one way and hard the other "practically irreversible", unless you hold the right catalyst. Multiplying two primes is the easy direction, factoring is the hard one, and <i class="v">d</i> is the catalyst: with it, the hard direction becomes one more fast power.</p></div>
+</div>
+</div></section>
+<section class="band alt"><div class="wrap"><h2>Esempi svolti e mettiti alla prova</h2><div class="exgrid">
+<div class="ex"><h3>Example 9.1: a tide and its return</h3><p><b>Question.</b> On the 33-clock, lock bead 5 with <i class="v">e</i> = 3, then unlock.</p><p><b>Solution.</b> 5³ = 125 = 3 · 33 + 26, so <i class="v">c</i> = 26. φ(33) = 20 and 3 · 7 = 21 ≡ 1, so <i class="v">d</i> = 7. 26 ≡ −7, so 26⁷ ≡ −7⁷, and 7² = 49 ≡ 16, 7⁴ ≡ 256 ≡ 25, 7⁷ = 7⁴ · 7² · 7 ≡ 25 · 16 · 7 = 2800 ≡ 28. So 26⁷ ≡ −28 ≡ 5. <b>Bead 5 is home.</b></p></div>
+<div class="ex"><h3>Example 9.2: Euclid backwards</h3><p><b>Question.</b> Find <i class="v">d</i> for <i class="v">n</i> = 3233 = 61 · 53 and <i class="v">e</i> = 17.</p><p><b>Solution.</b> φ = 60 · 52 = 3120. Euclid: 3120 = 183 · 17 + 9, 17 = 1 · 9 + 8, 9 = 1 · 8 + 1. Backwards: 1 = 9 − 8 = 9 − (17 − 9) = 2 · 9 − 17 = 2(3120 − 183 · 17) − 17 = 2 · 3120 − 367 · 17. So 17 · (−367) ≡ 1, and <b><i class="v">d</i> = 3120 − 367 = 2753</b>.</p></div>
+<div class="ex"><h3>Example 9.3: a tide that cannot come back</h3><p><b>Question.</b> Why is <i class="v">e</i> = 2 useless as a lock on the 33-clock?</p><p><b>Solution.</b> 1² = 1 and 32² = (−1)² = 1: two different beads arrive at the same post, so nobody, not even the owner, can tell which one was sent. In fact 1, 10, 23 and 32 all square to 1 (Corollary 7.7). Here gcd(2, φ(33)) = gcd(2, 20) = 2, and Proposition 9.3 does not apply.</p></div>
+</div>
+<div class="box cy"><h3>Mettiti alla prova</h3><p class="small" style="margin:0 0 4px">Scrivi una risposta e premi Controlla. Se non è ancora giusta, compare un suggerimento.</p>
+<div class="cyq" data-a="40" data-hint="φ(55) = (5 − 1)(11 − 1)." data-kind="num" data-show="40 = 4 · 10"><label for="cy91">For the lock (55, 3), what is φ(55)?</label><div class="row2"><input autocomplete="off" id="cy91"><button class="ck">Controlla</button></div><div aria-live="polite" class="fb"></div></div>
+<div class="cyq" data-a="27" data-hint="You need 3d ≡ 1 (mod 40). Try d = 27." data-kind="num" data-show="27, since 3 · 27 = 81 = 2 · 40 + 1"><label for="cy92">For the lock (55, 3), what is the unlocking number <i class="v">d</i> (between 1 and 39)?</label><div class="row2"><input autocomplete="off" id="cy92"><button class="ck">Controlla</button></div><div aria-live="polite" class="fb"></div></div>
+<div class="cyq" data-a="13" data-hint="7³ = 343. Subtract multiples of 55." data-kind="num" data-show="13, since 343 = 6 · 55 + 13"><label for="cy93">Lock the message 7 with (55, 3). <i class="v">c</i> = ?</label><div class="row2"><input autocomplete="off" id="cy93"><button class="ck">Controlla</button></div><div aria-live="polite" class="fb"></div></div>
+<div class="cyq" data-a="97" data-hint="Run Euclid: 8633 = 1 · 8051 + 582, then keep going." data-kind="num" data-show="97: 8633 = 89 · 97 and 8051 = 83 · 97"><label for="cy94">gcd(8633, 8051) = ?</label><div class="row2"><input autocomplete="off" id="cy94"><button class="ck">Controlla</button></div><div aria-live="polite" class="fb"></div></div>
+<div class="cyq" data-a="4" data-hint="Ana sends 2³ = 8, Diego sends 2⁴ = 16 ≡ 5. The key is 2¹² mod 11." data-kind="num" data-show="4, since 2¹⁰ ≡ 1 (Fermat) and 2¹² ≡ 2² = 4"><label for="cy95">Diffie–Hellman with <i class="v">p</i> = 11, <i class="v">g</i> = 2, secrets <i class="v">a</i> = 3 and <i class="v">b</i> = 4. The shared key is ?</label><div class="row2"><input autocomplete="off" id="cy95"><button class="ck">Controlla</button></div><div aria-live="polite" class="fb"></div></div>
+</div></div></section>
+<section class="band" id="whatif"><div class="wrap two">
+<div aria-labelledby="wi-h" class="whatif">
+<span class="wk">E se…? · cambia una condizione</span>
+<h2 id="wi-h" style="margin-top:0">What if the tide shares a factor with φ? <span class="path core">Core</span></h2>
+<p class="small" style="margin:0">Proposition 9.3 needs gcd(<i class="v">e</i>, φ(<i class="v">n</i>)) = 1. Drop that one condition and see what breaks. Your answers stay in this browser only.</p>
+<ol class="wsteps">
+<li><h4>Prima del cambiamento</h4><p style="margin:0">On the 33-clock, the tide 3 sends the 33 beads to 33 different posts, and the tide 7 brings them all home. gcd(3, 20) = 1.</p></li>
+<li><h4>Change one condition: the tide 5</h4>
+<p style="margin:0 0 6px">Now gcd(5, 20) = 5. On the 33-clock, the tide <i class="v">m</i> ↦ <i class="v">m</i>⁵ still sends 33 beads somewhere. How many different posts receive a bead? Conjecture before you look.</p>
+<div class="ctrl" style="margin:0"><div><label for="wq1">My conjecture (1 to 33)</label><input id="wq1" max="33" min="1" type="number"></div><button class="primary" id="wlock">Blocca la risposta</button></div>
+<div aria-live="polite" class="nout" hidden id="wout1"></div></li>
+<li hidden id="ws3"><h4>Una valanga di esempi</h4>
+<p style="margin:0 0 6px">Each row is a clock <i class="v">n</i> = <i class="v">pq</i> and a tide <i class="v">e</i>. "Posts hit" counts the different posts that receive a bead.</p>
+<div class="ctrl" style="margin:0"><button id="wmore">Show 8 more rows</button></div>
+<div class="scroll"><table class="tbl" id="wtab"></table></div></li>
+<li hidden id="ws4"><h4>Revise: when can the tide be undone?</h4>
+<p style="margin:0">Which rule predicts, on every row, whether all <i class="v">n</i> posts are hit?</p>
+<div aria-label="Rule for a shuffle" class="wchoice" role="radiogroup">
+<label><input name="wrule" type="radio" value="a"> <span>when <i class="v">e</i> is odd</span></label>
+<label><input name="wrule" type="radio" value="b"> <span>when <i class="v">e</i> is prime</span></label>
+<label><input name="wrule" type="radio" value="c"> <span>when gcd(<i class="v">e</i>, <i class="v">n</i>) = 1</span></label>
+<label><input name="wrule" type="radio" value="d"> <span>when gcd(<i class="v">e</i>, (<i class="v">p</i> − 1)(<i class="v">q</i> − 1)) = 1</span></label>
+</div>
+<button class="primary" id="wcheck">Test my rule on the table</button>
+<div aria-live="polite" class="nout" hidden id="wout4"></div></li>
+<li hidden id="ws5"><h4>Perché</h4>
+<p style="margin:0">If gcd(<i class="v">e</i>, φ) = 1, Proposition 9.3 gives the return tide <i class="v">d</i>. If not, some prime <i class="v">r</i> divides <i class="v">e</i> and, say, <i class="v">p</i> − 1. Every prime clock has a primitive root <i class="v">g</i> (Gauss; Chapter 8, Cartographer problem 1), and <i class="v">y</i> = <i class="v">g</i><sup>(<i class="v">p</i>−1)/<i class="v">r</i></sup> has order <i class="v">r</i> mod <i class="v">p</i>. Take the bead <i class="v">x</i> with <i class="v">x</i> ≡ <i class="v">y</i> (mod <i class="v">p</i>) and <i class="v">x</i> ≡ 1 (mod <i class="v">q</i>) (Chinese Remainder Theorem). Then <i class="v">x</i> ≢ 1 but <i class="v">x</i><sup><i class="v">e</i></sup> ≡ 1 = 1<sup><i class="v">e</i></sup>: two beads collide, and no tide can undo it. For 33 and <i class="v">e</i> = 5: 4⁵ = 1024 ≡ 1 (mod 33). Prophecy 9.2 is <b>broken</b>, and gcd(<i class="v">e</i>, φ) = 1 is its repair.</p></li>
+</ol>
+</div>
+<div>
+<div class="box tool"><h3>Per i docenti</h3><p style="margin:0">This lab follows the book's "what if" pattern: change one condition, conjecture, flood the table, revise, explain. Most crews guess 33 ("powers just shuffle") or 33/5. The first row already breaks rules (a), (b) and (c): 5 is odd, prime and coprime to 33, and still beads collide. Ask crews to say which row kills each wrong rule before pressing the button.</p></div>
+<aside aria-labelledby="n-zero" class="box note"><span class="nk">Nota paradosso</span><h3 id="n-zero">A message that shares a factor with the lock</h3><p>Lock the message 11 with (33, 3): 11³ = 1331 = 40 · 33 + 11. The tide leaves 11 exactly where it was! And 11 shares the factor 11 with 33.</p>
+<div class="guess" data-for="rv-zero" data-right="a"><span class="q">After unlocking with <i class="v">d</i> = 7, does every message come back, even the ones that share a factor with <i class="v">n</i>?</span><button aria-pressed="false" data-g="a">Yes, every one</button><button aria-pressed="false" data-g="b">No, those get lost</button></div>
+<div class="reveal" hidden id="rv-zero"><p class="verdict" data-msg="Theorem 9.2 works one prime clock at a time, and on a prime clock a multiple of p just stays 0. So every bead comes home. But a message that shares a factor with n is dangerous in another way: gcd(c, n) reveals a prime of n to anyone."></p>
+<div class="ctrl"><div><label for="zm">Try a message on the 33-clock</label><input id="zm" max="32" min="0" type="number" value="11"></div><button id="zgo">Lock and unlock</button></div><div aria-live="polite" class="nout" id="zout"></div></div></aside>
+</div>
+</div></section>
+<section class="band alt" id="tidelab"><div class="wrap">
+<h2>What if? Change the tide <span class="path ext">Semester</span></h2>
+<p>The page lists every tide <i class="v">e</i> that brings <b>every</b> bead home in one go: <i class="v">m</i><sup><i class="v">e</i></sup> ≡ <i class="v">m</i> (mod <i class="v">n</i>) for all <i class="v">m</i>. On the 15-clock that page is the Book of Water. Change the clock, predict the page, watch it fill, revise, then see why. In the second mode, read a page and find the clock that wrote it; several clocks write the same page, and that is the point.</p>
+<div class="wi" id="whatif-tide"><p class="small">Questo laboratorio ha bisogno di JavaScript.</p></div>
+</div></section>
+<section class="band" id="dh"><div class="wrap two">
+<div>
+<h2>Two shores, one secret: Diffie–Hellman <span class="path core">Core</span></h2>
+<p>RSA needs a lock that someone already made. What if Ana and Diego, on two shores, want a secret number that only the two of them know, and every word they say travels on the open water?</p>
+<ol class="log2">
+<li>They agree in public on a prime <i class="v">p</i> and a mark <i class="v">g</i> (best a primitive root, Chapter 8).</li>
+<li>Ana picks a secret <i class="v">a</i> and shouts <i class="v">A</i> = <i class="v">g</i><sup><i class="v">a</i></sup> mod <i class="v">p</i>. Diego picks a secret <i class="v">b</i> and shouts <i class="v">B</i> = <i class="v">g</i><sup><i class="v">b</i></sup> mod <i class="v">p</i>.</li>
+<li>Ana computes <i class="v">B</i><sup><i class="v">a</i></sup>, Diego computes <i class="v">A</i><sup><i class="v">b</i></sup>. They get the same number.</li>
+</ol>
+<div class="box thm"><h3>Proposition 9.5 (a common secret)</h3>
+<p style="margin:0">For every modulus <i class="v">p</i> and integers <i class="v">g</i>, <i class="v">a</i>, <i class="v">b</i> ≥ 0: (<i class="v">g</i><sup><i class="v">b</i></sup>)<sup><i class="v">a</i></sup> ≡ (<i class="v">g</i><sup><i class="v">a</i></sup>)<sup><i class="v">b</i></sup> ≡ <i class="v">g</i><sup><i class="v">ab</i></sup> (mod <i class="v">p</i>), and the left side can be computed from <i class="v">B</i> = <i class="v">g</i><sup><i class="v">b</i></sup> mod <i class="v">p</i> alone.</p></div>
+<div class="pf"><p><b>Proof.</b> As integers, (<i class="v">g</i><sup><i class="v">b</i></sup>)<sup><i class="v">a</i></sup> = <i class="v">g</i><sup><i class="v">ab</i></sup> = (<i class="v">g</i><sup><i class="v">a</i></sup>)<sup><i class="v">b</i></sup>. Since <i class="v">B</i> ≡ <i class="v">g</i><sup><i class="v">b</i></sup>, the clock rules (Theorem 6.2) give <i class="v">B</i><sup><i class="v">a</i></sup> ≡ (<i class="v">g</i><sup><i class="v">b</i></sup>)<sup><i class="v">a</i></sup>.</p></div>
+<p>The proof is two lines; the safety is not a theorem at all. An eavesdropper sees <i class="v">p</i>, <i class="v">g</i>, <i class="v">A</i> and <i class="v">B</i>. To get the key it seems she must find an exponent <i class="v">a</i> with <i class="v">g</i><sup><i class="v">a</i></sup> ≡ <i class="v">A</i>: a <b>discrete logarithm</b>. For a prime with hundreds of digits, nobody knows a fast way. (The Game Room's <a href="games.html">log tables</a> turned products into sums with these same exponents.)</p>
+<div class="box tool"><h3>Studio corner: mixing paint</h3><p style="margin:0">The classic picture: both start with the same public yellow. Each mixes in a secret colour and sends the mix. Each then adds their own secret colour to what they received, and both end with the same brown. Mixing is easy; un-mixing a colour is hard. Try it with real paint in the <a href="studio.html">Artists' Studio</a>: can a classmate who sees only the two mixes guess your secret colour?</p></div>
+</div>
+<div>
+<h3>Try it: shout across the bay</h3>
+<div class="ctrl" style="margin-top:0">
+<div><label for="dp">Prime p</label><input autocomplete="off" class="code" id="dp" inputmode="numeric" spellcheck="false" style="width:8em" type="text" value="23"></div>
+<div><label for="dg">g</label><input autocomplete="off" class="code" id="dg" inputmode="numeric" spellcheck="false" style="width:5em" type="text" value="5"></div>
+</div>
+<div class="ctrl" style="margin-top:0">
+<div><label for="da">Ana's secret a</label><input autocomplete="off" class="code" id="da" inputmode="numeric" spellcheck="false" style="width:7em" type="text" value="6"></div>
+<div><label for="db">Diego's secret b</label><input autocomplete="off" class="code" id="db" inputmode="numeric" spellcheck="false" style="width:7em" type="text" value="15"></div>
+<button class="primary" id="dgo">Shout</button>
+</div>
+<div aria-live="polite" class="chan">
+<div><h4>Ana's shore</h4><div id="dana"></div></div>
+<div class="pub"><h4 style="font-family:Roboto,sans-serif">On the open water</h4><div id="dpub"></div></div>
+<div><h4>Diego's shore</h4><div id="ddie"></div></div>
+</div>
+<div class="ctrl"><button id="deve">Eavesdrop: try every exponent</button></div>
+<div aria-live="polite" class="status st2" id="dres"></div>
+<p class="small">Try <i class="v">p</i> = 23, then 2027 (<i class="v">g</i> = 2), then a prime with 13 digits such as 1000000000039 (<i class="v">g</i> = 3). The shout stays instant; the eavesdropper gives up after a million tries.</p>
+</div>
+</div></section>
+<section class="band alt" id="arena"><div class="wrap game">
+<div>
+<h2>Arena: the Market's notice board <span class="path core">Core</span></h2>
+<p>The Market posts its locks (<i class="v">n</i>, 65537) on a board and swears none can be opened. Each <i class="v">n</i> is a product of two primes of three digits. But the Market makes its primes in a hurry. The whole room plays together, against the Market:</p>
+<ul class="log2">
+<li><b>Euclid on a pair</b> (pick two locks): one gcd. Costs the room 1: the Market scores 1.</li>
+<li><b>Dig</b> (pick one lock): try every divisor until one works. Costs 4: the Market scores 4.</li>
+<li>Every lock you open scores the room 3, and its sealed notice is read aloud.</li>
+<li><b>Declare safe</b> (pick one lock): if it shares no prime with any other lock on the board, the room scores 2. If it does, the Market scores 4.</li>
+</ul>
+<div class="box thm"><h3>Proposition 9.6 (one gcd opens two locks)</h3>
+<p style="margin:0">If <i class="v">n</i><sub>1</sub> = <i class="v">pq</i><sub>1</sub> and <i class="v">n</i><sub>2</sub> = <i class="v">pq</i><sub>2</sub>, where <i class="v">p</i>, <i class="v">q</i><sub>1</sub>, <i class="v">q</i><sub>2</sub> are three different primes, then gcd(<i class="v">n</i><sub>1</sub>, <i class="v">n</i><sub>2</sub>) = <i class="v">p</i>.</p></div>
+<div class="pf"><p><b>Proof.</b> The gcd divides <i class="v">n</i><sub>1</sub>, so it is 1, <i class="v">p</i>, <i class="v">q</i><sub>1</sub> or <i class="v">pq</i><sub>1</sub> (Corollary 5.6), and it is a multiple of <i class="v">p</i>, which divides both. It is not <i class="v">pq</i><sub>1</sub>: then <i class="v">q</i><sub>1</sub> would divide <i class="v">n</i><sub>2</sub>, whose only primes are <i class="v">p</i> and <i class="v">q</i><sub>2</sub> (Theorem 5.5). So it is <i class="v">p</i>.</p></div>
+<p>Euclid takes a handful of steps even for numbers with 600 digits; digging for a factor of such a number would outlast the universe. A lock is as safe as the <b>randomness</b> of its primes, not as big as its <i class="v">n</i>: Prophecy 9.4 is <b>broken</b>.</p>
+<div class="box tool" style="margin-top:18px">
+<h3>Domande di strategia (Cartografo)</h3>
+<p style="margin:0">With <i class="v">k</i> locks on the board, how many pairs could you run Euclid on? Find a way to test one lock against all the others with a single gcd. (Multiply the others together first.) Researchers in 2012 checked millions of real locks this way.</p>
+</div>
+</div>
+<div>
+<div aria-live="polite" class="score"><span>Room <b id="aroom">0</b></span><span>Market <b id="amkt">0</b></span></div>
+<div aria-label="Locks on the notice board" class="board" id="aboard" role="group"></div>
+<div class="ctrl" style="margin-top:0">
+<button class="primary" id="agcd">Euclid on the pair</button>
+<button id="adig">Dig</button>
+<button class="n" id="asafe">Declare safe</button>
+</div>
+<div class="ctrl" style="margin-top:0"><button id="anew">New board</button><button id="ahint">Chiedi a Lucía</button></div>
+<div aria-live="polite" class="status st2" id="astat"></div>
+<ol aria-label="Moves on this board" class="log" id="alog"></ol>
+</div>
+</div></section>
+<section class="band" id="seals"><div class="wrap two">
+<div>
+<h2>Side quest: seals and signatures <span class="path ext">Semester</span></h2>
+<p>Run RSA backwards. The owner of a lock "unlocks" a message that was never locked: <i class="v">s</i> = <i class="v">m</i><sup><i class="v">d</i></sup> mod <i class="v">n</i>. Only the owner can make <i class="v">s</i>, but anyone can check it with the public <i class="v">e</i>. That is a <b>signature</b>, the digital wax seal.</p>
+<div class="box thm"><h3>Proposition 9.7 (checking a seal)</h3>
+<p style="margin:0">With <i class="v">n</i>, <i class="v">e</i>, <i class="v">d</i> as in Theorem 9.2 and <i class="v">s</i> = <i class="v">m</i><sup><i class="v">d</i></sup> mod <i class="v">n</i>, we have <i class="v">s</i><sup><i class="v">e</i></sup> ≡ <i class="v">m</i> (mod <i class="v">n</i>).</p></div>
+<div class="pf"><p><b>Proof.</b> <i class="v">s</i><sup><i class="v">e</i></sup> ≡ (<i class="v">m</i><sup><i class="v">d</i></sup>)<sup><i class="v">e</i></sup> = <i class="v">m</i><sup><i class="v">de</i></sup> = (<i class="v">m</i><sup><i class="v">e</i></sup>)<sup><i class="v">d</i></sup> ≡ <i class="v">m</i>, by the clock rules and Theorem 9.2.</p></div>
+<p>A forger who changes <i class="v">m</i> must find a new <i class="v">s</i> with <i class="v">s</i><sup><i class="v">e</i></sup> ≡ <i class="v">m</i>: an <i class="v">e</i>-th root on the clock, which seems to need <i class="v">d</i>. Signatures also stop the trick that breaks Diffie–Hellman: someone in the middle who shouts her own <i class="v">A</i> to Diego and her own <i class="v">B</i> to Ana (Navigator problem 6). If every shout carries a seal, the impostor is caught.</p>
+</div>
+<div>
+<h3>Try it: is this seal real?</h3>
+<p class="small" style="margin-top:0">The Market's public lock is (3233, 17). Check the seals on the papers it handed out.</p>
+<div class="ctrl" style="margin-top:0"><button id="sdiego">Diego's ticket</button><button id="sforge">A notice on the board</button></div>
+<div class="ctrl" style="margin-top:0">
+<div><label for="sm">Message m</label><input autocomplete="off" class="code" id="sm" inputmode="numeric" spellcheck="false" style="width:7em" type="text" value="341"></div>
+<div><label for="ss">Seal s</label><input autocomplete="off" class="code" id="ss" inputmode="numeric" spellcheck="false" style="width:7em" type="text" value="2567"></div>
+<button class="primary" id="scheck">Check s<sup>17</sup> mod 3233</button>
+</div>
+<div aria-live="polite" class="status st2" id="sres"></div>
+<div class="box tool"><h3>Stazione sul Campo</h3><p style="margin:0">The padlock in your browser, a 2012 study that opened tens of thousands of real locks with Euclid, and how a quantum computer would turn Chapter 8's orders into factors. <a class="btn" href="field.html#ch9">Open the Field Station</a></p></div>
+<div class="box thm"><h3>The tide in the Book</h3>
+<ul class="log2" style="margin:0;padding-left:20px">
+<li>On the 15-clock, the tides that bring every bead home are 1, 5, 9, 13, …: exactly the numbers 4<i class="v">k</i> + 1 of the Book of Water (Vault card V1's rule). The "Change the tide" lab shows why: lcm(3 − 1, 5 − 1) = 4.</li>
+<li>One Vault card is still sealed. Unlike the Market's tickets, it has no key to steal: only a proof opens it, in Chapter 10.</li>
+</ul></div>
+</div>
+</div></section>
+<section class="band alt" id="culture"><div class="wrap two">
+<div>
+<h2>Culture: who kept the secrets <span class="path core">Core</span></h2>
+<p><b>Cheltenham, 1970 to 1974.</b> At GCHQ, the British signals agency, James Ellis argued around 1970 that encryption without a shared secret key should be possible. In 1973 Clifford Cocks, a recent mathematics graduate, found a way to do it that is essentially RSA, and in 1974 his colleague Malcolm Williamson found a method very close to Diffie–Hellman. All of it was classified. The world learned of it only in December 1997, a month after Ellis died.</p>
+<p><b>Stanford and MIT, 1976 to 1977.</b> Whitfield Diffie and Martin Hellman, building on ideas of Ralph Merkle, published "New Directions in Cryptography" in November 1976. A few months later Ron Rivest, Adi Shamir and Leonard Adleman at MIT found the lock of this chapter. Martin Gardner described it in <i>Scientific American</i> in August 1977, with a challenge: a message locked with a 129-digit <i class="v">n</i>. Rivest estimated that factoring a number that size would take about 40 quadrillion years.</p>
+<p><b>The whole internet, 1994.</b> The challenge fell in April 1994, to Derek Atkins, Michael Graff, Arjen Lenstra and Paul Leyland, with more than 600 volunteers lending about 1,600 computers for six months. The message read "The magic words are squeamish ossifrage". New factoring methods mattered as much as faster computers. The same year Peter Shor showed that a quantum computer could factor quickly, by finding orders (Chapter 8). In August 2024 the US standards agency NIST published its first locks designed to resist quantum computers.</p>
+</div>
+<aside class="box thm">
+<h3>Discutine con il tuo equipaggio</h3>
+<p>The same mathematics protects a bank transfer, a journalist's sources, a family's messages and a criminal's plans. Some governments have asked for a "spare key" for the police. Who should be able to read a sealed message? Can a lock have a spare key that only the right people can use?</p>
+<p style="margin:0">Cocks and Williamson could not tell anyone for 24 years, and Diffie, Hellman, Rivest, Shamir and Adleman received the credit and the prizes. Ellis never saw his idea acknowledged in public. What do you owe to an idea you cannot talk about, and to the people who had it first?</p>
+</aside>
+</div></section>
+<section class="band" id="problems"><div class="wrap">
+<h2>Problemi <span class="path core">Essenziale</span></h2>
+<p>I problemi Mozzo sono per tutti. I problemi Navigatore e Cartografo sono quelli in cui ti metti alla prova più a fondo.</p>
+<div class="tiers">
+<div class="tier"><h3>Mozzo</h3><ol>
+<li>Make the key for <i class="v">p</i> = 5, <i class="v">q</i> = 11, <i class="v">e</i> = 3. Lock the message 7, then unlock it.
+<details><summary>Risposta</summary><i class="v">n</i> = 55, φ = 40, <i class="v">d</i> = 27 (3 · 27 = 81 ≡ 1). 7³ = 343 ≡ 13, and 13²⁷ ≡ 7 (mod 55).</details></li>
+<li>Find gcd(8633, 8051) with Euclid's algorithm, and factor both numbers.
+<details><summary>Risposta</summary>8633 = 8051 + 582, 8051 = 13 · 582 + 485, 582 = 485 + 97, 485 = 5 · 97. gcd = 97, so 8633 = 89 · 97 and 8051 = 83 · 97.</details></li>
+<li>Which tides <i class="v">e</i> from 2 to 12 can be used as locks on the 35-clock?
+<details><summary>Risposta</summary>φ(35) = 24 = 2³ · 3, so <i class="v">e</i> must be coprime to 6: 5, 7 and 11.</details></li>
+<li>Diffie–Hellman with <i class="v">p</i> = 11, <i class="v">g</i> = 2, <i class="v">a</i> = 3, <i class="v">b</i> = 4: find <i class="v">A</i>, <i class="v">B</i> and the shared key.
+<details><summary>Risposta</summary><i class="v">A</i> = 8, <i class="v">B</i> = 16 ≡ 5, key 5³ = 125 ≡ 4 = 8⁴ mod 11.</details></li>
+<li><i class="v">n</i> = 391 and φ(<i class="v">n</i>) = 352. Find the primes.
+<details><summary>Risposta</summary><i class="v">p</i> + <i class="v">q</i> = 391 − 352 + 1 = 40 and <i class="v">pq</i> = 391: <i class="v">x</i>² − 40<i class="v">x</i> + 391 = (<i class="v">x</i> − 17)(<i class="v">x</i> − 23).</details></li>
+<li>The owner of (55, 3) seals the message 8 with <i class="v">s</i> = 2. Check the seal.
+<details><summary>Risposta</summary>2³ = 8 ≡ 8 (mod 55): genuine. (Indeed 8²⁷ ≡ 2 mod 55.)</details></li>
+</ol></div>
+<div class="tier"><h3>Navigatore</h3><ol>
+<li>Prove that RSA still works when <i class="v">ed</i> ≡ 1 only modulo lcm(<i class="v">p</i> − 1, <i class="v">q</i> − 1). For 3233 and <i class="v">e</i> = 17, find the smaller <i class="v">d</i>.
+<details><summary>Suggerimento</summary>Lemma 9.1 only needs p − 1 | ed − 1. lcm(60, 52) = 780 and 17 · 413 = 7021 = 9 · 780 + 1, so d = 413 works.</details></li>
+<li>Why must <i class="v">p</i> ≠ <i class="v">q</i>? Show that with <i class="v">n</i> = <i class="v">p</i>², the message <i class="v">m</i> = <i class="v">p</i> never comes back for any <i class="v">e</i>, <i class="v">d</i> with <i class="v">ed</i> ≥ 2.
+<details><summary>Suggerimento</summary>p<sup>ed</sup> is a multiple of p², so it lands on 0, not on p. Try bead 3 on the 9-clock.</details></li>
+<li>Show that the tides <i class="v">e</i> = 1 and <i class="v">e</i> = φ(<i class="v">n</i>) + 1 are useless as locks.
+<details><summary>Suggerimento</summary>Both leave every bead where it is (Theorem 9.2 with d = 1).</details></li>
+<li>With <i class="v">e</i> = 3, the message 12 is locked with <i class="v">n</i> = 3233. Show that anyone can read it without factoring. Which messages are safe from this?
+<details><summary>Risposta</summary>12³ = 1728 &lt; 3233, so c = 1728 is an ordinary cube: its cube root is 12. Messages with m³ &gt; n land after a wrap. Real systems pad messages with random digits.</details></li>
+<li>The same message <i class="v">m</i> is sent with <i class="v">e</i> = 3 to three friends with locks <i class="v">n</i><sub>1</sub>, <i class="v">n</i><sub>2</sub>, <i class="v">n</i><sub>3</sub> (pairwise coprime). Show that an eavesdropper can read <i class="v">m</i>.
+<details><summary>Suggerimento</summary>The Chinese Remainder Theorem (Chapter 7) gives m³ mod n₁n₂n₃, and m³ &lt; n₁n₂n₃ because m is smaller than each nᵢ. Take an ordinary cube root.</details></li>
+<li>The Market sits between Ana and Diego in Diffie–Hellman. Explain how it can read every message without solving a discrete logarithm. How do seals (Proposition 9.7) stop it?
+<details><summary>Suggerimento</summary>It makes its own secret c, sends g^c to both, and shares one key with each. Each then reads and re-locks every message. Sealed shouts can't be faked.</details></li>
+</ol></div>
+<div class="tier"><h3>Cartografo</h3><ol>
+<li><b>The converse.</b> Prove that if gcd(<i class="v">e</i>, (<i class="v">p</i> − 1)(<i class="v">q</i> − 1)) &gt; 1, the tide <i class="v">m</i> ↦ <i class="v">m</i><sup><i class="v">e</i></sup> is not a shuffle of the <i class="v">pq</i>-clock. (Fill in the "what if" explanation. For <i class="v">r</i> = 2 you don't need primitive roots: use −1.)</li>
+<li><b>Batch Euclid.</b> With <i class="v">k</i> locks, compare the cost of all pairwise gcds with the cost of one gcd per lock against the product of all the others. Code quest, cell 3, does the first: change it to do the second. Why is the product so big, and why doesn't that matter much?</li>
+<li><b>Primes too close together.</b> If <i class="v">p</i> and <i class="v">q</i> are close, then <i class="v">n</i> = <i class="v">a</i>² − <i class="v">b</i>² with <i class="v">a</i> = (<i class="v">p</i> + <i class="v">q</i>)/2 just above √<i class="v">n</i>. Factor 10403 and 1022117 by trying <i class="v">a</i> = ⌈√<i class="v">n</i>⌉, ⌈√<i class="v">n</i>⌉ + 1, … (Fermat's method). Why must real primes be far apart?</li>
+</ol></div>
+</div>
+<!-- story:problem -->
+<div class="box storyp">
+<h3>Story problem: two tickets <span class="small">(Navigator)</span></h3>
+<p>Diego's ticket is locked with (3233, 65537) and its sealed number is 1083. Neto's 1974 ticket is locked with (4331, 65537) and its sealed number is 3462. The Market swears nobody can factor its locks.</p>
+<ol><li>Run Euclid's algorithm on 3233 and 4331. What do you find?<details><summary>Risposta</summary>4331 = 3233 + 1098, 3233 = 2·1098 + 1037, 1098 = 1037 + 61, 1037 = 17·61. So gcd = 61, and 3233 = 61·53, 4331 = 61·71.</details></li><li>Find φ(3233), show that 65537 ≡ 17 (mod φ(3233)), and find the unlocking number d for Diego's ticket.<details><summary>Risposta</summary>φ = 60·52 = 3120 and 65537 = 21·3120 + 17. Euclid backwards: 17·2753 = 46801 = 15·3120 + 1, so d = 2753.</details></li><li>Open Diego's ticket: compute 1083^2753 mod 3233 (fast powers, or the key maker). Where have you seen this number before?<details><summary>Risposta</summary>341: the liar stamped on the Market's 1974 “proof” (Chapter 8).</details></li><li>Open Neto's ticket too.<details><summary>Risposta</summary>φ(4331) = 60·70 = 4200, d = 65537⁻¹ mod 4200 = 2273, and 3462^2273 ≡ 341 (mod 4331). The same number.</details></li></ol>
+<p class="small">Facoltativo. La risposta fa parte della storia nel prossimo capitolo, quindi saltarlo non costa niente.</p>
+</div>
+<!-- /story:problem --></div></section>
+<section class="band alt" id="code"><div class="wrap">
+<h2>Code quest: the tides in Python <span class="path opt">Optional</span></h2>
+<p>Queste celle eseguono vero Python nel tuo browser. La prima esecuzione carica Python (circa 10 MB, una volta sola). Modifica quello che vuoi ed esegui di nuovo.<code>pow(e, -1, phi)</code> runs Euclid backwards for you.</p>
+<div id="cells"></div>
+<p aria-live="polite" class="small" id="pystat"></p>
+</div></section>
+<section class="band"><div class="wrap"><div class="box thm"><h3>Laboratorio delle Dimostrazioni</h3><p style="margin:0">Produce every theorem of this chapter in the notebook: one prime tide, RSA works, making a key, φ gives the primes away, the common secret, one gcd opens two locks, and checking a seal. Each recipe ends with a lab report. <a class="btn" href="lab.html#ch9">Open this chapter’s recipes</a></p></div></div></section>
+<section class="band alt" id="logbook"><div class="wrap two">
+<div>
+<h2>Registro <span class="path core">Essenziale</span></h2>
+<ul class="log2">
+<li><b>RSA (9.1, 9.2):</b> if <i class="v">ed</i> ≡ 1 (mod (<i class="v">p</i> − 1)(<i class="v">q</i> − 1)), then <i class="v">m</i><sup><i class="v">ed</i></sup> ≡ <i class="v">m</i> (mod <i class="v">pq</i>) for every <i class="v">m</i>: prove it on each prime clock, then glue.</li>
+<li><b>Keys (9.3, 9.4):</b> <i class="v">d</i> exists when gcd(<i class="v">e</i>, φ) = 1 and comes from Euclid backwards; knowing φ(<i class="v">n</i>) is as good as knowing <i class="v">p</i> and <i class="v">q</i>.</li>
+<li><b>What if:</b> a tide with gcd(<i class="v">e</i>, φ) &gt; 1 makes beads collide and can never be undone.</li>
+<li><b>Diffie–Hellman (9.5):</b> (<i class="v">g</i><sup><i class="v">a</i></sup>)<sup><i class="v">b</i></sup> = (<i class="v">g</i><sup><i class="v">b</i></sup>)<sup><i class="v">a</i></sup>: a shared secret from public shouts, safe as long as discrete logarithms are hard.</li>
+<li><b>Shared primes (9.6):</b> one gcd opens two locks that share a prime. Safety comes from random primes, not big ones.</li>
+<li><b>Seals (9.7):</b> <i class="v">s</i> = <i class="v">m</i><sup><i class="v">d</i></sup> is checked by <i class="v">s</i><sup><i class="v">e</i></sup> ≡ <i class="v">m</i>.</li>
+</ul>
+</div>
+<div>
+<h3>Profezie aperte in questo capitolo</h3>
+<ul class="log2">
+<li>"On the 33-clock, cubing and then raising to the 7th power gives back every mark, even 0, 3 and 11": <b>fulfilled</b> (Theorem 9.2).</li>
+<li>"Every tide on the 33-clock can be undone by another tide": <b>broken</b> (<i class="v">e</i> = 2 and <i class="v">e</i> = 5). Repaired: exactly when gcd(<i class="v">e</i>, 20) = 1.</li>
+<li>"Anyone who knows <i class="v">n</i> = <i class="v">pq</i> and φ(<i class="v">n</i>) can find <i class="v">p</i> and <i class="v">q</i>": <b>fulfilled</b> (Proposition 9.4).</li>
+<li>"A lock whose <i class="v">n</i> is too big to factor by digging is safe": <b>broken</b> (Proposition 9.6 and the Arena).</li>
+</ul>
+<p class="stage" style="margin-top:16px">By evening the notice board is bare. Every lock the Market posted lies open on the sand, and every one of them, read aloud, says some version of the same thing. Neto folds his old ticket into a paper boat and sets it on the water. "Next stop," he says, "the last island. And this time nobody buys anything."</p>
+</div>
+</div></section>
+<!-- story:log -->
+<section aria-labelledby="shiplog-h" class="band story" id="shiplog"><div class="wrap two">
+<div class="shiplog">
+<h2 id="shiplog-h">Diario di bordo <span class="path story">Storia</span></h2>
+<p class="logby">Lucía · the Secret Tides</p>
+<p>Diego opened his ticket on the beach, in front of all of us. That was his idea, not ours.</p><p>The Market's lock was printed on it: 3233 and 65537. Neto still keeps his own ticket from 1974, soft as cloth. Its lock says 4331 and the same 65537. Nobody can factor numbers like that by hand, the Market says. Mateo didn't try. He ran Euclid on the two of them. Four lines, and a prime fell out of both.</p><p>Two tickets fifty-two years apart, made with the same prime. The Market never bothered to roll new dice.</p><p>After that the tides did the rest. Both tickets opened to the same number. Neto knew it before we finished the last power. He has seen it every night since 1974.</p><p>Diego laughed, and then he couldn't stop, and then Ana was laughing too. There was never a ticket. There was only a receipt.</p><p>Three days left. Six Vault cards open, one still sealed. And nothing left to buy.</p>
+</div>
+<aside aria-labelledby="fg-h" class="fguide">
+<h3 id="fg-h">Field guide: Tide jellies <span class="small">(sealed carriers)</span></h3>
+<img alt="Watercolor of three translucent jellyfish in a turquoise bay. Each carries a glass bead. Small labels show the bead each one left with and brought back on the 33-clock: 2 becomes 8, 4 becomes 31, 5 becomes 26." height="800" loading="lazy" src="../art/creature9.jpg" width="1200">
+<p>Jellyfish of the Secret Tides. A jelly that leaves post <i class="v">m</i> of the 33-post bay with the outgoing tide comes back carrying <i class="v">m</i>³, landing on the 33-clock. Nobody can read where it started, unless they wait for the seventh tide.</p>
+<ol><li>A jelly leaves post 2. Which bead does it bring back? And a jelly that leaves post 5?<details><summary>Risposta</summary>2³ = 8, and 5³ = 125 = 3·33 + 26, so 26.</details></li><li>Why does raising to the 7th power bring every jelly home?<details><summary>Risposta</summary>3·7 = 21 ≡ 1 (mod 20), and 20 = (3 − 1)(11 − 1), so <i class="v">m</i>²¹ ≡ <i class="v">m</i> (mod 33) for every <i class="v">m</i> (Theorem 9.2).</details></li><li>Why could a jelly that squares its bead never be traced back?<details><summary>Risposta</summary>1² ≡ 32² ≡ 1 (mod 33): two different beads arrive as the same bead, so nothing can tell them apart. gcd(2, 20) = 2.</details></li></ol>
+<!-- court:overheard --><div class="overheard"><p><b>Overheard on the island.</b> Perla: “On the 33-clock, any tide e that shares no factor with 33 can be undone.” Ola: “Only when e shares no factor with 20.” Who is right? <a href="games.html#court-tide">Settle it in the Creature Court →</a></p></div><!-- /court:overheard -->
+</aside>
+</div></section>
+<!-- /story:log -->
+<section class="band"><div class="wrap pager"><a href="ch8.html">← Chapter 8: Fermat's Lighthouse</a><a href="index.html">Contents</a><a href="index.html#map">Chapter 10: Return to Earth (coming) →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds, Chapter 9 · draft · UCI Math CEO<br><span class="credit">Watercolor style after Roberto Forero's illustrations for Math CEO.</span></div></footer>
+<script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="book.js?v=6d79fd461d"></script>
+<script src="hands.js?v=a399e3dae4"></script>
+<script>
+{
+const {$,esc,gcd,mod}=MW;
+const int=(id,lo,hi,def)=>{let v=parseInt($(id).value,10);if(!Number.isFinite(v))v=def;v=Math.max(lo,Math.min(hi,v));$(id).value=v;return v};
+const phi=m=>{let r=m,n=m;for(let p=2;p*p<=n;p++)if(n%p===0){while(n%p===0)n/=p;r-=r/p}if(n>1)r-=r/n;return r};
+function fac(n){const f=[];for(let p=2;p*p<=n;p++){let e=0;while(n%p===0){n/=p;e++}if(e)f.push([p,e])}if(n>1)f.push([n,1]);return f}
+const fstr=f=>f.map(([p,e])=>e>1?`${p}^${e}`:String(p)).join(' · ');
+const powm=(a,k,m)=>{let r=1n,b=BigInt(a)%BigInt(m),e=BigInt(k);const M=BigInt(m);if(b<0n)b+=M;while(e>0n){if(e&1n)r=r*b%M;b=b*b%M;e>>=1n}return Number(r%M)};
+const powB=(b,e,m)=>{b%=m;if(b<0n)b+=m;let r=1n%m;while(e>0n){if(e&1n)r=r*b%m;b=b*b%m;e>>=1n}return r};
+const gcdB=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b]}return a};
+const isPrimeB=n=>{if(n<2n)return false;for(const p of [2n,3n,5n,7n,11n,13n])if(n%p===0n)return n===p;for(let d=17n;d*d<=n;d+=2n)if(n%d===0n)return false;return true};
+const rdB=id=>{const t=$(id).value.replace(/[\s,]/g,'');return /^\d{1,13}$/.test(t)?BigInt(t):null};
+/* the tide that brings every bead home: smallest d >= 1 with m^(ed) ≡ m for all m, or 0 */
+function back(n,e){for(let d=1;d<=4*n;d++){let ok=true;for(let m=0;m<n&&ok;m++)if(powm(m,e*d,n)!==m)ok=false;if(ok)return d}return 0}
+
+/* ---------- tide wheel ---------- */
+const TW={n:33,e:3,m:2,phase:0,all:false};
+function twImg(){const im=[];for(let m=0;m<TW.n;m++)im.push(powm(m,TW.e,TW.n));return im}
+function twDraw(){const n=TW.n,cx=200,cy=200,R=158;const P=k=>{const a=-Math.PI/2+2*Math.PI*k/n;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]};
+  const im=twImg(),cnt=new Array(n).fill(0);im.forEach(t=>cnt[t]++);
+  let s=`<circle class="rim" cx="${cx}" cy="${cy}" r="${R+22}"/>`;const r=n>40?9:n>24?12:15;
+  const chord=(a,b,cls)=>{if(a===b){const [x,y]=P(a);return `<circle class="tide ${cls}" cx="${x+(x-cx)*0.13}" cy="${y+(y-cy)*0.13}" r="${r*0.9}"/>`}
+    const [x1,y1]=P(a),[x2,y2]=P(b);const mx=(x1+x2)/2,my=(y1+y2)/2,qx=cx+(mx-cx)*0.35,qy=cy+(my-cy)*0.35;
+    /* stop the line at the badge edge so numbers are never covered */
+    const cut=(x,y,tx,ty)=>{const L=Math.hypot(tx-x,ty-y)||1;return[x+(tx-x)*r/L,y+(ty-y)*r/L]};
+    const [ax,ay]=cut(x1,y1,qx,qy),[bx,by]=cut(x2,y2,qx,qy);return `<path class="tide ${cls}" d="M${ax} ${ay} Q${qx} ${qy} ${bx} ${by}"/>`};
+  if(TW.all)for(let m=0;m<n;m++)if(m!==TW.m)s+=chord(m,im[m],'');
+  const c=im[TW.m];if(TW.phase>=1)s+=chord(TW.m,c,'sel');
+  const d=back(n,TW.e);if(TW.phase>=2&&d)s+=chord(c,powm(c,d,n),'sel back');
+  for(let k=0;k<n;k++){const [x,y]=P(k);const cl=k===TW.m||(TW.phase>=1&&k===c)?'tick sel':!TW.all?'tick':cnt[k]>1?'tick twice':cnt[k]===1?'tick hit':'tick';
+    s+=`<circle class="${cl}" data-k="${k}" cx="${x}" cy="${y}" r="${r}" tabindex="-1"/><text x="${x}" y="${y}" class="${TW.all&&!cnt[k]?'miss':''}">${k}</text>`}
+  $('#twheel').innerHTML=s;
+  const hit=cnt.filter(x=>x>0).length;
+  $('#twheel').setAttribute('aria-label',`Tide wheel with ${n} posts and tide ${TW.e}. Following bead ${TW.m}`+(TW.phase>=1?`, carried to ${c}`:'')+(TW.all?`. ${hit} su ${n} posts receive a bead.`:'.'))}
+function twReport(){const n=TW.n,e=TW.e,im=twImg(),c=im[TW.m],hit=new Set(im).size,d=back(n,e),ph=phi(n);
+  let t=`Bead ${TW.m} goes out with the tide: ${TW.m}^${e} ≡ ${c} (mod ${n}).`;
+  if(TW.phase>=2){t+=d?`\nTide back ${d}: ${c}^${d} ≡ ${powm(c,d,n)}. Bead ${TW.m} is home.`:`\nNo tide brings every bead home on this clock.`}
+  if(TW.all){t+=`\n${hit} su ${n} posts receive a bead.`;
+    if(hit===n)t+=` A shuffle: every post gets exactly one.`;
+    else{const seen=new Map();let pair=null;for(let m=0;m<n&&!pair;m++){if(seen.has(im[m]))pair=[seen.get(im[m]),m];else seen.set(im[m],m)}
+      if(pair)t+=`\nCollision: ${pair[0]}^${e} ≡ ${pair[1]}^${e} ≡ ${im[pair[0]]}. Once two beads meet, no tide can tell them apart.`}}
+  const f=fac(n),sq=f.every(([,k])=>k===1);
+  t+=`\n${n} = ${fstr(f)}, φ(${n}) = ${ph}, MCD(${e}, ${ph}) = ${gcd(e,ph)}.`;
+  if(d)t+=` The return tide is ${d}: ${e} · ${d} = ${e*d}${sq&&d>1?`, and every bead comes home because ${e*d} ≡ 1 on each prime's exponent clock`:''}.`;
+  else if(!sq)t+=` ${n} has a repeated prime: a bead like ${f.find(([,k])=>k>1)[0]} can sink to 0 and never come back.`;
+  $('#tstat').textContent=t}
+function twSet(){TW.n=int('#tn',2,60,33);TW.e=int('#te',1,99,3);$('#tm').max=TW.n-1;TW.m=int('#tm',0,TW.n-1,2);TW.phase=0;twDraw();
+  $('#tstat').textContent=`Bead ${TW.m} waits at post ${TW.m}. Press "Tide out".`}
+$('#tout').addEventListener('click',()=>{TW.phase=1;twDraw();twReport()});
+$('#tback').addEventListener('click',()=>{TW.phase=2;twDraw();twReport()});
+$('#tall').addEventListener('click',()=>{TW.all=!TW.all;$('#tall').textContent=TW.all?'Hide the other beads':'Show every bead';twDraw();twReport()});
+$('#twheel').addEventListener('click',ev=>{const k=ev.target.dataset&&ev.target.dataset.k;if(k===undefined)return;$('#tm').value=k;TW.m=+k;TW.phase=1;twDraw();twReport()});
+['#tn','#te','#tm'].forEach(id=>$(id).addEventListener('change',twSet));twSet();
+
+/* ---------- prophecies ---------- */
+MW.cards($('#cards'),[
+ {id:'p91',t:'On the 33-clock, cubing every mark and then raising to the 7th power gives back every mark, including 0, 3 and 11.',s:'Will be settled by Theorem 9.2'},
+ {id:'p92',t:'For every exponent e, the tide m ↦ m^e on the 33-clock can be undone by another tide.',s:'Will be settled by the "what if" lab'},
+ {id:'p93',t:'Anyone who knows n = pq and φ(n) can find p and q.',s:'Will be settled by Proposition 9.4'},
+ {id:'p94',t:'A lock whose n is too big to factor by trying divisors is safe.',s:'Will be settled in the Arena'}],'mw-ch9',i=>'Prophecy 9.'+(i+1));
+
+/* ---------- key maker ---------- */
+let KEY=null;
+$('#krun').addEventListener('click',()=>{const p=rdB('#kp'),q=rdB('#kq'),e=rdB('#ke');KEY=null;$('#ktab').innerHTML='';$('#kmsg').textContent='';
+  if(p===null||q===null||e===null){$('#kres').textContent='Type whole numbers with up to 13 digits.';return}
+  if(!isPrimeB(p)||!isPrimeB(q)){$('#kres').textContent=`${isPrimeB(p)?q:p} is not prime. Pick two primes (try 61 and 53, or 1009 and 1013).`;return}
+  if(p===q){$('#kres').textContent='Pick two different primes (Navigator problem 2 says why).';return}
+  const n=p*q,ph=(p-1n)*(q-1n);
+  if(e<2n||gcdB(e,ph)!==1n){$('#kres').textContent=`n = ${n}, φ = ${ph}.\ngcd(${e}, ${ph}) = ${gcdB(e,ph)}: this tide can't be undone. Pick an e that shares no factor with φ (Proposition 9.3).`;return}
+  /* Euclid table on (φ, e), with the Bézout coefficient of e on each row */
+  let a=ph,b=e,s0=0n,s1=1n;const rows=[];
+  while(b>0n){const qq=a/b,r=a%b;rows.push([a,qq,b,r]);[a,b]=[b,r];[s0,s1]=[s1,s0-qq*s1]}
+  const d=((s0%ph)+ph)%ph;
+  let h='<caption class="small" style="caption-side:top;text-align:left">Euclid on φ and e</caption><thead><tr><th scope="col">a</th><th scope="col">= q ×</th><th scope="col">b</th><th scope="col">+ r</th></tr></thead><tbody>';
+  rows.slice(0,30).forEach(([x,y,z,w])=>h+=`<tr><td>${x}</td><td>${y}</td><td>${z}</td><td>${w}</td></tr>`);
+  $('#ktab').innerHTML=h+'</tbody>';KEY={n,e,d};
+  $('#kres').textContent=`Public lock: n = ${p} × ${q} = ${n}, e = ${e}.\nPrivate: φ = ${ph}; Euclid backwards gives d = ${d}, since ${e} × ${d} = ${e*d} = ${(e*d)/ph} · ${ph} + 1.\n${String(n).length} digits in n. Now forget p, q and φ.`});
+$('#klock').addEventListener('click',()=>{if(!KEY){$('#kmsg').textContent='Make a key first.';return}const m=rdB('#km');
+  if(m===null||m>=KEY.n){$('#kmsg').textContent=`The message must be a whole number from 0 to ${KEY.n-1n}.`;return}
+  const c=powB(m,KEY.e,KEY.n),b=powB(c,KEY.d,KEY.n);
+  $('#kmsg').textContent=`Lock (anyone): ${m}^${KEY.e} mod ${KEY.n} = ${c}\nUnlock (only you): ${c}^${KEY.d} mod ${KEY.n} = ${b}`+(b===m?'\nThe message is back.':'')+(gcdB(m,KEY.n)>1n&&m>0n?`\nThis message shares the factor ${gcdB(m,KEY.n)} with n. It still comes back (Theorem 9.2), but gcd(c, n) gives the prime away.`:'')});
+$('#krun').click();$('#klock').click();
+
+/* ---------- what if: gcd(e, φ) > 1 ---------- */
+const store=MW.store('mw-ch9-whatif');
+const SEMI=[];{const P=[2,3,5,7,11,13];for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)SEMI.push([P[i],P[j]])}
+const hits=(n,e)=>{const s=new Set();for(let m=0;m<n;m++)s.add(powm(m,e,n));return s.size};
+const WROWS=[[3,11,5],[3,11,3],[3,11,2],[5,7,5],[5,7,7],[3,7,2],[3,5,3],[2,7,5]];
+function wTable(){let h='<caption class="small" style="caption-side:top;text-align:left">Tides on clocks n = pq</caption><thead><tr><th scope="col">n = pq</th><th scope="col">e</th><th scope="col">(p − 1)(q − 1)</th><th scope="col">posts hit</th><th scope="col">undone?</th></tr></thead><tbody>';
+  WROWS.forEach(([p,q,e])=>{const n=p*q,ph=(p-1)*(q-1),k=hits(n,e);h+=`<tr><td>${n} = ${p} · ${q}</td><td>${e}</td><td>${ph}</td><td class="mark">${k} su ${n}</td><td>${k===n?'yes, a shuffle':'no, collisions'}</td></tr>`});
+  $('#wtab').innerHTML=h+'</tbody>'}
+$('#wlock').addEventListener('click',()=>{const v=parseInt($('#wq1').value,10);$('#wout1').hidden=false;if(!Number.isFinite(v)){$('#wout1').textContent='Type a number from 1 to 33 first: your honest guess.';return}
+  store.data.q1=v;store.save();const real=hits(33,5);const posts=[...new Set(Array.from({length:33},(_,m)=>powm(m,5,33)))].sort((a,b)=>a-b);
+  $('#wout1').textContent=`La tua congettura: ${v}. Solo ${real} posts receive a bead: ${posts.join(', ')}. For example 1⁵ ≡ 4⁵ ≡ 1 (mod 33).`+(v===real?' Ci hai preso.':' The tide 5 cannot be undone.');
+  $('#ws3').hidden=false;$('#ws4').hidden=false;wTable()});
+$('#wmore').addEventListener('click',()=>{let added=0,g=0;while(added<8&&g++<300){const [p,q]=SEMI[Math.floor(Math.random()*SEMI.length)],e=2+Math.floor(Math.random()*11);if(WROWS.some(r=>r[0]===p&&r[1]===q&&r[2]===e))continue;WROWS.push([p,q,e]);added++}wTable()});
+const RU={a:(p,q,e)=>e%2===1,b:(p,q,e)=>fac(e).length===1&&fac(e)[0][1]===1,c:(p,q,e)=>gcd(e,p*q)===1,d:(p,q,e)=>gcd(e,(p-1)*(q-1))===1};
+$('#wcheck').addEventListener('click',()=>{const r=document.querySelector('input[name="wrule"]:checked');$('#wout4').hidden=false;if(!r){$('#wout4').textContent='Pick a rule first.';return}
+  const bad=WROWS.find(([p,q,e])=>RU[r.value](p,q,e)!==(hits(p*q,e)===p*q));
+  if(bad){const [p,q,e]=bad,k=hits(p*q,e);$('#wout4').textContent=`The row n = ${p*q}, e = ${e} breaks it: your rule says ${RU[r.value](p,q,e)?'undone':'not undone'}, but ${k} su ${p*q} posts are hit (${k===p*q?'a shuffle':'collisions'}). Revise and test again.`}
+  else{$('#wout4').textContent=`Your rule is right on all ${WROWS.length} rows. Add more rows to try to break it, then read why it never breaks.`;$('#ws5').hidden=false}});
+if(store.data.q1!==undefined)$('#wq1').value=store.data.q1;
+
+/* paradox: messages that share a factor with n */
+$('#zgo').addEventListener('click',()=>{const m=int('#zm',0,32,11),c=powm(m,3,33),b=powm(c,7,33),g=gcd(m,33);
+  $('#zout').textContent=`${m}³ ≡ ${c} (mod 33), then ${c}⁷ ≡ ${b}.`+(b===m?' Home.':'')+(g>1&&m>0?` ${m} shares ${g} with 33, and gcd(${c}, 33) = ${gcd(c,33)} shows it to everyone.`:'')});
+
+/* ---------- Diffie–Hellman ---------- */
+let DH=null;
+$('#dgo').addEventListener('click',()=>{const p=rdB('#dp'),g=rdB('#dg'),a=rdB('#da'),b=rdB('#db');DH=null;$('#dres').textContent='';
+  if([p,g,a,b].some(x=>x===null)){$('#dpub').textContent='Type whole numbers with up to 13 digits.';$('#dana').textContent=$('#ddie').textContent='';return}
+  if(!isPrimeB(p)){$('#dpub').textContent=`${p} is not prime. Try 23, 2027 or 1000000000039.`;$('#dana').textContent=$('#ddie').textContent='';return}
+  const A=powB(g,a,p),B=powB(g,b,p),KA=powB(B,a,p),KB=powB(A,b,p);DH={p,g,A,B,K:KA};
+  $('#dana').innerHTML=`Secret a = ${a}<br>Hears B = ${B}<br>Key: ${B}<sup>${a}</sup> ≡ <b>${KA}</b>`;
+  $('#ddie').innerHTML=`Secret b = ${b}<br>Hears A = ${A}<br>Key: ${A}<sup>${b}</sup> ≡ <b>${KB}</b>`;
+  $('#dpub').textContent=`p = ${p}, g = ${g}\nAna shouts A = ${g}^a mod p = ${A}\nDiego shouts B = ${g}^b mod p = ${B}`;
+  $('#dres').textContent=KA===KB?`Same key on both shores: ${KA}. Neither secret was ever shouted.`:''});
+$('#deve').addEventListener('click',()=>{if(!DH){$('#dres').textContent='Shout first.';return}const {p,g,A}=DH;let x=1n,v=g%p;const LIM=1000000n;
+  while(x<=LIM&&v!==A){v=v*g%p;x++}
+  if(v===A&&x<=LIM)$('#dres').textContent=`The eavesdropper tried exponents 1, 2, 3, … and found ${g}^${x} ≡ ${A} after ${x} tries. With that she computes the key: ${powB(DH.B,x,p)}.`;
+  else $('#dres').textContent=`A million tries and no exponent yet. The prime has ${String(p).length} digits; real ones have about 600, and the best known methods are still far too slow.`});
+$('#dgo').click();
+
+/* ---------- arena: the Market's notice board ---------- */
+const E=65537n;
+const WORDS=['BUYNOW','TRUSTUS','NOREFUND','FOGFREE','SOLDOUT','LASTONE','SAFEBET','SIGNHERE','GUARANTEED','HOMESOON'];
+const PPOOL=[101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199];
+const FIXED=[[101,163],[103,127],[101,179],[107,131],[127,191],[109,149],[113,197],[149,173]];
+const enc=w=>{const b=[];for(let i=0;i<w.length;i+=2){const s=w.slice(i,i+2).padEnd(2,'@');b.push(BigInt((s.charCodeAt(0)-64)*100+(s.charCodeAt(1)-64)))}return b};/* A=01 … Z=26, two letters per block, 00 pads */
+const dec=b=>b.map(x=>{const v=Number(x),c=k=>k?String.fromCharCode(64+k):'';return c(Math.floor(v/100))+c(v%100)}).join('');
+const AS={room:0,mkt:0};let BOARD=[],SEL=[];
+function aScore(r,m){AS.room+=r;AS.mkt+=m;$('#aroom').textContent=AS.room;$('#amkt').textContent=AS.mkt}
+function aLog(t){const li=document.createElement('li');li.textContent=t;$('#alog').prepend(li)}
+function aBuild(pairs){const words=WORDS.slice().sort(()=>Math.random()-.5);
+  BOARD=pairs.map(([p,q],i)=>{const n=BigInt(p*q),w=words[i%words.length];return{i,p,q,n,w,c:enc(w).map(m=>powB(m,E,n)),open:false,safe:false}});SEL=[];aDraw();
+  $('#astat').textContent='Pick one lock (Dig, Declare safe) or two locks (Euclid on the pair).';$('#alog').innerHTML=''}
+function aDraw(){$('#aboard').innerHTML=BOARD.map(L=>{const pr=SEL.includes(L.i);
+  const st=L.open?`${L.p} · ${L.q}: “${dec(L.c.map(c=>powB(c,dInv(L),L.n)))}”`:L.safe?'declared safe':`sealed: ${L.c.slice(0,2).join(' ')}…`;
+  return `<button type="button" class="lockc${L.open?' open':''}${L.safe?' safe':''}" data-i="${L.i}" aria-pressed="${pr}"><span class="nm">Lock ${L.i+1}</span><span class="nn">n = ${L.n}</span><span class="st">${esc(st)}</span></button>`}).join('')}
+function dInv(L){const ph=BigInt((L.p-1)*(L.q-1));let a=ph,b=E%ph,s0=0n,s1=1n;while(b>0n){const qq=a/b;[a,b]=[b,a-qq*b];[s0,s1]=[s1,s0-qq*s1]}return((s0%ph)+ph)%ph}
+function aOpen(L,how){if(L.open)return 0;L.open=true;const d=dInv(L);aLog(`Lock ${L.i+1} opened (${how}): ${L.n} = ${L.p} · ${L.q}, d = ${d}. Notice: “${dec(L.c.map(c=>powB(c,d,L.n)))}”.`);return 3}
+$('#aboard').addEventListener('click',ev=>{const b=ev.target.closest('.lockc');if(!b)return;const i=+b.dataset.i;
+  if(SEL.includes(i))SEL=SEL.filter(x=>x!==i);else{SEL.push(i);if(SEL.length>2)SEL.shift()}aDraw();
+  const t=SEL.map(k=>`Lock ${k+1}`).join(' and ');$('#astat').textContent=SEL.length?`Picked: ${t}.`:'Nothing picked.';
+  const nb=$('#aboard').querySelector(`[data-i="${i}"]`);if(nb)nb.focus()});
+$('#agcd').addEventListener('click',()=>{if(SEL.length!==2){$('#astat').textContent='Pick exactly two locks for Euclid.';return}
+  const [A,B]=SEL.map(k=>BOARD[k]);aScore(0,1);const g=gcdB(A.n,B.n);
+  if(g===1n){aLog(`Euclid on locks ${A.i+1} and ${B.i+1}: gcd = 1. Market +1.`);$('#astat').textContent=`gcd(${A.n}, ${B.n}) = 1. These two share no prime.`;return}
+  let pts=aOpen(A,'shared prime')+aOpen(B,'shared prime');aScore(pts,0);aDraw();
+  $('#astat').textContent=`gcd(${A.n}, ${B.n}) = ${g}! Both locks split: ${A.n} = ${g} · ${A.n/g} and ${B.n} = ${g} · ${B.n/g}. Room +${pts}, Market +1.`});
+$('#adig').addEventListener('click',()=>{if(SEL.length!==1){$('#astat').textContent='Pick exactly one lock to dig.';return}const L=BOARD[SEL[0]];
+  if(L.open){$('#astat').textContent='That lock is already open.';return}aScore(0,4);const pts=aOpen(L,'dug');aScore(pts,0);aDraw();
+  $('#astat').textContent=`Digging tried ${Math.min(L.p,L.q)-1} divisors: ${L.n} = ${L.p} · ${L.q}. Room +3, Market +4. On a real 600-digit lock, digging never ends.`});
+$('#asafe').addEventListener('click',()=>{if(SEL.length!==1){$('#astat').textContent='Pick exactly one lock to declare safe.';return}const L=BOARD[SEL[0]];
+  if(L.open||L.safe){$('#astat').textContent='That lock is already settled.';return}
+  const share=BOARD.find(M=>M!==L&&gcdB(M.n,L.n)>1n);
+  if(share){aScore(0,4);aLog(`Declared lock ${L.i+1} safe: wrong. Market +4.`);$('#astat').textContent=`Not safe: lock ${L.i+1} shares a prime with lock ${share.i+1}. Market +4.`}
+  else{L.safe=true;aScore(2,0);aLog(`Declared lock ${L.i+1} safe: right. Room +2.`);$('#astat').textContent=`Right: no other lock on this board shares a prime with lock ${L.i+1}. Room +2. (Safe from Euclid, at least.)`}
+  aDraw()});
+$('#anew').addEventListener('click',()=>{const P=PPOOL.slice().sort(()=>Math.random()-.5);const pairs=[];let k=0;
+  for(let i=0;i<8;i++){if(i>0&&Math.random()<0.45){const prev=pairs[Math.floor(Math.random()*pairs.length)];pairs.push([prev[Math.floor(Math.random()*2)],P[k++]])}else pairs.push([P[k++],P[k++]])}
+  aBuild(pairs)});
+$('#ahint').addEventListener('click',()=>{const k=BOARD.length;$('#astat').textContent=`Lucía: «${k} locks make ${k*(k-1)/2} pairs, and each Euclid costs only 1. Digging costs 4. And a lock is only safe if it shares a prime with nobody, so check it against everyone before you declare."`});
+aBuild(FIXED);
+
+/* ---------- seals ---------- */
+$('#sdiego').addEventListener('click',()=>{$('#sm').value='341';$('#ss').value='2567';$('#scheck').click()});
+$('#sforge').addEventListener('click',()=>{$('#sm').value='1974';$('#ss').value='1234';$('#scheck').click()});
+$('#scheck').addEventListener('click',()=>{const m=rdB('#sm'),s=rdB('#ss');if(m===null||s===null||m>=3233n||s>=3233n){$('#sres').textContent='Type whole numbers from 0 to 3232.';return}
+  const v=powB(s,17n,3233n);$('#sres').textContent=`${s}^17 mod 3233 = ${v}.\n`+(v===m?`It matches the message ${m}: only the holder of d could have made this seal.`:`It does not match ${m}: this seal is forged, or the message was changed.`)});
+$('#sdiego').click();
+
+/* ---------- code quest ---------- */
+const CELLS=[
+{t:'Cell 1 · Make a key',c:`from math import gcd
+
+p, q = 61, 53            # try two bigger primes
+e = 65537
+n = p * q
+phi = (p - 1) * (q - 1)
+assert gcd(e, phi) == 1
+d = pow(e, -1, phi)      # Euclid backwards
+print("public lock:", (n, e))
+print("private d:", d, " check:", e * d % phi)`},
+{t:'Cell 2 · Lock and unlock a word',c:`n, e, d = 3233, 17, 2753
+
+def to_blocks(word):                      # "HI" -> 0809: A=01 ... Z=26, two letters per block
+    word = word.upper()
+    if len(word) % 2:
+        word += "@"                       # "@" is 00: padding
+    return [(ord(word[i]) - 64) * 100 + ord(word[i + 1]) - 64 for i in range(0, len(word), 2)]
+
+def to_word(blocks):
+    return "".join(chr(64 + k) for b in blocks for k in (b // 100, b % 100) if k)
+
+sealed = [pow(m, e, n) for m in to_blocks("TIDES")]
+print("sealed:", sealed)
+print("opened:", to_word([pow(c, d, n) for c in sealed]))`},
+{t:'Cell 3 · A lazy prime generator, caught by Euclid',c:`import random
+from math import gcd
+
+def is_prime(n):
+    return n > 1 and all(n % k for k in range(2, int(n ** 0.5) + 1))
+
+POOL = [p for p in range(1000, 2000) if is_prime(p)][:40]   # too few primes!
+locks = set()
+while len(locks) < 30:
+    p, q = random.sample(POOL, 2)
+    locks.add(p * q)
+locks = sorted(locks)
+
+opened = {}
+for i, n in enumerate(locks):
+    for m in locks[i + 1:]:
+        g = gcd(n, m)                      # one Euclid per pair
+        if g > 1:
+            opened[n] = (g, n // g)
+            opened[m] = (g, m // g)
+for n, (p, q) in sorted(opened.items())[:8]:
+    print(n, "=", p, "*", q)
+print(len(opened), "of", len(locks), "locks opened without digging")`},
+{t:'Cell 4 · Diffie–Hellman and the eavesdropper',c:`import time
+p, g = 1000000007, 5
+a, b = 1234567, 7654321             # secrets (try a bigger a)
+A, B = pow(g, a, p), pow(g, b, p)  # shouted
+print("keys:", pow(B, a, p), pow(A, b, p))
+
+start = time.time()
+x, v = 1, g
+while v != A:                       # try every exponent
+    v = v * g % p
+    x += 1
+print("eavesdropper found a =", x, "in", round(time.time() - start, 2), "seconds")`},
+{t:'Cell 5 · From n and φ(n) to the primes',c:`from math import isqrt
+
+def split(n, phi):
+    s = n - phi + 1                 # p + q
+    r = isqrt(s * s - 4 * n)        # p - q
+    return (s + r) // 2, (s - r) // 2
+
+print(split(3233, 3120))
+print(split(391, 352))
+print(split(1022117, 1020096))`}];
+MW.cells($('#cells'),CELLS,{status:$('#pystat')});
+window.CH9={TW,twSet,twDraw,twReport,powm,powB,back};
+}
+</script>
+<script src="whatif.js?v=ca893fea99"></script>
+<script src="whatif-ch9.js?v=b6af8d9657"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
+</body>
+</html>
