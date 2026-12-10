@@ -1,7 +1,7 @@
 [
 {"en": "The Proof Lab", "tr": "El Laboratorio de Pruebas", "k": "seg"},
 {"en": "<a class=\"brand\" href=\"index.html\">Modular Worlds</a><a href=\"#recipes\">Recipes</a><a href=\"#bench\">The bench</a><a href=\"#casebook\">Kevin's casebook</a><a href=\"#how\">How the lab works</a><a href=\"ch0.html\">Chapter 0</a>", "tr": "<a class=\"brand\" href=\"index.html\">Modular Worlds</a><a href=\"#recipes\">Recetas</a><a href=\"#bench\">La mesa</a><a href=\"#casebook\">El expediente de Kevin</a><a href=\"#how\">Cómo funciona el laboratorio</a><a href=\"ch0.html\">Capítulo 0</a>", "k": "seg"},
-{"en": "Companion to Chapters 0–9 · every theorem has a recipe", "tr": "Compañero de los Capítulos 0–9 · cada teorema tiene una receta", "k": "seg"},
+{"en": "Companion to Chapters 0–10 · every theorem has a recipe", "tr": null, "k": "seg"},
 {"en": "Behind the harbor in Mojadito, Lucía found an old laboratory. Every flask holds a number, and the shelves are labelled with recipes: <i>produce an even from two odds</i>, <i>produce a full trio from one extra and one short</i>, and later in the voyage, <i>pack crates of d into crates of d</i>. The rules of the lab are the rules of arithmetic. Follow them, and you produce a proof.", "tr": "Detrás del puerto de Mojadito, Lucía encontró un laboratorio antiguo. Cada matraz contiene un número, y los estantes están rotulados con recetas: <i>produce un par a partir de dos impares</i>, <i>produce un trío completo a partir de uno de más y uno de menos</i> y, más adelante en el viaje, <i>empaca cajas de d en cajas de d</i>. Las reglas del laboratorio son las reglas de la aritmética. Síguelas y producirás una demostración.", "k": "seg"},
 {"en": "Each recipe can be produced in more than one way. Find a route, pass Kevin's safety inspection, and the lab writes up your report.", "tr": "Cada receta se puede producir de más de una manera. Encuentra una ruta, pasa la inspección de seguridad de Kevin y el laboratorio redacta tu informe.", "k": "seg"},
 {"en": "The lab report", "tr": "El informe de laboratorio", "k": "seg"},
@@ -9,7 +9,7 @@
 {"en": "<b>Procedure:</b> the formal proof, one line per move, each with its reason.", "tr": "<b>Procedimiento:</b> la demostración formal, una línea por movimiento, cada una con su razón.", "k": "seg"},
 {"en": "<b>Result:</b> the theorem you have produced, for every number of its kind, not just the examples.", "tr": "<b>Resultado:</b> el teorema que produjiste, para todos los números de su tipo, no solo para los ejemplos.", "k": "seg"},
 {"en": "Recipes", "tr": "Recetas", "k": "seg"},
-{"en": "Every theorem in Chapters 0–9 has a recipe. <b>Bench</b> recipes are produced with flasks and moves; proving one adds it to your lab rules, so later bench recipes can use it. <b>Notebook</b> recipes are produced line by line: pick the next line of the proof, then the reason that makes it true. Your progress stays in this browser only. <span id=\"tally\"></span>", "tr": "Cada teorema de los Capítulos 0–9 tiene una receta. Las recetas de <b>mesa</b> se producen con matraces y movimientos; demostrar una la agrega a tus reglas del laboratorio, así que las recetas de mesa posteriores pueden usarla. Las recetas de <b>cuaderno</b> se producen línea por línea: elige la siguiente línea de la demostración y luego la razón que la hace verdadera. Tu progreso se guarda solo en este navegador. <span id=\"tally\"></span>", "k": "seg"},
+{"en": "Every theorem in Chapters 0–10 has a recipe. <b>Bench</b> recipes are produced with flasks and moves; proving one adds it to your lab rules, so later bench recipes can use it. <b>Notebook</b> recipes are produced line by line: pick the next line of the proof, then the reason that makes it true. Your progress stays in this browser only. <span id=\"tally\"></span>", "tr": null, "k": "seg"},
 {"en": "Read a label <small>(definition)</small>", "tr": "Lee una etiqueta <small>(definición)</small>", "k": "seg"},
 {"en": "Split off an atom", "tr": "Separa un átomo", "k": "seg"},
 {"en": "Bond loose atoms", "tr": "Une átomos sueltos", "k": "seg"},
@@ -276,6 +276,8 @@
 {"en": "Theorem 8.2, first step", "tr": "Teorema 8.2, primer paso", "k": "js"},
 {"en": "Chapter 2 · Ammonia Bay", "tr": "Capítulo 2 · Bahía Amoníaco", "k": "js"},
 {"en": "Chapter 5 · Prime Peaks", "tr": "Capítulo 5 · Los Picos Primos", "k": "js"},
+{"en": "Chapter 9 · Secret Tides", "tr": null, "k": "js"},
+{"en": "Chapter 10 · Return to Earth", "tr": null, "k": "js"},
 {"en": "Step by step", "tr": "Paso a paso", "k": "js"},
 {"en": "All chapters", "tr": "Todos los capítulos", "k": "js"},
 {"en": "Chapter ", "tr": "Capítulo ", "k": "js"},
@@ -555,6 +557,8 @@
 {"en": "say good", "tr": "say good", "k": "js"},
 {"en": "Not that. Read the line again and ask: what would Kevin say to it?", "tr": "Eso no. Vuelve a leer la línea y pregúntate: ¿qué le diría Kevin?", "k": "js"},
 {"en": "Case closed. ", "tr": "Caso cerrado. ", "k": "js"},
+{"en": "Companion to Chapters 0–9 · every theorem has a recipe", "tr": "Compañero de los Capítulos 0–9 · cada teorema tiene una receta", "k": "seg", "gone": true},
+{"en": "Every theorem in Chapters 0–9 has a recipe. <b>Bench</b> recipes are produced with flasks and moves; proving one adds it to your lab rules, so later bench recipes can use it. <b>Notebook</b> recipes are produced line by line: pick the next line of the proof, then the reason that makes it true. Your progress stays in this browser only. <span id=\"tally\"></span>", "tr": "Cada teorema de los Capítulos 0–9 tiene una receta. Las recetas de <b>mesa</b> se producen con matraces y movimientos; demostrar una la agrega a tus reglas del laboratorio, así que las recetas de mesa posteriores pueden usarla. Las recetas de <b>cuaderno</b> se producen línea por línea: elige la siguiente línea de la demostración y luego la razón que la hace verdadera. Tu progreso se guarda solo en este navegador. <span id=\"tally\"></span>", "k": "seg", "gone": true},
 {"en": "Companion to Chapters 0–8 · every theorem has a recipe", "tr": "Compañero de los Capítulos 0–8 · cada teorema tiene una receta", "k": "seg", "gone": true},
 {"en": "Every theorem in Chapters 0–8 has a recipe. <b>Bench</b> recipes are produced with flasks and moves; proving one adds it to your lab rules, so later bench recipes can use it. <b>Notebook</b> recipes are produced line by line: pick the next line of the proof, then the reason that makes it true. Your progress stays in this browser only. <span id=\"tally\"></span>", "tr": "Cada teorema de los Capítulos 0–8 tiene una receta. Las recetas de <b>mesa</b> se producen con matraces y movimientos; demostrar una la agrega a tus reglas del laboratorio, así que las recetas de mesa posteriores pueden usarla. Las recetas de <b>cuaderno</b> se producen línea por línea: elige la siguiente línea de la demostración y luego la razón que la hace verdadera. Tu progreso se guarda solo en este navegador. <span id=\"tally\"></span>", "k": "seg", "gone": true}
 ]

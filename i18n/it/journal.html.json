@@ -77,6 +77,9 @@
 {"en": "441 = 9 · 49 = 21 · 21, and 9, 21 and 49 are all Book primes.", "tr": "441 = 9 · 49 = 21 · 21, e 9, 21 e 49 sono tutti primi del Libro.", "k": "js"},
 {"en": "Proposition 7.5", "tr": "Proposizione 7.5", "k": "js"},
 {"en": "Tzolk’in position t and Haab’ position h meet only when t ≡ h (mod 5): 18,980 of the 94,900 pairs.", "tr": "La posizione t dello Tzolk’in e la h dello Haab’ coincidono solo se t ≡ h (mod 5): 18 980 delle 94 900 coppie.", "k": "js"},
+{"en": "Theorem 10.5", "tr": null, "k": "js"},
+{"en": "Teorema 10.5", "tr": null, "k": "js"},
+{"en": "A square root of −1 and the pigeonhole box give p = u² + v² for every prime p ≡ 1 (mod 4).", "tr": null, "k": "js"},
 {"en": "mw-seals", "tr": "mw-seals", "k": "js"},
 {"en": "100% sure it’s true", "tr": "Sicuri al 100% che sia vera", "k": "js"},
 {"en": "I think it’s true", "tr": "Pensiamo che sia vera", "k": "js"},
@@ -223,7 +226,7 @@
 {"en": ": you have reached it. ✓", "tr": ": l'hai raggiunto. ✓", "k": "js"},
 {"en": ": ya llegaste. ✓", "tr": ": ya llegaste. ✓", "k": "js"},
 {"en": "Se abre en el Capítulo ", "tr": "Se abre en el Capítulo ", "k": "js"},
-{"en": "Every card that can be settled so far is stamped. Vault card V7 waits for Chapter 10.", "tr": "Tutte le carte che si possono risolvere finora sono timbrate. La carta V7 aspetta il Capitolo 10.", "k": "js"},
+{"en": "Every Vault card is stamped. The door is open.", "tr": null, "k": "js"},
 {"en": "Reach another island to find the next result.", "tr": "Raggiungi un'altra isola per trovare il prossimo risultato.", "k": "js"},
 {"en": "r", "tr": "r", "k": "js"},
 {"en": "None yet. Try the Puzzles tab in the Game Room.", "tr": "Ancora nessuno. Prova la scheda Rompicapi nella Sala Giochi.", "k": "js"},
@@ -264,5 +267,6 @@
 {"en": "Choose a file or paste a code first.", "tr": "Prima scegli un file o incolla un codice.", "k": "js"},
 {"en": ". Check that it is in your downloads, then clear this browser.", "tr": ". Controlla che sia nei tuoi download, poi cancella questo browser.", "k": "js"},
 {"en": ". Revisa que esté en tus descargas y luego borra este navegador.", "tr": ". Revisa que esté en tus descargas y luego borra este navegador.", "k": "js"},
-{"en": "Cleared. This browser now has a blank journal.", "tr": "Cancellato. Ora questo browser ha un diario vuoto.", "k": "js"}
+{"en": "Cleared. This browser now has a blank journal.", "tr": "Cancellato. Ora questo browser ha un diario vuoto.", "k": "js"},
+{"en": "Every card that can be settled so far is stamped. Vault card V7 waits for Chapter 10.", "tr": "Tutte le carte che si possono risolvere finora sono timbrate. La carta V7 aspetta il Capitolo 10.", "k": "js", "gone": true}
 ]

@@ -73,9 +73,16 @@ Six first-year students who have never met step into the same rain puddle on cam
 | 6 | Clock crabs | step s on an m-dial reaches multiples of gcd(m, s) | step 8 on 12: 0, 4, 8 |
 | 7 | Calendar cicadas | real 13- and 17-year broods (together 1803, 2024, 2245) | 13, 17, 221 |
 | 8 | Lamp moths | follow powers on the 13-ring | ×3: 1, 3, 9 |
-| 9 | Tide jellies (to write) | carry sealed messages only the key-holder can open | — |
+| 9 | Tide jellies | carry m³ on the 33-clock; the 7th tide brings them home | 2→8, 4→31, 5→26 |
+| 10 | Ring snails | crawl the circle of radius² n and mark every tile corner on it | 5: 8 dots, 25: 12, 21: none |
 
-Art: `artsrc/creatures.py` (watercolor toolkit), output `art/creature0.jpg` … `creature8.jpg`.
+Art: `artsrc/creatures.py` (watercolor toolkit), output `art/creature0.jpg` … `creature10.jpg`.
+
+## Chapter 10 and the ending (Dec 10, 2026)
+
+Plan doc: https://claude.ai/artifact/JdK61Mfy6hB3BNy4XBiL46 (ending written first). Ana narrates the last log (she also narrates the prologue). Mateo's 1037 is (2·507)! mod 2029, the square root of −1 from Corollary 10.3; Lucía's box is Thue's lemma (Lemma 10.4), row v = 2 gives 1037·2 ≡ 45; the door touches 8 corners. The story problem shows the Market's 1974 "proof" drew the corner (10, 43), but 10² + 43² = 1949.
+
+Plants added in earlier chapters: 2029 on the Vault door (Ch 1 spot caption) and in Ch 6's "What it opens"; Lucía's "water weighs 18 at home" (Ch 1 log); "it hasn't rained once since the puddle" (Ch 4 log). Already planted: Sofía copies every proof (Ch 3, Ch 5 logs), Ana goes back for people, Diego wants home, Mateo counts, Kevin doubts. The log1/log4 videos predate the two new sentences: re-render them with mwlog.py when convenient.
 
 ## Ship's log videos (Dec 4, 2026)
 
