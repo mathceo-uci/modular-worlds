@@ -88,9 +88,9 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <div aria-live="polite" class="status st2" id="cstat" style="margin-top:10px"></div>
 </section>
 </div></header>
-<section class="band"><div class="wrap"><details class="box sched"><summary>Dois calendários: trimestre (3 sessões) ou semestre (4 sessões)</summary>
+<section class="band"><div class="wrap"><details class="box sched"><summary>Dois calendários: trimestre (2 aulas) ou semestre (4 aulas)</summary>
 <p class="small" style="margin:8px 0 0">As seções marcadas <span class="path core">Essencial</span> são dadas nos dois calendários. As seções <span class="path ext">Semestre</span> são dadas em aula no calendário semestral e ficam como leitura no trimestral. As missões de código <span class="path opt">Opcional</span> podem substituir os problemas de Navegador em qualquer calendário. No calendário trimestral, as notas do Laboratório, os cantinhos do Ateliê, as perguntas de estratégia e os problemas de Navegador ou Cartógrafo são extensões que os estudantes escolhem.</p>
-<div class="two"><div><h3 style="margin:0">Trimestre (10 semanas)</h3><ol><li>Roda do relógio, Explore 1–4, profecias, Teoremas 6.1 e 6.2, o Livro na linguagem do relógio</li><li>Desfazendo o relógio: Teorema 6.5, Corolário 6.6 e Teorema 6.7, depois a Fechadura do Relojoeiro (20 min)</li><li>Dígitos verificadores: Teoremas 6.8 e 6.9 com o inspetor de códigos, cultura (10 min), registro</li></ol></div>
+<div class="two"><div><h3 style="margin:0">Trimestre (10 semanas)</h3><ol><li>Roda do relógio, Explore 1–4, profecias, Teoremas 6.1 e 6.2, o Livro na linguagem do relógio</li><li>Desfazendo o relógio: Teorema 6.5, Corolário 6.6 e Teorema 6.7, depois a Fechadura do Relojoeiro (20 min), cultura (10 min), registro</li></ol></div>
 <div><h3 style="margin:0">Semestre (15–16 semanas)</h3><ol><li>Roda do relógio e Explore, profecias, Teoremas 6.1 e 6.2, o Livro na linguagem do relógio</li><li>O que o relógio lembra: a prova dos noves e dos onzes (6.3), quadrados no relógio (6.4), as notas do Cofre</li><li>Desfazendo o relógio (6.5–6.7), a Fechadura do Relojoeiro e sua pergunta de estratégia</li><li>Dígitos verificadores (6.8, 6.9) e a missão extra de Luhn, discussão de cultura (os erros que as pessoas cometem)</li></ol></div></div>
 <p class="small" style="margin:10px 0 0">Cada sessão tem 50 minutos. <a href="index.html#instructors">Os dois calendários completos</a></p>
 </details></div></section>
@@ -264,7 +264,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <section class="band" id="boss"><div class="wrap"><aside aria-labelledby="boss-h" class="box boss"><span class="nk">Problema chefão</span><h3 id="boss-h">O último portão do porto</h3><p>O último portão do porto tem um mostrador de 50 marcas e três inscrições: 35<i class="v">x</i> ≡ 10, 35<i class="v">x</i> ≡ 12 e 17<i class="v">x</i> ≡ 9 (mod 50). Para cada uma, diga quantas marcas a resolvem e encontre todas, ou demonstre que nenhuma resolve.</p><p class="small">A turma toda joga contra El Gran Pesado: todas as tripulações trabalham juntas, e quando todas resolvem, a próxima terra se abre no mapa da turma.</p><details><summary>Gabarito</summary><p>mdc(35, 50) = 5 divide 10, então 35<i class="v">x</i> ≡ 10 tem 5 soluções (Teorema 6.7): divida por 5 para obter 7<i class="v">x</i> ≡ 2 (mod 10); 7 · 3 = 21 ≡ 1, então <i class="v">x</i> ≡ 6 (mod 10): 6, 16, 26, 36, 46. 35<i class="v">x</i> ≡ 12 não tem nenhuma, pois 5 não divide 12. mdc(17, 50) = 1 e 17 · 3 = 51 ≡ 1, então 17<sup>−1</sup> = 3 e <i class="v">x</i> ≡ 27 (conferindo: 17 · 27 = 459 = 9 · 50 + 9).</p></details></aside></div></section>
 <section class="band" id="digits"><div class="wrap two">
 <div>
-<h2>Dígitos verificadores: o relógio que pega erros <span class="path core">Essencial</span></h2>
+<h2>Dígitos verificadores: o relógio que pega erros <span class="path ext">Semestre</span></h2>
 <p>As pessoas copiam números compridos o tempo todo: códigos de livros, códigos de barras, números de cartão, identificadores químicos. Um <b>dígito verificador</b> é um dígito extra escolhido para que uma soma ponderada de todos os dígitos caia no 0 em algum relógio. Um erro de digitação quase sempre tira a soma do 0, e o computador recusa o número antes que algo dê errado.</p>
 <figure class="spot"><img alt="Aquarela de uma pilha de quatro livros coloridos com a etiqueta 0-306-40615-2, ao lado de um relógio de 11 marcas cujo ponteiro aponta para a marca dourada 0. Uma placa diz 132 = 12 · 11." height="600" loading="lazy" src="../art/spots/c6_isbn.jpg" width="1200"><figcaption>Um ISBN-10 válido cai no 0 no relógio de 11.</figcaption></figure>
 <h3>ISBN-10: o relógio de 11</h3>
@@ -423,8 +423,8 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <section class="band"><div class="wrap pager"><a href="ch5.html">← Capítulo 5: Os Picos Primos</a><a href="index.html">Sumário</a><a href="ch7.html">Capítulo 7: As Ilhas do Calendário →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 6 · rascunho · UCI Math CEO<br><span class="credit">Estilo aquarela inspirado nas ilustrações de Roberto Forero para o Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=cda0b543d8"></script>
-<script src="hands.js?v=67cfda1914"></script>
+<script src="book.js?v=d82a0d4aa5"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$,esc,gcd,egcd,mod}=MW;
