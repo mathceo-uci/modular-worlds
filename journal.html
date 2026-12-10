@@ -226,8 +226,8 @@
 <section class="band"><div class="wrap pager"><a href="index.html" data-t="Contents|Contenido"></a><a href="rooms.html" data-t="All labs and rooms|Todos los laboratorios y salas"></a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · <span data-t="Travel journal|Diario de viaje"></span> · UCI Math CEO<br><span class="credit">Watercolor style after Roberto Forero's illustrations for Math CEO.</span></div></footer>
 
-<script src="journal.js?v=3214b15da6"></script>
-<script src="book.js?v=4bb3dd49a5"></script>
+<script src="journal.js?v=b43b9420f4"></script>
+<script src="book.js?v=d82a0d4aa5"></script>
 <script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
@@ -247,14 +247,15 @@ const VAULT = [
  ['v5', 5, 'Every Book weight breaks into Book primes in only one way.', 'Todo peso del Libro se descompone en primos del Libro de una sola manera.'],
  ['v6', 7, 'Every date of the 260-day Maya Tzolk’in eventually meets every date of the 365-day Haab’.', 'Cada fecha del Tzolk’in maya de 260 días acaba encontrándose con cada fecha del Haab’ de 365 días.'],
  ['v7', 10, 'Every prime number in the Book of Water is a sum of two squares.', 'Todo número primo del Libro del Agua es suma de dos cuadrados.']];
-/* the result that settles each Vault card (V7 waits for Chapter 10) */
+/* the result that settles each Vault card */
 const SETTLE = [
  ['v1', 1, true, 'Theorem 1.3', 'Teorema 1.3', 'The product of two Book weights is a Book weight.', 'El producto de dos pesos del Libro es un peso del Libro.'],
  ['v2', 2, false, 'Theorem 2.3', 'Teorema 2.3', 'Books that share a weight have gcd(d, e) | s − t. So 4n + 1 and 4n + 3 never meet: 4 does not divide 2.', 'Si dos Libros comparten un peso, mcd(d, e) | s − t. Así que 4n + 1 y 4n + 3 nunca se encuentran: 4 no divide a 2.'],
  ['v3', 3, true, 'Corollary 3.3', 'Corolario 3.3', 'A bead t balances with weights a and b exactly when gcd(a, b) | t, and gcd(5, 7) = 1.', 'Una cuenta t se equilibra con pesas a y b exactamente cuando mcd(a, b) | t, y mcd(5, 7) = 1.'],
  ['v4', 4, true, 'Corollary 4.4', 'Corolario 4.4', 'With coprime coins a and b, the largest unpayable toll is ab − a − b: 23 for 5 and 7.', 'Con monedas coprimas a y b, el mayor peaje que no se puede pagar es ab − a − b: 23 para 5 y 7.'],
  ['v5', 5, false, 'A counterexample', 'Un contraejemplo', '441 = 9 · 49 = 21 · 21, and 9, 21 and 49 are all Book primes.', '441 = 9 · 49 = 21 · 21, y 9, 21 y 49 son primos del Libro.'],
- ['v6', 7, false, 'Proposition 7.5', 'Proposición 7.5', 'Tzolk’in position t and Haab’ position h meet only when t ≡ h (mod 5): 18,980 of the 94,900 pairs.', 'La posición t del Tzolk’in y la h del Haab’ coinciden solo si t ≡ h (mód 5): 18 980 de los 94 900 pares.']];
+ ['v6', 7, false, 'Proposition 7.5', 'Proposición 7.5', 'Tzolk’in position t and Haab’ position h meet only when t ≡ h (mod 5): 18,980 of the 94,900 pairs.', 'La posición t del Tzolk’in y la h del Haab’ coinciden solo si t ≡ h (mód 5): 18 980 de los 94 900 pares.'],
+ ['v7', 10, true, 'Theorem 10.5', 'Teorema 10.5', 'A square root of −1 and the pigeonhole box give p = u² + v² for every prime p ≡ 1 (mod 4).', 'Una raíz cuadrada de −1 y la caja del palomar dan p = u² + v² para todo primo p ≡ 1 (mód 4).']];
 const SEALS = () => readKey('mw-seals') || {};
 const SURE = [['100% sure it’s true', '100 % seguro de que es verdad'], ['I think it’s true', 'Creo que es verdad'], ['I think it will break', 'Creo que se romperá']];
 const INKS = ['sea', 'brass', 'ember'];
@@ -406,7 +407,7 @@ function render() {
   if ($('#jl-settlers')) {
     const sealed = SEALS(), have = SETTLE.filter(([v, ch]) => { const isl = Jn.ISLANDS[ch]; return isl.page && S['visit:' + isl.page] && !sealed[v]; });
     $('#jl-settlers').innerHTML = have.length ? have.map(([v, ch, ok, en, es, ten, tes]) => `<button type="button" class="hands-card jl-settler" data-s="${v}" aria-label="${esc(T(en, es) + ': ' + T(ten, tes))}"><b>${esc(T(en, es))}</b><span>${esc(T(ten, tes))}</span></button>`).join('')
-      : `<span class="small">${esc(Object.keys(sealed).length >= SETTLE.length ? T('Every card that can be settled so far is stamped. Vault card V7 waits for Chapter 10.', 'Todas las cartas que se pueden resolver hasta ahora están marcadas. La carta V7 espera al Capítulo 10.') : T('Reach another island to find the next result.', 'Llega a otra isla para encontrar el siguiente resultado.'))}</span>`;
+      : `<span class="small">${esc(Object.keys(sealed).length >= SETTLE.length ? T('Every Vault card is stamped. The door is open.', 'Todas las cartas de la Bóveda están marcadas. La puerta está abierta.') : T('Reach another island to find the next result.', 'Llega a otra isla para encontrar el siguiente resultado.'))}</span>`;
   }
 
   /* rooms */

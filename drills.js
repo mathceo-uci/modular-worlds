@@ -95,7 +95,19 @@ So p and q are the roots of x² − ${p+q}x + ${n}: ${p} and ${q} (Proposition 9
 {ch:'ch9',t:'Shared prime',gen(){const P=[101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199];const s=pick(P);let a,b;do{a=pick(P);b=pick(P)}while(a===s||b===s||a===b);const n1=s*a,n2=s*b;const [g,L]=euclidSteps(Math.max(n1,n2),Math.min(n1,n2));
   return {q:`Two posted locks: n₁ = ${n1} and n₂ = ${n2}. Find gcd(n₁, n₂), the prime they share.`,f:[['gcd','']],ok:x=>N(x[0])===g,
   sol:`${L.join('\n')}
-So gcd = ${g}, and both locks split: ${n1} = ${g} · ${n1/g}, ${n2} = ${g} · ${n2/g} (Proposition 9.6).`}}}];
+So gcd = ${g}, and both locks split: ${n1} = ${g} · ${n1/g}, ${n2} = ${g} · ${n2/g} (Proposition 9.6).`}}},
+{ch:'ch10',t:'Split into two squares',gen(){const P=[5,13,17,29,37,41,53,61,73,89,97,101,109,113,137,149,157,173,181,193,197];const p=pick(P);let a=1;while(Math.round(Math.sqrt(p-a*a))**2!==p-a*a)a++;const b=Math.round(Math.sqrt(p-a*a));
+  return {q:`${p} is a prime in the Book. Write ${p} = a² + b² with 0 < a < b.`,f:[['a',''],['b','']],ok:x=>N(x[0])===a&&N(x[1])===b,
+  sol:`Try b from the top: ${p} − b² must be a square.
+${p} = ${a*a} + ${b*b} = ${a}² + ${b}² (Theorem 10.5; the split is unique by Proposition 10.6).`}}},
+{ch:'ch10',t:'Square root of −1',gen(){const p=pick([5,13,17,29,37,41,53,61,73,89,97]);let x=1;while((x*x+1)%p)x++;
+  return {q:`Find the smallest x ≥ 1 with x² ≡ −1 (mod ${p}).`,f:[['x','']],ok:x0=>N(x0[0])===x,
+  sol:`${p} ≡ 1 (mod 4), so a square root of −1 exists (Corollary 10.3).
+${x}² = ${x*x} = ${(x*x+1)/p} · ${p} − 1, so ${x}² ≡ −1. The other root is ${p} − ${x} = ${p-x}.`}}},
+{ch:'ch10',t:'Count the splits',gen(){const n=pick([R(20,200),pick([25,50,65,85,125,130,145,169,185,200,221,325])]);const L=[];for(let a=0;2*a*a<=n;a++){const b=Math.round(Math.sqrt(n-a*a));if(b*b===n-a*a)L.push([a,b])}const f=fac(n);
+  return {q:`In how many ways is ${n} = a² + b² with 0 ≤ a ≤ b? (Type 0 if none.)`,f:[['ways','']],ok:x=>N(x[0])===L.length,
+  sol:`${n} = ${fstr(f)}.
+`+(L.length?L.map(([a,b])=>`${n} = ${a}² + ${b}²`).join('\n'):`A prime ≡ 3 (mod 4) appears to an odd power, so there is no split (Theorem 10.7).`)}}}];
 
 document.querySelectorAll('.skills').forEach(box=>{
   SK.filter(s=>s.ch===box.dataset.ch).forEach((s,si)=>{

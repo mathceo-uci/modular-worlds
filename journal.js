@@ -28,7 +28,7 @@
     { n: 7, page: 'ch7', en: 'The Calendar Isles', es: 'Las Islas del Calendario' },
     { n: 8, page: 'ch8', en: "Fermat's Lighthouse", es: 'El Faro de Fermat' },
     { n: 9, page: 'ch9', en: 'Secret Tides', es: 'Mareas Secretas' },
-    { n: 10, page: '', en: 'Return to Earth', es: 'Regreso a la Tierra' }
+    { n: 10, page: 'ch10', en: 'Return to Earth', es: 'Regreso a la Tierra' }
   ];
   const ROOMS = [
     { page: 'lab', en: 'The Proof Lab', es: 'El Laboratorio de Pruebas' },

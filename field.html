@@ -34,7 +34,7 @@
 <body>
 
 <nav class="toc" aria-label="Field Station sections"><div class="wrap">
-<a class="brand" href="index.html">Modular Worlds</a><a href="#about">The station</a><a href="#ch0">Ch 0</a><a href="#ch1">Ch 1</a><a href="#ch2">Ch 2</a><a href="#ch3">Ch 3</a><a href="#ch4">Ch 4</a><a href="#ch5">Ch 5</a><a href="#ch6">Ch 6</a><a href="#ch7">Ch 7</a><a href="#ch8">Ch 8</a><a href="#ch9">Ch 9</a>
+<a class="brand" href="index.html">Modular Worlds</a><a href="#about">The station</a><a href="#ch0">Ch 0</a><a href="#ch1">Ch 1</a><a href="#ch2">Ch 2</a><a href="#ch3">Ch 3</a><a href="#ch4">Ch 4</a><a href="#ch5">Ch 5</a><a href="#ch6">Ch 6</a><a href="#ch7">Ch 7</a><a href="#ch8">Ch 8</a><a href="#ch9">Ch 9</a><a href="#ch10">Ch 10</a>
 </div></nav>
 
 <header class="band hero" id="about"><div class="wrap">
@@ -484,10 +484,53 @@
 <p class="small" style="margin-top:16px">More cards arrive with Chapter 10: right triangles.</p>
 </div></section>
 
+<section class="band" id="ch10"><div class="wrap">
+<h2>Chapter 10 · Return to Earth: circles and crystals</h2>
+<div class="fgrid">
+
+<article class="fcard" id="gcircle">
+<span class="ftag">An open problem</span>
+<h3>Counting tiles inside a circle</h3>
+<p>How many tile corners lie inside or on a circle of radius <i class="v">R</i> around the pin? About the area, π<i class="v">R</i>², because each corner owns one tile. Gauss proved around 1800 that the error is at most about <i class="v">R</i>. Mathematicians have since pushed the bound down to about <i class="v">R</i><sup>0.63</sup>, and conjecture that <i class="v">R</i><sup>0.5</sup> (times a tiny factor) is the truth. Nobody has proved it: the Gauss circle problem is still open.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="gcr">Radius R</label><input id="gcr" type="number" value="45" min="1" max="3000" style="width:6em"></div><button id="gcgo">Count the corners</button></div>
+<div class="out" id="gcout" aria-live="polite"></div>
+</div>
+<p class="back"><b>Back to the math:</b> the corners on the circle of radius² <i class="v">n</i> are the splits <i class="v">n</i> = <i class="v">a</i>² + <i class="v">b</i>² of <a href="ch10.html#theory">Theorem 10.5</a> and <a href="ch10.html#which">Theorem 10.7</a>; the count inside adds them up for every <i class="v">n</i> ≤ <i class="v">R</i>².</p>
+<p class="fq"><b>Field question:</b> the error changes sign again and again as <i class="v">R</i> grows. Find two radii where the count is above π<i class="v">R</i>² and two where it is below.</p>
+</article>
+
+<article class="fcard" id="xrings">
+<span class="ftag">Chemistry and physics</span>
+<h3>The missing ring in a crystal</h3>
+<p>Shine X-rays through a powder of tiny cubic crystals and the film shows bright rings. For the simplest cubic lattice, each ring comes from a family of atomic planes labeled by whole numbers (<i class="v">h</i>, <i class="v">k</i>, <i class="v">l</i>), and its position depends only on <i class="v">h</i>² + <i class="v">k</i>² + <i class="v">l</i>². Crystallographers learn to expect a gap: there is never a ring for 7, 15 or 23, because no sum of three squares is 7 more than a multiple of 8.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="xrn">Rings up to</label><input id="xrn" type="number" value="40" min="8" max="200" style="width:5em"></div><button id="xrgo">List the rings</button></div>
+<div class="out" id="xrout" aria-live="polite"></div>
+</div>
+<p class="back"><b>Back to the math:</b> this is the three-squares card of <a href="ch10.html#whatif">"What if? Change the door"</a>: squares on the 8-clock are 0, 1 and 4.</p>
+<p class="fq"><b>Field question:</b> real crystals such as table salt hide more rings than this (their atoms sit at extra positions). Look up "systematic absences" and find which <i class="v">h</i>² + <i class="v">k</i>² + <i class="v">l</i>² survive for a face-centered cubic crystal.</p>
+</article>
+
+<article class="fcard" id="phyp">
+<span class="ftag">Builders and surveyors</span>
+<h3>Right angles from a door</h3>
+<p>Builders lay out a right angle with a rope knotted at 3, 4 and 5 units, because 3² + 4² = 5². Every door gives such a rope: if <i class="v">p</i> = <i class="v">a</i>² + <i class="v">b</i>², then <i class="v">p</i>² = (<i class="v">a</i>² − <i class="v">b</i>²)² + (2<i class="v">ab</i>)², which is Lemma 10.1 with both doors equal. So every prime in the Book is the long side of a right triangle with whole sides.</p>
+<div class="demo">
+<div class="ctrl"><div><label for="php">A prime in the Book</label><input id="php" type="number" value="13" min="5" max="9973" style="width:6em"></div><button id="phgo">Make the triangle</button></div>
+<div class="out" id="phout" aria-live="polite"></div>
+</div>
+<p class="back"><b>Back to the math:</b> <a href="ch10.html#theory">Lemma 10.1</a> and <a href="ch10.html#theory">Theorem 10.5</a>.</p>
+<p class="fq"><b>Field question:</b> the rope for 5 is 3, 4, 5. Which rope does the Vault's 2029 give? Is it practical?</p>
+</article>
+
+</div>
+</div></section>
+
 <section class="band"><div class="wrap pager"><a href="index.html">← Contents</a><a href="lab.html">The Proof Lab</a><a href="rooms.html">The Studio →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · The Field Station · draft · UCI Math CEO</div></footer>
 
-<script src="book.js?v=4bb3dd49a5"></script>
+<script src="book.js?v=d82a0d4aa5"></script>
 <script>
 {
 const {$,gcd}=MW;
@@ -674,6 +717,23 @@ function sqF(){const n=parseInt($('#sqn').value,10),a=parseInt($('#sqa').value,1
   if(h===n-1){$('#sqout').textContent=t+' x ≡ −1: try another a.';return}
   $('#sqout').textContent=t+` x² ≡ 1 but x ≢ ±1, so gcd(${h} − 1, ${n}) = ${g(h-1,n)} and gcd(${h} + 1, ${n}) = ${g(h+1,n)} are factors.`}
 $('#sqgo').addEventListener('click',sqF);sqF();
+
+/* ---------- ch10 ---------- */
+function gcF(){const R=Math.max(1,Math.min(3000,parseInt($('#gcr').value,10)||45));let N=0;
+  for(let x=-R;x<=R;x++){N+=2*Math.floor(Math.sqrt(R*R-x*x)+1e-9)+1}
+  const A=Math.PI*R*R,e=N-A;$('#gcout').textContent=`Corners inside or on the circle: ${N}.\nπR² = ${A.toFixed(1)}. Error: ${e>=0?'+':''}${e.toFixed(1)}`+(Math.abs(e)>1&&R>1?`, about R^${(Math.log(Math.abs(e))/Math.log(R)).toFixed(2)}.`:'.')}
+$('#gcgo').addEventListener('click',gcF);gcF();
+function xrF(){const n=Math.max(8,Math.min(200,parseInt($('#xrn').value,10)||40));const ok=new Set();
+  for(let h=0;h*h<=n;h++)for(let k=h;h*h+k*k<=n;k++)for(let l=k;h*h+k*k+l*l<=n;l++)ok.add(h*h+k*k+l*l);
+  const rings=[],miss=[];for(let m=1;m<=n;m++)(ok.has(m)?rings:miss).push(m);
+  $('#xrout').textContent=`Rings at h² + k² + l² = ${rings.join(', ')}.\nMissing: ${miss.join(', ')}. Each is 4^a·(8b + 7).`}
+$('#xrgo').addEventListener('click',xrF);xrF();
+function phF(){const p=Math.max(2,Math.min(9973,parseInt($('#php').value,10)||13));
+  const pr=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
+  if(!pr(p)||p%4!==1){$('#phout').textContent=`${p} is not a prime in the Book. Try 5, 13, 17, 29, 2029.`;return}
+  let a=1;while(Math.round(Math.sqrt(p-a*a))**2!==p-a*a)a++;const b=Math.round(Math.sqrt(p-a*a));
+  const x=Math.abs(a*a-b*b),y=2*a*b;$('#phout').textContent=`${p} = ${a}² + ${b}², so ${p}² = ${x}² + ${y}²\n(${x*x} + ${y*y} = ${p*p}). A rope knotted at ${Math.min(x,y)}, ${Math.max(x,y)} and ${p} makes a right angle.`}
+$('#phgo').addEventListener('click',phF);phF();
 
 }
 </script>

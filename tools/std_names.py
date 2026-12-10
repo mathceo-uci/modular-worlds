@@ -98,6 +98,15 @@ TERMS = [
  ('ch9', 'Proposition 9.5 (a common secret)', 'dh', 'Diffie–Hellman key exchange', 'intercambio de claves de Diffie–Hellman', 'scambio di chiavi Diffie–Hellman', 'troca de chaves de Diffie–Hellman'),
  ('ch9', 'Proposition 9.6 (one gcd opens two locks)', 'sharedprime', 'the shared-prime (common factor) attack on RSA', 'el ataque por primo compartido (factor común) a RSA', "l'attacco del primo condiviso (fattore comune) a RSA", 'o ataque do primo compartilhado (fator comum) ao RSA'),
  ('ch9', 'Side quest: seals and signatures', 'signature', 'RSA digital signatures', 'firmas digitales RSA', 'firme digitali RSA', 'assinaturas digitais RSA'),
+
+ ('ch10', '<h3 id="dc-h" style="margin:0 0 4px">The door circle', 'door', 'lattice points on the circle <i class="v">x</i>² + <i class="v">y</i>² = <i class="v">n</i>', 'puntos de la red en la circunferencia <i class="v">x</i>² + <i class="v">y</i>² = <i class="v">n</i>', 'punti del reticolo sulla circonferenza <i class="v">x</i>² + <i class="v">y</i>² = <i class="v">n</i>', 'pontos da rede na circunferência <i class="v">x</i>² + <i class="v">y</i>² = <i class="v">n</i>'),
+ ('ch10', 'Lemma 10.1 (two doors make a door)', 'diophantus', 'the Brahmagupta–Fibonacci (Diophantus) identity', 'la identidad de Brahmagupta–Fibonacci (de Diofanto)', "l'identità di Brahmagupta–Fibonacci (di Diofanto)", 'a identidade de Brahmagupta–Fibonacci (de Diofanto)'),
+ ('ch10', 'Theorem 10.2 (the pairing dance)', 'wilson', "Wilson's theorem", 'el teorema de Wilson', 'il teorema di Wilson', 'o teorema de Wilson'),
+ ('ch10', 'Corollary 10.3 (the square root of −1)', 'minusone', '−1 is a quadratic residue mod <i class="v">p</i> iff <i class="v">p</i> ≡ 1 (mod 4)', '−1 es residuo cuadrático mod <i class="v">p</i> si y solo si <i class="v">p</i> ≡ 1 (mod 4)', '−1 è un residuo quadratico mod <i class="v">p</i> se e solo se <i class="v">p</i> ≡ 1 (mod 4)', '−1 é resíduo quadrático mod <i class="v">p</i> se e somente se <i class="v">p</i> ≡ 1 (mod 4)'),
+ ('ch10', 'Lemma 10.4 (the pigeonhole box)', 'thue', "Thue's lemma", 'el lema de Thue', 'il lemma di Thue', 'o lema de Thue'),
+ ('ch10', 'Theorem 10.5 (the door opens: Vault card V7)', 'fermat2sq', "Fermat's theorem on sums of two squares", 'el teorema de Fermat sobre sumas de dos cuadrados', 'il teorema di Fermat sulle somme di due quadrati', 'o teorema de Fermat sobre somas de dois quadrados'),
+ ('ch10', 'Theorem 10.7 (which numbers are doors)', 'sum2sq', 'the sum of two squares theorem', 'el teorema de las sumas de dos cuadrados', 'il teorema delle somme di due quadrati', 'o teorema das somas de dois quadrados'),
+ ('ch10', 'Side quest: the windmill', 'windmill', "Zagier's one-sentence proof", 'la demostración de una frase de Zagier', 'la dimostrazione in una frase di Zagier', 'a demonstração de uma frase de Zagier'),
 ]
 
 CHAPTERS = {
@@ -111,6 +120,7 @@ CHAPTERS = {
  'ch7': ('The Calendar Isles', 'Las Islas del Calendario', 'Le Isole del Calendario', 'As Ilhas do Calendário'),
  'ch8': ("Fermat's Lighthouse", 'El Faro de Fermat', 'Il Faro di Fermat', 'O Farol de Fermat'),
  'ch9': ('Secret Tides', 'Mareas Secretas', 'Maree Segrete', 'Marés Secretas'),
+ 'ch10': ('Return to Earth', 'Regreso a la Tierra', 'Ritorno sulla Terra', 'Retorno à Terra'),
 }
 CHWORD = {'en': 'Chapter', 'es': 'Capítulo', 'it': 'Capitolo', 'pt': 'Capítulo'}
 
@@ -184,7 +194,7 @@ def story_name(anchor):
 
 def write_glossary(rows):
     secs, nav = [], []
-    for i, ch in enumerate(sorted(CHAPTERS)):
+    for i, ch in enumerate(sorted(CHAPTERS, key=lambda c: int(c[2:]))):
         n = ch[2:]
         nav.append(f'<a href="#{ch}">Ch {n}</a>')
         trs = ''.join(
