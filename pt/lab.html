@@ -87,7 +87,7 @@
 </div></nav>
 <header class="band hero"><div class="wrap two">
 <div>
-<div class="kicker">Companheiro dos Capítulos 0–9 · todo teorema tem uma receita</div>
+<div class="kicker">Companheiro dos Capítulos 0–10 · todo teorema tem uma receita</div>
 <h1>O Laboratório de Demonstrações</h1>
 <p class="lede">Atrás do porto de Mojadito, Lucía encontrou um laboratório antigo. Cada frasco guarda um número, e as prateleiras têm etiquetas com receitas: <i>produza um par a partir de dois ímpares</i>, <i>produza um trio completo a partir de um que sobra e um que falta</i> e, mais adiante na viagem, <i>empacote caixas de d em caixas de d</i>. As regras do laboratório são as regras da aritmética. Siga-as e você produz uma demonstração.</p>
 <p>Cada receita pode ser produzida de mais de um jeito. Encontre um caminho, passe na inspeção de segurança do Kevin, e o laboratório escreve o seu relatório.</p>
@@ -101,7 +101,7 @@
 </div></header>
 <section class="band" id="recipes"><div class="wrap">
 <h2>Receitas</h2>
-<p>Todo teorema dos Capítulos 0–9 tem uma receita. Receitas de <b>bancada</b> são produzidas com frascos e passos; demonstrar uma delas a acrescenta às regras do seu laboratório, e as receitas de bancada seguintes podem usá-la. Receitas de <b>caderno</b> são produzidas linha por linha: escolha a próxima linha da demonstração e depois a justificativa que a torna verdadeira. Seu progresso fica só neste navegador. <span id="tally"></span></p>
+<p>Todo teorema dos Capítulos 0–10 tem uma receita. Receitas de <b>bancada</b> são produzidas com frascos e passos; demonstrar uma delas a acrescenta às regras do seu laboratório, e as receitas de bancada seguintes podem usá-la. Receitas de <b>caderno</b> são produzidas linha por linha: escolha a próxima linha da demonstração e depois a justificativa que a torna verdadeira. Seu progresso fica só neste navegador. <span id="tally"></span></p>
 <div aria-label="Mostrar receitas de" class="chf" id="chf" role="group"></div>
 <div class="claims" id="claims"></div>
 </div></section>
@@ -168,9 +168,9 @@
 </div></section>
 <section class="band alt"><div class="wrap pager"><a href="ch0.html">← Capítulo 0: O Exame de Admissão</a><a href="index.html">Sumário</a><a href="studio.html">O Ateliê →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · O Laboratório de Demonstrações · rascunho · UCI Math CEO</div></footer>
-<script src="book.js?v=4bb3dd49a5"></script>
+<script src="book.js?v=d82a0d4aa5"></script>
 <script src="hands.js?v=a399e3dae4"></script>
-<script src="lab-notebook.js?v=0280dab06b"></script>
+<script src="lab-notebook.js?v=36301cd662"></script>
 <script>
 {
 const {$,esc}=MW;
@@ -312,7 +312,7 @@ function setAsk(h){$('#ask').innerHTML=h}
 function proven(id){return P.proven.includes(id)}
 
 const REFS={c2:'Teorema 0.1',c3:'Teorema 0.1',c4:'Teorema 0.1',c5:'Teorema 0.1',c6:'Teorema 0.1',c15:'Teorema 0.1',c11:'Teorema 0.4',c12:'Teorema 0.5',c13:'Lema 3.1, uma metade',c14:'Lema 4.1',c18:'Teorema 6.2',c19:'Teorema 6.2',c20:'Lema 7.1',c21:'Teorema 8.2, primeiro passo'};
-const CHN=['Capítulo 0 · Paridade e trios','Capítulo 1 · Divisibilidade','Capítulo 2 · Baía da Amônia','Capítulo 3 · A Forja de Euclides','Capítulo 4 · O Delta Diofantino','Capítulo 5 · Os Picos Primos','Capítulo 6 · O Porto do Relógio','Capítulo 7 · As Ilhas do Calendário','Capítulo 8 · O Farol de Fermat','Chapter 9 · Secret Tides'];
+const CHN=['Capítulo 0 · Paridade e trios','Capítulo 1 · Divisibilidade','Capítulo 2 · Baía da Amônia','Capítulo 3 · A Forja de Euclides','Capítulo 4 · O Delta Diofantino','Capítulo 5 · Os Picos Primos','Capítulo 6 · O Porto do Relógio','Capítulo 7 · As Ilhas do Calendário','Capítulo 8 · O Farol de Fermat','Capítulo 9 · Marés Secretas','Capítulo 10 · Retorno à Terra'];
 CLAIMS.forEach(c=>{c.chn=+c.ch.match(/(\d+)/)[1];c.kind='bench';c.ref=REFS[c.id]||''});
 const NB=(window.MW_NB||[]).map(r=>Object.assign(r,{kind:'nb',ch:CHN[r.chn],routes:['nb'],g:null}));
 const ALL=CLAIMS.map((c,i)=>[c.chn,0,i,c]).concat(NB.map((c,i)=>[c.chn,1,i,c])).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]).map(x=>x[3]);

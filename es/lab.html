@@ -87,7 +87,7 @@
 </div></nav>
 <header class="band hero"><div class="wrap two">
 <div>
-<div class="kicker">Compañero de los Capítulos 0–9 · cada teorema tiene una receta</div>
+<div class="kicker">Compañero de los Capítulos 0–10 · cada teorema tiene una receta</div>
 <h1>El Laboratorio de Pruebas</h1>
 <p class="lede">Detrás del puerto de Mojadito, Lucía encontró un laboratorio antiguo. Cada matraz contiene un número, y los estantes están rotulados con recetas: <i>produce un par a partir de dos impares</i>, <i>produce un trío completo a partir de uno de más y uno de menos</i> y, más adelante en el viaje, <i>empaca cajas de d en cajas de d</i>. Las reglas del laboratorio son las reglas de la aritmética. Síguelas y producirás una demostración.</p>
 <p>Cada receta se puede producir de más de una manera. Encuentra una ruta, pasa la inspección de seguridad de Kevin y el laboratorio redacta tu informe.</p>
@@ -101,7 +101,7 @@
 </div></header>
 <section class="band" id="recipes"><div class="wrap">
 <h2>Recetas</h2>
-<p>Cada teorema de los Capítulos 0–9 tiene una receta. Las recetas de <b>mesa</b> se producen con matraces y movimientos; demostrar una la agrega a tus reglas del laboratorio, así que las recetas de mesa posteriores pueden usarla. Las recetas de <b>cuaderno</b> se producen línea por línea: elige la siguiente línea de la demostración y luego la razón que la hace verdadera. Tu progreso se guarda solo en este navegador. <span id="tally"></span></p>
+<p>Cada teorema de los Capítulos 0–10 tiene una receta. Las recetas de <b>mesa</b> se producen con matraces y movimientos; demostrar una la agrega a tus reglas del laboratorio, así que las recetas de mesa posteriores pueden usarla. Las recetas de <b>cuaderno</b> se producen línea por línea: elige la siguiente línea de la demostración y luego la razón que la hace verdadera. Tu progreso se guarda solo en este navegador. <span id="tally"></span></p>
 <div aria-label="Mostrar recetas de" class="chf" id="chf" role="group"></div>
 <div class="claims" id="claims"></div>
 </div></section>
@@ -168,9 +168,9 @@
 </div></section>
 <section class="band alt"><div class="wrap pager"><a href="ch0.html">← Capítulo 0: El Examen de Entrada</a><a href="index.html">Contenido</a><a href="studio.html">El Estudio →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · El Laboratorio de Pruebas · borrador · UCI Math CEO</div></footer>
-<script src="book.js?v=4bb3dd49a5"></script>
+<script src="book.js?v=d82a0d4aa5"></script>
 <script src="hands.js?v=a399e3dae4"></script>
-<script src="lab-notebook.js?v=0280dab06b"></script>
+<script src="lab-notebook.js?v=36301cd662"></script>
 <script>
 {
 const {$,esc}=MW;
@@ -312,7 +312,7 @@ function setAsk(h){$('#ask').innerHTML=h}
 function proven(id){return P.proven.includes(id)}
 
 const REFS={c2:'Teorema 0.1',c3:'Teorema 0.1',c4:'Teorema 0.1',c5:'Teorema 0.1',c6:'Teorema 0.1',c15:'Teorema 0.1',c11:'Teorema 0.4',c12:'Teorema 0.5',c13:'Lema 3.1, una mitad',c14:'Lema 4.1',c18:'Teorema 6.2',c19:'Teorema 6.2',c20:'Lema 7.1',c21:'Teorema 8.2, primer paso'};
-const CHN=['Capítulo 0 · Paridad y tríos','Capítulo 1 · Divisibilidad','Capítulo 2 · Bahía Amoníaco','Capítulo 3 · La Forja de Euclides','Capítulo 4 · El Delta Diofántico','Capítulo 5 · Los Picos Primos','Capítulo 6 · El Puerto del Reloj','Capítulo 7 · Las Islas del Calendario','Capítulo 8 · El Faro de Fermat','Chapter 9 · Secret Tides'];
+const CHN=['Capítulo 0 · Paridad y tríos','Capítulo 1 · Divisibilidad','Capítulo 2 · Bahía Amoníaco','Capítulo 3 · La Forja de Euclides','Capítulo 4 · El Delta Diofántico','Capítulo 5 · Los Picos Primos','Capítulo 6 · El Puerto del Reloj','Capítulo 7 · Las Islas del Calendario','Capítulo 8 · El Faro de Fermat','Capítulo 9 · Mareas Secretas','Capítulo 10 · Regreso a la Tierra'];
 CLAIMS.forEach(c=>{c.chn=+c.ch.match(/(\d+)/)[1];c.kind='bench';c.ref=REFS[c.id]||''});
 const NB=(window.MW_NB||[]).map(r=>Object.assign(r,{kind:'nb',ch:CHN[r.chn],routes:['nb'],g:null}));
 const ALL=CLAIMS.map((c,i)=>[c.chn,0,i,c]).concat(NB.map((c,i)=>[c.chn,1,i,c])).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]).map(x=>x[3]);

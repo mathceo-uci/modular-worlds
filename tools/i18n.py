@@ -336,6 +336,7 @@ def js_entries(src, lang, bilingual):
     rng = es_ranges(src)
     res = []
     prev = None   # (start, end) of the previous prose literal
+    mono = 'i18n:no-es-pairs' in src[:400]   # file has no [English, Spanish] pairs
     for (s, e, q, text) in lits:
         ls = src.rfind('\n', 0, s) + 1; le = src.find('\n', s); le = len(src) if le < 0 else le
         if 'i18n:skip' in src[ls:le]:
@@ -347,7 +348,7 @@ def js_entries(src, lang, bilingual):
             # second string of a pair: Spanish if the call is T()/bi()/... or it reads as Spanish
             opener = src[max(0, prev[0] - 40):prev[0] - 1]
             closes = re.match(r'\s*[\])]', src[e + 1:e + 20]) is not None
-            if PAIR_CALL.search(opener) or looks_spanish(text) or (closes and not looks_english(text)):
+            if PAIR_CALL.search(opener) or looks_spanish(text) or (closes and not looks_english(text) and not mono):
                 is_es = True
         if is_es:
             prev = None; continue

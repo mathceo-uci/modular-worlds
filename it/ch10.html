@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Ritorno sulla Terra</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
+<link href="../hands.css?v=523d18459a" rel="stylesheet">
+<link href="../whatif.css?v=1bc66bfaf7" rel="stylesheet">
+<style>
+.door{width:100%;max-width:440px;aspect-ratio:1;display:block;margin:6px auto 0;touch-action:none}
+.door .tile{fill:none;stroke:var(--line);stroke-width:1}
+.door .axis{stroke:var(--mute);stroke-width:1.5}
+.door .corner{fill:var(--mute);opacity:.35}
+.door .ring{fill:none;stroke:var(--sea);stroke-width:2.5}
+.door .ring.dark{stroke:var(--mute);stroke-dasharray:6 5}
+.door .hit{fill:var(--brass);stroke:var(--ink);stroke-width:1.5}
+.door .pin{fill:var(--ember)}
+.door text{font-family:"Roboto Mono",monospace;font-size:12px;fill:var(--ink)}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:4px 0 0;justify-content:center}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--brass);border:1.5px solid var(--ink)}
+.legend2 i.dk{background:none;border:2px dashed var(--mute);border-radius:50%}
+.status.st2{white-space:pre-line;text-align:left;font-family:"Roboto Mono",monospace;font-size:15px;font-weight:400;background:var(--code);border-radius:10px;padding:10px 12px}
+.score{display:flex;justify-content:center;gap:24px;font-size:17px;margin:6px 0}
+.score b{font-family:"Roboto Flex",sans-serif;font-size:26px}
+input.code{font-family:"Roboto Mono",monospace;width:9em;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.ladder{border-collapse:collapse;font-family:"Roboto Mono",monospace;font-size:14px;width:auto;margin:8px 0}
+.ladder th,.ladder td{border:1px solid var(--line);padding:4px 8px;text-align:right}
+.ladder th{background:var(--panel);color:var(--mute);font-weight:500}
+.ladder tr.win td{background:var(--brass-soft);font-weight:700}
+.reg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.reg h4{margin:0 0 4px}
+.reg ul{margin:0;padding-left:18px;font-family:"Roboto Mono",monospace;font-size:14px;columns:2}
+@media (max-width:640px){.reg{grid-template-columns:1fr}.reg ul{columns:1}}
+.big{font-family:"Roboto Flex",sans-serif;font-weight:900;font-size:44px;text-align:center;margin:4px 0}
+.vault{border-collapse:collapse;width:100%;font-size:15px}
+.vault th,.vault td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.vault th{color:var(--mute);font-weight:500}
+.vault .ok{font-weight:700;color:var(--sea)}
+.vault .no{font-weight:700;color:var(--ember)}
+</style>
+</head>
+<body>
+<nav aria-label="Sezioni del capitolo" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Approdo</a><a href="#explore">Esplora</a><a href="#prophecies">Profezie</a><a href="#theory">La porta</a><a href="#whatif">E se…?</a><a href="#which">Quali numeri</a><a href="#arena">L'ultima pesata</a><a href="#boss">Boss</a><a href="#earth">Di nuovo sulla Terra</a><a href="#culture">Cultura</a><a href="#problems">Problemi</a><a href="#code">Missione codice</a><a href="#logbook">Registro</a><!-- story:nav --><a href="#shiplog">Diario di bordo</a><!-- /story:nav -->
+</div></nav>
+<figure class="opener"><img alt="Acquerello dell'interno del Caveau: una parete curva di pietre grigio-viola e un pavimento di minuscole piastrelle quadrate color sabbia con un piccolo perno d'ottone al centro. Un grande cerchio è inciso nel pavimento intorno al perno, visto di sbieco. Brilla d'oro in otto punti in cui attraversa gli angoli delle piastrelle, a coppie in alto, in basso, a sinistra e a destra. Una luce pallida cade sulla parete dall'alto. Una targa d'ottone sulla parete dice 2029." height="800" src="../art/ch10.jpg" width="1600"></figure>
+<header class="band hero" id="landing"><div class="wrap">
+<div>
+<div class="kicker">Capitolo 10</div>
+<h1>Ritorno sulla Terra</h1>
+<p class="lede">L'ultima isola è il Caveau stesso. La sua porta è un cerchio inciso in un pavimento di piastrelle, e si apre solo dove il cerchio passa esattamente per gli angoli di piastrella. Quali cerchi ci riescono è una domanda a cui Fermat rispose in una lettera nel 1640 ed Euler diede una dimostrazione un secolo dopo: la risposta è l'ultima carta del Caveau, e la via di casa.</p>
+<!-- story:recap -->
+<p class="recap">La volta scorsa: il biglietto di Diego e quello di Neto del 1974 avevano in comune il primo 61, ed entrambi si sono aperti sullo stesso numero, 341. Non c'è mai stato un biglietto per tornare a casa, solo uno scontrino. Mancano tre giorni, e una carta del Caveau è ancora sigillata.</p>
+<!-- /story:recap -->
+<div aria-label="Scena d'apertura dell'Episodio 10" class="episode">
+<p class="stage">Giorno 70, prima dell'alba. Una stanza rotonda con un pavimento di piastrelle quadrate, ognuna larga un passo. Un perno d'ottone al centro. Intorno, un cerchio inciso nella pietra. Una targa d'ottone sul muro: 2029.</p>
+<p><span class="who">Mateo:</span> Il raggio del cerchio al quadrato è 2029. Se passa per un angolo di piastrella, quell'angolo sta a un numero intero di passi dal perno, in orizzontale e in verticale.</p>
+<p><span class="who">Lucía:</span> Quindi ci serve 2029 = <i class="v">x</i>² + <i class="v">y</i>². Due quadrati. È la carta V7.</p>
+<p><span class="who">Kevin:</span> 2029 è primo, e diviso per 4 dà resto 1. La carta dice che si spezza. Una carta non è una dimostrazione.</p>
+<p><span class="who">Neto</span> <span class="stage">(con la lampada in mano, senza mettere piede sulle piastrelle)</span>: Il mio equipaggio stava proprio qui. Avevamo una dimostrazione. L'avevamo pagata.</p>
+<p><span class="who">Sofía</span> <span class="stage">(aprendo il quaderno su una pagina pulita)</span>: Allora questa volta ce la scriviamo da soli, e partiamo dall'inizio.</p>
+<p><span class="who">Ana:</span> Gessetti, tutti. Tutti e sei, ogni riga.</p>
+</div>
+</div>
+<section aria-labelledby="dc-h" class="forge">
+<h3 id="dc-h" style="margin:0 0 4px">Il cerchio della porta <a class="std" href="glossary.html#g-door"><span class="std-k">nome standard</span> punti del reticolo sulla circonferenza <i class="v">x</i>² + <i class="v">y</i>² = <i class="v">n</i></a></h3>
+<p class="small" style="margin:0">Il perno sta su un angolo di piastrella. Un cerchio di raggio² <i class="v">n</i> intorno al perno si illumina ovunque passi esattamente per un angolo di piastrella (<i class="v">x</i>, <i class="v">y</i>), cioè ovunque <i class="v">x</i>² + <i class="v">y</i>² = <i class="v">n</i>. Cambia <i class="v">n</i> (trascina l'etichetta, o scrivi) e trova i cerchi che si illuminano.</p>
+<div class="ctrl" style="margin-top:8px">
+<div><label for="dn">Raggio² (n)</label><input id="dn" max="2500" min="1" type="number" value="25"></div>
+<button id="dprev">← Cerchio illuminato precedente</button>
+<button class="primary" id="dnext">Cerchio illuminato successivo →</button>
+<button id="dprime">Primo successivo</button>
+<button id="d2029">Il 2029 del Caveau</button>
+</div>
+<svg aria-label="Cerchio della porta" class="door" id="dsvg" role="img" viewbox="0 0 400 400"></svg>
+<div class="legend2"><span><i></i>un angolo di piastrella sul cerchio</span><span><i class="dk"></i>un cerchio che non tocca nessun angolo</span></div>
+<div aria-live="polite" class="status st2" id="dstat" style="margin-top:10px"></div>
+</section>
+</div></header>
+<section class="band"><div class="wrap"><details class="box sched"><summary>Due calendari: trimestre (3 lezioni) o semestre (3 lezioni)</summary>
+<p class="small" style="margin:8px 0 0">Le sezioni segnate <span class="path core">Essenziale</span> si svolgono in entrambi i calendari. Le sezioni <span class="path ext">Semestre</span> si svolgono in classe nel calendario semestrale e sono letture nel calendario trimestrale. Le missioni codice <span class="path opt">Facoltativo</span> possono sostituire i problemi Navigatore in entrambi i calendari.</p>
+<div class="two"><div><h3 style="margin:0">Trimestre (10 settimane)</h3><ol><li>Il cerchio della porta, Esplora 1–4, profezie, due porte fanno una porta (10.1), la danza delle coppie (10.2), la radice quadrata di −1 (10.3)</li><li>La scatola dei piccioni (10.4), la porta si apre (10.5), il laboratorio «e se»: cambia la porta (20 min)</li><li>Arena: l'ultima pesata (20 min), di nuovo sulla Terra, cultura, registro</li></ol></div>
+<div><h3 style="margin:0">Semestre (15–16 settimane)</h3><ol><li>Cerchio della porta, Esplora e profezie, da 10.1 a 10.3</li><li>10.4 e 10.5, il laboratorio «e se», un solo modo di spezzarlo (10.6), quali numeri (10.7)</li><li>Il mulino a vento, Arena, di nuovo sulla Terra, cultura, registro</li></ol></div></div>
+<p class="small" style="margin:10px 0 0">Ogni lezione dura 50 minuti. <a href="index.html#instructors">Entrambi i calendari completi</a></p>
+</details></div></section>
+<section class="band" id="explore"><div class="wrap two">
+<div>
+<h2>Esplora: quali cerchi si illuminano? <span class="path core">Essenziale</span></h2>
+<ol>
+<li>Premi «Cerchio illuminato successivo» da <i class="v">n</i> = 1 fino a 50. Elenca gli <i class="v">n</i> che si illuminano. Quali sono primi?</li>
+<li>Il registro a destra divide i primi sotto 200 in «si illumina» e «resta al buio». Prima di guardare, indovina la regola. Poi confrontala con il Libro dell'Acqua del Capitolo 1.</li>
+<li>Trova un primo che resta al buio e che non supera di 3 un multiplo di 4. (Ci riesci?) Dimostra che nessun cerchio con <i class="v">n</i> ≡ 3 (mod 4) si illumina. (L'hai fatto nel Capitolo 6.)</li>
+<li>5 = 1² + 2² e 13 = 2² + 3² si illuminano entrambi. E 5 · 13 = 65? In quanti modi? Prova 5 · 5, 13 · 17, 5 · 13 · 17.</li>
+<li>9, 49 e 441 si illuminano anche se 3 e 7 restano al buio. Che cosa hanno in comune 9, 49 e 441? 21 si illumina?</li>
+</ol>
+</div>
+<aside class="box tool">
+<h3>Cassetta degli attrezzi per dimostrare: il principio dei cassetti</h3>
+<p>Se metti più di <i class="v">k</i> oggetti in <i class="v">k</i> scatole, qualche scatola ne contiene almeno due. Sembra troppo semplice per dimostrare qualcosa. Invece dimostra che qualcosa esiste senza dirti dove si trova, ed è proprio quello che serve alla dimostrazione della porta.</p>
+<p style="margin:0"><b>Esempio.</b> Fra 8 numeri interi qualsiasi, due danno lo stesso resto nella divisione per 7: 8 numeri, 7 resti possibili. Quindi la loro differenza è un multiplo di 7, anche se nessuno ha detto quali due.</p>
+</aside>
+</div>
+<div class="wrap" style="margin-top:14px"><div class="box"><h3 style="margin-top:0">Il registro della porta: i primi sotto 200</h3><div class="reg" id="dreg"></div></div></div>
+</section>
+<section class="band alt" id="prophecies"><div class="wrap">
+<h2>Profezie da sigillare <span class="path core">Essenziale</span></h2>
+<p>Scegli un livello di fiducia per ogni carta prima di andare avanti. Le tue scelte restano solo in questo browser. Ogni carta indica la sezione che la risolve.</p>
+<div class="cards" id="cards"></div>
+</div></section>
+<section class="band" id="theory"><div class="wrap two">
+<div>
+<h2>La porta: ogni primo del Libro è somma di due quadrati <span class="path core">Essenziale</span></h2>
+<p>Il Capitolo 6 ha dimostrato metà della carta V7: una somma di due quadrati non è mai 3 sull'orologio da 4, quindi un primo dispari che si spezza in due quadrati sta nel Libro. Questa sezione dimostra l'altra metà. Il piano ha quattro passi, e ogni passo è un pezzo del viaggio: un'identità che Diofanto conosceva, un accoppiamento sull'orologio (Capitolo 6), una radice quadrata di −1 (Capitolo 8) e un argomento delle scatole.</p>
+<div class="box thm"><h3 id="std-diophantus">Lemma 10.1 (due porte fanno una porta) <a class="std" href="glossary.html#g-diophantus"><span class="std-k">nome standard</span> l'identità di Brahmagupta–Fibonacci (di Diofanto)</a></h3>
+<p style="margin:0">Per tutti gli interi <i class="v">a</i>, <i class="v">b</i>, <i class="v">c</i>, <i class="v">d</i>: (<i class="v">a</i>² + <i class="v">b</i>²)(<i class="v">c</i>² + <i class="v">d</i>²) = (<i class="v">ac</i> − <i class="v">bd</i>)² + (<i class="v">ad</i> + <i class="v">bc</i>)². Quindi il prodotto di due somme di due quadrati è una somma di due quadrati.</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> Sviluppa il membro destro: <i class="v">a</i>²<i class="v">c</i>² − 2<i class="v">abcd</i> + <i class="v">b</i>²<i class="v">d</i>² + <i class="v">a</i>²<i class="v">d</i>² + 2<i class="v">abcd</i> + <i class="v">b</i>²<i class="v">c</i>². I termini centrali si cancellano, e quello che resta è <i class="v">a</i>²<i class="v">c</i>² + <i class="v">a</i>²<i class="v">d</i>² + <i class="v">b</i>²<i class="v">c</i>² + <i class="v">b</i>²<i class="v">d</i>², che è il membro sinistro.</p></div>
+<p>Con 5 = 1² + 2² e 13 = 2² + 3²: 65 = (2 − 6)² + (3 + 4)² = 4² + 7². Cambiando il segno di <i class="v">b</i> si ottiene l'altra scomposizione, (2 + 6)² + (3 − 4)² = 8² + 1². La Profezia 10.3 <b>si avvera</b>.</p>
+<div class="box thm"><h3 id="std-wilson">Teorema 10.2 (la danza delle coppie) <a class="std" href="glossary.html#g-wilson"><span class="std-k">nome standard</span> teorema di Wilson</a></h3>
+<p style="margin:0">Se <i class="v">p</i> è primo, allora (<i class="v">p</i> − 1)! ≡ −1 (mod <i class="v">p</i>).</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> Per <i class="v">p</i> = 2, 1! = 1 ≡ −1. Sia <i class="v">p</i> dispari. Ogni tacca 1, 2, …, <i class="v">p</i> − 1 ha esattamente un inverso fra di esse (Teorema 6.5). Una tacca è l'inversa di se stessa quando <i class="v">x</i>² ≡ 1, cioè <i class="v">p</i> | (<i class="v">x</i> − 1)(<i class="v">x</i> + 1), quindi <i class="v">p</i> divide <i class="v">x</i> − 1 o <i class="v">x</i> + 1 (Lemma 5.4): <i class="v">x</i> = 1 oppure <i class="v">x</i> = <i class="v">p</i> − 1. Ogni altra tacca balla con un partner diverso da sé, e ogni coppia ha prodotto 1. Quindi (<i class="v">p</i> − 1)! ≡ 1 · (<i class="v">p</i> − 1) · 1 ⋯ 1 ≡ −1.</p></div>
+<p>Sull'orologio da 13 le coppie sono 2·7, 3·9, 4·10, 5·8, 6·11, ognuna ≡ 1, e 1 e 12 ballano da soli: 12! ≡ 12 ≡ −1.</p>
+<div class="box thm"><h3 id="std-minusone">Corollario 10.3 (la radice quadrata di −1) <a class="std" href="glossary.html#g-minusone"><span class="std-k">nome standard</span> −1 è un residuo quadratico mod <i class="v">p</i> se e solo se <i class="v">p</i> ≡ 1 (mod 4)</a></h3>
+<p style="margin:0">Sia <i class="v">p</i> un primo dispari. La congruenza <i class="v">x</i>² ≡ −1 (mod <i class="v">p</i>) ha una soluzione se e solo se <i class="v">p</i> ≡ 1 (mod 4). Quando <i class="v">p</i> = 4<i class="v">k</i> + 1, una soluzione è <i class="v">x</i> = (2<i class="v">k</i>)!.</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> Il «solo se» è la Proposizione 8.5. Per il «se», sia <i class="v">p</i> = 4<i class="v">k</i> + 1 e accoppia ogni <i class="v">j</i> da 1 a 2<i class="v">k</i> con <i class="v">p</i> − <i class="v">j</i>, che va da <i class="v">p</i> − 1 giù fino a 2<i class="v">k</i> + 1. Allora (<i class="v">p</i> − 1)! = ∏ <i class="v">j</i>(<i class="v">p</i> − <i class="v">j</i>) ≡ ∏ <i class="v">j</i>(−<i class="v">j</i>) = (−1)<sup>2<i class="v">k</i></sup>((2<i class="v">k</i>)!)² = ((2<i class="v">k</i>)!)². Per il Teorema 10.2 il membro sinistro è ≡ −1.</p></div>
+<p>Per 13 = 4 · 3 + 1: 6! = 720 = 55 · 13 + 5, e 5² = 25 ≡ −1. Questo completa il problema Cartografo 3 del Capitolo 6.</p>
+<div class="box thm"><h3 id="std-thue">Lemma 10.4 (la scatola dei piccioni) <a class="std" href="glossary.html#g-thue"><span class="std-k">nome standard</span> lemma di Thue</a></h3>
+<p style="margin:0">Sia <i class="v">p</i> primo e <i class="v">x</i> un intero non divisibile per <i class="v">p</i>. Esistono interi <i class="v">u</i>, <i class="v">v</i>, non entrambi 0, con |<i class="v">u</i>| &lt; √<i class="v">p</i>, |<i class="v">v</i>| &lt; √<i class="v">p</i> e <i class="v">u</i> ≡ <i class="v">xv</i> (mod <i class="v">p</i>).</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> Sia <i class="v">m</i> = ⌊√<i class="v">p</i>⌋. Un primo non è un quadrato, quindi <i class="v">m</i> &lt; √<i class="v">p</i> &lt; <i class="v">m</i> + 1. Considera le coppie (<i class="v">s</i>, <i class="v">t</i>) con 0 ≤ <i class="v">s</i>, <i class="v">t</i> ≤ <i class="v">m</i>. Sono (<i class="v">m</i> + 1)² &gt; <i class="v">p</i>, e sull'orologio ci sono solo <i class="v">p</i> tacche, quindi due coppie diverse (<i class="v">s</i>, <i class="v">t</i>) e (<i class="v">s</i>′, <i class="v">t</i>′) danno la stessa tacca di <i class="v">s</i> − <i class="v">xt</i> (il principio dei cassetti). Poni <i class="v">u</i> = <i class="v">s</i> − <i class="v">s</i>′ e <i class="v">v</i> = <i class="v">t</i> − <i class="v">t</i>′. Non sono entrambi 0, ciascuno sta fra −<i class="v">m</i> e <i class="v">m</i>, e <i class="v">u</i> − <i class="v">xv</i> = (<i class="v">s</i> − <i class="v">xt</i>) − (<i class="v">s</i>′ − <i class="v">xt</i>′) ≡ 0.</p></div>
+<div class="box thm"><h3 id="std-fermat2sq">Teorema 10.5 (la porta si apre: carta del Caveau V7) <a class="std" href="glossary.html#g-fermat2sq"><span class="std-k">nome standard</span> teorema di Fermat sulle somme di due quadrati</a></h3>
+<p style="margin:0">Ogni primo <i class="v">p</i> ≡ 1 (mod 4) è somma di due quadrati. Insieme alla Proposizione 6.4: un primo dispari è somma di due quadrati se e solo se sta nel Libro dell'Acqua.</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> Per il Corollario 10.3 esiste un <i class="v">x</i> con <i class="v">x</i>² ≡ −1 (mod <i class="v">p</i>); <i class="v">p</i> non divide <i class="v">x</i>. Il Lemma 10.4 dà <i class="v">u</i>, <i class="v">v</i>, non entrambi 0, con <i class="v">u</i> ≡ <i class="v">xv</i> e |<i class="v">u</i>|, |<i class="v">v</i>| &lt; √<i class="v">p</i>. Allora <i class="v">u</i>² ≡ <i class="v">x</i>²<i class="v">v</i>² ≡ −<i class="v">v</i>², quindi <i class="v">p</i> | <i class="v">u</i>² + <i class="v">v</i>². Ma 0 &lt; <i class="v">u</i>² + <i class="v">v</i>² &lt; <i class="v">p</i> + <i class="v">p</i> = 2<i class="v">p</i>, e l'unico multiplo di <i class="v">p</i> strettamente compreso fra 0 e 2<i class="v">p</i> è <i class="v">p</i>. Quindi <i class="v">p</i> = <i class="v">u</i>² + <i class="v">v</i>².</p></div>
+<p>La carta del Caveau V7 <b>si avvera</b>, e con lei la Profezia 10.1. Ogni carta del Caveau ora è stata risolta da una dimostrazione, o infranta da un controesempio, onestamente.</p>
+</div>
+<div>
+<h3>Provalo: apri una porta</h3>
+<p class="small" style="margin-top:0">Scrivi un primo del Libro. La pagina trova una radice quadrata di −1 con il Corollario 10.3, poi cerca nella scatola dei piccioni un <i class="v">u</i> ≡ <i class="v">xv</i> con entrambi piccoli. Fino a circa un milione.</p>
+<div class="ctrl" style="margin-top:0">
+<div><label for="op">Primo p</label><input autocomplete="off" class="code" id="op" inputmode="numeric" spellcheck="false" type="text" value="2029"></div>
+<button class="primary" id="ogo">Apri la porta</button>
+</div>
+<div aria-live="polite" class="status st2" id="ores"></div>
+<div class="scroll"><table class="ladder" id="otab"></table></div>
+<div class="box tool"><h3>Leggere la scatola</h3><p style="margin:0">Ogni riga prova un <i class="v">v</i> e scrive <i class="v">xv</i> mod <i class="v">p</i> come un numero fra −<i class="v">p</i>/2 e <i class="v">p</i>/2. Il lemma promette una riga in cui anche quel numero è più piccolo di √<i class="v">p</i>. Su quella riga, <i class="v">u</i>² + <i class="v">v</i>² è un multiplo di <i class="v">p</i> più piccolo di 2<i class="v">p</i>: è <i class="v">p</i> stesso.</p></div>
+<div class="box lab"><h3>Nota di laboratorio: perché (2<i class="v">k</i>)! e non una ricerca</h3><p style="margin:0">Il Corollario 10.3 costruisce la radice quadrata di −1 invece di andarla a cercare: circa <i class="v">p</i>/2 moltiplicazioni. Per un primo di 300 cifre è comunque un'impresa disperata. I computer veri scelgono un <i class="v">a</i> a caso e calcolano <i class="v">a</i><sup>(<i class="v">p</i>−1)/4</sup> con le potenze veloci (Proposizione 8.8). Metà delle volte la risposta è una radice quadrata di −1, e lo puoi verificare con un'altra elevazione al quadrato.</p></div>
+<div class="box thm"><h3>Il Caveau, carta per carta</h3>
+<table class="vault" id="vtab"><tr><th scope="col">Carta</th><th scope="col">La profezia</th><th scope="col">Risolta da</th></tr></table>
+</div>
+</div>
+</div></section>
+<section class="band alt"><div class="wrap"><h2>Esempi svolti e mettiti alla prova</h2><div class="exgrid">
+<div class="ex"><h3>Esempio 10.1: due porte fanno una porta</h3><p><b>Domanda.</b> Scrivi 221 = 13 · 17 come somma di due quadrati in due modi.</p><p><b>Soluzione.</b> 13 = 2² + 3² e 17 = 1² + 4². Lemma 10.1 con (<i class="v">a</i>, <i class="v">b</i>, <i class="v">c</i>, <i class="v">d</i>) = (2, 3, 1, 4): (2 − 12)² + (8 + 3)² = 10² + 11² = 221. Con <i class="v">b</i> = −3: (2 + 12)² + (8 − 3)² = 14² + 5² = 221. <b>221 = 10² + 11² = 5² + 14².</b></p></div>
+<div class="ex"><h3>Esempio 10.2: una radice quadrata di −1</h3><p><b>Domanda.</b> Trova <i class="v">x</i> con <i class="v">x</i>² ≡ −1 (mod 29).</p><p><b>Soluzione.</b> 29 = 4 · 7 + 1, quindi <i class="v">x</i> = 14!. Lavora sull'orologio da 29: 1 · 2 · 3 · 4 · 5 = 120 ≡ 4; · 6 = 24; · 7 = 168 ≡ 23; · 8 = 184 ≡ 10; · 9 = 90 ≡ 3; · 10 = 30 ≡ 1; · 11 = 11; · 12 = 132 ≡ 16; · 13 = 208 ≡ 5; · 14 = 70 ≡ 12. Verifica: 12² = 144 = 5 · 29 − 1. <b><i class="v">x</i> = 12</b>.</p></div>
+<div class="ex"><h3>Esempio 10.3: la scatola</h3><p><b>Domanda.</b> Usa <i class="v">x</i> = 12 per spezzare 29.</p><p><b>Soluzione.</b> √29 ≈ 5,4. Prova <i class="v">v</i> = 1, 2, …: 12 · 1 = 12 ≡ 12 (troppo grande); 12 · 2 = 24 ≡ −5. Quindi <i class="v">u</i> = −5, <i class="v">v</i> = 2, ed entrambi stanno sotto 5,4. <b>29 = 5² + 2²</b>.</p></div>
+</div>
+<div class="box cy"><h3>Mettiti alla prova</h3><p class="small" style="margin:0 0 4px">Scrivi una risposta e premi Controlla. Se non è ancora giusta, compare un suggerimento.</p>
+<div class="cyq" data-a="4" data-hint="Prova i quadrati 1, 4, 9, 16 sull'orologio da 17." data-kind="num" data-show="4, perché 16 ≡ −1 (mod 17)"><label for="cy101">Il più piccolo <i class="v">x</i> ≥ 1 con <i class="v">x</i>² ≡ −1 (mod 17) è ?</label><div class="row2"><input autocomplete="off" id="cy101"><button class="ck">Controlla</button></div><div aria-live="polite" class="fb"></div></div>
+<div class="cyq" data-a="10" data-hint="Teorema 10.2: (p − 1)! ≡ −1 (mod p). Scrivi −1 come una tacca da 0 a 10." data-kind="num" data-show="10, perché 10! ≡ −1 (mod 11)"><label for="cy102">10! mod 11 = ?</label><div class="row2"><input autocomplete="off" id="cy102"><button class="ck">Controlla</button></div><div aria-live="polite" class="fb"></div></div>
+<div class="cyq" data-a="5" data-hint="Prova b = 1, 2, 3, … e controlla se 29 − b² è un quadrato." data-kind="num" data-show="5, perché 29 = 2² + 5²"><label for="cy103">29 = <i class="v">a</i>² + <i class="v">b</i>² con 0 &lt; <i class="v">a</i> &lt; <i class="v">b</i>. <i class="v">b</i> = ?</label><div class="row2"><input autocomplete="off" id="cy103"><button class="ck">Controlla</button></div><div aria-live="polite" class="fb"></div></div>
+<div class="cyq" data-a="7" data-hint="Lemma 10.1 con 5 = 1² + 2² e 13 = 2² + 3², oppure prova semplicemente b da 1 a 8." data-kind="num" data-show="7, perché 65 = 4² + 7² = 1² + 8²"><label for="cy104">65 = 1² + 8², e anche 65 = 4² + <i class="v">b</i>². <i class="v">b</i> = ?</label><div class="row2"><input autocomplete="off" id="cy104"><button class="ck">Controlla</button></div><div aria-live="polite" class="fb"></div></div>
+<div class="cyq" data-a="3" data-hint="Quadrati di numeri interi, 0 compreso. 21 = 3 · 7 e 63 = 9 · 7." data-kind="num" data-show="3: 25 = 3² + 4², 45 = 3² + 6², 49 = 0² + 7²; 21 e 63 restano al buio"><label for="cy105">Quanti fra 21, 25, 45, 49, 63 sono somme di due quadrati?</label><div class="row2"><input autocomplete="off" id="cy105"><button class="ck">Controlla</button></div><div aria-live="polite" class="fb"></div></div>
+</div></div></section>
+<section class="band" id="whatif"><div class="wrap">
+<h2>E se…? Cambia la porta <span class="path core">Essenziale</span></h2>
+<p>La formula della porta è <i class="v">x</i>² + <i class="v">y</i>², e i suoi primi sono 2 e quelli del Libro. Cambia una cosa nella formula: un coefficiente, un segno, un terzo quadrato. Prevedi quali primi finiscono nella nuova pagina, guardala riempirsi, rivedi, poi scopri perché. Nella seconda modalità, leggi una pagina di primi e trova una formula che l'ha scritta; due formule diverse scrivono la stessa pagina, ed è proprio questo il punto.</p>
+<div class="wi" id="whatif-door"><p class="small">Questo laboratorio ha bisogno di JavaScript.</p></div>
+<div class="box tool" style="margin-top:14px"><h3>Per i docenti</h3><p style="margin:0">Usa 8 colonne per <i class="v">x</i>² + 2<i class="v">y</i>² e 3 o 6 per <i class="v">x</i>² + 3<i class="v">y</i>². Ogni spiegazione dimostra la metà facile su un orologio (come ha fatto il Capitolo 6 per V7) e dice onestamente dove l'altra metà richiede più di quanto offra questo libro. La differenza di quadrati è l'unico cambiamento con una dimostrazione breve e completa in entrambe le direzioni; è un buon tema per la discussione finale: perché la sottrazione non ha un Libro?</p></div>
+</div></section>
+<section class="band alt" id="which"><div class="wrap two">
+<div>
+<h2>Quali numeri sono porte? <span class="path ext">Semestre</span></h2>
+<div class="box thm"><h3>Proposizione 10.6 (un solo modo di spezzarlo)</h3>
+<p style="margin:0">Un primo <i class="v">p</i> è somma di due quadrati di interi positivi al più in un modo, a meno dell'ordine dei due quadrati.</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> Supponi <i class="v">p</i> = <i class="v">a</i>² + <i class="v">b</i>² = <i class="v">c</i>² + <i class="v">d</i>² con <i class="v">a</i>, <i class="v">b</i>, <i class="v">c</i>, <i class="v">d</i> ≥ 1. Allora (<i class="v">ac</i> + <i class="v">bd</i>)(<i class="v">ad</i> + <i class="v">bc</i>) = <i class="v">cd</i>(<i class="v">a</i>² + <i class="v">b</i>²) + <i class="v">ab</i>(<i class="v">c</i>² + <i class="v">d</i>²) = <i class="v">p</i>(<i class="v">ab</i> + <i class="v">cd</i>), quindi <i class="v">p</i> divide uno dei due fattori (Lemma 5.4). Per il Lemma 10.1, <i class="v">p</i>² = (<i class="v">ac</i> + <i class="v">bd</i>)² + (<i class="v">ad</i> − <i class="v">bc</i>)² = (<i class="v">ad</i> + <i class="v">bc</i>)² + (<i class="v">ac</i> − <i class="v">bd</i>)², quindi ogni fattore è al più <i class="v">p</i>. Se <i class="v">p</i> | <i class="v">ac</i> + <i class="v">bd</i>, allora <i class="v">ac</i> + <i class="v">bd</i> = <i class="v">p</i> e <i class="v">ad</i> = <i class="v">bc</i>. Poiché MCD(<i class="v">a</i>, <i class="v">b</i>) = 1 (un fattore comune dividerebbe <i class="v">p</i>), <i class="v">a</i> | <i class="v">c</i>, e allo stesso modo <i class="v">c</i> | <i class="v">a</i>: quindi <i class="v">a</i> = <i class="v">c</i> e <i class="v">b</i> = <i class="v">d</i>. Se <i class="v">p</i> | <i class="v">ad</i> + <i class="v">bc</i>, lo stesso ragionamento dà <i class="v">a</i> = <i class="v">d</i> e <i class="v">b</i> = <i class="v">c</i>.</p></div>
+<p>Quindi la porta del 2029 tocca esattamente 8 angoli: (±2, ±45) e (±45, ±2). La Profezia 10.2 <b>si avvera</b>. Per i numeri che non sono primi non vale: 65 = 1² + 8² = 4² + 7².</p>
+<div class="box thm"><h3 id="std-sum2sq">Teorema 10.7 (quali numeri sono porte) <a class="std" href="glossary.html#g-sum2sq"><span class="std-k">nome standard</span> il teorema delle somme di due quadrati</a></h3>
+<p style="margin:0">Un intero positivo <i class="v">n</i> è somma di due quadrati se e solo se ogni primo <i class="v">q</i> ≡ 3 (mod 4) compare nella fattorizzazione di <i class="v">n</i> con esponente pari.</p></div>
+<div class="pf"><p><b>Dimostrazione.</b> <i>Se.</i> Scrivi <i class="v">n</i> = <i class="v">s</i>²<i class="v">r</i>, dove <i class="v">r</i> è un prodotto di 2 e di primi del Libro (i primi ≡ 3 mod 4 sono finiti tutti in <i class="v">s</i>²). Ogni fattore primo di <i class="v">r</i> è somma di due quadrati (2 = 1² + 1², Teorema 10.5), quindi lo è anche <i class="v">r</i> per il Lemma 10.1, e <i class="v">n</i> = (<i class="v">sa</i>)² + (<i class="v">sb</i>)² se <i class="v">r</i> = <i class="v">a</i>² + <i class="v">b</i>².</p>
+<p><i>Solo se.</i> Sia <i class="v">q</i> ≡ 3 (mod 4) primo e <i class="v">q</i> | <i class="v">a</i>² + <i class="v">b</i>². Se <i class="v">q</i> non dividesse <i class="v">b</i>, allora, detto <i class="v">b</i>′ l'inverso di <i class="v">b</i>, (<i class="v">ab</i>′)² ≡ −1 (mod <i class="v">q</i>), che il Corollario 10.3 vieta. Quindi <i class="v">q</i> | <i class="v">b</i>, poi <i class="v">q</i> | <i class="v">a</i>, e <i class="v">q</i>² | <i class="v">a</i>² + <i class="v">b</i>², con (<i class="v">a</i>/<i class="v">q</i>)² + (<i class="v">b</i>/<i class="v">q</i>)² = <i class="v">n</i>/<i class="v">q</i>². Ripeti finché <i class="v">q</i> non sparisce: se n'è andato a coppie.</p></div>
+<p>9 = 0² + 3², 45 = 3² + 6² e 441 = 0² + 21² sono porte, anche se 3 e 7 non lo sono: la Profezia 10.4 è <b>infranta</b>, e il Teorema 10.7 è la sua riparazione.</p>
+</div>
+<div>
+<h2 id="std-windmill" style="font-size:1.4em">Missione secondaria: il mulino a vento <a class="std" href="glossary.html#g-windmill"><span class="std-k">nome standard</span> la dimostrazione in una frase di Zagier</a> <span class="path ext">Semestre</span></h2>
+<p>Nel 1990 Don Zagier pubblicò una dimostrazione del Teorema 10.5 lunga una sola frase. Sia <i class="v">p</i> = 4<i class="v">k</i> + 1 e sia <i class="v">S</i> l'insieme delle terne di interi positivi (<i class="v">x</i>, <i class="v">y</i>, <i class="v">z</i>) con <i class="v">x</i>² + 4<i class="v">yz</i> = <i class="v">p</i>. La mappa</p>
+<p style="text-align:center">(<i class="v">x</i>, <i class="v">y</i>, <i class="v">z</i>) ↦ (<i class="v">x</i> + 2<i class="v">z</i>, <i class="v">z</i>, <i class="v">y</i> − <i class="v">x</i> − <i class="v">z</i>) se <i class="v">x</i> &lt; <i class="v">y</i> − <i class="v">z</i>; (2<i class="v">y</i> − <i class="v">x</i>, <i class="v">y</i>, <i class="v">x</i> − <i class="v">y</i> + <i class="v">z</i>) se <i class="v">y</i> − <i class="v">z</i> &lt; <i class="v">x</i> &lt; 2<i class="v">y</i>; (<i class="v">x</i> − 2<i class="v">y</i>, <i class="v">x</i> − <i class="v">y</i> + <i class="v">z</i>, <i class="v">y</i>) se <i class="v">x</i> &gt; 2<i class="v">y</i></p>
+<p>manda <i class="v">S</i> in se stesso, si annulla da sola quando la applichi due volte, e fissa esattamente una terna, (1, 1, <i class="v">k</i>). Quindi accoppia fra loro le altre terne, e <i class="v">S</i> ha un numero dispari di elementi. Allora anche lo scambio più semplice (<i class="v">x</i>, <i class="v">y</i>, <i class="v">z</i>) ↦ (<i class="v">x</i>, <i class="v">z</i>, <i class="v">y</i>) deve fissare qualche terna, e una terna con <i class="v">y</i> = <i class="v">z</i> dice che <i class="v">p</i> = <i class="v">x</i>² + (2<i class="v">y</i>)².</p>
+<p class="small">Verificare queste tre affermazioni richiede una pagina di algebra: un bel pomeriggio da Cartografo. Il nome viene dai disegni: ogni terna è un quadrato con quattro rettangoli <i class="v">y</i> × <i class="v">z</i> intorno, come le pale di un mulino a vento.</p>
+<div class="ctrl"><div><label for="wp">p (nel Libro, fino a 400)</label><input id="wp" max="397" min="5" type="number" value="13"></div><button class="primary" id="wgo">Accoppia le terne</button></div>
+<div aria-live="polite" class="status st2" id="wout"></div>
+<div class="box note"><span class="nk">Facoltativo</span><h3>Perché la porta è una fattorizzazione</h3><p style="margin:0">Ammetti il numero <i class="v">i</i> con <i class="v">i</i>² = −1, e considera i numeri <i class="v">a</i> + <i class="v">bi</i> con <i class="v">a</i>, <i class="v">b</i> interi (gli interi gaussiani, da Gauss, 1832). Allora <i class="v">a</i>² + <i class="v">b</i>² = (<i class="v">a</i> + <i class="v">bi</i>)(<i class="v">a</i> − <i class="v">bi</i>). Il primo 2029 si rompe: 2029 = (2 + 45<i class="v">i</i>)(2 − 45<i class="v">i</i>). Il primo 7 non si rompe affatto. Il Lemma 10.1 è semplicemente |<i class="v">zw</i>|² = |<i class="v">z</i>|²|<i class="v">w</i>|². In questo nuovo mondo la fattorizzazione torna unica, come la voleva il Capitolo 5: qui comincia un secondo corso di teoria dei numeri.</p></div>
+</div>
+</div></section>
+<section class="band" id="arena"><div class="wrap game">
+<div>
+<h2>Arena: l'ultima pesata <span class="path core">Essenziale</span></h2>
+<p>Nel Capitolo 1, El Gran Pesado pesava molecole su una bilancia e gli equipaggi dovevano dire che cosa poteva contenere il Libro. Ora Neto, senza maschera, gioca un'ultima volta, contro tutta la classe. Dice un numero. La classe risponde con una scomposizione <i class="v">a</i>² + <i class="v">b</i>² oppure grida «¡Imposible!».</p>
+<ul class="log2">
+<li><b>Una scomposizione corretta:</b> la classe segna 2.</li>
+<li><b>«¡Imposible!» con la motivazione:</b> la classe segna 3. La motivazione deve indicare un primo ≡ 3 (mod 4) che divide il numero con esponente dispari (Teorema 10.7), oppure dire che il numero è 3 sull'orologio da 4.</li>
+<li><b>Sbagliato:</b> Neto segna 3. Una scomposizione che non torna, oppure «¡Imposible!» per un numero che una scomposizione ce l'ha.</li>
+<li><b>Chiedi a Lucía</b> (fattorizza il numero): Neto segna 1.</li>
+</ul>
+<div class="box tool" style="margin-top:18px">
+<h3>Domande di strategia (Navigatore)</h3>
+<p style="margin:0">Quali numeri puoi dichiarare «¡Imposible!» senza fattorizzare per niente? Quando un numero è il prodotto di due porte che conosci già, come lo spezzi senza cercare? (Lemma 10.1.) Neto propone sempre 1105 per ultimo. Perché?</p>
+</div>
+</div>
+<div>
+<div aria-live="polite" class="score"><span>Classe <b id="aroom">0</b></span><span>Neto <b id="aneto">0</b></span></div>
+<div aria-live="polite" class="big" id="anum">–</div>
+<div class="ctrl" style="margin-top:0;justify-content:center">
+<div><label for="aa">a</label><input autocomplete="off" class="code" id="aa" inputmode="numeric" style="width:6em" type="text"></div>
+<div><label for="ab">b</label><input autocomplete="off" class="code" id="ab" inputmode="numeric" style="width:6em" type="text"></div>
+<button class="primary" id="asplit">Spezza</button>
+</div>
+<div class="ctrl" style="margin-top:0;justify-content:center">
+<div><label for="aq">Motivazione: un primo q (o 4)</label><input autocomplete="off" class="code" id="aq" inputmode="numeric" style="width:6em" type="text"></div>
+<button class="n" id="aimp">¡Imposible!</button>
+</div>
+<div class="ctrl" style="margin-top:0;justify-content:center"><button id="anext">Numero successivo</button><button id="ahint">Chiedi a Lucía</button></div>
+<div aria-live="polite" class="status st2" id="astat"></div>
+<ol aria-label="Turni finora" class="log" id="alog"></ol>
+</div>
+</div></section>
+<section class="band alt" id="earth"><div class="wrap two">
+<div>
+<h2>Di nuovo sulla Terra: i pesi veri <span class="path core">Essenziale</span></h2>
+<p>Nell'Arcipelago Modulare l'ossigeno pesava 5, l'azoto 7 e l'idrogeno un numero pari qualsiasi, quindi l'acqua H–O–H pesava 4<i class="v">n</i> + 1 e il Libro dell'Acqua conteneva 9, 13, 17, … Di nuovo sulla Terra i pesi sono quelli dei chimici: idrogeno circa 1, carbonio 12, azoto 14, ossigeno 16, in unità pari a un dodicesimo di un atomo di carbonio-12.</p>
+<ul class="log2">
+<li>Acqua: 1 + 16 + 1 = <b>18</b>. Ammoniaca NH₃: 14 + 3 = <b>17</b>. Metano CH₄: 12 + 4 = <b>16</b>. Anidride carbonica CO₂: 12 + 32 = <b>44</b>.</li>
+<li>Quali di questi sono porte? 18 = 3² + 3², 17 = 1² + 4², 16 = 0² + 4². Ma 44 = 4 · 11, e 11 ≡ 3 (mod 4) lo divide una volta sola: per il Teorema 10.7 l'anidride carbonica resta al buio.</li>
+<li>Nemmeno gli atomi veri sono numeri interi: l'idrogeno è 1,008 e l'ossigeno 15,999, perché la natura mescola gli isotopi e il legame costa un po' di massa (<i class="v">E</i> = <i class="v">mc</i>² di Einstein). I chimici arrotondano apposta, così come questo libro ha cambiato i pesi apposta.</li>
+</ul>
+<p>L'arcipelago era un modello. Teneva una sola cosa della chimica vera, cioè che le molecole sono fatte di parti i cui pesi si sommano, e cambiava tutto il resto perché fossero i resti a fare il lavoro. Ogni teorema che hai dimostrato laggiù vale anche qui: Euclide, Bézout, la fattorizzazione unica, le regole dell'orologio, Fermat, RSA e la porta. Quello che cambia da un mondo all'altro è la storia; quello che hai dimostrato torna a casa con te.</p>
+</div>
+<aside class="box thm">
+<h3>Discutine con il tuo equipaggio</h3>
+<p>Quale regola dell'arcipelago ti piacerebbe tenere sulla Terra? Quale modello di un altro corso (una mappa, un'economia, un modello del clima) cambia la realtà apposta, e che cosa ci guadagna?</p>
+<p style="margin:0">Tutto il viaggio è andato dai giochi alle congetture alle dimostrazioni. Scegli un teorema di questo libro che ora sapresti spiegare a un amico che non ha mai seguito il corso, e spiegalo in cinque frasi.</p>
+</aside>
+</div></section>
+<section class="band" id="culture"><div class="wrap two">
+<div>
+<h2>Cultura: una porta che ha richiesto quindici secoli <span class="path core">Essenziale</span></h2>
+<p><b>Alessandria, intorno al 250 d.C.</b> Nella sua <i>Arithmetica</i>, Diofanto osserva che 65 è somma di due quadrati in due modi perché 65 = 5 · 13 e sia 5 sia 13 lo sono: l'identità del Lemma 10.1, usata senza essere scritta. In India, Brahmagupta (628 d.C.) enunciò una versione generale per <i class="v">x</i>² + <i class="v">Ny</i>², e a Pisa Leonardo Fibonacci dimostrò il Lemma 10.1 nel suo <i>Liber quadratorum</i> (1225).</p>
+<p><b>Tolosa, Natale 1640.</b> In una lettera a Marin Mersenne datata 25 dicembre 1640, Pierre de Fermat affermò il Teorema 10.5 e disse di averne una dimostrazione per «discesa infinita». Non la scrisse mai. Albert Girard aveva enunciato il risultato qualche anno prima.</p>
+<p><b>San Pietroburgo e Berlino, dal 1747 al 1749.</b> Leonhard Euler lavorò alla dimostrazione per anni in lettere a Christian Goldbach e la completò in una lettera del 12 aprile 1749. Lagrange diede un'altra dimostrazione nel 1775, e Gauss spiegò tutta la famiglia nelle sue <i>Disquisitiones Arithmeticae</i> (1801). Il teorema di Wilson è più vecchio di Wilson: Ibn al-Haytham lo conosceva intorno al 1000 d.C., Edward Waring lo pubblicò nel 1770 attribuendolo al suo studente John Wilson, e Lagrange lo dimostrò nel 1771. La dimostrazione con i cassetti del Lemma 10.4 si deve al norvegese Axel Thue (1902).</p>
+<p><b>Bonn, 1990.</b> La dimostrazione in una frase di Don Zagier (il mulino a vento) uscì sull'<i>American Mathematical Monthly</i>, rifinendo un'idea di Roger Heath-Brown (1984). Vent'anni prima, sulla stessa rivista, Olga Taussky-Todd, una teorica dei numeri che durante la Seconda guerra mondiale aveva lavorato sulle vibrazioni delle ali degli aerei e poi aveva insegnato al Caltech, scrisse una lunga rassegna intitolata «Sums of squares» che collega questo capitolo alle matrici e all'algebra oltre gli interi.</p>
+</div>
+<aside class="box thm">
+<h3>Discutine con il tuo equipaggio</h3>
+<p>Fermat affermò molti teoremi con «dimostrazioni» che nessuno ha mai visto. Alcuni erano giusti (questo), e uno era sbagliato: credeva che ogni numero 2<sup>2<sup><i class="v">n</i></sup></sup> + 1 fosse primo, ed Euler trovò che 641 divide 2³² + 1. Un'affermazione senza dimostrazione conta come una scoperta? A chi dovrebbe andare il merito: a chi ha indovinato o a chi ha dimostrato?</p>
+<p style="margin:0">L'equipaggio di Neto ha pagato per una dimostrazione e la serratura si è inceppata. Il Caveau di questa storia si apre solo con dimostrazioni che un equipaggio ha scritto da sé. Che cosa cambierebbe in una classe, o in un campo di ricerca, se la regola fosse questa?</p>
+</aside>
+</div></section>
+<section class="band alt" id="problems"><div class="wrap">
+<h2>Problemi <span class="path core">Essenziale</span></h2>
+<p>I problemi Mozzo sono per tutti. I problemi Navigatore e Cartografo sono quelli in cui ti metti alla prova più a fondo.</p>
+<div class="tiers">
+<div class="tier"><h3>Mozzo</h3><ol>
+<li>Scrivi 37, 41 e 53 come somme di due quadrati.<details><summary>Risposta</summary>37 = 1² + 6², 41 = 4² + 5², 53 = 2² + 7².</details></li>
+<li>Usa il Lemma 10.1 per scrivere 5 · 29 = 145 come somma di due quadrati in due modi.<details><summary>Risposta</summary>5 = 1² + 2², 29 = 2² + 5²: (2 − 10)² + (5 + 4)² = 8² + 9², e (2 + 10)² + (5 − 4)² = 12² + 1².</details></li>
+<li>Verifica il Teorema 10.2 per <i class="v">p</i> = 7 accoppiando ogni tacca con il suo inverso.<details><summary>Risposta</summary>2·4 = 8 ≡ 1 e 3·5 = 15 ≡ 1; 1 e 6 sono inversi di se stessi. 6! ≡ 1·6 ≡ −1 (mod 7). Infatti 720 = 103·7 − 1.</details></li>
+<li>Trova <i class="v">x</i> con <i class="v">x</i>² ≡ −1 (mod 37).<details><summary>Risposta</summary>6² = 36 ≡ −1. (Il Corollario 10.3 dà 18!, che è ≡ ±6.)</details></li>
+<li>Quali fra 98, 99, 100, 101, 102 sono somme di due quadrati?<details><summary>Risposta</summary>98 = 7²·2 = 7² + 7²; 99 = 9·11 ha 11 una volta sola: no; 100 = 6² + 8²; 101 = 1² + 10²; 102 = 2·3·17 ha 3 una volta sola: no.</details></li>
+<li>Spiega perché nessun numero della forma 4<i class="v">k</i> + 3 è somma di due quadrati, e perché anche alcuni numeri della forma 4<i class="v">k</i> + 1, come 21, non lo sono.<details><summary>Risposta</summary>I quadrati sono 0 o 1 sull'orologio da 4 (Proposizione 6.4). 21 = 3·7: entrambi i primi ≡ 3 (mod 4) compaiono una volta sola (Teorema 10.7).</details></li>
+</ol></div>
+<div class="tier"><h3>Navigatore</h3><ol>
+<li>Dimostra che una somma di due quadrati di numeri dispari non è mai un quadrato.<details><summary>Suggerimento</summary>Dispari² ≡ 1 (mod 4), quindi la somma è ≡ 2 (mod 4), e i quadrati sono 0 o 1.</details></li>
+<li>Mostra che se <i class="v">n</i> è somma di due quadrati, lo è anche 2<i class="v">n</i>. (Trova la formula.)<details><summary>Suggerimento</summary>2(a² + b²) = (a + b)² + (a − b)². È il Lemma 10.1 con 2 = 1² + 1².</details></li>
+<li>Trova il più piccolo numero che è somma di due quadrati positivi in tre modi diversi.<details><summary>Risposta</summary>325 = 5²·13 = 1² + 18² = 6² + 17² = 10² + 15².</details></li>
+<li>Per <i class="v">p</i> = 4<i class="v">k</i> + 3, mostra che ((2<i class="v">k</i> + 1)!)² ≡ 1 (mod <i class="v">p</i>). Perché questo non dà una radice quadrata di −1?<details><summary>Suggerimento</summary>Accoppia j con p − j come nel Corollario 10.3. Ora ci sono 2k + 1 coppie, un numero dispari di segni meno: (p − 1)! ≡ −((2k + 1)!)², quindi ((2k + 1)!)² ≡ 1.</details></li>
+<li>Fai funzionare a mano la scatola dei piccioni per <i class="v">p</i> = 41 e <i class="v">x</i> = 9 (prima verifica che 9² ≡ −1).<details><summary>Risposta</summary>81 = 2·41 − 1. √41 ≈ 6,4. v = 1: 9; v = 2: 18; v = 3: 27 ≡ −14; v = 4: 36 ≡ −5. Quindi u = −5, v = 4: 25 + 16 = 41.</details></li>
+<li>Mostra che 1105 = 5 · 13 · 17 è somma di due quadrati positivi in quattro modi.<details><summary>Risposta</summary>1105 = 4² + 33² = 9² + 32² = 12² + 31² = 23² + 24². Ogni scelta dei segni nel Lemma 10.1, applicato due volte, ne dà uno.</details></li>
+</ol></div>
+<div class="tier"><h3>Cartografo</h3><ol>
+<li><b>Il mulino a vento.</b> Verifica le tre affermazioni della dimostrazione di Zagier: la mappa manda <i class="v">S</i> in <i class="v">S</i>, applicarla due volte restituisce la terna, e (1, 1, <i class="v">k</i>) è il suo unico punto fisso. Poi spiega perché lo scambio deve avere un punto fisso.</li>
+<li><b>Contare gli angoli.</b> Sia <i class="v">r</i>(<i class="v">n</i>) il numero di angoli di piastrella sul cerchio di raggio² <i class="v">n</i> (segni e ordine contano, quindi <i class="v">r</i>(5) = 8). Calcola <i class="v">r</i>(<i class="v">n</i>) per <i class="v">n</i> da 1 a 30 con la missione codice, e confrontalo con 4 volte (numero di divisori ≡ 1 mod 4 meno numero di divisori ≡ 3 mod 4). Enuncia una congettura (è un teorema di Jacobi, 1829).</li>
+<li><b>La discesa di Fermat.</b> Dimostra il Teorema 10.5 in un altro modo: parti da <i class="v">x</i>² + 1 = <i class="v">mp</i> con <i class="v">m</i> &lt; <i class="v">p</i>, e mostra come sostituire <i class="v">m</i> con un moltiplicatore più piccolo, usando il Lemma 10.1, finché <i class="v">m</i> = 1.</li>
+</ol></div>
+</div>
+<!-- story:problem -->
+<div class="box storyp">
+<h3>Problema della storia: l'angolo contraffatto <span class="small">(Navigatore)</span></h3>
+<p>La «dimostrazione» del 1974 della carta V7 venduta dal Mercato finiva con un disegno: la porta di raggio² 2029 che passava per l'angolo di piastrella (10, 43). L'equipaggio di Neto si è messo su quell'angolo, e non è successo niente. Cinquantadue anni dopo, Mateo scopre che 1037² dà resto −1 sull'orologio da 2029.</p>
+<ol><li>(10, 43) sta sul cerchio?<details><summary>Risposta</summary>No: 10² + 43² = 100 + 1849 = 1949, non 2029. Il disegno era sbagliato.</details></li><li>Verifica il numero di Mateo: mostra che 1037² = 530 · 2029 − 1.<details><summary>Risposta</summary>1037² = 1.075.369 e 530 · 2029 = 1.075.370.</details></li><li>La scatola di Lucía: calcola 1037 · 2 sull'orologio da 2029. Perché la risposta è abbastanza piccola, e che scomposizione dà?<details><summary>Risposta</summary>2074 − 2029 = 45. √2029 ≈ 45,04, quindi u = 45, v = 2 stanno nella scatola, e 45² + 2² = 2029 (Teorema 10.5).</details></li><li>Quanti angoli tocca la porta, e perché non può essercene un nono?<details><summary>Risposta</summary>8: (±2, ±45) e (±45, ±2). Un primo si spezza in un solo modo (Proposizione 10.6).</details></li></ol>
+<p class="small">Facoltativo. L'ultimo diario di Ana, subito sotto il Registro, racconta come ce l'ha fatta l'equipaggio, quindi saltarlo non costa niente.</p>
+</div>
+<!-- /story:problem --></div></section>
+<section class="band" id="boss"><div class="wrap"><aside aria-labelledby="boss-h" class="box boss"><span class="nk">Problema boss</span><h3 id="boss-h">La porta del 2029</h3><p>La targa del Caveau dice 2029. Mostra che 2029 è primo e sta nel Libro. Verifica che <i class="v">x</i> = 1037 soddisfa <i class="v">x</i>² ≡ −1 (mod 2029). Poi usa la scatola dei piccioni (Lemma 10.4) per trovare i due quadrati, e dimostra che il cerchio tocca esattamente 8 angoli di piastrella.</p><p class="small">Tutta la classe gioca contro il Caveau: tutti gli equipaggi ci lavorano insieme, e quando tutti ce l'hanno, la porta si apre sulla mappa della classe.</p><details><summary>Soluzioni</summary><p>√2029 ≈ 45,04, e nessun primo fino a 43 divide 2029 (controlla 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43), quindi è primo; 2029 = 4 · 507 + 1. 1037² = 1.075.369 = 530 · 2029 − 1. Per la scatola, √2029 ≈ 45,04, quindi entrambi i numeri devono essere al più 45. La riga <i class="v">v</i> = 1 dà 1037 ≡ −992 (troppo grande); la riga <i class="v">v</i> = 2 dà 2074 ≡ 45, abbastanza piccolo. Quindi <i class="v">u</i> = 45, <i class="v">v</i> = 2 e 45² + 2² = 2025 + 4 = 2029. Per la Proposizione 10.6 questa è l'unica scomposizione in quadrati positivi, quindi gli angoli sono (±2, ±45) e (±45, ±2): 8 in tutto.</p></details></aside></div></section>
+<section class="band alt" id="code"><div class="wrap">
+<h2>Missione codice: le porte in Python <span class="path opt">Facoltativo</span></h2>
+<p>Queste celle eseguono vero Python nel tuo browser. La prima esecuzione carica Python (circa 10 MB, una volta sola). Modifica quello che vuoi ed esegui di nuovo.</p>
+<div id="cells"></div>
+<p aria-live="polite" class="small" id="pystat"></p>
+</div></section>
+<section class="band"><div class="wrap"><div class="box thm"><h3>Laboratorio delle Dimostrazioni</h3><p style="margin:0">Produci nel quaderno ogni teorema di questo capitolo: due porte fanno una porta, la danza delle coppie, la radice quadrata di −1, la scatola dei piccioni e la porta stessa. Ogni ricetta finisce con una relazione di laboratorio. <a class="btn" href="lab.html#ch10">Apri le ricette di questo capitolo</a></p></div></div></section>
+<section class="band alt" id="logbook"><div class="wrap two">
+<div>
+<h2>Registro <span class="path core">Essenziale</span></h2>
+<ul class="log2">
+<li><b>Due porte fanno una porta (10.1):</b> (<i class="v">a</i>² + <i class="v">b</i>²)(<i class="v">c</i>² + <i class="v">d</i>²) = (<i class="v">ac</i> − <i class="v">bd</i>)² + (<i class="v">ad</i> + <i class="v">bc</i>)².</li>
+<li><b>Wilson (10.2):</b> (<i class="v">p</i> − 1)! ≡ −1 (mod <i class="v">p</i>): ogni tacca si accoppia con il suo inverso tranne 1 e −1.</li>
+<li><b>La radice quadrata di −1 (10.3):</b> esiste modulo un primo dispari esattamente quando <i class="v">p</i> ≡ 1 (mod 4), e (2<i class="v">k</i>)! è una di queste.</li>
+<li><b>La scatola dei piccioni (10.4):</b> più coppie che tacche costringono due coppie sulla stessa tacca, e questo dà un <i class="v">u</i> ≡ <i class="v">xv</i> piccolo.</li>
+<li><b>La porta (10.5):</b> ogni primo ≡ 1 (mod 4) è somma di due quadrati. Carta del Caveau V7.</li>
+<li><b>Semestre (10.6, 10.7):</b> un primo si spezza in un solo modo; <i class="v">n</i> è una porta esattamente quando ogni primo ≡ 3 (mod 4) compare con esponente pari.</li>
+</ul>
+</div>
+<div>
+<h3>Profezie aperte in questo capitolo</h3>
+<ul class="log2">
+<li>«Ogni primo del Libro dell'Acqua è somma di due quadrati» (V7): <b>si avvera</b> (Teorema 10.5).</li>
+<li>«Un primo che è somma di due quadrati si spezza in un solo modo»: <b>si avvera</b> (Proposizione 10.6).</li>
+<li>«Il prodotto di due somme di due quadrati è una somma di due quadrati»: <b>si avvera</b> (Lemma 10.1).</li>
+<li>«Se <i class="v">n</i> è somma di due quadrati, lo è anche ogni fattore primo di <i class="v">n</i>»: <b>infranta</b> (9 = 0² + 3²). Riparata dal Teorema 10.7.</li>
+</ul>
+<p class="stage" style="margin-top:16px">Le righe di gesso coprono metà del pavimento. Kevin le legge dalla prima all'ultima e non trova niente di cui dubitare. Da qualche parte sotto le piastrelle, una serratura che aspetta da cinquantadue anni scatta.</p>
+</div>
+</div></section>
+<!-- story:log -->
+<section aria-labelledby="shiplog-h" class="band story" id="shiplog"><div class="wrap two">
+<div class="shiplog">
+<h2 id="shiplog-h">Diario di bordo <span class="path story">Storia</span></h2>
+<p class="logby">Ana · il Caveau, giorno 70</p>
+<p>Il Caveau è una stanza rotonda con un pavimento di piastrelle quadrate, ognuna larga un passo. Al centro c'è un perno d'ottone. Intorno, un cerchio è inciso nella pietra, e il cerchio è la porta. La targa lì accanto dice un solo numero: 2029, il raggio al quadrato.</p><p>La carta V7 era l'ultima ancora sigillata. Ogni primo del Libro è somma di due quadrati. L'equipaggio di Neto ne aveva comprato una dimostrazione. Noi abbiamo scritto la nostra sul pavimento, col gesso, tutti e sei, mentre Neto teneva la lampada.</p><p>Mateo ha trovato un numero che al quadrato fa −1 sull'orologio da 2029: 1037. Lucía ha messo le coppie nelle scatole, e due sono finite nella stessa. Kevin ha controllato ogni riga due volte, non ha trovato niente di cui dubitare, e sembrava quasi deluso. Poi l'ha detto ad alta voce: «Dimostrato.»</p><p>Il cerchio si è illuminato negli otto angoli di piastrella che tocca: 2 in orizzontale e 45 in verticale, e gli altri sette modi di girarlo. La porta si è aperta.</p><p>Neto non si è mosso. Nessuno passa da solo, quindi pensava di restare. Sono tornata indietro a prenderlo. «La regola l'hai fatta tu», gli ho detto. «Nessuno passa da solo.»</p><p>Poi la pioggia. Le strisce pedonali. La pozzanghera, solo una pozzanghera. Il mio telefono diceva 23:52, la stessa notte. Diego stava già chiamando casa. Lucía ha raccolto una bottiglietta d'acqua e ha detto «diciotto» come il nome di un vecchio amico. Mateo ha contato i passi fino alla fermata dell'autobus. Kevin non ha discusso su niente, ed era la prima volta.</p><p>Un vecchio con l'impermeabile stava sotto il lampione, e si infilava in tasca una maschera piegata. Per noi, una notte. Per lui, cinquantadue anni. Ha chiesto che anno fosse. Sofía gliel'ha detto, e poi gli ha dato il suo quaderno.</p><p>«Dentro ci sono tutte le dimostrazioni», ha detto. «Così nessuno te le deve ripetere due volte.»</p><p>Sofía non ci ha mai detto che cosa stava scrivendo. Adesso lo sappiamo. Lo stai leggendo tu.</p>
+</div>
+<aside aria-labelledby="fg-h" class="fguide">
+<h3 id="fg-h">Guida sul campo: Lumache ad anello <span class="small">(segnaangoli)</span></h3>
+<img alt="Acquerello di tre piccole lumache che strisciano in cerchio intorno a un perno d'ottone su un pavimento di piastrelle quadrate. La lumaca sul cerchio di raggio² 5 ha lasciato 8 puntini luminosi sugli angoli delle piastrelle, quella sul raggio² 25 ne ha lasciati 12, e quella sul raggio² 21 nessuno." height="800" loading="lazy" src="../art/creature10.jpg" width="1200">
+<p>Lumache del pavimento del Caveau. Una lumaca fa un giro intorno al perno sul cerchio di raggio² <i class="v">n</i> e lascia un puntino luminoso su ogni angolo di piastrella che attraversa: ogni angolo (<i class="v">x</i>, <i class="v">y</i>) con <i class="v">x</i>² + <i class="v">y</i>² = <i class="v">n</i>. Alcune lumache attraversano tutto il pavimento senza lasciare nemmeno un puntino.</p>
+<ol><li>Quanti puntini lascia la lumaca sul raggio² 25?<details><summary>Risposta</summary>12: (±5, 0), (0, ±5), (±3, ±4) e (±4, ±3), perché 25 = 0² + 5² = 3² + 4².</details></li><li>Perché la lumaca sul raggio² 21 non ne lascia nessuno?<details><summary>Risposta</summary>21 = 3·7, e i primi 3 e 7 sono ≡ 3 (mod 4) e compaiono una volta sola (Teorema 10.7).</details></li><li>Una lumaca percorre la porta del Caveau, raggio² 2029. Quanti puntini?<details><summary>Risposta</summary>8: 2029 = 2² + 45² in un solo modo (Proposizione 10.6), quindi (±2, ±45) e (±45, ±2).</details></li></ol>
+</aside>
+</div></section>
+<!-- /story:log -->
+<section class="band"><div class="wrap pager"><a href="ch9.html">← Capitolo 9: Maree Segrete</a><a href="index.html">Indice</a><a href="journal.html">Il tuo diario di viaggio →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds, Capitolo 10 · bozza · UCI Math CEO<br><span class="credit">Stile ad acquerello ispirato alle illustrazioni di Roberto Forero per Math CEO.</span></div></footer>
+<script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="book.js?v=d82a0d4aa5"></script>
+<script src="hands.js?v=a399e3dae4"></script>
+<script>
+{
+const {$,esc}=MW;
+const isPrime=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
+const isqrt=n=>{let r=Math.floor(Math.sqrt(n));while(r*r>n)r--;while((r+1)*(r+1)<=n)r++;return r};
+/* all splits n = a² + b² with 0 <= a <= b */
+const splits=n=>{const out=[];for(let a=0;2*a*a<=n;a++){const b=isqrt(n-a*a);if(b*b===n-a*a)out.push([a,b])}return out};
+/* number of lattice points on x² + y² = n */
+const corners=n=>splits(n).reduce((s,[a,b])=>s+(a===0?4:a===b?4:8),0);
+function fac(n){const f=[];for(let p=2;p*p<=n;p++){let e=0;while(n%p===0){n/=p;e++}if(e)f.push([p,e])}if(n>1)f.push([n,1]);return f}
+const fstr=f=>f.map(([p,e])=>e>1?`${p}^${e}`:String(p)).join(' · ');
+const int=(id,lo,hi,def)=>{let v=parseInt($(id).value,10);if(!Number.isFinite(v))v=def;v=Math.max(lo,Math.min(hi,v));$(id).value=v;return v};
+
+/* ---------- the door circle ---------- */
+function doorDraw(n){
+  const R=Math.sqrt(n),G=Math.max(3,Math.ceil(R)+1),c=200,sc=180/G;
+  const P=(x,y)=>[c+x*sc,c-y*sc];let s='';
+  if(G<=26){for(let k=-G;k<=G;k++){const [x1,y1]=P(k,-G),[x2,y2]=P(k,G),[x3,y3]=P(-G,k),[x4,y4]=P(G,k);
+    s+=`<line class="tile" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line class="tile" x1="${x3}" y1="${y3}" x2="${x4}" y2="${y4}"/>`}}
+  else{for(let k=-G;k<=G;k+=5){const [x1,y1]=P(k,-G),[x2,y2]=P(k,G),[x3,y3]=P(-G,k),[x4,y4]=P(G,k);
+    s+=`<line class="tile" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line class="tile" x1="${x3}" y1="${y3}" x2="${x4}" y2="${y4}"/>`}}
+  s+=`<line class="axis" x1="${c-G*sc}" y1="${c}" x2="${c+G*sc}" y2="${c}"/><line class="axis" x1="${c}" y1="${c-G*sc}" x2="${c}" y2="${c+G*sc}"/>`;
+  const sp=splits(n),lit=sp.length>0;
+  s+=`<circle class="ring${lit?'':' dark'}" cx="${c}" cy="${c}" r="${R*sc}"/>`;
+  const pts=[];for(const [a,b] of sp)for(const [x,y] of [[a,b],[b,a]])for(const sx of [1,-1])for(const sy of [1,-1]){const k=`${sx*x},${sy*y}`;if(!pts.includes(k))pts.push(k)}
+  const r=Math.max(3.5,Math.min(7,sc*0.35));
+  for(const k of pts){const [x,y]=k.split(',').map(Number);const [px,py]=P(x,y);s+=`<circle class="hit" cx="${px}" cy="${py}" r="${r}"/>`}
+  s+=`<circle class="pin" cx="${c}" cy="${c}" r="4"/>`;
+  if(sp.length){const [a,b]=sp[sp.length-1];const [px,py]=P(a,b);s+=`<text x="${Math.min(px+8,330)}" y="${Math.max(py-8,14)}">(${a}, ${b})</text>`}
+  $('#dsvg').innerHTML=s;
+  $('#dsvg').setAttribute('aria-label',`Cerchio della porta di raggio al quadrato ${n}. `+(lit?`Passa per ${pts.length} angoli di piastrella.`:'Non passa per nessun angolo di piastrella.'));
+  const PRIME_WORD='(un numero primo)';
+  const f=fac(n);let t=`n = ${n}`+(n>1&&!isPrime(n)?` = ${fstr(f)}`:'')+(isPrime(n)?' '+PRIME_WORD:'')+`, n mod 4 = ${n%4}.\n`;
+  if(lit)t+=`Illuminato: `+sp.map(([a,b])=>`${n} = ${a}² + ${b}²`).join(', ')+`.\nIl cerchio tocca ${pts.length} angoli di piastrella.`;
+  else{t+='Al buio: nessun angolo di piastrella sta su questo cerchio.';const bad=f.find(([p,e])=>p%4===3&&e%2===1);if(n%4===3)t+='\nSull\'orologio da 4 vale 3, e una somma di due quadrati non lo è mai.';else if(bad)t+=`\nIl primo ${bad[0]} ≡ 3 (mod 4) lo divide ${bad[1]===1?'una volta':bad[1]+' volte'}.`}
+  $('#dstat').textContent=t}
+function dSet(){doorDraw(int('#dn',1,2500,25))}
+$('#dn').addEventListener('change',dSet);$('#dn').addEventListener('input',()=>{const v=parseInt($('#dn').value,10);if(v>=1&&v<=2500)doorDraw(v)});
+$('#dnext').addEventListener('click',()=>{let n=int('#dn',1,2500,25);do n++;while(n<2500&&!splits(n).length);$('#dn').value=n;dSet()});
+$('#dprev').addEventListener('click',()=>{let n=int('#dn',1,2500,25);do n--;while(n>1&&!splits(n).length);$('#dn').value=Math.max(1,n);dSet()});
+$('#dprime').addEventListener('click',()=>{let n=int('#dn',1,2500,25);do n++;while(n<2500&&!isPrime(n));$('#dn').value=n;dSet()});
+$('#d2029').addEventListener('click',()=>{$('#dn').value=2029;dSet()});
+dSet();
+
+/* ---------- register ---------- */
+{const lit=[],dark=[];for(let p=2;p<200;p++)if(isPrime(p)){const s=splits(p);(s.length?lit:dark).push(s.length?`${p} = ${s[0][0]}² + ${s[0][1]}²`:String(p))}
+ $('#dreg').innerHTML=`<div><h4>Si illuminano (${lit.length})</h4><ul>${lit.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>Restano al buio (${dark.length})</h4><ul>${dark.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`}
+
+/* ---------- prophecies ---------- */
+MW.cards($('#cards'),[
+ {id:'p101',t:'Ogni primo del Libro dell\'Acqua (ogni primo che diviso per 4 dà resto 1) è somma di due quadrati. È la carta del Caveau V7.',s:'Si risolverà con il Teorema 10.5'},
+ {id:'p102',t:'Un primo che è somma di due quadrati di interi positivi si può spezzare in un solo modo, a meno dell\'ordine.',s:'Si risolverà con la Proposizione 10.6'},
+ {id:'p103',t:'Il prodotto di due somme di due quadrati è ancora una somma di due quadrati.',s:'Si risolverà con il Lemma 10.1'},
+ {id:'p104',t:'Se n è somma di due quadrati, allora lo è anche ogni fattore primo di n.',s:'Si risolverà con il Teorema 10.7'}],'mw-ch10',i=>'Profezia 10.'+(i+1));
+
+/* ---------- open a door ---------- */
+const mulm=(a,b,m)=>Number(BigInt(a)*BigInt(b)%BigInt(m));
+$('#ogo').addEventListener('click',()=>{const t=$('#op').value.replace(/[\s,]/g,'');$('#otab').innerHTML='';
+  if(!/^\d{1,7}$/.test(t)){$('#ores').textContent='Scrivi un numero intero fino a circa un milione.';return}
+  const p=+t;if(p>2000000){$('#ores').textContent='Fino a circa un milione, per favore: il fattoriale diventa lento.';return}
+  if(!isPrime(p)){$('#ores').textContent=`${p} non è primo${p>1?` (${fstr(fac(p))})`:''}. La dimostrazione della porta vale per i primi; al resto ci pensa il Teorema 10.7.`;return}
+  if(p===2){$('#ores').textContent='2 = 1² + 1². L\'unico primo pari apre la sua porta da solo.';return}
+  if(p%4===3){$('#ores').textContent=`${p} ≡ 3 (mod 4): non esiste nessuna radice quadrata di −1 (Proposizione 8.5), e nemmeno una scomposizione (Proposizione 6.4). Questa porta resta chiusa.`;return}
+  const k=(p-1)/4;let x=1;for(let j=2;j<=2*k;j++)x=mulm(x,j,p);
+  const m=isqrt(p);let rows='<tr><th scope="col">v</th><th scope="col">xv mod p</th><th scope="col">come −p/2 … p/2</th><th scope="col">piccolo?</th></tr>',found=null,shown=0;
+  for(let v=1;v<=m;v++){let w=mulm(x,v,p);const sw=w>p/2?w-p:w;const ok=Math.abs(sw)<=m;
+    if(shown<12||ok){rows+=`<tr${ok?' class="win"':''}><td>${v}</td><td>${w}</td><td>${sw}</td><td>${ok?'sì':'no'}</td></tr>`;shown++}
+    else if(shown===12){rows+='<tr><td colspan="4">…</td></tr>';shown++}
+    if(ok){found=[sw,v];break}}
+  $('#otab').innerHTML=rows;
+  let s=`${p} = 4 · ${k} + 1, quindi x = (2·${k})! = ${2*k}! ≡ ${x} (mod ${p}).\nVerifica: ${x}² ≡ ${mulm(x,x,p)} ≡ −1.\n√${p} ≈ ${Math.sqrt(p).toFixed(2)}, quindi la scatola permette |u|, |v| ≤ ${m}.`;
+  if(found){const [u,v]=found;s+=`\nu = ${u}, v = ${v}: u² + v² = ${u*u} + ${v*v} = ${u*u+v*v}. La porta si apre: ${p} = ${Math.abs(u)}² + ${v}².`}
+  $('#ores').textContent=s});
+$('#ogo').click();
+
+/* ---------- vault table ---------- */
+{const V=[['V1','Il prodotto di due pesi del Libro sta nel Libro.','Teorema 1.3',1],['V2','Due Libri qualsiasi si incontrano: hanno almeno un peso in comune.','Teorema 2.3 (4n + 1 e 4n + 3 non si incontrano mai)',0],['V3','Ogni peso si può bilanciare con pesi di ossigeno (5) e di azoto (7).','Corollario 3.3',1],['V4','Oltre un certo peso, ogni peso si può costruire con atomi di ossigeno (5) e di azoto (7).','Corollario 4.4 (oltre 23)',1],['V5','Ogni peso del Libro si scompone in primi del Libro in un solo modo.','441 = 9 · 49 = 21 · 21',0],['V6','Ogni data dello Tzolk’in prima o poi incontra ogni data dello Haab’.','Proposizione 7.5',0],['V7','Ogni numero primo del Libro dell\'Acqua è somma di due quadrati.','Teorema 10.5',1]];
+ $('#vtab').innerHTML+=V.map(([c,t,s,ok])=>`<tr><td>${c}</td><td>${esc(t)}</td><td><span class="${ok?'ok':'no'}">${ok?'Si avvera':'Infranta'}</span> · ${esc(s)}</td></tr>`).join('')}
+
+/* ---------- windmill ---------- */
+function zag([x,y,z]){if(x<y-z)return[x+2*z,z,y-x-z];if(x<2*y)return[2*y-x,y,x-y+z];return[x-2*y,x-y+z,y]}
+$('#wgo').addEventListener('click',()=>{const p=int('#wp',5,397,13);
+  if(!isPrime(p)||p%4!==1){$('#wout').textContent=`${p} non è un primo del Libro. Prova 5, 13, 17, 29, …`;return}
+  const S=[];for(let x=1;x*x<p;x+=2){const r=(p-x*x)/4;for(let y=1;y<=r;y++)if(r%y===0)S.push([x,y,r/y])}
+  const key=t=>t.join(','),done=new Set();const lines=[];let fixed=null,swap=null;
+  for(const t of S){if(done.has(key(t)))continue;const u=zag(t);done.add(key(t));done.add(key(u));
+    if(key(u)===key(t))fixed=t;else if(lines.length<10)lines.push(`(${t}) ↔ (${u})`)}
+  for(const t of S)if(t[1]===t[2])swap=t;
+  let s=`S ha ${S.length} terne (x dispari, x² + 4yz = ${p}).\nIl mulino a vento le accoppia`+(S.length>21?' (prime 10 coppie):':':')+'\n'+lines.join('\n');
+  if(fixed)s+=`\nDa sola: (${fixed}), l'unico punto fisso.`;
+  if(swap)s+=`\nQuindi il numero è dispari, e lo scambio y ↔ z deve fissare una terna: (${swap}), che dà ${p} = ${swap[0]}² + (2·${swap[1]})² = ${swap[0]}² + ${2*swap[1]}².`;
+  $('#wout').textContent=s});
+$('#wgo').click();
+
+/* ---------- arena: the last weigh-in ---------- */
+const AR={room:0,neto:0,n:0,done:true,hinted:false,i:0};
+const POOL=[];for(let n=10;n<=500;n++)POOL.push(n);
+function aNext(){AR.i++;AR.n=AR.i>=8?1105:POOL[Math.floor(Math.random()*POOL.length)];AR.done=false;AR.hinted=false;
+  $('#anum').textContent=AR.n;$('#aa').value='';$('#ab').value='';$('#aq').value='';$('#astat').textContent=`Neto dice ${AR.n}. Spezzalo, oppure grida «¡Imposible!» con una motivazione.`}
+function score(){$('#aroom').textContent=AR.room;$('#aneto').textContent=AR.neto}
+function log(t){const li=document.createElement('li');li.textContent=t;$('#alog').prepend(li)}
+$('#asplit').addEventListener('click',()=>{if(AR.done){aNext();return}const a=parseInt($('#aa').value,10),b=parseInt($('#ab').value,10);
+  if(!Number.isFinite(a)||!Number.isFinite(b)){$('#astat').textContent='Prima scrivi a e b.';return}
+  if(a*a+b*b===AR.n){AR.room+=2;AR.done=true;$('#astat').textContent=`${a}² + ${b}² = ${a*a} + ${b*b} = ${AR.n}. La classe segna 2.`;log(`${AR.n} = ${a}² + ${b}²: classe +2`)}
+  else{AR.neto+=3;AR.done=true;const sp=splits(AR.n);$('#astat').textContent=`${a}² + ${b}² = ${a*a+b*b}, non ${AR.n}. Neto segna 3.`+(sp.length?` (Una scomposizione: ${sp[0][0]}² + ${sp[0][1]}².)`:` (In realtà ${AR.n} non ha nessuna scomposizione.)`);log(`${AR.n}: scomposizione sbagliata, Neto +3`)}
+  score()});
+$('#aimp').addEventListener('click',()=>{if(AR.done){aNext();return}const q=parseInt($('#aq').value,10),n=AR.n,sp=splits(n);
+  if(sp.length){AR.neto+=3;AR.done=true;$('#astat').textContent=`¡Posible! ${n} = ${sp[0][0]}² + ${sp[0][1]}². Neto segna 3.`;log(`${n}: dichiarato impossibile, Neto +3`);score();return}
+  let e=0,m=n;if(q>1)while(m%q===0){m/=q;e++}
+  const good=(q===4&&n%4===3)||(q>2&&isPrime(q)&&q%4===3&&e%2===1);
+  if(good){AR.room+=3;$('#astat').textContent=q===4?`${n} ≡ 3 (mod 4): lì i quadrati sono 0 o 1, quindi due quadrati non fanno mai 3. La classe segna 3.`:`${q} ≡ 3 (mod 4) divide ${n} ${e===1?'una volta':e+' volte'}, una potenza dispari (Teorema 10.7). La classe segna 3.`;log(`${n}: ¡Imposible! (${q}) classe +3`)}
+  else{AR.room+=1;$('#astat').textContent=`Giusto, ${n} non ha nessuna scomposizione, ma quella motivazione non lo dimostra. La classe segna 1. Una motivazione che funziona: `+(n%4===3?'4 (è 3 sull\'orologio da 4).':`${fac(n).find(([p,k])=>p%4===3&&k%2===1)[0]}.`);log(`${n}: impossibile, motivazione debole, classe +1`)}
+  AR.done=true;score()});
+$('#anext').addEventListener('click',aNext);
+$('#ahint').addEventListener('click',()=>{if(AR.done||AR.hinted)return;AR.hinted=true;AR.neto+=1;score();$('#astat').textContent=`Lucía: ${AR.n} = ${fstr(fac(AR.n))}. (Neto segna 1.)`});
+aNext();
+
+/* ---------- code quest ---------- */
+const CELLS=[
+{t:'Cella 1 · Quali numeri si illuminano?',c:`from math import isqrt
+
+def splits(n):
+    return [(a, isqrt(n - a*a)) for a in range(isqrt(n // 2) + 1)
+            if isqrt(n - a*a) ** 2 == n - a*a]
+
+def is_prime(n):
+    return n > 1 and all(n % k for k in range(2, isqrt(n) + 1))
+
+for p in [p for p in range(2, 120) if is_prime(p)]:
+    print(p, p % 4, splits(p))`},
+{t:'Cella 2 · Apri una porta: Wilson, poi la scatola',c:`from math import isqrt, factorial
+
+p = 2029
+k = (p - 1) // 4
+x = factorial(2 * k) % p          # Corollary 10.3
+print("x =", x, " x^2 mod p =", x * x % p)
+
+m = isqrt(p)
+for v in range(1, m + 1):         # Lemma 10.4, one row at a time
+    u = x * v % p
+    if u > p // 2:
+        u -= p
+    if abs(u) <= m:
+        print("u =", u, " v =", v, " u^2 + v^2 =", u*u + v*v)
+        break`},
+{t:'Cella 3 · Una radice quadrata di −1 più veloce',c:`import random
+
+def sqrt_minus_one(p):
+    while True:
+        a = random.randrange(2, p - 1)
+        x = pow(a, (p - 1) // 4, p)   # fast powers (Proposition 8.8)
+        if x * x % p == p - 1:
+            return x
+
+p = 1000000000000000000000000000057   # a 31-digit prime in the Book
+x = sqrt_minus_one(p)
+print(x, (x * x + 1) % p)`},
+{t:'Cella 4 · Contare gli angoli: r(n)',c:`from math import isqrt
+
+def r(n):                     # tile corners on the circle x^2 + y^2 = n
+    return sum(1 for x in range(-isqrt(n), isqrt(n) + 1)
+                 for y in range(-isqrt(n), isqrt(n) + 1) if x*x + y*y == n)
+
+def jacobi(n):                # 4 (d1 - d3): Cartographer problem 2
+    d = [k for k in range(1, n + 1) if n % k == 0]
+    return 4 * (sum(k % 4 == 1 for k in d) - sum(k % 4 == 3 for k in d))
+
+for n in range(1, 31):
+    print(n, r(n), jacobi(n))`}];
+MW.cells($('#cells'),CELLS,{status:$('#pystat')});
+window.CH10={splits,corners,doorDraw};
+}
+</script>
+<script src="whatif.js?v=ca893fea99"></script>
+<script src="whatif-ch10.js?v=981b2b6936"></script>
+<script src="notes.js?v=a53f3edce1"></script>
+<script src="practice.js?v=1c3c0f3088"></script>
+</body>
+</html>

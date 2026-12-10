@@ -1,6 +1,7 @@
 /* Modular Worlds · Proof Lab notebook recipes.
-   One recipe per theorem of Chapters 0–9 that the flask bench does not already produce.
+   One recipe per theorem of Chapters 0–10 that the flask bench does not already produce.
    Each step: [statement, reason, [[wrong statement, Kevin's feedback], ...]].
+   English only (i18n:no-es-pairs): editions translate it through i18n catalogs.
    kevin: [question, right answer, [[wrong answer, feedback], ...]]: one inspection question after the last step.
    dist: the Distillate (the proof in plain words). Wrong reasons are drawn from the other steps of the same proof. */
 window.MW_NB=[
@@ -55,8 +56,8 @@ window.MW_NB=[
   ["n = 3k, n = 3k + 1 ou n = 3k + 2 para algum inteiro k.","Algoritmo da divisão com b = 3: o resto é 0, 1 ou 2",[["n = 3k ou n = 3k + 1.","Isso deixa de fora 2, 5, 8, …: resto 2 também é possível."],["n = 3k + 1 ou n = 3k − 1.","Isso deixa de fora os múltiplos de 3."]]],
   ["Se n = 3k, então n² = 9k² = 3(3k²): sobra 0.","Álgebra; 3k² é um inteiro",[["Se n = 3k, então n² = 3k²: sobra 0.","(3k)² = 9k², não 3k². A sobra até coincide, mas a álgebra está errada."],["Se n = 3k, então n² deixa 1.","9k² é 3 vezes 3k²: não sobra nada."]]],
   ["Se n = 3k + 1, então n² = 9k² + 6k + 1 = 3(3k² + 2k) + 1: sobra 1.","Expanda (3k + 1)²",[["Se n = 3k + 1, então n² = 9k² + 1.","(3k + 1)² também tem o termo do meio 6k."],["Se n = 3k + 1, então n² deixa 2.","9k² + 6k é múltiplo de 3, então a sobra é o 1."]]],
-  ["Se n = 3k + 2, então n² = 9k² + 12k + 4 = 3(3k² + 4k + 1) + 1: sobra 1.","Expanda (3k + 2)², e 4 = 3 + 1",[["Se n = 3k + 2, então n² deixa 4.","4 é mais que 3: cabe mais um trio, e sobra 1."],["Se n = 3k + 2, então n² deixa 2.","Expand: 9k² + 12k + 4 = 3(3k² + 4k + 1) + 1."]]],
-  ["Então todo quadrado deixa 0 ou 1, nunca 2. E se 3 | n², só o caso n = 3k é possível, então 3 | n.","Os três casos cobrem todos os inteiros",[["Então se 3 | n, então 3 | n².","Verdade, mas essa é a direção fácil. A afirmação é que 3 | n² obriga 3 | n."],["Então todo quadrado é múltiplo de 3.","4 = 2² leaves 1."]]]],
+  ["Se n = 3k + 2, então n² = 9k² + 12k + 4 = 3(3k² + 4k + 1) + 1: sobra 1.","Expanda (3k + 2)², e 4 = 3 + 1",[["Se n = 3k + 2, então n² deixa 4.","4 é mais que 3: cabe mais um trio, e sobra 1."],["Se n = 3k + 2, então n² deixa 2.","Expanda: 9k² + 12k + 4 = 3(3k² + 4k + 1) + 1."]]],
+  ["Então todo quadrado deixa 0 ou 1, nunca 2. E se 3 | n², só o caso n = 3k é possível, então 3 | n.","Os três casos cobrem todos os inteiros",[["Então se 3 | n, então 3 | n².","Verdade, mas essa é a direção fácil. A afirmação é que 3 | n² obriga 3 | n."],["Então todo quadrado é múltiplo de 3.","4 = 2² deixa resto 1."]]]],
  kevin:["Por que basta conferir três casos?","Todo inteiro deixa exatamente um dos restos 0, 1, 2 quando dividido por 3.",[["Porque conferimos n = 1, 2, 3 e funcionou.","Três exemplos não demonstram nada. Os casos 3k, 3k + 1 e 3k + 2 cobrem, cada um, infinitos números."]]],
  dist:"Todo número é trios completos mais 0, 1 ou 2 a mais. Eleve cada tipo ao quadrado: trios completos continuam completos, e um ou dois a mais deixam, nos dois casos, exatamente um a mais. Então nenhum quadrado deixa dois, e um quadrado que é múltiplo de 3 veio de um múltiplo de 3."},
 
@@ -87,8 +88,8 @@ window.MW_NB=[
  stmt:"O produto de dois pesos do Livro é um peso do Livro.",given:"Dois pesos no Livro da Água",
  steps:[
   ["Sejam os pesos 4m + 1 e 4n + 1 com m, n ≥ 2.","Teorema 1.2",[["Sejam os dois pesos 4m + 1.","A mesma letra duas vezes só cobre um peso vezes ele mesmo, como 9 × 9."],["Sejam os pesos 4m e 4n.","Os pesos do Livro são um a mais que um múltiplo de 4."]]],
-  ["(4m + 1)(4n + 1) = 16mn + 4m + 4n + 1 = 4(4mn + m + n) + 1.","Expanda o produto (propriedade distributiva)",[["(4m + 1)(4n + 1) = 16mn + 1.","Faltam os termos cruzados 4m e 4n."],["(4m + 1)(4n + 1) = 4mn + 1.","Expand fully: 16mn + 4m + 4n + 1."]]],
-  ["4mn + m + n ≥ 16 + 2 + 2 ≥ 2.","m, n ≥ 2",[["4mn + m + n é um inteiro, e isso basta.","O Teorema 1.2 também precisa que ele seja no mínimo 2."],["4mn + m + n ≥ 2 porque é positivo.","Positive only means ≥ 1. Use m, n ≥ 2."]]],
+  ["(4m + 1)(4n + 1) = 16mn + 4m + 4n + 1 = 4(4mn + m + n) + 1.","Expanda o produto (propriedade distributiva)",[["(4m + 1)(4n + 1) = 16mn + 1.","Faltam os termos cruzados 4m e 4n."],["(4m + 1)(4n + 1) = 4mn + 1.","Expanda tudo: 16mn + 4m + 4n + 1."]]],
+  ["4mn + m + n ≥ 16 + 2 + 2 ≥ 2.","m, n ≥ 2",[["4mn + m + n é um inteiro, e isso basta.","O Teorema 1.2 também precisa que ele seja no mínimo 2."],["4mn + m + n ≥ 2 porque é positivo.","Positivo só significa ≥ 1. Use m, n ≥ 2."]]],
   ["Então o produto está no Livro.","Teorema 1.2 com 4mn + m + n no lugar de m",[["Então o produto é múltiplo de 4.","Ele é um a mais que um múltiplo de 4."],["Então o produto é um primo do Livro.","9 × 13 = 117 está no Livro, mas é um produto de dois pesos do Livro."]]]],
  kevin:["Isso parece Ímpar × ímpar do Capítulo 0. O que mudou?","Caixas de 4 em vez de pares, e uma conferência de que o resultado é no mínimo 9.",[["Nada: um produto de números ímpares é ímpar, então está no Livro.","Ser ímpar não basta: 3 é ímpar, mas não está no Livro. O Livro precisa de sobra 1 em caixas de 4."]]],
  dist:"Cada peso é uma pilha de quatros mais um. Na multiplicação, toda parte que toca um quatro continua feita de quatros, e só os dois uns se encontram, dando um. Então o produto é uma pilha de quatros mais um, e grande o bastante para estar no Livro."},
@@ -99,7 +100,7 @@ window.MW_NB=[
  steps:[
   ["Seja M um múltiplo comum qualquer de a e b.","Preparação",[["Seja M = L.","Aí não há nada a demonstrar. M tem que ser um múltiplo comum qualquer."],["Seja M = ab.","ab é um múltiplo comum. A afirmação é sobre todos eles."]]],
   ["Divida: M = qL + r com 0 ≤ r < L.","Algoritmo da divisão (Teorema 1.1)",[["Divida: L = qM + r.","Queremos encaixar cópias de L em M, então divida M por L."],["M = qL, porque L divide todo múltiplo comum.","Essa é a própria afirmação: circular."]]],
-  ["a e b dividem M e qL, então os dois dividem r = M − qL.","Um divisor comum de dois números divide a diferença deles (caixas se somam)",[["a e b dividem r porque r < L.","Being small says nothing about divisibility."],["Só a divide r.","O mesmo argumento funciona para b."]]],
+  ["a e b dividem M e qL, então os dois dividem r = M − qL.","Um divisor comum de dois números divide a diferença deles (caixas se somam)",[["a e b dividem r porque r < L.","Ser pequeno não diz nada sobre divisibilidade."],["Só a divide r.","O mesmo argumento funciona para b."]]],
   ["Então r é um múltiplo comum de a e b com 0 ≤ r < L. Se r > 0, ele seria um múltiplo comum positivo menor que L.","L é o menor múltiplo comum positivo (definição de mmc)",[["Então r = L.","r < L, strictly."],["Então r é negativo.","O algoritmo da divisão dá r ≥ 0."]]],
   ["Então r = 0, e M = qL: L divide M.","Definição de divide",[["Então M = L.","M = qL, e q pode ser qualquer coisa: M = 3L está ótimo."],["Então L divide r, mas talvez não M.","Com r = 0, M = qL é múltiplo de L."]]]],
  kevin:["Por que usar L e não algum outro múltiplo comum?","Porque L é o menor positivo: é isso que torna impossível uma sobra positiva menor.",[["Porque L = ab.","mmc(4, 6) = 12, não 24."]]],
@@ -109,7 +110,7 @@ window.MW_NB=[
  stmt:"Se x está em dois Livros de passos d e e, então os pesos compartilhados de x em diante são exatamente x, x + L, x + 2L, …, onde L = mmc(d, e).",given:"x está no Livro de passo d e no Livro de passo e",
  steps:[
   ["Seja y ≥ x. Então y está no Livro-d exatamente quando d | y − x.","x está no Livro-d e y vem depois dele, então de x em diante o Livro-d é x, x + d, x + 2d, …",[["y está no Livro-d exatamente quando d | y.","O Livro não começa em 0. Meça a partir de x, um peso que já está nele."],["y está no Livro-d exatamente quando y − x = d.","y − x pode ser qualquer múltiplo de d: d, 2d, 3d, …"]]],
-  ["Da mesma forma, y está no Livro-e exatamente quando e | y − x.","A mesma razão, para o Livro-e",[["y está no Livro-e exatamente quando d | y − x.","O Livro-e anda em passos de e."],["y está no Livro-e exatamente quando e | y.","Measure from x, as before."]]],
+  ["Da mesma forma, y está no Livro-e exatamente quando e | y − x.","A mesma razão, para o Livro-e",[["y está no Livro-e exatamente quando d | y − x.","O Livro-e anda em passos de e."],["y está no Livro-e exatamente quando e | y.","Meça a partir de x, como antes."]]],
   ["Então y está nos dois Livros exatamente quando y − x é um múltiplo comum de d e e.","Definição de múltiplo comum",[["…exatamente quando y − x = de.","de é um múltiplo comum; há outros, e menores."],["…exatamente quando y − x = d + e.","Múltiplos comuns, não somas."]]],
   ["Isso acontece exatamente quando L | y − x, ou seja, quando y é x, x + L, x + 2L, …","Teorema 2.1 para uma direção; d | L e e | L para a outra",[["…exatamente quando y − x = L.","Todo múltiplo de L funciona: 2L, 3L, …"],["…exatamente quando de | y − x.","Para d = 4 e e = 6, 12 | y − x basta. 24 não é necessário."]]]],
  kevin:["A última linha é um “exatamente quando”. Qual direção o Teorema 2.1 dá, e de onde vem a outra?","Teorema 2.1: um múltiplo comum é múltiplo de L. Na outra direção: um múltiplo de L é múltiplo de d e de e, porque d | L e e | L.",[["O Teorema 2.1 dá as duas direções.","Ele só diz que todo múltiplo comum é múltiplo de L. A recíproca é caixas de caixas."]]],
@@ -119,9 +120,9 @@ window.MW_NB=[
  stmt:"Se os Livros de inícios s, t e passos d, e compartilham um peso, então mdc(d, e) divide s − t.",given:"Os Livros s, s + d, s + 2d, … e t, t + e, t + 2e, … compartilham um peso",
  steps:[
   ["s + id = t + je para alguns inteiros i, j.","Todo peso do primeiro Livro é s + id, todo peso do segundo é t + je",[["s + id = t + id.","Livros diferentes podem dar números diferentes de passos: use duas letras."],["s = t.","Compartilhar um peso não quer dizer compartilhar um início."]]],
-  ["Então s − t = je − id.","Reorganize",[["Então s − t = (j − i)(e − d).","Rearrange carefully: s − t = je − id."],["Então s − t = id − je.","Confira o sinal: s − t = je − id."]]],
+  ["Então s − t = je − id.","Reorganize",[["Então s − t = (j − i)(e − d).","Reorganize com cuidado: s − t = je − id."],["Então s − t = id − je.","Confira o sinal: s − t = je − id."]]],
   ["Seja g = mdc(d, e). Então g | d e g | e.","Definição de mdc",[["Então g | s e g | t.","g é construído a partir dos passos d e e, não dos inícios."],["Então g = de.","mdc(4, 6) = 2, não 24."]]],
-  ["Então g divide je − id = s − t.","Misturando caixas (Teorema 0.5)",[["Então g = s − t.","g divide s − t; não precisa ser igual. Dividir não é ser igual."],["Então s − t divide g.","Backwards: g divides s − t."]]],
+  ["Então g divide je − id = s − t.","Misturando caixas (Teorema 0.5)",[["Então g = s − t.","g divide s − t; não precisa ser igual. Dividir não é ser igual."],["Então s − t divide g.","Ao contrário: g divide s − t."]]],
   ["Contrapositiva: se mdc(d, e) não divide s − t, os Livros nunca se encontram.","“P implica Q” é equivalente a “não Q implica não P”",[["Recíproca: se mdc(d, e) divide s − t, os Livros se encontram.","Essa é a recíproca. Ela é verdadeira (Teorema 7.3), mas esta demonstração não a mostra."],["Se mdc(d, e) divide s − t, os Livros nunca se encontram.","Ao contrário. O teste detecta o “nunca” quando g não divide."]]]],
  kevin:["Por que os Livros 4n + 1 e 4n + 3 nunca se encontram?","mdc(4, 4) = 4 não divide 1 − 3 = −2.",[["Porque 1 e 3 são ambos ímpares.","Inícios ímpares podem se encontrar: 4n + 1 e 6n + 3 compartilham o 9."]]],
  dist:"Se dois Livros compartilham um peso, a diferença dos seus inícios é feita de passos dos dois Livros. Tudo o que divide os dois passos divide essa diferença. Então, se o mdc dos passos não divide a diferença dos inícios, os Livros nunca podem se encontrar."},
@@ -130,10 +131,10 @@ window.MW_NB=[
 {id:"n3f",chn:3,ref:"Lema 3.1",title:"O lema da forja, as duas metades",method:"Mesmos divisores, mesmo maior divisor",
  stmt:"Se a = qb + r, então mdc(a, b) = mdc(b, r).",given:"a, b, q, r são inteiros com a = qb + r",
  steps:[
-  ["Seja d um divisor comum qualquer de a e b.","Preparação: compare os divisores comuns dos dois pares",[["Seja d = mdc(a, b).","Comece com um divisor comum qualquer; depois os maiores vão coincidir."],["Seja d um divisor qualquer de a.","d must divide b too."]]],
-  ["Então d divide a − qb = r.","Misturando caixas: d | a e d | b dão d | a · 1 + b · (−q)",[["Então d divide a + b = r.","r = a − qb."],["Então r divide d.","Backwards: d divides r."]]],
-  ["Reciprocamente, seja d um divisor comum qualquer de b e r. Então d divide qb + r = a.","Misturando caixas de novo (a receita do lema da forja na bancada)",[["Reciprocamente, todo divisor de r divide a.","d também tem que dividir b: 3 divide r = 3, mas não a = 7 = 2 · 2 + 3."],["Reciprocamente, d divide a porque d ≤ a.","Size says nothing about divisibility."]]],
-  ["Então os pares (a, b) e (b, r) têm exatamente os mesmos divisores comuns.","As duas linhas anteriores",[["Então a = r.","Mesmos divisores, não mesmos números."],["Então mdc(a, b) divide mdc(b, r), mas talvez não o contrário.","Both directions were shown."]]],
+  ["Seja d um divisor comum qualquer de a e b.","Preparação: compare os divisores comuns dos dois pares",[["Seja d = mdc(a, b).","Comece com um divisor comum qualquer; depois os maiores vão coincidir."],["Seja d um divisor qualquer de a.","d também precisa dividir b."]]],
+  ["Então d divide a − qb = r.","Misturando caixas: d | a e d | b dão d | a · 1 + b · (−q)",[["Então d divide a + b = r.","r = a − qb."],["Então r divide d.","Ao contrário: d divide r."]]],
+  ["Reciprocamente, seja d um divisor comum qualquer de b e r. Então d divide qb + r = a.","Misturando caixas de novo (a receita do lema da forja na bancada)",[["Reciprocamente, todo divisor de r divide a.","d também tem que dividir b: 3 divide r = 3, mas não a = 7 = 2 · 2 + 3."],["Reciprocamente, d divide a porque d ≤ a.","O tamanho não diz nada sobre divisibilidade."]]],
+  ["Então os pares (a, b) e (b, r) têm exatamente os mesmos divisores comuns.","As duas linhas anteriores",[["Então a = r.","Mesmos divisores, não mesmos números."],["Então mdc(a, b) divide mdc(b, r), mas talvez não o contrário.","As duas direções foram mostradas."]]],
   ["Os mesmos divisores comuns têm o mesmo maior: mdc(a, b) = mdc(b, r).","Definição de mdc",[["Então mdc(a, b) = r.","mdc(b, r) não precisa ser r."],["Então mdc(a, b) = mdc(a, r).","Não foi isso que mostramos, e é falso: 10 = 2 · 3 + 4, mdc(10, 3) = 1, mas mdc(10, 4) = 2."]]]],
  kevin:["A demonstração precisa de 0 ≤ r < b?","Não. Ela funciona para quaisquer inteiros com a = qb + r. Euclides usa o resto pequeno só para fazer os números encolherem.",[["Sim, senão r não é um resto.","Os passos de divisibilidade nunca usam o tamanho de r."]]],
  dist:"Tudo o que divide a e b também divide o que sobra depois de tirar cópias de b de a, e tudo o que divide b e a sobra divide a de novo. Então os dois pares têm os mesmos divisores comuns e, portanto, o mesmo maior."},
@@ -142,7 +143,7 @@ window.MW_NB=[
  stmt:"Para inteiros a, b não ambos 0, mdc(a, b) é o menor número positivo da forma ax + by. Em particular, ax + by = mdc(a, b) para alguns inteiros x, y.",given:"a, b são inteiros, não ambos 0",
  steps:[
   ["Seja S o conjunto dos números positivos da forma ax + by. S não é vazio.","a · a + b · b = a² + b² > 0, porque a, b não são ambos 0",[["S não é vazio porque contém mdc(a, b).","É isso que estamos demonstrando: circular."],["S não é vazio porque contém 1.","1 = ax + by só quando mdc(a, b) = 1."]]],
-  ["Seja s = ax₀ + by₀ o menor elemento de S.","Princípio da boa ordenação",[["Seja s o maior elemento de S.","S has no largest member: multiply x and y by 10."],["Seja s = a + b.","a + b está em S se for positivo, mas não precisa ser o menor."]]],
+  ["Seja s = ax₀ + by₀ o menor elemento de S.","Princípio da boa ordenação",[["Seja s o maior elemento de S.","S não tem um maior elemento: multiplique x e y por 10."],["Seja s = a + b.","a + b está em S se for positivo, mas não precisa ser o menor."]]],
   ["Divida: a = qs + r com 0 ≤ r < s. Então r = a − q(ax₀ + by₀) = a(1 − qx₀) + b(−qy₀).","Algoritmo da divisão, depois substitua s = ax₀ + by₀",[["Divida: s = qa + r.","Queremos testar se s divide a, então divida a por s."],["r = a − qs, que não é da forma ax + by.","Substitua s = ax₀ + by₀: r = a(1 − qx₀) + b(−qy₀) é dessa forma."]]],
   ["r tem a forma ax + by e r < s, então r não é positivo: r = 0, e s | a. Da mesma forma, s | b.","s é o menor número positivo dessa forma",[["r < s, so r is negative.","O algoritmo da divisão dá r ≥ 0."],["Então s = a.","s divide a; não precisa ser igual a a."]]],
   ["s é um divisor comum de a e b, então s ≤ mdc(a, b).","mdc(a, b) é o máximo divisor comum",[["s é um divisor comum, então s = mdc(a, b).","Um divisor comum não precisa ser o maior. A próxima linha termina o serviço."],["Então s ≥ mdc(a, b).","Ser divisor comum dá a outra desigualdade."]]],
@@ -154,7 +155,7 @@ window.MW_NB=[
  stmt:"Uma conta de peso t pode ser equilibrada com pesos a e b se e somente se mdc(a, b) | t.",given:"Pesos a e b, quantos forem necessários, em qualquer um dos pratos",
  steps:[
   ["Uma conta de peso t pode ser equilibrada exatamente quando t = ax + by para alguns inteiros x, y.","Pesos no prato da conta contam como negativos, pesos no outro prato como positivos",[["…exatamente quando t = ax + by com x, y ≥ 0.","Os pesos podem ir em qualquer prato, então x e y podem ser negativos."],["…exatamente quando a | t ou b | t.","3 · 5 − 2 · 7 = 1 equilibra 1 com pesos 5 e 7, e nenhum deles divide 1."]]],
-  ["Se t = ax + by, então g = mdc(a, b) divide t.","Misturando caixas (g | a e g | b)",[["Se t = ax + by, então t = g.","Muitos números são misturas. Todos são múltiplos de g, não iguais a ele."],["Se t = ax + by, então t divide g.","Backwards."]]],
+  ["Se t = ax + by, então g = mdc(a, b) divide t.","Misturando caixas (g | a e g | b)",[["Se t = ax + by, então t = g.","Muitos números são misturas. Todos são múltiplos de g, não iguais a ele."],["Se t = ax + by, então t divide g.","Ao contrário."]]],
   ["Reciprocamente, Bézout dá g = ax₀ + by₀.","Teorema 3.2",[["Reciprocamente, g = a + b.","mdc(5, 7) = 1, não 12."],["Reciprocamente, g = ab.","O mdc divide a, então é no máximo a."]]],
   ["Se t = gk, então t = a(kx₀) + b(ky₀): a conta se equilibra.","Multiplique a receita de g por k",[["Se t = gk, então t = a(x₀ + k) + b(y₀ + k).","Multiplique, não some: t = a(kx₀) + b(ky₀)."],["Se t = gk, então t = a(kx₀) + by₀.","Os dois termos têm que ser multiplicados por k."]]]],
  kevin:["Com pesos 5 e 7, como você equilibra 4?","Multiplique 1 = 3 · 5 − 2 · 7 por 4: 4 = 12 · 5 − 8 · 7.",[["4 = 5 − 1, então use um 5 e tire um 1.","Não existe peso 1. Construa o 1 primeiro com 5 e 7."]]],
@@ -178,7 +179,7 @@ window.MW_NB=[
   ["Entre as soluções de ax + by = t, exatamente uma tem 0 ≤ x ≤ b − 1. Chame-a de solução padrão.","Existem soluções por Bézout, e pelo Teorema 4.2 com d = 1 os valores de x são x₀ + bt: exatamente um em cada sequência de b inteiros consecutivos",[["Exatamente uma solução tem x ≥ 0.","Infinitas têm x ≥ 0: x₀ + bt para t grande."],["Toda solução tem 0 ≤ x ≤ b − 1.","x anda em passos de b, então só um valor cai em 0, …, b − 1."]]],
   ["t é pagável exatamente quando sua solução padrão tem y ≥ 0.","Toda outra solução tem x < 0, ou x ≥ b com um y menor",[["t é pagável exatamente quando alguma solução tem x ≥ 0.","Também precisamos de y ≥ 0. Entre as soluções com x ≥ 0, a padrão é a que tem o maior y."],["t é pagável exatamente quando t ≥ 0.","Com moedas 5 e 7, o pedágio 1 não é pagável."]]],
   ["Se (x, y) é a solução padrão de t, então N − t = a(b − 1 − x) + b(−1 − y).","N − t = ab − a − b − ax − by; reagrupe",[["N − t = a(b − x) + b(a − y).","Expanda: ab − ax + ab − by = 2ab − t, não N − t."],["N − t = a(−x) + b(−y).","Isso é −t. N acrescenta ab − a − b = a(b − 1) + b(−1)."]]],
-  ["0 ≤ b − 1 − x ≤ b − 1, então esta é a solução padrão de N − t.","0 ≤ x ≤ b − 1",[["b − 1 − x pode ser negativo.","x ≤ b − 1 gives b − 1 − x ≥ 0."],["É uma solução, mas talvez não a padrão.","Seu valor de x está em 0, …, b − 1, e só a solução padrão faz isso."]]],
+  ["0 ≤ b − 1 − x ≤ b − 1, então esta é a solução padrão de N − t.","0 ≤ x ≤ b − 1",[["b − 1 − x pode ser negativo.","x ≤ b − 1 dá b − 1 − x ≥ 0."],["É uma solução, mas talvez não a padrão.","Seu valor de x está em 0, …, b − 1, e só a solução padrão faz isso."]]],
   ["Então N − t é pagável exatamente quando −1 − y ≥ 0, ou seja, quando y < 0: exatamente quando t não é pagável.","Teste de pagabilidade para N − t e para t (segunda linha)",[["N − t é pagável exatamente quando y ≥ 0.","Its y-value is −1 − y, and −1 − y ≥ 0 means y ≤ −1."],["Os dois podem ser pagáveis quando y = −1/2.","y is an integer: either y ≥ 0 or y ≤ −1."]]]],
  kevin:["Onde foi usado mdc(a, b) = 1?","Na primeira linha: existem soluções, e x anda em passos de b, então exatamente um x cai em 0, …, b − 1.",[["Em lugar nenhum.","Com moedas 4 e 6, pedágios ímpares não têm solução nenhuma."]]],
  dist:"Todo pedágio tem um jeito padrão de ser escrito com poucas moedas a. O pedágio espelho N − t tem o jeito padrão espelhado, e seu número de moedas b é menos um menos o número original. Exatamente uma dessas duas contagens não é negativa, então exatamente um pedágio de cada par espelhado é pagável."},
@@ -199,7 +200,7 @@ window.MW_NB=[
 {id:"n5p",chn:5,ref:"Lema 5.1",title:"Todo número tem um divisor primo",method:"Menor contraexemplo",
  stmt:"Todo inteiro n > 1 é divisível por algum primo.",given:"n > 1 é um inteiro",
  steps:[
-  ["Seja D o conjunto dos divisores de n maiores que 1. D não é vazio.","n > 1 divide a si mesmo",[["D não é vazio porque contém 2.","2 divide n só quando n é par."],["D não é vazio porque contém 1.","D only holds divisors bigger than 1."]]],
+  ["Seja D o conjunto dos divisores de n maiores que 1. D não é vazio.","n > 1 divide a si mesmo",[["D não é vazio porque contém 2.","2 divide n só quando n é par."],["D não é vazio porque contém 1.","D só contém divisores maiores que 1."]]],
   ["Seja q o menor elemento de D.","Princípio da boa ordenação",[["Seja q o maior elemento de D.","O maior é o próprio n, que pode ser composto."],["Seja q = 2.","2 não precisa dividir n."]]],
   ["Se q fosse composto, então q = ab com 1 < a < q.","Definição de composto",[["Se q fosse composto, então q = 1 · q.","Todo número é 1 · q. Composto quer dizer uma fatoração com as duas partes maiores que 1."],["Se q fosse composto, q seria par.","9 é composto e ímpar."]]],
   ["Então a | q e q | n, logo a | n: a está em D e é menor que q. Isso é impossível, então q é primo.","Caixas de caixas (Teorema 0.4); q é o menor elemento de D",[["Então a | n porque a < n.","Ser menor não quer dizer dividir. Use a | q e q | n."],["Então q é primo porque q < n.","Ser menor que n não é a razão; ser o menor de D é."]]]],
@@ -222,7 +223,7 @@ window.MW_NB=[
   ["Escreva n = ab com 1 < a ≤ b.","n é composto; chame o fator menor de a",[["Escreva n = ab com 1 < a < b.","a = b é possível: 49 = 7 · 7."],["Escreva n = a².","A maioria dos compostos não é quadrado."]]],
   ["Então a² ≤ ab = n, logo a ≤ √n.","Multiplique a ≤ b por a > 0 e depois tire raízes quadradas",[["Então a ≤ n/2, logo a ≤ √n.","n/2 é maior que √n para n > 4. Use a² ≤ ab."],["Então b ≤ √n.","b é o fator maior: b ≥ √n."]]],
   ["a > 1 tem um divisor primo p, e p ≤ a ≤ √n.","Lema 5.1; um divisor positivo é no máximo o próprio número",[["O próprio a é primo.","a pode ser composto: 16 = 4 · 4. Tome um divisor primo de a."],["p ≤ √n porque p é primo.","Primos podem ser grandes. A razão é p ≤ a ≤ √n."]]],
-  ["p | a e a | n, então p | n.","Caixas de caixas (Teorema 0.4)",[["p | n porque p ≤ n.","Size says nothing about dividing."],["n | p.","Backwards: p divides n."]]]],
+  ["p | a e a | n, então p | n.","Caixas de caixas (Teorema 0.4)",[["p | n porque p ≤ n.","O tamanho não diz nada sobre dividir."],["n | p.","Ao contrário: p divide n."]]]],
  kevin:["Por que um crivo até 120 só precisa dos primos 2, 3, 5 e 7?","√120 < 11, so every composite up to 120 has a prime divisor of at most 7.",[["Porque 120 = 2 · 3 · 4 · 5.","A razão é √120 < 11, não uma fatoração de 120."]]],
  dist:"Se um número se divide em dois fatores, o menor é no máximo a sua raiz quadrada. Um divisor primo desse fator menor é ainda menor, e também divide o número original."},
 
@@ -233,13 +234,13 @@ window.MW_NB=[
   ["Então mdc(p, a) = 1.","Os divisores positivos de p são só 1 e p, e p ∤ a",[["Então mdc(p, a) = p.","Isso significaria p | a, que supusemos ser falso."],["Então mdc(p, a) = a.","Isso significaria a | p, verdade só para a = ±1 ou ±p."]]],
   ["Então p | b.","Lema de Euclides (Lema 4.1): p | ab e mdc(p, a) = 1",[["Então p = b.","Divide, não é igual."],["Então p | a, afinal.","Supusemos p ∤ a. O lema de Euclides cai em b."]]],
   ["Para vários fatores, use indução: p | a₁(a₂⋯aᵣ) dá p | a₁ ou p | a₂⋯aᵣ, e o segundo produto tem um fator a menos.","Indução no número de fatores",[["Para vários fatores, p divide todos eles.","Um basta: 2 divide 3 · 4 · 5, mas não 3."],["Para vários fatores, falha.","Vale: agrupe o produto como a₁ vezes o resto."]]]],
- kevin:["Por que o enunciado precisa que p seja primo?","A segunda linha usa que p não tem divisores além de 1 e p. Para 6: 6 divide 4 · 9 = 36, mas não divide nem 4 nem 9.",[["Não precisa: funciona para todo número.","See Kevin’s casebook: 6 divides 4 · 9 = 36, but neither 4 nor 9."]]],
+ kevin:["Por que o enunciado precisa que p seja primo?","A segunda linha usa que p não tem divisores além de 1 e p. Para 6: 6 divide 4 · 9 = 36, mas não divide nem 4 nem 9.",[["Não precisa: funciona para todo número.","Veja o caderno de casos de Kevin: 6 divide 4 · 9 = 36, mas nem 4 nem 9."]]],
  dist:"Se um primo não divide a, ele não tem fator em comum com a, porque seus únicos fatores são 1 e ele mesmo. Aí o lema de Euclides empurra o primo para b."},
 
 {id:"n5f",chn:5,ref:"Teorema 5.5",title:"Teorema Fundamental da Aritmética",method:"Indução forte, depois menor contraexemplo",
  stmt:"Todo inteiro n > 1 é um produto de primos, e esse produto é único a menos da ordem dos fatores.",given:"n > 1 é um inteiro",
  steps:[
-  ["Existência, por indução forte: se n é primo, é um produto de um primo só.","Um primo sozinho conta como produto de um primo",[["Se n é primo, n = 1 · n não é um produto de primos.","Um primo sozinho conta como produto de um primo. O 1 não é primo e nunca aparece."],["Todo n é primo.","Composites exist: 6 = 2 · 3."]]],
+  ["Existência, por indução forte: se n é primo, é um produto de um primo só.","Um primo sozinho conta como produto de um primo",[["Se n é primo, n = 1 · n não é um produto de primos.","Um primo sozinho conta como produto de um primo. O 1 não é primo e nunca aparece."],["Todo n é primo.","Compostos existem: 6 = 2 · 3."]]],
   ["Senão, n = ab com 1 < a, b < n. Então a e b são produtos de primos, e n também é.","Hipótese de indução forte: todo número de 2 a n − 1 é um produto de primos",[["Senão, n = ab com 1 < a, b < n, e a e b são primos.","Não precisam ser: 24 = 4 · 6. Use a hipótese de indução."],["Senão, n = 1 · n, um produto de primos por indução.","n não é menor que n. Os fatores têm que ser estritamente menores."]]],
   ["Unicidade: suponha que algum número tenha duas fatorações em primos diferentes, e seja n o menor desses números: n = p₁⋯pᵣ = q₁⋯qₛ.","Boa ordenação: tome o menor contraexemplo",[["Suponha que 12 tenha duas fatorações.","Temos que excluir todo número, não testar um."],["Seja n = p₁⋯pᵣ = q₁⋯qₛ com todo pᵢ = qᵢ.","Isso supõe o que queremos demonstrar."]]],
   ["p₁ divide q₁⋯qₛ, então p₁ | qⱼ para algum j, e portanto p₁ = qⱼ.","Lema 5.4; o único divisor de um primo maior que 1 é ele mesmo",[["p₁ divide q₁⋯qₛ, então p₁ = q₁.","O Lema 5.4 diz que p₁ divide algum qⱼ, não necessariamente o primeiro."],["p₁ < qⱼ.","Eles são iguais: qⱼ é primo e p₁ > 1 o divide."]]],
@@ -250,11 +251,11 @@ window.MW_NB=[
 {id:"n5d",chn:5,ref:"Corolário 5.6",title:"Divisores a partir dos primos",method:"Unicidade, depois contagem",
  stmt:"Se n = p₁^e₁ ⋯ pₖ^eₖ, os divisores positivos de n são os números p₁^f₁ ⋯ pₖ^fₖ com 0 ≤ fᵢ ≤ eᵢ. Então n tem τ(n) = (e₁ + 1)⋯(eₖ + 1) divisores.",given:"n = p₁^e₁ ⋯ pₖ^eₖ, com primos pᵢ diferentes",
  steps:[
-  ["Se d | n, escreva n = dm com m um inteiro positivo.","Definição de divide",[["Se d | n, então d é um dos primos pᵢ.","6 divide 12 = 2² · 3, e 6 não é primo."],["Se d | n, escreva d = nm.","Backwards: n = dm."]]],
+  ["Se d | n, escreva n = dm com m um inteiro positivo.","Definição de divide",[["Se d | n, então d é um dos primos pᵢ.","6 divide 12 = 2² · 3, e 6 não é primo."],["Se d | n, escreva d = nm.","Ao contrário: n = dm."]]],
   ["Juntar as fatorações de d e m dá uma fatoração de n.","Multiplique os dois produtos de primos",[["A fatoração de d é a fatoração de n.","d é só uma parte de n; m fornece o resto."],["Então d e m usam os mesmos primos.","Não é necessário, e é falso: 12 = 4 · 3."]]],
   ["Então d usa só os primos p₁, …, pₖ, cada pᵢ no máximo eᵢ vezes: d = p₁^f₁ ⋯ pₖ^fₖ com 0 ≤ fᵢ ≤ eᵢ.","Unicidade da fatoração (Teorema 5.5)",[["Então d pode usar um primo que n não usa.","Aí n teria duas fatorações, uma com esse primo e outra sem: impossível pela unicidade."],["Então fᵢ = eᵢ para todo i.","fᵢ pode ser qualquer coisa de 0 a eᵢ: 2 divide 12 com expoente 1 < 2."]]],
   ["Reciprocamente, todo produto desses divide n: n = d · p₁^(e₁−f₁) ⋯ pₖ^(eₖ−fₖ).","Todos os expoentes eᵢ − fᵢ são ≥ 0",[["Reciprocamente, qualquer produto dos pᵢ divide n.","Os expoentes têm que ficar no máximo eᵢ: 2³ não divide 12."],["Reciprocamente, d divide n só se d é primo.","1, 4 e 6 dividem 12."]]],
-  ["Cada fᵢ tem eᵢ + 1 escolhas, então τ(n) = (e₁ + 1)⋯(eₖ + 1).","Princípio da contagem; listas de expoentes diferentes dão números diferentes (unicidade)",[["Cada fᵢ tem eᵢ escolhas, então τ(n) = e₁⋯eₖ.","fᵢ = 0 também é uma escolha: 0, 1, …, eᵢ."],["τ(n) = e₁ + ⋯ + eₖ + 1.","Choices multiply: 12 = 2² · 3 has 3 · 2 = 6 divisors."]]]],
+  ["Cada fᵢ tem eᵢ + 1 escolhas, então τ(n) = (e₁ + 1)⋯(eₖ + 1).","Princípio da contagem; listas de expoentes diferentes dão números diferentes (unicidade)",[["Cada fᵢ tem eᵢ escolhas, então τ(n) = e₁⋯eₖ.","fᵢ = 0 também é uma escolha: 0, 1, …, eᵢ."],["τ(n) = e₁ + ⋯ + eₖ + 1.","As escolhas se multiplicam: 12 = 2² · 3 tem 3 · 2 = 6 divisores."]]]],
  kevin:["Por que duas listas de expoentes diferentes nunca dão o mesmo divisor?","Unicidade da fatoração (Teorema 5.5).",[["Porque os primos são ímpares.","2 é primo. A razão é a unicidade."]]],
  dist:"Um divisor e seu parceiro multiplicados dão n, então, pela unicidade, o divisor é construído com os próprios primos de n, nunca usando mais de cada um do que n tem. Cada expoente pode ser escolhido de forma independente, então as quantidades de escolhas se multiplicam."},
 
@@ -276,14 +277,14 @@ window.MW_NB=[
   ["Então a − b = (q − q′)m + (r − r′).","Subtraia",[["Então a − b = (q − q′)m.","Os restos só desaparecem quando são iguais."],["Então a − b = (q + q′)m + (r + r′).","Subtraia, não some."]]],
   ["Se r = r′, então a − b = (q − q′)m, logo m | a − b: a ≡ b.","Definição de congruência",[["Se r = r′, então a = b.","7 e 12 deixam ambos 2 mod 5, mas 7 ≠ 12."],["Se r = r′, então m | a + b.","A diferença, não a soma."]]],
   ["Reciprocamente, se m | a − b, então m | r − r′, e |r − r′| < m, logo r = r′.","r − r′ = (a − b) − (q − q′)m, e o único múltiplo de m estritamente entre −m e m é 0",[["Reciprocamente, se m | a − b, então r − r′ = m.","|r − r′| < m, então não pode ser m."],["Reciprocamente, se m | a − b, então a = b.","Congruente não quer dizer igual."]]],
-  ["Então ≡ quer dizer “mesmo resto”, que se comporta como a igualdade. Todo inteiro tem exatamente um resto, então há exatamente m classes.","A igualdade de restos é reflexiva, simétrica e transitiva; os restos são únicos (Teorema 1.1)",[["Então há m − 1 classes.","Os restos são 0, 1, …, m − 1: são m."],["Então há infinitas classes.","Infinitely many numbers, but only m remainders."]]]],
+  ["Então ≡ quer dizer “mesmo resto”, que se comporta como a igualdade. Todo inteiro tem exatamente um resto, então há exatamente m classes.","A igualdade de restos é reflexiva, simétrica e transitiva; os restos são únicos (Teorema 1.1)",[["Então há m − 1 classes.","Os restos são 0, 1, …, m − 1: são m."],["Então há infinitas classes.","Infinitos números, mas só m restos."]]]],
  kevin:["Onde a unicidade do resto é usada?","Na última linha: cada inteiro está em exatamente uma classe.",[["Na linha “se r = r′, então m | a − b”.","Essa linha só precisa que os restos existam."]]],
  dist:"Dois números na mesma marca do relógio de m diferem por voltas inteiras, e dois números que diferem por voltas inteiras deixam o mesmo resto. Então congruência é só “mesmo resto”, e existe exatamente um resto para cada marca."},
 
 {id:"n6p",chn:6,ref:"Teorema 6.2",title:"Relógios subtraem e elevam a potências",method:"Reagrupamento, depois indução",
  stmt:"Se a ≡ b e c ≡ d (mod m), então a − c ≡ b − d, e aᵏ ≡ bᵏ (mod m) para todo k ≥ 1.",given:"m | a − b e m | c − d",
  steps:[
-  ["(a − c) − (b − d) = (a − b) − (c − d), uma diferença de dois múltiplos de m, então a − c ≡ b − d.","Reagrupe; uma diferença de múltiplos de m é um múltiplo de m",[["(a − c) − (b − d) = (a − b) + (c − d).","Sign: −c + d = −(c − d)."],["Não dá para fazer diferenças num relógio.","A subtração funciona como a adição: m divide a diferença reagrupada."]]],
+  ["(a − c) − (b − d) = (a − b) − (c − d), uma diferença de dois múltiplos de m, então a − c ≡ b − d.","Reagrupe; uma diferença de múltiplos de m é um múltiplo de m",[["(a − c) − (b − d) = (a − b) + (c − d).","Sinal: −c + d = −(c − d)."],["Não dá para fazer diferenças num relógio.","A subtração funciona como a adição: m divide a diferença reagrupada."]]],
   ["Potências: para k = 1, a¹ ≡ b¹ é o dado a ≡ b.","Caso base da indução",[["Para k = 0, a⁰ ≡ b⁰ é o dado a ≡ b.","Para k = 0 isso diz 1 ≡ 1. O dado a ≡ b é o caso k = 1."],["Para k = 2, a² ≡ b² porque funcionou para 2 ≡ 7 (mod 5).","Um exemplo não é um caso base. k = 1 é exatamente a hipótese."]]],
   ["Suponha que aᵏ⁻¹ ≡ bᵏ⁻¹. Multiplique por a ≡ b: aᵏ = aᵏ⁻¹ · a ≡ bᵏ⁻¹ · b = bᵏ.","Passo de indução: a regra do relógio para produtos com c = aᵏ⁻¹ e d = bᵏ⁻¹ (receita de bancada Relógios se multiplicam)",[["Suponha que aᵏ ≡ bᵏ. Então aᵏ ≡ bᵏ.","Isso é circular: suponha o caso k − 1 e depois demonstre o caso k."],["aᵏ ≡ bᵏ porque a ≡ b quer dizer a = b.","Congruente não é igual: 2 ≡ 7 (mod 5)."]]],
   ["Então aᵏ ≡ bᵏ (mod m) para todo k ≥ 1.","Indução",[["Então aᵏ ≡ aˡ sempre que k ≡ l (mod m).","Falso: 2² = 4, mas 2⁷ = 128 ≡ 3 (mod 5). Os expoentes vivem num outro relógio (Capítulo 8)."],["Então kᵃ ≡ kᵇ.","A regra mexe na base, nunca no expoente."]]]],
@@ -296,7 +297,7 @@ window.MW_NB=[
   ["n = d₀ + d₁ · 10 + d₂ · 10² + ⋯ + dₖ · 10ᵏ.","Valor posicional",[["n = d₀ + d₁ + ⋯ + dₖ.","Essa é a soma dos algarismos, a coisa que queremos comparar com n."],["n = d₀ · d₁ ⋯ dₖ.","O valor posicional soma algarismos vezes potências de 10."]]],
   ["10 ≡ 1 (mod 9), então 10ⁱ ≡ 1ⁱ = 1 (mod 9).","9 | 10 − 1; a regra do relógio para potências",[["10 ≡ 0 (mod 9).","10 − 0 = 10 não é múltiplo de 9; 10 − 1 = 9 é."],["10ⁱ ≡ i (mod 9).","Potências de 1 são 1: 100 = 99 + 1."]]],
   ["Então n ≡ d₀ + d₁ + ⋯ + dₖ (mod 9).","Regras do relógio para somas e produtos",[["Então n = d₀ + d₁ + ⋯ + dₖ.","Congruentes mod 9, não iguais: 47 e 4 + 7 = 11 diferem por 36."],["Então 9 divide n.","Só quando a soma dos algarismos é múltiplo de 9."]]],
-  ["10 ≡ −1 (mod 11), então 10ⁱ ≡ (−1)ⁱ, e n ≡ d₀ − d₁ + d₂ − ⋯ (mod 11).","11 | 10 − (−1); regras do relógio",[["10 ≡ 1 (mod 11), então n ≡ a soma dos algarismos.","10 − 1 = 9 não é múltiplo de 11. Use 10 ≡ −1."],["10ⁱ ≡ −1 para todo i.","(−1)ⁱ alternates: 100 = 99 + 1 ≡ +1."]]]],
+  ["10 ≡ −1 (mod 11), então 10ⁱ ≡ (−1)ⁱ, e n ≡ d₀ − d₁ + d₂ − ⋯ (mod 11).","11 | 10 − (−1); regras do relógio",[["10 ≡ 1 (mod 11), então n ≡ a soma dos algarismos.","10 − 1 = 9 não é múltiplo de 11. Use 10 ≡ −1."],["10ⁱ ≡ −1 para todo i.","(−1)ⁱ alterna: 100 = 99 + 1 ≡ +1."]]]],
  kevin:["A prova dos noves consegue pegar uma troca de dois algarismos?","Não: uma troca não muda a soma dos algarismos, então mod 9 ela é invisível.",[["Sim: o número muda, então o resto muda.","A soma dos algarismos, e com ela o resto mod 9, continua a mesma."]]],
  dist:"Dez é um a mais que nove, então toda potência de dez é um a mais que um múltiplo de nove, e cada algarismo conta como ele mesmo. Dez é um a menos que onze, então as potências de dez alternam entre mais um e menos um."},
 
@@ -315,7 +316,7 @@ window.MW_NB=[
  steps:[
   ["Se mdc(a, m) = 1, Bézout dá ax + my = 1 para alguns inteiros x, y.","Teorema 3.2",[["Se mdc(a, m) = 1, então a · 1 ≡ 1.","a · 1 = a, que é ≡ 1 só quando a ≡ 1."],["Se mdc(a, m) = 1, então ax = 1 para algum inteiro x.","Só a = ±1 tem inverso inteiro. Precisamos de ax ≡ 1, não ax = 1."]]],
   ["Então ax − 1 = −my é múltiplo de m, logo ax ≡ 1 (mod m).","Definição de congruência",[["Então ax = 1.","ax = 1 − my, que é ≡ 1 mod m, não igual a 1."],["Então my ≡ 1.","my é múltiplo de m, então my ≡ 0."]]],
-  ["Reciprocamente, se ax ≡ 1, então ax − 1 = mk para algum inteiro k.","Definição de congruência",[["Reciprocamente, se ax ≡ 1, então a = 1/x.","Não existem frações no relógio. Escreva ax − 1 = mk."],["Reciprocamente, se ax ≡ 1, então m | a.","ax ≡ 1 says m | ax − 1."]]],
+  ["Reciprocamente, se ax ≡ 1, então ax − 1 = mk para algum inteiro k.","Definição de congruência",[["Reciprocamente, se ax ≡ 1, então a = 1/x.","Não existem frações no relógio. Escreva ax − 1 = mk."],["Reciprocamente, se ax ≡ 1, então m | a.","ax ≡ 1 diz que m | ax − 1."]]],
   ["Todo divisor comum de a e m divide ax − mk = 1, então mdc(a, m) = 1.","Misturando caixas",[["Todo divisor comum de a e m divide ax, então é 1.","Ele divide ax e mk, então divide a diferença deles, 1."],["Então mdc(a, m) = x.","O mdc divide 1, então é 1."]]],
   ["Unicidade: se ax ≡ 1 e ax′ ≡ 1, então x′ ≡ (xa)x′ = x(ax′) ≡ x.","Multiplique por x, reagrupe, regras do relógio",[["Se ax ≡ ax′, cancele a.","Cancelar é justamente o que estamos construindo. Multiplique pelo inverso x em vez disso."],["Então x = x′ como inteiros.","Só no relógio: 3 e 10 são ambos inversos de 5 mod 7."]]]],
  kevin:["Por que o 2 não tem inverso no relógio de 4?","mdc(2, 4) = 2: 2x é sempre par, então 2x − 1 é ímpar e nunca é múltiplo de 4.",[["Porque 2 é primo.","2 é primo. O problema é mdc(2, 4) = 2."]]],
@@ -337,18 +338,18 @@ window.MW_NB=[
   ["ax ≡ b (mod m) tem solução exatamente quando ax − my = b para alguns inteiros x, y.","Definição de congruência: m | ax − b",[["…exatamente quando ax = b.","Num relógio, ax só tem que cair em b: ax − b é múltiplo de m."],["…exatamente quando a | b.","3x ≡ 4 (mod 7) tem solução, embora 3 não divida 4."]]],
   ["Essa equação tem solução exatamente quando g | b.","A lenda dos ferreiros (Corolário 3.3) com pesos a e −m",[["…exatamente quando mdc(a, b) = 1.","O teste é sobre mdc(a, m) e b."],["…exatamente quando m | b.","3x ≡ 4 (mod 7) tem solução, e 7 não divide 4."]]],
   ["Se x₀ é uma solução, toda solução é x = x₀ + t · m/g para um inteiro t.","Todas as soluções (Teorema 4.2), com coeficientes a e −m",[["Toda solução é x = x₀ + tm.","Os passos são m/g, menores que m quando g > 1: 2x ≡ 0 (mod 4) tem x = 0 e x = 2."],["A solução é única.","Com g > 1 há g delas no relógio."]]],
-  ["x₀ + t · m/g e x₀ + t′ · m/g são a mesma marca exatamente quando m | (t − t′) · m/g, ou seja, quando g | t − t′.","Divida m e (t − t′) · m/g por m/g",[["…exatamente quando t = t′.","t = 0 e t = g dão a mesma marca: diferem por m."],["…exatamente quando m | t − t′.","Dividing by m/g leaves g | t − t′."]]],
-  ["Então t = 0, 1, …, g − 1 dão todas as marcas diferentes: exatamente g soluções.","Cada t cai na mesma marca que seu resto mod g",[["Então há exatamente m/g soluções.","As marcas se repetem a cada g valores de t: g soluções."],["Então há exatamente uma solução.","Only when g = 1."]]]],
+  ["x₀ + t · m/g e x₀ + t′ · m/g são a mesma marca exatamente quando m | (t − t′) · m/g, ou seja, quando g | t − t′.","Divida m e (t − t′) · m/g por m/g",[["…exatamente quando t = t′.","t = 0 e t = g dão a mesma marca: diferem por m."],["…exatamente quando m | t − t′.","Dividir por m/g deixa g | t − t′."]]],
+  ["Então t = 0, 1, …, g − 1 dão todas as marcas diferentes: exatamente g soluções.","Cada t cai na mesma marca que seu resto mod g",[["Então há exatamente m/g soluções.","As marcas se repetem a cada g valores de t: g soluções."],["Então há exatamente uma solução.","Só quando g = 1."]]]],
  kevin:["Quantas soluções 6x ≡ 4 (mod 10) tem, e quais são?","mdc(6, 10) = 2 divide 4: duas soluções, x ≡ 4 e x ≡ 9.",[["Nenhuma, já que 6 não tem inverso mod 10.","Sem inverso não dá para cancelar, mas o portão é g | b, e 2 | 4."]]],
  dist:"Resolver no relógio é resolver uma equação diofantina, então o mesmo teste do mdc abre o portão. As soluções andam de m sobre g em m sobre g, e depois de g passos voltam à mesma marca, então há exatamente g delas."},
 
 {id:"n6b",chn:6,ref:"Teorema 6.8",title:"O ISBN-10 pega todo erro de digitação e toda troca",method:"O lema de Euclides para o primo 11",
  stmt:"Se um algarismo de um ISBN-10 válido é alterado, ou se dois algarismos diferentes são trocados de lugar, o resultado não é válido.",given:"Válido quer dizer que a soma ponderada (pesos de 1 a 10) é ≡ 0 (mod 11); os algarismos são 0–9 ou X = 10",
  steps:[
-  ["Um erro de digitação troca d por d′ ≠ d numa posição de peso w, e muda a soma em w(d′ − d).","Só um termo da soma ponderada muda",[["Um erro de digitação muda a soma em d′ − d.","O algarismo é multiplicado pelo seu peso: w(d′ − d)."],["Um erro de digitação muda a soma em w + d′ − d.","Weights multiply: w · d becomes w · d′."]]],
+  ["Um erro de digitação troca d por d′ ≠ d numa posição de peso w, e muda a soma em w(d′ − d).","Só um termo da soma ponderada muda",[["Um erro de digitação muda a soma em d′ − d.","O algarismo é multiplicado pelo seu peso: w(d′ − d)."],["Um erro de digitação muda a soma em w + d′ − d.","Os pesos multiplicam: w · d vira w · d′."]]],
   ["1 ≤ w ≤ 10 e 1 ≤ |d′ − d| ≤ 10, então 11 não divide nenhum dos dois.","Os pesos vão de 1 a 10; os algarismos, de 0 a 10",[["11 pode dividir d′ − d.","Os algarismos vão de 0 a 10, então a diferença está entre −10 e 10 e não é 0."],["w pode ser 11.","Os pesos vão de 1 a 10."]]],
   ["11 é primo, então 11 ∤ w(d′ − d): a soma deixa de ser ≡ 0.","Lema de Euclides para primos (Lema 5.4)",[["11 ∤ w(d′ − d) porque o produto é menor que 11.","O produto pode chegar a 100. Use o Lema 5.4."],["11 pode dividir o produto mesmo sem dividir nenhum dos fatores.","Não para um primo: Lema 5.4."]]],
-  ["Uma troca de algarismos d ≠ e em posições de pesos w ≠ v muda a soma em (we + vd) − (wd + ve) = (w − v)(e − d).","Fatore",[["Uma troca muda a soma em (w + v)(e − d).","Factor carefully: we − wd + vd − ve = (w − v)(e − d)."],["Uma troca nunca muda a soma.","Casting out nines misses swaps; weights make them visible."]]],
+  ["Uma troca de algarismos d ≠ e em posições de pesos w ≠ v muda a soma em (we + vd) − (wd + ve) = (w − v)(e − d).","Fatore",[["Uma troca muda a soma em (w + v)(e − d).","Fatore com cuidado: we − wd + vd − ve = (w − v)(e − d)."],["Uma troca nunca muda a soma.","A prova dos nove não vê trocas; os pesos as tornam visíveis."]]],
   ["Os dois fatores estão entre −10 e 10 e não são 0, então 11 ∤ (w − v)(e − d): a soma sai do 0.","Lema 5.4 de novo",[["w − v pode ser 11.","Pesos de 1 a 10 diferem no máximo por 9."],["e − d pode ser 0.","Os algarismos trocados são diferentes."]]]],
  kevin:["Por que o ISBN usa 11, ao preço de um símbolo extra X?","11 é primo, então um produto de dois números diferentes de zero e menores que 11 nunca é múltiplo de 11. O X representa o valor de controle 10.",[["Porque 11 tem dois algarismos.","O que importa é ser primo: no relógio de 10, 2 · 5 ≡ 0."]]],
  dist:"Um erro de digitação ou uma troca muda a soma ponderada por um produto de dois números, cada um diferente de zero e menor que 11. Como 11 é primo, esse produto nunca é múltiplo de 11, então a soma não consegue mais cair em 0."},
@@ -356,7 +357,7 @@ window.MW_NB=[
 {id:"n6u",chn:6,ref:"Teorema 6.9",title:"O que o código de barras deixa passar",method:"Unidades no relógio de 10",
  stmt:"O UPC pega todo erro de digitação num único algarismo. Ele pega uma troca de dois algarismos vizinhos d e e, a não ser que d − e = ±5.",given:"Os pesos do UPC alternam 3, 1, 3, 1, …; válido quer dizer que a soma ponderada é ≡ 0 (mod 10)",
  steps:[
-  ["Um erro de digitação muda a soma em w(d′ − d), com w = 1 ou 3.","Só um termo muda, e os pesos são 1 e 3",[["Um erro de digitação muda a soma em 10(d′ − d).","Os pesos são 1 e 3."],["Um erro de digitação muda a soma em d′ + d.","Change = new − old = w(d′ − d)."]]],
+  ["Um erro de digitação muda a soma em w(d′ − d), com w = 1 ou 3.","Só um termo muda, e os pesos são 1 e 3",[["Um erro de digitação muda a soma em 10(d′ − d).","Os pesos são 1 e 3."],["Um erro de digitação muda a soma em d′ + d.","Mudança = novo − velho = w(d′ − d)."]]],
   ["mdc(w, 10) = 1, então w(d′ − d) ≡ 0 obriga d′ ≡ d (mod 10).","Cancelamento, consertado (Corolário 6.6)",[["w(d′ − d) ≡ 0 obriga d′ ≡ d para qualquer peso w.","Com w = 2: 2 · 5 ≡ 0. Cancelar precisa de mdc(w, 10) = 1."],["3 é primo, então podemos cancelá-lo.","A razão é mdc(3, 10) = 1, não o fato de 3 ser primo."]]],
   ["Dois algarismos diferentes de 0 a 9 nunca são congruentes mod 10, então todo erro de digitação é pego.","Dois algarismos diferem no máximo por 9",[["Dois algarismos podem diferir por 10.","Os algarismos vão de 0 a 9."],["Todo erro de digitação muda a soma em 10.","Muda em w(d′ − d), que nunca é múltiplo de 10."]]],
   ["Uma troca de vizinhos muda a soma em (3 − 1)(e − d) = 2(e − d), ou em −2(e − d).","A mesma fatoração do ISBN, com pesos 3 e 1",[["Uma troca muda a soma em 4(e − d).","O fator é (3 − 1), não (3 + 1)."],["Uma troca muda a soma em 3(e − d).","Fatore: (w − v)(e − d) com w − v = ±2."]]],
@@ -368,10 +369,10 @@ window.MW_NB=[
 {id:"n7c",chn:7,ref:"Teorema 7.2",title:"Teorema Chinês do Resto",method:"Construa com Bézout",
  stmt:"Se mdc(m, n) = 1, então para quaisquer a e b o sistema x ≡ a (mod m), x ≡ b (mod n) tem solução, e duas soluções quaisquer são congruentes mod mn.",given:"mdc(m, n) = 1",
  steps:[
-  ["Bézout dá mu + nv = 1 para alguns inteiros u, v.","Teorema 3.2, já que mdc(m, n) = 1",[["mu + nv = mn.","Bézout produz o mdc, que é 1."],["m + n = 1.","Bézout needs coefficients: 3 · 3 − 2 · 4 = 1."]]],
+  ["Bézout dá mu + nv = 1 para alguns inteiros u, v.","Teorema 3.2, já que mdc(m, n) = 1",[["mu + nv = mn.","Bézout produz o mdc, que é 1."],["m + n = 1.","Bézout precisa de coeficientes: 3 · 3 − 2 · 4 = 1."]]],
   ["nv = 1 − mu é ≡ 1 (mod m) e ≡ 0 (mod n). E mu é ≡ 0 (mod m) e ≡ 1 (mod n).","Leia mu + nv = 1 em cada relógio",[["nv ≡ 0 (mod m).","nv = 1 − mu, que é 1 a mais que um múltiplo de m."],["mu ≡ 1 (mod m).","mu é múltiplo de m, então mu ≡ 0 (mod m)."]]],
   ["x = a · nv + b · mu é ≡ a · 1 + b · 0 = a (mod m) e ≡ a · 0 + b · 1 = b (mod n).","Regras do relógio (Teorema 6.2)",[["x = a + b funciona.","Mod m isso dá a + b, não a."],["x = ab funciona.","Mod m isso dá ab, não a."]]],
-  ["Se x e x′ resolvem o sistema, então m | x − x′ e n | x − x′, logo mn | x − x′.","Lema 7.1 (dois relógios concordam)",[["…logo x = x′.","Há muitas soluções: some mn. Elas concordam mod mn."],["…logo m + n | x − x′.","Lemma 7.1 gives mn."]]],
+  ["Se x e x′ resolvem o sistema, então m | x − x′ e n | x − x′, logo mn | x − x′.","Lema 7.1 (dois relógios concordam)",[["…logo x = x′.","Há muitas soluções: some mn. Elas concordam mod mn."],["…logo m + n | x − x′.","O Lema 7.1 dá mn."]]],
   ["Então exatamente uma solução está em 0, 1, …, mn − 1.","Cada classe mod mn tem exatamente um elemento em 0, …, mn − 1 (Teorema 6.1)",[["Então há exatamente mn soluções em 0, …, mn − 1.","Todas as soluções concordam mod mn: exatamente uma delas está ali."],["Então não há soluções acima de mn.","Some mn a uma solução e você obtém outra."]]]],
  kevin:["Onde mdc(m, n) = 1 importou?","Duas vezes: em Bézout (primeira linha) e no Lema 7.1 (quarta linha).",[["Só na última linha.","A última linha é só contagem. O fato de serem primos entre si foi usado em Bézout e no Lema 7.1."]]],
  dist:"Bézout constrói dois interruptores: um que marca 1 no primeiro relógio e 0 no segundo, e outro ao contrário. Misture-os com as marcas desejadas para obter uma solução. Duas soluções concordam nos dois relógios, então concordam no relógio grande."},
@@ -411,15 +412,15 @@ window.MW_NB=[
  steps:[
   ["mn | f(x) exatamente quando m | f(x) e n | f(x).","Lema 7.1 para uma direção, caixas de caixas para a outra",[["mn | f(x) exatamente quando m | f(x).","São necessários tanto m quanto n."],["mn | f(x) exatamente quando m + n | f(x).","O produto mn."]]],
   ["Se m | f(x) ou não depende só de x mod m.","Regras do relógio: x ≡ x′ (mod m) dá f(x) ≡ f(x′) (mod m)",[["Depende só de x mod mn.","Verdade, mas mais fraco: x mod m basta."],["Depende do número x inteiro.","As regras do relógio nos deixam trocar x pela sua marca."]]],
-  ["Então x é solução mod mn exatamente quando seu par de marcas (x mod m, x mod n) é (uma solução mod m, uma solução mod n).","As duas linhas anteriores",[["…exatamente quando x mod m = x mod n.","As marcas podem ser diferentes; cada uma tem que ser solução no seu próprio relógio."],["…exatamente quando x é solução mod m.","Both clocks."]]],
-  ["Há s · t pares assim, e cada par é exatamente uma marca do relógio de mn.","Teorema Chinês do Resto (Teorema 7.2)",[["Há s + t pares assim.","Pairs multiply: s choices times t choices."],["Alguns pares não são marca nenhuma do relógio de mn.","Todo par é exatamente uma marca (Teorema 7.2)."]]]],
+  ["Então x é solução mod mn exatamente quando seu par de marcas (x mod m, x mod n) é (uma solução mod m, uma solução mod n).","As duas linhas anteriores",[["…exatamente quando x mod m = x mod n.","As marcas podem ser diferentes; cada uma tem que ser solução no seu próprio relógio."],["…exatamente quando x é solução mod m.","Os dois relógios."]]],
+  ["Há s · t pares assim, e cada par é exatamente uma marca do relógio de mn.","Teorema Chinês do Resto (Teorema 7.2)",[["Há s + t pares assim.","Os pares se multiplicam: s escolhas vezes t escolhas."],["Alguns pares não são marca nenhuma do relógio de mn.","Todo par é exatamente uma marca (Teorema 7.2)."]]]],
  kevin:["x² ≡ 1 tem 2 soluções mod 3 e 2 mod 5. Quantas mod 15?","2 · 2 = 4: são 1, 4, 11 e 14.",[["2: só 1 e 14.","4² = 16 ≡ 1 e 11² = 121 ≡ 1 (mod 15) também."]]],
  dist:"Um número resolve a equação no relógio grande exatamente quando a resolve em cada relógio pequeno, e só as marcas dele ali importam. O Teorema Chinês do Resto associa cada par de marcas pequenas a exatamente uma marca grande, então as contagens se multiplicam."},
 
 {id:"n7f",chn:7,ref:"Corolário 7.7",title:"Quatro raízes quadradas de 1",method:"Conte com a Proposição 7.6",
  stmt:"Se p e q são primos ímpares diferentes, então x² ≡ 1 tem exatamente quatro soluções mod pq.",given:"p ≠ q primos ímpares",
  steps:[
-  ["No relógio de p, x² ≡ 1 quer dizer p | (x − 1)(x + 1), então x ≡ 1 ou x ≡ −1.","Lema 5.4 (Capítulo 6, problema Navegador 3)",[["x² ≡ 1 quer dizer x ≡ 1.","x ≡ −1 works too: (−1)² = 1."],["x² ≡ 1 tem p soluções.","O Lema 5.4 deixa só duas."]]],
+  ["No relógio de p, x² ≡ 1 quer dizer p | (x − 1)(x + 1), então x ≡ 1 ou x ≡ −1.","Lema 5.4 (Capítulo 6, problema Navegador 3)",[["x² ≡ 1 quer dizer x ≡ 1.","x ≡ −1 também funciona: (−1)² = 1."],["x² ≡ 1 tem p soluções.","O Lema 5.4 deixa só duas."]]],
   ["1 ≢ −1 (mod p), porque p ∤ 2.","p é ímpar",[["1 ≡ −1 em todo relógio.","Só no relógio de 2."],["1 ≢ −1 just because p > 1.","Para p = 2 eles coincidem. A razão é que p é ímpar."]]],
   ["Então x² ≡ 1 tem exatamente duas soluções mod p, e da mesma forma exatamente duas mod q.","As duas linhas anteriores",[["…exatamente uma solução.","Duas: 1 e −1."],["…exatamente quatro soluções mod p.","O quatro vem de combinar dois relógios."]]],
   ["Pela Proposição 7.6, x² ≡ 1 tem 2 · 2 = 4 soluções mod pq: os pares (±1, ±1).","mdc(p, q) = 1 para primos diferentes",[["Tem 2 soluções mod pq: 1 e −1.","Os pares mistos (1, −1) e (−1, 1) dão mais duas."],["Tem 4 soluções porque pq tem quatro divisores.","A contagem vem de pares de soluções (Proposição 7.6)."]]]],
@@ -440,7 +441,7 @@ window.MW_NB=[
  stmt:"Seja d = ordₘ(a). Então aᵏ ≡ 1 (mod m) se e somente se d | k. Mais em geral, aᵏ ≡ aˡ exatamente quando k ≡ l (mod d).",given:"mdc(a, m) = 1; d é o menor k ≥ 1 com aᵏ ≡ 1",
  steps:[
   ["Se k = dq, então aᵏ = (aᵈ)^q ≡ 1^q = 1.","Regra do relógio para potências (Teorema 6.2); receita de bancada Lâmpada em casa fica em casa",[["aᵏ = aᵈ · q ≡ q.","(aᵈ)^q é uma potência, não um produto com q."],["aᵏ ≡ 1 porque k é grande.","O tamanho não tem nada a ver."]]],
-  ["Reciprocamente, suponha que aᵏ ≡ 1 e divida: k = dq + r com 0 ≤ r < d.","Algoritmo da divisão (Teorema 1.1)",[["Reciprocamente, k = d.","k pode ser 2d, 3d, …: divida."],["Reciprocamente, divida d por k.","Divide k by d."]]],
+  ["Reciprocamente, suponha que aᵏ ≡ 1 e divida: k = dq + r com 0 ≤ r < d.","Algoritmo da divisão (Teorema 1.1)",[["Reciprocamente, k = d.","k pode ser 2d, 3d, …: divida."],["Reciprocamente, divida d por k.","Divida k por d."]]],
   ["1 ≡ aᵏ = (aᵈ)^q · aʳ ≡ aʳ.","Regras do relógio",[["1 ≡ aᵏ = aᵈ · aʳ.","aᵏ = (aᵈ)^q · aʳ, e (aᵈ)^q ≡ 1."],["aʳ ≡ 0.","aʳ é uma unidade; ele é ≡ 1."]]],
   ["aʳ ≡ 1 com 0 ≤ r < d, e d é o menor expoente positivo com essa propriedade, então r = 0: d | k.","Definição de ordem",[["Então r = 1.","a¹ ≡ 1 só se a ≡ 1."],["Então d = r.","r < d."]]],
   ["Para k ≥ l: aᵏ ≡ aˡ exatamente quando aᵏ⁻ˡ ≡ 1, exatamente quando d | k − l.","Cancele aˡ (uma unidade), depois use a primeira parte",[["aᵏ ≡ aˡ exatamente quando k = l.","Os expoentes vivem no relógio de d: 2³ ≡ 2⁰ (mod 7)."],["aᵏ ≡ aˡ exatamente quando m | k − l.","O relógio dos expoentes tem d marcas, não m."]]]],
@@ -463,7 +464,7 @@ window.MW_NB=[
  stmt:"Se p ∤ a, então ordₚ(a) divide p − 1, e aᵏ ≡ aʳ (mod p) sempre que k ≡ r (mod p − 1).",given:"p é primo e p ∤ a",
  steps:[
   ["a^(p−1) ≡ 1 (mod p).","Fermat (Teorema 8.3)",[["aᵖ ≡ 1.","aᵖ ≡ a."],["a^(p−1) ≡ 0.","p ∤ a."]]],
-  ["Então ordₚ(a) divide p − 1.","Teorema 8.2",[["Então ordₚ(a) = p − 1.","Divide, não é igual: ord₇(2) = 3."],["Então p − 1 divide ordₚ(a).","Backwards."]]],
+  ["Então ordₚ(a) divide p − 1.","Teorema 8.2",[["Então ordₚ(a) = p − 1.","Divide, não é igual: ord₇(2) = 3."],["Então p − 1 divide ordₚ(a).","Ao contrário."]]],
   ["Se k ≡ r (mod p − 1), então a ordem divide p − 1, que divide k − r, então aᵏ ≡ aʳ.","Caixas de caixas; Teorema 8.2",[["Se k ≡ r (mod p), então aᵏ ≡ aʳ.","Os expoentes vivem no relógio de p − 1."],["Se k = r + 1, então aᵏ ≡ aʳ.","Só quando a ≡ 1."]]]],
  kevin:["Calcule 2²⁰²⁶ mod 13.","2026 ≡ 10 (mod 12), então 2²⁰²⁶ ≡ 2¹⁰ = 1024 ≡ 10.",[["2026 ≡ 11 (mod 13), então 2²⁰²⁶ ≡ 2¹¹.","Os expoentes se reduzem mod p − 1 = 12, não mod 13."]]],
  dist:"Fermat manda toda lâmpada para casa depois de p − 1 lampejos, então a ordem dela divide p − 1. Expoentes que diferem por um múltiplo de p − 1 diferem por um múltiplo da ordem, então caem na mesma marca."},
@@ -474,7 +475,7 @@ window.MW_NB=[
   ["x⁴ = (x²)² ≡ (−1)² = 1, então ord(x) divide 4.","Regras do relógio; Teorema 8.2",[["x⁴ ≡ −1.","(−1)² = 1."],["ord(x) = 2.","x² ≡ −1, que não é 1 num relógio primo ímpar."]]],
   ["ord(x) não é 1 nem 2, já que x² ≡ −1 ≢ 1 (p ≠ 2).","Se ord(x) dividisse 2, então x² ≡ 1",[["ord(x) pode ser 2.","Aí x² ≡ 1, mas x² ≡ −1, e 1 ≢ −1 para p ímpar."],["ord(x) = 3.","3 não divide 4."]]],
   ["Então ord(x) = 4.","Os divisores de 4 são 1, 2 e 4",[["Então ord(x) = 8.","A ordem divide 4."],["Então ord(x) = p − 1.","Não necessariamente: ord(x) = 4."]]],
-  ["4 | p − 1, então p ≡ 1 (mod 4).","Corolário 8.4: a ordem divide p − 1",[["p − 1 | 4.","Backwards: 4 divides p − 1."],["p = 5.","13 e 17 também funcionam."]]]],
+  ["4 | p − 1, então p ≡ 1 (mod 4).","Corolário 8.4: a ordem divide p − 1",[["p − 1 | 4.","Ao contrário: 4 divide p − 1."],["p = 5.","13 e 17 também funcionam."]]]],
  kevin:["Por que a demonstração precisa de p ímpar?","No relógio de 2, −1 ≡ 1, então x = 1 resolve x² ≡ −1 e sua ordem é 1, não 4.",[["Não precisa.","Mod 2, 1² ≡ −1."]]],
  dist:"Uma raiz quadrada de menos um volta para casa depois de exatamente quatro lampejos, nunca menos, porque menos um não é um num relógio ímpar. Toda ordem divide p − 1, então quatro divide p − 1."},
 
@@ -485,7 +486,7 @@ window.MW_NB=[
   ["Entre 1, …, pᵉ há pᵉ/p = pᵉ⁻¹ múltiplos de p, então φ(pᵉ) = pᵉ − pᵉ⁻¹.","A cada p números, um é múltiplo de p",[["…então φ(pᵉ) = pᵉ − p.","Há pᵉ⁻¹ múltiplos de p, não p deles: φ(8) = 8 − 4 = 4."],["…então φ(pᵉ) = pᵉ − 1.","Só para e = 1."]]],
   ["(b) mdc(m, n) = 1, então cada marca x do relógio de mn é exatamente um par (x mod m, x mod n).","Teorema Chinês do Resto",[["Cada marca x é exatamente uma marca x mod m.","Pares de marcas: uma em cada relógio."],["Faltam alguns pares.","Todo par é usado exatamente uma vez (Teorema 7.2)."]]],
   ["mdc(x, mn) = 1 exatamente quando mdc(x, m) = 1 e mdc(x, n) = 1.","Um primo divide mn exatamente quando divide m ou n (Lema 5.4)",[["…exatamente quando mdc(x, m) = 1 ou mdc(x, n) = 1.","As duas são necessárias: x = 2 no relógio de 6."],["…sempre.","No relógio de 6, 3 não é unidade."]]],
-  ["mdc(x, m) depende só de x mod m, então as unidades do relógio de mn são os pares (unidade mod m, unidade mod n): há φ(m)φ(n) delas.","Forge lemma: gcd(x, m) = gcd(x − qm, m); counting pairs",[["…há φ(m) + φ(n) delas.","Pairs multiply."],["…então φ(mn) = mn − m − n.","Count pairs: φ(m)φ(n)."]]]],
+  ["mdc(x, m) depende só de x mod m, então as unidades do relógio de mn são os pares (unidade mod m, unidade mod n): há φ(m)φ(n) delas.","Forge lemma: gcd(x, m) = gcd(x − qm, m); counting pairs",[["…há φ(m) + φ(n) delas.","Os pares se multiplicam."],["…então φ(mn) = mn − m − n.","Conte os pares: φ(m)φ(n)."]]]],
  kevin:["Por que não podemos usar (b) para obter φ(4) = φ(2)φ(2)?","mdc(2, 2) ≠ 1. De fato φ(4) = 2, mas φ(2)² = 1.",[["Podemos.","φ(4) = 2 e φ(2)² = 1."]]],
  dist:"Num relógio de potência de primo, as marcas que falham são exatamente os múltiplos de p, uma a cada p. Num relógio dividido, uma marca é unidade exatamente quando suas duas marcas pequenas são unidades, então as contagens se multiplicam."},
 
@@ -505,8 +506,8 @@ window.MW_NB=[
  steps:[
   ["Escreva k na base 2: k = 2^i₁ + ⋯ + 2^iₛ com L = i₁ > ⋯ > iₛ ≥ 0, então s ≤ L + 1.","Expansão binária; 2ᴸ ≤ k < 2ᴸ⁺¹",[["s = L.","s pode ser L + 1: 7 = 4 + 2 + 1 tem L = 2 e s = 3."],["Escreva k na base 10.","Elevar ao quadrado dobra os expoentes, então a base 2 é a base certa."]]],
   ["Calcular a², a⁴, …, a^(2ᴸ) leva L quadrados.","Cada um é o quadrado do anterior",[["…leva 2ᴸ multiplicações.","Cada quadrado é uma multiplicação: são L."],["…leva L² multiplicações.","Uma por passo: L."]]],
-  ["aᵏ é o produto das s potências escolhidas: mais s − 1 ≤ L multiplicações.","aᵏ = a^(2^i₁) ⋯ a^(2^iₛ)",[["…mais s multiplicações.","s factors need s − 1 multiplications."],["…mais L² multiplicações.","s − 1 ≤ L."]]],
-  ["No total, no máximo 2L, e reduzir ao relógio de m depois de cada multiplicação não muda o resultado.","Regras do relógio (Teorema 6.2)",[["Reduzir ao relógio muda a resposta.","As regras do relógio dizem que não muda."],["No total, no máximo k.","Far fewer: about 2 log₂ k."]]]],
+  ["aᵏ é o produto das s potências escolhidas: mais s − 1 ≤ L multiplicações.","aᵏ = a^(2^i₁) ⋯ a^(2^iₛ)",[["…mais s multiplicações.","s fatores precisam de s − 1 multiplicações."],["…mais L² multiplicações.","s − 1 ≤ L."]]],
+  ["No total, no máximo 2L, e reduzir ao relógio de m depois de cada multiplicação não muda o resultado.","Regras do relógio (Teorema 6.2)",[["Reduzir ao relógio muda a resposta.","As regras do relógio dizem que não muda."],["No total, no máximo k.","Muito menos: cerca de 2 log₂ k."]]]],
  kevin:["Quantas multiplicações para a¹³ (13 = 8 + 4 + 1)?","3 quadrados (a², a⁴, a⁸) e mais 2: 5 ≤ 2 · 3.",[["12.","Esse é o jeito lento: a · a · ⋯ · a."]]],
  dist:"Eleve ao quadrado de novo e de novo para obter a elevado a cada potência de 2 até k, depois multiplique as que aparecem nos algarismos binários de k. As duas listas têm mais ou menos tantos itens quanto k tem algarismos binários."},
 
@@ -514,7 +515,7 @@ window.MW_NB=[
  stmt:"Seja n = p₁p₂⋯pᵣ um produto de primos diferentes com pᵢ − 1 | n − 1 para todo i. Então a^(n−1) ≡ 1 (mod n) para todo a coprimo com n.",given:"n = p₁⋯pᵣ, primos diferentes, pᵢ − 1 | n − 1; mdc(a, n) = 1",
  steps:[
   ["Fixe i. Como pᵢ ∤ a, a^(pᵢ−1) ≡ 1 (mod pᵢ).","mdc(a, n) = 1; Fermat (Teorema 8.3)",[["a^(n−1) ≡ 1 (mod pᵢ), direto por Fermat.","Fermat dá o expoente pᵢ − 1, não n − 1."],["pᵢ pode dividir a.","a é coprimo com n."]]],
-  ["pᵢ − 1 | n − 1, então a^(n−1) ≡ 1 (mod pᵢ).","Teorema 8.2: a ordem divide pᵢ − 1, que divide n − 1",[["n − 1 | pᵢ − 1.","Backwards."],["a^(n−1) ≡ a (mod pᵢ).","Um expoente que é múltiplo de pᵢ − 1 dá 1."]]],
+  ["pᵢ − 1 | n − 1, então a^(n−1) ≡ 1 (mod pᵢ).","Teorema 8.2: a ordem divide pᵢ − 1, que divide n − 1",[["n − 1 | pᵢ − 1.","Ao contrário."],["a^(n−1) ≡ a (mod pᵢ).","Um expoente que é múltiplo de pᵢ − 1 dá 1."]]],
   ["Então todo pᵢ divide a^(n−1) − 1.","A linha anterior, para cada i",[["Só p₁ o divide.","O mesmo argumento funciona para todo i."],["Então n o divide, porque cada pᵢ divide.","Ainda não: isso precisa que os primos sejam coprimos dois a dois."]]],
   ["Os pᵢ são primos diferentes, portanto coprimos dois a dois, e o produto deles, n, divide a^(n−1) − 1.","Lema 7.1, usado r − 1 vezes",[["O produto o divide simplesmente porque cada fator divide.","Isso precisa de fatores coprimos: 4 | 12 e 6 | 12, mas 24 ∤ 12."],["Então a^(n−1) ≡ 0 (mod n).","≡ 1."]]]],
  kevin:["Confira 561 = 3 · 11 · 17.","2, 10 e 16 dividem 560, então todo a coprimo com 561 tem a⁵⁶⁰ ≡ 1 (mod 561).",[["561 é primo, porque passa no teste de Fermat.","Os números de Carmichael passam no teste de Fermat, mas são compostos."]]],
@@ -523,7 +524,7 @@ window.MW_NB=[
 {id:"n8r",chn:8,ref:"Proposição 8.10",title:"O teste da raiz quadrada",method:"Olhe o primeiro 1",
  stmt:"Sejam p um primo ímpar, p − 1 = 2ˢd com d ímpar, e p ∤ a. Na lista aᵈ, a²ᵈ, a⁴ᵈ, …, a^(2ˢd) mod p, ou o primeiro item é 1, ou −1 aparece em algum lugar antes do primeiro 1.",given:"Cada item é o quadrado do anterior",
  steps:[
-  ["O último item a^(2ˢd) = a^(p−1) é ≡ 1.","Fermat (Teorema 8.3)",[["O primeiro item é 1.","Não necessariamente."],["O último item é −1.","Fermat says 1."]]],
+  ["O último item a^(2ˢd) = a^(p−1) é ≡ 1.","Fermat (Teorema 8.3)",[["O primeiro item é 1.","Não necessariamente."],["O último item é −1.","Fermat diz 1."]]],
   ["Suponha que o primeiro item não seja 1. Seja a^(2ʲd) o primeiro item ≡ 1; então j ≥ 1.","A lista contém um 1, e ele não é o primeiro item",[["Então nenhum item é 1.","O último é."],["Então j = 0.","j = 0 é o primeiro item, que não é 1."]]],
   ["O item anterior a ele, y = a^(2ʲ⁻¹d), tem y² ≡ 1 e y ≢ 1.","Cada item é o quadrado do anterior, e y vem antes do primeiro 1",[["y ≡ 1.","Aí o primeiro 1 viria antes."],["y² ≡ −1.","y² é o próximo item, que é 1."]]],
   ["Num relógio primo as únicas raízes quadradas de 1 são 1 e −1, então y ≡ −1.","Lema 5.4 (Capítulo 6, problema Navegador 3)",[["y pode ser qualquer número.","Num relógio primo, só ±1 elevados ao quadrado dão 1."],["y ≡ 0.","0² = 0, não 1."]]]],
@@ -544,7 +545,7 @@ window.MW_NB=[
 {id:"n9r",chn:9,ref:"Teorema 9.2",title:"O RSA funciona",method:"Um relógio primo de cada vez, depois cola",
  stmt:"Seja n = pq com p ≠ q primos e ed ≡ 1 (mod (p − 1)(q − 1)). Então (mᵉ)ᵈ ≡ m (mod n) para todo inteiro m.",given:"n = pq, p ≠ q primos; φ(n) = (p − 1)(q − 1) divide ed − 1",
  steps:[
-  ["p − 1 divide φ(n), que divide ed − 1, então ed ≡ 1 (mod p − 1).","Caixas de caixas (a divisibilidade é transitiva)",[["ed ≡ 1 (mod p).","O relógio dos expoentes para p tem p − 1 marcas."],["φ(n) divide p − 1.","Backwards: p − 1 divides φ(n)."]]],
+  ["p − 1 divide φ(n), que divide ed − 1, então ed ≡ 1 (mod p − 1).","Caixas de caixas (a divisibilidade é transitiva)",[["ed ≡ 1 (mod p).","O relógio dos expoentes para p tem p − 1 marcas."],["φ(n) divide p − 1.","Ao contrário: p − 1 divide φ(n)."]]],
   ["Então p | m^(ed) − m.","Lema 9.1",[["Então p | m^(ed).","O Lema 9.1 dá m^(ed) ≡ m, não ≡ 0."],["Então n | m^(ed) − m.","Até aqui, só o relógio de p."]]],
   ["Do mesmo jeito, q | m^(ed) − m.","Lema 9.1 com q",[["q divide m.","Não precisa: o Lema 9.1 vale para todo m."],["q | m^(ed) − 1.","Não quando q | m."]]],
   ["mdc(p, q) = 1, então pq | m^(ed) − m.","Lema 7.1 (dois relógios concordam)",[["p e q dividem, então p + q também divide.","O Lema 7.1 dá o produto, e só para módulos coprimos."],["pq divide porque p e q dividem, para quaisquer p, q.","Precisa de mdc(p, q) = 1: é por isso que p ≠ q."]]]],
@@ -555,7 +556,7 @@ window.MW_NB=[
  stmt:"Se mdc(e, φ(n)) = 1, existe um d com 1 ≤ d < φ(n) e ed ≡ 1 (mod φ(n)); então m ↦ mᵉ embaralha o relógio de n.",given:"n = pq; mdc(e, φ(n)) = 1",
  steps:[
   ["e tem um inverso d módulo φ(n), calculado com Euclides de trás para frente.","Teorema 6.5 e Bézout (Teorema 3.2)",[["d = 1/e.","Num relógio, inversos se acham com Bézout, não dividindo."],["e tem inverso porque e é primo.","O que importa é mdc(e, φ) = 1: e = 9 funciona quando φ = 20."]]],
-  ["Pegue o representante de d entre 1 e φ(n) − 1.","Cada classe tem uma marca no relógio; d ≢ 0 porque ed ≡ 1",[["d pode ser 0.","Aí ed ≡ 0, não 1."],["d tem que ser igual a e.","Only when e² ≡ 1."]]],
+  ["Pegue o representante de d entre 1 e φ(n) − 1.","Cada classe tem uma marca no relógio; d ≢ 0 porque ed ≡ 1",[["d pode ser 0.","Aí ed ≡ 0, não 1."],["d tem que ser igual a e.","Só quando e² ≡ 1."]]],
   ["Pelo Teorema 9.2, (mᵉ)ᵈ ≡ m para todo m.","ed ≡ 1 (mod φ(n))",[["(mᵉ)ᵈ ≡ 1.","Ele devolve m, não 1."],["Só para m coprimo com n.","O Teorema 9.2 cobre todo m."]]],
   ["Se aᵉ ≡ bᵉ, eleve a d: a ≡ b. Então nenhuma marca cai junto com outra, e n marcas preenchem todos os n lugares.","Regras do relógio; princípio da casa dos pombos",[["Algumas marcas podem ficar de fora.","n marcas sem colisões em n lugares: nenhum fica vazio."],["Então mᵉ ≡ m.","A maré move as marcas; ela as embaralha."]]]],
  kevin:["No relógio de 33, ache d para e = 3.","φ(33) = 20, e 3 · 7 = 21 ≡ 1, então d = 7.",[["d = 11, já que 3 · 11 = 33.","O inverso vive no relógio de 20, não no de 33."]]],
@@ -583,7 +584,7 @@ window.MW_NB=[
  stmt:"Se n₁ = pq₁ e n₂ = pq₂ com p, q₁, q₂ três primos diferentes, então mdc(n₁, n₂) = p.",given:"p, q₁, q₂ primos diferentes",
  steps:[
   ["O mdc divide n₁, então é 1, p, q₁ ou pq₁.","Divisores a partir dos primos (Corolário 5.6)",[["O mdc é 1 porque os números são diferentes.","Números diferentes podem ter fatores em comum."],["O mdc pode ser qualquer número até n₁.","Só divisores de n₁."]]],
-  ["p divide n₁ e n₂, então p divide o mdc.","Todo divisor comum divide o mdc",[["p só divide n₁.","n₂ = pq₂."],["q₁ divide os dois.","q₁ divides n₁ only."]]],
+  ["p divide n₁ e n₂, então p divide o mdc.","Todo divisor comum divide o mdc",[["p só divide n₁.","n₂ = pq₂."],["q₁ divide os dois.","q₁ só divide n₁."]]],
   ["q₁ não divide n₂ = pq₂, já que os primos dele são só p e q₂.","Fatoração única (Teorema 5.5)",[["q₁ divide n₂ porque é primo.","Os primos de n₂ são só p e q₂."],["q₁ pode dividir q₂.","Primos diferentes nunca se dividem."]]],
   ["Então o mdc é um múltiplo de p que não é múltiplo de q₁: é p.","A lista da primeira linha",[["Então o mdc é pq₁.","q₁ não divide n₂."],["Então o mdc é 1.","p divide."]]]],
  kevin:["mdc(3233, 4331)?","61: 3233 = 61 · 53 e 4331 = 61 · 71.",[["1: os dois são produtos de dois primos.","Eles compartilham o primo 61."]]],
@@ -596,5 +597,58 @@ window.MW_NB=[
   ["(mᵈ)ᵉ = m^(de) = (mᵉ)ᵈ.","Exponent rules: de = ed",[["(mᵈ)ᵉ = m^(d+e).","Potência de potência multiplica os expoentes."],["(mᵈ)ᵉ precisa de um teorema diferente do de (mᵉ)ᵈ.","São o mesmo número."]]],
   ["(mᵉ)ᵈ ≡ m, então sᵉ ≡ m.","O RSA funciona (Teorema 9.2)",[["(mᵉ)ᵈ ≡ 1.","Ele devolve m."],["Só se mdc(m, n) = 1.","O Teorema 9.2 cobre todo m."]]]],
  kevin:["O cadeado (55, 3) sela 8 com s = 2. É autêntico?","2³ = 8: o selo confere.",[["Você precisa de d para conferir.","Conferir usa só o e público."]]],
- dist:"Trancar e destrancar são ambos potências, e potências comutam, então destrancar primeiro e trancar depois também traz a mensagem de volta. Só o dono consegue destrancar, mas qualquer um consegue trancar."}
+ dist:"Trancar e destrancar são ambos potências, e potências comutam, então destrancar primeiro e trancar depois também traz a mensagem de volta. Só o dono consegue destrancar, mas qualquer um consegue trancar."},
+
+{id:"n10a",chn:10,ref:"Lema 10.1",title:"Duas portas fazem uma porta",method:"Expanda e cancele",
+ stmt:"Para quaisquer inteiros a, b, c, d: (a² + b²)(c² + d²) = (ac − bd)² + (ad + bc)².",given:"a, b, c, d são inteiros",
+ steps:[
+  ["(ac − bd)² = a²c² − 2abcd + b²d².","Quadrado de uma diferença",[["(ac − bd)² = a²c² − b²d².","Está faltando o termo do meio −2abcd."],["(ac − bd)² = a²c² + b²d².","Elevar uma diferença ao quadrado mantém um termo do meio."]]],
+  ["(ad + bc)² = a²d² + 2abcd + b²c².","Quadrado de uma soma",[["(ad + bc)² = a²d² + b²c².","Está faltando o termo do meio +2abcd."],["(ad + bc)² = 2abcd.","Isso é só o termo do meio."]]],
+  ["Somando, os ±2abcd se cancelam: a soma é a²c² + a²d² + b²c² + b²d².","Junte os termos semelhantes",[["Somando, a soma é a²c² + b²d².","Sobram quatro termos, não dois."],["Os termos do meio dobram e viram 4abcd.","Eles têm sinais opostos."]]],
+  ["a²c² + a²d² + b²c² + b²d² = (a² + b²)(c² + d²).","Fatore (propriedade distributiva)",[["É igual a (a + b)²(c + d)².","Isso tem os termos cruzados 2ab e 2cd."],["É igual a a² + b² + c² + d².","O produto, não a soma."]]]],
+ kevin:["Precisa que a, b, c, d sejam positivos?","Não: é uma identidade de polinômios, vale para todos os inteiros, e o sinal de b dá a segunda decomposição.",[["Sim, os quadrados de negativos são diferentes.","(−x)² = x²."]]],
+ dist:"Multiplicar duas somas de dois quadrados mistura as partes de um jeito que os termos cruzados se cancelam: o produto é de novo uma soma de dois quadrados, e é por isso que produtos de portas são portas."},
+
+{id:"n10w",chn:10,ref:"Teorema 10.2",title:"A dança dos pares",method:"Junte cada marca com o seu inverso",
+ stmt:"Se p é primo, então (p − 1)! ≡ −1 (mod p).",given:"p é um primo ímpar (p = 2: 1! = 1 ≡ −1)",
+ steps:[
+  ["Cada um de 1, 2, …, p − 1 tem exatamente um inverso entre eles.","Quem pode ser desfeito (Teorema 6.5): mdc(x, p) = 1",[["Só as marcas ímpares têm inverso.","Toda marca não nula é coprima com o primo p."],["Cada marca é o seu próprio inverso.","Só quando x² ≡ 1."]]],
+  ["x é o seu próprio inverso ⇔ p | (x − 1)(x + 1).","x² ≡ 1 significa p | x² − 1",[["x é o seu próprio inverso ⇔ p | x.","Aí x seria 0, e não uma marca de 1 a p − 1."],["x é o seu próprio inverso ⇔ x = 1.","x = p − 1 também funciona: (−1)² = 1."]]],
+  ["Então x = 1 ou x = p − 1.","Lema de Euclides (Lema 5.4)",[["Então só x = 1.","p | x + 1 dá x = p − 1."],["Então existem quatro x assim.","Num relógio primo só existem dois (compare com o Corolário 7.7 para 15)."]]],
+  ["As outras marcas se dividem em pares {x, x′} com xx′ ≡ 1.","Inversos são únicos e x′ ≠ x",[["O produto das outras marcas dá 0.","Módulo um primo, o produto de marcas não nulas nunca dá 0."],["Algumas marcas ficam sem par.","Toda marca tem inverso, e só 1 e p − 1 são o próprio inverso."]]],
+  ["(p − 1)! ≡ 1 · (p − 1) · 1 ⋯ 1 ≡ −1 (mod p).","Regras do relógio (Teorema 6.2)",[["(p − 1)! ≡ 1.","A marca solitária p − 1 contribui com −1."],["(p − 1)! ≡ 0.","Nenhum fator é múltiplo de p."]]]],
+ kevin:["Funciona para p = 9?","Não: 8! = 40320 ≡ 0 (mod 9), já que 3 · 6 = 18. Sem um primo, algumas marcas não têm inverso.",[["Sim, 8! ≡ −1 (mod 9).","8! é múltiplo de 9."]]],
+ dist:"Num relógio primo, toda marca dança com o seu inverso, e só 1 e −1 dançam sozinhos; os pares dão 1, então o produto inteiro é −1."},
+
+{id:"n10s",chn:10,ref:"Corolário 10.3",title:"A raiz quadrada de −1",method:"Dobre o produto de Wilson ao meio",
+ stmt:"Seja p = 4k + 1 primo. Então x = (2k)! satisfaz x² ≡ −1 (mod p).",given:"p é primo, p = 4k + 1",
+ steps:[
+  ["Junte j com p − j para j = 1, …, 2k.","Esses pares cobrem de 1 a p − 1 exatamente uma vez",[["Junte j com j + 1.","Isso não dá um quadrado."],["Junte j com p + j.","p + j não é uma marca de 1 a p − 1."]]],
+  ["p − j ≡ −j (mod p).","Definição de congruência",[["p − j ≡ j.","Só quando p | 2j, o que nunca acontece."],["p − j ≡ 1/j.","Isso é o inverso, usado no Wilson, não aqui."]]],
+  ["(p − 1)! ≡ ∏ j(−j) = (−1)^(2k) ((2k)!)² = ((2k)!)².","Regras do relógio; 2k sinais de menos",[["(p − 1)! ≡ −((2k)!)².","2k é par, então os sinais se cancelam."],["(p − 1)! ≡ (2k)!.","Cada j aparece duas vezes: uma como j, outra como −j."]]],
+  ["((2k)!)² ≡ −1 (mod p).","A dança dos pares (Teorema 10.2)",[["((2k)!)² ≡ 1.","Wilson dá −1."],["((2k)!)² ≡ 0.","Nenhum fator é múltiplo de p."]]]],
+ kevin:["O que dá errado para p = 4k + 3?","São 2k + 1 pares, um número ímpar de sinais de menos: você obtém ((2k + 1)!)² ≡ 1, não −1.",[["Nada, funciona do mesmo jeito.","O número de sinais de menos é ímpar."]]],
+ dist:"O produto de Wilson se dobra ao meio: cada j encontra −j e, com um número par de sinais de menos, o produto é o quadrado de (2k)!. Wilson diz que ele vale −1."},
+
+{id:"n10b",chn:10,ref:"Lema 10.4",title:"A caixa dos pombos",method:"Mais pares do que marcas",
+ stmt:"Seja p primo e p ∤ x. Existem u, v, não ambos 0, com |u|, |v| < √p e u ≡ xv (mod p).",given:"p primo, p ∤ x; m = ⌊√p⌋",
+ steps:[
+  ["m < √p < m + 1.","p é primo, então não é um quadrado",[["m = √p.","Um primo nunca é um quadrado perfeito."],["m + 1 < √p.","m é o piso de √p."]]],
+  ["Existem (m + 1)² > p pares (s, t) com 0 ≤ s, t ≤ m.","m + 1 > √p",[["Existem m² pares.","Cada um de s, t tem m + 1 opções, de 0 a m."],["Existem exatamente p pares.","(m + 1)² é estritamente maior que p."]]],
+  ["Dois pares diferentes dão a mesma marca s − xt (mod p).","Casa dos pombos: mais pares do que as p marcas",[["Cada par dá uma marca diferente.","Existem mais pares do que marcas."],["Dois pares dão o mesmo s.","As marcas de s − xt colidem, não o próprio s."]]],
+  ["u = s − s′, v = t − t′ não são ambos 0 e |u|, |v| ≤ m.","Diferenças de números de 0 a m",[["|u| ≤ 2m.","s e s′ estão ambos em 0 … m, então a diferença é no máximo m."],["u e v são ambos não nulos.","Só um deles precisa ser; os pares diferem em algum lugar."]]],
+  ["u − xv ≡ (s − xt) − (s′ − xt′) ≡ 0, então u ≡ xv.","Mesma marca, regras do relógio",[["u ≡ v.","O x fica: u ≡ xv."],["u − xv = 0 exatamente.","Só ≡ 0 (mod p)."]]]],
+ kevin:["A demonstração diz quais são u e v?","Não: a casa dos pombos prova que eles existem. A página os encontra testando v = 1, 2, … um por um.",[["Sim, u = x e v = 1.","x costuma ser muito maior que √p."]]],
+ dist:"Coloque mais de p pares nas p marcas do relógio e dois vão ter que dividir uma marca; a diferença deles é um par pequeno (u, v) com u ≡ xv."},
+
+{id:"n10d",chn:10,ref:"Teorema 10.5",title:"A porta se abre",method:"Uma raiz quadrada de −1, depois a caixa",
+ stmt:"Todo primo p ≡ 1 (mod 4) é soma de dois quadrados.",given:"p é primo, p ≡ 1 (mod 4)",
+ steps:[
+  ["Existe x com x² ≡ −1 (mod p), e p ∤ x.","A raiz quadrada de −1 (Corolário 10.3)",[["x² ≡ 1 (mod p).","Precisamos de −1, não de 1."],["Existe x com x ≡ −1.","O quadrado é que tem que ser −1."]]],
+  ["Existem u, v, não ambos 0, com |u|, |v| < √p e u ≡ xv.","A caixa dos pombos (Lema 10.4)",[["u = v = 0 serve.","Eles não podem ser ambos 0."],["|u|, |v| < p/2.","A caixa dá o √p, que é bem menor."]]],
+  ["u² ≡ x²v² ≡ −v², então p | u² + v².","Regras do relógio (Teorema 6.2)",[["u² ≡ v².","x² é −1, não 1."],["p | u + v.","Só se sabe que u² + v² é múltiplo de p."]]],
+  ["0 < u² + v² < 2p.","Não ambos 0; cada quadrado é menor que p",[["0 ≤ u² + v² ≤ p.","Cada quadrado é menor que p, então a soma é menor que 2p."],["u² + v² < p.","Aí nenhum múltiplo de p caberia."]]],
+  ["Então u² + v² = p.","O único múltiplo de p estritamente entre 0 e 2p",[["Então u² + v² = 2p.","2p não é estritamente menor que 2p."],["Então u² + v² = p².","p² está muito acima de 2p."]]]],
+ kevin:["Onde a demonstração usa p ≡ 1 (mod 4)?","Só na primeira linha: para p ≡ 3 (mod 4) não existe raiz quadrada de −1 (Proposição 8.5).",[["Na caixa.","A caixa funciona para todo primo."]]],
+ dist:"Uma raiz quadrada de −1 transforma u ≡ xv em p | u² + v², e a caixa mantém u e v tão pequenos que o múltiplo só pode ser o próprio p."}
 ];

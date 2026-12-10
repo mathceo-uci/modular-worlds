@@ -28,7 +28,7 @@
     { n: 7, page: 'ch7', en: 'As Ilhas do Calendário', es: 'Las Islas del Calendario' },
     { n: 8, page: 'ch8', en: "O Farol de Fermat", es: 'El Faro de Fermat' },
     { n: 9, page: 'ch9', en: 'Marés Secretas', es: 'Mareas Secretas' },
-    { n: 10, page: '', en: 'Retorno à Terra', es: 'Regreso a la Tierra' }
+    { n: 10, page: 'ch10', en: 'Retorno à Terra', es: 'Regreso a la Tierra' }
   ];
   const ROOMS = [
     { page: 'lab', en: 'O Laboratório de Demonstrações', es: 'El Laboratorio de Pruebas' },

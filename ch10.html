@@ -50,7 +50,7 @@ input.code{font-family:"Roboto Mono",monospace;width:9em;min-height:44px;border-
 <a class="brand" href="index.html">Modular Worlds</a><a href="#landing">Landing</a><a href="#explore">Explore</a><a href="#prophecies">Prophecies</a><a href="#theory">The door</a><a href="#whatif">What if?</a><a href="#which">Which numbers</a><a href="#arena">Last weigh-in</a><a href="#boss">Boss</a><a href="#earth">Back on Earth</a><a href="#culture">Culture</a><a href="#problems">Problems</a><a href="#code">Code quest</a><a href="#logbook">Logbook</a><!-- story:nav --><a href="#shiplog">Ship's log</a><!-- /story:nav -->
 </div></nav>
 
-<figure class="opener"><img src="art/ch10.jpg" width="1600" height="800" alt="Watercolor of the inside of the Vault: a round stone room with a floor of square sand-colored tiles and a small brass pin in the middle. A large circle is cut into the floor around the pin, and eight points where the circle crosses tile corners glow gold. Rain-grey light falls from a round opening in the ceiling. A brass plate on the wall reads 2029."></figure>
+<figure class="opener"><img src="art/ch10.jpg" width="1600" height="800" alt="Watercolor of the inside of the Vault: a curved wall of violet-grey stones and a floor of tiny square sand-colored tiles with a small brass pin in the middle. A large circle is cut into the floor around the pin, seen at an angle. It glows gold at eight points where it crosses tile corners, in pairs at the top, bottom, left and right. Pale light falls on the wall from above. A brass plate on the wall reads 2029."></figure>
 <header class="band hero" id="landing"><div class="wrap">
 <div>
 <div class="kicker">Chapter 10</div>
@@ -411,7 +411,8 @@ function doorDraw(n){
   if(sp.length){const [a,b]=sp[sp.length-1];const [px,py]=P(a,b);s+=`<text x="${Math.min(px+8,330)}" y="${Math.max(py-8,14)}">(${a}, ${b})</text>`}
   $('#dsvg').innerHTML=s;
   $('#dsvg').setAttribute('aria-label',`Door circle of radius squared ${n}. `+(lit?`It passes through ${pts.length} tile corners.`:'It passes through no tile corner.'));
-  const f=fac(n);let t=`n = ${n}`+(n>1?` = ${fstr(f)}`:'')+(isPrime(n)?' (prime)':'')+`, n mod 4 = ${n%4}.\n`;
+  const PRIME_WORD='(a prime number)';
+  const f=fac(n);let t=`n = ${n}`+(n>1&&!isPrime(n)?` = ${fstr(f)}`:'')+(isPrime(n)?' '+PRIME_WORD:'')+`, n mod 4 = ${n%4}.\n`;
   if(lit)t+=`Lit: `+sp.map(([a,b])=>`${n} = ${a}² + ${b}²`).join(', ')+`.\nThe circle touches ${pts.length} tile corners.`;
   else{t+='Dark: no tile corner lies on this circle.';const bad=f.find(([p,e])=>p%4===3&&e%2===1);if(n%4===3)t+='\nOn the 4-clock it is 3, and a sum of two squares never is.';else if(bad)t+=`\nThe prime ${bad[0]} ≡ 3 (mod 4) divides it ${bad[1]===1?'once':bad[1]+' times'}.`}
   $('#dstat').textContent=t}

@@ -95,7 +95,19 @@ Así que p y q son las raíces de x² − ${p+q}x + ${n}: ${p} y ${q} (Proposici
 {ch:'ch9',t:'Primo compartido',gen(){const P=[101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199];const s=pick(P);let a,b;do{a=pick(P);b=pick(P)}while(a===s||b===s||a===b);const n1=s*a,n2=s*b;const [g,L]=euclidSteps(Math.max(n1,n2),Math.min(n1,n2));
   return {q:`Dos candados publicados: n₁ = ${n1} y n₂ = ${n2}. Halla mcd(n₁, n₂), el primo que comparten.`,f:[['gcd','']],ok:x=>N(x[0])===g,
   sol:`${L.join('\n')}
-Así que mcd = ${g}, y los dos candados se parten: ${n1} = ${g} · ${n1/g}, ${n2} = ${g} · ${n2/g} (Proposición 9.6).`}}}];
+Así que mcd = ${g}, y los dos candados se parten: ${n1} = ${g} · ${n1/g}, ${n2} = ${g} · ${n2/g} (Proposición 9.6).`}}},
+{ch:'ch10',t:'Parte en dos cuadrados',gen(){const P=[5,13,17,29,37,41,53,61,73,89,97,101,109,113,137,149,157,173,181,193,197];const p=pick(P);let a=1;while(Math.round(Math.sqrt(p-a*a))**2!==p-a*a)a++;const b=Math.round(Math.sqrt(p-a*a));
+  return {q:`${p} es un primo del Libro. Escribe ${p} = a² + b² con 0 < a < b.`,f:[['a',''],['b','']],ok:x=>N(x[0])===a&&N(x[1])===b,
+  sol:`Prueba b desde arriba: ${p} − b² tiene que ser un cuadrado.
+${p} = ${a*a} + ${b*b} = ${a}² + ${b}² (Teorema 10.5; la descomposición es única por la Proposición 10.6).`}}},
+{ch:'ch10',t:'Raíz cuadrada de −1',gen(){const p=pick([5,13,17,29,37,41,53,61,73,89,97]);let x=1;while((x*x+1)%p)x++;
+  return {q:`Halla el menor x ≥ 1 con x² ≡ −1 (mod ${p}).`,f:[['x','']],ok:x0=>N(x0[0])===x,
+  sol:`${p} ≡ 1 (mod 4), así que existe una raíz cuadrada de −1 (Corolario 10.3).
+${x}² = ${x*x} = ${(x*x+1)/p} · ${p} − 1, así que ${x}² ≡ −1. La otra raíz es ${p} − ${x} = ${p-x}.`}}},
+{ch:'ch10',t:'Cuenta las descomposiciones',gen(){const n=pick([R(20,200),pick([25,50,65,85,125,130,145,169,185,200,221,325])]);const L=[];for(let a=0;2*a*a<=n;a++){const b=Math.round(Math.sqrt(n-a*a));if(b*b===n-a*a)L.push([a,b])}const f=fac(n);
+  return {q:`¿De cuántas maneras se puede escribir ${n} = a² + b² con 0 ≤ a ≤ b? (Escribe 0 si no hay ninguna).`,f:[['ways','']],ok:x=>N(x[0])===L.length,
+  sol:`${n} = ${fstr(f)}.
+`+(L.length?L.map(([a,b])=>`${n} = ${a}² + ${b}²`).join('\n'):`Un primo ≡ 3 (mod 4) aparece con exponente impar, así que no hay descomposición (Teorema 10.7).`)}}}];
 
 document.querySelectorAll('.skills').forEach(box=>{
   SK.filter(s=>s.ch===box.dataset.ch).forEach((s,si)=>{

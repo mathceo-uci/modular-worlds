@@ -1,6 +1,7 @@
 /* Modular Worlds · Proof Lab notebook recipes.
-   One recipe per theorem of Chapters 0–9 that the flask bench does not already produce.
+   One recipe per theorem of Chapters 0–10 that the flask bench does not already produce.
    Each step: [statement, reason, [[wrong statement, Kevin's feedback], ...]].
+   English only (i18n:no-es-pairs): editions translate it through i18n catalogs.
    kevin: [question, right answer, [[wrong answer, feedback], ...]]: one inspection question after the last step.
    dist: the Distillate (the proof in plain words). Wrong reasons are drawn from the other steps of the same proof. */
 window.MW_NB=[
@@ -627,7 +628,7 @@ window.MW_NB=[
   ["(p − 1)! ≡ ∏ j(−j) = (−1)^(2k) ((2k)!)² = ((2k)!)².","Clock rules; 2k minus signs",[["(p − 1)! ≡ −((2k)!)².","2k is even, so the signs cancel."],["(p − 1)! ≡ (2k)!.","Each j appears twice: once as j, once as −j."]]],
   ["((2k)!)² ≡ −1 (mod p).","The pairing dance (Theorem 10.2)",[["((2k)!)² ≡ 1.","Wilson gives −1."],["((2k)!)² ≡ 0.","No factor is a multiple of p."]]]],
  kevin:["What goes wrong for p = 4k + 3?","There are 2k + 1 pairs, an odd number of minus signs: you get ((2k + 1)!)² ≡ 1, not −1.",[["Nothing, it works the same.","The number of minus signs is odd."]]],
- dist:"Wilson's product folds in half: each j meets −j, and with an even number of minus signs the product is the square of (2k)!; Wilson says it is −1."},
+ dist:"Wilson's product folds in half: each j meets −j, and with an even number of minus signs the product is the square of (2k)!. Wilson says it is −1."},
 
 {id:"n10b",chn:10,ref:"Lemma 10.4",title:"The pigeonhole box",method:"More pairs than marks",
  stmt:"Let p be prime and p ∤ x. There are u, v, not both 0, with |u|, |v| < √p and u ≡ xv (mod p).",given:"p prime, p ∤ x; m = ⌊√p⌋",

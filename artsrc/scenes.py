@@ -533,7 +533,7 @@ def archipelago(unlocked=5):
             m = p.ellipse_mask(x, y, 5, 5)
             if i < unlocked - 1: p.wash(m, '#fff6e0', 0.0); p.lift(m, 0.95)
             else: p.lift(m, 0.5)
-    cols = ['#e7b97a', '#5aa86a', '#d4b06a', '#5b4a74', '#8aa848', '#a8b4d8', '#4fb3a8', '#e8c98a', '#7f93b8', '#e0a878']
+    cols = ['#e7b97a', '#5aa86a', '#d4b06a', '#5b4a74', '#8aa848', '#a8b4d8', '#4fb3a8', '#e8c98a', '#7f93b8', '#e0a878', '#9ac48a']
     for i, b in enumerate(isl):
         m = p.poly_mask(b); x, y = pts[i]
         if i < unlocked:
@@ -607,6 +607,23 @@ def archipelago(unlocked=5):
         for k in range(4):
             p.ink([(jx - 10 + k * 7, jy), (jx - 11 + k * 7, jy + 9), (jx - 9 + k * 7, jy + 18)], 1.0, '#a8407a', 0.7, 0.4)
         p.light(gaussian(p.ellipse_mask(jx, jy - 8, 4, 4), 2), '#fff3a0', 0.9)
+    if unlocked > 10:  # Return to Earth: the round Vault, its circle door glowing at 8 points, a rain cloud above
+        x, y = pts[10]; y += 6
+        dome = [(x - 40 + 80 * t, y + 22 - 52 * math.sin(math.pi * t) ** 0.8) for t in np.linspace(0, 1, 30)]
+        quad(p, dome + [(x + 40, y + 26), (x - 40, y + 26)], '#9a94b0', 0.85, lw=1.3)
+        door = [(x + 17 * math.cos(t), y + 2 + 17 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 50)]
+        p.wash(p.poly_mask(door), '#e8c98a', 0.7, wobble=0.6)
+        p.ink(door, 1.6, '#4a3418', 0.85, closed=True)
+        for a2, b2 in ((2, 45), (45, 2)):
+            for sx_ in (1, -1):
+                for sy_ in (1, -1):
+                    ang = math.atan2(sy_ * b2, sx_ * a2)
+                    p.light(gaussian(p.ellipse_mask(x + 17 * math.cos(ang), y + 2 + 17 * math.sin(ang), 2.6, 2.6), 1.2), '#ffd25a', 0.95)
+        cx2, cy2 = x + 78, y - 52
+        for dx, dy, r in ((-16, 4, 15), (0, -6, 19), (18, 3, 14)):
+            p.wash(p.ellipse_mask(cx2 + dx, cy2 + dy, r, r * 0.8), '#8f9aab', 0.95, wobble=1.0)
+        for k in range(5):
+            p.ink([(cx2 - 18 + k * 9, cy2 + 16), (cx2 - 21 + k * 9, cy2 + 30)], 1.2, '#5a7aa0', 0.75, 0.3)
     # fog over the locked lands
     for i in range(unlocked, 11):
         x, y = pts[i]
@@ -622,7 +639,10 @@ def archipelago(unlocked=5):
         p.wash(p.ellipse_mask(x, cy, 26, 26), '#9a6b12' if i < unlocked else '#9a96a8', 0.9 if i < unlocked else 0.5, wobble=1.2, edge=0.8)
         p.text((x, cy + 1), str(i), 30, RB, '#ffffff', 0.95)
     # ship heading to the next land
-    sx, sy = (pts[unlocked - 1][0] + pts[unlocked][0]) / 2, (pts[unlocked - 1][1] + pts[unlocked][1]) / 2 - (60 if unlocked < 10 else -15)   # keep the mast off the Ch 8 label
+    if unlocked > 10:   # the voyage is over: the ship is moored beside the last island
+        sx, sy = pts[10][0] - 150, pts[10][1] + 30
+    else:
+        sx, sy = (pts[unlocked - 1][0] + pts[unlocked][0]) / 2, (pts[unlocked - 1][1] + pts[unlocked][1]) / 2 - (60 if unlocked < 10 else -15)   # keep the mast off the Ch 8 label
     boat(p, sx, sy, 110, hull='#7a3b1a', flag='#c8401a')
     # title and compass
     p.lift(gaussian(p.rect_mask(40, 40, 760, 122), 10), 0.92)
