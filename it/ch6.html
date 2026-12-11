@@ -88,9 +88,9 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <div aria-live="polite" class="status st2" id="cstat" style="margin-top:10px"></div>
 </section>
 </div></header>
-<section class="band"><div class="wrap"><details class="box sched"><summary>Due calendari: trimestre (3 lezioni) o semestre (4 lezioni)</summary>
+<section class="band"><div class="wrap"><details class="box sched"><summary>Due calendari: trimestre (2 lezioni) o semestre (4 lezioni)</summary>
 <p class="small" style="margin:8px 0 0">Le sezioni segnate <span class="path core">Essenziale</span> si fanno in entrambi i calendari. Le sezioni <span class="path ext">Semestre</span> si fanno in classe nel calendario semestrale e sono letture nel calendario trimestrale. Le missioni codice <span class="path opt">Facoltativo</span> possono sostituire i problemi Navigatore in entrambi i calendari. Nel calendario trimestrale, le note di laboratorio, gli angoli dello Studio, le domande di strategia e i problemi Navigatore o Cartografo sono approfondimenti che gli studenti scelgono.</p>
-<div class="two"><div><h3 style="margin:0">Trimestre (10 settimane)</h3><ol><li>Ruota dell'orologio, Esplora 1–4, profezie, Teoremi 6.1 e 6.2, il Libro nella lingua dell'orologio</li><li>Disfare l'orologio: Teorema 6.5, Corollario 6.6 e Teorema 6.7, poi il Lucchetto dell'Orologiaio (20 min)</li><li>Cifre di controllo: Teoremi 6.8 e 6.9 con l'ispettore di codici, cultura (10 min), registro</li></ol></div>
+<div class="two"><div><h3 style="margin:0">Trimestre (10 settimane)</h3><ol><li>Ruota dell'orologio, Esplora 1–4, profezie, Teoremi 6.1 e 6.2, il Libro nella lingua dell'orologio</li><li>Disfare l'orologio: Teorema 6.5, Corollario 6.6 e Teorema 6.7, poi il Lucchetto dell'Orologiaio (20 min), cultura (10 min), registro</li></ol></div>
 <div><h3 style="margin:0">Semestre (15–16 settimane)</h3><ol><li>Ruota dell'orologio ed Esplora, profezie, Teoremi 6.1 e 6.2, il Libro nella lingua dell'orologio</li><li>Cosa ricorda l'orologio: la prova del nove e dell'undici (6.3), i quadrati sull'orologio (6.4), le note del Caveau</li><li>Disfare l'orologio (6.5–6.7), il Lucchetto dell'Orologiaio e la sua domanda di strategia</li><li>Cifre di controllo (6.8, 6.9) e la missione secondaria su Luhn, discussione di cultura (gli errori che fanno le persone)</li></ol></div></div>
 <p class="small" style="margin:10px 0 0">Ogni lezione dura 50 minuti. <a href="index.html#instructors">Entrambi i calendari completi</a></p>
 </details></div></section>
@@ -264,7 +264,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <section class="band" id="boss"><div class="wrap"><aside aria-labelledby="boss-h" class="box boss"><span class="nk">Problema boss</span><h3 id="boss-h">L'ultima porta del porto</h3><p>L'ultima porta del porto ha un quadrante da 50 tacche e tre iscrizioni: 35<i class="v">x</i> ≡ 10, 35<i class="v">x</i> ≡ 12 e 17<i class="v">x</i> ≡ 9 (mod 50). Per ciascuna, di' quante tacche la risolvono e trovale tutte, oppure dimostra che nessuna la risolve.</p><p class="small">Tutta la classe gioca contro El Gran Pesado: tutti gli equipaggi ci lavorano insieme, e quando tutti ce l'hanno, la terra successiva si apre sulla mappa della classe.</p><details><summary>Soluzioni</summary><p>gcd(35, 50) = 5 divide 10, quindi 35<i class="v">x</i> ≡ 10 ha 5 soluzioni (Teorema 6.7): dividi per 5 e ottieni 7<i class="v">x</i> ≡ 2 (mod 10); 7 · 3 = 21 ≡ 1, quindi <i class="v">x</i> ≡ 6 (mod 10): 6, 16, 26, 36, 46. 35<i class="v">x</i> ≡ 12 non ne ha, perché 5 non divide 12. gcd(17, 50) = 1 e 17 · 3 = 51 ≡ 1, quindi 17<sup>−1</sup> = 3 e <i class="v">x</i> ≡ 27 (verifica: 17 · 27 = 459 = 9 · 50 + 9).</p></details></aside></div></section>
 <section class="band" id="digits"><div class="wrap two">
 <div>
-<h2>Cifre di controllo: l'orologio che scova gli errori <span class="path core">Essenziale</span></h2>
+<h2>Cifre di controllo: l'orologio che scova gli errori <span class="path ext">Semestre</span></h2>
 <p>Le persone ricopiano numeri lunghi di continuo: codici dei libri, codici a barre, numeri di carta, identificativi chimici. Una <b>cifra di controllo</b> è una cifra in più scelta in modo che una somma pesata di tutte le cifre atterri su 0 su un certo orologio. Un errore di battitura quasi sempre sposta la somma da 0, e il computer rifiuta il numero prima che qualcosa vada storto.</p>
 <figure class="spot"><img alt="Acquerello di una pila di quattro libri colorati con l'etichetta 0-306-40615-2, accanto a un orologio da 11 tacche la cui lancetta indica la tacca dorata 0. Una lavagnetta dice 132 = 12 · 11." height="600" loading="lazy" src="../art/spots/c6_isbn.jpg" width="1200"><figcaption>Un ISBN-10 valido atterra su 0 sull'orologio da 11.</figcaption></figure>
 <h3>ISBN-10: l'orologio da 11</h3>
@@ -423,8 +423,8 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <section class="band"><div class="wrap pager"><a href="ch5.html">← Capitolo 5: Le Vette Prime</a><a href="index.html">Indice</a><a href="ch7.html">Capitolo 7: Le Isole del Calendario →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capitolo 6 · bozza · UCI Math CEO<br><span class="credit">Stile ad acquerello ispirato alle illustrazioni di Roberto Forero per Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=ba27d4186c"></script>
-<script src="hands.js?v=7607a83346"></script>
+<script src="book.js?v=d82a0d4aa5"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$,esc,gcd,egcd,mod}=MW;

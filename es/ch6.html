@@ -88,9 +88,9 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <div aria-live="polite" class="status st2" id="cstat" style="margin-top:10px"></div>
 </section>
 </div></header>
-<section class="band"><div class="wrap"><details class="box sched"><summary>Dos calendarios: trimestre (3 sesiones) o semestre (4 sesiones)</summary>
+<section class="band"><div class="wrap"><details class="box sched"><summary>Dos calendarios: trimestre (2 sesiones) o semestre (4 sesiones)</summary>
 <p class="small" style="margin:8px 0 0">Las secciones marcadas <span class="path core">Esencial</span> se enseñan en ambos calendarios. Las secciones <span class="path ext">Semestre</span> se enseñan en clase en el calendario semestral y son de lectura en el trimestral. Las misiones de código <span class="path opt">Opcional</span> pueden reemplazar problemas de Navegante en cualquiera de los dos. En el calendario trimestral, las notas del Laboratorio, los rincones del Estudio, las preguntas de estrategia y los problemas de Navegante o Cartógrafo son extensiones que elige cada estudiante.</p>
-<div class="two"><div><h3 style="margin:0">Trimestre (10 semanas)</h3><ol><li>Rueda del reloj, Explora 1–4, profecías, Teoremas 6.1 y 6.2, el Libro en lenguaje de reloj</li><li>Deshacer el reloj: Teorema 6.5, Corolario 6.6 y Teorema 6.7, luego la Cerradura del Relojero (20 min)</li><li>Dígitos de control: Teoremas 6.8 y 6.9 con el inspector de códigos, cultura (10 min), registro</li></ol></div>
+<div class="two"><div><h3 style="margin:0">Trimestre (10 semanas)</h3><ol><li>Rueda del reloj, Explora 1–4, profecías, Teoremas 6.1 y 6.2, el Libro en lenguaje de reloj</li><li>Deshacer el reloj: Teorema 6.5, Corolario 6.6 y Teorema 6.7, luego la Cerradura del Relojero (20 min), cultura (10 min), registro</li></ol></div>
 <div><h3 style="margin:0">Semestre (15–16 semanas)</h3><ol><li>Rueda del reloj y Explora, profecías, Teoremas 6.1 y 6.2, el Libro en lenguaje de reloj</li><li>Lo que el reloj recuerda: la prueba del nueve y del once (6.3), cuadrados en el reloj (6.4), las notas de la Bóveda</li><li>Deshacer el reloj (6.5–6.7), la Cerradura del Relojero y su pregunta de estrategia</li><li>Dígitos de control (6.8, 6.9) y la misión secundaria de Luhn, discusión de cultura (los errores que comete la gente)</li></ol></div></div>
 <p class="small" style="margin:10px 0 0">Cada sesión dura 50 minutos. <a href="index.html#instructors">Los dos calendarios completos</a></p>
 </details></div></section>
@@ -264,7 +264,7 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <section class="band" id="boss"><div class="wrap"><aside aria-labelledby="boss-h" class="box boss"><span class="nk">Problema jefe</span><h3 id="boss-h">La última puerta del puerto</h3><p>La última puerta del puerto tiene un dial de 50 marcas y tres inscripciones: 35<i class="v">x</i> ≡ 10, 35<i class="v">x</i> ≡ 12 y 17<i class="v">x</i> ≡ 9 (mod 50). Para cada una, di cuántas marcas la resuelven y encuéntralas todas, o demuestra que ninguna la resuelve.</p><p class="small">Toda la clase juega contra El Gran Pesado: todas las tripulaciones lo trabajan juntas, y cuando todas lo tienen, la siguiente tierra se abre en el mapa de la clase.</p><details><summary>Clave de respuestas</summary><p>mcd(35, 50) = 5 divide a 10, así que 35<i class="v">x</i> ≡ 10 tiene 5 soluciones (Teorema 6.7): divide entre 5 para obtener 7<i class="v">x</i> ≡ 2 (mod 10); 7 · 3 = 21 ≡ 1, así que <i class="v">x</i> ≡ 6 (mod 10): 6, 16, 26, 36, 46. 35<i class="v">x</i> ≡ 12 no tiene ninguna, porque 5 no divide a 12. mcd(17, 50) = 1 y 17 · 3 = 51 ≡ 1, así que 17<sup>−1</sup> = 3 y <i class="v">x</i> ≡ 27 (comprobación: 17 · 27 = 459 = 9 · 50 + 9).</p></details></aside></div></section>
 <section class="band" id="digits"><div class="wrap two">
 <div>
-<h2>Dígitos de control: el reloj que atrapa errores <span class="path core">Esencial</span></h2>
+<h2>Dígitos de control: el reloj que atrapa errores <span class="path ext">Semestre</span></h2>
 <p>La gente copia números largos todo el tiempo: códigos de libros, códigos de barras, números de tarjeta, identificadores químicos. Un <b>dígito de control</b> es un dígito extra elegido para que una suma ponderada de todos los dígitos caiga en 0 en algún reloj. Un error de dedo casi siempre saca la suma del 0, y la computadora rechaza el número antes de que algo salga mal.</p>
 <figure class="spot"><img alt="Acuarela de una pila de cuatro libros de colores con la etiqueta 0-306-40615-2, junto a un reloj de 11 marcas cuya manecilla apunta a la marca dorada 0. Un letrero dice 132 = 12 · 11." height="600" loading="lazy" src="../art/spots/c6_isbn.jpg" width="1200"><figcaption>Un ISBN-10 válido cae en 0 en el reloj de 11.</figcaption></figure>
 <h3>ISBN-10: el reloj de 11</h3>
@@ -423,8 +423,8 @@ input.code{font-family:"Roboto Mono",monospace;width:16em;min-height:44px;border
 <section class="band"><div class="wrap pager"><a href="ch5.html">← Capítulo 5: Los Picos Primos</a><a href="index.html">Contenido</a><a href="ch7.html">Capítulo 7: Las Islas del Calendario →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds, Capítulo 6 · borrador · UCI Math CEO<br><span class="credit">Estilo de acuarela inspirado en las ilustraciones de Roberto Forero para Math CEO.</span></div></footer>
 <script defer src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="book.js?v=69a59bd07e"></script>
-<script src="hands.js?v=f6e701d051"></script>
+<script src="book.js?v=d82a0d4aa5"></script>
+<script src="hands.js?v=a399e3dae4"></script>
 <script>
 {
 const {$,esc,gcd,egcd,mod}=MW;
