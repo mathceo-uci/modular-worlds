@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 10 Instructor Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="book.css?v=1ad5849aa3">
+<style>
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.sched{grid-template-columns:minmax(0,1fr)}}
+.sess{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sess h3{color:var(--sea)}
+.sess ol{padding-left:0;list-style:none;margin:0}
+.sess li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.sess li b.t{font-family:"Roboto Flex",sans-serif;font-size:18px;color:var(--brass);white-space:nowrap}
+.mist td{white-space:normal;text-align:left;vertical-align:top}
+.key li{margin-bottom:.9em}
+</style>
+</head>
+<body>
+
+<nav class="toc" aria-label="Guide sections"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#glance">At a glance</a><a href="#plan">Session plans</a><a href="#mistakes">Common mistakes</a><a href="#keys">Answer keys</a><a href="#time">If you run short</a><a href="guides.html">All guides</a>
+</div></nav>
+
+<header class="band hero" id="glance"><div class="wrap two">
+<div>
+<div class="kicker">Instructor guide · Chapter 10 · quarter Weeks 9–10 (3 sessions) · semester Weeks 13–14 (3 sessions)</div>
+<h1>Return to Earth</h1>
+<p class="lede">By the end of the chapter students can multiply sums of two squares, prove Wilson's theorem by pairing inverses, build a square root of −1, use the pigeonhole principle to find two small numbers, and prove that every prime in the Book of Water is a sum of two squares: Vault card V7.</p>
+<p>On the quarter, Sessions A and B are the last two sessions of Week 9, and Session C opens Week 10, before the final Boss Battle and the Expedition Festival. Students read <a href="ch10.html">Chapter 10</a> across the three sessions. This is the ending: the last Vault card opens by proof, the door opens, and the crew goes home. Give the last proof time, and let crews present it. The Boss Problem (the 2029 door) is the last one of the course.</p>
+</div>
+<aside class="box instr">
+<h3>Materials</h3>
+<ul style="margin:0;padding-left:1.2em">
+<li><b>Grid paper</b> and compasses, or a printed square grid with circles of radius² 5, 13, 25 and 65 drawn on it.</li>
+<li><b>Laptops</b>: one per crew, with Chapter 10 open (the door circle, the register, the pigeonhole box, the "what if" lab, the last weigh-in).</li>
+<li><b>Whiteboards and markers</b>: one per crew. Session B ends with crews writing the whole proof of Theorem 10.5.</li>
+<li><b>Prophecy Journals</b>: crews seal Prophecies 10.1–10.4 and, at the end, open Vault card V7, the last one.</li>
+</ul>
+</aside>
+</div></header>
+
+<section class="band" id="plan"><div class="wrap">
+<h2>Session plans (3 × 50 minutes, quarter)</h2>
+<div class="sched">
+<div class="sess"><h3>A · Expedition</h3><ol>
+<li><b class="t">5 min</b><span><b>Arrival.</b> Read the landing scene: the Vault, the plate with 2029, day 70.</span></li>
+<li><b class="t">15 min</b><span><b>Which circles light up?.</b> Explore 1–4: lit circles up to 50, then the register of primes below 200. Crews guess the rule (2 and the Book of Water) and recall why nothing ≡ 3 (mod 4) lights up (Chapter 6). Then 65 = 5 · 13 in two ways.</span></li>
+<li><b class="t">5 min</b><span><b>Seal the prophecies.</b> Crews mark 10.1–10.4. Point out that 10.1 is Vault card V7.</span></li>
+<li><b class="t">8 min</b><span><b>Lemma 10.1.</b> Two doors make a door. Crews expand the identity, then split 65 and 221 both ways. Open Prophecy 10.3: fulfilled.</span></li>
+<li><b class="t">10 min</b><span><b>Theorem 10.2.</b> The pairing dance on the 13-clock (2·7, 3·9, 4·10, 5·8, 6·11; 1 and 12 alone). Crews write the general proof.</span></li>
+<li><b class="t">7 min</b><span><b>Corollary 10.3.</b> Pair j with p − j: (p − 1)! ≡ ((2k)!)². Check 6! ≡ 5 and 5² ≡ −1 on the 13-clock.</span></li>
+</ol></div>
+<div class="sess"><h3>B · Forge: the door opens</h3><ol>
+<li><b class="t">8 min</b><span><b>The pigeonhole principle.</b> The toolkit example (8 numbers, 7 remainders). Ask: what does it prove, and what does it not tell you?</span></li>
+<li><b class="t">12 min</b><span><b>Lemma 10.4.</b> The pigeonhole box: (m + 1)² pairs, p marks. Run the box by hand for p = 29 and x = 12 (Example 10.3).</span></li>
+<li><b class="t">10 min</b><span><b>Theorem 10.5.</b> Put the four steps together. Then crews write the whole proof on whiteboards from memory, one step per student. Open Prophecy 10.1 and Vault card V7: fulfilled. Every card in the Vault is now settled.</span></li>
+<li><b class="t">20 min</b><span><b>What if? Change the door.</b> Crews change the formula (x² + 2y², x² + 3y², a difference of squares), predict which primes land on the page, and revise. End with the difference of squares, the one change with a short proof both ways.</span></li>
+</ol></div>
+<div class="sess"><h3>C · Arena and home</h3><ol>
+<li><b class="t">20 min</b><span><b>The last weigh-in.</b> Neto, without the mask, against the room. Before starting, ask the strategy questions: which numbers can you call ¡Imposible! without factoring? Why does Neto offer 1105 last?</span></li>
+<li><b class="t">10 min</b><span><b>Back on Earth.</b> The real weights: water 18, ammonia 17, methane 16, carbon dioxide 44. Which are doors? Discuss what the archipelago kept and what it changed on purpose.</span></li>
+<li><b class="t">10 min</b><span><b>Culture.</b> Diophantus, Brahmagupta, Fermat's Christmas letter, Euler's proof. Ask: does a claim without a proof count as a discovery?</span></li>
+<li><b class="t">10 min</b><span><b>Logbook and the Vault.</b> Open 10.2 and 10.4 in one sentence each (proved in the Semester section). Crews fill the logbook and look at the whole Vault: which cards broke, which held, and which they predicted.</span></li>
+</ol></div>
+</div>
+<div class="box instr" style="margin-top:24px"><h3>On the semester schedule</h3>
+<p>Three sessions: (1) the door circle, Explore and the prophecies, 10.1 to 10.3; (2) 10.4 and 10.5, the "what if" lab, one split only (10.6) and which numbers are doors (10.7); (3) the windmill, the Arena, back on Earth, the culture discussion and the logbook. On the quarter, 10.6, 10.7 and the windmill are reading; the Arena uses Theorem 10.7, so state it in Session C.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="mistakes"><div class="wrap">
+<h2>Common mistakes and what to ask</h2>
+<div class="scroll"><table class="mist">
+<thead><tr><th class="l">What students do</th><th class="l">What to ask</th></tr></thead>
+<tbody>
+<tr><td>Square the identity wrong: (ac + bd)² + (ad + bc)².</td><td>"Expand it. Do the middle terms cancel?" One sign must be minus.</td></tr>
+<tr><td>In Wilson's theorem, forget that 1 and p − 1 are their own inverses.</td><td>"Who is 12's partner on the 13-clock?" Itself: x² ≡ 1 only for ±1.</td></tr>
+<tr><td>Think Corollary 10.3 works for every odd prime.</td><td>"Compute 3! on the 7-clock and square it." 36 ≡ 1, not −1. The pairing gives a minus sign when p ≡ 3 (mod 4).</td></tr>
+<tr><td>In the pigeonhole box, take pairs with s, t up to √p − 1 only.</td><td>"How many pairs do you need to beat p marks?" (m + 1)² &gt; p needs s, t from 0 to m.</td></tr>
+<tr><td>Forget why u² + v² equals p, not 2p or 0.</td><td>"What multiples of p lie strictly between 0 and 2p?"</td></tr>
+<tr><td>Call 9 or 441 "not a door" because 3 and 7 are not.</td><td>"9 = 0² + 3²." A prime ≡ 3 (mod 4) can appear to an even power (Theorem 10.7).</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="keys"><div class="wrap two">
+<div>
+<h2>Answer keys</h2>
+<h3>Boss Problem</h3>
+<p>√2029 ≈ 45.04, and no prime up to 43 divides 2029, so it is prime; 2029 = 4 · 507 + 1, so it is in the Book. 1037² = 1,075,369 = 530 · 2029 − 1. In the box both numbers must be at most 45: row v = 1 gives 1037 ≡ −992 (too big); row v = 2 gives 2074 ≡ 45. So u = 45, v = 2 and 2029 = 45² + 2². By Proposition 10.6 the split is unique, so the circle touches exactly 8 corners: (±2, ±45) and (±45, ±2).</p>
+<h3>Prophecies</h3>
+<ul class="key">
+<li><b>10.1 / V7</b> Fulfilled (Theorem 10.5).</li>
+<li><b>10.2</b> Fulfilled (Proposition 10.6). It fails for composite numbers: 65 = 1² + 8² = 4² + 7².</li>
+<li><b>10.3</b> Fulfilled (Lemma 10.1).</li>
+<li><b>10.4</b> Broken: 9 = 0² + 3², and 3 is not a sum of two squares. Repaired by Theorem 10.7.</li>
+</ul>
+<h3>Explore</h3>
+<ul class="key">
+<li>Lit circles up to 50: 1, 2, 4, 5, 8, 9, 10, 13, 16, 17, 18, 20, 25, 26, 29, 32, 34, 36, 37, 40, 41, 45, 49, 50. The primes among them: 2, 5, 13, 17, 29, 37, 41.</li>
+<li>Every dark prime is ≡ 3 (mod 4); there is none other. 65 = 1² + 8² = 4² + 7²; 25 = 0² + 5² = 3² + 4²; 221 = 5² + 14² = 10² + 11²; 1105 has four splits.</li>
+<li>9, 49 and 441 are squares of products of dark primes; 21 does not light up.</li>
+</ul>
+<h3>Check yourself</h3>
+<ul class="key">
+<li>x² ≡ −1 (mod 17): x = 4. 10! ≡ 10 (mod 11). 29 = 2² + 5²: b = 5. 65 = 4² + 7²: b = 7. Of 21, 25, 45, 49, 63, three are sums of two squares (25, 45, 49).</li>
+</ul>
+<h3>Story problem</h3>
+<p>10² + 43² = 1949, not 2029: the drawing was wrong. 1037² = 1,075,369 = 530 · 2029 − 1. 1037 · 2 = 2074 ≡ 45, and 45² + 2² = 2029. Exactly 8 corners, since a prime splits only one way.</p>
+</div>
+<div>
+<h3>Navigator</h3>
+<ol class="key">
+<li>Odd squares are 1 on the 4-clock, so the sum is 2 on the 4-clock, and squares are 0 or 1.</li>
+<li>2(a² + b²) = (a + b)² + (a − b)²: Lemma 10.1 with 2 = 1² + 1².</li>
+<li>325 = 1² + 18² = 6² + 17² = 10² + 15².</li>
+<li>For p = 4k + 3, pairing j with p − j for j = 1, …, 2k + 1 gives (p − 1)! ≡ (−1)<sup>2k+1</sup>((2k + 1)!)² = −((2k + 1)!)². Wilson says (p − 1)! ≡ −1, so ((2k + 1)!)² ≡ 1: a square root of 1, not of −1 (which Proposition 8.5 says does not exist).</li>
+<li>9² = 81 = 2 · 41 − 1. √41 ≈ 6.4. v = 1: 9; v = 2: 18; v = 3: 27 ≡ −14; v = 4: 36 ≡ −5. So u = −5, v = 4 and 25 + 16 = 41.</li>
+<li>1105 = 4² + 33² = 9² + 32² = 12² + 31² = 23² + 24². 5 · 13 = 65 has two splits, and multiplying each by 17 = 1² + 4² with both sign choices gives four.</li>
+</ol>
+<h3>Cartographer</h3>
+<ol class="key">
+<li><b>The windmill.</b> In each case, substitute and check x′² + 4y′z′ = x² + 4yz (a few lines each) and that all three entries stay positive; applying the map twice gives back the triple, with the middle case mapping to itself and the first and third swapping. A fixed point must lie in the middle case with x = y, so p = x² + 4xz = x(x + 4z) forces x = 1, y = 1 and z = k. The map pairs the other triples, so |S| is odd. The swap (x, y, z) ↦ (x, z, y) also pairs triples off, so with an odd total it must fix one: y = z, and p = x² + (2y)².</li>
+<li><b>Counting corners.</b> r(n) = 4(d₁(n) − d₃(n)), where d₁ and d₃ count the divisors of n that are ≡ 1 and ≡ 3 (mod 4). It holds for every n from 1 to 30 (Jacobi, 1829).</li>
+<li><b>Descent.</b> Start from x² + 1 = mp with |x| &lt; p/2, so m &lt; p. If m &gt; 1, take u ≡ x, v ≡ 1 (mod m) with |u|, |v| ≤ m/2. Then u² + v² = mr with r ≤ m/2, and by Lemma 10.1, (x² + 1)(u² + v²) = (xu + 1)² + (x − u)², where both terms are divisible by m. Dividing by m² gives a sum of two squares equal to rp with r &lt; m. Repeat until the multiplier is 1.</li>
+</ol>
+<h3>Arena strategy question</h3>
+<p>Any number that is 3 on the 4-clock is ¡Imposible! without factoring (also any 4<sup>a</sup>(4k + 3)). A product of two known doors splits by Lemma 10.1, both sign choices. Neto offers 1105 last because it has the most splits (four), and because it is a Carmichael number from Chapter 8.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="time"><div class="wrap two">
+<div>
+<h2>If you run short</h2>
+<ul class="log2">
+<li><b>Session A behind:</b> do Explore 1, 2 and 4 only. State Corollary 10.3 and check it on the 13-clock; the general proof can be read.</li>
+<li><b>Session B behind:</b> cut the "what if" lab to 10 minutes or make it homework. Never cut Theorem 10.5: the voyage ends there.</li>
+<li><b>Session C behind:</b> shorten the weigh-in to 12 minutes. Keep the Vault review at the end: it closes the story and the course.</li>
+</ul>
+</div>
+<div>
+<h2>If a crew finishes early</h2>
+<ul class="log2">
+<li>Navigator 3: the smallest number with three splits.</li>
+<li>The windmill: pair the triples on the page for p = 13 and p = 29.</li>
+<li>Cartographer 2: count the corners and test Jacobi's formula.</li>
+<li>Write the proof of Theorem 10.5 for a friend who never took the course, in five sentences.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap pager"><a href="ch10.html">← Chapter 10: Return to Earth</a><a href="guides.html">All instructor guides</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · Instructor guide, Chapter 10 · draft · UCI Math CEO</div></footer>
+</body>
+</html>
