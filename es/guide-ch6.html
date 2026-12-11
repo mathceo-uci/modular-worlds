@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Guía para docentes del Capítulo 6</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
+<style>
+.sched{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.sched{grid-template-columns:minmax(0,1fr)}}
+.sess{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sess h3{color:var(--sea)}
+.sess ol{padding-left:0;list-style:none;margin:0}
+.sess li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.sess li b.t{font-family:"Roboto Flex",sans-serif;font-size:18px;color:var(--brass);white-space:nowrap}
+.mist td{white-space:normal;text-align:left;vertical-align:top}
+.key li{margin-bottom:.9em}
+</style>
+</head>
+<body>
+<nav aria-label="Secciones de la guía" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#glance">De un vistazo</a><a href="#plan">Planes de sesión</a><a href="#mistakes">Errores comunes</a><a href="#keys">Claves de respuestas</a><a href="#time">Si te falta tiempo</a><a href="guides.html">Todas las guías</a>
+</div></nav>
+<header class="band hero" id="glance"><div class="wrap two">
+<div>
+<div class="kicker">Guía para docentes · Capítulo 6 · trimestre: Semana 6 (2 sesiones) · semestre: Semanas 8–9 (4 sesiones)</div>
+<h1>El Puerto del Reloj</h1>
+<p class="lede">Al final del capítulo, los estudiantes pueden calcular en cualquier reloj sin números grandes, demostrar las reglas del reloj, decidir qué marcas tienen inverso y encontrarlo con Euclides, y resolver ax ≡ b (mod m) por completo con el teorema de las puertas.</p>
+<p>En el trimestre, la Semana 6 empieza con la batalla jefe de mitad de curso (Capítulos 0–5), así que este capítulo se queda con las otras dos sesiones. Los estudiantes leen el <a href="ch6.html">Capítulo 6</a> a lo largo de la semana. Todo lo visto hasta ahora vuelve en un lenguaje nuevo: el Libro del Agua es la clase del 1 mod 4, y las cartas de la Bóveda V1 y V2 se resuelven en un renglón cada una. Los problemas y el Problema jefe se entregan la semana siguiente.</p>
+</div>
+<aside class="box instr">
+<h3>Materiales</h3>
+<ul style="margin:0;padding-left:1.2em">
+<li><b>Relojes de papel</b>: uno por tripulación, una esfera de 12 marcas con un alfiler o un clip como manecilla. Dibujen una esfera de 7 marcas al reverso.</li>
+<li><b>Laptops</b>: una por tripulación, con el Capítulo 6 abierto (la rueda del reloj, la tira de filas, la Cerradura del Relojero).</li>
+<li><b>Pizarrones y plumones</b>: uno por tripulación.</li>
+<li><b>Diarios de Profecías</b>: las tripulaciones sellan las Profecías 6.1–6.4.</li>
+<li><b>Proyector</b> para la rueda del reloj y la ruleta calculadora.</li>
+</ul>
+</aside>
+</div></header>
+<section class="band" id="plan"><div class="wrap">
+<h2>Planes de sesión (2 × 50 minutos, trimestre)</h2>
+<div class="sched">
+<div class="sess"><h3>A · Expedición</h3><ol>
+<li><b class="t">5 min</b><span><b>Llegada.</b> Lean la escena del desembarco. Un puerto lleno de relojes; la puerta del muelle dice 3x ≡ 4.</span></li>
+<li><b class="t">17 min</b><span><b>Salta alrededor del reloj.</b> Explora 1–4 con relojes de papel: paso 8 en el reloj de 12 (3 marcas), qué pasos visitan todas las marcas, paso 6 en el reloj de 20 (10 marcas), y por qué el reloj de 7 es tan generoso. Deja sin resolver la puerta del muelle.</span></li>
+<li><b class="t">5 min</b><span><b>Sellen las profecías.</b> Las tripulaciones marcan 6.1–6.4. Cuéntales que este capítulo también vuelve a leer tres cartas viejas de la Bóveda.</span></li>
+<li><b class="t">15 min</b><span><b>Teoremas 6.1 y 6.2.</b> Define a ≡ b (mod m). Las tripulaciones demuestran el inciso (a) de 6.1. Luego las reglas del reloj, con el truco de sumar y restar para los productos. Muestra la última cifra de 7²⁰²⁶ y la advertencia de que los exponentes no se reducen mod m.</span></li>
+<li><b class="t">8 min</b><span><b>El Libro en lenguaje de reloj.</b> Reescribe el Libro como W ≡ 1 (mod 4); luego V1 en un renglón (1 · 1 ≡ 1) y V2 (marcas distintas nunca se encuentran). Pregunta: ¿dónde caen los cuadrados impares en el reloj de 4?</span></li>
+</ol></div>
+<div class="sess"><h3>B · La Forja y la Cerradura</h3><ol>
+<li><b class="t">12 min</b><span><b>Deshacer el reloj.</b> 2 · 1 ≡ 2 · 3 (mod 4): abran la Profecía 6.1 (rota). Define los inversos. Teorema 6.5 con Bézout; las tripulaciones encuentran 3⁻¹ mod 7 y 7⁻¹ mod 26 en la página.</span></li>
+<li><b class="t">8 min</b><span><b>Corolario 6.6 y Teorema 6.7.</b> Abran la Profecía 6.2 (rota en el reloj de 4, verdadera en los relojes primos). Enuncia el teorema de las puertas y resuelvan juntos la puerta del muelle: x ≡ 6.</span></li>
+<li><b class="t">20 min</b><span><b>La Cerradura del Relojero.</b> Todo el salón juega contra El Gran Pesado. Antes de probar cualquier llave, cada tripulación escribe cuántos ojos tiene la puerta. Haz la pregunta de estrategia: ¿a cuántos puntos, como mínimo, se le puede limitar?</span></li>
+<li><b class="t">5 min</b><span><b>Cultura.</b> Gauss y el símbolo ≡, Sophie Germain escribiendo como Monsieur LeBlanc, el primer UPC escaneado. Una pregunta para discutir.</span></li>
+<li><b class="t">5 min</b><span><b>Registro.</b> Abran 6.3 y 6.4 con una oración cada una (se demuestran en las secciones de Semestre): el código de barras no detecta intercambios como 0 y 5; ningún cuadrado cae en 3 en el reloj de 4. Las tripulaciones llenan el registro.</span></li>
+</ol></div>
+</div>
+<div class="box instr" style="margin-top:24px"><h3>En el calendario semestral</h3>
+<p>Cuatro sesiones: (1) la rueda del reloj, Explora, las profecías, los Teoremas 6.1 y 6.2 y el Libro en lenguaje de reloj; (2) lo que el reloj recuerda: la prueba del nueve y del once (6.3), cuadrados en el reloj (6.4) y las notas de la Bóveda, incluida la mitad de V7; (3) deshacer el reloj (6.5–6.7) y la Cerradura del Relojero con su pregunta de estrategia; (4) dígitos de control (6.8, 6.9), la misión secundaria de Luhn y la discusión de cultura sobre los errores que comete la gente. En el trimestre, las Secciones 6.3–6.4 y los dígitos de control quedan como lectura; vale la pena asignar la Proposición 6.4, porque V7 vuelve en el Capítulo 10.</p>
+</div>
+</div></section>
+<section class="band alt" id="mistakes"><div class="wrap">
+<h2>Errores comunes y qué preguntar</h2>
+<div class="scroll"><table class="mist">
+<thead><tr><th class="l">Lo que hacen los estudiantes</th><th class="l">Qué preguntar</th></tr></thead>
+<tbody>
+<tr><td>Dividen en el reloj: de 2x ≡ 2 (mod 4) concluyen x ≡ 1.</td><td>"¿Funciona x = 3?" Solo se puede cancelar un número coprimo con m (Corolario 6.6).</td></tr>
+<tr><td>Reducen exponentes mod m: 2⁷ ≡ 2² (mod 5) porque 7 ≡ 2.</td><td>"Calcula los dos." 128 ≡ 3 y 4. Los exponentes viven en otro reloj (Capítulo 8).</td></tr>
+<tr><td>Escriben a⁻¹ como la fracción 1/a.</td><td>"¿Es 1/3 una marca del reloj de 7?" El inverso es un número entero: 3⁻¹ ≡ 5.</td></tr>
+<tr><td>Encuentran una solución de ax ≡ b y se detienen.</td><td>"¿Cuántos ojos promete el teorema de las puertas?" Hay g, separados por m/g.</td></tr>
+<tr><td>Dan una respuesta negativa o demasiado grande para una marca (−1, o 25 en el reloj de 12).</td><td>"¿Qué marca entre 0 y m − 1 es esa?" Como números, los dos están bien; la marca es 11 o 1.</td></tr>
+<tr><td>Prueban todas las llaves en la Cerradura.</td><td>"¿Cuántos ojos hay antes de probar uno?" Razonar primero no le da ningún punto a El Gran Pesado.</td></tr>
+</tbody></table></div>
+</div></section>
+<section class="band" id="keys"><div class="wrap two">
+<div>
+<h2>Claves de respuestas</h2>
+<h3>Problema jefe</h3>
+<p>35x ≡ 10 (mod 50): mcd(35, 50) = 5 divide a 10, así que hay 5 soluciones. Divide entre 5: 7x ≡ 2 (mod 10); 7 · 3 = 21 ≡ 1, así que x ≡ 6 (mod 10): 6, 16, 26, 36, 46. 35x ≡ 12: ninguna, porque 5 no divide a 12. 17x ≡ 9: mcd 1, 17⁻¹ ≡ 3 (17 · 3 = 51), así que x ≡ 27, y 17 · 27 = 459 ≡ 9.</p>
+<h3>Profecías</h3>
+<ul class="key">
+<li><b>6.1</b> Rota: 2 · 1 ≡ 2 · 3 (mod 4). Reparada: verdadera cuando mcd(c, m) = 1.</li>
+<li><b>6.2</b> Rota en el reloj de 4 (2 no tiene inverso). Reparada: verdadera en todo reloj primo.</li>
+<li><b>6.3</b> Rota: el UPC no detecta intercambios de dígitos que difieren en 5, y ninguna suma ponderada en el reloj de 10 atrapa todos los intercambios (Cartógrafo 2).</li>
+<li><b>6.4</b> Cumplida: los cuadrados son 0 o 1 en el reloj de 4 (Proposición 6.4).</li>
+</ul>
+<h3>Explora</h3>
+<ul class="key">
+<li>El paso 8 en el reloj de 12 visita 3 marcas. Los pasos que visitan todas las marcas son 1, 5, 7, 11, los coprimos con 12. El paso s en el reloj de m visita m/mcd(s, m) marcas, así que el paso 6 en el reloj de 20 visita 10.</li>
+<li>La puerta del muelle 3x ≡ 4 (mod 7) tiene exactamente una respuesta entre 0 y 6: x = 6.</li>
+<li>Todos los pesos del Libro caen en 1 en el reloj de 4; los cuadrados impares también.</li>
+</ul>
+<h3>Pregunta de estrategia de la Arena</h3>
+<p>Cero puntos. Calcula primero g = mcd(a, m): si g no divide a b, griten ¡Imposible!; si no, encuentren un ojo, enumeren los g ojos separados por m/g y presionen "Todos los ojos encontrados" sin ninguna llave equivocada. En el reloj de 30, 6x ≡ 12 tiene exactamente 6 ojos (2, 7, 12, 17, 22, 27), y 6x ≡ 15 parece tener solución pero es ¡Imposible! (6 no divide a 15).</p>
+<h3>Problema de la historia</h3>
+<p>7 · 7 = 49 ≡ 1, así que x ≡ 7 · 3 = 21 ≡ 9. En el reloj de 12, 4x siempre es 0, 4 u 8, así que la puerta del Mercado 4x ≡ 3 nunca se abre; 4x ≡ b tiene solución exactamente para b = 0, 4, 8.</p>
+</div>
+<div>
+<h3>Navegante</h3>
+<ol class="key">
+<li>n³ − n = (n − 1)n(n + 1). En el reloj de 2, uno de n, n + 1 es 0; en el reloj de 3, uno de los tres factores es 0. Así que 2 y 3 lo dividen, y como mcd(2, 3) = 1, 6 también (lema de Euclides: 3 | 2k da 3 | k).</li>
+<li>Con el Teorema 6.2: 10 ≡ −1 (mod 11), así que 10<sup>n</sup> ≡ (−1)<sup>n</sup>. Por inducción: n = 0 da 0. Luego 10<sup>n+1</sup> − (−1)<sup>n+1</sup> = 10(10<sup>n</sup> − (−1)<sup>n</sup>) + 11 · (−1)<sup>n</sup>.</li>
+<li>x² ≡ 1 significa p | (x − 1)(x + 1), así que p divide a uno de los factores (Lema 5.4): x ≡ 1 o x ≡ −1. En el reloj de 8, 1, 3, 5 y 7 elevados al cuadrado dan 1.</li>
+<li>a = b + km, así que todo divisor común de b y m divide a a, y todo divisor común de a y m divide a b. Los divisores comunes son los mismos, así que los mcd son iguales. Por eso, o todo número de una marca tiene inverso o ninguno lo tiene (Teorema 6.5).</li>
+<li>Un error de tamaño e en un dígito de peso w pasa sin detectarse cuando 10 | we. Los pesos 2, 4, 6, 8 (el 2.º, 4.º, 6.º y 8.º dígito a la izquierda del dígito de control, y luego cada 10 posiciones) no detectan e = ±5. El peso 5 (el 5.º, 15.º, …) no detecta e = ±2, ±4, ±6, ±8. El peso 10 (el 10.º, 20.º, …) no detecta ningún error.</li>
+<li>2³¹ segundos son unos 68.05 años después del 1 de enero de 1970: el 19 de enero de 2038.</li>
+</ol>
+<h3>Cartógrafo</h3>
+<ol class="key">
+<li><b>El reloj de Wilson.</b> (m − 1)! ≡ −1 (mod m) cuando m es primo; para m compuesto da 0, salvo (4 − 1)! = 6 ≡ 2 (mod 4). Caso primo: cada marca de 1 a p − 1 tiene inverso, y solo 1 y p − 1 son su propio inverso (Navegante 3), así que las demás se emparejan para dar 1 y el producto es 1 · (p − 1) ≡ −1. Compuesto m = ab con 1 &lt; a &lt; b &lt; m: los dos factores aparecen en (m − 1)!. Para m = q² con q &gt; 2, aparecen q y 2q.</li>
+<li><b>No hay código de barras perfecto.</b> Para atrapar todos los errores de un dígito, cada peso debe ser una unidad mod 10, así que todos los pesos son impares. Entonces w<sub>i</sub> − w<sub>i+1</sub> es par, y un intercambio de vecinos d, e con e − d = 5 cambia la suma en (w<sub>i</sub> − w<sub>i+1</sub>)(e − d), un múltiplo de 10: no se detecta. Luhn: revisando los 45 pares de dígitos distintos, el único intercambio de vecinos que no detecta es 09 ↔ 90.</li>
+<li>x² ≡ −1 (mod p) tiene solución para p = 2, 5, 13, 17, 29, 37, 41, 53, 61, 73, 89, 97: el primo 2 y exactamente los primos del Libro (p ≡ 1 mod 4). El Capítulo 10 lo demuestra (Corolario 10.3).</li>
+</ol>
+</div>
+</div></section>
+<section class="band alt" id="time"><div class="wrap two">
+<div>
+<h2>Si te falta tiempo</h2>
+<ul class="log2">
+<li><b>Sesión A atrasada:</b> hagan solo Explora 1–2 y demuestren solo la regla del producto del Teorema 6.2. Conserva el Libro en lenguaje de reloj: es lo que une todo el viaje.</li>
+<li><b>Sesión B atrasada:</b> acorta la Cerradura a 12 minutos. Nunca te saltes el momento en que las tripulaciones predicen el número de ojos antes de probar una llave.</li>
+</ul>
+</div>
+<div>
+<h2>Si una tripulación termina antes</h2>
+<ul class="log2">
+<li>Pregunta de estrategia de la Arena: construir una puerta de 6 ojos en el reloj de 30.</li>
+<li>Cartógrafo 1: el reloj de Wilson (vuelve en el Capítulo 10).</li>
+<li>El inspector de códigos: encontrar un intercambio que el código de barras no detecta.</li>
+<li>Navegante 6: el problema del año 2038.</li>
+</ul>
+</div>
+</div></section>
+<section class="band"><div class="wrap pager"><a href="ch6.html">← Capítulo 6: El Puerto del Reloj</a><a href="guides.html">Todas las guías para docentes</a><a href="guide-ch7.html">Guía, Capítulo 7 →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · Guía para docentes, Capítulo 6 · borrador · UCI Math CEO</div></footer>
+</body>
+</html>

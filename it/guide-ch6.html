@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Guida per docenti del Capitolo 6</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
+<style>
+.sched{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.sched{grid-template-columns:minmax(0,1fr)}}
+.sess{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sess h3{color:var(--sea)}
+.sess ol{padding-left:0;list-style:none;margin:0}
+.sess li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.sess li b.t{font-family:"Roboto Flex",sans-serif;font-size:18px;color:var(--brass);white-space:nowrap}
+.mist td{white-space:normal;text-align:left;vertical-align:top}
+.key li{margin-bottom:.9em}
+</style>
+</head>
+<body>
+<nav aria-label="Sezioni della guida" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#glance">In breve</a><a href="#plan">Piani delle lezioni</a><a href="#mistakes">Errori comuni</a><a href="#keys">Soluzioni</a><a href="#time">Se il tempo non basta</a><a href="guides.html">Tutte le guide</a>
+</div></nav>
+<header class="band hero" id="glance"><div class="wrap two">
+<div>
+<div class="kicker">Guida per docenti · Capitolo 6 · trimestre Settimana 6 (2 lezioni) · semestre Settimane 8–9 (4 lezioni)</div>
+<h1>Il Porto dell'Orologio</h1>
+<p class="lede">Alla fine del capitolo gli studenti sanno calcolare su qualsiasi orologio senza numeri grandi, dimostrare le regole dell'orologio, decidere quali tacche hanno un inverso e trovarlo con Euclide, e risolvere completamente ax ≡ b (mod m) con il teorema del cancello.</p>
+<p>Nel trimestre, la Settimana 6 si apre con la battaglia boss di metà corso (Capitoli 0–5), quindi a questo capitolo vanno le altre due lezioni. Gli studenti leggono il <a href="ch6.html">Capitolo 6</a> nel corso della settimana. Tutto ciò che si è visto finora ritorna in una lingua nuova: il Libro dell'Acqua è la classe di 1 mod 4, e le carte del Caveau V1 e V2 richiedono una riga ciascuna. I problemi e il Problema del Boss si consegnano la settimana dopo.</p>
+</div>
+<aside class="box instr">
+<h3>Materiali</h3>
+<ul style="margin:0;padding-left:1.2em">
+<li><b>Orologi di carta</b>: uno per equipaggio, un quadrante da 12 tacche con uno spillo o una graffetta come lancetta. Sul retro disegnate un quadrante da 7 tacche.</li>
+<li><b>Portatili</b>: uno per equipaggio, con il Capitolo 6 aperto (la ruota dell'orologio, la striscia delle righe, il Lucchetto dell'Orologiaio).</li>
+<li><b>Lavagnette e pennarelli</b>: una per equipaggio.</li>
+<li><b>Diari delle Profezie</b>: gli equipaggi sigillano le Profezie 6.1–6.4.</li>
+<li><b>Proiettore</b> per la ruota dell'orologio e la Calcolatrice a Ruota.</li>
+</ul>
+</aside>
+</div></header>
+<section class="band" id="plan"><div class="wrap">
+<h2>Piani delle lezioni (2 × 50 minuti, trimestre)</h2>
+<div class="sched">
+<div class="sess"><h3>A · Spedizione</h3><ol>
+<li><b class="t">5 min</b><span><b>Arrivo.</b> Leggete la scena dell'approdo. Un porto pieno di orologi; sul cancello del molo c'è scritto 3x ≡ 4.</span></li>
+<li><b class="t">17 min</b><span><b>Salti intorno all'orologio.</b> Esplora 1–4 con gli orologi di carta: passo 8 sull'orologio da 12 (3 tacche), quali passi visitano tutte le tacche, passo 6 sull'orologio da 20 (10 tacche), e perché l'orologio da 7 è così generoso. Lasciate irrisolto il cancello del molo.</span></li>
+<li><b class="t">5 min</b><span><b>Sigillare le profezie.</b> Gli equipaggi segnano 6.1–6.4. Dite che questo capitolo rilegge anche tre vecchie carte del Caveau.</span></li>
+<li><b class="t">15 min</b><span><b>Teoremi 6.1 e 6.2.</b> Definite a ≡ b (mod m). Gli equipaggi dimostrano la (a) del 6.1. Poi le regole dell'orologio, con il trucco di aggiungere e togliere per i prodotti. Mostrate l'ultima cifra di 7²⁰²⁶ e l'avvertenza che gli esponenti non si riducono mod m.</span></li>
+<li><b class="t">8 min</b><span><b>Il Libro nella lingua dell'orologio.</b> Riscrivete il Libro come W ≡ 1 (mod 4), poi V1 in una riga (1 · 1 ≡ 1) e V2 (tacche diverse non si incontrano mai). Chiedete: dove cadono i quadrati dispari sull'orologio da 4?</span></li>
+</ol></div>
+<div class="sess"><h3>B · La Forgia e il Lucchetto</h3><ol>
+<li><b class="t">12 min</b><span><b>Disfare l'orologio.</b> 2 · 1 ≡ 2 · 3 (mod 4): aprite la Profezia 6.1 (infranta). Definite gli inversi. Teorema 6.5 con Bézout; gli equipaggi trovano 3⁻¹ mod 7 e 7⁻¹ mod 26 sulla pagina.</span></li>
+<li><b class="t">8 min</b><span><b>Corollario 6.6 e Teorema 6.7.</b> Aprite la Profezia 6.2 (infranta sull'orologio da 4, vera sugli orologi primi). Enunciate il teorema del cancello e risolvete insieme il cancello del molo: x ≡ 6.</span></li>
+<li><b class="t">20 min</b><span><b>Il Lucchetto dell'Orologiaio.</b> La classe gioca contro El Gran Pesado. Prima di provare qualsiasi chiave, ogni equipaggio scrive quante serrature ha il cancello. Ponete la domanda di strategia: a quanti punti, al minimo, si può limitare El Gran Pesado?</span></li>
+<li><b class="t">5 min</b><span><b>Cultura.</b> Gauss e il simbolo ≡, Sophie Germain che scriveva come Monsieur LeBlanc, il primo UPC letto alla cassa. Una domanda di discussione.</span></li>
+<li><b class="t">5 min</b><span><b>Registro.</b> Aprite 6.3 e 6.4 con una frase ciascuna (si dimostrano nelle sezioni Semestre): il codice a barre non vede scambi come 0 e 5; nessun quadrato cade su 3 sull'orologio da 4. Gli equipaggi compilano il registro.</span></li>
+</ol></div>
+</div>
+<div class="box instr" style="margin-top:24px"><h3>Nel calendario semestrale</h3>
+<p>Quattro lezioni: (1) la ruota dell'orologio, Esplora, le profezie, i Teoremi 6.1 e 6.2 e il Libro nella lingua dell'orologio; (2) cosa ricorda l'orologio: la prova del nove e dell'undici (6.3), i quadrati sull'orologio (6.4) e le note del Caveau, compresa metà di V7; (3) disfare l'orologio (6.5–6.7) e il Lucchetto dell'Orologiaio con la sua domanda di strategia; (4) le cifre di controllo (6.8, 6.9), la missione secondaria su Luhn e la discussione di cultura sugli errori che fanno le persone. Nel trimestre, le Sezioni 6.3–6.4 e le cifre di controllo sono lettura; vale la pena assegnare la Proposizione 6.4, perché V7 ritorna nel Capitolo 10.</p>
+</div>
+</div></section>
+<section class="band alt" id="mistakes"><div class="wrap">
+<h2>Errori comuni e cosa chiedere</h2>
+<div class="scroll"><table class="mist">
+<thead><tr><th class="l">Cosa fanno gli studenti</th><th class="l">Cosa chiedere</th></tr></thead>
+<tbody>
+<tr><td>Dividono sull'orologio: da 2x ≡ 2 (mod 4) concludono x ≡ 1.</td><td>«x = 3 funziona?» Si può semplificare solo un numero coprimo con m (Corollario 6.6).</td></tr>
+<tr><td>Riducono gli esponenti mod m: 2⁷ ≡ 2² (mod 5) perché 7 ≡ 2.</td><td>«Calcolali tutti e due.» 128 ≡ 3 e 4. Gli esponenti vivono su un altro orologio (Capitolo 8).</td></tr>
+<tr><td>Scrivono a⁻¹ come la frazione 1/a.</td><td>«1/3 è una tacca dell'orologio da 7?» L'inverso è un numero intero: 3⁻¹ ≡ 5.</td></tr>
+<tr><td>Trovano una soluzione di ax ≡ b e si fermano.</td><td>«Quante serrature promette il teorema del cancello?» Sono g, a distanza m/g l'una dall'altra.</td></tr>
+<tr><td>Danno come tacca una risposta negativa o troppo grande (−1, o 25 sull'orologio da 12).</td><td>«Quale tacca da 0 a m − 1 è?» Come numeri vanno bene tutte e due; la tacca è 11 o 1.</td></tr>
+<tr><td>Provano tutte le chiavi nel Lucchetto.</td><td>«Quante serrature ci sono, prima di provarne una?» Ragionare prima non lascia punti a El Gran Pesado.</td></tr>
+</tbody></table></div>
+</div></section>
+<section class="band" id="keys"><div class="wrap two">
+<div>
+<h2>Soluzioni</h2>
+<h3>Problema del Boss</h3>
+<p>35x ≡ 10 (mod 50): MCD(35, 50) = 5 divide 10, quindi 5 soluzioni. Dividete per 5: 7x ≡ 2 (mod 10); 7 · 3 = 21 ≡ 1, quindi x ≡ 6 (mod 10): 6, 16, 26, 36, 46. 35x ≡ 12: nessuna, perché 5 non divide 12. 17x ≡ 9: MCD 1, 17⁻¹ ≡ 3 (17 · 3 = 51), quindi x ≡ 27, e 17 · 27 = 459 ≡ 9.</p>
+<h3>Profezie</h3>
+<ul class="key">
+<li><b>6.1</b> Infranta: 2 · 1 ≡ 2 · 3 (mod 4). Riparata: vera quando MCD(c, m) = 1.</li>
+<li><b>6.2</b> Infranta sull'orologio da 4 (2 non ha inverso). Riparata: vera su ogni orologio primo.</li>
+<li><b>6.3</b> Infranta: l'UPC non vede gli scambi di cifre che differiscono di 5, e nessuna somma pesata sull'orologio da 10 scova ogni scambio (Cartografo 2).</li>
+<li><b>6.4</b> Avverata: i quadrati sono 0 o 1 sull'orologio da 4 (Proposizione 6.4).</li>
+</ul>
+<h3>Esplora</h3>
+<ul class="key">
+<li>Il passo 8 sull'orologio da 12 visita 3 tacche. I passi che visitano tutte le tacche sono 1, 5, 7, 11, quelli coprimi con 12. Il passo s sull'orologio da m visita m/MCD(s, m) tacche, quindi il passo 6 sull'orologio da 20 ne visita 10.</li>
+<li>Il cancello del molo 3x ≡ 4 (mod 7) ha esattamente una risposta da 0 a 6: x = 6.</li>
+<li>I pesi del Libro cadono tutti su 1 sull'orologio da 4; e così i quadrati dispari.</li>
+</ul>
+<h3>Domanda di strategia dell'Arena</h3>
+<p>Zero punti. Calcolate prima g = MCD(a, m): se g non divide b, gridate ¡Imposible!; altrimenti trovate una serratura, elencate tutte le g serrature a distanza m/g l'una dall'altra e premete «Trovate tutte le serrature» senza nessuna chiave sbagliata. Sull'orologio da 30, 6x ≡ 12 ha esattamente 6 serrature (2, 7, 12, 17, 22, 27), e 6x ≡ 15 sembra risolubile ma è ¡Imposible! (6 non divide 15).</p>
+<h3>Problema della storia</h3>
+<p>7 · 7 = 49 ≡ 1, quindi x ≡ 7 · 3 = 21 ≡ 9. 4x è sempre 0, 4 o 8 sull'orologio da 12, quindi il cancello del Mercato 4x ≡ 3 non si apre mai; 4x ≡ b è risolubile esattamente per b = 0, 4, 8.</p>
+</div>
+<div>
+<h3>Navigatore</h3>
+<ol class="key">
+<li>n³ − n = (n − 1)n(n + 1). Sull'orologio da 2 uno tra n e n + 1 è 0; sull'orologio da 3 uno dei tre fattori è 0. Quindi 2 e 3 lo dividono entrambi, e poiché MCD(2, 3) = 1, lo divide anche 6 (lemma di Euclide: 3 | 2k dà 3 | k).</li>
+<li>Con il Teorema 6.2: 10 ≡ −1 (mod 11), quindi 10<sup>n</sup> ≡ (−1)<sup>n</sup>. Per induzione: n = 0 dà 0. Poi 10<sup>n+1</sup> − (−1)<sup>n+1</sup> = 10(10<sup>n</sup> − (−1)<sup>n</sup>) + 11 · (−1)<sup>n</sup>.</li>
+<li>x² ≡ 1 significa p | (x − 1)(x + 1), quindi p divide uno dei fattori (Lemma 5.4): x ≡ 1 oppure x ≡ −1. Sull'orologio da 8, 1, 3, 5 e 7 hanno tutti quadrato 1.</li>
+<li>a = b + km, quindi ogni divisore comune di b e m divide a, e ogni divisore comune di a e m divide b. I divisori comuni sono gli stessi, quindi gli MCD sono uguali. Dunque o tutti i numeri di una tacca hanno un inverso o non ce l'ha nessuno (Teorema 6.5).</li>
+<li>Un errore di battitura di entità e sul peso w passa inosservato quando 10 | we. I pesi 2, 4, 6, 8 (la 2ª, 4ª, 6ª, 8ª cifra a sinistra della cifra di controllo, poi ogni 10 posizioni) non vedono e = ±5. Il peso 5 (la 5ª, la 15ª, …) non vede e = ±2, ±4, ±6, ±8. Il peso 10 (la 10ª, la 20ª, …) non vede nessun errore.</li>
+<li>2³¹ secondi sono circa 68,05 anni dopo il 1° gennaio 1970: il 19 gennaio 2038.</li>
+</ol>
+<h3>Cartografo</h3>
+<ol class="key">
+<li><b>L'orologio di Wilson.</b> (m − 1)! ≡ −1 (mod m) quando m è primo; per m composto vale 0, tranne (4 − 1)! = 6 ≡ 2 (mod 4). Caso primo: ogni tacca da 1 a p − 1 ha un inverso, e solo 1 e p − 1 sono inversi di sé stessi (Navigatore 3), quindi le altre si accoppiano dando 1 e il prodotto è 1 · (p − 1) ≡ −1. Composto m = ab con 1 &lt; a &lt; b &lt; m: entrambi i fattori compaiono in (m − 1)!. Per m = q² con q &gt; 2, compaiono sia q sia 2q.</li>
+<li><b>Nessun codice a barre perfetto.</b> Per scovare ogni errore di battitura, ogni peso deve essere un'unità mod 10, quindi ogni peso è dispari. Allora w<sub>i</sub> − w<sub>i+1</sub> è pari, e uno scambio di cifre vicine d, e con e − d = 5 cambia la somma di (w<sub>i</sub> − w<sub>i+1</sub>)(e − d), un multiplo di 10: non lo vede. Luhn: controllando le 45 coppie di cifre diverse, l'unico scambio tra vicine che non vede è 09 ↔ 90.</li>
+<li>x² ≡ −1 (mod p) è risolubile per p = 2, 5, 13, 17, 29, 37, 41, 53, 61, 73, 89, 97: il primo 2 ed esattamente i primi del Libro (p ≡ 1 mod 4). Lo dimostra il Capitolo 10 (Corollario 10.3).</li>
+</ol>
+</div>
+</div></section>
+<section class="band alt" id="time"><div class="wrap two">
+<div>
+<h2>Se il tempo non basta</h2>
+<ul class="log2">
+<li><b>Lezione A in ritardo:</b> fate solo Esplora 1–2, e dimostrate solo la regola del prodotto del Teorema 6.2. Tenete il Libro nella lingua dell'orologio: è ciò che tiene insieme il viaggio.</li>
+<li><b>Lezione B in ritardo:</b> accorciate il Lucchetto a 12 minuti. Non saltate mai il momento in cui gli equipaggi prevedono il numero di serrature prima di provare una chiave.</li>
+</ul>
+</div>
+<div>
+<h2>Se un equipaggio finisce in anticipo</h2>
+<ul class="log2">
+<li>Domanda di strategia dell'Arena: costruire un cancello con 6 serrature sull'orologio da 30.</li>
+<li>Cartografo 1: l'orologio di Wilson (ritorna nel Capitolo 10).</li>
+<li>L'ispettore di codici: trovare uno scambio che il codice a barre non vede.</li>
+<li>Navigatore 6: il problema dell'anno 2038.</li>
+</ul>
+</div>
+</div></section>
+<section class="band"><div class="wrap pager"><a href="ch6.html">← Capitolo 6: Il Porto dell'Orologio</a><a href="guides.html">Tutte le guide per docenti</a><a href="guide-ch7.html">Guida, Capitolo 7 →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · Guida per docenti, Capitolo 6 · bozza · UCI Math CEO</div></footer>
+</body>
+</html>

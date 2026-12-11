@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Guia docente do Capítulo 8</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
+<style>
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.sched{grid-template-columns:minmax(0,1fr)}}
+.sess{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sess h3{color:var(--sea)}
+.sess ol{padding-left:0;list-style:none;margin:0}
+.sess li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.sess li b.t{font-family:"Roboto Flex",sans-serif;font-size:18px;color:var(--brass);white-space:nowrap}
+.mist td{white-space:normal;text-align:left;vertical-align:top}
+.key li{margin-bottom:.9em}
+</style>
+</head>
+<body>
+<nav aria-label="Seções do guia" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#glance">Num relance</a><a href="#plan">Planos de aula</a><a href="#mistakes">Erros comuns</a><a href="#keys">Gabaritos</a><a href="#time">Se faltar tempo</a><a href="guides.html">Todos os guias</a>
+</div></nav>
+<header class="band hero" id="glance"><div class="wrap two">
+<div>
+<div class="kicker">Guia docente · Capítulo 8 · trimestre: Semanas 7–8 (3 aulas) · semestre: Semanas 11–12 (5 aulas)</div>
+<h1>O Farol de Fermat</h1>
+<p class="lede">No fim do capítulo, os estudantes conseguem encontrar a ordem de uma unidade, demonstrar o pequeno teorema de Fermat reorganizando uma lista, calcular potências enormes num relógio encolhendo expoentes e elevando ao quadrado e multiplicando, generalizar para o teorema de Euler e explicar por que um teste de Fermat pode mentir.</p>
+<p>No trimestre, a aula A é a terceira aula da Semana 7, e as aulas B e C abrem a Semana 8. Os estudantes leem o <a href="ch8.html">Capítulo 8</a> ao longo das três aulas. Este capítulo constrói as ferramentas que o Capítulo 9 transforma numa cifra, então as potências rápidas importam. Os problemas e o Problema chefão são para a semana seguinte.</p>
+</div>
+<aside class="box instr">
+<h3>Materiais</h3>
+<ul style="margin:0;padding-left:1.2em">
+<li><b>Anéis de lâmpadas de papel</b>: um anel de 13 marcas e um de 15 por tripulação, com uma ficha para o facho.</li>
+<li><b>Notebooks</b>: um por tripulação, com o Capítulo 8 aberto (a lâmpada, a tabela de ordens, o laboratório “e se…?”, a escada de quadrados, o Farol dos Mentirosos).</li>
+<li><b>Quadros brancos e canetões</b>: um por tripulação.</li>
+<li><b>Diários de Profecias</b>: as tripulações selam as Profecias 8.1–8.4.</li>
+<li><b>Calculadoras</b> podem ser usadas, mas peça que as tripulações façam primeiro à mão as potências mod 13 e mod 7.</li>
+</ul>
+</aside>
+</div></header>
+<section class="band" id="plan"><div class="wrap">
+<h2>Planos de aula (3 × 50 minutos, trimestre)</h2>
+<div class="sched">
+<div class="sess"><h3>A · Expedição</h3><ol>
+<li><b class="t">5 min</b><span><b>Chegada.</b> Leiam a cena do desembarque: a lâmpada da faroleira e a pergunta sobre 2²⁰²⁶.</span></li>
+<li><b class="t">15 min</b><span><b>Quando a lâmpada volta para casa?</b> Explore 1–4 nos anéis de papel: as ordens no anel de 13 (1, 2, 3, 4, 6, 12, todas dividindo 12), os anéis de 7 e de 11, depois o anel de 15, onde o 3 nunca volta para casa e nada precisa de 14 lampejos.</span></li>
+<li><b class="t">5 min</b><span><b>Selem as profecias.</b> As tripulações marcam 8.1–8.4.</span></li>
+<li><b class="t">12 min</b><span><b>Ordens.</b> Lema 8.1 com a casa dos pombos (oito pombas, sete buracos) e Teorema 8.2 com o algoritmo da divisão. As tripulações encontram ord₁₁(2) conferindo só os divisores de 10 (Exemplo 8.2).</span></li>
+<li><b class="t">13 min</b><span><b>Pequeno teorema de Fermat.</b> Faça primeiro o exemplo da caixa de ferramentas no relógio de 7, depois escrevam juntos a demonstração geral. Corolário 8.4: o 2²⁰²⁶ da faroleira no relógio de 13 é 2¹⁰ ≡ 10. Abram a Profecia 8.1: cumprida.</span></li>
+</ol></div>
+<div class="sess"><h3>B · Forja</h3><ol>
+<li><b class="t">20 min</b><span><b>E se o relógio não for primo?</b> O laboratório: as tripulações registram uma conjectura sobre quantas das 8 unidades do relógio de 15 têm a¹⁴ ≡ 1 antes de olhar (são 4: 1, 4, 11, 14). Soltem a enxurrada de exemplos, revisem o expoente e guardem o botão do 561 para o final. Abram a Profecia 8.3: quebrada.</span></li>
+<li><b class="t">12 min</b><span><b>Teorema 8.6.</b> Contem unidades: φ(p<sup>e</sup>) e φ(mn) = φ(m)φ(n) partindo o relógio (Capítulo 7). As tripulações calculam φ(100) e φ(561).</span></li>
+<li><b class="t">13 min</b><span><b>Teorema de Euler.</b> A mesma demonstração de Fermat, com uma lista menor: só as unidades. Depois, o quadro da caixa de ferramentas, duas demonstrações, uma ideia.</span></li>
+<li><b class="t">5 min</b><span><b>Teste-se.</b> 2²⁰²⁶ mod 13, ord₁₃(3), φ(36), o último algarismo de 7²⁰²⁶.</span></li>
+</ol></div>
+<div class="sess"><h3>C · Arena</h3><ol>
+<li><b class="t">10 min</b><span><b>Elevar ao quadrado e multiplicar.</b> Subam a escada de 3¹⁰⁰ mod 7 e de uma potência de 40 algarismos na página. Pergunte: quantas multiplicações para a¹⁰⁰? (8.)</span></li>
+<li><b class="t">20 min</b><span><b>O Farol dos Mentirosos.</b> A turma joga contra El Gran Pesado. Comecem com 341: a base 2 mente, a base 3 o pega. Abram as Profecias 8.2 (quebrada, 341) e 8.4 (quebrada, 561: diga isso, já que a demonstração é uma missão extra de Semestre). Faça a pergunta de estratégia sobre a fração de mentirosas.</span></li>
+<li><b class="t">10 min</b><span><b>Cultura.</b> A carta de Fermat, Euler, Sarrus e o 341, Šimerka. Pergunte: “quase certamente” é uma demonstração?</span></li>
+<li><b class="t">5 min</b><span><b>Registro.</b> As tripulações preenchem o registro.</span></li>
+<li><b class="t">5 min</b><span><b>Ponte para o Capítulo 9.</b> Leiam as últimas linhas da cena do registro: um número enorme e 65537. Qualquer um pode acender a lâmpada; só uma pessoa consegue fazê-la andar para trás.</span></li>
+</ol></div>
+</div>
+<div class="box instr" style="margin-top:24px"><h3>No calendário semestral</h3>
+<p>Cinco aulas: (1) a lâmpada, o Explore, as profecias e as ordens (8.1, 8.2); (2) Fermat (8.3, 8.4), as raízes quadradas de −1 (8.5) e os exemplos resolvidos; (3) os dois laboratórios “e se…?”, Euler (8.6, 8.7) e as potências rápidas; (4) a Arena e pegando mentirosos: números de Carmichael e o teste da raiz quadrada (8.9, 8.10); (5) mais duas demonstrações de Fermat (colares e o binômio de Newton) e a discussão de cultura. No trimestre, a Proposição 8.5 fica como leitura, mas chame a atenção para ela: o Capítulo 10 precisa dela.</p>
+</div>
+</div></section>
+<section class="band alt" id="mistakes"><div class="wrap">
+<h2>Erros comuns e o que perguntar</h2>
+<div class="scroll"><table class="mist">
+<thead><tr><th class="l">O que os estudantes fazem</th><th class="l">O que perguntar</th></tr></thead>
+<tbody>
+<tr><td>Reduzem expoentes mod p: 3¹⁰⁰ no relógio de 7, usando 100 mod 7.</td><td>“Em que relógio vivem os expoentes?” Mod p − 1 = 6, então 100 ≡ 4.</td></tr>
+<tr><td>Usam Fermat num relógio que não é primo.</td><td>“Confira 2¹⁴ no relógio de 15.” Dá 4. Em qualquer relógio, use φ(m).</td></tr>
+<tr><td>Usam Fermat quando p divide a.</td><td>“Quanto é 7⁶ no relógio de 7?” 0. O teorema precisa de p ∤ a; a forma a<sup>p</sup> ≡ a vale para todo a.</td></tr>
+<tr><td>Encontram uma ordem testando todo k a partir de 1.</td><td>“Que valores de k a ordem pode ter?” Só é preciso conferir os divisores de p − 1 (ou de φ(m)).</td></tr>
+<tr><td>Acham que passar num teste de Fermat prova que n é primo.</td><td>“341 passa na base 2. Ele é primo?” Uma testemunha prova que é composto; passar não prova nada.</td></tr>
+<tr><td>Expandem 2<sup>k</sup> por inteiro antes de reduzir.</td><td>“Você precisa do número de 600 algarismos, ou só da marca dele?” Voltem ao relógio depois de cada multiplicação.</td></tr>
+</tbody></table></div>
+</div></section>
+<section class="band" id="keys"><div class="wrap two">
+<div>
+<h2>Gabaritos</h2>
+<h3>Problema chefão</h3>
+<p>3³ = 27 ≡ 1 (mod 13) e 2026 = 3 · 675 + 1, então 3²⁰²⁶ ≡ 3 (mod 13). 3⁶ ≡ 1 (mod 7) e 2026 ≡ 4 (mod 6), então 3²⁰²⁶ ≡ 81 ≡ 4 (mod 7). No relógio de 91: a marca que é 3 mod 13 e 4 mod 7 é 81. Para 1105 = 5 · 13 · 17: 1104 = 2⁴ · 3 · 23 é divisível por 4, 12 e 16, então o critério de Korselt (Proposição 8.9) diz que a¹¹⁰⁴ ≡ 1 para todo a coprimo com 1105.</p>
+<h3>Profecias</h3>
+<ul class="key">
+<li><b>8.1</b> Cumprida (Teorema 8.3).</li>
+<li><b>8.2</b> Quebrada: 341 = 11 · 31 passa na base 2.</li>
+<li><b>8.3</b> Quebrada: 2¹⁴ ≡ 4 (mod 15). Consertada: a<sup>φ(m)</sup> ≡ 1 (Teorema 8.7).</li>
+<li><b>8.4</b> Quebrada: 561 = 3 · 11 · 17 passa em toda base coprima com ele. Consertada na prática pelo teste da raiz quadrada (Proposição 8.10).</li>
+</ul>
+<h3>Explore</h3>
+<ul class="key">
+<li>Ordens no anel de 13 para os multiplicadores 2 a 12: 12, 3, 6, 4, 12, 12, 4, 3, 6, 12, 2. Todas dividem 12. Num anel primo, toda ordem divide p − 1.</li>
+<li>Anel de 15: o 3 (e o 5, 6, 9, 10, 12) nunca volta para casa; só as 8 unidades voltam, e a ordem de toda unidade divide 4, não 14.</li>
+<li>2²⁰²⁶ ≡ 10 (mod 13); 3¹⁰⁰ ≡ 4 (mod 7).</li>
+</ul>
+<h3>Teste-se</h3>
+<ul class="key">
+<li>2²⁰²⁶ mod 13 = 10. ord₁₃(3) = 3. φ(36) = 12. O último algarismo de 7²⁰²⁶ é 9. a¹⁰⁰ precisa de 8 multiplicações.</li>
+</ul>
+<h3>Pergunta de estratégia da Arena</h3>
+<p>Para 341, 100 das bases de 1 a 340 são mentirosas (contando a = 1). Para 561, toda base coprima com 561 mente: 320 de 560. Se w é uma testemunha coprima com n e b₁, …, b<sub>t</sub> são as mentirosas, então wb₁, …, wb<sub>t</sub> são t testemunhas diferentes (Cartógrafo 3), então há pelo menos tantas testemunhas quanto mentirosas.</p>
+<h3>Problema da história</h3>
+<p>341 = 11 · 31; 2¹⁰ = 1024 = 3 · 341 + 1, então 2³⁴⁰ = (2¹⁰)³⁴ ≡ 1. Mod 31, 3³⁴⁰ ≡ 3¹⁰ ≡ 25, então 3³⁴⁰ ≢ 1 (mod 341): uma segunda base teria pegado a mentira.</p>
+</div>
+<div>
+<h3>Navegador</h3>
+<ol class="key">
+<li>Pelo Teorema 8.2, a ordem d divide k e l, então divide mdc(k, l), e a<sup>mdc(k, l)</sup> ≡ 1. (Ou: mdc(k, l) = kx + ly, e a<sup>kx + ly</sup> = (a<sup>k</sup>)<sup>x</sup>(a<sup>l</sup>)<sup>y</sup> ≡ 1, usando inversos para expoentes negativos.)</li>
+<li>2730 = 2 · 3 · 5 · 7 · 13, e p − 1 divide 12 para cada um. Então n¹³ = n · (n<sup>p−1</sup>)<sup>12/(p−1)</sup> ≡ n (mod p) quando p ∤ n, e os dois lados são 0 quando p | n. Os cinco primos são primos entre si dois a dois, então o produto deles divide n¹³ − n (Lema 7.1).</li>
+<li>4, 12 e 16 dividem 1104: Proposição 8.9.</li>
+<li>ord<sub>p</sub>(2) divide q (já que 2<sup>q</sup> ≡ 1) e não é 1, então é q; e divide p − 1 (Corolário 8.4). Logo p ≡ 1 (mod q). Conferindo: 22 e 88 são múltiplos de 11.</li>
+<li>ord₅₁(2) = 8, já que 2⁸ = 256 = 5 · 51 + 1, e nenhuma potência menor funciona (2⁴ = 16). Para 54 cartas, as posições vivem no relógio de 53, e ord₅₃(2) = 52.</li>
+<li>(a<sup>j</sup>)<sup>k</sup> ≡ 1 exatamente quando d | jk, exatamente quando d/mdc(d, j) divide k (j/mdc(d, j) e d/mdc(d, j) são coprimos). Então a ordem é d/mdc(d, j), como os saltos na roda do relógio.</li>
+</ol>
+<h3>Cartógrafo</h3>
+<ol class="key">
+<li>A quantidade de raízes primitivas é φ(p − 1) para todo primo p abaixo de 60. Se g é uma raiz primitiva, toda unidade é g<sup>j</sup>, e pelo Navegador 6 sua ordem é (p − 1)/mdc(p − 1, j), que é p − 1 exatamente quando mdc(j, p − 1) = 1: φ(p − 1) escolhas.</li>
+<li>Se n &gt; 2 é par, tome a = n − 1 ≡ −1: (−1)<sup>n−1</sup> = −1 ≢ 1. Se n = pq com p &lt; q, então pq − 1 = p(q − 1) + (p − 1) deixa resto p − 1 na divisão por q − 1, e 0 &lt; p − 1 &lt; q − 1, então q − 1 ∤ n − 1. Os sete de Šimerka: 561, 1105, 1729, 2465, 2821, 6601, 8911.</li>
+<li>Se a<sup>n−1</sup> ≡ 1 e b<sup>n−1</sup> ≡ 1, então (ab)<sup>n−1</sup> ≡ 1: as mentirosas são fechadas para a multiplicação. Se w é uma testemunha coprima com n, então cada wb<sub>i</sub> é uma testemunha ((wb<sub>i</sub>)<sup>n−1</sup> ≡ w<sup>n−1</sup> ≢ 1), e elas são todas diferentes (cancele w). Então há pelo menos tantas testemunhas quanto mentirosas.</li>
+</ol>
+</div>
+</div></section>
+<section class="band alt" id="time"><div class="wrap two">
+<div>
+<h2>Se faltar tempo</h2>
+<ul class="log2">
+<li><b>Aula A atrasada:</b> façam o Explore só no anel de 13 e enuncie o Lema 8.1 sem a demonstração pela casa dos pombos. Mantenha a demonstração de Fermat no relógio de 7: ela é o coração do capítulo.</li>
+<li><b>Aula B atrasada:</b> conduza o laboratório “e se…?” como demonstração para a turma toda (10 minutos) e enuncie o Teorema 8.6 com um exemplo.</li>
+<li><b>Aula C atrasada:</b> joguem a Arena só com 341 e 561. Mantenha o elevar ao quadrado e multiplicar: o Capítulo 9 usa isso todo dia.</li>
+</ul>
+</div>
+<div>
+<h2>Se uma tripulação terminar cedo</h2>
+<ul class="log2">
+<li>Cartógrafo 2: por que todo número de Carmichael é ímpar?</li>
+<li>Navegador 5: embaralhamentos perfeitos (out-shuffles) de um baralho.</li>
+<li>A nota de paradoxo: o bloco que se repete em 1/7 e 1/13.</li>
+<li>Gire um colar: a demonstração de Fermat por colares.</li>
+</ul>
+</div>
+</div></section>
+<section class="band"><div class="wrap pager"><a href="ch8.html">← Capítulo 8: O Farol de Fermat</a><a href="guides.html">Todos os guias docentes</a><a href="guide-ch9.html">Guia, Capítulo 9 →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · Guia docente, Capítulo 8 · rascunho · UCI Math CEO</div></footer>
+</body>
+</html>

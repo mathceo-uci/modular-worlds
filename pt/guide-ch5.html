@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Guia docente do Capítulo 5</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
+<style>
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.sched{grid-template-columns:minmax(0,1fr)}}
+.sess{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sess h3{color:var(--sea)}
+.sess ol{padding-left:0;list-style:none;margin:0}
+.sess li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.sess li b.t{font-family:"Roboto Flex",sans-serif;font-size:18px;color:var(--brass);white-space:nowrap}
+.mist td{white-space:normal;text-align:left;vertical-align:top}
+.key li{margin-bottom:.9em}
+</style>
+</head>
+<body>
+<nav aria-label="Seções do guia" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#glance">Num relance</a><a href="#plan">Planos de aula</a><a href="#mistakes">Erros comuns</a><a href="#keys">Gabaritos</a><a href="#time">Se faltar tempo</a><a href="guides.html">Todos os guias</a>
+</div></nav>
+<header class="band hero" id="glance"><div class="wrap two">
+<div>
+<div class="kicker">Guia docente · Capítulo 5 · trimestre: Semana 5 (3 aulas) · semestre: Semanas 7–8 (5 aulas)</div>
+<h1>Os Picos Primos</h1>
+<p class="lede">No fim do capítulo, os estudantes conseguem usar o crivo e testar primos até √n, demonstrar que existem infinitos primos, demonstrar o Teorema Fundamental da Aritmética a partir do lema de Euclides e explicar por que a fatoração quebra no Mercado de Hilbert.</p>
+<p>As três aulas ocupam a Semana 5. Os estudantes leem o <a href="ch5.html">Capítulo 5</a> ao longo da semana. A carta do Cofre V5 quebra aqui, e a história revela o espião, então vale a pena passar o problema da história (os selos). A batalha chefão do meio do curso (Capítulos 0–5) abre a Semana 6. Os problemas e o Problema chefão são para antes dela.</p>
+</div>
+<aside class="box instr">
+<h3>Materiais</h3>
+<ul style="margin:0;padding-left:1.2em">
+<li><b>Folhas do crivo</b>: uma grade impressa de 1 a 120 em linhas de dez, uma por estudante, e quatro lápis de cor.</li>
+<li><b>Notebooks</b>: um por tripulação, com o Capítulo 5 aberto (o crivo, o cortador de pedras, o duelo de fatores).</li>
+<li><b>Quadros brancos e canetões</b>: um por tripulação.</li>
+<li><b>Diários de Profecias</b>: as tripulações selam as Profecias 5.1–5.4 e abrem a carta do Cofre V5 na aula B.</li>
+<li><b>Projetor</b> para a árvore de fatores e a figura do 441.</li>
+</ul>
+</aside>
+</div></header>
+<section class="band" id="plan"><div class="wrap">
+<h2>Planos de aula (3 × 50 minutos, trimestre)</h2>
+<div class="sched">
+<div class="sess"><h3>A · Expedição</h3><ol>
+<li><b class="t">5 min</b><span><b>Chegada.</b> Leiam a cena do desembarque: cada pico, uma única pedra inquebrável.</span></li>
+<li><b class="t">15 min</b><span><b>O crivo.</b> As tripulações passam o crivo de 1 a 120 à mão, uma cor por primo. Pergunte: com o 7, qual é o primeiro múltiplo novo riscado? (49.) Depois de qual primo nada de novo acontece? Comparem com √120.</span></li>
+<li><b class="t">5 min</b><span><b>Os números de Euclides.</b> As tripulações calculam 2·3 + 1, 2·3·5 + 1, 2·3·5·7 + 1 e verificam se são primos. Deixe 30031 no quadro.</span></li>
+<li><b class="t">5 min</b><span><b>Selem as profecias.</b> As tripulações marcam a 5.1–5.4. Lembre-os de n² + n + 41: ele sobrevive a muitos testes.</span></li>
+<li><b class="t">20 min</b><span><b>Do Lema 5.1 à Proposição 5.3.</b> O Lema 5.1 com a caixa de ferramentas do menor de todos, depois a demonstração de Euclides. Pergunte: N é sempre primo? Mostre 30031 = 59 · 509. A Proposição 5.3 explica por que o crivo parou no 7; façam o Exemplo 5.1 (437).</span></li>
+</ol></div>
+<div class="sess"><h3>B · Forja</h3><ol>
+<li><b class="t">12 min</b><span><b>Lema 5.4.</b> Consertem a lenda do Capítulo 0: para um primo p, p | ab dá p | a ou p | b. As tripulações demonstram a partir do Lema 4.1.</span></li>
+<li><b class="t">18 min</b><span><b>Teorema 5.5.</b> Existência por indução forte (tripulações), unicidade pelo menor contraexemplo (juntos). Fatorem 360 de três jeitos no quadro: os mesmos seis primos.</span></li>
+<li><b class="t">15 min</b><span><b>Onde o Mercado trapaceia.</b> Apresente o Mercado de Hilbert. As tripulações acham duas quebras de 441 e apontam o passo da demonstração que falha (9 | 21 · 21, 9 ∤ 21). Abram a carta do Cofre V5 e a Profecia 5.3: quebradas.</span></li>
+<li><b class="t">5 min</b><span><b>Teste-se.</b> τ(360), 2047 e 693 = 21 · ?</span></li>
+</ol></div>
+<div class="sess"><h3>C · Arena</h3><ol>
+<li><b class="t">20 min</b><span><b>O duelo de fatores.</b> As tripulações quebram pesos do Livro em primos do Livro e depois acham todas as quebras. Faça a pergunta de estratégia: quais primos do Livro não são primos de verdade?</span></li>
+<li><b class="t">8 min</b><span><b>Abram as últimas profecias.</b> 5.1 (quebrada pelo Teorema 5.2), 5.2 (quebrada em n = 40: 1681 = 41²) e 5.4 (cumprida: diga que ela é demonstrada pelo Corolário 5.6, que fica como leitura).</span></li>
+<li><b class="t">10 min</b><span><b>Cultura.</b> Euclides, Eratóstenes, Thābit ibn Qurra, Gauss, GIMPS. Discutam Yitang Zhang e o Polymath: quem pode fazer matemática?</span></li>
+<li><b class="t">7 min</b><span><b>Registro.</b> As tripulações preenchem o registro. Mostre o Problema chefão e a batalha chefão do meio do curso na semana seguinte.</span></li>
+<li><b class="t">5 min</b><span><b>Problema da história.</b> Mostre os selos 78, 195, 231 e 429. As tripulações dizem quem selou cada um, e o espião fica para a lição de casa.</span></li>
+</ol></div>
+</div>
+<div class="box instr" style="margin-top:24px"><h3>No calendário semestral</h3>
+<p>Cinco aulas: (1) o crivo e o Explore, as profecias; (2) primos para sempre (5.1–5.3) e a nota de laboratório sobre números de fórmula; (3) o Teorema Fundamental (5.4–5.5) e onde o Mercado trapaceia; (4) o duelo de fatores e suas perguntas de estratégia; (5) a volta das Cem Portas (Corolário 5.6), os números perfeitos (5.7), quantos primos existem (o Teorema dos Números Primos, só enunciado) e a discussão cultural sobre primos gêmeos. No trimestre, o Corolário 5.6, os números perfeitos e π(x) ficam como leitura.</p>
+</div>
+</div></section>
+<section class="band alt" id="mistakes"><div class="wrap">
+<h2>Erros comuns e o que perguntar</h2>
+<div class="scroll"><table class="mist">
+<thead><tr><th class="l">O que os estudantes fazem</th><th class="l">O que perguntar</th></tr></thead>
+<tbody>
+<tr><td>Acham que o N = p₁⋯p<sub>k</sub> + 1 de Euclides é sempre primo.</td><td>“Fatorem 30031.” A demonstração só diz que os divisores primos de N são novos.</td></tr>
+<tr><td>Testam divisores até n/2, ou todos os números em vez de só os primos até √n.</td><td>“Se 4 dividisse n, qual primo menor já teria dividido?” Os primos até √n bastam (Proposição 5.3).</td></tr>
+<tr><td>Usam o Lema 5.4 para um a composto: “6 | ab, então 6 | a ou 6 | b”.</td><td>“6 | 4 · 9?” O lema precisa de um primo.</td></tr>
+<tr><td>Acham a unicidade óbvia, então a demonstração seria desnecessária.</td><td>“Então por que o 441 se quebra de dois jeitos no Mercado?” A demonstração usa o Lema 5.4, que lá falha.</td></tr>
+<tr><td>Chamam o 1 de primo.</td><td>“De quantos jeitos o 6 poderia se fatorar se o 1 fosse primo?” A fatoração única falharia na hora.</td></tr>
+<tr><td>Contam os divisores como e₁ · e₂ ⋯ em vez de (e₁ + 1)(e₂ + 1)⋯.</td><td>“Divisores de 8 = 2³?” 1, 2, 4, 8: quatro, já que o expoente também pode ser 0.</td></tr>
+</tbody></table></div>
+</div></section>
+<section class="band" id="keys"><div class="wrap two">
+<div>
+<h2>Gabaritos</h2>
+<h3>Problema chefão</h3>
+<p>Suponha que p₁, …, p<sub>k</sub> fossem todos os primos que deixam resto 3. Seja N = 4p₁⋯p<sub>k</sub> − 1, que deixa resto 3. N é ímpar, então seus fatores primos deixam resto 1 ou 3. Um produto de números que deixam resto 1 deixa resto 1, então algum primo q que deixa resto 3 divide N. Então q é algum p<sub>i</sub>, e q divide 4p₁⋯p<sub>k</sub> − N = 1: contradição.</p>
+<h3>Profecias</h3>
+<ul class="key">
+<li><b>5.1</b> Quebrada: não existe um maior primo (Teorema 5.2).</li>
+<li><b>5.2</b> Quebrada em n = 40: 40² + 40 + 41 = 41².</li>
+<li><b>5.3 / V5</b> Quebrada: 441 = 9 · 49 = 21 · 21 no Mercado de Hilbert. Nos inteiros, a fatoração é única (Teorema 5.5).</li>
+<li><b>5.4</b> Cumprida: a porta n termina aberta exatamente quando τ(n) é ímpar, ou seja, quando n é um quadrado (Corolário 5.6).</li>
+</ul>
+<h3>Teste-se</h3>
+<ul class="key">
+<li>O menor fator primo de 391 é 17 (391 = 17 · 23). 997 é primo.</li>
+<li>360 tem 24 divisores. 2047 = 23 · 89 não é primo. 693 = 9 · 77 = 21 · 33.</li>
+</ul>
+<h3>Problema da história</h3>
+<p>78 = 2·3·13 (Ana, Diego, Sofía), 195 = 3·5·13 (Diego, Kevin, Sofía), 231 = 3·7·11 (Diego, Lucía, Mateo), 429 = 3·11·13 (Diego, Mateo, Sofía). A carta 231 inocenta a Sofía. mdc = 3: só o Diego selou as quatro e, pela fatoração única, nenhum selo pode indicar outro conjunto de picos.</p>
+</div>
+<div>
+<h3>Navegador</h3>
+<ol class="key">
+<li>Se m = ab com 1 &lt; a &lt; m, então 2<sup>a</sup> − 1 divide 2<sup>ab</sup> − 1 = (2<sup>a</sup>)<sup>b</sup> − 1 (já que x − 1 divide x<sup>b</sup> − 1), e 1 &lt; 2<sup>a</sup> − 1 &lt; 2<sup>m</sup> − 1. A recíproca falha: 2¹¹ − 1 = 2047 = 23 · 89.</li>
+<li>Este é o Problema chefão.</li>
+<li>Se √n = p/q, então nq² = p². Cada primo aparece um número par de vezes em p² e em q², então, pela fatoração única, aparece um número par de vezes em n: n é um quadrado perfeito.</li>
+<li>Para 2 ≤ j ≤ k + 1, j divide (k + 1)! e j, então j divide (k + 1)! + j, que é maior que j.</li>
+<li>Lema 5.4 com a = b.</li>
+<li>Escreva o primo como 6k + r. Se r = 0, 2 ou 4, ele é par; se r = 3, é múltiplo de 3. Um primo maior que 3 não é nenhum dos dois, então r = 1 ou 5, ou seja, 6k + 1 ou 6k − 1.</li>
+<li>Se n = 2<sup>s</sup>m com m &gt; 1 ímpar, tome x = 2<sup>2<sup>s</sup></sup>. Então 2<sup>n</sup> + 1 = x<sup>m</sup> + 1, e x + 1 o divide (m é ímpar), com 1 &lt; x + 1 &lt; 2<sup>n</sup> + 1.</li>
+</ol>
+<h3>Cartógrafo</h3>
+<ol class="key">
+<li>n² + n + 41 quebra pela primeira vez em n = 40 (41²), e de novo em n = 41 (41 · 43). Ele tem que quebrar em 40 porque 40 · 41 + 41 = 41 · 41. Nenhum polinômio não constante com coeficientes inteiros dá só primos: se f(a) = p é primo, então f(a + kp) deixa o mesmo resto que f(a) na divisão por p, então p divide f(a + kp) para todo k, e f só assume o valor ±p um número finito de vezes.</li>
+<li>Abaixo de 10.000, exatamente cinco pesos do Livro têm três quebras, e nenhum tem mais: 4389 = 3·7·11·19, 5313 = 3·7·11·23, 7161 = 3·7·11·31, 9177 = 3·7·19·23 e 9933 = 3·7·11·43. Cada um é produto de quatro primos de verdade diferentes que deixam resto 3, que podem formar pares de três jeitos.</li>
+<li>Lacunas recordes abaixo de 100.000: 2 (3, 5), 4 (7, 11), 6 (23, 29), 8 (89, 97), 14 (113, 127), 18 (523, 541), 20 (887, 907), 22 (1129, 1151), 34 (1327, 1361), 36 (9551, 9587), 44 (15683, 15727), 52 (19609, 19661) e 72 (31397, 31469). As lacunas crescem, mas devagar, mais ou menos como (ln x)².</li>
+</ol>
+<h3>Pergunta de estratégia da Arena</h3>
+<p>Um primo do Livro que não é primo de verdade é produto de exatamente dois primos de verdade que deixam resto 3 cada um (dois primos assim multiplicados dão resto 1; um só não é peso do Livro). 4389 = 3 · 7 · 11 · 19 tem 3 quebras: os quatro primos formam pares de três jeitos.</p>
+</div>
+</div></section>
+<section class="band alt" id="time"><div class="wrap two">
+<div>
+<h2>Se faltar tempo</h2>
+<ul class="log2">
+<li><b>Aula A atrasada:</b> passem o crivo à mão só até 60 e terminem na página. Mantenha a demonstração de Euclides e o 30031.</li>
+<li><b>Aula B atrasada:</b> enuncie a existência no Teorema 5.5 e demonstre só a unicidade. Nunca pule o Mercado de Hilbert: é ele que faz a unicidade valer a demonstração.</li>
+<li><b>Aula C atrasada:</b> encurte o duelo para 12 minutos e passe o problema da história como lição de casa.</li>
+</ul>
+</div>
+<div>
+<h2>Se uma tripulação terminar cedo</h2>
+<ul class="log2">
+<li>Pergunta de estratégia da Arena: prevejam o número de quebras de 4389 sem o duelo.</li>
+<li>Cartógrafo 1: um polinômio pode dar só primos?</li>
+<li>Números perfeitos: confiram 496 e 8128 com o Teorema 5.7.</li>
+<li>Estação de Campo ou a página de cultura: o maior primo conhecido e o GIMPS.</li>
+</ul>
+</div>
+</div></section>
+<section class="band"><div class="wrap pager"><a href="ch5.html">← Capítulo 5: Os Picos Primos</a><a href="guides.html">Todos os guias docentes</a><a href="guide-ch6.html">Guia, Capítulo 6 →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · Guia docente, Capítulo 5 · rascunho · UCI Math CEO</div></footer>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Guia docente do Capítulo 3</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
+<style>
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.sched{grid-template-columns:minmax(0,1fr)}}
+.sess{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sess h3{color:var(--sea)}
+.sess ol{padding-left:0;list-style:none;margin:0}
+.sess li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.sess li b.t{font-family:"Roboto Flex",sans-serif;font-size:18px;color:var(--brass);white-space:nowrap}
+.mist td{white-space:normal;text-align:left;vertical-align:top}
+.key li{margin-bottom:.9em}
+</style>
+</head>
+<body>
+<nav aria-label="Seções do guia" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#glance">Num relance</a><a href="#plan">Planos de aula</a><a href="#mistakes">Erros comuns</a><a href="#keys">Gabaritos</a><a href="#time">Se faltar tempo</a><a href="guides.html">Todos os guias</a>
+</div></nav>
+<header class="band hero" id="glance"><div class="wrap two">
+<div>
+<div class="kicker">Guia docente · Capítulo 3 · trimestre: Semana 3 (3 aulas) · semestre: Semanas 4–5 (3 aulas)</div>
+<h1>A Forja de Euclides</h1>
+<p class="lede">No fim da semana, os estudantes conseguem rodar o algoritmo de Euclides para a frente e para trás, demonstrar o Lema 3.1 e a identidade de Bézout, e explicar exatamente quais pesos dois tipos de peso conseguem equilibrar.</p>
+<p>Os estudantes leem o <a href="ch3.html">Capítulo 3</a> ao longo da semana. A aula A usa o Explore e a balança, a aula B a Teoria, a aula C a Arena e o Problema chefão. Os problemas e a missão de código são para a semana seguinte.</p>
+</div>
+<aside class="box instr">
+<h3>Materiais</h3>
+<ul style="margin:0;padding-left:1.2em">
+<li><b>Conjunto de pesos</b> (um por tripulação de 4): 10 fichas vermelhas marcadas com 5 (oxigênio), 10 fichas azuis marcadas com 7 (nitrogênio), 1 conta preta marcada com o alvo. Fichas magnéticas numa balança desenhada no quadro branco funcionam bem; quadradinhos de papel também servem.</li>
+<li><b>Notebooks</b>: um por tripulação, com o Capítulo 3 aberto (a balança, a tabela de Euclides, o jogo).</li>
+<li><b>Quadros brancos e canetões</b>: um por tripulação, para a luta de demonstrações e o Problema chefão.</li>
+<li><b>Diários de Profecias</b>: as tripulações registram as Profecias 3.1–3.4 antes da aula B.</li>
+<li><b>Projetor e caixas de som</b> para a abertura da aula C: a roda de tambores da <a href="sound.html#drums">Sala do Som</a>. Aperte play uma vez antes da aula para testar o som.</li>
+</ul>
+</aside>
+</div></header>
+<section class="band" id="plan"><div class="wrap">
+<h2>Planos de aula (3 × 50 minutos, trimestre)</h2>
+<div class="sched">
+<div class="sess"><h3>A · Expedição</h3><ol>
+<li><b class="t">5 min</b><span><b>Episódio 3.</b> Passe o vídeo (61 s) ou leiam a cena de abertura em voz alta, dividindo os papéis. Parem na fala da Lucía.</span></li>
+<li><b class="t">15 min</b><span><b>Balança de 1 a 12.</b> As tripulações usam fichas. Incentive pesos nos dois pratos. Junte as receitas no quadro: 1 = 3·5 − 2·7.</span></li>
+<li><b class="t">12 min</b><span><b>Pesos novos.</b> 6 e 9, depois 12 e 18. Pergunte: “Quais contas vocês nunca conseguem equilibrar? Demonstrem o nunca.” As tripulações selam as Profecias 3.1–3.4.</span></li>
+<li><b class="t">18 min</b><span><b>Euclides à mão.</b> A versão lenta (subtraindo sem parar) com 252 e 198, depois a versão com restos. Pergunte por que as duas dão 18.</span></li>
+</ol></div>
+<div class="sess"><h3>B · A Forja</h3><ol>
+<li><b class="t">12 min</b><span><b>Lema 3.1.</b> As tripulações tentam demonstrar primeiro; depois escrevam a demonstração juntos. Enfatize “o mesmo conjunto de divisores comuns”.</span></li>
+<li><b class="t">18 min</b><span><b>Euclides de trás para a frente.</b> Faça a substituição de volta para 252 e 198 no quadro; depois as tripulações fazem 391 e 299, usando a tabela da página para conferir. Enuncie e demonstre Bézout.</span></li>
+<li><b class="t">15 min</b><span><b>Luta de demonstrações.</b> Afirmações: “Se d divide ax + by, então d = mdc(a, b)”; “mdc(a + b, b) = mdc(a, b)”; “o x e o y de Bézout são únicos”.</span></li>
+<li><b class="t">5 min</b><span><b>Abram as Profecias 3.1 e 3.2.</b> Comemorem os palpites certos de “vai quebrar” tão alto quanto os palpites certos de “verdadeira”.</span></li>
+</ol></div>
+<div class="sess"><h3>C · A Arena</h3><ol>
+<li><b class="t">5 min</b><span><b>Abertura com roda de tambores.</b> Projete a <a href="sound.html#drums">Sala do Som</a> e escolha Tresillo, E(3, 8). Toque, e a sala inteira bate palmas junto nas batidas. Agora peça a cada tripulação que preveja onde 5 batidas em 8 pulsos deveriam cair, o mais espalhadas possível, e que escreva isso com x e pontos. Toque Cinquillo, E(5, 8) para conferir. Deixe a pergunta em aberto: “Como espalhar batidas por igual pode ser a mesma coisa que o algoritmo de Euclides?” (Veja a nota abaixo.)</span></li>
+<li><b class="t">15 min</b><span><b>Jogo de Euclides.</b> As tripulações jogam umas contra as outras nos quadros brancos, depois contra El Gran Pesado na página. Junte no quadro os pares iniciais vencedores e perdedores.</span></li>
+<li><b class="t">22 min</b><span><b>Problema chefão.</b> El Gran Pesado traz os pesos 391 e 299: equilibrem o mdc deles e deem a receita. Toda tripulação precisa terminar para desbloquear o Capítulo 4 no mapa da turma.</span></li>
+<li><b class="t">8 min</b><span><b>Cultura.</b> Euclides, os Nove Capítulos, Āryabhaṭa, Lamé. Discutam: quem leva o crédito por uma ideia que muitas culturas descobriram?</span></li>
+</ol></div>
+</div>
+<div class="box instr" style="margin-top:24px"><h3>No calendário semestral</h3>
+<p>Três aulas, as mesmas três do trimestre, com mais folga: (1) a balança dos ferreiros, as profecias e Euclides à mão; (2) o Lema 3.1 e Bézout com as duas demonstrações, e problemas de Navegador em tripulações; (3) o Jogo de Euclides com sua pergunta de estratégia, a colcha do Ateliê e a discussão cultural.</p>
+</div>
+</div></section>
+<section class="band alt" id="mistakes"><div class="wrap">
+<div class="box instr" style="margin-bottom:24px"><h3>Por que a roda de tambores é o algoritmo de Euclides</h3>
+<p>Comece com 3 batidas e 5 pausas: [x][x][x][·][·][·][·][·]. Cole uma pausa em cada batida: [x·][x·][x·] e sobram [·][·]. Cole de novo as sobras nos grupos: [x··][x··] e sobra [x·]. Sobrou um grupo só, então pare: x··x··x·, o tresillo.</p>
+<p style="margin:0">As contagens de grupos vão 8 e 3, depois 3 e 2, depois 2 e 1: os mesmos pares que o algoritmo de Euclides visita (8 = 2·3 + 2, 3 = 1·2 + 1). Esse é o algoritmo de Bjorklund, e Godfried Toussaint mostrou em 2005 que ele produz muitos ritmos tradicionais: o tresillo, o cinquillo, a cumbia (E(3, 4)), a bossa nova (E(5, 16)) e um padrão de sino da África Ocidental (E(7, 12)). Boa pergunta de Cartógrafo: por que as batidas saem espalhadas por igual?</p></div>
+<h2>Erros comuns e o que perguntar</h2>
+<div class="scroll"><table class="mist">
+<thead><tr><th class="l">O que os estudantes fazem</th><th class="l">O que perguntar</th></tr></thead>
+<tbody>
+<tr><td>Dão o último resto, 0, como mdc.</td><td>“O que todo número divide? Então 0 é uma resposta útil?” O mdc é o último resto <b>diferente de zero</b>.</td></tr>
+<tr><td>Trocam quociente e resto, ou deixam o resto maior que o divisor.</td><td>“Daria para tirar mais uma cópia de 198 de 252?” Confira 0 ≤ r &lt; b em cada linha.</td></tr>
+<tr><td>Perdem um sinal ao rodar Euclides de trás para a frente.</td><td>“Confira sua receita: calcule 252x + 198y. Dá 18?” Sempre verifique no final.</td></tr>
+<tr><td>Acham que os coeficientes de Bézout são únicos.</td><td>“Acrescente 7 pesos de oxigênio e tire 5 pesos de nitrogênio. Continua equilibrado?” (x + 7k, y − 5k funciona para todo k.)</td></tr>
+<tr><td>Acham que “d divide ax + by” quer dizer que d é o mdc.</td><td>“Tome x = y = 0. O que divide 0?”</td></tr>
+<tr><td>Demonstram o “nunca” com exemplos: “Tentei 30 receitas para 1 com 6 e 9.”</td><td>“O que todos os totais 6x + 9y têm em comum?” (São múltiplos de 3.)</td></tr>
+<tr><td>No Jogo de Euclides, sempre tiram o maior múltiplo.</td><td>“Existe uma posição em que tirar uma cópia a menos é que ganha?”</td></tr>
+</tbody></table></div>
+</div></section>
+<section class="band" id="keys"><div class="wrap two">
+<div>
+<h2>Gabaritos</h2>
+<h3>Problema chefão</h3>
+<div class="math">391 = 1·299 + 92
+299 = 3·92  + 23
+ 92 = 4·23  + 0       mdc = 23
+23 = 299 − 3·92 = 299 − 3·(391 − 299) = 4·299 − 3·391</div>
+<p>Equilíbrio: quatro pesos de 299 num prato; três pesos de 391 e a conta de 23 no outro.</p>
+<h3>Profecias</h3>
+<ul class="key">
+<li><b>3.1</b> Cumprida: mdc(5, 7) = 1 (Corolário 3.3).</li>
+<li><b>3.2</b> Cumprida: todo 6x + 9y é múltiplo de 3, e 3 = −1·6 + 1·9.</li>
+<li><b>3.3</b> Cumprida: o máximo para números até 1000 é 14 passos, em 987 e 610 (números de Fibonacci consecutivos).</li>
+<li><b>3.4</b> Cumprida: a + b = 1·b + a, então mdc(a + b, b) = mdc(b, a) = 1 pelo Lema 3.1.</li>
+<li><b>V3</b> Cumprida: todo peso se equilibra com 5 e 7, já que 1 = 3·5 − 2·7 (Corolário 3.3).</li>
+<li><b>2.3</b> (do Capítulo 2) Cumprida: se mdc(d, e) divide s − t, Bézout escreve s − t = ed′ − de′ para certos inteiros, o que dá um peso comum; somar múltiplos de mmc(d, e) o leva para além dos dois inícios.</li>
+</ul>
+<h3>Grumete</h3>
+<ol class="key">
+<li>mdc(1071, 462) = 21 = −3·1071 + 7·462 (passos: 1071 = 2·462 + 147, 462 = 3·147 + 21, 147 = 7·21).</li>
+<li>x = 12, y = −8, ou a mais curta x = −2, y = 2.</li>
+<li>Escreva a = gk e b = gl com g = mdc(a, b). Então a − b = g(k − l).</li>
+<li>Não: mdc(12, 18) = 6 não divide 50.</li>
+</ol>
+</div>
+<div>
+<h3>Navegador</h3>
+<ol class="key">
+<li>Se mdc = 1, Bézout dá ax + by = 1. Reciprocamente, se ax + by = 1, todo divisor comum divide 1, então o mdc é 1.</li>
+<li>F<sub>n+1</sub> = 1·F<sub>n</sub> + F<sub>n−1</sub>, então mdc(F<sub>n+1</sub>, F<sub>n</sub>) = mdc(F<sub>n</sub>, F<sub>n−1</sub>) pelo Lema 3.1. Por indução, isso é igual a mdc(F<sub>2</sub>, F<sub>1</sub>) = mdc(1, 1) = 1.</li>
+<li>Por Bézout, mdc(a, b) = ax + by, e d divide os dois termos.</li>
+<li>Quebrada: com x = y = 0, todo d divide ax + by = 0. Uma versão correta: os valores positivos de ax + by são exatamente os múltiplos de mdc(a, b).</li>
+</ol>
+<h3>Cartógrafo</h3>
+<ol class="key">
+<li><b>Os pares mais lentos.</b> Números de Fibonacci consecutivos (Lamé, 1844). Ideia da demonstração: se Euclides leva n passos em a &gt; b, então b ≥ F<sub>n+1</sub> e a ≥ F<sub>n+2</sub>, por indução em n.</li>
+<li><b>Jogo de Euclides.</b> Com a ≥ b, quem joga ganha exatamente quando a = b ou a/b &gt; φ = (1 + √5)/2 ≈ 1,618. Se a ≥ 2b, quem joga pode escolher entre deixar (a mod b + b, b) e (b, a mod b), e uma delas é uma posição perdedora para o adversário. Se b &lt; a &lt; 2b, há uma única jogada forçada para (b, a − b), e a/b &lt; φ exatamente quando b/(a − b) &gt; φ.</li>
+<li><b>Três pesos.</b> mdc(6, 10, 15) = 1 e 1 = 6 + 10 − 15, então toda conta se equilibra, mesmo que nenhum par de pesos seja coprimo. Em geral, as contas equilibráveis são os múltiplos de mdc(a, b, c).</li>
+</ol>
+</div>
+</div></section>
+<section class="band alt" id="time"><div class="wrap two">
+<div>
+<h2>Se faltar tempo</h2>
+<ul class="log2">
+<li><b>Aula A atrasada:</b> faça “Pesos novos” como uma demonstração de 3 minutos para a turma toda na balança projetada; depois selem as profecias.</li>
+<li><b>Aula B atrasada:</b> faça uma afirmação de luta de demonstrações em vez de três; mantenha a abertura das profecias.</li>
+<li><b>Aula C atrasada:</b> encurte a abertura de 5 minutos (só o tresillo, sem previsão). O Jogo de Euclides vira lição de casa (ele está na página). Nunca corte o Problema chefão: ele desbloqueia a próxima terra para a turma toda.</li>
+</ul>
+</div>
+<div>
+<h2>Se uma tripulação terminar cedo</h2>
+<ul class="log2">
+<li>Problema 2 de Cartógrafo (a regra do Jogo de Euclides).</li>
+<li>Missão de código, célula 3: mude recipe() para devolver a receita com o menor número de pesos.</li>
+<li>Sala do Som: monte um ritmo de 3 faixas cujas faixas só se alinham a cada 24 pulsos; depois explique por quê com o mmc.</li>
+<li>Uma prévia do Capítulo 4: com pesos não negativos só num prato, quais contas dá para montar com 5 e 7?</li>
+</ul>
+</div>
+</div></section>
+<section class="band"><div class="wrap pager"><a href="ch3.html">← Capítulo 3: A Forja de Euclides</a><a href="guides.html">Todos os guias docentes</a><a href="guide-ch4.html">Guia, Capítulo 4 →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · Guia docente, Capítulo 3 · rascunho · UCI Math CEO</div></footer>
+</body>
+</html>

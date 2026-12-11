@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Guida per docenti del Capitolo 7</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
+<style>
+.sched{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.sched{grid-template-columns:minmax(0,1fr)}}
+.sess{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sess h3{color:var(--sea)}
+.sess ol{padding-left:0;list-style:none;margin:0}
+.sess li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.sess li b.t{font-family:"Roboto Flex",sans-serif;font-size:18px;color:var(--brass);white-space:nowrap}
+.mist td{white-space:normal;text-align:left;vertical-align:top}
+.key li{margin-bottom:.9em}
+</style>
+</head>
+<body>
+<nav aria-label="Sezioni della guida" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#glance">In breve</a><a href="#plan">Piani delle lezioni</a><a href="#mistakes">Errori comuni</a><a href="#keys">Soluzioni</a><a href="#time">Se il tempo non basta</a><a href="guides.html">Tutte le guide</a>
+</div></nav>
+<header class="band hero" id="glance"><div class="wrap two">
+<div>
+<div class="kicker">Guida per docenti · Capitolo 7 · trimestre Settimana 7 (2 lezioni) · semestre Settimana 10 (3 lezioni)</div>
+<h1>Le Isole del Calendario</h1>
+<p class="lede">Alla fine del capitolo gli studenti sanno leggere due orologi insieme, costruire una soluzione di un sistema di congruenze a partire da Bézout, decidere quando un sistema con fattori in comune ha soluzione, e spiegare perché la Ruota calendariale maya dura 18.980 giorni.</p>
+<p>Nel trimestre, entrambe le lezioni cadono nella Settimana 7, e la terza lezione della settimana inizia il <a href="guide-ch8.html">Capitolo 8</a>. Gli studenti leggono il <a href="ch7.html">Capitolo 7</a> nel corso delle due lezioni. Qui la carta del Caveau V6 si infrange, e la storia fissa la scadenza: giorno 70, mancano 21 giorni. I problemi e il Problema del Boss si consegnano la settimana dopo.</p>
+</div>
+<aside class="box instr">
+<h3>Materiali</h3>
+<ul style="margin:0;padding-left:1.2em">
+<li><b>Torri a due quadranti su carta</b>: una griglia 3 × 5 e una griglia 4 × 6 per equipaggio. Gli equipaggi scrivono i numeri dei giorni nelle caselle.</li>
+<li><b>Portatili</b>: uno per equipaggio, con il Capitolo 7 aperto (la torre, il risolutore delle tavole delle maree, gli ingranaggi della Ruota calendariale, l'Arena del numero nascosto).</li>
+<li><b>Lavagnette e pennarelli</b>: una per equipaggio.</li>
+<li><b>Diari delle Profezie</b>: gli equipaggi sigillano le Profezie 7.1–7.4 e aprono la carta del Caveau V6 nella lezione B.</li>
+<li><b>Facoltativo</b>: una teglia per muffin 3 × 4 e 12 gettoni per la Mancala della Torre, come gioco per chi finisce prima.</li>
+</ul>
+</aside>
+</div></header>
+<section class="band" id="plan"><div class="wrap">
+<h2>Piani delle lezioni (2 × 50 minuti, trimestre)</h2>
+<div class="sched">
+<div class="sess"><h3>A · Spedizione</h3><ol>
+<li><b class="t">5 min</b><span><b>Arrivo.</b> Leggete la scena dell'approdo. I due quadranti di El Gran Pesado: 260 tacche e 365.</span></li>
+<li><b class="t">17 min</b><span><b>Leggere due orologi insieme.</b> Gli equipaggi riempiono la griglia 3 × 5 giorno per giorno: tutte le caselle, e si torna a (0, 0) il giorno 15. Poi la griglia 4 × 6: solo 12 caselle, e quelle vuote hanno tacche di parità diversa. Poi la tabella delle torri sulla pagina, e chiedete quale capitolo conosce questi numeri (mcm, Capitolo 2).</span></li>
+<li><b class="t">5 min</b><span><b>Sigillare le profezie.</b> Gli equipaggi segnano 7.1–7.4. Dite che V6 si apre nella lezione B.</span></li>
+<li><b class="t">8 min</b><span><b>Lemma 7.1.</b> Gli equipaggi lo dimostrano dal lemma di Euclide. Chiedete perché la torre con 4 e 6 torna dopo 12 giorni, non 24.</span></li>
+<li><b class="t">15 min</b><span><b>Teorema 7.2.</b> Dimostrazione 1 con i pezzi 21 e 15 (trovate un giorno che segna 2 sul quadrante da 5 e 3 sul quadrante da 7), poi Dimostrazione 2 contando le caselle. Gli equipaggi risolvono il (2, 3, 2) di Sunzi con il risolutore. Aprite la Profezia 7.1: infranta per 4 e 6, vera per orologi coprimi.</span></li>
+</ol></div>
+<div class="sess"><h3>B · Calendario e Arena</h3><ol>
+<li><b class="t">12 min</b><span><b>Teorema 7.3.</b> Quando gli orologi non vanno d'accordo: risolubile esattamente quando MCD(m, n) | a − b, e allora una sola classe mod mcm. Fate l'Esempio 7.3 (nessuna soluzione) e aprite 7.2 e 7.3 (entrambe infrante; per 7.3 usate 4, 6, 9).</span></li>
+<li><b class="t">8 min</b><span><b>La Ruota calendariale.</b> MCD(260, 365) = 5: capita solo una coppia su cinque, ogni 18.980 giorni. Aprite la carta del Caveau V6: infranta. Chiedete: quanti anni sono 18.980 giorni? (52.)</span></li>
+<li><b class="t">20 min</b><span><b>Il numero nascosto di El Gran Pesado.</b> La classe affronta i cancelli a partire da «sotto 60». Prima di ogni cancello, gli equipaggi prevedono il numero minimo di domande. Ponete la domanda di strategia sul cancello sotto 1000.</span></li>
+<li><b class="t">5 min</b><span><b>Cultura.</b> Sunzi, Āryabhaṭa, Qin Jiushao, i codici maya e i custodi dei giorni. Chiedete: chi ha il diritto di dare il nome a un risultato?</span></li>
+<li><b class="t">5 min</b><span><b>Registro.</b> Aprite 7.4 con una frase (mod 12 ci sono quattro radici quadrate di 1: 1, 5, 7, 11; si dimostra in una sezione Semestre). Gli equipaggi compilano il registro.</span></li>
+</ol></div>
+</div>
+<div class="box instr" style="margin-top:24px"><h3>Nel calendario semestrale</h3>
+<p>Tre lezioni: (1) la torre, Esplora e le profezie, il Lemma 7.1 e il Teorema 7.2 con entrambe le dimostrazioni e gli esempi svolti; (2) il laboratorio «e se…?» con la sua modalità inversa (e se i quadranti hanno un fattore in comune?), il Teorema 7.3 e il Corollario 7.4, il laboratorio della Foresta delle Cicale (20 minuti) e la Ruota calendariale con la tavola di Venere; (3) l'Arena con la sua domanda di strategia, spezzare un orologio (7.5–7.7) e la discussione di cultura. Nel trimestre i laboratori, la Mancala della Torre e la tavola di Venere sono approfondimenti.</p>
+</div>
+</div></section>
+<section class="band alt" id="mistakes"><div class="wrap">
+<h2>Errori comuni e cosa chiedere</h2>
+<div class="scroll"><table class="mist">
+<thead><tr><th class="l">Cosa fanno gli studenti</th><th class="l">Cosa chiedere</th></tr></thead>
+<tbody>
+<tr><td>Usano il Teorema 7.2 quando i moduli hanno un fattore in comune.</td><td>«Risolvi x ≡ 3 (mod 4), x ≡ 2 (mod 6).» Controllate prima MCD(m, n) | a − b (Teorema 7.3).</td></tr>
+<tr><td>Confondono i pezzi: usano nv dove va mu.</td><td>«Controlla il tuo pezzo su entrambi i quadranti: segna 1 su uno e 0 sull'altro?»</td></tr>
+<tr><td>Danno una soluzione e si fermano.</td><td>«Anche 17 + 35 è una soluzione?» La risposta è un'intera classe mod mn (o mod mcm).</td></tr>
+<tr><td>Pensano che per tre orologi basti «nessun fattore comune a tutti e tre».</td><td>«x ≡ 1 (mod 4) e x ≡ 0 (mod 6)?» I moduli devono essere coprimi a due a due.</td></tr>
+<tr><td>Nell'Arena chiedono dell'orologio da 4 e poi di quello da 8.</td><td>«Che cosa ti ha detto la seconda risposta che la prima non ti diceva?» Conta solo mcm(4, 8) = 8.</td></tr>
+<tr><td>Pensano che la Ruota calendariale duri 260 · 365 giorni.</td><td>«Quali coppie di posizioni si incontrano davvero?» Solo quelle che vanno d'accordo mod 5; il giro è l'mcm, 18.980.</td></tr>
+</tbody></table></div>
+</div></section>
+<section class="band" id="keys"><div class="wrap two">
+<div>
+<h2>Soluzioni</h2>
+<h3>Problema del Boss</h3>
+<p>Sunzi: 23 funziona, e poiché 3, 5, 7 sono coprimi a due a due le soluzioni sono 23 + 105k (Corollario 7.4). x ≡ 3 (mod 4), x ≡ 5 (mod 6): MCD 2 divide 2, quindi una sola classe mod 12: x ≡ 11. x ≡ 2 (mod 4), x ≡ 3 (mod 6): 2 non divide 1, nessuna soluzione (pari e dispari allo stesso tempo).</p>
+<h3>Profezie</h3>
+<ul class="key">
+<li><b>7.1</b> Infranta per 4 e 6. Riparata: vera per orologi coprimi; in generale capitano esattamente le coppie che vanno d'accordo modulo il MCD.</li>
+<li><b>7.2</b> Infranta quando MCD(m, n) = g &gt; 1: allora un sistema risolubile ha g soluzioni da 0 a mn − 1 (una sola classe mod mcm).</li>
+<li><b>7.3</b> Infranta: 4, 6, 9 non hanno un fattore comune a tutti, eppure x ≡ 1 (mod 4), x ≡ 0 (mod 6) non ha soluzione.</li>
+<li><b>7.4</b> Infranta: l'orologio da 12 ha quattro radici quadrate di 1 (1, 5, 7, 11).</li>
+<li><b>V6</b> Infranta: MCD(260, 365) = 5, quindi capita solo una coppia Tzolk'in–Haab' su cinque.</li>
+</ul>
+<h3>Esplora</h3>
+<ul class="key">
+<li>Quadranti 3 e 5: tutte le 15 caselle, e si torna a (0, 0) il giorno 15. Quadranti 4 e 6: 12 caselle su 24; le caselle vuote hanno una tacca pari e una dispari. Caselle riempite = mcm(m, n), il giorno del ritorno.</li>
+<li>(2, 3, 2) sui quadranti 3, 5, 7: giorno 23. Acqua e ammoniaca vivono su 1 sull'orologio da 12.</li>
+</ul>
+<h3>Mettiti alla prova</h3>
+<ul class="key">
+<li>x ≡ 1 (mod 3), x ≡ 4 (mod 5): 4. x ≡ 5 (mod 8), x ≡ 3 (mod 6): 21. x ≡ 2 (mod 4), x ≡ 5 (mod 6): mai. x² ≡ 1 (mod 35): 4 soluzioni (1, 6, 29, 34).</li>
+</ul>
+<h3>Problema della storia</h3>
+<p>d ≡ 21 (mod 260) e d ≡ 6 − 350 ≡ 21 (mod 365): d = 21, e ogni altra soluzione differisce per un multiplo di 18.980. La coppia (121, 7) del Mercato richiede d ≡ 1 e d ≡ 2 (mod 5): mai.</p>
+</div>
+<div>
+<h3>Navigatore</h3>
+<ol class="key">
+<li>m e n non hanno primi in comune. Ogni potenza di primo di m divide d, e così ogni potenza di primo di n; poiché sono primi diversi, il prodotto di tutte, mn, divide d.</li>
+<li>x è dispari e 2<sup>k</sup> | (x − 1)(x + 1). Entrambi i fattori sono pari e differiscono di 2, quindi uno è 2 per un dispari; l'altro porta 2<sup>k−1</sup>. Quindi x ≡ ±1 (mod 2<sup>k−1</sup>), che dà le quattro tacche ±1 e 2<sup>k−1</sup> ± 1 (diverse quando k ≥ 3).</li>
+<li>2 · 2 · 2 = 8 soluzioni. Quella ≡ 1 (mod 7), ≡ −1 (mod 11), ≡ 1 (mod 13) è 274.</li>
+<li>260 = 2² · 5 · 13, 365 = 5 · 73, 584 = 2³ · 73, quindi l'mcm è 2³ · 5 · 13 · 73 = 37.960 = 146 · 260 = 104 · 365 = 65 · 584.</li>
+<li>Risolvete le prime due: x ≡ c (mod mcm(m₁, m₂)). La terza è compatibile quando c ≡ a₃ modulo MCD(mcm(m₁, m₂), m₃) = mcm(MCD(m₁, m₃), MCD(m₂, m₃)). Poiché c ≡ a₁ ≡ a₃ (mod MCD(m₁, m₃)) e c ≡ a₂ ≡ a₃ (mod MCD(m₂, m₃)) per le condizioni a due a due, vale. L'altra direzione è evidente.</li>
+<li>Ogni anno Haab' dura 365 giorni, e 365 ≡ 5 (mod 20), quindi il nome del giorno del primo giorno dell'anno si sposta di 5 posti ogni anno. Salti di 5 sull'orologio da 20 visitano 20/MCD(5, 20) = 4 tacche: i quattro portatori dell'anno.</li>
+</ol>
+<h3>Cartografo</h3>
+<ol class="key">
+<li>Le risposte a «x mod k» per k₁, k₂, k₃ individuano esattamente x mod mcm(k₁, k₂, k₃) (Teorema 7.3). Con orologi fino a 12, il più grande mcm di tre è mcm(9, 10, 11) = 990 &lt; 1000, quindi due numeri sotto 1000 danno sempre le stesse risposte. Quattro orologi come 7, 8, 9, 11 (mcm 5544) individuano sempre x. Numero minimo di domande per ogni cancello: sotto 60, 2 (5 e 12); sotto 105, 2 (11 e 12, mcm 132); sotto 360, 3; sotto 1000 con orologi fino a 12, 4; sotto 1000 con orologi fino a 30, 3 (due orologi arrivano al massimo a 29 · 30 = 870).</li>
+<li>Per m dispari con r fattori primi diversi ci sono 2<sup>r</sup> radici. Su un orologio da p<sup>e</sup>, p non può dividere sia x − 1 sia x + 1 (differiscono di 2), quindi p<sup>e</sup> divide uno dei due: esattamente due radici. La Proposizione 7.6 moltiplica.</li>
+<li>2¹⁰⁰⁰ ≡ 2 (mod 7) e ≡ 1 (mod 11), incollati danno 23 (mod 77). Si possono incollare perché MCD(7, 11) = 1, quindi ogni coppia di tacche è esattamente una tacca sull'orologio da 77 (Teorema 7.2).</li>
+</ol>
+</div>
+</div></section>
+<section class="band alt" id="time"><div class="wrap two">
+<div>
+<h2>Se il tempo non basta</h2>
+<ul class="log2">
+<li><b>Lezione A in ritardo:</b> riempite a mano solo la griglia 3 × 5 e mostrate quella 4 × 6 sulla pagina. Fate la Dimostrazione 1 del Teorema 7.2 e lasciate la Dimostrazione 2 come lettura.</li>
+<li><b>Lezione B in ritardo:</b> giocate tre cancelli dell'Arena invece di cinque. Non saltate mai V6 e la Ruota calendariale di 52 anni: la scadenza della storia dipende da lì.</li>
+</ul>
+</div>
+<div>
+<h2>Se un equipaggio finisce in anticipo</h2>
+<ul class="log2">
+<li>Il laboratorio «e se…?»: e se i due quadranti hanno un fattore in comune?</li>
+<li>La Mancala della Torre su una teglia per muffin 3 × 4.</li>
+<li>Cartografo 3: 2¹⁰⁰⁰ mod 77 spezzando l'orologio.</li>
+<li>L'Osservatorio: trovare il proprio compleanno nella Ruota calendariale.</li>
+</ul>
+</div>
+</div></section>
+<section class="band"><div class="wrap pager"><a href="ch7.html">← Capitolo 7: Le Isole del Calendario</a><a href="guides.html">Tutte le guide per docenti</a><a href="guide-ch8.html">Guida, Capitolo 8 →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · Guida per docenti, Capitolo 7 · bozza · UCI Math CEO</div></footer>
+</body>
+</html>

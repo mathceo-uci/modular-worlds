@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Guia docente do Capítulo 1</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
+<style>
+.sched{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.sched{grid-template-columns:minmax(0,1fr)}}
+.sess{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sess h3{color:var(--sea)}
+.sess ol{padding-left:0;list-style:none;margin:0}
+.sess li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.sess li b.t{font-family:"Roboto Flex",sans-serif;font-size:18px;color:var(--brass);white-space:nowrap}
+.mist td{white-space:normal;text-align:left;vertical-align:top}
+.key li{margin-bottom:.9em}
+</style>
+</head>
+<body>
+<nav aria-label="Seções do guia" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#glance">Num relance</a><a href="#plan">Planos de aula</a><a href="#mistakes">Erros comuns</a><a href="#keys">Gabaritos</a><a href="#time">Se faltar tempo</a><a href="guides.html">Todos os guias</a>
+</div></nav>
+<header class="band hero" id="glance"><div class="wrap two">
+<div>
+<div class="kicker">Guia docente · Capítulo 1 · trimestre: Semanas 1–2 (2 aulas) · semestre: Semanas 2–3 (4 aulas)</div>
+<h1>Mojadito, Porto de Origem</h1>
+<p class="lede">No fim do capítulo, os estudantes conseguem usar o algoritmo da divisão com números negativos, demonstrar que o Livro da Água contém exatamente os números 4m + 1 a partir de 9, escrever uma demonstração por indução e distinguir um contraexemplo de uma demonstração.</p>
+<p>No trimestre, a aula A é a terceira aula da Semana 1 e a aula B, a primeira da Semana 2. Os estudantes leem o <a href="ch1.html">Capítulo 1</a> ao longo das duas aulas. O Cofre das Profecias é selado aqui e aberto uma carta por vez até o Capítulo 10, então faça dele uma cerimônia de verdade. Os problemas e o Problema chefão são para a semana seguinte.</p>
+</div>
+<aside class="box instr">
+<h3>Materiais</h3>
+<ul style="margin:0;padding-left:1.2em">
+<li><b>Fichas de moléculas</b> (o kit da aula): por tripulação, 10 fichas vermelhas de oxigênio marcadas com 5 e 20 fichas rosa de hidrogênio com pesos pares escritos entre parênteses (2, 4, 6, …).</li>
+<li><b>Notebooks</b>: um por tripulação, com o Capítulo 1 aberto (construtor de moléculas, testador de lendas, pesagem).</li>
+<li><b>Quadros brancos e canetões</b>: um por tripulação, para demonstrações por indução e a luta de demonstrações.</li>
+<li><b>Diários de Profecias</b>: as tripulações selam as cartas do Cofre V1–V7 na aula A. Cada tripulação escreve seu nome na primeira página.</li>
+<li><b>Projetor</b> para o Episódio 1 (64 s) e a pesagem.</li>
+</ul>
+</aside>
+</div></header>
+<section class="band" id="plan"><div class="wrap">
+<h2>Planos de aula (2 × 50 minutos, trimestre)</h2>
+<div class="sched">
+<div class="sess"><h3>A · Expedição</h3><ol>
+<li><b class="t">5 min</b><span><b>Episódio 1.</b> Passe o vídeo ou leiam a cena. Parem no primeiro vislumbre do Livro da Água.</span></li>
+<li><b class="t">15 min</b><span><b>Leiam o Livro.</b> As tripulações montam água com fichas, listam os dez primeiros pesos e encontram dois padrões (todos ímpares; de 4 em 4). Pergunte: “2025 está no Livro? E 2026? Sem fazer lista.”</span></li>
+<li><b class="t">10 min</b><span><b>Testador de lendas.</b> Cada tripulação testa uma lenda em 10.000 casos e depois quebra uma à mão com uma carta de número. Ponha a caixa de ferramentas no quadro: um contraexemplo quebra um “para todo”; um membro genérico 4m + 1 o demonstra.</span></li>
+<li><b class="t">8 min</b><span><b>Selem o Cofre.</b> Leia as sete cartas em voz alta. As tripulações marcam a confiança no diário. Aponte para o número 2029 na porta e não explique.</span></li>
+<li><b class="t">12 min</b><span><b>Teorema 1.1.</b> Dividam 23 por 4 com fichas, depois −23 por 6. Enuncie o algoritmo da divisão e demonstre a existência com a boa ordenação. Unicidade: as tripulações tentam, depois você termina.</span></li>
+</ol></div>
+<div class="sess"><h3>B · Forja e pesagem</h3><ol>
+<li><b class="t">12 min</b><span><b>Teorema 1.2.</b> As tripulações demonstram as duas direções nos quadros brancos. Registre o “se e somente se” como duas setas no quadro e confira que m ≥ 2 corresponde a h &gt; 0.</span></li>
+<li><b class="t">8 min</b><span><b>Teorema 1.3 (carta do Cofre V1).</b> Uma linha de álgebra. Abram juntos a V1: a primeira profecia cumprida da viagem.</span></li>
+<li><b class="t">15 min</b><span><b>Indução.</b> Façam juntos o exemplo dos n primeiros pesos do Livro. Depois a demonstração quebrada das gotitas: as tripulações encontram o passo exato que falha (de n = 1 para 2).</span></li>
+<li><b class="t">15 min</b><span><b>A pesagem de El Gran Pesado.</b> Rodadas de lucha: um estudante anuncia um peso, todas as duplas mostram a resposta ao mesmo tempo, e um estudante diferente explica. Depois mostre o Problema chefão: potências de 9 por indução.</span></li>
+</ol></div>
+</div>
+<div class="box instr" style="margin-top:24px"><h3>No calendário semestral</h3>
+<p>Quatro aulas: (1) o Explore, o testador de lendas e o Cofre; (2) o Teorema 1.1 com a demonstração pela boa ordenação, a nota de paradoxo sobre aniversários; (3) indução, os Teoremas 1.2 e 1.3, a caixa de ferramentas da contrapositiva e o laboratório “E se…?” (o Livro se reescreve); (4) a pesagem, a luta de demonstrações sobre lendas do Livro, o jogo de Bachet como aquecimento e a discussão cultural. No trimestre, o laboratório “E se…?” é uma extensão; o jogo de Bachet é um bom aquecimento se uma aula começar mais cedo.</p>
+</div>
+</div></section>
+<section class="band alt" id="mistakes"><div class="wrap">
+<h2>Erros comuns e o que perguntar</h2>
+<div class="scroll"><table class="mist">
+<thead><tr><th class="l">O que os estudantes fazem</th><th class="l">O que perguntar</th></tr></thead>
+<tbody>
+<tr><td>Dão um resto negativo: −23 = (−3)·6 − 5.</td><td>“Em que intervalo r tem que estar?” Depois: “Qual múltiplo de 6 fica logo abaixo de −23?”</td></tr>
+<tr><td>Demonstram um “para todo” com o exemplo 13.</td><td>“O que você usou sobre o 13 que também vale para 9, 17 e 2025?” Reescrevam com 4m + 1.</td></tr>
+<tr><td>Testam uma lenda 10.000 vezes e dizem que está demonstrada.</td><td>“E o 10.001?” O Capítulo 5 tem uma profecia que sobrevive a todos os testes pequenos e mesmo assim quebra.</td></tr>
+<tr><td>Demonstram só uma direção do Teorema 1.2.</td><td>“Vocês mostraram que todo peso de água tem essa forma. Todo 4m + 1 a partir de 9 vem de alguma água?”</td></tr>
+<tr><td>Na indução, supõem o que querem demonstrar para n + 1.</td><td>“Qual linha usa P(n), e onde P(n + 1) aparece pela primeira vez?” Deveria ser a última linha.</td></tr>
+<tr><td>Pulam o caso base, ou verificam no n errado.</td><td>“Qual dominó cai primeiro? O seu passo chega dele ao segundo?”</td></tr>
+<tr><td>Acham que o Livro é fechado para a soma porque é fechado para a multiplicação.</td><td>“9 + 13?” 22 é par.</td></tr>
+</tbody></table></div>
+</div></section>
+<section class="band" id="keys"><div class="wrap two">
+<div>
+<h2>Gabaritos</h2>
+<h3>Problema chefão</h3>
+<p>Base: 9 está no Livro. Passo: 9<sup>n+1</sup> = 9 · 9<sup>n</sup> é um produto de dois pesos do Livro, então está no Livro pelo Teorema 1.3. A lenda “toda potência de 3 a partir de 9” quebra em 27 = 4 · 6 + 3. Conserto: 3<sup>n</sup> está no Livro exatamente quando n é par e n ≥ 2, já que 3<sup>2k</sup> = 9<sup>k</sup> e 3<sup>2k+1</sup> = 3 · 9<sup>k</sup> deixa resto 3 na divisão por 4.</p>
+<h3>Cofre das Profecias</h3>
+<ul class="key">
+<li><b>V1</b> Cumprida aqui (Teorema 1.3).</li>
+<li><b>V2</b> (quaisquer dois Livros se encontram) abre no Capítulo 2: <b>quebrada</b>, 4n + 1 e 4n + 3 nunca se encontram (Teorema 2.3).</li>
+<li><b>V3</b> (todo peso se equilibra com 5 e 7) abre no Capítulo 3: cumprida, já que mdc(5, 7) = 1.</li>
+<li><b>V4</b> (a partir de algum peso, todo peso se monta com 5 e 7) abre no Capítulo 4: cumprida, a partir de 24; 23 é o maior que não se monta.</li>
+<li><b>V5</b> (pesos do Livro se decompõem em primos do Livro de um só jeito) abre no Capítulo 5: <b>quebrada</b>, 441 = 21 · 21 = 9 · 49.</li>
+<li><b>V6</b> (toda data do Tzolk'in encontra toda data do Haab') abre no Capítulo 7: <b>quebrada</b>, mdc(260, 365) = 5, então só um par em cada cinco chega a acontecer.</li>
+<li><b>V7</b> (todo primo do Livro é soma de dois quadrados) abre no Capítulo 10: cumprida (teorema de Fermat dos dois quadrados).</li>
+</ul>
+<p>Não mostre esta lista aos estudantes: as cartas devem ficar seladas.</p>
+<h3>Teste-se</h3>
+<ul class="key">
+<li>2026 = 289 · 7 + 3: resto 3. −17 = (−5) · 4 + 3: q = −5, r = 3. Água de peso 77: h = 36.</li>
+<li>O passo das gotitas falha para n = 1 (de 1 para 2). O passo do Exemplo 1.2 de 4 para 5 soma 9.</li>
+</ul>
+</div>
+<div>
+<h3>Navegador</h3>
+<ol class="key">
+<li>(2k + 1)² = 4k(k + 1) + 1, e k(k + 1) é par, então 4k(k + 1) é múltiplo de 8.</li>
+<li>Base: 4 − 1 = 3. Passo: 4<sup>n+1</sup> − 1 = 4(4<sup>n</sup> − 1) + 3, uma soma de dois múltiplos de 3.</li>
+<li>a = ds e b = dt dão ax + by = d(sx + ty).</li>
+<li>Conserto: “todo número a partir de 9 que deixa resto 1 na divisão por 4 está no Livro”. Essa é uma direção do Teorema 1.2: tome h = (W − 5)/2. (Outro conserto verdadeiro: “todo peso do Livro é ímpar”.)</li>
+<li>Base: 1 = 1 · 2 · 3/6. Passo: n(n + 1)(2n + 1)/6 + (n + 1)² = (n + 1)(2n² + 7n + 6)/6 = (n + 1)(n + 2)(2n + 3)/6.</li>
+<li>8 = 3 + 5, 9 = 3 · 3, 10 = 5 + 5. Para n ≥ 11, n − 3 ≥ 8 tem uma receita por indução forte; acrescente mais um 3.</li>
+<li>Todo quadrado deixa resto 0 ou 1 na divisão por 4 (Grumete), nunca 3.</li>
+</ol>
+<h3>Cartógrafo</h3>
+<ol class="key">
+<li><b>Quadrados no Livro:</b> exatamente os quadrados ímpares a partir de 9. Um quadrado par é múltiplo de 4. Um quadrado ímpar é (2k + 1)² = 4k(k + 1) + 1, e m = k(k + 1) ≥ 2 quando k ≥ 1.</li>
+<li><b>Primos do Livro abaixo de 200:</b> todo peso do Livro de 9 a 77 (um produto de dois pesos do Livro é pelo menos 81), depois 85, 89, 93, 97, 101, 105, 109, 113, 121, 125, 129, 133, 137, 141, 145, 149, 157, 161, 165, 173, 177, 181, 185, 193, 197. Os pesos abaixo de 200 que não são primos do Livro são 81, 117, 153, 169 e 189. <b>441</b> se decompõe em primos do Livro de dois jeitos: 21 · 21 = 9 · 49. Essa é a semente da carta do Cofre V5.</li>
+<li>Com hidrogênios pares diferentes h₁, h₂ ≥ 2, o peso h₁ + h₂ + 5 pode ser qualquer número ímpar a partir de 9.</li>
+</ol>
+</div>
+</div></section>
+<section class="band alt" id="time"><div class="wrap two">
+<div>
+<h2>Se faltar tempo</h2>
+<ul class="log2">
+<li><b>Aula A atrasada:</b> dê 5 minutos ao testador de lendas em vez de 10 e demonstre só a existência no Teorema 1.1; a unicidade vai para o registro.</li>
+<li><b>Aula B atrasada:</b> mantenha a demonstração das gotitas (ela evita o erro de indução mais comum) e reduza a pesagem para 8 minutos. Nunca corte a cerimônia do Cofre: o curso inteiro volta a ela.</li>
+</ul>
+</div>
+<div>
+<h2>Se uma tripulação terminar cedo</h2>
+<ul class="log2">
+<li>Problema 2 de Cartógrafo: listem os primos do Livro e depois olhem para 441.</li>
+<li>Jogo de Bachet: o que muda se cada jogador puder tirar de 1 a 5 pedras?</li>
+<li>O laboratório “E se…?”: mudem uma lei de Mojadito e prevejam o novo Livro.</li>
+<li>Navegador 6 (indução forte): qual é o maior número que não é 3a + 5b?</li>
+</ul>
+</div>
+</div></section>
+<section class="band"><div class="wrap pager"><a href="ch1.html">← Capítulo 1: Mojadito, Porto de Origem</a><a href="guides.html">Todos os guias docentes</a><a href="guide-ch2.html">Guia, Capítulo 2 →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · Guia docente, Capítulo 1 · rascunho · UCI Math CEO</div></footer>
+</body>
+</html>
