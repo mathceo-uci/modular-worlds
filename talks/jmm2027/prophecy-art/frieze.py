@@ -70,8 +70,8 @@ class F:
     def frame_ends(s,left,right,y=101):
         # decorative lines from content edges outward
         s.flourish(left-360,left-40,y,side=-1) if False else None
-        s.line([(left-330,y),(left-40,y)],3.4); s.dot(left-25,y,6); s.sparkle(left-350,y,18)
-        s.line([(right+40,y),(right+330,y)],3.4); s.dot(right+25,y,6); s.sparkle(right+350,y,18)
+        s.line([(left-150,y),(left-40,y)],3.6); s.dot(left-25,y,6); s.sparkle(left-172,y,20)
+        s.line([(right+40,y),(right+150,y)],3.6); s.dot(right+25,y,6); s.sparkle(right+172,y,20)
     def hop(s,x0,x1,label,y=30,h=60):
         # arrow arc above, from x0 to x1
         s.arc([x0,y,x1,y+2*h],200,340,3)

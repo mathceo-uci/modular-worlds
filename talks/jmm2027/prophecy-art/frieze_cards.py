@@ -127,9 +127,9 @@ def build(n,out):
     if n==7: items=[Am,plus,Am,eq,q]
     if n==8:
         items=[]
-        for num in ['13','19','31','37']: items.append((90,lambda x,num=num:f.text(x,100,num,52,SERR)))
+        for num in ['13','19','31']: items.append((90,lambda x,num=num:f.text(x,100,num,52,SERR)))
         items.append((200,lambda x:bull(f,x,y=122,s=0.82)))
-        for num in ['43','61','67','73']: items.append((90,lambda x,num=num:f.text(x,100,num,52,SERR)))
+        for num in ['37','43','61']: items.append((90,lambda x,num=num:f.text(x,100,num,52,SERR)))
         items.append((50,lambda x:f.sym(x,'…',60)))
     if n==9:
         xa,xw=W/2-330,W/2+330
@@ -151,7 +151,15 @@ def build(n,out):
     L,R=layout(items); f.frame_ends(L,R); f.save(out)
 
 if __name__=='__main__':
-    for n in range(1,13): build(n,f'/tmp/cards/fr{n}.png')
+    import json
+    asp={}
+    for n in range(1,13):
+        build(n,f'/tmp/cards/fr{n}.png')
+        from PIL import Image as I
+        im=I.open(f'/tmp/cards/fr{n}.png'); bb=im.getbbox()
+        bb=(max(0,bb[0]-8),0,min(im.width,bb[2]+8),im.height)
+        im=im.crop(bb); im.save(f'/tmp/cards/frc{n}.png'); asp[n]=im.width/im.height
+    json.dump(asp,open('/tmp/cards/asp.json','w')); print(asp)
     from PIL import Image
     sheet=Image.new('RGB',(W,H*12+11*20),'white')
     for n in range(1,13):
