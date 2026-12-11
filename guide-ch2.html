@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2 Instructor Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="book.css?v=1ad5849aa3">
+<style>
+.sched{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.sched{grid-template-columns:minmax(0,1fr)}}
+.sess{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sess h3{color:var(--sea)}
+.sess ol{padding-left:0;list-style:none;margin:0}
+.sess li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.sess li b.t{font-family:"Roboto Flex",sans-serif;font-size:18px;color:var(--brass);white-space:nowrap}
+.mist td{white-space:normal;text-align:left;vertical-align:top}
+.key li{margin-bottom:.9em}
+</style>
+</head>
+<body>
+
+<nav class="toc" aria-label="Guide sections"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#glance">At a glance</a><a href="#plan">Session plans</a><a href="#mistakes">Common mistakes</a><a href="#keys">Answer keys</a><a href="#time">If you run short</a><a href="guides.html">All guides</a>
+</div></nav>
+
+<header class="band hero" id="glance"><div class="wrap two">
+<div>
+<div class="kicker">Instructor guide · Chapter 2 · quarter Week 2 (2 sessions) · semester Weeks 3–4 (3 sessions)</div>
+<h1>Ammonia Bay</h1>
+<p class="lede">By the end of the chapter students can decide when two arithmetic progressions meet, find where they first meet, prove that common terms repeat every lcm, and use gcd(d, e) | s − t to prove "never".</p>
+<p>On the quarter, both sessions are in Week 2, after <a href="guide-ch1.html">Chapter 1</a>'s second session. Students read <a href="ch2.html">Chapter 2</a> across the two sessions. Vault card V2 breaks this week: make that a win for every crew that predicted it would. Problems and the Boss Problem are due the next week.</p>
+</div>
+<aside class="box instr">
+<h3>Materials</h3>
+<ul style="margin:0;padding-left:1.2em">
+<li><b>Two Books on paper strips</b> (one pair per crew): number lines from 0 to 100, with coloured dots for water (9, 13, 17, …) and ammonia (13, 19, 25, …). Crews can slide and mark them.</li>
+<li><b>Laptops</b>: one per crew, with Chapter 2 open (Book collision, Collision race).</li>
+<li><b>Whiteboards and markers</b>: one per crew, for the race and for the "never" proofs.</li>
+<li><b>Prophecy Journals</b>: crews seal Prophecies 2.1–2.3, and open Vault card V2.</li>
+<li><b>Projector</b> for the collision board and the culture discussion.</li>
+</ul>
+</aside>
+</div></header>
+
+<section class="band" id="plan"><div class="wrap">
+<h2>Session plans (2 × 50 minutes, quarter)</h2>
+<div class="sched">
+<div class="sess"><h3>A · Expedition</h3><ol>
+<li><b class="t">5 min</b><span><b>Arrival.</b> Read the opening scene aloud in parts. The Keepers' question: do our Books ever meet?</span></li>
+<li><b class="t">15 min</b><span><b>Book collision.</b> Crews list water and ammonia weights on strips and find the shared ones. Then 4n + 1 against 4n + 3, and steps 6 and 9 with several starts. Ask each crew for a rule in one sentence.</span></li>
+<li><b class="t">5 min</b><span><b>Seal the prophecies.</b> Crews mark their confidence on 2.1–2.3. Remind them about the "if and only if" toolkit: two arrows, two proofs.</span></li>
+<li><b class="t">10 min</b><span><b>gcd and lcm.</b> Define both with the ferries (4 and 6 dock together every 12 days). Do Example 2.1 by listing.</span></li>
+<li><b class="t">15 min</b><span><b>Theorem 2.1.</b> Crews try first: why is every common multiple a multiple of the lcm? Then write the division-algorithm proof together. Point out that it reuses Theorem 1.1.</span></li>
+</ol></div>
+<div class="sess"><h3>B · Forge and race</h3><ol>
+<li><b class="t">12 min</b><span><b>Theorems 2.2 and 2.3.</b> 2.2 is one line once 2.1 is known. For 2.3, crews prove it on whiteboards; then use it backwards on 4n + 1 and 4n + 3 and open Vault card V2: broken.</span></li>
+<li><b class="t">8 min</b><span><b>Water meets ammonia.</b> Shared weights 13, 25, 37, …: every 12. Open Prophecy 2.1 (broken: every 12, not 24) and 2.2 (fulfilled). Leave 2.3, the converse, sealed for Chapter 3.</span></li>
+<li><b class="t">15 min</b><span><b>Collision race.</b> Crews race on whiteboards; a "never" only counts with a gcd reason. Finish with the strategy question: how to find the first meeting without listing.</span></li>
+<li><b class="t">10 min</b><span><b>Culture.</b> Calendars as Books, the Tzolk'in, and what ammonia costs: Haber and Bosch, runoff in the Santa Ana River. Ask the first discussion question.</span></li>
+<li><b class="t">5 min</b><span><b>Logbook.</b> Crews fill the logbook. Point to the Boss Problem: three Books in the harbor.</span></li>
+</ol></div>
+</div>
+<div class="box instr" style="margin-top:24px"><h3>On the semester schedule</h3>
+<p>Three sessions: (1) Book collision, the "if and only if" toolkit and the prophecies; (2) Theorems 2.1–2.3 with full proofs, water meets ammonia, the Paradox note on Friday the 13th; (3) the Collision race with its strategy question and the culture discussion about what ammonia costs. The semester has time for both discussion questions.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="mistakes"><div class="wrap">
+<h2>Common mistakes and what to ask</h2>
+<div class="scroll"><table class="mist">
+<thead><tr><th class="l">What students do</th><th class="l">What to ask</th></tr></thead>
+<tbody>
+<tr><td>Think the shared weights repeat every d · e (water and ammonia every 24).</td><td>"Is 37 in both Books?" Then: "What is the smallest number both steps divide?"</td></tr>
+<tr><td>Read Theorem 2.3 as "if gcd(d, e) divides s − t, they meet".</td><td>"Which way does the arrow go?" The converse is Prophecy 2.3, sealed until Chapter 3.</td></tr>
+<tr><td>Forget the starts: count weights below the first page.</td><td>"Is 1 in the water Book?" A weight must also be at least the start.</td></tr>
+<tr><td>Call "never" after listing ten terms of each.</td><td>"Could they meet at page 1,000?" A "never" needs Theorem 2.3.</td></tr>
+<tr><td>Confuse gcd and lcm, or think lcm(a, b) is always ab.</td><td>"lcm(4, 6)?" 12, not 24. Check with the ferry picture.</td></tr>
+<tr><td>In Theorem 2.1, skip why r is a common multiple.</td><td>"Both a and b divide M and qL. Why does that make them divide r = M − qL?" (Theorem 0.5.)</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="keys"><div class="wrap two">
+<div>
+<h2>Answer keys</h2>
+<h3>Boss Problem</h3>
+<p>A and B: gcd(6, 10) = 2 divides 7 − 5 = 2, and 17 = 5 + 2 · 6 = 7 + 10 is in both, so the shared weights are 17, 47, 77, …, every 30. A and C: gcd(6, 15) = 3 does not divide 4: never. B and C: gcd(10, 15) = 5 does not divide 6: never. No weight is in all three.</p>
+<h3>Prophecies</h3>
+<ul class="key">
+<li><b>V2</b> Broken: 4n + 1 and 4n + 3 never meet.</li>
+<li><b>2.1</b> Broken: water and ammonia meet every 12, not every 24.</li>
+<li><b>2.2</b> Fulfilled: once met, always met (Theorem 2.2).</li>
+<li><b>2.3</b> Opens in Chapter 3: fulfilled. If gcd(d, e) divides s − t, Bézout writes s − t as a combination of d and e, which gives a shared weight.</li>
+</ul>
+<h3>Check yourself</h3>
+<ul class="key">
+<li>gcd(18, 30) = 6 and lcm(18, 30) = 90.</li>
+<li>(start 2, step 10) and (start 7, step 15) first meet at 22, then every 30.</li>
+<li>(start 1, step 6) and (start 2, step 9): no, since gcd(6, 9) = 3 does not divide 1.</li>
+</ul>
+<p>The Deckhand answers are on the chapter page.</p>
+</div>
+<div>
+<h3>Navigator</h3>
+<ol class="key">
+<li>If b = ak, then a divides a and b, and no number larger than a divides a, so gcd(a, b) = a. And b is a common multiple, and no positive multiple of b is smaller than b, so lcm(a, b) = b.</li>
+<li>13 is in both Books. By Theorem 2.2 the shared weights are 13, 25, 37, …: exactly the numbers at least 13 that leave remainder 1 when divided by 12.</li>
+<li>Shared weights of all three: 13, 73, 133, …, every 60. A weight in all three is in water and ammonia, so it is 13 + 12k (Navigator 2), and it must leave remainder 3 when divided by 10. 13 + 12k ends in 3 exactly when 12k is a multiple of 10, that is k = 5j. So the weights are 13 + 60j.</li>
+<li>If x &lt; y are shared, then d | y − x and e | y − x, so lcm(d, e) divides y − x by Theorem 2.1. And x + lcm(d, e) is shared (Theorem 2.2), so the next shared weight after x is exactly x + lcm(d, e).</li>
+<li>A common divisor of n and n + 1 divides (n + 1) − n = 1.</li>
+<li>If k divides a/d and b/d, then kd divides a and b, so kd ≤ d and k = 1.</li>
+</ol>
+<h3>Cartographer</h3>
+<ol class="key">
+<li>gcd(a, b) · lcm(a, b) = ab (proved in Chapter 5 with prime factorizations).</li>
+<li>Say gcd(d, e) = 1. The numbers s, s + d, s + 2d, …, s + (e − 1)d leave different remainders when divided by e: if two left the same, e would divide (i − j)d, and with gcd(d, e) = 1 and e ≤ 5 a check of remainders shows e | i − j, impossible for 0 &lt; |i − j| &lt; e. So one of them leaves the same remainder as t. Adding multiples of de keeps both remainders and pushes it past both starts: a shared weight.</li>
+<li>Say s ≤ t. The Books meet at the later first page t exactly when t is in the first Book, that is d | t − s. When the starts are equal, they always do.</li>
+</ol>
+</div>
+</div></section>
+
+<section class="band alt" id="time"><div class="wrap two">
+<div>
+<h2>If you run short</h2>
+<ul class="log2">
+<li><b>Session A behind:</b> do Example 2.1 as a 2-minute demo and keep the proof of Theorem 2.1; it is the template for the rest of the chapter.</li>
+<li><b>Session B behind:</b> shorten the race to 10 minutes and keep the culture discussion. Never skip opening V2 together.</li>
+</ul>
+</div>
+<div>
+<h2>If a crew finishes early</h2>
+<ul class="log2">
+<li>Navigator 3: three Books at once.</li>
+<li>Cartographer problem 1: find the formula linking gcd, lcm and ab.</li>
+<li>Factor Fog in the Game Room: which first guess tells you the most?</li>
+<li>The Paradox note: why is Friday the 13th the most common 13th?</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap pager"><a href="ch2.html">← Chapter 2: Ammonia Bay</a><a href="guides.html">All instructor guides</a><a href="guide-ch3.html">Guide, Chapter 3 →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · Instructor guide, Chapter 2 · draft · UCI Math CEO</div></footer>
+</body>
+</html>

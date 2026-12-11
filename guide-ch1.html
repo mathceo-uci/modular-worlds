@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1 Instructor Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="book.css?v=1ad5849aa3">
+<style>
+.sched{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.sched{grid-template-columns:minmax(0,1fr)}}
+.sess{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sess h3{color:var(--sea)}
+.sess ol{padding-left:0;list-style:none;margin:0}
+.sess li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.sess li b.t{font-family:"Roboto Flex",sans-serif;font-size:18px;color:var(--brass);white-space:nowrap}
+.mist td{white-space:normal;text-align:left;vertical-align:top}
+.key li{margin-bottom:.9em}
+</style>
+</head>
+<body>
+
+<nav class="toc" aria-label="Guide sections"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#glance">At a glance</a><a href="#plan">Session plans</a><a href="#mistakes">Common mistakes</a><a href="#keys">Answer keys</a><a href="#time">If you run short</a><a href="guides.html">All guides</a>
+</div></nav>
+
+<header class="band hero" id="glance"><div class="wrap two">
+<div>
+<div class="kicker">Instructor guide · Chapter 1 · quarter Weeks 1–2 (2 sessions) · semester Weeks 2–3 (4 sessions)</div>
+<h1>Mojadito, Home Port</h1>
+<p class="lede">By the end of the chapter students can use the division algorithm with negative numbers, prove that the Book of Water holds exactly the numbers 4m + 1 from 9 up, write an induction proof, and tell a counterexample from a proof.</p>
+<p>On the quarter, Session A is the third session of Week 1 and Session B the first of Week 2. Students read <a href="ch1.html">Chapter 1</a> across the two sessions. The Prophecy Vault is sealed here and opened one card at a time until Chapter 10, so give it a real ceremony. Problems and the Boss Problem are due the next week.</p>
+</div>
+<aside class="box instr">
+<h3>Materials</h3>
+<ul style="margin:0;padding-left:1.2em">
+<li><b>Molecule chips</b> (the classroom kit): per crew, 10 red oxygen chips marked 5 and 20 pink hydrogen chips with even weights written in parentheses (2, 4, 6, …).</li>
+<li><b>Laptops</b>: one per crew, with Chapter 1 open (molecule builder, legend tester, weigh-in).</li>
+<li><b>Whiteboards and markers</b>: one per crew, for induction proofs and proof wrestling.</li>
+<li><b>Prophecy Journals</b>: crews seal Vault cards V1–V7 in Session A. Each crew names itself on the first page.</li>
+<li><b>Projector</b> for Episode 1 (64 s) and the weigh-in.</li>
+</ul>
+</aside>
+</div></header>
+
+<section class="band" id="plan"><div class="wrap">
+<h2>Session plans (2 × 50 minutes, quarter)</h2>
+<div class="sched">
+<div class="sess"><h3>A · Expedition</h3><ol>
+<li><b class="t">5 min</b><span><b>Episode 1.</b> Play the video or read the scene. Stop on the first glimpse of the Book of Water.</span></li>
+<li><b class="t">15 min</b><span><b>Read the Book.</b> Crews build water with chips, list the first ten weights and find two patterns (all odd; steps of 4). Ask: "Is 2025 in the Book? Is 2026? No listing allowed."</span></li>
+<li><b class="t">10 min</b><span><b>Legend tester.</b> Each crew tests one legend on 10,000 cases, then breaks one by hand with a number card. Put the toolkit on the board: one counterexample breaks a "for all"; a general member 4m + 1 proves it.</span></li>
+<li><b class="t">8 min</b><span><b>Seal the Vault.</b> Read the seven cards aloud. Crews mark their confidence in the journal. Point at the number 2029 on the door and leave it unexplained.</span></li>
+<li><b class="t">12 min</b><span><b>Theorem 1.1.</b> Divide 23 by 4 with chips, then −23 by 6. State the division algorithm and prove existence with well-ordering. Uniqueness: crews try, then you finish it.</span></li>
+</ol></div>
+<div class="sess"><h3>B · Forge and weigh-in</h3><ol>
+<li><b class="t">12 min</b><span><b>Theorem 1.2.</b> Crews prove both directions on whiteboards. Collect the "if and only if" as two arrows on the board, and check that m ≥ 2 matches h &gt; 0.</span></li>
+<li><b class="t">8 min</b><span><b>Theorem 1.3 (Vault card V1).</b> One line of algebra. Open V1 together: the first fulfilled prophecy of the voyage.</span></li>
+<li><b class="t">15 min</b><span><b>Induction.</b> Do the first-n Book weights example together. Then the broken gotitas proof: crews find the exact step that fails (n = 1 to 2).</span></li>
+<li><b class="t">15 min</b><span><b>El Gran Pesado's weigh-in.</b> Lucha rounds: one student calls a weight, every pair shows an answer at once, a different student explains. Then point to the Boss Problem: powers of 9 by induction.</span></li>
+</ol></div>
+</div>
+<div class="box instr" style="margin-top:24px"><h3>On the semester schedule</h3>
+<p>Four sessions: (1) Explore, the legend tester and the Vault; (2) Theorem 1.1 with the well-ordering proof, the Paradox note on birthdays; (3) induction, Theorems 1.2 and 1.3, the contrapositive toolkit and the "What if?" lab (the Book rewrites itself); (4) the weigh-in, proof wrestling about Book legends, Bachet's game as a warm-up, and the culture discussion. On the quarter, the "What if?" lab is an extension; Bachet's game is a good warm-up if a session starts early.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="mistakes"><div class="wrap">
+<h2>Common mistakes and what to ask</h2>
+<div class="scroll"><table class="mist">
+<thead><tr><th class="l">What students do</th><th class="l">What to ask</th></tr></thead>
+<tbody>
+<tr><td>Give a negative remainder: −23 = (−3)·6 − 5.</td><td>"What range must r be in?" Then: "Which multiple of 6 is just below −23?"</td></tr>
+<tr><td>Prove a "for all" with the example 13.</td><td>"What did you use about 13 that is true of 9, 17 and 2025?" Rewrite it with 4m + 1.</td></tr>
+<tr><td>Test a legend 10,000 times and call it proved.</td><td>"Is 10,001 covered?" Chapter 5 has a prophecy that survives every small test and still breaks.</td></tr>
+<tr><td>Prove only one direction of Theorem 1.2.</td><td>"You showed every water weight has the form. Does every 4m + 1 from 9 up come from some water?"</td></tr>
+<tr><td>In induction, assume what they want to prove for n + 1.</td><td>"Which line uses P(n), and where does P(n + 1) appear for the first time?" It should be the last line.</td></tr>
+<tr><td>Skip the base case, or check it at the wrong n.</td><td>"Which domino falls first? Does your step reach the second one from it?"</td></tr>
+<tr><td>Think the Book is closed under addition because it is closed under multiplication.</td><td>"9 + 13?" 22 is even.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="keys"><div class="wrap two">
+<div>
+<h2>Answer keys</h2>
+<h3>Boss Problem</h3>
+<p>Base: 9 is in the Book. Step: 9<sup>n+1</sup> = 9 · 9<sup>n</sup> is a product of two Book weights, so it is in the Book by Theorem 1.3. The legend "every power of 3 from 9 up" breaks at 27 = 4 · 6 + 3. Repair: 3<sup>n</sup> is in the Book exactly when n is even and n ≥ 2, since 3<sup>2k</sup> = 9<sup>k</sup> and 3<sup>2k+1</sup> = 3 · 9<sup>k</sup> leaves remainder 3 when divided by 4.</p>
+<h3>Prophecy Vault</h3>
+<ul class="key">
+<li><b>V1</b> Fulfilled here (Theorem 1.3).</li>
+<li><b>V2</b> (any two Books meet) opens in Chapter 2: <b>broken</b>, 4n + 1 and 4n + 3 never meet (Theorem 2.3).</li>
+<li><b>V3</b> (every weight balances with 5s and 7s) opens in Chapter 3: fulfilled, since gcd(5, 7) = 1.</li>
+<li><b>V4</b> (past some weight, every weight is built from 5s and 7s) opens in Chapter 4: fulfilled, from 24 up; 23 is the largest that cannot be built.</li>
+<li><b>V5</b> (Book weights break into Book primes in one way) opens in Chapter 5: <b>broken</b>, 441 = 21 · 21 = 9 · 49.</li>
+<li><b>V6</b> (every Tzolk'in date meets every Haab' date) opens in Chapter 7: <b>broken</b>, gcd(260, 365) = 5, so only one pair in five ever happens.</li>
+<li><b>V7</b> (every Book prime number is a sum of two squares) opens in Chapter 10: fulfilled (Fermat's two-squares theorem).</li>
+</ul>
+<p>Do not share this list with students: the cards are meant to stay sealed.</p>
+<h3>Check yourself</h3>
+<ul class="key">
+<li>2026 = 289 · 7 + 3: remainder 3. −17 = (−5) · 4 + 3: q = −5, r = 3. Water of weight 77: h = 36.</li>
+<li>The gotitas step fails for n = 1 (from 1 to 2). Example 1.2's step from 4 to 5 adds 9.</li>
+</ul>
+</div>
+<div>
+<h3>Navigator</h3>
+<ol class="key">
+<li>(2k + 1)² = 4k(k + 1) + 1, and k(k + 1) is even, so 4k(k + 1) is a multiple of 8.</li>
+<li>Base: 4 − 1 = 3. Step: 4<sup>n+1</sup> − 1 = 4(4<sup>n</sup> − 1) + 3, a sum of two multiples of 3.</li>
+<li>a = ds and b = dt give ax + by = d(sx + ty).</li>
+<li>Repair: "every number from 9 up that leaves remainder 1 when divided by 4 is in the Book". That is one direction of Theorem 1.2: take h = (W − 5)/2. (Another true repair: "every Book weight is odd".)</li>
+<li>Base: 1 = 1 · 2 · 3/6. Step: n(n + 1)(2n + 1)/6 + (n + 1)² = (n + 1)(2n² + 7n + 6)/6 = (n + 1)(n + 2)(2n + 3)/6.</li>
+<li>8 = 3 + 5, 9 = 3 · 3, 10 = 5 + 5. For n ≥ 11, n − 3 ≥ 8 has a recipe by strong induction; add one more 3.</li>
+<li>Every square leaves remainder 0 or 1 when divided by 4 (Deckhand), never 3.</li>
+</ol>
+<h3>Cartographer</h3>
+<ol class="key">
+<li><b>Squares in the Book:</b> exactly the odd squares from 9 up. An even square is a multiple of 4. An odd square is (2k + 1)² = 4k(k + 1) + 1, and m = k(k + 1) ≥ 2 once k ≥ 1.</li>
+<li><b>Book primes below 200:</b> every Book weight from 9 to 77 (a product of two Book weights is at least 81), then 85, 89, 93, 97, 101, 105, 109, 113, 121, 125, 129, 133, 137, 141, 145, 149, 157, 161, 165, 173, 177, 181, 185, 193, 197. The weights below 200 that are not Book primes are 81, 117, 153, 169 and 189. <b>441</b> breaks into Book primes in two ways: 21 · 21 = 9 · 49. This is the seed of Vault card V5.</li>
+<li>With different even hydrogens h₁, h₂ ≥ 2, the weight h₁ + h₂ + 5 can be every odd number from 9 up.</li>
+</ol>
+</div>
+</div></section>
+
+<section class="band alt" id="time"><div class="wrap two">
+<div>
+<h2>If you run short</h2>
+<ul class="log2">
+<li><b>Session A behind:</b> give the legend tester 5 minutes instead of 10 and prove only existence in Theorem 1.1; uniqueness goes in the logbook.</li>
+<li><b>Session B behind:</b> keep the gotitas proof (it prevents the most common induction error) and cut the weigh-in to 8 minutes. Never cut the Vault ceremony: the whole course comes back to it.</li>
+</ul>
+</div>
+<div>
+<h2>If a crew finishes early</h2>
+<ul class="log2">
+<li>Cartographer problem 2: list the Book primes, then look at 441.</li>
+<li>Bachet's game: what changes if players may take 1 to 5 stones?</li>
+<li>The "What if?" lab: change one law of Mojadito and predict the new Book.</li>
+<li>Navigator 6 (strong induction): what is the largest number that is not 3a + 5b?</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap pager"><a href="ch1.html">← Chapter 1: Mojadito, Home Port</a><a href="guides.html">All instructor guides</a><a href="guide-ch2.html">Guide, Chapter 2 →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · Instructor guide, Chapter 1 · draft · UCI Math CEO</div></footer>
+</body>
+</html>

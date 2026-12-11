@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4 Instructor Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="book.css?v=1ad5849aa3">
+<style>
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.sched{grid-template-columns:minmax(0,1fr)}}
+.sess{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sess h3{color:var(--sea)}
+.sess ol{padding-left:0;list-style:none;margin:0}
+.sess li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.sess li b.t{font-family:"Roboto Flex",sans-serif;font-size:18px;color:var(--brass);white-space:nowrap}
+.mist td{white-space:normal;text-align:left;vertical-align:top}
+.key li{margin-bottom:.9em}
+</style>
+</head>
+<body>
+
+<nav class="toc" aria-label="Guide sections"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#glance">At a glance</a><a href="#plan">Session plans</a><a href="#mistakes">Common mistakes</a><a href="#keys">Answer keys</a><a href="#time">If you run short</a><a href="guides.html">All guides</a>
+</div></nav>
+
+<header class="band hero" id="glance"><div class="wrap two">
+<div>
+<div class="kicker">Instructor guide · Chapter 4 · quarter Week 4 (3 sessions) · semester Weeks 5–6 (4 sessions)</div>
+<h1>Diophantine Delta</h1>
+<p class="lede">By the end of the chapter students can prove Euclid's lemma, write every integer solution of ax + by = c, count the solutions with x, y ≥ 0, and prove that with coprime coins a, b the last unpayable toll is ab − a − b.</p>
+<p>The three sessions fill Week 4. Students read <a href="ch4.html">Chapter 4</a> across the week. This chapter adds one rule to the Forge, "no change", and the whole week grows from it. Vault card V4 opens here. Problems and the Boss Problem are due the next week.</p>
+</div>
+<aside class="box instr">
+<h3>Materials</h3>
+<ul style="margin:0;padding-left:1.2em">
+<li><b>Coins</b> (one bag per crew): 12 paper coins marked 5 and 12 marked 7, for the toll board by hand.</li>
+<li><b>Toll board handout</b>: the numbers 0 to 34 in five columns (leftover mod 5), one per student. Crews shade payable tolls.</li>
+<li><b>Laptops</b>: one per crew, with Chapter 4 open (toll board, the solver with its walker, the Mint Game).</li>
+<li><b>Whiteboards and markers</b>: one per crew.</li>
+<li><b>Prophecy Journals</b>: crews seal Prophecies 4.1–4.4 in Session A.</li>
+</ul>
+</aside>
+</div></header>
+
+<section class="band" id="plan"><div class="wrap">
+<h2>Session plans (3 × 50 minutes, quarter)</h2>
+<div class="sched">
+<div class="sess"><h3>A · Expedition</h3><ol>
+<li><b class="t">5 min</b><span><b>Arrival.</b> Read the landing scene. The ferryman takes fives and sevens and gives no change.</span></li>
+<li><b class="t">20 min</b><span><b>The toll board.</b> Crews shade payable tolls from 1 to 34 on the handout. Ask for every unpayable toll, how many, and the largest (12 of them; 23). Then: "Once a column has one payable toll, why is everything below it payable?"</span></li>
+<li><b class="t">10 min</b><span><b>Other coins.</b> Coins 3 and 5, then 4 and 7. Each crew guesses a formula for the last unpayable toll. Then 6 and 9: what goes wrong? (The Forge: only multiples of 3.)</span></li>
+<li><b class="t">10 min</b><span><b>Seal the prophecies.</b> Crews mark their confidence on 4.1–4.4. Prophecy 4.4 is settled by what they just saw, so open it now: broken.</span></li>
+<li><b class="t">5 min</b><span><b>Ways to pay 70.</b> Crews count. Leave the count on the board for Session B.</span></li>
+</ol></div>
+<div class="sess"><h3>B · Forge</h3><ol>
+<li><b class="t">12 min</b><span><b>Lemma 4.1.</b> Crews try with Bézout first. Then the proof. Ask for a counterexample without the coprime condition (6 | 4 · 9).</span></li>
+<li><b class="t">18 min</b><span><b>Theorem 4.2.</b> Do the "these all work" half together, then the converse with Euclid's lemma. Open Prophecy 4.3: broken, there are infinitely many.</span></li>
+<li><b class="t">12 min</b><span><b>The solver and the walker.</b> Crews enter 5, 7, 100 and walk the line. Do Example 4.2 on the board: three ways to pay 100. Back to 70 from Session A: which ways are there?</span></li>
+<li><b class="t">8 min</b><span><b>Check yourself.</b> Crews answer the four questions; the last two preview the toll theorem.</span></li>
+</ol></div>
+<div class="sess"><h3>C · Arena</h3><ol>
+<li><b class="t">17 min</b><span><b>The columns proof.</b> Ana's five columns: each starts being payable at 0, 21, 7, 28 or 14. The latest start is 28, so the last gap is 23. Crews generalise to ab − a − b. Then state Corollary 4.4 and open 4.1 and 4.2.</span></li>
+<li><b class="t">20 min</b><span><b>The Mint Game.</b> Crews play El Gran Pesado on the page, then each other on whiteboards. Collect who won from each table. Ask the strategy question and leave it open.</span></li>
+<li><b class="t">8 min</b><span><b>Culture.</b> Diophantus, the Hundred Fowls, the kuṭṭaka, Sylvester. The nuggets puzzle: 6, 9 and 20.</span></li>
+<li><b class="t">5 min</b><span><b>Logbook.</b> Crews fill the logbook. Point to the Boss Problem: coins of 7 and 11.</span></li>
+</ol></div>
+</div>
+<div class="box instr" style="margin-top:24px"><h3>On the semester schedule</h3>
+<p>Four sessions: (1) the toll board and the prophecies; (2) Lemma 4.1, Theorem 4.2 and the Lab note on balancing reactions; (3) the toll theorem, with both proofs of the mirror (4.3) and of Sylvester (4.4); (4) the Mint Game with strategy stealing, the Hundred Fowls and the culture discussion. On the quarter, the mirror proof is reading; the columns proof carries Corollary 4.4 in class.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="mistakes"><div class="wrap">
+<h2>Common mistakes and what to ask</h2>
+<div class="scroll"><table class="mist">
+<thead><tr><th class="l">What students do</th><th class="l">What to ask</th></tr></thead>
+<tbody>
+<tr><td>Use Euclid's lemma without checking gcd(a, b) = 1.</td><td>"Does 6 | 4 · 9 make 6 divide 4 or 9?"</td></tr>
+<tr><td>Give one solution of ax + by = c and stop.</td><td>"Add 7 to x and take 5 from y. Still a solution?" Then ask for all of them.</td></tr>
+<tr><td>Forget to divide by d in Theorem 4.2 (steps of b and a instead of b/d and a/d).</td><td>"Solve 12x + 20y = 28. Do your solutions miss any?" Steps of 5 and 3, not 20 and 12.</td></tr>
+<tr><td>Count nonnegative solutions by trial and miss some.</td><td>"Write the general solution, then solve x ≥ 0 and y ≥ 0 for t." (Example 4.2.)</td></tr>
+<tr><td>Use ab − a − b for coins that share a factor.</td><td>"Coins 6 and 9: is 1,000 payable?" No toll that is not a multiple of 3 ever is.</td></tr>
+<tr><td>Think the count of unpayable tolls is (ab − a − b)/2.</td><td>"With coins 3 and 5, list them." 1, 2, 4, 7: four, which is (3 − 1)(5 − 1)/2.</td></tr>
+<tr><td>In the Mint Game, mint a toll that is already payable.</td><td>"Can you pay it with the coins on the table?" Only unpayable tolls may be minted.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="keys"><div class="wrap two">
+<div>
+<h2>Answer keys</h2>
+<h3>Boss Problem</h3>
+<p>With coins 7 and 11, the largest unpayable toll is 77 − 7 − 11 = 59, and there are 6 · 10/2 = 30 unpayable tolls (Corollary 4.4). For 100 = 7x + 11y with x, y ≥ 0, only y = 4 leaves a multiple of 7 (100 − 44 = 56): 8 coins of 7 and 4 coins of 11, the only way.</p>
+<h3>Prophecies</h3>
+<ul class="key">
+<li><b>4.1</b> Fulfilled: every toll above 23 is payable (Corollary 4.4). This is Vault card V4.</li>
+<li><b>4.2</b> Fulfilled: the mirror pairs 0 to 23, so 12 of the 24 tolls are payable.</li>
+<li><b>4.3</b> Broken: 5x + 7y = 1 has infinitely many solutions, x = 3 + 7t, y = −2 − 5t.</li>
+<li><b>4.4</b> Broken: with 6 and 9, no toll that is not a multiple of 3 is ever payable, so there is no last one.</li>
+</ul>
+<h3>Check yourself</h3>
+<ul class="key">
+<li>9x + 12y = 30: yes, gcd 3 divides 30 (for example x = 2, y = 1).</li>
+<li>3x + 5y = 30 with x, y ≥ 0: three solutions, (0, 6), (5, 3), (10, 0).</li>
+<li>Coins 4 and 9: the largest unpayable toll is 23, and 12 tolls are unpayable.</li>
+</ul>
+<h3>Story problem</h3>
+<p>12 = 5 + 7 is the slip. A correct list proves nothing, since anyone can rebuild it; a copied mistake can only come from Mateo's page.</p>
+</div>
+<div>
+<h3>Navigator</h3>
+<ol class="key">
+<li>If ab − a − b = ax + by with x, y ≥ 0, then a(x + 1) + b(y + 1) = ab. So a | b(y + 1), and by Euclid's lemma a | y + 1, so y + 1 ≥ a. In the same way x + 1 ≥ b. Then a(x + 1) + b(y + 1) ≥ 2ab &gt; ab: contradiction.</li>
+<li>a = 6, b = 4, c = 9: 6 | 36 but 6 divides neither 4 nor 9.</li>
+<li>With x roosters, y hens and z chicks: x + y + z = 100 and 5x + 3y + z/3 = 100. Multiply the second by 3 and subtract the first: 14x + 8y = 200, so 7x + 4y = 100. Then 4 | 7x, so x = 4k and y = 25 − 7k, with y ≥ 0 giving k = 0, 1, 2, 3. The four answers are (0, 25, 75), (4, 18, 78), (8, 11, 81), (12, 4, 84), and each z is a multiple of 3.</li>
+<li>N₂ + 3 H₂ → 2 NH₃; C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O.</li>
+<li>a(x₀ + (b/d)t) + b(y₀ − (a/d)t) = ax₀ + by₀ + abt/d − abt/d = c.</li>
+<li>6 + 10 − 15 = 1: x = 1, y = 1, z = −1.</li>
+</ol>
+<h3>Cartographer</h3>
+<ol class="key">
+<li><b>Strategy stealing.</b> Start from coins a, b and let N = ab − a − b. Suppose minting N loses. Then the opponent has a winning reply m, an unpayable toll. By the mirror, N − m is payable with a and b, so once m is a coin, N = m + (N − m) is payable anyway. So the table after "N, then m" is exactly the table after minting m alone, and the first player could have minted m and won. Either way the first player wins. From 5 and 7 the only winning first move is <b>8</b>. (For the page's other tables: 3 and 7 → 2; 3 and 8 → 2; 4 and 7 → 13; 5 and 8 → 7; 4 and 9 → 19.)</li>
+<li><b>Nuggets:</b> 43. The amounts 44 = 24 + 20, 45 = 45, 46 = 6 + 40, 47 = 27 + 20, 48 = 48 and 49 = 9 + 40 are six in a row, and adding 6s reaches everything above. 43 is not: 43, 43 − 20 = 23 and 43 − 40 = 3 would each have to be made from 6s and 9s, but 43 and 23 are not multiples of 3, and 3 is too small.</li>
+<li>The solutions are x = x₀ + bt, y = y₀ − at, and x, y ≥ 0 cuts t to an interval of length n/(ab). An interval of that length holds ⌊n/ab⌋ or ⌊n/ab⌋ + 1 integers.</li>
+</ol>
+</div>
+</div></section>
+
+<section class="band alt" id="time"><div class="wrap two">
+<div>
+<h2>If you run short</h2>
+<ul class="log2">
+<li><b>Session A behind:</b> do "other coins" as a whole-class demo on the projected board, and skip the count of ways to pay 70.</li>
+<li><b>Session B behind:</b> prove only the converse half of Theorem 4.2 in class (the easy half is Navigator 5).</li>
+<li><b>Session C behind:</b> cut the Mint Game to 12 minutes, playing El Gran Pesado only. Keep the columns proof: it is what students remember from this chapter.</li>
+</ul>
+</div>
+<div>
+<h2>If a crew finishes early</h2>
+<ul class="log2">
+<li>Cartographer 1: prove the first player always wins the Mint Game, then find the winning move from 5 and 7.</li>
+<li>The nuggets puzzle (Cartographer 2).</li>
+<li>Balance N₂ + H₂ → NH₃ and the propane reaction (Navigator 4).</li>
+<li>Preview Chapter 5: which tolls are prime?</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap pager"><a href="ch4.html">← Chapter 4: Diophantine Delta</a><a href="guides.html">All instructor guides</a><a href="guide-ch5.html">Guide, Chapter 5 →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · Instructor guide, Chapter 4 · draft · UCI Math CEO</div></footer>
+</body>
+</html>
