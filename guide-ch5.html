@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5 Instructor Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="book.css?v=1ad5849aa3">
+<style>
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.sched{grid-template-columns:minmax(0,1fr)}}
+.sess{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sess h3{color:var(--sea)}
+.sess ol{padding-left:0;list-style:none;margin:0}
+.sess li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.sess li b.t{font-family:"Roboto Flex",sans-serif;font-size:18px;color:var(--brass);white-space:nowrap}
+.mist td{white-space:normal;text-align:left;vertical-align:top}
+.key li{margin-bottom:.9em}
+</style>
+</head>
+<body>
+
+<nav class="toc" aria-label="Guide sections"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#glance">At a glance</a><a href="#plan">Session plans</a><a href="#mistakes">Common mistakes</a><a href="#keys">Answer keys</a><a href="#time">If you run short</a><a href="guides.html">All guides</a>
+</div></nav>
+
+<header class="band hero" id="glance"><div class="wrap two">
+<div>
+<div class="kicker">Instructor guide · Chapter 5 · quarter Week 5 (3 sessions) · semester Weeks 7–8 (5 sessions)</div>
+<h1>Prime Peaks</h1>
+<p class="lede">By the end of the chapter students can sieve and test primes up to √n, prove that there are infinitely many primes, prove the Fundamental Theorem of Arithmetic from Euclid's lemma, and explain why factorization breaks in the Hilbert Market.</p>
+<p>The three sessions fill Week 5. Students read <a href="ch5.html">Chapter 5</a> across the week. Vault card V5 breaks here, and the story names the spy, so the story problem (the seals) is worth assigning. The midterm Boss Battle (Chapters 0–5) opens Week 6. Problems and the Boss Problem are due before it.</p>
+</div>
+<aside class="box instr">
+<h3>Materials</h3>
+<ul style="margin:0;padding-left:1.2em">
+<li><b>Sieve sheets</b>: a printed 1–120 grid in rows of ten, one per student, and four coloured pencils.</li>
+<li><b>Laptops</b>: one per crew, with Chapter 5 open (the sieve, the stone cutter, the factor duel).</li>
+<li><b>Whiteboards and markers</b>: one per crew.</li>
+<li><b>Prophecy Journals</b>: crews seal Prophecies 5.1–5.4, and open Vault card V5 in Session B.</li>
+<li><b>Projector</b> for the factor tree and the 441 picture.</li>
+</ul>
+</aside>
+</div></header>
+
+<section class="band" id="plan"><div class="wrap">
+<h2>Session plans (3 × 50 minutes, quarter)</h2>
+<div class="sched">
+<div class="sess"><h3>A · Expedition</h3><ol>
+<li><b class="t">5 min</b><span><b>Arrival.</b> Read the landing scene: every peak a single, unbreakable stone.</span></li>
+<li><b class="t">15 min</b><span><b>The sieve.</b> Crews sieve 1–120 by hand, one prime per colour. Ask: with 7, which multiple is the first new one crossed? (49.) After which prime does nothing new happen? Compare with √120.</span></li>
+<li><b class="t">5 min</b><span><b>Euclid's numbers.</b> Crews compute 2·3 + 1, 2·3·5 + 1, 2·3·5·7 + 1 and check them for primes. Leave 30031 on the board.</span></li>
+<li><b class="t">5 min</b><span><b>Seal the prophecies.</b> Crews mark 5.1–5.4. Remind them of n² + n + 41: it survives many tests.</span></li>
+<li><b class="t">20 min</b><span><b>Lemma 5.1 to Proposition 5.3.</b> Lemma 5.1 with the smallest-divisor toolkit, then Euclid's proof. Ask: is N always prime? Show 30031 = 59 · 509. Proposition 5.3 explains why the sieve stopped at 7; do Example 5.1 (437).</span></li>
+</ol></div>
+<div class="sess"><h3>B · Forge</h3><ol>
+<li><b class="t">12 min</b><span><b>Lemma 5.4.</b> Repair the Chapter 0 legend: for a prime p, p | ab gives p | a or p | b. Crews prove it from Lemma 4.1.</span></li>
+<li><b class="t">18 min</b><span><b>Theorem 5.5.</b> Existence by strong induction (crews), uniqueness by the smallest counterexample (together). Factor 360 three ways on the board: the same six primes.</span></li>
+<li><b class="t">15 min</b><span><b>Where the Market cheats.</b> Introduce the Hilbert Market. Crews find two breakings of 441 and name the step of the proof that fails (9 | 21 · 21, 9 ∤ 21). Open Vault card V5 and Prophecy 5.3: broken.</span></li>
+<li><b class="t">5 min</b><span><b>Check yourself.</b> τ(360), 2047, and 693 = 21 · ?</span></li>
+</ol></div>
+<div class="sess"><h3>C · Arena</h3><ol>
+<li><b class="t">20 min</b><span><b>The factor duel.</b> Crews break Book weights into Book primes, then find every breaking. Ask the strategy question: which Book primes are not real primes?</span></li>
+<li><b class="t">8 min</b><span><b>Open the last prophecies.</b> 5.1 (broken by Theorem 5.2), 5.2 (broken at n = 40: 1681 = 41²) and 5.4 (fulfilled: say it is proved by Corollary 5.6, which is reading).</span></li>
+<li><b class="t">10 min</b><span><b>Culture.</b> Euclid, Eratosthenes, Thābit ibn Qurra, Gauss, GIMPS. Discuss Yitang Zhang and Polymath: who gets to do mathematics?</span></li>
+<li><b class="t">7 min</b><span><b>Logbook.</b> Crews fill the logbook. Point to the Boss Problem and to the midterm Boss Battle next week.</span></li>
+<li><b class="t">5 min</b><span><b>Story problem.</b> Show the seals 78, 195, 231 and 429. Crews say who sealed each, and leave the spy for homework.</span></li>
+</ol></div>
+</div>
+<div class="box instr" style="margin-top:24px"><h3>On the semester schedule</h3>
+<p>Five sessions: (1) the sieve and Explore, the prophecies; (2) primes forever (5.1–5.3) and the Lab note on formula numbers; (3) the Fundamental Theorem (5.4–5.5) and where the Market cheats; (4) the factor duel and its strategy questions; (5) the Hundred Doors return (Corollary 5.6), perfect numbers (5.7), how many primes (the Prime Number Theorem, stated), and the culture discussion on twin primes. On the quarter, Corollary 5.6, perfect numbers and π(x) are reading.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="mistakes"><div class="wrap">
+<h2>Common mistakes and what to ask</h2>
+<div class="scroll"><table class="mist">
+<thead><tr><th class="l">What students do</th><th class="l">What to ask</th></tr></thead>
+<tbody>
+<tr><td>Think Euclid's N = p₁⋯p<sub>k</sub> + 1 is always prime.</td><td>"Factor 30031." The proof only says N's prime divisors are new.</td></tr>
+<tr><td>Test divisors up to n/2, or all numbers instead of primes, up to √n.</td><td>"If 4 divided n, what smaller prime would already have?" Primes up to √n suffice (Proposition 5.3).</td></tr>
+<tr><td>Use Lemma 5.4 for a composite a: "6 | ab, so 6 | a or 6 | b".</td><td>"6 | 4 · 9?" The lemma needs a prime.</td></tr>
+<tr><td>Think uniqueness is obvious, so the proof is not needed.</td><td>"Then why does 441 break two ways in the Market?" The proof uses Lemma 5.4, which fails there.</td></tr>
+<tr><td>Call 1 a prime.</td><td>"How many ways could 6 factor if 1 were prime?" Unique factorization would fail at once.</td></tr>
+<tr><td>Count divisors as e₁ · e₂ ⋯ instead of (e₁ + 1)(e₂ + 1)⋯.</td><td>"Divisors of 8 = 2³?" 1, 2, 4, 8: four, since the exponent can also be 0.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="keys"><div class="wrap two">
+<div>
+<h2>Answer keys</h2>
+<h3>Boss Problem</h3>
+<p>Suppose p₁, …, p<sub>k</sub> were all the primes that leave remainder 3. Let N = 4p₁⋯p<sub>k</sub> − 1, which leaves remainder 3. N is odd, so its prime factors leave remainder 1 or 3. A product of numbers that leave remainder 1 leaves remainder 1, so some prime q leaving remainder 3 divides N. Then q is some p<sub>i</sub>, so q divides 4p₁⋯p<sub>k</sub> − N = 1: contradiction.</p>
+<h3>Prophecies</h3>
+<ul class="key">
+<li><b>5.1</b> Broken: there is no largest prime (Theorem 5.2).</li>
+<li><b>5.2</b> Broken at n = 40: 40² + 40 + 41 = 41².</li>
+<li><b>5.3 / V5</b> Broken: 441 = 9 · 49 = 21 · 21 in the Hilbert Market. In the integers, factorization is unique (Theorem 5.5).</li>
+<li><b>5.4</b> Fulfilled: door n ends open exactly when τ(n) is odd, that is when n is a square (Corollary 5.6).</li>
+</ul>
+<h3>Check yourself</h3>
+<ul class="key">
+<li>The smallest prime factor of 391 is 17 (391 = 17 · 23). 997 is prime.</li>
+<li>360 has 24 divisors. 2047 = 23 · 89 is not prime. 693 = 9 · 77 = 21 · 33.</li>
+</ul>
+<h3>Story problem</h3>
+<p>78 = 2·3·13 (Ana, Diego, Sofía), 195 = 3·5·13 (Diego, Kevin, Sofía), 231 = 3·7·11 (Diego, Lucía, Mateo), 429 = 3·11·13 (Diego, Mateo, Sofía). Letter 231 clears Sofía. gcd = 3: only Diego sealed all four, and by unique factorization no seal can name a different set of peaks.</p>
+</div>
+<div>
+<h3>Navigator</h3>
+<ol class="key">
+<li>If m = ab with 1 &lt; a &lt; m, then 2<sup>a</sup> − 1 divides 2<sup>ab</sup> − 1 = (2<sup>a</sup>)<sup>b</sup> − 1 (since x − 1 divides x<sup>b</sup> − 1), and 1 &lt; 2<sup>a</sup> − 1 &lt; 2<sup>m</sup> − 1. The converse fails: 2¹¹ − 1 = 2047 = 23 · 89.</li>
+<li>This is the Boss Problem.</li>
+<li>If √n = p/q, then nq² = p². Each prime appears an even number of times in p² and in q², so by unique factorization it appears an even number of times in n: n is a perfect square.</li>
+<li>For 2 ≤ j ≤ k + 1, j divides (k + 1)! and j, so j divides (k + 1)! + j, which is larger than j.</li>
+<li>Lemma 5.4 with a = b.</li>
+<li>Write the prime as 6k + r. If r = 0, 2 or 4 it is even; if r = 3 it is a multiple of 3. A prime above 3 is neither, so r = 1 or 5, that is 6k + 1 or 6k − 1.</li>
+<li>If n = 2<sup>s</sup>m with m &gt; 1 odd, put x = 2<sup>2<sup>s</sup></sup>. Then 2<sup>n</sup> + 1 = x<sup>m</sup> + 1, and x + 1 divides it (m is odd), with 1 &lt; x + 1 &lt; 2<sup>n</sup> + 1.</li>
+</ol>
+<h3>Cartographer</h3>
+<ol class="key">
+<li>n² + n + 41 breaks first at n = 40 (41²), and again at n = 41 (41 · 43). It must break at 40 because 40 · 41 + 41 = 41 · 41. No non-constant polynomial with integer coefficients gives only primes: if f(a) = p is prime, then f(a + kp) leaves the same remainder as f(a) when divided by p, so p divides f(a + kp) for every k, and f takes the value ±p only finitely often.</li>
+<li>Below 10,000 exactly five Book weights have three breakings, and none has more: 4389 = 3·7·11·19, 5313 = 3·7·11·23, 7161 = 3·7·11·31, 9177 = 3·7·19·23 and 9933 = 3·7·11·43. Each is a product of four different real primes that leave remainder 3, which can be paired in three ways.</li>
+<li>Record gaps below 100,000: 2 (3, 5), 4 (7, 11), 6 (23, 29), 8 (89, 97), 14 (113, 127), 18 (523, 541), 20 (887, 907), 22 (1129, 1151), 34 (1327, 1361), 36 (9551, 9587), 44 (15683, 15727), 52 (19609, 19661) and 72 (31397, 31469). Gaps grow, but slowly, roughly like (ln x)².</li>
+</ol>
+<h3>Arena strategy question</h3>
+<p>A Book prime that is not a real prime is a product of exactly two real primes that each leave remainder 3 (two such primes multiply to remainder 1; a single one is not a Book weight). 4389 = 3 · 7 · 11 · 19 has 3 breakings: the four primes pair up in three ways.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="time"><div class="wrap two">
+<div>
+<h2>If you run short</h2>
+<ul class="log2">
+<li><b>Session A behind:</b> sieve only to 60 by hand and finish on the page. Keep Euclid's proof and 30031.</li>
+<li><b>Session B behind:</b> state existence in Theorem 5.5 and prove only uniqueness. Never skip the Hilbert Market: it is what makes uniqueness worth proving.</li>
+<li><b>Session C behind:</b> shorten the duel to 12 minutes and do the story problem as homework.</li>
+</ul>
+</div>
+<div>
+<h2>If a crew finishes early</h2>
+<ul class="log2">
+<li>Arena strategy question: predict the number of breakings of 4389 without the duel.</li>
+<li>Cartographer 1: can a polynomial give only primes?</li>
+<li>Perfect numbers: check 496 and 8128 with Theorem 5.7.</li>
+<li>Field Station or the culture page: the largest known prime and GIMPS.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap pager"><a href="ch5.html">← Chapter 5: Prime Peaks</a><a href="guides.html">All instructor guides</a><a href="guide-ch6.html">Guide, Chapter 6 →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · Instructor guide, Chapter 5 · draft · UCI Math CEO</div></footer>
+</body>
+</html>
