@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Guide per docenti</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
+<style>
+.sched{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.sched{grid-template-columns:minmax(0,1fr)}}
+.sess{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sess h3{color:var(--sea)}
+.sess ol{padding-left:0;list-style:none;margin:0}
+.sess li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.sess li b.t{font-family:"Roboto Flex",sans-serif;font-size:18px;color:var(--brass);white-space:nowrap}
+.mist td{white-space:normal;text-align:left;vertical-align:top}
+.key li{margin-bottom:.9em}
+</style>
+</head>
+<body>
+<nav aria-label="Sezioni della guida" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#guides">Le guide</a><a href="#quarter">Il trimestre, settimana per settimana</a><a href="#use">Come usarle</a>
+</div></nav>
+<header class="band hero" id="guides"><div class="wrap">
+<div class="kicker">Guide per docenti</div>
+<h1>Una guida per ogni capitolo</h1>
+<p class="lede">Ogni guida segue lezione per lezione il piano trimestrale del suo capitolo, con i tempi minuto per minuto, i materiali, gli errori comuni e cosa chiedere, le soluzioni complete del Problema boss, delle profezie e dei problemi Navigatore e Cartografo, e cosa tagliare quando una lezione va per le lunghe.</p>
+<div style="overflow-x:auto"><table><caption class="small" style="text-align:left;caption-side:top">Settimane, con il numero di lezioni da 50 minuti tra parentesi</caption><thead><tr><th scope="col">Guida</th><th scope="col" style="white-space:normal">Trimestre</th><th scope="col" style="white-space:normal">Semestre</th><th scope="col" style="white-space:normal">Cosa imparano gli studenti</th></tr></thead><tbody>
+<tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal"><a href="guide-ch0.html">0. L'Esame d'Ingresso</a></th><td>Settimana 1 (2)</td><td>Settimane 1–2 (4)</td><td style="white-space:normal;text-align:left">Parità, dimostrazione per assurdo, divisibilità, le cento porte</td></tr>
+<tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal"><a href="guide-ch1.html">1. Mojadito, Porto di Casa</a></th><td>Settimane 1–2 (2)</td><td>Settimane 2–3 (4)</td><td style="white-space:normal;text-align:left">L'algoritmo della divisione, il Libro dell'Acqua, l'induzione, il Caveau delle Profezie</td></tr>
+<tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal"><a href="guide-ch2.html">2. Baia dell'Ammoniaca</a></th><td>Settimana 2 (2)</td><td>Settimane 3–4 (3)</td><td style="white-space:normal;text-align:left">Progressioni aritmetiche, MCD e mcm, quando due Libri si incontrano</td></tr>
+<tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal"><a href="guide-ch3.html">3. La Forgia di Euclide</a></th><td>Settimana 3 (3)</td><td>Settimane 4–5 (3)</td><td style="white-space:normal;text-align:left">L'algoritmo di Euclide, Bézout, la bilancia dei fabbri</td></tr>
+<tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal"><a href="guide-ch4.html">4. Il Delta Diofanteo</a></th><td>Settimana 4 (3)</td><td>Settimane 5–6 (4)</td><td style="white-space:normal;text-align:left">Il lemma di Euclide, tutte le soluzioni di ax + by = c, il teorema dei pedaggi di Sylvester</td></tr>
+<tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal"><a href="guide-ch5.html">5. Le Vette Prime</a></th><td>Settimana 5 (3)</td><td>Settimane 7–8 (5)</td><td style="white-space:normal;text-align:left">I primi, il Teorema fondamentale, il Mercato di Hilbert</td></tr>
+<tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal"><a href="guide-ch6.html">6. Il Porto dell'Orologio</a></th><td>Settimana 6 (2)</td><td>Settimane 8–9 (4)</td><td style="white-space:normal;text-align:left">Congruenze, inversi, il teorema del cancello</td></tr>
+<tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal"><a href="guide-ch7.html">7. Le Isole del Calendario</a></th><td>Settimana 7 (2)</td><td>Settimana 10 (3)</td><td style="white-space:normal;text-align:left">Il Teorema cinese del resto, la Ruota calendariale</td></tr>
+<tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal"><a href="guide-ch8.html">8. Il Faro di Fermat</a></th><td>Settimane 7–8 (3)</td><td>Settimane 11–12 (5)</td><td style="white-space:normal;text-align:left">Ordini, Fermat ed Euler, potenze veloci, bugiardi</td></tr>
+<tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal"><a href="guide-ch9.html">9. Maree Segrete</a></th><td>Settimane 8–9 (2)</td><td>Settimane 12–13 (3)</td><td style="white-space:normal;text-align:left">RSA, costruire una chiave, l'attacco del primo condiviso</td></tr>
+<tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal"><a href="guide-ch10.html">10. Ritorno sulla Terra</a></th><td>Settimane 9–10 (3)</td><td>Settimane 13–14 (3)</td><td style="white-space:normal;text-align:left">Wilson, la scatola dei piccioni, somme di due quadrati</td></tr>
+</tbody></table></div>
+</div></header>
+<section class="band alt" id="quarter"><div class="wrap">
+<h2>Il trimestre, settimana per settimana</h2>
+<p>Tre lezioni da 50 minuti a settimana, 30 in tutto: 27 lezioni di insegnamento e tre riservate alle due battaglie boss e alla festa.</p>
+<div style="overflow-x:auto"><table><thead><tr><th scope="col">Settimana</th><th scope="col">Lezione 1</th><th scope="col">Lezione 2</th><th scope="col">Lezione 3</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>Capitolo 0, A</td><td>Capitolo 0, B</td><td>Capitolo 1, A</td></tr>
+<tr><th scope="row">2</th><td>Capitolo 1, B</td><td>Capitolo 2, A</td><td>Capitolo 2, B</td></tr>
+<tr><th scope="row">3</th><td>Capitolo 3, A</td><td>Capitolo 3, B</td><td>Capitolo 3, C</td></tr>
+<tr><th scope="row">4</th><td>Capitolo 4, A</td><td>Capitolo 4, B</td><td>Capitolo 4, C</td></tr>
+<tr><th scope="row">5</th><td>Capitolo 5, A</td><td>Capitolo 5, B</td><td>Capitolo 5, C</td></tr>
+<tr><th scope="row">6</th><td>Battaglia boss di metà corso (Capitoli 0–5)</td><td>Capitolo 6, A</td><td>Capitolo 6, B</td></tr>
+<tr><th scope="row">7</th><td>Capitolo 7, A</td><td>Capitolo 7, B</td><td>Capitolo 8, A</td></tr>
+<tr><th scope="row">8</th><td>Capitolo 8, B</td><td>Capitolo 8, C</td><td>Capitolo 9, A</td></tr>
+<tr><th scope="row">9</th><td>Capitolo 9, B</td><td>Capitolo 10, A</td><td>Capitolo 10, B</td></tr>
+<tr><th scope="row">10</th><td>Capitolo 10, C</td><td>Battaglia boss finale</td><td>Festa della Spedizione</td></tr>
+</tbody></table></div>
+<p class="small">Il piano semestrale è nel riquadro del calendario di ogni capitolo e nel riquadro «Nel calendario semestrale» di ogni guida.</p>
+</div></section>
+<section class="band" id="use"><div class="wrap two">
+<div>
+<h2>Come usarle</h2>
+<ul class="log2">
+<li><b>Equipaggi da 4.</b> Ogni guida presuppone equipaggi di quattro persone, con un portatile e una lavagnetta ciascuno.</li>
+<li><b>Prima le profezie.</b> Gli equipaggi sigillano le profezie di ogni capitolo prima della teoria. Apritele in classe: un «si romperà» giusto vale quanto un «vera» giusto.</li>
+<li><b>Problemi boss.</b> Il Problema boss di ogni capitolo va con la serie di problemi di quella settimana. Tutta la classe gioca insieme, e la terra successiva si apre quando ogni equipaggio l'ha risolto.</li>
+<li><b>Soluzioni.</b> Le risposte dei problemi Mozzo sono nelle pagine dei capitoli, per gli studenti. Le guide aggiungono le soluzioni complete dei problemi Navigatore e Cartografo: tenetele per i docenti.</li>
+</ul>
+</div>
+<aside class="box instr">
+<h3>Stato</h3>
+<p style="margin:0">Queste guide sono bozze da rivedere. I loro tempi vengono dai piani dei capitoli e non sono ancora stati provati in aula.</p>
+</aside>
+</div></section>
+<section class="band"><div class="wrap pager"><a href="index.html">Indice</a><a href="guide-ch0.html">Guida, Capitolo 0 →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · Guide per docenti · bozza · UCI Math CEO</div></footer>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 8 Instructor Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="book.css?v=1ad5849aa3">
+<style>
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.sched{grid-template-columns:minmax(0,1fr)}}
+.sess{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sess h3{color:var(--sea)}
+.sess ol{padding-left:0;list-style:none;margin:0}
+.sess li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.sess li b.t{font-family:"Roboto Flex",sans-serif;font-size:18px;color:var(--brass);white-space:nowrap}
+.mist td{white-space:normal;text-align:left;vertical-align:top}
+.key li{margin-bottom:.9em}
+</style>
+</head>
+<body>
+
+<nav class="toc" aria-label="Guide sections"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#glance">At a glance</a><a href="#plan">Session plans</a><a href="#mistakes">Common mistakes</a><a href="#keys">Answer keys</a><a href="#time">If you run short</a><a href="guides.html">All guides</a>
+</div></nav>
+
+<header class="band hero" id="glance"><div class="wrap two">
+<div>
+<div class="kicker">Instructor guide · Chapter 8 · quarter Weeks 7–8 (3 sessions) · semester Weeks 11–12 (5 sessions)</div>
+<h1>Fermat's Lighthouse</h1>
+<p class="lede">By the end of the chapter students can find the order of a unit, prove Fermat's little theorem by rearranging a list, compute huge powers on a clock by shrinking exponents and by square-and-multiply, generalise to Euler's theorem, and explain why a Fermat test can lie.</p>
+<p>On the quarter, Session A is the third session of Week 7, and Sessions B and C open Week 8. Students read <a href="ch8.html">Chapter 8</a> across the three sessions. This chapter builds the tools that Chapter 9 turns into a cipher, so fast powers matter. Problems and the Boss Problem are due the next week.</p>
+</div>
+<aside class="box instr">
+<h3>Materials</h3>
+<ul style="margin:0;padding-left:1.2em">
+<li><b>Paper lamp rings</b>: a 13-mark and a 15-mark ring per crew, with a token for the beam.</li>
+<li><b>Laptops</b>: one per crew, with Chapter 8 open (the lamp, the order table, the "what if" lab, the square-and-multiply climber, the Liar's Lighthouse).</li>
+<li><b>Whiteboards and markers</b>: one per crew.</li>
+<li><b>Prophecy Journals</b>: crews seal Prophecies 8.1–8.4.</li>
+<li><b>Calculators</b> are fine, but ask crews to do the powers mod 13 and mod 7 by hand first.</li>
+</ul>
+</aside>
+</div></header>
+
+<section class="band" id="plan"><div class="wrap">
+<h2>Session plans (3 × 50 minutes, quarter)</h2>
+<div class="sched">
+<div class="sess"><h3>A · Expedition</h3><ol>
+<li><b class="t">5 min</b><span><b>Arrival.</b> Read the landing scene: the keeper's lamp and the question about 2²⁰²⁶.</span></li>
+<li><b class="t">15 min</b><span><b>When does the lamp come home?</b> Explore 1–4 on paper rings: orders on the 13-ring (1, 2, 3, 4, 6, 12, all dividing 12), the 7- and 11-rings, then the 15-ring, where 3 never comes home and nothing needs 14 flashes.</span></li>
+<li><b class="t">5 min</b><span><b>Seal the prophecies.</b> Crews mark 8.1–8.4.</span></li>
+<li><b class="t">12 min</b><span><b>Orders.</b> Lemma 8.1 with pigeonholes (eight doves, seven holes) and Theorem 8.2 with the division algorithm. Crews find ord₁₁(2) only checking the divisors of 10 (Example 8.2).</span></li>
+<li><b class="t">13 min</b><span><b>Fermat's little theorem.</b> Do the toolkit example on the 7-clock first, then write the general proof together. Corollary 8.4: the keeper's 2²⁰²⁶ on the 13-clock is 2¹⁰ ≡ 10. Open Prophecy 8.1: fulfilled.</span></li>
+</ol></div>
+<div class="sess"><h3>B · Forge</h3><ol>
+<li><b class="t">20 min</b><span><b>What if the clock is not prime?</b> The lab: crews lock a conjecture for how many of the 8 units on the 15-clock have a¹⁴ ≡ 1 before they look (it is 4: 1, 4, 11, 14). Flood the table, revise the exponent, and save the 561 button for the end. Open Prophecy 8.3: broken.</span></li>
+<li><b class="t">12 min</b><span><b>Theorem 8.6.</b> Count units: φ(p<sup>e</sup>) and φ(mn) = φ(m)φ(n) by splitting the clock (Chapter 7). Crews compute φ(100) and φ(561).</span></li>
+<li><b class="t">13 min</b><span><b>Euler's theorem.</b> Same proof as Fermat, smaller list: only the units. Then the toolkit box, two proofs one idea.</span></li>
+<li><b class="t">5 min</b><span><b>Check yourself.</b> 2²⁰²⁶ mod 13, ord₁₃(3), φ(36), the last digit of 7²⁰²⁶.</span></li>
+</ol></div>
+<div class="sess"><h3>C · Arena</h3><ol>
+<li><b class="t">10 min</b><span><b>Square and multiply.</b> Climb 3¹⁰⁰ mod 7 and a 40-digit power on the page. Ask: how many multiplications for a¹⁰⁰? (8.)</span></li>
+<li><b class="t">20 min</b><span><b>The Liar's Lighthouse.</b> The room plays El Gran Pesado. Start with 341: base 2 lies, base 3 catches it. Open Prophecies 8.2 (broken, 341) and 8.4 (broken, 561: say it, since the proof is a Semester side quest). Ask the strategy question about the fraction of liars.</span></li>
+<li><b class="t">10 min</b><span><b>Culture.</b> Fermat's letter, Euler, Sarrus and 341, Šimerka. Ask: is "almost certainly" a proof?</span></li>
+<li><b class="t">5 min</b><span><b>Logbook.</b> Crews fill the logbook.</span></li>
+<li><b class="t">5 min</b><span><b>Bridge to Chapter 9.</b> Read the last lines of the logbook scene: a huge number and 65537. Anyone can light the lamp; only one person can run it backwards.</span></li>
+</ol></div>
+</div>
+<div class="box instr" style="margin-top:24px"><h3>On the semester schedule</h3>
+<p>Five sessions: (1) the lamp, Explore, the prophecies and orders (8.1, 8.2); (2) Fermat (8.3, 8.4), square roots of −1 (8.5) and the worked examples; (3) the two "what if" labs, Euler (8.6, 8.7) and fast powers; (4) the Arena and catching liars: Carmichael numbers and the square-root check (8.9, 8.10); (5) two more proofs of Fermat (necklaces and the binomial theorem) and the culture discussion. On the quarter, Proposition 8.5 is reading, but point to it: Chapter 10 needs it.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="mistakes"><div class="wrap">
+<h2>Common mistakes and what to ask</h2>
+<div class="scroll"><table class="mist">
+<thead><tr><th class="l">What students do</th><th class="l">What to ask</th></tr></thead>
+<tbody>
+<tr><td>Reduce exponents mod p: 3¹⁰⁰ on the 7-clock, using 100 mod 7.</td><td>"Which clock do exponents live on?" Mod p − 1 = 6, so 100 ≡ 4.</td></tr>
+<tr><td>Use Fermat on a clock that is not prime.</td><td>"Check 2¹⁴ on the 15-clock." It is 4. On any clock use φ(m).</td></tr>
+<tr><td>Use Fermat when p divides a.</td><td>"What is 7⁶ on the 7-clock?" 0. The theorem needs p ∤ a; the form a<sup>p</sup> ≡ a holds for all a.</td></tr>
+<tr><td>Find an order by trying every k from 1 up.</td><td>"Which k can the order be?" Only divisors of p − 1 (or φ(m)) need checking.</td></tr>
+<tr><td>Think passing one Fermat test proves n is prime.</td><td>"341 passes for base 2. Is it prime?" A witness proves composite; passing proves nothing.</td></tr>
+<tr><td>Expand 2<sup>k</sup> fully before reducing.</td><td>"Do you need the 600-digit number, or only its mark?" Land on the clock after every multiplication.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="keys"><div class="wrap two">
+<div>
+<h2>Answer keys</h2>
+<h3>Boss Problem</h3>
+<p>3³ = 27 ≡ 1 (mod 13) and 2026 = 3 · 675 + 1, so 3²⁰²⁶ ≡ 3 (mod 13). 3⁶ ≡ 1 (mod 7) and 2026 ≡ 4 (mod 6), so 3²⁰²⁶ ≡ 81 ≡ 4 (mod 7). On the 91-clock: the mark that is 3 mod 13 and 4 mod 7 is 81. For 1105 = 5 · 13 · 17: 1104 = 2⁴ · 3 · 23 is divisible by 4, 12 and 16, so Korselt's criterion (Proposition 8.9) says a¹¹⁰⁴ ≡ 1 for every a coprime to 1105.</p>
+<h3>Prophecies</h3>
+<ul class="key">
+<li><b>8.1</b> Fulfilled (Theorem 8.3).</li>
+<li><b>8.2</b> Broken: 341 = 11 · 31 passes base 2.</li>
+<li><b>8.3</b> Broken: 2¹⁴ ≡ 4 (mod 15). Repaired: a<sup>φ(m)</sup> ≡ 1 (Theorem 8.7).</li>
+<li><b>8.4</b> Broken: 561 = 3 · 11 · 17 passes every base coprime to it. Repaired in practice by the square-root check (Proposition 8.10).</li>
+</ul>
+<h3>Explore</h3>
+<ul class="key">
+<li>Orders on the 13-ring for multipliers 2 to 12: 12, 3, 6, 4, 12, 12, 4, 3, 6, 12, 2. All divide 12. On a prime ring every order divides p − 1.</li>
+<li>15-ring: 3 (and 5, 6, 9, 10, 12) never comes home; only the 8 units do, and every unit's order divides 4, not 14.</li>
+<li>2²⁰²⁶ ≡ 10 (mod 13); 3¹⁰⁰ ≡ 4 (mod 7).</li>
+</ul>
+<h3>Check yourself</h3>
+<ul class="key">
+<li>2²⁰²⁶ mod 13 = 10. ord₁₃(3) = 3. φ(36) = 12. The last digit of 7²⁰²⁶ is 9. a¹⁰⁰ needs 8 multiplications.</li>
+</ul>
+<h3>Arena strategy question</h3>
+<p>For 341, 100 of the bases 1 to 340 are liars (counting a = 1). For 561, every base coprime to 561 lies: 320 of 560. If w is a witness coprime to n and b₁, …, b<sub>t</sub> are the liars, then wb₁, …, wb<sub>t</sub> are t different witnesses (Cartographer 3), so witnesses are at least as many as liars.</p>
+<h3>Story problem</h3>
+<p>341 = 11 · 31; 2¹⁰ = 1024 = 3 · 341 + 1, so 2³⁴⁰ = (2¹⁰)³⁴ ≡ 1. Mod 31, 3³⁴⁰ ≡ 3¹⁰ ≡ 25, so 3³⁴⁰ ≢ 1 (mod 341): a second base would have caught the lie.</p>
+</div>
+<div>
+<h3>Navigator</h3>
+<ol class="key">
+<li>By Theorem 8.2 the order d divides k and l, so it divides gcd(k, l), and a<sup>gcd(k, l)</sup> ≡ 1. (Or: gcd(k, l) = kx + ly, and a<sup>kx + ly</sup> = (a<sup>k</sup>)<sup>x</sup>(a<sup>l</sup>)<sup>y</sup> ≡ 1, using inverses for negative exponents.)</li>
+<li>2730 = 2 · 3 · 5 · 7 · 13, and p − 1 divides 12 for each. So n¹³ = n · (n<sup>p−1</sup>)<sup>12/(p−1)</sup> ≡ n (mod p) when p ∤ n, and both sides are 0 when p | n. The five primes are pairwise coprime, so their product divides n¹³ − n (Lemma 7.1).</li>
+<li>4, 12 and 16 divide 1104: Proposition 8.9.</li>
+<li>ord<sub>p</sub>(2) divides q (since 2<sup>q</sup> ≡ 1) and is not 1, so it is q; and it divides p − 1 (Corollary 8.4). So p ≡ 1 (mod q). Check: 22 and 88 are multiples of 11.</li>
+<li>ord₅₁(2) = 8 since 2⁸ = 256 = 5 · 51 + 1, and no smaller power works (2⁴ = 16). For 54 cards the positions live on the 53-clock and ord₅₃(2) = 52.</li>
+<li>(a<sup>j</sup>)<sup>k</sup> ≡ 1 exactly when d | jk, exactly when d/gcd(d, j) divides k (j/gcd(d, j) and d/gcd(d, j) are coprime). So the order is d/gcd(d, j), like the hops on the clock wheel.</li>
+</ol>
+<h3>Cartographer</h3>
+<ol class="key">
+<li>The count of primitive roots is φ(p − 1) for every prime p below 60. If g is a primitive root, every unit is g<sup>j</sup>, and by Navigator 6 its order is (p − 1)/gcd(p − 1, j), which is p − 1 exactly when gcd(j, p − 1) = 1: φ(p − 1) choices.</li>
+<li>If n &gt; 2 is even, take a = n − 1 ≡ −1: (−1)<sup>n−1</sup> = −1 ≢ 1. If n = pq with p &lt; q, then pq − 1 = p(q − 1) + (p − 1) leaves remainder p − 1 when divided by q − 1, and 0 &lt; p − 1 &lt; q − 1, so q − 1 ∤ n − 1. Šimerka's seven: 561, 1105, 1729, 2465, 2821, 6601, 8911.</li>
+<li>If a<sup>n−1</sup> ≡ 1 and b<sup>n−1</sup> ≡ 1, then (ab)<sup>n−1</sup> ≡ 1: liars are closed under multiplication. If w is a witness coprime to n, then each wb<sub>i</sub> is a witness ((wb<sub>i</sub>)<sup>n−1</sup> ≡ w<sup>n−1</sup> ≢ 1), and they are all different (cancel w). So there are at least as many witnesses as liars.</li>
+</ol>
+</div>
+</div></section>
+
+<section class="band alt" id="time"><div class="wrap two">
+<div>
+<h2>If you run short</h2>
+<ul class="log2">
+<li><b>Session A behind:</b> do Explore on the 13-ring only and state Lemma 8.1 without the pigeonhole proof. Keep the Fermat proof on the 7-clock: it is the heart of the chapter.</li>
+<li><b>Session B behind:</b> run the "what if" lab as a whole-class demo (10 minutes) and state Theorem 8.6 with one example.</li>
+<li><b>Session C behind:</b> play the Arena with 341 and 561 only. Keep square-and-multiply: Chapter 9 uses it every day.</li>
+</ul>
+</div>
+<div>
+<h2>If a crew finishes early</h2>
+<ul class="log2">
+<li>Cartographer 2: why is every Carmichael number odd?</li>
+<li>Navigator 5: perfect out-shuffles of a deck of cards.</li>
+<li>The Paradox note: the repeating block of 1/7 and 1/13.</li>
+<li>Spin a necklace: the necklace proof of Fermat.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap pager"><a href="ch8.html">← Chapter 8: Fermat's Lighthouse</a><a href="guides.html">All instructor guides</a><a href="guide-ch9.html">Guide, Chapter 9 →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · Instructor guide, Chapter 8 · draft · UCI Math CEO</div></footer>
+</body>
+</html>

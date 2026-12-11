@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instructor Guides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="book.css?v=1ad5849aa3">
+<style>
+.sched{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.sched{grid-template-columns:minmax(0,1fr)}}
+.sess{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sess h3{color:var(--sea)}
+.sess ol{padding-left:0;list-style:none;margin:0}
+.sess li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.sess li b.t{font-family:"Roboto Flex",sans-serif;font-size:18px;color:var(--brass);white-space:nowrap}
+.mist td{white-space:normal;text-align:left;vertical-align:top}
+.key li{margin-bottom:.9em}
+</style>
+</head>
+<body>
+
+<nav class="toc" aria-label="Guide sections"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#guides">The guides</a><a href="#quarter">The quarter, week by week</a><a href="#use">How to use them</a>
+</div></nav>
+
+<header class="band hero" id="guides"><div class="wrap">
+<div class="kicker">Instructor guides</div>
+<h1>One guide for every chapter</h1>
+<p class="lede">Each guide follows its chapter's quarter plan session by session, with minute-by-minute timings, materials, common mistakes and what to ask, full answer keys for the Boss Problem, the prophecies and the Navigator and Cartographer problems, and what to cut when a session runs short.</p>
+<div style="overflow-x:auto"><table><caption class="small" style="text-align:left;caption-side:top">Weeks, with the number of 50-minute sessions in brackets</caption><thead><tr><th scope="col">Guide</th><th scope="col" style="white-space:normal">Quarter</th><th scope="col" style="white-space:normal">Semester</th><th scope="col" style="white-space:normal">What students learn</th></tr></thead><tbody>
+<tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal"><a href="guide-ch0.html">0. The Entrance Exam</a></th><td>Week 1 (2)</td><td>Weeks 1–2 (4)</td><td style="white-space:normal;text-align:left">Parity, proof by contradiction, divisibility, the hundred doors</td></tr>
+<tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal"><a href="guide-ch1.html">1. Mojadito, Home Port</a></th><td>Weeks 1–2 (2)</td><td>Weeks 2–3 (4)</td><td style="white-space:normal;text-align:left">The division algorithm, the Book of Water, induction, the Prophecy Vault</td></tr>
+<tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal"><a href="guide-ch2.html">2. Ammonia Bay</a></th><td>Week 2 (2)</td><td>Weeks 3–4 (3)</td><td style="white-space:normal;text-align:left">Arithmetic progressions, gcd and lcm, when two Books meet</td></tr>
+<tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal"><a href="guide-ch3.html">3. Euclid's Forge</a></th><td>Week 3 (3)</td><td>Weeks 4–5 (3)</td><td style="white-space:normal;text-align:left">Euclid's algorithm, Bézout, the smiths' balance</td></tr>
+<tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal"><a href="guide-ch4.html">4. Diophantine Delta</a></th><td>Week 4 (3)</td><td>Weeks 5–6 (4)</td><td style="white-space:normal;text-align:left">Euclid's lemma, every solution of ax + by = c, Sylvester's toll theorem</td></tr>
+<tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal"><a href="guide-ch5.html">5. Prime Peaks</a></th><td>Week 5 (3)</td><td>Weeks 7–8 (5)</td><td style="white-space:normal;text-align:left">Primes, the Fundamental Theorem, the Hilbert Market</td></tr>
+<tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal"><a href="guide-ch6.html">6. Clockwork Harbor</a></th><td>Week 6 (2)</td><td>Weeks 8–9 (4)</td><td style="white-space:normal;text-align:left">Congruences, inverses, the gate theorem</td></tr>
+<tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal"><a href="guide-ch7.html">7. The Calendar Isles</a></th><td>Week 7 (2)</td><td>Week 10 (3)</td><td style="white-space:normal;text-align:left">The Chinese Remainder Theorem, the Calendar Round</td></tr>
+<tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal"><a href="guide-ch8.html">8. Fermat's Lighthouse</a></th><td>Weeks 7–8 (3)</td><td>Weeks 11–12 (5)</td><td style="white-space:normal;text-align:left">Orders, Fermat and Euler, fast powers, liars</td></tr>
+<tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal"><a href="guide-ch9.html">9. Secret Tides</a></th><td>Weeks 8–9 (2)</td><td>Weeks 12–13 (3)</td><td style="white-space:normal;text-align:left">RSA, making a key, the shared-prime attack</td></tr>
+<tr><th scope="row" style="font-weight:400;text-align:left;white-space:normal"><a href="guide-ch10.html">10. Return to Earth</a></th><td>Weeks 9–10 (3)</td><td>Weeks 13–14 (3)</td><td style="white-space:normal;text-align:left">Wilson, the pigeonhole box, sums of two squares</td></tr>
+</tbody></table></div>
+</div></header>
+
+<section class="band alt" id="quarter"><div class="wrap">
+<h2>The quarter, week by week</h2>
+<p>Three 50-minute sessions a week, 30 in all: 27 teaching sessions and three kept for the two Boss Battles and the festival.</p>
+<div style="overflow-x:auto"><table><thead><tr><th scope="col">Week</th><th scope="col">Session 1</th><th scope="col">Session 2</th><th scope="col">Session 3</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>Chapter 0, A</td><td>Chapter 0, B</td><td>Chapter 1, A</td></tr>
+<tr><th scope="row">2</th><td>Chapter 1, B</td><td>Chapter 2, A</td><td>Chapter 2, B</td></tr>
+<tr><th scope="row">3</th><td>Chapter 3, A</td><td>Chapter 3, B</td><td>Chapter 3, C</td></tr>
+<tr><th scope="row">4</th><td>Chapter 4, A</td><td>Chapter 4, B</td><td>Chapter 4, C</td></tr>
+<tr><th scope="row">5</th><td>Chapter 5, A</td><td>Chapter 5, B</td><td>Chapter 5, C</td></tr>
+<tr><th scope="row">6</th><td>Midterm Boss Battle (Chapters 0–5)</td><td>Chapter 6, A</td><td>Chapter 6, B</td></tr>
+<tr><th scope="row">7</th><td>Chapter 7, A</td><td>Chapter 7, B</td><td>Chapter 8, A</td></tr>
+<tr><th scope="row">8</th><td>Chapter 8, B</td><td>Chapter 8, C</td><td>Chapter 9, A</td></tr>
+<tr><th scope="row">9</th><td>Chapter 9, B</td><td>Chapter 10, A</td><td>Chapter 10, B</td></tr>
+<tr><th scope="row">10</th><td>Chapter 10, C</td><td>Final Boss Battle</td><td>Expedition Festival</td></tr>
+</tbody></table></div>
+<p class="small">The semester plan is in each chapter's schedule box and in the "On the semester schedule" box of each guide.</p>
+</div></section>
+
+<section class="band" id="use"><div class="wrap two">
+<div>
+<h2>How to use them</h2>
+<ul class="log2">
+<li><b>Crews of 4.</b> Every guide assumes crews of four with one laptop and one whiteboard each.</li>
+<li><b>Prophecies first.</b> Crews seal each chapter's prophecies before the theory. Open them in class: a correct "it will break" counts as much as a correct "true".</li>
+<li><b>Boss Problems.</b> Each chapter's Boss Problem goes with that week's problem set. The whole class plays together, and the next land opens when every crew has it.</li>
+<li><b>Answer keys.</b> The Deckhand answers are on the chapter pages for students. The guides add full solutions for the Navigator and Cartographer problems: keep them for instructors.</li>
+</ul>
+</div>
+<aside class="box instr">
+<h3>Status</h3>
+<p style="margin:0">These guides are drafts for review. Their timings come from the chapter plans and have not yet been tried in a classroom.</p>
+</aside>
+</div></section>
+
+<section class="band"><div class="wrap pager"><a href="index.html">Contents</a><a href="guide-ch0.html">Guide, Chapter 0 →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · Instructor guides · draft · UCI Math CEO</div></footer>
+</body>
+</html>

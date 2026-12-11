@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 9 Instructor Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="book.css?v=1ad5849aa3">
+<style>
+.sched{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.sched{grid-template-columns:minmax(0,1fr)}}
+.sess{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sess h3{color:var(--sea)}
+.sess ol{padding-left:0;list-style:none;margin:0}
+.sess li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.sess li b.t{font-family:"Roboto Flex",sans-serif;font-size:18px;color:var(--brass);white-space:nowrap}
+.mist td{white-space:normal;text-align:left;vertical-align:top}
+.key li{margin-bottom:.9em}
+</style>
+</head>
+<body>
+
+<nav class="toc" aria-label="Guide sections"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#glance">At a glance</a><a href="#plan">Session plans</a><a href="#mistakes">Common mistakes</a><a href="#keys">Answer keys</a><a href="#time">If you run short</a><a href="guides.html">All guides</a>
+</div></nav>
+
+<header class="band hero" id="glance"><div class="wrap two">
+<div>
+<div class="kicker">Instructor guide · Chapter 9 · quarter Weeks 8–9 (2 sessions) · semester Weeks 12–13 (3 sessions)</div>
+<h1>Secret Tides</h1>
+<p class="lede">By the end of the chapter students can prove that RSA decrypts every message, one prime clock at a time, make a key with Euclid backwards, explain when a tide can be undone, and open two locks that share a prime with one gcd.</p>
+<p>On the quarter, Session A is the third session of Week 8 and Session B the first of Week 9. Students read <a href="ch9.html">Chapter 9</a> across the two sessions. Everything from Chapters 3, 6, 7 and 8 meets here: Bézout, inverses, the Chinese remainder idea, Fermat and fast powers. Diffie–Hellman (9.5) and seals (9.7) are Semester sections. Problems and the Boss Problem are due the next week.</p>
+</div>
+<aside class="box instr">
+<h3>Materials</h3>
+<ul style="margin:0;padding-left:1.2em">
+<li><b>Bead wheels</b>: a 33-post wheel on paper per crew, with small numbered tokens.</li>
+<li><b>Laptops</b>: one per crew, with Chapter 9 open (the tide wheel, the key maker, the "what if" lab, the notice board).</li>
+<li><b>Whiteboards and markers</b>: one per crew, for Euclid backwards.</li>
+<li><b>Prophecy Journals</b>: crews seal Prophecies 9.1–9.4.</li>
+<li><b>Calculators or Python</b>: fine for the powers once crews have done one by hand.</li>
+</ul>
+</aside>
+</div></header>
+
+<section class="band" id="plan"><div class="wrap">
+<h2>Session plans (2 × 50 minutes, quarter)</h2>
+<div class="sched">
+<div class="sess"><h3>A · Expedition and Forge</h3><ol>
+<li><b class="t">5 min</b><span><b>Arrival.</b> Read the landing scene: the Market's notice board, two tickets, three days left.</span></li>
+<li><b class="t">15 min</b><span><b>Which tides come back?</b> Explore 1–4 on the tide wheel: e = 3 on the 33-clock hits every post and d = 7 brings beads home (3 · 7 = 21 ≡ 1 mod 20); e = 2 hits only 12 posts; on the 35-clock only 5, 7, 11 work.</span></li>
+<li><b class="t">5 min</b><span><b>Seal the prophecies.</b> Crews mark 9.1–9.4.</span></li>
+<li><b class="t">15 min</b><span><b>Lemma 9.1 and Theorem 9.2.</b> One prime tide with Fermat, then glue with Lemma 7.1. Ask: why does this also work for 0, 3 and 11, where Euler's theorem fails? Open Prophecy 9.1: fulfilled.</span></li>
+<li><b class="t">10 min</b><span><b>Making a key.</b> Proposition 9.3 and Example 9.2: Euclid backwards on 3120 and 17 gives d = 2753. Crews make a key with the page, lock, unlock. Mention Proposition 9.4 (φ(n) gives the primes away) and open Prophecy 9.3: fulfilled.</span></li>
+</ol></div>
+<div class="sess"><h3>B · Lab and Arena</h3><ol>
+<li><b class="t">15 min</b><span><b>What if the tide shares a factor with φ?</b> Crews lock a conjecture for e = 5 on the 33-clock before looking (9 posts). Flood the table and test the four rules; ask which row kills each wrong rule. Open Prophecy 9.2: broken.</span></li>
+<li><b class="t">25 min</b><span><b>The Market's notice board.</b> The room plays the Market. Before digging, ask: what does Euclid on a pair cost, and what can it find? Prove Proposition 9.6 together after the first opened pair. Open Prophecy 9.4: broken. Ask the batch-Euclid strategy question.</span></li>
+<li><b class="t">10 min</b><span><b>Culture and logbook.</b> Diffie, Hellman, Rivest, Shamir, Adleman, and Ellis, Cocks and Williamson, who could not tell anyone. One discussion question, then the logbook.</span></li>
+</ol></div>
+</div>
+<div class="box instr" style="margin-top:24px"><h3>On the semester schedule</h3>
+<p>Three sessions: (1) the tide wheel, Explore and the prophecies, RSA works (9.1, 9.2), making a key (9.3, 9.4); (2) the two "what if" labs, Diffie–Hellman (9.5) and the Arena with Proposition 9.6; (3) seals and signatures (9.7), the culture discussion and the logbook. On the quarter, Diffie–Hellman and seals are reading.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="mistakes"><div class="wrap">
+<h2>Common mistakes and what to ask</h2>
+<div class="scroll"><table class="mist">
+<thead><tr><th class="l">What students do</th><th class="l">What to ask</th></tr></thead>
+<tbody>
+<tr><td>Pick e with gcd(e, n) = 1 instead of gcd(e, φ(n)) = 1.</td><td>"Try e = 5 on the 33-clock. gcd(5, 33) = 1. Do all beads come back?"</td></tr>
+<tr><td>Compute d as the inverse of e mod n.</td><td>"Which clock do exponents live on?" Mod φ(n) (or lcm(p − 1, q − 1)), as in Chapter 8.</td></tr>
+<tr><td>Think RSA fails for messages that share a factor with n.</td><td>"Lock and unlock 11 on the 33-clock." Theorem 9.2 covers every m.</td></tr>
+<tr><td>Use n = p² or p = q.</td><td>"Lock bead 3 on the 9-clock." It goes to 0 and never comes back (Navigator 2).</td></tr>
+<tr><td>Dig for factors of every lock on the board.</td><td>"What does one gcd of two locks cost, and what can it find?"</td></tr>
+<tr><td>Lose a sign running Euclid backwards.</td><td>"Check: does 17 · d leave remainder 1 when divided by 3120?"</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="keys"><div class="wrap two">
+<div>
+<h2>Answer keys</h2>
+<h3>Boss Problem</h3>
+<p>143 = 11 · 13, φ = 120, gcd(7, 120) = 1, and 7 · 103 = 721 = 6 · 120 + 1, so d = 103. 48¹⁰³ ≡ 9 (mod 143), and indeed 9⁷ ≡ 48: the message is 9. e = 6 shares a factor with 120, so it has no inverse; and 1⁶ = 142⁶ = 1, two beads on one post. For n = 221: gcd(143, 221) = 13, so 143 = 11 · 13 and 221 = 13 · 17, both opened without digging (Proposition 9.6).</p>
+<h3>Prophecies</h3>
+<ul class="key">
+<li><b>9.1</b> Fulfilled (Theorem 9.2): 3 · 7 ≡ 1 (mod 20), and every bead returns, even 0, 3 and 11.</li>
+<li><b>9.2</b> Broken: e = 2 and e = 5 cannot be undone. Repaired: exactly when gcd(e, 20) = 1.</li>
+<li><b>9.3</b> Fulfilled (Proposition 9.4).</li>
+<li><b>9.4</b> Broken: locks that share a prime fall to one gcd (Proposition 9.6).</li>
+</ul>
+<h3>Explore</h3>
+<ul class="key">
+<li>e = 3 on the 33-clock: every post gets one bead; d = 7 (and 27, 47, …) brings them home, with 3d ≡ 1 (mod 20).</li>
+<li>e = 2 on the 33-clock: only 12 posts receive a bead; 1, 10, 23 and 32 all go to 1. e = 5: only 9 posts.</li>
+<li>On the 35-clock the tides from 2 to 12 that can be undone are 5, 7 and 11 (coprime to 24). On the 9-clock, 3<sup>e</sup> ≡ 0 for every e ≥ 2: bead 3 never comes home, because 9 = 3 · 3.</li>
+</ul>
+<h3>Check yourself</h3>
+<ul class="key">
+<li>φ(55) = 40; d = 27; 7³ ≡ 13 (mod 55); gcd(8633, 8051) = 97; the Diffie–Hellman key is 4.</li>
+</ul>
+<h3>Story problem</h3>
+<p>gcd(3233, 4331) = 61, so 3233 = 61 · 53 and 4331 = 61 · 71. φ(3233) = 3120, 65537 ≡ 17, d = 2753, and Diego's ticket opens to 341, the liar of Chapter 8. Neto's: φ = 4200, d = 2273, and it opens to 341 too.</p>
+</div>
+<div>
+<h3>Navigator</h3>
+<ol class="key">
+<li>Lemma 9.1 only needs p − 1 | ed − 1 and q − 1 | ed − 1, which holds when lcm(p − 1, q − 1) | ed − 1. For 3233: lcm(60, 52) = 780 and 17 · 413 = 7021 = 9 · 780 + 1, so d = 413.</li>
+<li>With n = p² and m = p, m<sup>ed</sup> = p<sup>ed</sup> is a multiple of p² when ed ≥ 2, so it lands on 0, not on p. Bead 3 on the 9-clock goes to 0.</li>
+<li>e = 1 and e = φ(n) + 1 both leave every bead where it is (Theorem 9.2 with d = 1), so the lock hides nothing.</li>
+<li>12³ = 1728 &lt; 3233, so the locked number is an ordinary cube and its cube root is 12. Messages with m³ &gt; n wrap around the clock; real systems pad messages with random digits.</li>
+<li>The CRT glues m³ mod n₁, n₂, n₃ into m³ mod n₁n₂n₃, and m³ &lt; n₁n₂n₃ since m is smaller than each n<sub>i</sub>. So the eavesdropper has m³ as an ordinary number and takes its cube root.</li>
+<li>The Market picks its own c, sends g<sup>c</sup> to both, and shares the key g<sup>ac</sup> with Ana and g<sup>bc</sup> with Diego. It reads and re-locks every message. If every shout carries a seal (Proposition 9.7), the Market cannot fake Ana's or Diego's shout.</li>
+</ol>
+<h3>Cartographer</h3>
+<ol class="key">
+<li>Say a prime r divides e and p − 1. If r = 2: −1 and 1 are different on the p-clock but (−1)<sup>e</sup> = 1. Take x ≡ −1 (mod p), x ≡ 1 (mod q); then x and 1 are different beads with x<sup>e</sup> ≡ 1<sup>e</sup>. For odd r, take y of order r mod p (y = g<sup>(p−1)/r</sup> for a primitive root g), and x ≡ y (mod p), x ≡ 1 (mod q): again x<sup>e</sup> ≡ 1 = 1<sup>e</sup> with x ≢ 1. Two beads on one post: not a shuffle.</li>
+<li>All pairs: k(k − 1)/2 gcds. One per lock: k gcds, each of n<sub>i</sub> against the product of the others (better, against that product reduced mod n<sub>i</sub>, which keeps the numbers small). The product is huge, but multiplying and one Euclid run cost little compared with k²/2 runs.</li>
+<li>Fermat's method: 10403 = 102² − 1² = 101 · 103 (a = 102 on the first try). 1022117 = 1011² − 2² = 1009 · 1013 (a = 1011, the first try). If p and q are close, a = (p + q)/2 is just above √n and the search ends at once, so real primes must be far apart.</li>
+</ol>
+</div>
+</div></section>
+
+<section class="band alt" id="time"><div class="wrap two">
+<div>
+<h2>If you run short</h2>
+<ul class="log2">
+<li><b>Session A behind:</b> do Explore 1–3 only, and make the key on the page instead of by hand.</li>
+<li><b>Session B behind:</b> run the "what if" lab as a 5-minute demo of e = 5 and give the Arena its full 25 minutes: one gcd opening two locks is the moment students remember.</li>
+</ul>
+</div>
+<div>
+<h2>If a crew finishes early</h2>
+<ul class="log2">
+<li>Navigator 1: the smaller d = 413.</li>
+<li>Cartographer 3: Fermat's method on 10403 and 1022117.</li>
+<li>Diffie–Hellman on the page: try the 13-digit prime and watch the eavesdropper give up.</li>
+<li>Seals: check the Market's seals with (3233, 17).</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap pager"><a href="ch9.html">← Chapter 9: Secret Tides</a><a href="guides.html">All instructor guides</a><a href="guide-ch10.html">Guide, Chapter 10 →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · Instructor guide, Chapter 9 · draft · UCI Math CEO</div></footer>
+</body>
+</html>

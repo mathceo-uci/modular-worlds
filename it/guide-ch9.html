@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Guida per docenti del Capitolo 9</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
+<style>
+.sched{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.sched{grid-template-columns:minmax(0,1fr)}}
+.sess{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sess h3{color:var(--sea)}
+.sess ol{padding-left:0;list-style:none;margin:0}
+.sess li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.sess li b.t{font-family:"Roboto Flex",sans-serif;font-size:18px;color:var(--brass);white-space:nowrap}
+.mist td{white-space:normal;text-align:left;vertical-align:top}
+.key li{margin-bottom:.9em}
+</style>
+</head>
+<body>
+<nav aria-label="Sezioni della guida" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#glance">In breve</a><a href="#plan">Piani delle lezioni</a><a href="#mistakes">Errori comuni</a><a href="#keys">Soluzioni</a><a href="#time">Se il tempo non basta</a><a href="guides.html">Tutte le guide</a>
+</div></nav>
+<header class="band hero" id="glance"><div class="wrap two">
+<div>
+<div class="kicker">Guida per docenti · Capitolo 9 · trimestre Settimane 8–9 (2 lezioni) · semestre Settimane 12–13 (3 lezioni)</div>
+<h1>Maree Segrete</h1>
+<p class="lede">Alla fine del capitolo gli studenti sanno dimostrare che RSA decifra ogni messaggio, un orologio primo alla volta, costruire una chiave con Euclide all'indietro, spiegare quando una marea si può annullare, e aprire con un solo MCD due lucchetti che hanno un primo in comune.</p>
+<p>Nel trimestre, la lezione A è la terza lezione della Settimana 8 e la lezione B la prima della Settimana 9. Gli studenti leggono il <a href="ch9.html">Capitolo 9</a> nel corso delle due lezioni. Qui si incontra tutto ciò che viene dai Capitoli 3, 6, 7 e 8: Bézout, gli inversi, l'idea del resto cinese, Fermat e le potenze veloci. Diffie–Hellman (9.5) e i sigilli (9.7) sono sezioni Semestre. I problemi e il Problema del Boss si consegnano la settimana dopo.</p>
+</div>
+<aside class="box instr">
+<h3>Materiali</h3>
+<ul style="margin:0;padding-left:1.2em">
+<li><b>Ruote di perline</b>: una ruota da 33 pali su carta per equipaggio, con piccoli segnalini numerati.</li>
+<li><b>Portatili</b>: uno per equipaggio, con il Capitolo 9 aperto (la ruota delle maree, il generatore di chiavi, il laboratorio «e se…?», la bacheca).</li>
+<li><b>Lavagnette e pennarelli</b>: una per equipaggio, per Euclide all'indietro.</li>
+<li><b>Diari delle Profezie</b>: gli equipaggi sigillano le Profezie 9.1–9.4.</li>
+<li><b>Calcolatrici o Python</b>: vanno bene per le potenze, dopo che gli equipaggi ne hanno fatta una a mano.</li>
+</ul>
+</aside>
+</div></header>
+<section class="band" id="plan"><div class="wrap">
+<h2>Piani delle lezioni (2 × 50 minuti, trimestre)</h2>
+<div class="sched">
+<div class="sess"><h3>A · Spedizione e Forgia</h3><ol>
+<li><b class="t">5 min</b><span><b>Arrivo.</b> Leggete la scena dell'approdo: la bacheca del Mercato, due biglietti, tre giorni rimasti.</span></li>
+<li><b class="t">15 min</b><span><b>Quali maree tornano indietro?</b> Esplora 1–4 sulla ruota delle maree: e = 3 sull'orologio da 33 colpisce ogni palo e d = 7 riporta a casa le perline (3 · 7 = 21 ≡ 1 mod 20); e = 2 colpisce solo 12 pali; sull'orologio da 35 funzionano solo 5, 7, 11.</span></li>
+<li><b class="t">5 min</b><span><b>Sigillare le profezie.</b> Gli equipaggi segnano 9.1–9.4.</span></li>
+<li><b class="t">15 min</b><span><b>Lemma 9.1 e Teorema 9.2.</b> Una marea prima con Fermat, poi si incolla con il Lemma 7.1. Chiedete: perché funziona anche per 0, 3 e 11, dove il teorema di Euler non vale? Aprite la Profezia 9.1: si avvera.</span></li>
+<li><b class="t">10 min</b><span><b>Costruire una chiave.</b> Proposizione 9.3 ed Esempio 9.2: Euclide all'indietro su 3120 e 17 dà d = 2753. Gli equipaggi costruiscono una chiave con la pagina, chiudono, aprono. Citate la Proposizione 9.4 (φ(n) tradisce i primi) e aprite la Profezia 9.3: si avvera.</span></li>
+</ol></div>
+<div class="sess"><h3>B · Laboratorio e Arena</h3><ol>
+<li><b class="t">15 min</b><span><b>E se la marea ha un fattore in comune con φ?</b> Gli equipaggi bloccano una congettura per e = 5 sull'orologio da 33 prima di guardare (9 pali). Inondate la tabella e mettete alla prova le quattro regole; chiedete quale riga fa cadere ciascuna regola sbagliata. Aprite la Profezia 9.2: infranta.</span></li>
+<li><b class="t">25 min</b><span><b>La bacheca del Mercato.</b> La classe gioca contro il Mercato. Prima di scavare, chiedete: quanto costa Euclide su una coppia, e che cosa può trovare? Dimostrate insieme la Proposizione 9.6 dopo la prima coppia aperta. Aprite la Profezia 9.4: infranta. Ponete la domanda di strategia sull'Euclide in blocco.</span></li>
+<li><b class="t">10 min</b><span><b>Cultura e registro.</b> Diffie, Hellman, Rivest, Shamir, Adleman, ed Ellis, Cocks e Williamson, che non potevano dirlo a nessuno. Una domanda di discussione, poi il registro.</span></li>
+</ol></div>
+</div>
+<div class="box instr" style="margin-top:24px"><h3>Nel calendario semestrale</h3>
+<p>Tre lezioni: (1) la ruota delle maree, Esplora e le profezie, RSA funziona (9.1, 9.2), costruire una chiave (9.3, 9.4); (2) i due laboratori «e se…?», Diffie–Hellman (9.5) e l'Arena con la Proposizione 9.6; (3) sigilli e firme (9.7), la discussione di cultura e il registro. Nel trimestre, Diffie–Hellman e i sigilli sono lettura.</p>
+</div>
+</div></section>
+<section class="band alt" id="mistakes"><div class="wrap">
+<h2>Errori comuni e cosa chiedere</h2>
+<div class="scroll"><table class="mist">
+<thead><tr><th class="l">Cosa fanno gli studenti</th><th class="l">Cosa chiedere</th></tr></thead>
+<tbody>
+<tr><td>Scelgono e con MCD(e, n) = 1 invece di MCD(e, φ(n)) = 1.</td><td>«Prova e = 5 sull'orologio da 33. MCD(5, 33) = 1. Tornano indietro tutte le perline?»</td></tr>
+<tr><td>Calcolano d come inverso di e mod n.</td><td>«Su quale orologio vivono gli esponenti?» Mod φ(n) (o mcm(p − 1, q − 1)), come nel Capitolo 8.</td></tr>
+<tr><td>Pensano che RSA non funzioni per i messaggi che hanno un fattore in comune con n.</td><td>«Chiudi e apri 11 sull'orologio da 33.» Il Teorema 9.2 copre ogni m.</td></tr>
+<tr><td>Usano n = p² oppure p = q.</td><td>«Chiudi la perlina 3 sull'orologio da 9.» Va su 0 e non torna più (Navigatore 2).</td></tr>
+<tr><td>Scavano in cerca di fattori di ogni lucchetto della bacheca.</td><td>«Quanto costa un MCD tra due lucchetti, e che cosa può trovare?»</td></tr>
+<tr><td>Perdono un segno quando eseguono Euclide all'indietro.</td><td>«Verifica: 17 · d dà resto 1 nella divisione per 3120?»</td></tr>
+</tbody></table></div>
+</div></section>
+<section class="band" id="keys"><div class="wrap two">
+<div>
+<h2>Soluzioni</h2>
+<h3>Problema del Boss</h3>
+<p>143 = 11 · 13, φ = 120, MCD(7, 120) = 1, e 7 · 103 = 721 = 6 · 120 + 1, quindi d = 103. 48¹⁰³ ≡ 9 (mod 143), e infatti 9⁷ ≡ 48: il messaggio è 9. e = 6 ha un fattore in comune con 120, quindi non ha inverso; e 1⁶ = 142⁶ = 1, due perline sullo stesso palo. Per n = 221: MCD(143, 221) = 13, quindi 143 = 11 · 13 e 221 = 13 · 17, entrambi aperti senza scavare (Proposizione 9.6).</p>
+<h3>Profezie</h3>
+<ul class="key">
+<li><b>9.1</b> Avverata (Teorema 9.2): 3 · 7 ≡ 1 (mod 20), e ogni perlina ritorna, anche 0, 3 e 11.</li>
+<li><b>9.2</b> Infranta: e = 2 ed e = 5 non si possono annullare. Riparata: esattamente quando MCD(e, 20) = 1.</li>
+<li><b>9.3</b> Avverata (Proposizione 9.4).</li>
+<li><b>9.4</b> Infranta: i lucchetti che hanno un primo in comune cadono con un solo MCD (Proposizione 9.6).</li>
+</ul>
+<h3>Esplora</h3>
+<ul class="key">
+<li>e = 3 sull'orologio da 33: ogni palo riceve una perlina; d = 7 (e 27, 47, …) le riporta a casa, con 3d ≡ 1 (mod 20).</li>
+<li>e = 2 sull'orologio da 33: solo 12 pali ricevono una perlina; 1, 10, 23 e 32 vanno tutte su 1. e = 5: solo 9 pali.</li>
+<li>Sull'orologio da 35 le maree da 2 a 12 che si possono annullare sono 5, 7 e 11 (coprime con 24). Sull'orologio da 9, 3<sup>e</sup> ≡ 0 per ogni e ≥ 2: la perlina 3 non torna mai a casa, perché 9 = 3 · 3.</li>
+</ul>
+<h3>Mettiti alla prova</h3>
+<ul class="key">
+<li>φ(55) = 40; d = 27; 7³ ≡ 13 (mod 55); MCD(8633, 8051) = 97; la chiave di Diffie–Hellman è 4.</li>
+</ul>
+<h3>Problema della storia</h3>
+<p>MCD(3233, 4331) = 61, quindi 3233 = 61 · 53 e 4331 = 61 · 71. φ(3233) = 3120, 65537 ≡ 17, d = 2753, e il biglietto di Diego si apre su 341, il bugiardo del Capitolo 8. Quello di Neto: φ = 4200, d = 2273, e anche lui si apre su 341.</p>
+</div>
+<div>
+<h3>Navigatore</h3>
+<ol class="key">
+<li>Il Lemma 9.1 richiede solo p − 1 | ed − 1 e q − 1 | ed − 1, che vale quando mcm(p − 1, q − 1) | ed − 1. Per 3233: mcm(60, 52) = 780 e 17 · 413 = 7021 = 9 · 780 + 1, quindi d = 413.</li>
+<li>Con n = p² e m = p, m<sup>ed</sup> = p<sup>ed</sup> è un multiplo di p² quando ed ≥ 2, quindi cade su 0, non su p. La perlina 3 sull'orologio da 9 va su 0.</li>
+<li>e = 1 ed e = φ(n) + 1 lasciano entrambi ogni perlina dov'è (Teorema 9.2 con d = 1), quindi il lucchetto non nasconde niente.</li>
+<li>12³ = 1728 &lt; 3233, quindi il numero chiuso è un cubo qualsiasi e la sua radice cubica è 12. I messaggi con m³ &gt; n fanno il giro dell'orologio; i sistemi veri riempiono i messaggi con cifre casuali.</li>
+<li>Il TCR incolla m³ mod n₁, n₂, n₃ in m³ mod n₁n₂n₃, e m³ &lt; n₁n₂n₃ perché m è più piccolo di ogni n<sub>i</sub>. Quindi chi origlia ha m³ come numero qualsiasi e ne prende la radice cubica.</li>
+<li>Il Mercato sceglie un proprio c, manda g<sup>c</sup> a entrambi, e condivide la chiave g<sup>ac</sup> con Ana e g<sup>bc</sup> con Diego. Legge e richiude ogni messaggio. Se ogni grido porta un sigillo (Proposizione 9.7), il Mercato non può falsificare il grido di Ana o di Diego.</li>
+</ol>
+<h3>Cartografo</h3>
+<ol class="key">
+<li>Supponete che un primo r divida e e p − 1. Se r = 2: −1 e 1 sono diversi sull'orologio da p ma (−1)<sup>e</sup> = 1. Prendete x ≡ −1 (mod p), x ≡ 1 (mod q); allora x e 1 sono perline diverse con x<sup>e</sup> ≡ 1<sup>e</sup>. Per r dispari, prendete y di ordine r mod p (y = g<sup>(p−1)/r</sup> per una radice primitiva g), e x ≡ y (mod p), x ≡ 1 (mod q): di nuovo x<sup>e</sup> ≡ 1 = 1<sup>e</sup> con x ≢ 1. Due perline sullo stesso palo: non è un rimescolamento.</li>
+<li>Tutte le coppie: k(k − 1)/2 MCD. Uno per lucchetto: k MCD, ciascuno tra n<sub>i</sub> e il prodotto degli altri (meglio, quel prodotto ridotto mod n<sub>i</sub>, che tiene piccoli i numeri). Il prodotto è enorme, ma moltiplicare e un'esecuzione di Euclide costano poco rispetto a k²/2 esecuzioni.</li>
+<li>Metodo di Fermat: 10403 = 102² − 1² = 101 · 103 (a = 102 al primo tentativo). 1022117 = 1011² − 2² = 1009 · 1013 (a = 1011, il primo tentativo). Se p e q sono vicini, a = (p + q)/2 sta appena sopra √n e la ricerca finisce subito, quindi i primi veri devono essere molto distanti.</li>
+</ol>
+</div>
+</div></section>
+<section class="band alt" id="time"><div class="wrap two">
+<div>
+<h2>Se il tempo non basta</h2>
+<ul class="log2">
+<li><b>Lezione A in ritardo:</b> fate solo Esplora 1–3, e costruite la chiave sulla pagina invece che a mano.</li>
+<li><b>Lezione B in ritardo:</b> fate il laboratorio «e se…?» come dimostrazione di 5 minuti con e = 5 e date all'Arena tutti i suoi 25 minuti: un MCD che apre due lucchetti è il momento che gli studenti ricordano.</li>
+</ul>
+</div>
+<div>
+<h2>Se un equipaggio finisce in anticipo</h2>
+<ul class="log2">
+<li>Navigatore 1: il d più piccolo, 413.</li>
+<li>Cartografo 3: il metodo di Fermat su 10403 e 1022117.</li>
+<li>Diffie–Hellman sulla pagina: provare il primo da 13 cifre e guardare chi origlia arrendersi.</li>
+<li>Sigilli: verificare i sigilli del Mercato con (3233, 17).</li>
+</ul>
+</div>
+</div></section>
+<section class="band"><div class="wrap pager"><a href="ch9.html">← Capitolo 9: Maree Segrete</a><a href="guides.html">Tutte le guide per docenti</a><a href="guide-ch10.html">Guida, Capitolo 10 →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · Guida per docenti, Capitolo 9 · bozza · UCI Math CEO</div></footer>
+</body>
+</html>

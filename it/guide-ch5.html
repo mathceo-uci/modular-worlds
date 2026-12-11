@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Guida per docenti del Capitolo 5</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
+<style>
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.sched{grid-template-columns:minmax(0,1fr)}}
+.sess{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sess h3{color:var(--sea)}
+.sess ol{padding-left:0;list-style:none;margin:0}
+.sess li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.sess li b.t{font-family:"Roboto Flex",sans-serif;font-size:18px;color:var(--brass);white-space:nowrap}
+.mist td{white-space:normal;text-align:left;vertical-align:top}
+.key li{margin-bottom:.9em}
+</style>
+</head>
+<body>
+<nav aria-label="Sezioni della guida" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#glance">In breve</a><a href="#plan">Piani delle lezioni</a><a href="#mistakes">Errori comuni</a><a href="#keys">Soluzioni</a><a href="#time">Se il tempo non basta</a><a href="guides.html">Tutte le guide</a>
+</div></nav>
+<header class="band hero" id="glance"><div class="wrap two">
+<div>
+<div class="kicker">Guida per docenti · Capitolo 5 · trimestre settimana 5 (3 lezioni) · semestre settimane 7–8 (5 lezioni)</div>
+<h1>Le Vette Prime</h1>
+<p class="lede">Alla fine del capitolo gli studenti sanno usare il crivello e verificare se un numero è primo provando fino a √n, dimostrare che i primi sono infiniti, dimostrare il Teorema fondamentale dell'aritmetica a partire dal lemma di Euclide, e spiegare perché la fattorizzazione si rompe nel Mercato di Hilbert.</p>
+<p>Le tre lezioni occupano la settimana 5. Gli studenti leggono il <a href="ch5.html">Capitolo 5</a> nel corso della settimana. Qui la carta del Caveau V5 si rompe e la storia rivela la spia, quindi vale la pena assegnare il problema della storia (i sigilli). La battaglia boss di metà corso (Capitoli 0–5) apre la settimana 6. I problemi e il Problema boss si consegnano prima della battaglia.</p>
+</div>
+<aside class="box instr">
+<h3>Materiali</h3>
+<ul style="margin:0;padding-left:1.2em">
+<li><b>Schede del crivello</b>: una griglia stampata da 1 a 120 in righe da dieci, una per studente, e quattro matite colorate.</li>
+<li><b>Portatili</b>: uno per equipaggio, con il Capitolo 5 aperto (il crivello, il tagliapietre, il duello dei fattori).</li>
+<li><b>Lavagnette e pennarelli</b>: una per equipaggio.</li>
+<li><b>Diari delle Profezie</b>: gli equipaggi sigillano le Profezie 5.1–5.4 e aprono la carta del Caveau V5 nella lezione B.</li>
+<li><b>Proiettore</b> per l'albero dei fattori e l'immagine del 441.</li>
+</ul>
+</aside>
+</div></header>
+<section class="band" id="plan"><div class="wrap">
+<h2>Piani delle lezioni (3 × 50 minuti, trimestre)</h2>
+<div class="sched">
+<div class="sess"><h3>A · Spedizione</h3><ol>
+<li><b class="t">5 min</b><span><b>Arrivo.</b> Leggete la scena dell'approdo: ogni vetta è una pietra unica e indivisibile.</span></li>
+<li><b class="t">15 min</b><span><b>Il crivello.</b> Gli equipaggi passano al crivello i numeri da 1 a 120 a mano, un colore per ogni primo. Chiedete: con il 7, qual è il primo multiplo nuovo che si cancella? (49.) Dopo quale primo non succede più niente di nuovo? Confrontate con √120.</span></li>
+<li><b class="t">5 min</b><span><b>I numeri di Euclide.</b> Gli equipaggi calcolano 2·3 + 1, 2·3·5 + 1, 2·3·5·7 + 1 e controllano se sono primi. Lasciate 30031 alla lavagna.</span></li>
+<li><b class="t">5 min</b><span><b>Sigillate le profezie.</b> Gli equipaggi segnano 5.1–5.4. Ricordate loro n² + n + 41: supera molti test.</span></li>
+<li><b class="t">20 min</b><span><b>Dal Lemma 5.1 alla Proposizione 5.3.</b> Il Lemma 5.1 con la cassetta degli attrezzi del più piccolo divisore, poi la dimostrazione di Euclide. Chiedete: N è sempre primo? Mostrate 30031 = 59 · 509. La Proposizione 5.3 spiega perché il crivello si è fermato al 7; fate l'Esempio 5.1 (437).</span></li>
+</ol></div>
+<div class="sess"><h3>B · Forgia</h3><ol>
+<li><b class="t">12 min</b><span><b>Lemma 5.4.</b> Riparate la leggenda del Capitolo 0: per un primo p, p | ab dà p | a o p | b. Gli equipaggi lo dimostrano a partire dal Lemma 4.1.</span></li>
+<li><b class="t">18 min</b><span><b>Teorema 5.5.</b> Esistenza per induzione forte (gli equipaggi), unicità con il più piccolo controesempio (insieme). Scomponete 360 in tre modi alla lavagna: sempre gli stessi sei primi.</span></li>
+<li><b class="t">15 min</b><span><b>Dove il Mercato bara.</b> Presentate il Mercato di Hilbert. Gli equipaggi trovano due spezzature di 441 e indicano il passo della dimostrazione che salta (9 | 21 · 21, 9 ∤ 21). Aprite la carta del Caveau V5 e la Profezia 5.3: rotte.</span></li>
+<li><b class="t">5 min</b><span><b>Mettiti alla prova.</b> τ(360), 2047, e 693 = 21 · ?</span></li>
+</ol></div>
+<div class="sess"><h3>C · Arena</h3><ol>
+<li><b class="t">20 min</b><span><b>Il duello dei fattori.</b> Gli equipaggi spezzano pesi del Libro in primi del Libro, poi trovano tutte le spezzature. Fate la domanda di strategia: quali primi del Libro non sono veri primi?</span></li>
+<li><b class="t">8 min</b><span><b>Aprite le ultime profezie.</b> 5.1 (rotta dal Teorema 5.2), 5.2 (rotta a n = 40: 1681 = 41²) e 5.4 (avverata: dite che la dimostra il Corollario 5.6, che è lettura).</span></li>
+<li><b class="t">10 min</b><span><b>Cultura.</b> Euclide, Eratostene, Thābit ibn Qurra, Gauss, GIMPS. Discutete di Yitang Zhang e di Polymath: chi può fare matematica?</span></li>
+<li><b class="t">7 min</b><span><b>Registro.</b> Gli equipaggi compilano il registro. Indicate il Problema boss e la battaglia boss di metà corso della settimana dopo.</span></li>
+<li><b class="t">5 min</b><span><b>Problema della storia.</b> Mostrate i sigilli 78, 195, 231 e 429. Gli equipaggi dicono chi ha sigillato ciascuno, e lasciano la spia per casa.</span></li>
+</ol></div>
+</div>
+<div class="box instr" style="margin-top:24px"><h3>Nel calendario semestrale</h3>
+<p>Cinque lezioni: (1) il crivello ed Esplora, le profezie; (2) primi per sempre (5.1–5.3) e la nota di Laboratorio sui numeri formula; (3) il Teorema fondamentale (5.4–5.5) e dove il Mercato bara; (4) il duello dei fattori e le sue domande di strategia; (5) tornano le Cento Porte (Corollario 5.6), i numeri perfetti (5.7), quanti primi (il Teorema dei numeri primi, solo enunciato) e la discussione culturale sui primi gemelli. Nel trimestre, il Corollario 5.6, i numeri perfetti e π(x) sono lettura.</p>
+</div>
+</div></section>
+<section class="band alt" id="mistakes"><div class="wrap">
+<h2>Errori comuni e cosa chiedere</h2>
+<div class="scroll"><table class="mist">
+<thead><tr><th class="l">Cosa fanno gli studenti</th><th class="l">Cosa chiedere</th></tr></thead>
+<tbody>
+<tr><td>Pensano che l'N di Euclide, N = p₁⋯p<sub>k</sub> + 1, sia sempre primo.</td><td>«Scomponi 30031.» La dimostrazione dice solo che i divisori primi di N sono nuovi.</td></tr>
+<tr><td>Provano i divisori fino a n/2, oppure tutti i numeri invece dei soli primi fino a √n.</td><td>«Se 4 dividesse n, quale primo più piccolo lo avrebbe già diviso?» Bastano i primi fino a √n (Proposizione 5.3).</td></tr>
+<tr><td>Usano il Lemma 5.4 con a composto: «6 | ab, quindi 6 | a o 6 | b».</td><td>«6 | 4 · 9?» Il lemma richiede un primo.</td></tr>
+<tr><td>Pensano che l'unicità sia ovvia, quindi la dimostrazione non serve.</td><td>«Allora perché 441 si spezza in due modi nel Mercato?» La dimostrazione usa il Lemma 5.4, che lì fallisce.</td></tr>
+<tr><td>Chiamano primo l'1.</td><td>«In quanti modi si potrebbe scomporre 6 se 1 fosse primo?» La fattorizzazione unica salterebbe subito.</td></tr>
+<tr><td>Contano i divisori come e₁ · e₂ ⋯ invece di (e₁ + 1)(e₂ + 1)⋯.</td><td>«Divisori di 8 = 2³?» 1, 2, 4, 8: quattro, perché l'esponente può essere anche 0.</td></tr>
+</tbody></table></div>
+</div></section>
+<section class="band" id="keys"><div class="wrap two">
+<div>
+<h2>Soluzioni</h2>
+<h3>Problema boss</h3>
+<p>Supponiamo che p₁, …, p<sub>k</sub> siano tutti i primi che danno resto 3. Sia N = 4p₁⋯p<sub>k</sub> − 1, che dà resto 3. N è dispari, quindi i suoi fattori primi danno resto 1 o 3. Un prodotto di numeri che danno resto 1 dà resto 1, quindi qualche primo q che dà resto 3 divide N. Allora q è uno dei p<sub>i</sub>, quindi q divide 4p₁⋯p<sub>k</sub> − N = 1: assurdo.</p>
+<h3>Profezie</h3>
+<ul class="key">
+<li><b>5.1</b> Rotta: non esiste un primo più grande di tutti (Teorema 5.2).</li>
+<li><b>5.2</b> Rotta a n = 40: 40² + 40 + 41 = 41².</li>
+<li><b>5.3 / V5</b> Rotta: 441 = 9 · 49 = 21 · 21 nel Mercato di Hilbert. Negli interi la fattorizzazione è unica (Teorema 5.5).</li>
+<li><b>5.4</b> Avverata: la porta n resta aperta esattamente quando τ(n) è dispari, cioè quando n è un quadrato (Corollario 5.6).</li>
+</ul>
+<h3>Mettiti alla prova</h3>
+<ul class="key">
+<li>Il più piccolo fattore primo di 391 è 17 (391 = 17 · 23). 997 è primo.</li>
+<li>360 ha 24 divisori. 2047 = 23 · 89 non è primo. 693 = 9 · 77 = 21 · 33.</li>
+</ul>
+<h3>Problema della storia</h3>
+<p>78 = 2·3·13 (Ana, Diego, Sofía), 195 = 3·5·13 (Diego, Kevin, Sofía), 231 = 3·7·11 (Diego, Lucía, Mateo), 429 = 3·11·13 (Diego, Mateo, Sofía). La lettera 231 scagiona Sofía. MCD = 3: solo Diego ha sigillato tutte e quattro, e per la fattorizzazione unica nessun sigillo può indicare un insieme diverso di vette.</p>
+</div>
+<div>
+<h3>Navigatore</h3>
+<ol class="key">
+<li>Se m = ab con 1 &lt; a &lt; m, allora 2<sup>a</sup> − 1 divide 2<sup>ab</sup> − 1 = (2<sup>a</sup>)<sup>b</sup> − 1 (perché x − 1 divide x<sup>b</sup> − 1), e 1 &lt; 2<sup>a</sup> − 1 &lt; 2<sup>m</sup> − 1. Il viceversa è falso: 2¹¹ − 1 = 2047 = 23 · 89.</li>
+<li>È il Problema boss.</li>
+<li>Se √n = p/q, allora nq² = p². Ogni primo compare un numero pari di volte in p² e in q², quindi per la fattorizzazione unica compare un numero pari di volte in n: n è un quadrato perfetto.</li>
+<li>Per 2 ≤ j ≤ k + 1, j divide (k + 1)! e j, quindi j divide (k + 1)! + j, che è più grande di j.</li>
+<li>Il Lemma 5.4 con a = b.</li>
+<li>Scriviamo il primo come 6k + r. Se r = 0, 2 o 4 è pari; se r = 3 è un multiplo di 3. Un primo maggiore di 3 non è né l'uno né l'altro, quindi r = 1 o 5, cioè 6k + 1 o 6k − 1.</li>
+<li>Se n = 2<sup>s</sup>m con m &gt; 1 dispari, poniamo x = 2<sup>2<sup>s</sup></sup>. Allora 2<sup>n</sup> + 1 = x<sup>m</sup> + 1, e x + 1 lo divide (m è dispari), con 1 &lt; x + 1 &lt; 2<sup>n</sup> + 1.</li>
+</ol>
+<h3>Cartografo</h3>
+<ol class="key">
+<li>n² + n + 41 si rompe la prima volta a n = 40 (41²), e di nuovo a n = 41 (41 · 43). Deve rompersi a 40 perché 40 · 41 + 41 = 41 · 41. Nessun polinomio non costante a coefficienti interi dà solo primi: se f(a) = p è primo, allora f(a + kp) dà lo stesso resto di f(a) nella divisione per p, quindi p divide f(a + kp) per ogni k, e f assume il valore ±p solo un numero finito di volte.</li>
+<li>Sotto 10.000 esattamente cinque pesi del Libro hanno tre spezzature, e nessuno ne ha di più: 4389 = 3·7·11·19, 5313 = 3·7·11·23, 7161 = 3·7·11·31, 9177 = 3·7·19·23 e 9933 = 3·7·11·43. Ognuno è il prodotto di quattro veri primi diversi che danno resto 3, che si possono accoppiare in tre modi.</li>
+<li>Salti record sotto 100.000: 2 (3, 5), 4 (7, 11), 6 (23, 29), 8 (89, 97), 14 (113, 127), 18 (523, 541), 20 (887, 907), 22 (1129, 1151), 34 (1327, 1361), 36 (9551, 9587), 44 (15683, 15727), 52 (19609, 19661) e 72 (31397, 31469). I salti crescono, ma lentamente, all'incirca come (ln x)².</li>
+</ol>
+<h3>Domanda di strategia dell'Arena</h3>
+<p>Un primo del Libro che non è un vero primo è il prodotto di esattamente due veri primi che danno ciascuno resto 3 (due primi così moltiplicati danno resto 1; uno solo non è un peso del Libro). 4389 = 3 · 7 · 11 · 19 ha 3 spezzature: i quattro primi si accoppiano in tre modi.</p>
+</div>
+</div></section>
+<section class="band alt" id="time"><div class="wrap two">
+<div>
+<h2>Se il tempo non basta</h2>
+<ul class="log2">
+<li><b>Lezione A in ritardo:</b> passate al crivello a mano solo fino a 60 e finite sulla pagina. Tenete la dimostrazione di Euclide e il 30031.</li>
+<li><b>Lezione B in ritardo:</b> enunciate l'esistenza nel Teorema 5.5 e dimostrate solo l'unicità. Non saltate mai il Mercato di Hilbert: è quello che rende l'unicità degna di essere dimostrata.</li>
+<li><b>Lezione C in ritardo:</b> riducete il duello a 12 minuti e date il problema della storia come compito a casa.</li>
+</ul>
+</div>
+<div>
+<h2>Se un equipaggio finisce in anticipo</h2>
+<ul class="log2">
+<li>Domanda di strategia dell'Arena: prevedete il numero di spezzature di 4389 senza il duello.</li>
+<li>Cartografo 1: un polinomio può dare solo primi?</li>
+<li>Numeri perfetti: verificate 496 e 8128 con il Teorema 5.7.</li>
+<li>Stazione sul Campo o la pagina di cultura: il più grande primo conosciuto e GIMPS.</li>
+</ul>
+</div>
+</div></section>
+<section class="band"><div class="wrap pager"><a href="ch5.html">← Capitolo 5: Le Vette Prime</a><a href="guides.html">Tutte le guide per docenti</a><a href="guide-ch6.html">Guida, Capitolo 6 →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · Guida per docenti, Capitolo 5 · bozza · UCI Math CEO</div></footer>
+</body>
+</html>

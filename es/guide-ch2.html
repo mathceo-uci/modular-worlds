@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Guía para docentes del Capítulo 2</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
+<style>
+.sched{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.sched{grid-template-columns:minmax(0,1fr)}}
+.sess{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sess h3{color:var(--sea)}
+.sess ol{padding-left:0;list-style:none;margin:0}
+.sess li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.sess li b.t{font-family:"Roboto Flex",sans-serif;font-size:18px;color:var(--brass);white-space:nowrap}
+.mist td{white-space:normal;text-align:left;vertical-align:top}
+.key li{margin-bottom:.9em}
+</style>
+</head>
+<body>
+<nav aria-label="Secciones de la guía" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#glance">De un vistazo</a><a href="#plan">Planes de sesión</a><a href="#mistakes">Errores comunes</a><a href="#keys">Claves de respuestas</a><a href="#time">Si te falta tiempo</a><a href="guides.html">Todas las guías</a>
+</div></nav>
+<header class="band hero" id="glance"><div class="wrap two">
+<div>
+<div class="kicker">Guía para docentes · Capítulo 2 · trimestre: semana 2 (2 sesiones) · semestre: semanas 3–4 (3 sesiones)</div>
+<h1>Bahía Amoníaco</h1>
+<p class="lede">Al final del capítulo, los estudiantes pueden decidir cuándo se encuentran dos progresiones aritméticas, hallar dónde se encuentran por primera vez, demostrar que los términos comunes se repiten cada mcm, y usar mcd(d, e) | s − t para demostrar el "nunca".</p>
+<p>En el trimestre, las dos sesiones caen en la semana 2, después de la segunda sesión del <a href="guide-ch1.html">Capítulo 1</a>. Los estudiantes leen el <a href="ch2.html">Capítulo 2</a> a lo largo de las dos sesiones. Esta semana se rompe la carta de la Bóveda V2: haz que sea un triunfo para cada tripulación que predijo que se rompería. Los problemas y el Problema jefe se entregan la semana siguiente.</p>
+</div>
+<aside class="box instr">
+<h3>Materiales</h3>
+<ul style="margin:0;padding-left:1.2em">
+<li><b>Dos Libros en tiras de papel</b> (un par por tripulación): rectas numéricas del 0 al 100, con puntos de colores para el agua (9, 13, 17, …) y el amoníaco (13, 19, 25, …). Las tripulaciones pueden deslizarlas y marcarlas.</li>
+<li><b>Laptops</b>: una por tripulación, con el Capítulo 2 abierto (choque de Libros, Carrera de choques).</li>
+<li><b>Pizarrones y plumones</b>: uno por tripulación, para la carrera y para las demostraciones del "nunca".</li>
+<li><b>Diarios de Profecías</b>: las tripulaciones sellan las Profecías 2.1–2.3 y abren la carta de la Bóveda V2.</li>
+<li><b>Proyector</b> para el tablero de choques y la discusión de cultura.</li>
+</ul>
+</aside>
+</div></header>
+<section class="band" id="plan"><div class="wrap">
+<h2>Planes de sesión (2 × 50 minutos, trimestre)</h2>
+<div class="sched">
+<div class="sess"><h3>A · Expedición</h3><ol>
+<li><b class="t">5 min</b><span><b>Llegada.</b> Lean en voz alta la escena inicial, repartiendo los papeles. La pregunta de los Guardianes: ¿alguna vez se encuentran nuestros Libros?</span></li>
+<li><b class="t">15 min</b><span><b>Choque de Libros.</b> Las tripulaciones hacen la lista de los pesos del agua y del amoníaco en las tiras y encuentran los que comparten. Luego 4n + 1 contra 4n + 3, y pasos de 6 y 9 con varios inicios. Pide a cada tripulación una regla en una sola oración.</span></li>
+<li><b class="t">5 min</b><span><b>Sellar las profecías.</b> Las tripulaciones marcan su confianza en las 2.1–2.3. Recuérdales la caja de herramientas del "si y solo si": dos flechas, dos demostraciones.</span></li>
+<li><b class="t">10 min</b><span><b>mcd y mcm.</b> Define los dos con los ferris (el 4 y el 6 atracan juntos cada 12 días). Hagan el Ejemplo 2.1 haciendo listas.</span></li>
+<li><b class="t">15 min</b><span><b>Teorema 2.1.</b> Las tripulaciones lo intentan primero: ¿por qué todo múltiplo común es múltiplo del mcm? Luego escriban juntos la demostración con el algoritmo de la división. Haz notar que reutiliza el Teorema 1.1.</span></li>
+</ol></div>
+<div class="sess"><h3>B · Forja y carrera</h3><ol>
+<li><b class="t">12 min</b><span><b>Teoremas 2.2 y 2.3.</b> El 2.2 es un renglón una vez que se conoce el 2.1. El 2.3 lo demuestran las tripulaciones en pizarrones; luego úsenlo al revés con 4n + 1 y 4n + 3 y abran la carta de la Bóveda V2: rota.</span></li>
+<li><b class="t">8 min</b><span><b>El agua se encuentra con el amoníaco.</b> Pesos compartidos 13, 25, 37, …: cada 12. Abran la Profecía 2.1 (rota: cada 12, no cada 24) y la 2.2 (cumplida). Dejen la 2.3, el recíproco, sellada para el Capítulo 3.</span></li>
+<li><b class="t">15 min</b><span><b>Carrera de choques.</b> Las tripulaciones compiten en pizarrones; un "nunca" solo cuenta con una razón basada en el mcd. Cierra con la pregunta de estrategia: cómo hallar el primer encuentro sin hacer listas.</span></li>
+<li><b class="t">10 min</b><span><b>Cultura.</b> Los calendarios como Libros, el Tzolk'in, y lo que cuesta el amoníaco: Haber y Bosch, los escurrimientos en el río Santa Ana. Haz la primera pregunta de discusión.</span></li>
+<li><b class="t">5 min</b><span><b>Registro.</b> Las tripulaciones llenan el registro. Señala el Problema jefe: tres Libros en el puerto.</span></li>
+</ol></div>
+</div>
+<div class="box instr" style="margin-top:24px"><h3>En el calendario semestral</h3>
+<p>Tres sesiones: (1) el choque de Libros, la caja de herramientas del "si y solo si" y las profecías; (2) los Teoremas 2.1–2.3 con demostraciones completas, el agua se encuentra con el amoníaco, la nota de paradoja sobre el viernes 13; (3) la Carrera de choques con su pregunta de estrategia y la discusión de cultura sobre lo que cuesta el amoníaco. En el semestre hay tiempo para las dos preguntas de discusión.</p>
+</div>
+</div></section>
+<section class="band alt" id="mistakes"><div class="wrap">
+<h2>Errores comunes y qué preguntar</h2>
+<div class="scroll"><table class="mist">
+<thead><tr><th class="l">Lo que hacen los estudiantes</th><th class="l">Qué preguntar</th></tr></thead>
+<tbody>
+<tr><td>Creen que los pesos compartidos se repiten cada d · e (el agua y el amoníaco cada 24).</td><td>"¿Está 37 en los dos Libros?" Luego: "¿Cuál es el número más pequeño que dividen los dos pasos?"</td></tr>
+<tr><td>Leen el Teorema 2.3 como "si mcd(d, e) divide a s − t, se encuentran".</td><td>"¿Hacia dónde va la flecha?" El recíproco es la Profecía 2.3, sellada hasta el Capítulo 3.</td></tr>
+<tr><td>Se olvidan de los inicios: cuentan pesos por debajo de la primera página.</td><td>"¿Está 1 en el Libro del agua?" Un peso también tiene que ser al menos el inicio.</td></tr>
+<tr><td>Declaran el "nunca" después de hacer la lista de diez términos de cada uno.</td><td>"¿Y si se encuentran en la página 1,000?" Un "nunca" necesita el Teorema 2.3.</td></tr>
+<tr><td>Confunden mcd y mcm, o creen que mcm(a, b) siempre es ab.</td><td>"¿mcm(4, 6)?" 12, no 24. Compruébalo con la imagen de los ferris.</td></tr>
+<tr><td>En el Teorema 2.1, se saltan por qué r es un múltiplo común.</td><td>"Tanto a como b dividen a M y a qL. ¿Por qué eso hace que dividan a r = M − qL?" (Teorema 0.5.)</td></tr>
+</tbody></table></div>
+</div></section>
+<section class="band" id="keys"><div class="wrap two">
+<div>
+<h2>Claves de respuestas</h2>
+<h3>Problema jefe</h3>
+<p>A y B: mcd(6, 10) = 2 divide a 7 − 5 = 2, y 17 = 5 + 2 · 6 = 7 + 10 está en los dos, así que los pesos compartidos son 17, 47, 77, …, cada 30. A y C: mcd(6, 15) = 3 no divide a 4: nunca. B y C: mcd(10, 15) = 5 no divide a 6: nunca. Ningún peso está en los tres.</p>
+<h3>Profecías</h3>
+<ul class="key">
+<li><b>V2</b> Rota: 4n + 1 y 4n + 3 nunca se encuentran.</li>
+<li><b>2.1</b> Rota: el agua y el amoníaco se encuentran cada 12, no cada 24.</li>
+<li><b>2.2</b> Cumplida: una vez que se encuentran, siempre se encuentran (Teorema 2.2).</li>
+<li><b>2.3</b> Se abre en el Capítulo 3: cumplida. Si mcd(d, e) divide a s − t, Bézout escribe s − t como combinación de d y e, lo que da un peso compartido.</li>
+</ul>
+<h3>Ponte a prueba</h3>
+<ul class="key">
+<li>mcd(18, 30) = 6 y mcm(18, 30) = 90.</li>
+<li>(inicio 2, paso 10) y (inicio 7, paso 15) se encuentran por primera vez en 22, y luego cada 30.</li>
+<li>(inicio 1, paso 6) e (inicio 2, paso 9): no, ya que mcd(6, 9) = 3 no divide a 1.</li>
+</ul>
+<p>Las respuestas de Grumete están en la página del capítulo.</p>
+</div>
+<div>
+<h3>Navegante</h3>
+<ol class="key">
+<li>Si b = ak, entonces a divide a a y a b, y ningún número mayor que a divide a a, así que mcd(a, b) = a. Y b es un múltiplo común, y ningún múltiplo positivo de b es menor que b, así que mcm(a, b) = b.</li>
+<li>13 está en los dos Libros. Por el Teorema 2.2, los pesos compartidos son 13, 25, 37, …: exactamente los números de al menos 13 que dejan residuo 1 al dividirlos entre 12.</li>
+<li>Pesos compartidos por los tres: 13, 73, 133, …, cada 60. Un peso que está en los tres está en el del agua y en el del amoníaco, así que es 13 + 12k (Navegante 2), y tiene que dejar residuo 3 al dividirlo entre 10. 13 + 12k termina en 3 exactamente cuando 12k es múltiplo de 10, es decir, k = 5j. Así que los pesos son 13 + 60j.</li>
+<li>Si x &lt; y son compartidos, entonces d | y − x y e | y − x, así que mcm(d, e) divide a y − x por el Teorema 2.1. Y x + mcm(d, e) es compartido (Teorema 2.2), así que el siguiente peso compartido después de x es exactamente x + mcm(d, e).</li>
+<li>Un divisor común de n y n + 1 divide a (n + 1) − n = 1.</li>
+<li>Si k divide a a/d y a b/d, entonces kd divide a a y a b, así que kd ≤ d y k = 1.</li>
+</ol>
+<h3>Cartógrafo</h3>
+<ol class="key">
+<li>mcd(a, b) · mcm(a, b) = ab (se demuestra en el Capítulo 5 con factorizaciones en primos).</li>
+<li>Supón que mcd(d, e) = 1. Los números s, s + d, s + 2d, …, s + (e − 1)d dejan residuos distintos al dividirlos entre e: si dos dejaran el mismo, e dividiría a (i − j)d, y con mcd(d, e) = 1 y e ≤ 5 una revisión de residuos muestra que e | i − j, imposible para 0 &lt; |i − j| &lt; e. Así que uno de ellos deja el mismo residuo que t. Sumar múltiplos de de conserva los dos residuos y lo empuja más allá de los dos inicios: un peso compartido.</li>
+<li>Supón que s ≤ t. Los Libros se encuentran en la primera página posterior, t, exactamente cuando t está en el primer Libro, es decir, d | t − s. Cuando los inicios son iguales, siempre se encuentran.</li>
+</ol>
+</div>
+</div></section>
+<section class="band alt" id="time"><div class="wrap two">
+<div>
+<h2>Si te falta tiempo</h2>
+<ul class="log2">
+<li><b>Sesión A atrasada:</b> haz el Ejemplo 2.1 como una demostración de 2 minutos y conserva la demostración del Teorema 2.1; es la plantilla para el resto del capítulo.</li>
+<li><b>Sesión B atrasada:</b> acorta la carrera a 10 minutos y conserva la discusión de cultura. Nunca te saltes abrir juntos la V2.</li>
+</ul>
+</div>
+<div>
+<h2>Si una tripulación termina antes</h2>
+<ul class="log2">
+<li>Navegante 3: tres Libros a la vez.</li>
+<li>Problema de Cartógrafo 1: encuentren la fórmula que relaciona mcd, mcm y ab.</li>
+<li>Niebla de Factores en la Sala de Juegos: ¿qué primer intento te dice más?</li>
+<li>La nota de paradoja: ¿por qué el viernes 13 es el 13 más común?</li>
+</ul>
+</div>
+</div></section>
+<section class="band"><div class="wrap pager"><a href="ch2.html">← Capítulo 2: Bahía Amoníaco</a><a href="guides.html">Todas las guías para docentes</a><a href="guide-ch3.html">Guía, Capítulo 3 →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · Guía para docentes, Capítulo 2 · borrador · UCI Math CEO</div></footer>
+</body>
+</html>

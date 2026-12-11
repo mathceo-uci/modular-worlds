@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Guia docente do Capítulo 4</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
+<style>
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.sched{grid-template-columns:minmax(0,1fr)}}
+.sess{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sess h3{color:var(--sea)}
+.sess ol{padding-left:0;list-style:none;margin:0}
+.sess li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.sess li b.t{font-family:"Roboto Flex",sans-serif;font-size:18px;color:var(--brass);white-space:nowrap}
+.mist td{white-space:normal;text-align:left;vertical-align:top}
+.key li{margin-bottom:.9em}
+</style>
+</head>
+<body>
+<nav aria-label="Seções do guia" class="toc"><div class="wrap">
+<a class="brand" href="index.html">Modular Worlds</a><a href="#glance">Num relance</a><a href="#plan">Planos de aula</a><a href="#mistakes">Erros comuns</a><a href="#keys">Gabaritos</a><a href="#time">Se faltar tempo</a><a href="guides.html">Todos os guias</a>
+</div></nav>
+<header class="band hero" id="glance"><div class="wrap two">
+<div>
+<div class="kicker">Guia docente · Capítulo 4 · trimestre: Semana 4 (3 aulas) · semestre: Semanas 5–6 (4 aulas)</div>
+<h1>O Delta Diofantino</h1>
+<p class="lede">No fim do capítulo, os estudantes conseguem demonstrar o lema de Euclides, escrever todas as soluções inteiras de ax + by = c, contar as soluções com x, y ≥ 0 e demonstrar que, com moedas coprimas a, b, o último pedágio impagável é ab − a − b.</p>
+<p>As três aulas ocupam a Semana 4. Os estudantes leem o <a href="ch4.html">Capítulo 4</a> ao longo da semana. Este capítulo acrescenta uma regra à Forja, “sem troco”, e a semana inteira cresce a partir dela. A carta do Cofre V4 abre aqui. Os problemas e o Problema chefão são para a semana seguinte.</p>
+</div>
+<aside class="box instr">
+<h3>Materiais</h3>
+<ul style="margin:0;padding-left:1.2em">
+<li><b>Moedas</b> (um saquinho por tripulação): 12 moedas de papel marcadas com 5 e 12 marcadas com 7, para o quadro de pedágios à mão.</li>
+<li><b>Folha do quadro de pedágios</b>: os números de 0 a 34 em cinco colunas (resto mod 5), uma por estudante. As tripulações pintam os pedágios pagáveis.</li>
+<li><b>Notebooks</b>: um por tripulação, com o Capítulo 4 aberto (quadro de pedágios, o resolvedor com seu andarilho, o Jogo da Casa da Moeda).</li>
+<li><b>Quadros brancos e canetões</b>: um por tripulação.</li>
+<li><b>Diários de Profecias</b>: as tripulações selam as Profecias 4.1–4.4 na aula A.</li>
+</ul>
+</aside>
+</div></header>
+<section class="band" id="plan"><div class="wrap">
+<h2>Planos de aula (3 × 50 minutos, trimestre)</h2>
+<div class="sched">
+<div class="sess"><h3>A · Expedição</h3><ol>
+<li><b class="t">5 min</b><span><b>Chegada.</b> Leiam a cena do desembarque. O barqueiro aceita cincos e setes e não dá troco.</span></li>
+<li><b class="t">20 min</b><span><b>O quadro de pedágios.</b> As tripulações pintam na folha os pedágios pagáveis de 1 a 34. Peça todos os pedágios impagáveis, quantos são e o maior (são 12; 23). Depois: “Quando uma coluna tem um pedágio pagável, por que tudo abaixo dele é pagável?”</span></li>
+<li><b class="t">10 min</b><span><b>Outras moedas.</b> Moedas 3 e 5, depois 4 e 7. Cada tripulação chuta uma fórmula para o último pedágio impagável. Depois 6 e 9: o que dá errado? (A Forja: só múltiplos de 3.)</span></li>
+<li><b class="t">10 min</b><span><b>Selem as profecias.</b> As tripulações marcam a confiança na 4.1–4.4. A Profecia 4.4 se decide pelo que acabaram de ver, então abram agora: quebrada.</span></li>
+<li><b class="t">5 min</b><span><b>Formas de pagar 70.</b> As tripulações contam. Deixe a contagem no quadro para a aula B.</span></li>
+</ol></div>
+<div class="sess"><h3>B · Forja</h3><ol>
+<li><b class="t">12 min</b><span><b>Lema 4.1.</b> As tripulações tentam primeiro com Bézout. Depois a demonstração. Peça um contraexemplo sem a condição de coprimos (6 | 4 · 9).</span></li>
+<li><b class="t">18 min</b><span><b>Teorema 4.2.</b> Façam juntos a metade “todas estas funcionam”, depois a recíproca com o lema de Euclides. Abram a Profecia 4.3: quebrada, há infinitas.</span></li>
+<li><b class="t">12 min</b><span><b>O resolvedor e o andarilho.</b> As tripulações digitam 5, 7, 100 e percorrem a reta. Façam o Exemplo 4.2 no quadro: três formas de pagar 100. De volta ao 70 da aula A: quais são as formas?</span></li>
+<li><b class="t">8 min</b><span><b>Teste-se.</b> As tripulações respondem às quatro perguntas; as duas últimas antecipam o teorema do pedágio.</span></li>
+</ol></div>
+<div class="sess"><h3>C · Arena</h3><ol>
+<li><b class="t">17 min</b><span><b>A demonstração das colunas.</b> As cinco colunas da Ana: cada uma começa a ser pagável em 0, 21, 7, 28 ou 14. O início mais tardio é 28, então a última lacuna é 23. As tripulações generalizam para ab − a − b. Depois enuncie o Corolário 4.4 e abram a 4.1 e a 4.2.</span></li>
+<li><b class="t">20 min</b><span><b>O Jogo da Casa da Moeda.</b> As tripulações jogam contra El Gran Pesado na página, depois umas contra as outras nos quadros brancos. Anote quem ganhou a partir de cada mesa. Faça a pergunta de estratégia e deixe-a em aberto.</span></li>
+<li><b class="t">8 min</b><span><b>Cultura.</b> Diofanto, as Cem Aves, o kuṭṭaka, Sylvester. O desafio dos nuggets: 6, 9 e 20.</span></li>
+<li><b class="t">5 min</b><span><b>Registro.</b> As tripulações preenchem o registro. Mostre o Problema chefão: moedas de 7 e 11.</span></li>
+</ol></div>
+</div>
+<div class="box instr" style="margin-top:24px"><h3>No calendário semestral</h3>
+<p>Quatro aulas: (1) o quadro de pedágios e as profecias; (2) o Lema 4.1, o Teorema 4.2 e a nota de laboratório sobre balancear reações; (3) o teorema do pedágio, com as duas demonstrações do espelho (4.3) e de Sylvester (4.4); (4) o Jogo da Casa da Moeda com roubo de estratégia, as Cem Aves e a discussão cultural. No trimestre, a demonstração do espelho fica como leitura; a demonstração das colunas sustenta o Corolário 4.4 em aula.</p>
+</div>
+</div></section>
+<section class="band alt" id="mistakes"><div class="wrap">
+<h2>Erros comuns e o que perguntar</h2>
+<div class="scroll"><table class="mist">
+<thead><tr><th class="l">O que os estudantes fazem</th><th class="l">O que perguntar</th></tr></thead>
+<tbody>
+<tr><td>Usam o lema de Euclides sem verificar que mdc(a, b) = 1.</td><td>“6 | 4 · 9 faz 6 dividir 4 ou 9?”</td></tr>
+<tr><td>Dão uma solução de ax + by = c e param.</td><td>“Some 7 a x e tire 5 de y. Continua sendo solução?” Depois peça todas.</td></tr>
+<tr><td>Esquecem de dividir por d no Teorema 4.2 (passos de b e a em vez de b/d e a/d).</td><td>“Resolvam 12x + 20y = 28. Suas soluções deixam alguma de fora?” Passos de 5 e 3, não de 20 e 12.</td></tr>
+<tr><td>Contam as soluções não negativas por tentativa e deixam algumas de fora.</td><td>“Escrevam a solução geral e depois resolvam x ≥ 0 e y ≥ 0 para t.” (Exemplo 4.2.)</td></tr>
+<tr><td>Usam ab − a − b para moedas que têm um fator comum.</td><td>“Moedas 6 e 9: 1.000 é pagável?” Nenhum pedágio que não seja múltiplo de 3 é pagável, nunca.</td></tr>
+<tr><td>Acham que a quantidade de pedágios impagáveis é (ab − a − b)/2.</td><td>“Com moedas 3 e 5, listem.” 1, 2, 4, 7: quatro, que é (3 − 1)(5 − 1)/2.</td></tr>
+<tr><td>No Jogo da Casa da Moeda, cunham um pedágio que já é pagável.</td><td>“Dá para pagar com as moedas que estão na mesa?” Só pedágios impagáveis podem ser cunhados.</td></tr>
+</tbody></table></div>
+</div></section>
+<section class="band" id="keys"><div class="wrap two">
+<div>
+<h2>Gabaritos</h2>
+<h3>Problema chefão</h3>
+<p>Com moedas 7 e 11, o maior pedágio impagável é 77 − 7 − 11 = 59, e há 6 · 10/2 = 30 pedágios impagáveis (Corolário 4.4). Para 100 = 7x + 11y com x, y ≥ 0, só y = 4 deixa um múltiplo de 7 (100 − 44 = 56): 8 moedas de 7 e 4 moedas de 11, a única forma.</p>
+<h3>Profecias</h3>
+<ul class="key">
+<li><b>4.1</b> Cumprida: todo pedágio acima de 23 é pagável (Corolário 4.4). Esta é a carta do Cofre V4.</li>
+<li><b>4.2</b> Cumprida: o espelho forma pares de 0 a 23, então 12 dos 24 pedágios são pagáveis.</li>
+<li><b>4.3</b> Quebrada: 5x + 7y = 1 tem infinitas soluções, x = 3 + 7t, y = −2 − 5t.</li>
+<li><b>4.4</b> Quebrada: com 6 e 9, nenhum pedágio que não seja múltiplo de 3 é pagável, então não existe um último.</li>
+</ul>
+<h3>Teste-se</h3>
+<ul class="key">
+<li>9x + 12y = 30: sim, o mdc 3 divide 30 (por exemplo, x = 2, y = 1).</li>
+<li>3x + 5y = 30 com x, y ≥ 0: três soluções, (0, 6), (5, 3), (10, 0).</li>
+<li>Moedas 4 e 9: o maior pedágio impagável é 23, e 12 pedágios são impagáveis.</li>
+</ul>
+<h3>Problema da história</h3>
+<p>O deslize é 12 = 5 + 7. Uma lista correta não prova nada, já que qualquer um pode refazê-la; um erro copiado só pode ter vindo da página do Mateo.</p>
+</div>
+<div>
+<h3>Navegador</h3>
+<ol class="key">
+<li>Se ab − a − b = ax + by com x, y ≥ 0, então a(x + 1) + b(y + 1) = ab. Então a | b(y + 1) e, pelo lema de Euclides, a | y + 1, então y + 1 ≥ a. Da mesma forma, x + 1 ≥ b. Então a(x + 1) + b(y + 1) ≥ 2ab &gt; ab: contradição.</li>
+<li>a = 6, b = 4, c = 9: 6 | 36, mas 6 não divide nem 4 nem 9.</li>
+<li>Com x galos, y galinhas e z pintinhos: x + y + z = 100 e 5x + 3y + z/3 = 100. Multiplique a segunda por 3 e subtraia a primeira: 14x + 8y = 200, então 7x + 4y = 100. Então 4 | 7x, logo x = 4k e y = 25 − 7k, e y ≥ 0 dá k = 0, 1, 2, 3. As quatro respostas são (0, 25, 75), (4, 18, 78), (8, 11, 81), (12, 4, 84), e cada z é múltiplo de 3.</li>
+<li>N₂ + 3 H₂ → 2 NH₃; C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O.</li>
+<li>a(x₀ + (b/d)t) + b(y₀ − (a/d)t) = ax₀ + by₀ + abt/d − abt/d = c.</li>
+<li>6 + 10 − 15 = 1: x = 1, y = 1, z = −1.</li>
+</ol>
+<h3>Cartógrafo</h3>
+<ol class="key">
+<li><b>Roubo de estratégia.</b> Comece com as moedas a, b e seja N = ab − a − b. Suponha que cunhar N perde. Então o adversário tem uma resposta vencedora m, um pedágio impagável. Pelo espelho, N − m é pagável com a e b, então, uma vez que m vira moeda, N = m + (N − m) é pagável de qualquer jeito. Logo a mesa depois de “N, depois m” é exatamente a mesa depois de cunhar só m, e o primeiro jogador poderia ter cunhado m e ganhado. De um jeito ou de outro, o primeiro jogador ganha. A partir de 5 e 7, a única primeira jogada vencedora é <b>8</b>. (Para as outras mesas da página: 3 e 7 → 2; 3 e 8 → 2; 4 e 7 → 13; 5 e 8 → 7; 4 e 9 → 19.)</li>
+<li><b>Nuggets:</b> 43. As quantidades 44 = 24 + 20, 45 = 45, 46 = 6 + 40, 47 = 27 + 20, 48 = 48 e 49 = 9 + 40 são seis seguidas, e somando 6 se chega a tudo acima. 43 não: 43, 43 − 20 = 23 e 43 − 40 = 3 teriam que ser feitos com 6 e 9, mas 43 e 23 não são múltiplos de 3, e 3 é pequeno demais.</li>
+<li>As soluções são x = x₀ + bt, y = y₀ − at, e x, y ≥ 0 restringe t a um intervalo de comprimento n/(ab). Um intervalo desse comprimento contém ⌊n/ab⌋ ou ⌊n/ab⌋ + 1 inteiros.</li>
+</ol>
+</div>
+</div></section>
+<section class="band alt" id="time"><div class="wrap two">
+<div>
+<h2>Se faltar tempo</h2>
+<ul class="log2">
+<li><b>Aula A atrasada:</b> faça “outras moedas” como demonstração para a turma toda no quadro projetado, e pule a contagem das formas de pagar 70.</li>
+<li><b>Aula B atrasada:</b> demonstre em aula só a metade recíproca do Teorema 4.2 (a metade fácil é o Navegador 5).</li>
+<li><b>Aula C atrasada:</b> reduza o Jogo da Casa da Moeda para 12 minutos, jogando só contra El Gran Pesado. Mantenha a demonstração das colunas: é dela que os estudantes se lembram neste capítulo.</li>
+</ul>
+</div>
+<div>
+<h2>Se uma tripulação terminar cedo</h2>
+<ul class="log2">
+<li>Cartógrafo 1: demonstrem que o primeiro jogador sempre ganha o Jogo da Casa da Moeda e depois achem a jogada vencedora a partir de 5 e 7.</li>
+<li>O desafio dos nuggets (Cartógrafo 2).</li>
+<li>Balancear N₂ + H₂ → NH₃ e a reação do propano (Navegador 4).</li>
+<li>Uma prévia do Capítulo 5: quais pedágios são primos?</li>
+</ul>
+</div>
+</div></section>
+<section class="band"><div class="wrap pager"><a href="ch4.html">← Capítulo 4: O Delta Diofantino</a><a href="guides.html">Todos os guias docentes</a><a href="guide-ch5.html">Guia, Capítulo 5 →</a></div></section>
+<footer class="band"><div class="wrap">Modular Worlds · Guia docente, Capítulo 4 · rascunho · UCI Math CEO</div></footer>
+</body>
+</html>
