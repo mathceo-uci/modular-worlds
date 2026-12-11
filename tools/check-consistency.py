@@ -46,7 +46,7 @@ for name, s in src.items():
 # 1. status text: "Chapters 0 to N are ready", "Chapters 0–N ... drafts"
 for name in ['index.html']:
     t = text(src[name])
-    for m in re.finditer(r'Chapters 0 (?:to|–) (\d+)(?: are ready| and the Week \d+ guide are drafts)', t):
+    for m in re.finditer(r'Chapters 0 (?:to|–) (\d+)(?: are ready| and the Week \d+ guide are drafts| and their instructor guides are drafts)', t):
         if int(m.group(1)) != last:
             errors.append(f'{name}: "{m.group(0)}" but chapters 0–{last} exist')
 
