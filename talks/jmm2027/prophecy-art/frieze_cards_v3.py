@@ -67,6 +67,12 @@ def build(n, out):
         for num in ['13', '25', '37', '49']:
             items.append((90, lambda x, num=num: f.text(x, 100, num, 52, SERR)))
         items += [(50, lambda x: f.sym(x, '…', 60)), gap(10), q]
+    if n == 14:  # Dec 12: Toro card now 'every ammonia number is prime or a square'
+        items = []
+        for num in ['13', '19', '25']: items.append((90, lambda x, num=num: f.text(x, 100, num, 52, SERR)))
+        items.append((200, lambda x: bull(f, x, y=122, s=0.82)))
+        for num in ['31', '37', '43']: items.append((90, lambda x, num=num: f.text(x, 100, num, 52, SERR)))
+        items.append((50, lambda x: f.sym(x, '…', 60)))
     if n == 13:  # Dec 12: 'Somewhere in both Books there is a multiple of 35'
         items = [(170, lambda x: magnifier(f, x+6, label='35')), gap(20), Pr, gap(10), q]
     if n == 11: items = [(120, lambda x: flask(f, x)), gap(10), Wm, times, Am, eq, q]

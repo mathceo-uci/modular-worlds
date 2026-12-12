@@ -9,7 +9,7 @@ def compact_ends(s, left, right, y=101):
 frieze.F.frame_ends = compact_ends
 import frieze_cards_v3 as v3
 here = os.path.dirname(os.path.abspath(__file__)); asp = {}
-for n in range(1, 14):
+for n in range(1, 15):
     p = f'{here}/fre{n}.png'; v3.build(n, p)
     im = Image.open(p); bb = im.getbbox()
     im = im.crop((max(0, bb[0]-8), max(0, bb[1]-6), min(im.width, bb[2]+8), min(im.height, bb[3]+6))); im.save(p); asp[n] = im.width/im.height
