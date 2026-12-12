@@ -27,3 +27,5 @@ import math
 print("7 both books:",B[:8],"first bad:",[n for n in B if not isprime(n) and math.isqrt(n)**2!=n][:3])
 # 8 mixed
 print("8 bad water*amm:",[(w,a,w*a) for w in W[:3] for a in A[:3] if w*a not in Ws][:3])
+# 13 (Dec 12) multiple of 35 in both Books
+m35=[n for n in B if n%35==0]; print("13 both-books multiples of 35:",m35[:3]); assert m35[0]==385==35*11==4*96+1==6*64+1
