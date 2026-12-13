@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="book.css?v=3727909c19">
+<link rel="stylesheet" href="book.css?v=20946b015c">
 <link rel="stylesheet" href="hands.css?v=523d18459a">
 <link rel="stylesheet" href="whatif.css?v=1bc66bfaf7">
 <style>
@@ -131,6 +131,8 @@
 <div class="math">x = a · nv + b · mu</div>
 <p>is ≡ <i class="v">a</i> · 1 + <i class="v">b</i> · 0 = <i class="v">a</i> (mod <i class="v">m</i>) and ≡ <i class="v">b</i> (mod <i class="v">n</i>), by the clock rules (Theorem 6.2). If <i class="v">x</i> and <i class="v">x'</i> both solve the system, then <i class="v">m</i> and <i class="v">n</i> both divide <i class="v">x</i> − <i class="v">x'</i>, so <i class="v">mn</i> does (Lemma 7.1).</p></div>
 <div class="pf"><p><b>Proof 2 (count it).</b> Send each day <i class="v">x</i> = 0, 1, …, <i class="v">mn</i> − 1 to the cell it shows on the tower. Two different days can't land in the same cell, because their difference would be divisible by <i class="v">m</i> and <i class="v">n</i>, so by <i class="v">mn</i> (Lemma 7.1), and it is smaller than <i class="v">mn</i> and not 0. So <i class="v">mn</i> days fill <i class="v">mn</i> different cells: that is every cell. Proof 2 shows that a solution exists without saying how to find it; Proof 1 gives a recipe.</p></div>
+<p class="adv-bar" id="see-crt"><button class="adv-open n" aria-controls="adv-crt" aria-expanded="false">See another proof</button></p>
+<div class="adv" data-adv="crt" id="adv-crt" hidden></div>
 </div>
 <div>
 <div class="box thm" id="book"><h3>The Books on two clocks</h3>
@@ -672,6 +674,7 @@ MW.cells($('#cells'),CELLS,{status:$('#pystat')});
 <script src="whatif.js?v=ca893fea99"></script>
 <script src="whatif-ch7.js?v=6c347f3f39"></script>
 <script src="cicada-lab.js?v=8b39d790f1"></script>
+<script src="proof-adventures.js?v=9012deeb70"></script>
 <script src="notes.js?v=a53f3edce1"></script>
 <script src="hands-ch7.js?v=b3951576e5"></script>
 <script src="practice.js?v=1c3c0f3088"></script>
