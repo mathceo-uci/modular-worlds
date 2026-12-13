@@ -102,8 +102,8 @@ const CH=[
  ["Fermat's Lighthouse","Orders, Fermat's and Euler's theorems, fast powers",'ch8.html','Weeks 7–8'],
  ['Secret Tides','RSA and Diffie–Hellman: cryptography and privacy','ch9.html','Weeks 8–9'],
  ['Return to Earth','Sums of two squares, and the Vault opens','ch10.html','Weeks 9–10']];
-$('#chapters').innerHTML=CH.map((c,i)=>c[2]?`<a class="chap" href="${c[2]}"><div class="n">Chapter ${i} · ${esc(c[3]||'')}</div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><span class="badge">Ready to read</span></a>`
- :`<div class="chap soon"><div class="n">Chapter ${i} · ${esc(c[3]||'')}</div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><span class="badge">Coming</span></div>`).join('');
+$('#chapters').innerHTML=CH.map((c,i)=>c[2]?`<a class="chap" href="${c[2]}"><img class="banner" src="art/cards/ch${i}.jpg" alt="" width="900" height="300" loading="lazy"><div class="n">Chapter ${i} · ${esc(c[3]||'')}</div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><span class="badge">Ready to read</span></a>`
+ :`<div class="chap soon"><img class="banner" src="art/cards/ch${i}.jpg" alt="" width="900" height="300" loading="lazy"><div class="n">Chapter ${i} · ${esc(c[3]||'')}</div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><span class="badge">Coming</span></div>`).join('');
 const svg=$('#mapsvg');
 function drawMap(){if(!svg)return;
   const W=svg.clientWidth||600,H=svg.clientHeight||400;
