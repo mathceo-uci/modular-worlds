@@ -100,6 +100,101 @@ ADV.fermat = {
  }
 };
 
+/* Diagram for Theorem 8.3: one example (p = 5, a = 2) that changes with each good step.
+   figs: node where the good choice was made -> picture key. */
+ADV.fermat.figs = {n1: 'rows', n2: 'aside', n3: 'groups', n4: 'turn', n5: 'count', b1: 'climb', b2: 'expand', b3: 'divide', b4: 'clock5', x1: 'neg', x2: 'cancel'};
+ADV.fermat.caps = {
+ rows: 'With p = 5 beads and a = 2 colours there are 2⁵ = 32 rows.',
+ aside: 'Set aside the 2 one-colour rows: 30 rows are left.',
+ groups: 'Sort the 30 rows into necklaces: each box holds the turns of one necklace.',
+ turn: 'One necklace turned again and again: 5 different rows before it comes back.',
+ count: '6 necklaces × 5 rows = 30 = 2⁵ − 2, so 5 divides 2⁵ − 2.',
+ climb: 'Induction is a staircase: 0⁵ = 0 is the bottom step, and each step carries the claim from a to a + 1.',
+ expand: 'Row 5 of Pascal’s triangle: (a + 1)⁵ = a⁵ + 5a⁴ + 10a³ + 10a² + 5a + 1.',
+ divide: 'The middle numbers 5, 10, 10, 5 are all multiples of 5.',
+ clock5: 'On the 5-clock the middle terms vanish: (a + 1)⁵ ≡ a⁵ + 1.',
+ neg: 'A negative number is just another mark: −2 lands on 3 on the 5-clock, and (−2)⁵ = −32 ≡ 3.',
+ cancel: 'Cancel one a, allowed because 5 ∤ a: a⁴ ≡ 1 (mod 5).'
+};
+ADV.fermat.draw = (function(){
+ const NS = 'http://www.w3.org/2000/svg', P = 5;
+ const rot = x => ((x << 1) | (x >> (P - 1))) & 31;
+ const cls = [];                       // necklaces of the 30 non-constant rows, each in turning order
+ const seen = new Set();
+ for(let x = 1; x < 31; x++){ if(seen.has(x)) continue; const c = []; let y = x; do{ c.push(y); seen.add(y); y = rot(y); }while(y !== x); cls.push(c); }
+ const at = {};                        // row -> [necklace, place]
+ cls.forEach((c, i) => c.forEach((x, r) => at[x] = [i, r]));
+ const txt = (x, y, t, a = '') => `<text x="${x}" y="${y}" ${a}>${t}</text>`;
+ const sup = t => `<tspan baseline-shift="super" font-size="70%">${t}</tspan>`;
+ const NK = ['rows', 'aside', 'groups', 'turn', 'count'];
+ function pos(key, x){
+  if(key === 'rows') return [14 + (x % 8) * 68, 40 + Math.floor(x / 8) * 38, 1];
+  if(x === 0 || x === 31) return [470, x ? 104 : 72, key === 'turn' ? .25 : 1];
+  if(key === 'aside'){ const k = x - 1; return [14 + (k % 6) * 70, 34 + Math.floor(k / 6) * 30, 1]; }
+  const [c, r] = at[x];
+  return [14 + c * 70 + (key === 'turn' && c ? 40 : 0), 34 + r * 30, key === 'turn' && c ? .2 : 1];
+ }
+ function overlay(key){
+  let o = '';
+  const boxes = (only) => cls.map((c, i) => only !== undefined && i !== only ? '' : `<rect class="bx" x="${6 + i * 70}" y="20" width="62" height="152" rx="8"/>`).join('');
+  if(key === 'rows') o = txt(14, 14, `Example: 5 beads, 2 colours, 2${sup(5)} = 32 rows`, 'class="lb"');
+  if(key === 'aside' || key === 'groups' || key === 'count') o += `<rect class="bx dash" x="460" y="58" width="64" height="62" rx="8"/>` + txt(492, 138, 'one colour', 'class="lb" text-anchor="middle"');
+  if(key === 'aside') o += txt(14, 14, '30 rows left, 2 set aside', 'class="lb"');
+  if(key === 'groups') o += boxes() + txt(14, 14, 'Each box: the turns of one necklace', 'class="lb"');
+  if(key === 'turn') o += boxes(0) + [0, 1, 2, 3].map(r => txt(62, 48 + r * 30, '↓ turn', 'class="sm"')).join('') + txt(62, 168, '↺ back', 'class="sm"') + txt(120, 14, '5 turns, 5 different rows', 'class="lb"');
+  if(key === 'count') o += boxes() + cls.map((c, i) => txt(37 + i * 70, 188, String(i + 1), 'class="sm" text-anchor="middle"')).join('') + txt(14, 14, `6 necklaces × 5 = 30 = 2${sup(5)} − 2`, 'class="lb"');
+  if(key === 'climb'){
+   for(let k = 0; k < 6; k++) o += `<rect class="st" x="${40 + k * 80}" y="${170 - k * 26}" width="80" height="${26 + k * 26}"/>` + txt(80 + k * 80, 187 - k * 26, `a = ${k}`, 'class="sm" text-anchor="middle"');
+   o += txt(80, 158, `0${sup(5)} = 0 ✓`, 'class="lb" text-anchor="middle"') + txt(260, 40, 'true for a  ⇒  true for a + 1', 'class="lb" text-anchor="middle"');
+   o += `<path class="ar" d="M104 146 Q150 104 172 136" marker-end="url(#adv-ah)"/>`;
+  }
+  if(key === 'expand' || key === 'divide'){
+   const row = n => { const r = [1]; for(let k = 1; k <= n; k++) r.push(r[k - 1] * (n - k + 1) / k); return r; };
+   for(let n = 0; n <= 5; n++) row(n).forEach((v, k) => {
+    const x = 280 + (k - n / 2) * 44, y = 26 + n * 24, mid = n === 5 && k > 0 && k < 5;
+    if(key === 'divide' && mid) o += `<circle class="ring" cx="${x}" cy="${y - 5}" r="15"/>`;
+    o += txt(x, y, String(v), `class="${n === 5 ? 'lb' : 'sm'}" text-anchor="middle"`);
+   });
+   o += key === 'expand'
+    ? txt(280, 186, `(a + 1)${sup(5)} = a${sup(5)} + 5a${sup(4)} + 10a${sup(3)} + 10a${sup(2)} + 5a + 1`, 'class="lb" text-anchor="middle"')
+    : txt(280, 186, '5 = 5·1,  10 = 5·2,  10 = 5·2,  5 = 5·1', 'class="lb" text-anchor="middle"');
+  }
+  if(key === 'clock5'){
+   o += txt(280, 60, `(a + 1)${sup(5)} = a${sup(5)} + <tspan class="x">5a${sup(4)}</tspan> + <tspan class="x">10a${sup(3)}</tspan> + <tspan class="x">10a${sup(2)}</tspan> + <tspan class="x">5a</tspan> + 1`, 'class="lb" text-anchor="middle"');
+   o += txt(280, 110, `(a + 1)${sup(5)} ≡ a${sup(5)} + 0 + 0 + 0 + 0 + 1 (mod 5)`, 'class="lb" text-anchor="middle"');
+   o += txt(280, 160, `≡ a + 1, if a${sup(5)} ≡ a: one more step up the stairs`, 'class="sm" text-anchor="middle"');
+  }
+  if(key === 'neg'){
+   const cx = 200, cy = 108, R = 66;
+   o += `<circle class="rim" cx="${cx}" cy="${cy}" r="${R}"/>`;
+   for(let k = 0; k < 5; k++){ const t = -Math.PI / 2 + k * 2 * Math.PI / 5, x = cx + R * Math.cos(t), y = cy + R * Math.sin(t);
+    o += `<circle class="${k === 3 ? 'mk on' : 'mk'}" cx="${x}" cy="${y}" r="15"/>` + txt(x, y + 5, String(k), 'class="lb" text-anchor="middle"'); }
+   o += txt(cx, cy + 5, '5-clock', 'class="sm" text-anchor="middle"');
+   o += txt(300, 80, '−2 ≡ 3 (mod 5)', 'class="lb"') + txt(300, 116, `(−2)${sup(5)} = −32 ≡ 3`, 'class="lb"') + txt(300, 152, 'so (−2)⁵ ≡ −2 ✓', 'class="lb"');
+  }
+  if(key === 'cancel'){
+   o += txt(280, 70, `<tspan class="x">a</tspan> · a${sup(4)} ≡ <tspan class="x">a</tspan> · 1 (mod 5)`, 'class="lb big" text-anchor="middle"');
+   o += txt(280, 124, `a${sup(4)} ≡ 1 (mod 5)`, 'class="lb big" text-anchor="middle"');
+   o += txt(280, 166, 'allowed because 5 ∤ a (a has an inverse)', 'class="sm" text-anchor="middle"');
+  }
+  return o;
+ }
+ function init(svg){
+  svg.setAttribute('viewBox', '0 0 560 200');
+  const bead = (x, j) => `<circle class="${(x >> j) & 1 ? 'b1' : 'b0'}" cx="${j * 10}" cy="0" r="4"/>`;
+  svg.innerHTML = `<defs><marker id="adv-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs><g class="rows">${
+   Array.from({length: 32}, (_, x) => `<g class="r" data-x="${x}">${[0, 1, 2, 3, 4].map(j => bead(x, j)).join('')}</g>`).join('')}</g><g class="ov"></g>`;
+ }
+ function show(svg, key){
+  const nk = NK.includes(key);
+  svg.querySelector('.rows').style.opacity = nk ? 1 : 0;
+  if(nk) svg.querySelectorAll('.r').forEach(g => { const [x, y, op] = pos(key, +g.dataset.x); g.style.transform = `translate(${x + 4}px,${y}px)`; g.style.opacity = op; });
+  const ov = svg.querySelector('.ov'); ov.innerHTML = overlay(key);
+  ov.classList.remove('in'); void ov.getBBox; ov.getBoundingClientRect(); ov.classList.add('in');
+ }
+ return {init, show};
+})();
+
 /* ---------- engine ---------- */
 const fmt = s => s.replace(/\^\(([^()]*)\)/g, '<sup>$1</sup>').replace(/\$([a-z])/g, '<i class="v">$1</i>');
 const T = {
@@ -108,7 +203,8 @@ const T = {
  proofBy: r => `Proof (${r}).`, back: 'Back one step', restart: 'Start over', toFork: 'Back to the fork',
  dead: 'Dead end.', youChose: 'You chose:', added: 'Added to your proof: ',
  done: r => `You built a proof ${r}.`, built: 'you built this one', other: 'Build another proof', hide: 'Close',
- region: t => `Build another proof of ${t}`
+ region: t => `Build another proof of ${t}`,
+ step: (k, n) => n ? `Step ${k} of ${n}` : `Step ${k}`, play: 'Play the movie', replay: 'Replay the movie', pause: 'Pause', movie: 'The movie of your proof', capStep: (k, n) => `Step ${k} of ${n}: `
 };
 
 function mount(box){
@@ -119,8 +215,47 @@ function mount(box){
 
  box.setAttribute('role', 'region');
  box.setAttribute('aria-label', T.region(A.thm));
- box.innerHTML = `<div class="adv-scene"></div><div class="adv-proof"><h4>${T.yours}</h4><div class="adv-lines"></div></div><p class="adv-sr" aria-live="polite"></p>`;
+ box.innerHTML = `<div class="adv-track"><p class="adv-count"></p><ol aria-hidden="true"></ol></div><div class="adv-scene"></div>`
+  + (A.draw ? `<figure class="adv-fig" hidden><svg role="img"></svg><figcaption></figcaption><div class="adv-mv"><button data-mv="play"></button></div></figure>` : '')
+  + `<div class="adv-proof"><h4>${T.yours}</h4><div class="adv-lines"></div></div><p class="adv-sr" aria-live="polite"></p>`;
  const scene = box.querySelector('.adv-scene'), lines = box.querySelector('.adv-lines'), live = box.querySelector('.adv-sr');
+ const track = box.querySelector('.adv-track'), fig = box.querySelector('.adv-fig');
+ const svg = fig && fig.querySelector('svg'), cap = fig && fig.querySelector('figcaption'), mvBtn = fig && fig.querySelector('[data-mv]');
+ if(svg) A.draw.init(svg);
+ const still = matchMedia('(prefers-reduced-motion: reduce)');
+ let curFig = null, timer = 0, playing = false, autoplayed = false;
+ const memo = {};
+ const longest = id => id === 'END' ? 0 : memo[id] ?? (memo[id] = 1 + Math.max(...A.nodes[id].ch.filter(c => c.go).map(c => longest(c.go))));
+ const figKeys = () => path.map(s => A.figs[s.node]).filter(Boolean);
+ function showFig(key, k, n){
+  if(!fig) return;
+  fig.hidden = !key; if(!key){ curFig = null; return; }
+  if(key !== curFig){ A.draw.show(svg, key); curFig = key; }
+  const c = A.caps[key];
+  cap.textContent = (n ? T.capStep(k, n) : '') + c;
+  svg.setAttribute('aria-label', c);
+ }
+ function drawTrack(k){                 // k: dot to mark during the movie
+  const id = nodeNow(), done = id === 'END';
+  const n = path.length + longest(id), cur = done ? n : path.length;
+  track.querySelector('.adv-count').textContent = done ? T.step(n, n) + ' ✓' : T.step(cur + 1, route ? n : 0);
+  track.querySelector('ol').innerHTML = Array.from({length: n}, (_, i) =>
+   `<li class="${k !== undefined ? (i === k ? 'now' : i < k ? 'done' : '') : i < cur ? 'done' : i === cur ? (deadAt !== null ? 'now x' : 'now') : ''}"></li>`).join('') + `<li class="end${done ? ' done' : ''}">□</li>`;
+ }
+ function stop(){ clearTimeout(timer); playing = false; if(mvBtn) mvBtn.textContent = autoplayed ? T.replay : T.play; }
+ function play(){
+  const keys = figKeys(); const steps = path.filter(s => A.figs[s.node]);
+  playing = true; mvBtn.textContent = T.pause; autoplayed = true;
+  let i = 0;
+  const next = () => {
+   if(!playing) return;
+   if(i >= keys.length){ stop(); drawTrack(); return; }
+   showFig(keys[i], i + 1, keys.length); drawTrack(path.indexOf(steps[i]));
+   i++; timer = setTimeout(next, i === 1 ? 2600 : 3000);
+  };
+  curFig = null; next();
+ }
+ if(mvBtn) mvBtn.addEventListener('click', () => playing ? (stop(), drawTrack()) : play());
 
  const nodeNow = () => path.length ? A.nodes[path[path.length - 1].node].ch[path[path.length - 1].i].go : A.start;
 
@@ -140,16 +275,21 @@ function mount(box){
     <div class="adv-nav">${left.length ? `<button class="n" data-act="restart">${T.other}</button>` : ''}<button data-act="back">${T.back}</button><button data-act="hide">${T.hide}</button></div>`;
   }else if(deadAt !== null){
    const c = A.nodes[id].ch[deadAt];
-   h = `<p class="adv-step">${T.fork(path.length + 1)}</p>
+   h = `
     <div class="adv-dead"><p><span aria-hidden="true">✗ </span><b>${T.dead}</b> ${T.youChose} “${fmt(c.t)}”</p><p>${fmt(c.dead)}</p></div>
     <div class="adv-nav"><button class="n" data-act="fork">${T.toFork}</button></div>`;
   }else{
    const N = A.nodes[id];
-   h = `<p class="adv-step">${T.fork(path.length + 1)}</p><h4 tabindex="-1" class="adv-q">${fmt(N.q)}</h4>
+   h = `<h4 tabindex="-1" class="adv-q">${fmt(N.q)}</h4>
     <ol class="adv-choices">${N.ch.map((c, i) => `<li><button data-i="${i}"><span class="adv-k" aria-hidden="true">${'ABC'[i]}</span><span>${fmt(c.t)}${c.route && built.has(c.route) ? ` <span class="small">(${T.built})</span>` : ''}</span></button></li>`).join('')}</ol>
     ${path.length ? `<div class="adv-nav"><button data-act="back">${T.back}</button><button data-act="restart">${T.restart}</button></div>` : ''}`;
   }
   scene.innerHTML = h;
+  stop(); drawTrack();
+  const keys = figKeys();
+  showFig(keys[keys.length - 1]);
+  if(mvBtn){ mvBtn.parentNode.hidden = !finished; }
+  if(finished && !still.matches && !autoplayed) setTimeout(play, 600);
   if(focus){ const f = scene.querySelector('.adv-q, .adv-dead p, button'); if(f){ if(!f.matches('button')) f.setAttribute('tabindex', '-1'); f.focus({preventScroll: false}); } }
  }
 
@@ -162,9 +302,9 @@ function mount(box){
   }else{
    const act = b.dataset.act;
    if(act === 'fork') deadAt = null;
-   else if(act === 'back'){ path.pop(); deadAt = null; if(!path.length) route = null; live.textContent = ''; }
-   else if(act === 'restart'){ path = []; deadAt = null; route = null; live.textContent = ''; }
-   else if(act === 'hide'){ toggle(false); return; }
+   else if(act === 'back'){ path.pop(); deadAt = null; autoplayed = false; if(!path.length) route = null; live.textContent = ''; }
+   else if(act === 'restart'){ path = []; deadAt = null; route = null; live.textContent = ''; autoplayed = false; }
+   else if(act === 'hide'){ stop(); toggle(false); return; }
   }
   draw(true);
  });
