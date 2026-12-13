@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700;8..144,900&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="../book.css?v=1ad5849aa3" rel="stylesheet">
+<link href="../book.css?v=3727909c19" rel="stylesheet">
 <style>
 .cover .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(20px,4vw,48px);align-items:center}
 @media(max-width:820px){.cover .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -92,8 +92,8 @@ const CH=[
  ["O Farol de Fermat","Ordens, os teoremas de Fermat e de Euler, potências rápidas",'ch8.html','Semanas 7–8'],
  ['Marés Secretas','RSA e Diffie–Hellman: criptografia e privacidade','ch9.html','Semanas 8–9'],
  ['Retorno à Terra','Somas de dois quadrados, e o Cofre se abre','ch10.html','Semanas 9–10']];
-$('#chapters').innerHTML=CH.map((c,i)=>c[2]?`<a class="chap" href="${c[2]}"><div class="n">Capítulo ${i} · ${esc(c[3]||'')}</div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><span class="badge">Pronto para ler</span></a>`
- :`<div class="chap soon"><div class="n">Capítulo ${i} · ${esc(c[3]||'')}</div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><span class="badge">Em breve</span></div>`).join('');
+$('#chapters').innerHTML=CH.map((c,i)=>c[2]?`<a class="chap" href="${c[2]}"><img class="banner" src="../art/cards/ch${i}.jpg" alt="" width="900" height="300" loading="lazy"><div class="n">Chapter ${i} · ${esc(c[3]||'')}</div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><span class="badge">Pronto para ler</span></a>`
+ :`<div class="chap soon"><img class="banner" src="../art/cards/ch${i}.jpg" alt="" width="900" height="300" loading="lazy"><div class="n">Chapter ${i} · ${esc(c[3]||'')}</div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><span class="badge">Em breve</span></div>`).join('');
 const svg=$('#mapsvg');
 function drawMap(){if(!svg)return;
   const W=svg.clientWidth||600,H=svg.clientHeight||400;
