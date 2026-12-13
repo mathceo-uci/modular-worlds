@@ -287,3 +287,20 @@ body.mw-gripping{cursor:nwse-resize;user-select:none}
 .fguide .overheard{margin-top:14px;padding:10px 12px;border:2px dashed var(--brass);border-radius:12px;font-size:15px}
 .fguide .overheard p{margin:4px 0}
 .fguide .overheard p[lang=es]{font-style:italic}
+/* "See another proof" adventures (proof-adventures.js) */
+.adv-bar{margin:-.4em 0 1em}
+.adv{display:grid;grid-template-columns:1fr;gap:18px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 1.2em;background:var(--panel)}
+.adv[hidden]{display:none}
+.adv h4{font-family:"Roboto Flex",Roboto,sans-serif;font-size:18px;line-height:1.3;margin:0 0 .6em}
+.adv h4:focus{outline:none}.adv h4:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+.adv-step{font-size:14px;font-weight:700;color:var(--sea);text-transform:uppercase;letter-spacing:.06em;margin:0 0 4px}
+.adv-choices{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.adv-choices button{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;padding:10px 14px;line-height:1.45;background:var(--bg)}
+.adv-k{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--sea);color:var(--sea);font-weight:700;display:inline-grid;place-items:center;font-size:14px}
+.adv-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.adv-dead{border:2px dashed var(--ember);border-radius:10px;padding:10px 14px;background:var(--bg)}
+.adv-dead p{margin:0 0 .5em}.adv-dead p:last-child{margin:0}
+.adv-proof{border-top:1px solid var(--line);padding-top:14px}
+.adv-pf p,.adv .pf p{margin:0 0 .55em}
+.adv-new{background:var(--brass-soft);border-bottom:2px solid var(--brass)}
+.adv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
