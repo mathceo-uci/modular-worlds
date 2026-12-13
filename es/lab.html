@@ -101,7 +101,7 @@
 </div></header>
 <section class="band" id="recipes"><div class="wrap">
 <h2>Recetas</h2>
-<p>Cada teorema de los Capítulos 0–10 tiene una receta. Las recetas de <b>mesa</b> se producen con matraces y movimientos; demostrar una la agrega a tus reglas del laboratorio, así que las recetas de mesa posteriores pueden usarla. Las recetas de <b>cuaderno</b> se producen línea por línea: elige la siguiente línea de la demostración y luego la razón que la hace verdadera. Tu progreso se guarda solo en este navegador. <span id="tally"></span></p>
+<p>Cada teorema de los Capítulos 0–10 tiene una receta, y también las demostraciones de las misiones secundarias de Semestre (marcadas <i>Misión secundaria</i>). Las recetas de <b>mesa</b> se producen con matraces y movimientos; demostrar una la agrega a tus reglas del laboratorio, así que las recetas de mesa posteriores pueden usarla. Las recetas de <b>cuaderno</b> se producen línea por línea: elige la siguiente línea de la demostración y luego la razón que la hace verdadera. Tu progreso se guarda solo en este navegador. <span id="tally"></span></p>
 <div aria-label="Mostrar recetas de" class="chf" id="chf" role="group"></div>
 <div class="claims" id="claims"></div>
 </div></section>
@@ -168,9 +168,9 @@
 </div></section>
 <section class="band alt"><div class="wrap pager"><a href="ch0.html">← Capítulo 0: El Examen de Entrada</a><a href="index.html">Contenido</a><a href="studio.html">El Estudio →</a></div></section>
 <footer class="band"><div class="wrap">Modular Worlds · El Laboratorio de Pruebas · borrador · UCI Math CEO</div></footer>
-<script src="book.js?v=69a59bd07e"></script>
-<script src="hands.js?v=f6e701d051"></script>
-<script src="lab-notebook.js?v=36bcb3a217"></script>
+<script src="book.js?v=d82a0d4aa5"></script>
+<script src="hands.js?v=a399e3dae4"></script>
+<script src="lab-notebook.js?v=36301cd662"></script>
 <script>
 {
 const {$,esc}=MW;
@@ -622,7 +622,7 @@ function nbDistil(){const fake=`Revisamos unos cuantos ejemplos y funcionó toda
 $('#nbUndo').onclick=()=>{if(!NBS||NBS.ordering)return;if(NBS.ordered&&NBS.phase==='r'){if(NBS.i>0){NBS.i--;NBS.rows.pop()}else{nbSay('Todavía no hay nada que deshacer.');return}}else if(NBS.phase==='r'){NBS.phase='s'}else if(NBS.i>0){NBS.i--;NBS.rows.pop()}else{nbSay('Todavía no hay nada que deshacer.');return}$('#rep').innerHTML='';nbSay('Paso deshecho.');nbDraw()};
 $('#nbReset').onclick=()=>{if(C&&C.kind==='nb')loadNB(C.id)};
 $('#nb-shuf').onchange=()=>{if(C&&C.kind==='nb')loadNB(C.id)};
-{const h=location.hash,mc=h.match(/^#ch(\d)$/),mr=h.match(/^#r=(\w+)$/);
+{const h=location.hash,mc=h.match(/^#ch(\d+)$/),mr=h.match(/^#r=(\w+)$/);
   const pick=(mr&&ALL.find(c=>c.id===mr[1]))||(mc&&ALL.find(c=>String(c.chn)===mc[1]))||null;
   if(pick)chf=mr?String(pick.chn):mc[1];drawChf();openRecipe(pick?pick.id:'c4');
   if(pick)setTimeout(()=>$(mr?'#bench':'#recipes').scrollIntoView({block:'start'}),50)}

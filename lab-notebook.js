@@ -1,5 +1,5 @@
 /* Modular Worlds · Proof Lab notebook recipes.
-   One recipe per theorem of Chapters 0–10 that the flask bench does not already produce.
+   One recipe per theorem of Chapters 0–10 that the flask bench does not already produce, plus the proofs told in Semester side quests (ref "Side quest").
    Each step: [statement, reason, [[wrong statement, Kevin's feedback], ...]].
    English only (i18n:no-es-pairs): editions translate it through i18n catalogs.
    kevin: [question, right answer, [[wrong answer, feedback], ...]]: one inspection question after the last step.
@@ -258,6 +258,17 @@ window.MW_NB=[
   ["Each fᵢ has eᵢ + 1 choices, so τ(n) = (e₁ + 1)⋯(eₖ + 1).","Counting principle; different exponent lists give different numbers (uniqueness)",[["Each fᵢ has eᵢ choices, so τ(n) = e₁⋯eₖ.","fᵢ = 0 is a choice too: 0, 1, …, eᵢ."],["τ(n) = e₁ + ⋯ + eₖ + 1.","Choices multiply: 12 = 2² · 3 has 3 · 2 = 6 divisors."]]]],
  kevin:["Why can two different exponent lists never give the same divisor?","Uniqueness of factorization (Theorem 5.5).",[["Because primes are odd.","2 is prime. The reason is uniqueness."]]],
  dist:"A divisor and its partner multiply to n, so by uniqueness the divisor is built from n’s own primes, never using more of each than n has. Each exponent can be chosen on its own, so the numbers of choices multiply."},
+
+{id:"n5h",chn:5,ref:"Side quest",title:"The Hundred Doors return",method:"Count divisors with Corollary 5.6",
+ stmt:"τ(n) is odd exactly when n is a perfect square. So in the Hall of a Hundred Doors, door n ends open exactly when n is a square.",given:"n = p₁^e₁ ⋯ pₖ^eₖ (Theorem 5.5); door n starts closed and is toggled once for each divisor of n",
+ steps:[
+  ["τ(n) = (e₁ + 1)(e₂ + 1)⋯(eₖ + 1).","Divisors from primes (Corollary 5.6)",[["τ(n) = e₁ + e₂ + ⋯ + eₖ.","That counts prime factors with repeats: 12 = 2² · 3 gives 3, but 12 has 6 divisors."],["τ(n) = e₁e₂⋯eₖ.","Each exponent of a divisor can also be 0, so there are e + 1 choices, not e."]]],
+  ["τ(n) is odd ⇔ every factor eᵢ + 1 is odd.","A product is odd exactly when every factor is odd (Theorem 0.1)",[["τ(n) is odd ⇔ some factor eᵢ + 1 is odd.","One even factor makes the whole product even."],["τ(n) is odd ⇔ the number of primes k is odd.","The number of primes does not matter: 4 = 2² has 3 divisors."]]],
+  ["⇔ every exponent eᵢ is even.","e + 1 is odd exactly when e is even (neighbours, Chapter 0)",[["⇔ every exponent eᵢ is odd.","Then every eᵢ + 1 would be even."],["⇔ every exponent eᵢ is 2.","Other even exponents work too: 16 = 2⁴ has 5 divisors."]]],
+  ["⇔ n = (p₁^(e₁/2) ⋯ pₖ^(eₖ/2))² is a perfect square.","Squaring doubles every exponent, and factorizations are unique (Theorem 5.5)",[["⇔ n is prime.","A prime has exactly 2 divisors, an even number."],["⇔ n is even.","9 is odd and a square: τ(9) = 3."]]],
+  ["Door n is toggled τ(n) times, so it ends open ⇔ τ(n) is odd ⇔ n is a square.","An odd number of toggles changes a door; an even number brings it back",[["Door n is toggled n times.","Visitor d touches door n only when d divides n."],["Door n ends open ⇔ τ(n) is even.","An even number of toggles brings it back to closed."]]]],
+ kevin:["Which of the hundred doors end open?","The ten squares 1, 4, 9, …, 100.",[["The primes.","A prime door is toggled twice, by 1 and by itself, and ends closed."],["The odd doors.","Door 3 is toggled twice and ends closed, while door 4 ends open."]]],
+ dist:"Each prime gives e + 1 choices of exponent; the count is odd only when every exponent is even, which is exactly what a square looks like, so only square doors are toggled an odd number of times."},
 
 {id:"n5k",chn:5,ref:"Theorem 5.7",title:"Euclid’s perfect numbers",method:"Direct computation",
  stmt:"If q = 2ᵏ⁺¹ − 1 is prime, then n = 2ᵏq is perfect.",given:"k ≥ 1 and q = 2ᵏ⁺¹ − 1 is prime (so q is odd)",
@@ -531,6 +542,28 @@ window.MW_NB=[
  kevin:["For 561 and a = 2 the list is 263, 166, 67, 1. What does it show?","67² ≡ 1 but 67 ≢ ±1, so 561 is not prime; and gcd(67 − 1, 561) = 33 is a factor.",[["561 is prime, because the list ends in 1.","For a prime, a −1 must come right before the first 1 (or the list starts at 1)."]]],
  dist:"The list ends at 1 by Fermat. If it does not start at 1, the entry just before the first 1 is a square root of 1 that is not 1, and on a prime clock that can only be minus one."},
 
+{id:"n8n",chn:8,ref:"Side quest",title:"Fermat by necklaces",method:"Count rows in groups of p",
+ stmt:"If p is prime and a ≥ 1, then p divides aᵖ − a.",given:"p is prime; rows of p beads, each bead one of a colours; turning a row moves every bead one place round",
+ steps:[
+  ["There are aᵖ rows, and exactly a of them use a single colour.","Each of the p beads has a choices, and choices multiply; a one-colour row is fixed by its colour",[["There are pᵃ rows.","Each of the p beads picks one of a colours: a · a ⋯ a = aᵖ."],["There are a · p rows.","Choices multiply: a choices for each of p beads gives aᵖ."]]],
+  ["Suppose two different turns of a non-constant row are equal. Then turning it by some k, with 0 < k < p, gives the same row.","If the turns by i and j agree, turning by j − i brings the row back",[["Suppose the row is a single colour.","The a one-colour rows are already counted; we look at the others."],["Suppose turning by p steps gives the same row.","Every row comes back after p steps; that is no contradiction."]]],
+  ["Then bead j has the colour of beads j + k, j + 2k, … (places on the p-clock), and these hops visit every bead.","gcd(k, p) = 1 because p is prime, so the multiples of k hit every mark of the p-clock (Theorem 6.5)",[["These hops visit only the beads k, 2k, … below p.","Places wrap round the p-clock, and since gcd(k, p) = 1 they reach every bead."],["These hops visit every bead, whatever the number of beads.","Not with 6 beads and k = 2: the hops stay on the even places."]]],
+  ["So all beads share one colour, against the choice of the row. So the p turns of a non-constant row are p different rows.","Contradiction: the row was chosen non-constant",[["So the row has at most p − 1 different turns.","The contradiction shows the opposite: all p turns differ."],["So every row has p different turns.","Not the one-colour rows: they have only one."]]],
+  ["The aᵖ − a non-constant rows split into necklaces of exactly p rows each, so p | aᵖ − a.","Every row lies in exactly one necklace (its own turns), and each necklace has p rows",[["So p | aᵖ.","The a one-colour rows do not come in groups of p: 2³ = 8 is not a multiple of 3."],["So aᵖ − a = p.","There can be many necklaces: 2⁵ − 2 = 30 = 6 · 5."]]]],
+ kevin:["With 6 beads and 2 colours, why does 6 not divide 2⁶ − 2 = 62?","6 is not prime: a row like red-blue-red-blue-red-blue comes back after 2 turns, so some necklaces have fewer than 6 rows.",[["It does: 62 is a multiple of 6.","62 = 6 · 10 + 2 leaves remainder 2."],["Because the count of one-colour rows changes.","There are still exactly 2 one-colour rows. The trouble is necklaces with fewer than 6 rows."]]],
+ dist:"Turning a row of p beads gives p different rows unless the row is one colour, so the other aᵖ − a rows come in groups of p."},
+
+{id:"n8b",chn:8,ref:"Side quest",title:"Fermat by the binomial theorem",method:"Induction on a",
+ stmt:"If p is prime, then aᵖ ≡ a (mod p) for every integer a ≥ 0.",given:"p is prime; a is an integer, a ≥ 0",
+ steps:[
+  ["For 0 < k < p, p divides C(p, k) = p!/(k!(p − k)!).","C(p, k) · k!(p − k)! = p!, and p divides p! but not k!(p − k)!, whose factors are all below p (Lemma 5.4)",[["p divides C(p, k) for every k from 0 to p.","C(p, 0) = C(p, p) = 1."],["n divides C(n, k) for every n, prime or not.","C(4, 2) = 6 is not a multiple of 4."]]],
+  ["(a + 1)ᵖ = aᵖ + C(p, 1)aᵖ⁻¹ + ⋯ + C(p, p − 1)a + 1.","Binomial theorem",[["(a + 1)ᵖ = aᵖ + 1.","That is true only on the p-clock; over the integers the middle terms are there."],["(a + 1)ᵖ = aᵖ + pa + 1.","There are p − 1 middle terms, not one."]]],
+  ["So (a + 1)ᵖ ≡ aᵖ + 1 (mod p).","Every middle term is a multiple of p (line 1), and the clock rules (Theorem 6.2)",[["So (a + 1)ᵖ ≡ a + 1 (mod p).","That needs aᵖ ≡ a, which is not known yet for this a."],["So (a + 1)ᵖ ≡ 1 (mod p).","The first term aᵖ survives."]]],
+  ["Base: 0ᵖ = 0. Step: if aᵖ ≡ a, then (a + 1)ᵖ ≡ aᵖ + 1 ≡ a + 1.","The line before, with the hypothesis aᵖ ≡ a",[["Base: 1ᵖ = p.","1ᵖ = 1."],["Step: if aᵖ ≡ a, then (a + 1)ᵖ ≡ a.","The + 1 stays: aᵖ + 1 ≡ a + 1."]]],
+  ["So aᵖ ≡ a (mod p) for every a ≥ 0.","Induction: true at 0, and passed from each a to a + 1",[["So aᵖ ≡ 1 (mod p) for every a ≥ 0.","That form needs p ∤ a: 0ᵖ = 0."],["So it holds only for the values of a we checked.","The step carries it from every a to a + 1, so it reaches every a ≥ 0."]]]],
+ kevin:["Where does the proof use that p is prime?","In line 1: for 4, C(4, 2) = 6 is not a multiple of 4, and indeed 2⁴ = 16 ≢ 2 (mod 4).",[["In the binomial theorem.","The binomial theorem holds for every exponent."],["In the induction.","Induction works for any exponent; the step breaks only because the middle terms survive."]]],
+ dist:"On a prime clock the middle terms of (a + 1)ᵖ vanish, so (a + 1)ᵖ ≡ aᵖ + 1, and adding 1 at a time carries aᵖ ≡ a from 0 to every a."},
+
 /* ---------- Chapter 9 ---------- */
 {id:"n9t",chn:9,ref:"Lemma 9.1",title:"One prime tide",method:"Fermat, with the multiples of p apart",
  stmt:"Let p be prime and ed ≡ 1 (mod p − 1), with e, d ≥ 1. Then m^(ed) ≡ m (mod p) for every integer m.",given:"p is prime; ed ≡ 1 (mod p − 1)",
@@ -650,5 +683,41 @@ window.MW_NB=[
   ["0 < u² + v² < 2p.","Not both 0; each square is below p",[["0 ≤ u² + v² ≤ p.","Each square is below p, so the sum is below 2p."],["u² + v² < p.","Then no multiple of p would fit."]]],
   ["So u² + v² = p.","The only multiple of p strictly between 0 and 2p",[["So u² + v² = 2p.","2p is not strictly below 2p."],["So u² + v² = p².","p² is far above 2p."]]]],
  kevin:["Where does the proof use p ≡ 1 (mod 4)?","Only in the first line: for p ≡ 3 (mod 4) there is no square root of −1 (Proposition 8.5).",[["In the box.","The box works for every prime."]]],
- dist:"A square root of −1 turns u ≡ xv into p | u² + v², and the box keeps u and v so small that the multiple can only be p itself."}
+ dist:"A square root of −1 turns u ≡ xv into p | u² + v², and the box keeps u and v so small that the multiple can only be p itself."},
+
+{id:"n10u",chn:10,ref:"Proposition 10.6",title:"One split only",method:"Multiply the two splits, then Euclid’s lemma",
+ stmt:"A prime p is a sum of two squares of positive integers in at most one way, apart from the order of the two squares.",given:"p is prime and p = a² + b² = c² + d² with a, b, c, d ≥ 1",
+ steps:[
+  ["(ac + bd)(ad + bc) = cd(a² + b²) + ab(c² + d²) = p(ab + cd).","Expand and regroup, then use a² + b² = c² + d² = p",[["(ac + bd)(ad + bc) = p².","Expanding gives a²cd + abc² + abd² + b²cd = p(ab + cd), not p² in general."],["(ac + bd)(ad + bc) = (ac − bd)² + (ad + bc)².","That sum of squares is p² (Lemma 10.1); the product of the two factors is p(ab + cd)."]]],
+  ["So p divides ac + bd or p divides ad + bc.","Euclid’s lemma for primes (Lemma 5.4)",[["So p divides both factors.","A prime that divides a product divides at least one factor, not always both."],["So ac + bd = p.","Too early: so far we only know that p divides one of the two factors."]]],
+  ["p² = (ac + bd)² + (ad − bc)² = (ad + bc)² + (ac − bd)², so ac + bd ≤ p and ad + bc ≤ p.","Two doors make a door (Lemma 10.1), with p² = (a² + b²)(c² + d²)",[["ac + bd ≤ p because a, b, c, d < √p.","That only gives ac + bd < 2p; Lemma 10.1 gives the sharper bound."],["ac + bd < p and ad + bc < p.","A factor can equal p: that is exactly what happens next."]]],
+  ["Say p | ac + bd (the other case is the same with c and d swapped). Then ac + bd = p, so (ad − bc)² = 0 and ad = bc.","The only positive multiple of p that is at most p is p, and then (ad − bc)² = p² − p²",[["Then ac + bd = 2p.","The line before says ac + bd ≤ p."],["Then ac + bd = 0.","a, b, c, d ≥ 1, so ac + bd is positive."]]],
+  ["gcd(a, b) = 1, so ad = bc gives a | c. In the same way gcd(c, d) = 1 gives c | a.","A common factor of a and b would divide a² + b² = p while being below p; then Euclid’s lemma (Lemma 4.1)",[["gcd(a, b) = p.","a and b are below √p, so p divides neither."],["ad = bc gives a = b.","Only the ratios match: a/b = c/d."]]],
+  ["So a = c, then b² = p − a² = d² and b = d: the two splits are the same.","Positive integers that divide each other are equal",[["So a = d and b = c.","Here a | c and c | a give a = c. The swapped order comes from the other case, p | ad + bc."],["So a = c, but b and d can differ.","b² = p − a² = p − c² = d²."]]]],
+ kevin:["Where does the proof use that p is prime?","In Euclid’s lemma and in gcd(a, b) = 1. For 65 = 1² + 8² = 4² + 7², the factors are 60 and 39, and 65 divides neither.",[["Nowhere: every sum of two squares splits in one way.","65 = 1² + 8² = 4² + 7² splits in two ways."],["Only in gcd(a, b) = 1.","Line 2 needs it too: Euclid’s lemma for primes."]]],
+ dist:"Multiply two splits of p and p divides one of the two mixed sums; Lemma 10.1 keeps that sum at most p, so it is p itself, and that forces the two splits to be the same."},
+
+{id:"n10q",chn:10,ref:"Theorem 10.7",title:"Which numbers are doors",method:"If: glue doors. Only if: a prime ≡ 3 (mod 4) leaves in pairs",
+ stmt:"A positive integer n is a sum of two squares if and only if every prime q ≡ 3 (mod 4) appears in the factorization of n to an even power.",given:"n is a positive integer, factored into primes (Theorem 5.5)",
+ steps:[
+  ["If: write n = s²r, where r is a product of 2’s and primes ≡ 1 (mod 4).","Every prime ≡ 3 (mod 4) has an even exponent, so it all fits in s²",[["If: write n = s² + r.","We need a product, so that Lemma 10.1 can glue the pieces."],["If: n itself is a product of primes ≡ 1 (mod 4).","n may also contain 2 and squares of primes ≡ 3 (mod 4), like 9."]]],
+  ["Each prime factor of r is a sum of two squares: 2 = 1² + 1², and each prime ≡ 1 (mod 4).","The door opens (Theorem 10.5)",[["Each prime factor of r is a perfect square.","A prime is never a perfect square; 5 = 1² + 2² is a sum of two."],["Only the primes ≡ 1 (mod 4) split; 2 does not.","2 = 1² + 1²."]]],
+  ["So r = a² + b² for some integers a, b.","Two doors make a door (Lemma 10.1), once for each prime factor (and 1 = 1² + 0²)",[["So r = a² + b² only if r is prime.","Lemma 10.1 glues any number of doors: 5 · 13 = 65 = 1² + 8²."],["So r is a perfect square.","5 is not a square, but it is a sum of two."]]],
+  ["Then n = s²(a² + b²) = (sa)² + (sb)².","Distributive law",[["Then n = (s + a)² + b².","s² multiplies both squares."],["Then n = s² + a² + b².","n = s²r is a product, not a sum."]]],
+  ["Only if: let n = a² + b² and q ≡ 3 (mod 4) a prime with q | n. If q ∤ b, then with b′ the inverse of b, (ab′)² ≡ −1 (mod q).","Who can be undone (Theorem 6.5), then multiply a² ≡ −b² by b′²",[["Only if: q divides a or b, because q is prime.","Euclid’s lemma is about products, and a² + b² is a sum."],["If q ∤ b, then (ab′)² ≡ 1 (mod q).","a² ≡ −b², so the square is −1."]]],
+  ["That is impossible, so q | b, then q | a, and q² | a² + b².","The square root of −1 exists only on prime clocks ≡ 1 (mod 4) (Corollary 10.3), then Lemma 5.4",[["So q | b, and nothing more follows.","q | b and q | a² + b² give q | a², so q | a (Lemma 5.4), and q² divides the sum."],["That is impossible, so q ∤ a² + b².","The contradiction rules out q ∤ b, not the hypothesis q | n."]]],
+  ["(a/q)² + (b/q)² = n/q². Repeat until q is gone: q leaves n in pairs, so its exponent is even.","Divide both sides by q²; each round lowers q’s exponent by 2",[["So q appears in n exactly twice.","It may appear 4, 6, … times: 81 = 0² + 9²."],["So q never divides n.","9 = 0² + 3² is a sum of two squares and 3 | 9."]]]],
+ kevin:["Is 90 = 2 · 3² · 5 a sum of two squares?","Yes: the only prime ≡ 3 (mod 4) is 3, to the power 2, and 90 = 3² + 9².",[["No: 3 divides 90 and 3 is not a sum of two squares.","3 divides 90 to the power 2, an even power: 90 = 3² + 9²."],["No: 90 is even.","2 = 1² + 1², and 90 = 3² + 9²."]]],
+ dist:"Doors multiply, so 2, the primes in the Book and squares build every allowed n; and a prime ≡ 3 (mod 4) can divide a sum of two squares only by dividing both, so it leaves in pairs."},
+
+{id:"n10z",chn:10,ref:"Side quest",title:"The windmill",method:"A map that undoes itself, with one fixed triple",
+ stmt:"Every prime p = 4k + 1 is a sum of two squares (Zagier’s one-sentence proof).",given:"p = 4k + 1 is prime; S is the set of triples of positive integers (x, y, z) with x² + 4yz = p; the windmill map sends S to itself, undoes itself, and fixes only (1, 1, k)",
+ steps:[
+  ["S is finite and not empty.","x² < p and 4yz < p bound x, y and z; and 1 + 4 · 1 · k = p puts (1, 1, k) in S",[["S is infinite.","x, y, z are positive and x² + 4yz = p bounds each of them."],["S is empty.","(1, 1, k) is in S: 1 + 4k = p."]]],
+  ["The windmill pairs each triple other than (1, 1, k) with a different triple.","A map that undoes itself sends t to t′ and t′ back to t, and t′ ≠ t when t is not fixed",[["The windmill pairs every triple with itself.","Only a fixed triple is its own partner, and there is just one."],["The windmill pairs (1, 1, k) with (1, k, 1).","(1, 1, k) is fixed: it has no partner."]]],
+  ["So S has an odd number of elements.","Pairs plus one fixed triple: 2m + 1",[["So S has an even number of elements.","The fixed triple is left over."],["So S has exactly one element.","Only one triple is fixed; the others come in pairs."]]],
+  ["The swap (x, y, z) ↦ (x, z, y) also sends S to itself and undoes itself, so it fixes an odd number of triples: at least one.","An odd set cannot be split completely into pairs",[["The swap fixes no triple.","Then S would split into pairs, and S is odd."],["The swap fixes exactly the triple (1, 1, k).","Only when k = 1. The swap fixes the triples with y = z."]]],
+  ["A triple fixed by the swap has y = z, so p = x² + 4y² = x² + (2y)².","Fixed by the swap means (x, z, y) = (x, y, z)",[["A fixed triple has x = y, so p = x² + 4xz.","The swap keeps x and exchanges y and z."],["So p = x² + 2y².","4y² = (2y)²."]]]],
+ kevin:["Where does the proof use that p = 4k + 1 is prime?","In the facts given about the windmill: (1, 1, k) is in S because p = 4k + 1, and it is the only fixed triple because a fixed triple has p = x(x + 4z), which forces x = 1 when p is prime.",[["Nowhere: the argument works for every number.","For 21 = 4 · 5 + 1 the windmill fixes two triples, (1, 1, 5) and (3, 3, 1), and 21 is not a sum of two squares."]]],
+ dist:"A map that undoes itself with a single fixed triple shows the set is odd; then the simple swap must also have a fixed triple, and that triple is the split."}
 ];
