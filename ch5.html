@@ -132,7 +132,7 @@
 <div class="box thm"><h3>Theorem 5.2 (Euclid: the peaks never run out)</h3>
 <p style="margin:0">There are infinitely many primes.</p></div>
 <div class="pf"><p><b>Proof.</b> Take any finite list of primes <i class="v">p</i><sub>1</sub>, …, <i class="v">p</i><sub>k</sub>, and let <i class="v">N</i> = <i class="v">p</i><sub>1</sub><i class="v">p</i><sub>2</sub>⋯<i class="v">p</i><sub>k</sub> + 1. By Lemma 5.1, some prime <i class="v">q</i> divides <i class="v">N</i>. If <i class="v">q</i> were on the list, it would divide both <i class="v">N</i> and the product, so it would divide their difference, 1. No prime divides 1. So <i class="v">q</i> is a prime missing from the list. No finite list holds every prime.</p></div>
-<p class="adv-bar"><button class="adv-open n" aria-controls="adv-primes" aria-expanded="false">See another proof</button></p>
+<p class="adv-bar" id="see-primes"><button class="adv-open n" aria-controls="adv-primes" aria-expanded="false">See another proof</button></p>
 <div class="adv" data-adv="primes" id="adv-primes" hidden></div>
 <p><b>Careful:</b> the proof does not say <i class="v">N</i> is prime. 2·3·5·7·11·13 + 1 = 30031 = 59 · 509. It only says <i class="v">N</i>'s prime divisors are new.</p>
 </div>
@@ -163,7 +163,7 @@
 <p style="margin:0">Every integer <i class="v">n</i> &gt; 1 is a product of primes, and this product is unique apart from the order of the factors.</p></div>
 <div class="pf"><p><b>Existence.</b> Strong induction. If <i class="v">n</i> is prime, we are done. Otherwise <i class="v">n</i> = <i class="v">ab</i> with 1 &lt; <i class="v">a</i>, <i class="v">b</i> &lt; <i class="v">n</i>; both are products of primes by the induction hypothesis, so <i class="v">n</i> is too.</p>
 <p><b>Uniqueness.</b> Suppose some number has two different prime factorizations, and let <i class="v">n</i> be the smallest such number: <i class="v">n</i> = <i class="v">p</i><sub>1</sub>⋯<i class="v">p</i><sub>r</sub> = <i class="v">q</i><sub>1</sub>⋯<i class="v">q</i><sub>s</sub>. The prime <i class="v">p</i><sub>1</sub> divides the product of the <i class="v">q</i>'s, so by Lemma 5.4 it divides some <i class="v">q</i><sub>j</sub>. Since <i class="v">q</i><sub>j</sub> is prime, <i class="v">p</i><sub>1</sub> = <i class="v">q</i><sub>j</sub>. Cancel it from both sides: <i class="v">n</i>/<i class="v">p</i><sub>1</sub> is smaller than <i class="v">n</i> and still has two different factorizations. That contradicts the choice of <i class="v">n</i>.</p></div>
-<p class="adv-bar"><button class="adv-open n" aria-controls="adv-fta" aria-expanded="false">See another proof</button></p>
+<p class="adv-bar" id="see-fta"><button class="adv-open n" aria-controls="adv-fta" aria-expanded="false">See another proof</button></p>
 <div class="adv" data-adv="fta" id="adv-fta" hidden></div>
 </div>
 <div>
