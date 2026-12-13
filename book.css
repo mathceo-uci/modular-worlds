@@ -327,7 +327,7 @@ body.mw-gripping{cursor:nwse-resize;user-select:none}
 .adv-fig .b1{fill:var(--ember)}
 .adv-fig .b0{fill:var(--bg);stroke:var(--sea);stroke-width:1.6}
 .adv-fig text{fill:var(--ink);font-family:Roboto,sans-serif;white-space:pre}
-.adv-fig .lb{font-size:14px;font-weight:500}.adv-fig .sm{font-size:11px;fill:var(--mute)}.adv-fig .big{font-size:22px}
+.adv-fig .lb{font-size:14px;font-weight:500}.adv-fig .sm{font-size:12.5px;fill:var(--mute)}.adv-fig .big{font-size:22px}
 .adv-fig .bx{fill:none;stroke:var(--brass);stroke-width:1.5}.adv-fig .dash{stroke-dasharray:5 4;stroke:var(--mute)}
 .adv-fig .st{fill:var(--sea-soft);stroke:var(--sea);stroke-width:1}
 .adv-fig .ring{fill:var(--brass-soft);stroke:var(--brass);stroke-width:2;stroke-dasharray:4 3}
@@ -338,3 +338,6 @@ body.mw-gripping{cursor:nwse-resize;user-select:none}
 .adv-fig .ov.in{animation:advIn .6s ease}
 @keyframes advIn{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.adv-fig .r,.adv-fig .rows{transition:none}.adv-fig .ov.in{animation:none}}
+.adv-fig .tl{fill:var(--sea-soft);stroke:var(--sea);stroke-width:1.2}.adv-fig .tl.on{fill:var(--brass-soft);stroke:var(--brass);stroke-width:3}
+.adv-fig .ax{stroke:var(--mute);stroke-width:1.5}.adv-fig .shade{fill:var(--panel);stroke:var(--mute);stroke-dasharray:3 3}
+.adv-fig .big2{font-size:18px}

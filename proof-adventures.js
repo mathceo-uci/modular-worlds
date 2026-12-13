@@ -195,6 +195,290 @@ ADV.fermat.draw = (function(){
  return {init, show};
 })();
 
+/* ---------- helpers for simple pictures (a fresh overlay at each step) ---------- */
+const T_ = (x, y, t, a = '') => `<text x="${x}" y="${y}" ${a}>${t}</text>`;
+const SUP = t => `<tspan baseline-shift="super" font-size="70%">${t}</tspan>`;
+const SUB = t => `<tspan baseline-shift="sub" font-size="70%">${t}</tspan>`;
+const C = 'text-anchor="middle"';
+const simpleFig = (vb, over) => ({
+ init(svg){ svg.setAttribute('viewBox', vb); svg.innerHTML = '<g class="ov"></g>'; },
+ show(svg, key){ const ov = svg.querySelector('.ov'); ov.innerHTML = over(key); ov.classList.remove('in'); ov.getBoundingClientRect(); ov.classList.add('in'); }
+});
+const tile = (x, y, w, h, t, cls = 'tl', tcls = 'lb') => `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>` + T_(x + w / 2, y + h / 2 + 5, t, `class="${tcls}" ${C}`);
+
+/* ---------- Theorem 3.2, Bézout (book proof: the smallest positive ax + by) ---------- */
+ADV.bezout = {
+ thm: 'Theorem 3.2',
+ routes: {eu: 'by running Euclid’s algorithm backwards'},
+ start: 's0',
+ nodes: {
+  s0: {q: 'The book took the smallest positive value of $ax + $by. Pick another way to show that gcd($a, $b) = $ax + $by for some integers $x, $y.',
+   ch: [
+    {t: 'Use the clock: on the $b-clock some multiple of $a lands on 1.', dead: 'Circular, and too narrow. That some multiple of $a lands on 1 is Theorem 6.5, and the book proves Theorem 6.5 with Bézout. Besides, it only covers gcd($a, $b) = 1.'},
+    {t: 'Run Euclid’s algorithm, then climb back up its divisions.', go: 'e1', route: 'eu'},
+    {t: 'Try $x = 0, 1, 2, … until $ax + $by works.', dead: 'A search finds $x = 3, $y = −7 for 26 and 11, but it does not prove that a pair exists for every $a and $b, and it never tells you when to stop. You need an argument that $x and $y exist.'}
+   ]},
+  e1: {q: 'Euclid’s algorithm divides again and again. What stays the same at each division $a = $qb + $r?',
+   ch: [
+    {t: 'The remainders: they stay the same size.', dead: 'The remainders shrink every time (0 ≤ $r &lt; $b); that is why the algorithm stops. What stays the same is the gcd.'},
+    {t: 'The gcd: gcd($a, $b) = gcd($b, $r).', go: 'e2',
+     line: 'If $b = 0, then gcd($a, $b) = |$a| = $a · (±1) + $b · 0. Otherwise run Euclid’s algorithm on $r₀ = |$a| and $r₁ = |$b|: $r<sub>$i−1</sub> = $q<sub>$i</sub>$r<sub>$i</sub> + $r<sub>$i+1</sub>, until a remainder is 0. Each division keeps the gcd (Lemma 3.1), so the last nonzero remainder $r<sub>$n</sub> is gcd($a, $b).'}
+   ]},
+  e2: {q: 'Each remainder comes from the two numbers before it. How will you get from $r<sub>$n</sub> back to $a and $b?',
+   ch: [
+    {t: 'Go down: show that every remainder, one after another, is a combination $ax + $by.', go: 'e3',
+     line: 'Every $r<sub>$i</sub> is a combination $ax + $by with integers $x, $y. This holds for $r₀ = |$a| and $r₁ = |$b|; and if it holds for $r<sub>$i−1</sub> and $r<sub>$i</sub>, then $r<sub>$i+1</sub> = $r<sub>$i−1</sub> − $q<sub>$i</sub>$r<sub>$i</sub> is a combination minus a multiple of a combination, which is again a combination (strong induction).'},
+    {t: 'Add up all the divisions.', dead: 'Adding the equations mixes quotients and remainders and says nothing about the gcd. Use each division to rewrite one remainder.'},
+    {t: 'Go up: start from the last division and replace remainders one at a time.', go: 'e3', fig: 'up',
+     line: 'Climb back up: $r<sub>$n</sub> = $r<sub>$n−2</sub> − $q<sub>$n−1</sub>$r<sub>$n−1</sub>. Replace $r<sub>$n−1</sub> by $r<sub>$n−3</sub> − $q<sub>$n−2</sub>$r<sub>$n−2</sub>, then $r<sub>$n−2</sub>, and so on. After each replacement the expression is (integer) · $r<sub>$i−1</sub> + (integer) · $r<sub>$i</sub> with a smaller $i, and the climb ends with (integer) · $r₀ + (integer) · $r₁, that is, $ax + $by.'}
+   ]},
+  e3: {q: 'So gcd($a, $b) = $r<sub>$n</sub> = $ax + $by. The theorem also says gcd($a, $b) is the smallest positive value of $ax + $by. Why?',
+   ch: [
+    {t: 'Every common divisor of $a and $b divides every $ax + $by.', go: 'END',
+     line: 'So gcd($a, $b) = $ax + $by for some integers $x, $y. Finally, gcd($a, $b) divides $a and $b, so it divides every $ax + $by; a positive multiple of gcd($a, $b) is at least gcd($a, $b), which is itself one of the values. So it is the smallest positive one.'},
+    {t: 'Because the smallest positive value of $ax + $by is always 1.', dead: 'Not when gcd($a, $b) &gt; 1: 6$x + 10$y is always even, so it is never 1. Its smallest positive value is 2 = gcd(6, 10).'}
+   ]}
+ },
+ figs: {e1: 'down', e2: 'combo', e3: 'done'},
+ caps: {
+  down: 'Euclid’s algorithm on 26 and 11: the last nonzero remainder is gcd(26, 11) = 1.',
+  combo: 'Going down, each remainder is a combination of 26 and 11: 4 = 26 − 2 · 11, 3 = −2 · 26 + 5 · 11, 1 = 3 · 26 − 7 · 11.',
+  up: 'Climbing back up for 26 and 11: 1 = 4 − 3 = 3 · 4 − 11 = 3 · 26 − 7 · 11.',
+  done: 'gcd(26, 11) = 1 = 3 · 26 − 7 · 11, and every 26x + 11y is a multiple of 1.'
+ },
+ draw: simpleFig('0 0 560 200', key => {
+  const rows = ['26 = 2 · 11 + 4', '11 = 2 · 4 + 3', '4 = 1 · 3 + 1', '3 = 3 · 1 + 0'];
+  let o = T_(14, 18, 'Example: a = 26, b = 11', 'class="sm"');
+  if(key === 'down') o += rows.map((r, i) => T_(60, 50 + i * 36, r, 'class="lb big2"')).join('') + `<rect class="ring" x="310" y="${50 + 2 * 36 - 22}" width="190" height="32" rx="8"/>` + T_(405, 50 + 2 * 36, 'gcd = 1', `class="lb" ${C}`) + T_(200, 50 + 3 * 36, '← remainder 0: stop', 'class="sm"');
+  if(key === 'combo'){
+   const c = ['4 = 26 − 2 · 11', '3 = 11 − 2 · 4 = −2 · 26 + 5 · 11', '1 = 4 − 3 = 3 · 26 − 7 · 11'];
+   o += rows.slice(0, 3).map((r, i) => T_(14, 50 + i * 44, r, 'class="sm"') + T_(150, 50 + i * 44, '→  ' + c[i], 'class="lb"')).join('') + T_(150, 186, 'each line uses the two lines above it', 'class="sm"');
+  }
+  if(key === 'up'){
+   const c = ['1 = 4 − 1 · 3', '  = 4 − (11 − 2 · 4) = 3 · 4 − 11', '  = 3 · (26 − 2 · 11) − 11 = 3 · 26 − 7 · 11'];
+   o += c.map((r, i) => T_(60, 60 + i * 44, r, 'class="lb"')).join('') + T_(470, 60, '↑ 4 = 1 · 3 + 1', 'class="sm"') + T_(470, 104, '↑ 11 = 2 · 4 + 3', 'class="sm"') + T_(470, 148, '↑ 26 = 2 · 11 + 4', 'class="sm"');
+  }
+  if(key === 'done') o += T_(280, 86, 'gcd(26, 11) = 1 = 3 · 26 − 7 · 11', `class="lb big" ${C}`) + T_(280, 126, 'check: 78 − 77 = 1 ✓', `class="lb" ${C}`) + T_(280, 166, 'every 26x + 11y is a multiple of gcd(26, 11)', `class="sm" ${C}`);
+  return o;
+ })
+};
+
+/* ---------- Theorem 5.2, infinitely many primes (book proof: Euclid's p₁⋯p_k + 1) ---------- */
+ADV.primes = {
+ thm: 'Theorem 5.2',
+ routes: {fa: 'with factorials', sa: 'with neighbours'},
+ start: 's0',
+ nodes: {
+  s0: {q: 'The book multiplied a list of primes and added 1. Pick another way to show that the primes never run out.',
+   ch: [
+    {t: 'Use a factorial: look at $N! + 1.', go: 'f1', route: 'fa'},
+    {t: 'Find a formula that always gives primes, like $n² + $n + 41.', dead: 'Formulas like that break: $n = 40 gives 40² + 40 + 41 = 1681 = 41². You don’t need to build primes, only to show there is always one more.'},
+    {t: 'Use neighbours: $n and $n + 1 share no prime, so multiply them and repeat.', go: 'd1', route: 'sa'}
+   ]},
+  f1: {q: 'You want a prime bigger than any given $N. What do you know about $N! + 1?',
+   ch: [
+    {t: '$N! + 1 is prime.', dead: 'Not always: 4! + 1 = 25 = 5². Like Euclid’s numbers, $N! + 1 need not be prime; you will only need its prime divisors.'},
+    {t: 'Each of 2, 3, …, $N divides $N!, so each leaves remainder 1 in $N! + 1.', go: 'f2',
+     line: 'Let $N ≥ 1 be any integer. Each of 2, 3, …, $N divides $N! = 1 · 2 ⋯ $N, so each of them leaves remainder 1 when it divides $N! + 1, and none of them divides $N! + 1.'}
+   ]},
+  f2: {q: 'Take a prime divisor $q of $N! + 1. Where does it sit?',
+   ch: [
+    {t: '$q = $N + 1.', dead: '4! + 1 = 25 has the prime divisor 5 = 4 + 1, but 6! + 1 = 721 = 7 · 103, and 103 is far beyond 7. All you know is that $q is bigger than $N.'},
+    {t: '$q &gt; $N, since no number from 2 to $N divides $N! + 1.', go: 'f3',
+     line: 'Since $N! + 1 &gt; 1, it has a prime divisor $q (Lemma 5.1). By the line above, $q is not one of 2, 3, …, $N, so $q &gt; $N.'}
+   ]},
+  f3: {q: 'Finish: why do the primes never run out?',
+   ch: [
+    {t: 'For every $N there is a prime bigger than $N.', go: 'END',
+     line: 'So for every $N there is a prime bigger than $N: no prime is the largest, and there are infinitely many primes.'},
+    {t: '$N! + 1 is a new prime, so the list grows by one each time.', dead: '$N! + 1 itself may not be prime (25 = 5²). What is new is its prime divisor $q.'}
+   ]},
+  d1: {q: 'What can $n and $n + 1 have in common?',
+   ch: [
+    {t: 'No prime: a prime dividing both would divide their difference, 1.', go: 'd2',
+     line: 'Two neighbours $n and $n + 1 share no prime divisor: a prime dividing both would divide ($n + 1) − $n = 1.'},
+    {t: 'The prime 2, since one of them is even.', dead: 'One of them is even, but not both: 6 and 7 share no divisor except 1.'}
+   ]},
+  d2: {q: 'Build a chain: $n₁ = 2, $n₂ = $n₁($n₁ + 1), $n₃ = $n₂($n₂ + 1), … How many different primes divide $n<sub>$k</sub>?',
+   ch: [
+    {t: 'Exactly $k, and every $n<sub>$k</sub> + 1 is prime.', dead: '$n₃ + 1 = 43 is prime, but $n₄ + 1 = 1807 = 13 · 139. You only know that each step brings at least one new prime.'},
+    {t: 'At least $k: $n<sub>$k+1</sub> keeps the primes of $n<sub>$k</sub> and gets a new one from $n<sub>$k</sub> + 1.', go: 'd3',
+     line: 'Let $n₁ = 2 and $n<sub>$k+1</sub> = $n<sub>$k</sub>($n<sub>$k</sub> + 1). By induction, $n<sub>$k</sub> has at least $k different prime divisors: $n₁ = 2 has one, and $n<sub>$k+1</sub> is divisible by every prime of $n<sub>$k</sub> and by a prime of $n<sub>$k</sub> + 1 (Lemma 5.1), which is new by the line above.'}
+   ]},
+  d3: {q: 'Finish.',
+   ch: [
+    {t: '$n<sub>$k</sub> grows very fast, so there must be many primes.', dead: 'Growing fast is not enough: 2, 4, 8, 16, … grows fast and uses only the prime 2. What matters is that each step brings a new prime.'},
+    {t: 'For every $k there are at least $k different primes.', go: 'END',
+     line: 'So for every $k there are at least $k different primes, and there are infinitely many primes.'}
+   ]}
+ },
+ figs: {f1: 'rem', f2: 'big', d1: 'nb', d2: 'chain'},
+ caps: {
+  rem: 'Example N = 6: each of 2, 3, 4, 5, 6 leaves remainder 1 in 6! + 1 = 721.',
+  big: '721 = 7 · 103: both of its prime divisors are bigger than 6.',
+  nb: 'Neighbours share no prime: 42 = 2 · 3 · 7 and 43 = 43.',
+  chain: 'Each step keeps the old primes and adds at least one new one: 2, 6, 42, 1806 = 2 · 3 · 7 · 43.'
+ },
+ draw: simpleFig('0 0 560 200', key => {
+  let o = '';
+  if(key === 'rem'){
+   o += T_(280, 30, '6! + 1 = 720 + 1 = 721', `class="lb big" ${C}`);
+   [2, 3, 4, 5, 6].forEach((d, i) => { o += tile(30 + i * 104, 60, 92, 60, `÷ ${d}`) + T_(76 + i * 104, 145, `721 = ${d} · ${720 / d} + 1`, `class="sm" ${C}`) + T_(76 + i * 104, 168, 'remainder 1', `class="sm" ${C}`); });
+  }
+  if(key === 'big'){
+   const X = v => 30 + v * 4.8;
+   o += `<line class="ax" x1="${X(0)}" y1="110" x2="${X(108)}" y2="110"/>` + `<rect class="shade" x="${X(0)}" y="96" width="${X(6) - X(0)}" height="28"/>`;
+   for(let v = 0; v <= 105; v += 15) o += `<line class="ax" x1="${X(v)}" y1="104" x2="${X(v)}" y2="116"/>` + T_(X(v), 140, String(v), `class="sm" ${C}`);
+   o += T_(X(3), 84, '2 … 6: none', `class="sm" ${C}`) + `<circle class="mk on" cx="${X(7)}" cy="110" r="9"/>` + T_(X(7), 64, '7', `class="lb" ${C}`) + `<circle class="mk on" cx="${X(103)}" cy="110" r="9"/>` + T_(X(103), 64, '103', `class="lb" ${C}`) + T_(280, 182, '721 = 7 · 103', `class="lb" ${C}`);
+  }
+  if(key === 'nb'){
+   o += tile(70, 50, 180, 56, '42 = 2 · 3 · 7') + tile(310, 50, 180, 56, '43 = 43') + T_(280, 84, '|', `class="lb" ${C}`) + T_(280, 150, 'a prime dividing both would divide 43 − 42 = 1', `class="lb" ${C}`);
+  }
+  if(key === 'chain'){
+   const ch = [[2, [2]], [6, [2, 3]], [42, [2, 3, 7]], [1806, [2, 3, 7, 43]]];
+   ch.forEach(([n, ps], i) => { const y = 24 + i * 44;
+    o += T_(20, y + 22, `n${SUB(i + 1)} = ${n}`, 'class="lb"');
+    ps.forEach((p, j) => { const last = j === ps.length - 1 && i > 0; o += `<circle class="${last ? 'mk on' : 'mk'}" cx="${190 + j * 60}" cy="${y + 16}" r="17"/>` + T_(190 + j * 60, y + 21, String(p), `class="lb" ${C}`); if(last) o += T_(190 + j * 60 + 26, y + 6, 'new', 'class="sm"'); });
+   });
+  }
+  return o;
+ })
+};
+
+/* ---------- Theorem 5.5, unique factorization (book proof: Euclid's lemma, Lemma 5.4) ---------- */
+ADV.fta = {
+ thm: 'Theorem 5.5',
+ routes: {zr: 'of uniqueness, without Euclid’s lemma'},
+ start: 's0',
+ nodes: {
+  s0: {q: 'The book proved uniqueness with Euclid’s lemma (Lemma 5.4), which came from Bézout. Can you prove it without that lemma? Pick a way in.',
+   ch: [
+    {t: 'Check every number up to a million on a computer.', dead: 'A million numbers are not all numbers. And the Hilbert Market shows that uniqueness can really fail (441 = 9 · 49 = 21 · 21), so it needs a proof.'},
+    {t: 'Take the smallest number with two factorizations, and build an even smaller one.', go: 'z1', route: 'zr'},
+    {t: 'Use Lemma 5.4 after all, in a different order.', dead: 'That would be the book’s proof again. The challenge here is to do without Euclid’s lemma.'}
+   ]},
+  z1: {q: 'Let $n be the smallest number with two different prime factorizations, $n = $p₁⋯$p<sub>$r</sub> = $q₁⋯$q<sub>$s</sub>. Can the two lists share a prime?',
+   ch: [
+    {t: 'No: a shared prime could be cancelled, leaving a smaller number with two factorizations.', go: 'z2',
+     line: 'Suppose some integer has two different prime factorizations, and let $n be the smallest: $n = $p₁⋯$p<sub>$r</sub> = $q₁⋯$q<sub>$s</sub>. No prime is on both lists: otherwise cancel it, and $n divided by that prime is a smaller number with two different factorizations.'},
+    {t: 'Yes, they could share all their primes.', dead: 'If the lists have the same primes the same number of times, the factorizations are the same. And sharing even one prime lets you cancel it and get a smaller counterexample.'}
+   ]},
+  z2: {q: 'List the primes from smallest to largest on each side, and say $p₁ &lt; $q₁. What smaller number will you build?',
+   ch: [
+    {t: '$n − 1.', dead: '$n − 1 is smaller, but it has nothing to do with the two factorizations of $n. Build a number from them, so that $p₁ still divides it.'},
+    {t: '$m = $n − $p₁$q₂⋯$q<sub>$s</sub>.', go: 'z3',
+     line: 'A prime has only one factorization, so $r, $s ≥ 2. Order each list from smallest to largest, and say $p₁ &lt; $q₁ (they are different primes). Let $m = $n − $p₁$q₂⋯$q<sub>$s</sub>. Then $m = ($q₁ − $p₁)$q₂⋯$q<sub>$s</sub>, so 0 &lt; $m &lt; $n, and also $m = $p₁($p₂⋯$p<sub>$r</sub> − $q₂⋯$q<sub>$s</sub>).'}
+   ]},
+  z3: {q: '$m &lt; $n, so $m has only one factorization. What does it tell you?',
+   ch: [
+    {t: '$p₁ divides $m, so $p₁ | $q₁ − $p₁ by Lemma 5.4.', dead: 'That is Euclid’s lemma, which this proof avoids. Use instead that $m, being smaller than $n, has only one factorization.'},
+    {t: '$p₁ is in the factorization of $m, so it is among the factors of $q₁ − $p₁.', go: 'z4',
+     line: 'Since $m &lt; $n, $m has only one factorization. From $m = $p₁(⋯), the prime $p₁ is in it. From $m = ($q₁ − $p₁)$q₂⋯$q<sub>$s</sub>, that same factorization is the factorization of $q₁ − $p₁ followed by $q₂, …, $q<sub>$s</sub>. The prime $p₁ is none of the $q<sub>$j</sub>, so it is among the prime factors of $q₁ − $p₁, and $p₁ | $q₁ − $p₁.'}
+   ]},
+  z4: {q: 'Finish.',
+   ch: [
+    {t: 'Then $p₁ | $q₁, so $p₁ = $q₁: a prime on both lists.', go: 'END',
+     line: 'Then $p₁ divides ($q₁ − $p₁) + $p₁ = $q₁. Since $q₁ is prime, $p₁ = $q₁, a prime on both lists. That contradiction shows no integer has two different factorizations.'},
+    {t: 'Then $p₁ = $q₁ − $p₁.', dead: 'Dividing is not being equal: 3 divides 6, but 3 ≠ 6. Add $p₁ back instead.'}
+   ]}
+ },
+ figs: {z1: 'rows', z2: 'take', z3: 'one', z4: 'clash'},
+ caps: {
+  rows: 'The smallest bad number, factored two ways: no prime can be on both rows.',
+  take: 'Take away p₁q₂⋯qₛ: what is left, m = (q₁ − p₁)q₂⋯qₛ, is smaller than n, and p₁ still divides it.',
+  one: 'm has only one factorization. p₁ is in it and is not any q, so p₁ sits among the factors of q₁ − p₁.',
+  clash: 'p₁ divides q₁ − p₁ and p₁, so it divides q₁: p₁ = q₁, a prime on both rows.'
+ },
+ draw: simpleFig('0 0 560 200', key => {
+  const P = (x, y, w, t, on) => tile(x, y, w, 40, t, on ? 'tl on' : 'tl');
+  const v = s => `<tspan font-style="italic">${s}</tspan>`;
+  let o = '';
+  if(key === 'rows'){
+   o += T_(14, 54, `${v('n')} =`, 'class="lb big"') + P(70, 28, 90, `${v('p')}${SUB(1)}`) + P(166, 28, 110, `${v('p')}${SUB(2)}`) + P(282, 28, 70, '…') + P(358, 28, 150, `${v('p')}${SUB(v('r'))}`);
+   o += T_(14, 124, `${v('n')} =`, 'class="lb big"') + P(70, 98, 150, `${v('q')}${SUB(1)}`) + P(226, 98, 70, '…') + P(302, 98, 206, `${v('q')}${SUB(v('s'))}`) + T_(280, 176, 'no prime on both rows (a shared one could be cancelled)', `class="sm" ${C}`);
+  }
+  if(key === 'take'){
+   o += T_(14, 46, `${v('n')} =`, 'class="lb"') + P(70, 22, 150, `${v('q')}${SUB(1)}`) + P(226, 22, 282, `${v('q')}${SUB(2)} ⋯ ${v('q')}${SUB(v('s'))}`);
+   o += T_(14, 104, '−', 'class="lb big"') + P(70, 80, 90, `${v('p')}${SUB(1)}`, 1) + P(226, 80, 282, `${v('q')}${SUB(2)} ⋯ ${v('q')}${SUB(v('s'))}`);
+   o += T_(14, 162, `${v('m')} =`, 'class="lb"') + P(70, 138, 150, `${v('q')}${SUB(1)} − ${v('p')}${SUB(1)}`) + P(226, 138, 282, `${v('q')}${SUB(2)} ⋯ ${v('q')}${SUB(v('s'))}`);
+  }
+  if(key === 'one'){
+   o += T_(14, 62, `${v('m')} =`, 'class="lb big"') + `<rect class="bx" x="66" y="30" width="200" height="52" rx="10"/>` + P(74, 36, 60, '·') + P(140, 36, 60, `${v('p')}${SUB(1)}`, 1) + P(206, 36, 54, '·') + P(272, 36, 236, `${v('q')}${SUB(2)} ⋯ ${v('q')}${SUB(v('s'))}`);
+   o += T_(166, 104, `factors of ${v('q')}${SUB(1)} − ${v('p')}${SUB(1)}`, `class="sm" ${C}`) + T_(390, 104, `no ${v('p')}${SUB(1)} here`, `class="sm" ${C}`) + T_(280, 160, `${v('p')}${SUB(1)} | ${v('q')}${SUB(1)} − ${v('p')}${SUB(1)}`, `class="lb big" ${C}`);
+  }
+  if(key === 'clash') o += T_(280, 70, `${v('p')}${SUB(1)} | (${v('q')}${SUB(1)} − ${v('p')}${SUB(1)}) + ${v('p')}${SUB(1)} = ${v('q')}${SUB(1)}`, `class="lb big" ${C}`) + T_(280, 120, `${v('p')}${SUB(1)} = ${v('q')}${SUB(1)}  ✗  but no prime is on both rows`, `class="lb" ${C}`) + T_(280, 166, 'so there is no smallest bad number, and no bad number at all', `class="sm" ${C}`);
+  return o;
+ })
+};
+
+/* ---------- Theorem 7.2, Chinese Remainder Theorem (book: build it, count it) ---------- */
+ADV.crt = {
+ thm: 'Theorem 7.2',
+ routes: {st: 'by stepping along one clock'},
+ start: 's0',
+ nodes: {
+  s0: {q: 'The book built a solution with Bézout and counted the cells of the tower. Pick a third way.',
+   ch: [
+    {t: 'Multiply the two congruences: $x² ≡ $ab (mod $mn).', dead: 'Congruences on different clocks don’t multiply like that. With $m = 3, $n = 5, $a = 2, $b = 4 the solution is 14, but 14² = 196 ≡ 1 (mod 15), not 8.'},
+    {t: 'Add them: 2$x ≡ $a + $b (mod $m + $n).', dead: 'Neither congruence knows anything about a clock of size $m + $n. With $x = 14: 28 ≡ 4 (mod 8), but $a + $b = 6.'},
+    {t: 'Step along: list $a, $a + $m, $a + 2$m, … and watch the $n-clock.', go: 'c1', route: 'st'}
+   ]},
+  c1: {q: 'The solutions of $x ≡ $a (mod $m) are $a, $a + $m, $a + 2$m, … Which part of this list will you look at?',
+   ch: [
+    {t: 'The $n numbers $a, $a + $m, …, $a + ($n − 1)$m.', go: 'c2',
+     line: 'The integers with $x ≡ $a (mod $m) are the numbers $a + $km. Look at the $n of them with $k = 0, 1, …, $n − 1.'},
+    {t: 'The $m numbers $a, $a + $m, …, $a + ($m − 1)$m.', dead: 'You will compare them on the $n-clock, which has $n marks, so you want $n of them. With $m = 3 and $n = 5, three numbers reach only 3 of the 5 marks.'}
+   ]},
+  c2: {q: 'Where do these $n numbers land on the $n-clock?',
+   ch: [
+    {t: 'On the marks 0, 1, …, $n − 1, in that order.', dead: 'On all of them, but not in that order: with $m = 3, $n = 5, $a = 2 they land on 2, 0, 3, 1, 4.'},
+    {t: 'On $n different marks: if two landed together, cancel $m.', go: 'c3',
+     line: 'They land on $n different marks of the $n-clock: if $a + $im ≡ $a + $jm (mod $n), then $im ≡ $jm, and since gcd($m, $n) = 1 we may cancel $m (Corollary 6.6), so $i ≡ $j (mod $n), and $i = $j because 0 ≤ $i, $j &lt; $n.'}
+   ]},
+  c3: {q: 'Now finish the first half: a solution exists.',
+   ch: [
+    {t: '$n different marks out of $n are all the marks, $b included.', go: 'c4',
+     line: '$n different marks on a clock with $n marks are all of them, so some $a + $km ≡ $b (mod $n). That number solves both congruences.'},
+    {t: 'The last one, $a + ($n − 1)$m, is ≡ $b.', dead: 'Not always the last: for $a = 2 and $b = 4 it is 14, the last, but for $b = 0 it is 5, the second.'}
+   ]},
+  c4: {q: 'Second half: why are any two solutions congruent mod $mn?',
+   ch: [
+    {t: 'There was only one hit in the list.', dead: 'One hit among $a, …, $a + ($n − 1)$m only covers that stretch of numbers, and the claim is about all integers. Look at the difference of two solutions.'},
+    {t: 'If $x and $x′ both work, $m and $n divide $x − $x′, so $mn does.', go: 'END',
+     line: 'If $x and $x′ both solve the system, then $m | $x − $x′ and $n | $x − $x′, so $mn | $x − $x′ (Lemma 7.1).'}
+   ]}
+ },
+ figs: {c1: 'list', c2: 'land', c3: 'hit', c4: 'every'},
+ caps: {
+  list: 'Example m = 3, n = 5, a = 2, b = 4: the numbers 2, 5, 8, 11, 14 all leave 2 on the 3-clock.',
+  land: 'On the 5-clock they land on 2, 0, 3, 1, 4: five different marks.',
+  hit: 'Mark 4 is hit by 14: x = 14 leaves 2 on the 3-clock and 4 on the 5-clock.',
+  every: 'Every solution is 14 plus a multiple of 15: … −1, 14, 29, 44 …'
+ },
+ draw: simpleFig('0 0 560 200', key => {
+  const L = [2, 5, 8, 11, 14];
+  let o = `<defs><marker id="adv-ah-crt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>`;
+  if(key === 'list'){
+   L.forEach((v, i) => { o += tile(30 + i * 104, 70, 70, 50, String(v)); if(i) o += `<path class="ar" d="M${30 + i * 104 - 32} 62 Q${30 + i * 104 - 17} 40 ${30 + i * 104 - 2} 62" marker-end="url(#adv-ah-crt)"/>` + T_(30 + i * 104 - 17, 36, '+3', `class="sm" ${C}`); });
+   o += T_(280, 160, 'each one ≡ 2 (mod 3)', `class="lb" ${C}`);
+  }
+  if(key === 'land' || key === 'hit'){
+   const cx = 190, cy = 104, R = 72;
+   o += `<circle class="rim" cx="${cx}" cy="${cy}" r="${R}"/>` + T_(cx, cy + 5, '5-clock', `class="sm" ${C}`);
+   for(let k = 0; k < 5; k++){ const t = -Math.PI / 2 + k * 2 * Math.PI / 5, x = cx + R * Math.cos(t), y = cy + R * Math.sin(t), v = L.find(u => u % 5 === k);
+    const on = key === 'hit' && k === 4;
+    o += `<circle class="${on ? 'mk on' : 'mk'}" cx="${x}" cy="${y}" r="15"/>` + T_(x, y + 5, String(k), `class="lb" ${C}`) + T_(x + (Math.cos(t) >= -0.01 ? 22 : -22), y + (Math.sin(t) < -0.9 ? -14 : 5), (on ? '◀ ' : '') + String(v), `class="${on ? 'lb' : 'sm'}" text-anchor="${Math.cos(t) >= -0.01 ? 'start' : 'end'}"`); }
+   o += T_(330, 70, '2 → 2,  5 → 0,  8 → 3', 'class="lb"') + T_(330, 104, '11 → 1,  14 → 4', 'class="lb"') + T_(330, 148, key === 'hit' ? 'b = 4: x = 14 ✓' : 'five different marks', 'class="lb"');
+  }
+  if(key === 'every'){
+   const X = v => 40 + (v + 1) * 10;
+   o += `<line class="ax" x1="20" y1="110" x2="540" y2="110"/>`;
+   [-1, 14, 29, 44].forEach((v, i) => { o += `<circle class="mk on" cx="${X(v)}" cy="110" r="9"/>` + T_(X(v), 145, String(v), `class="lb" ${C}`); if(i) o += `<path class="ar" d="M${X(v - 15) + 10} 96 Q${(X(v - 15) + X(v)) / 2} 56 ${X(v) - 10} 96" marker-end="url(#adv-ah-crt)"/>` + T_((X(v - 15) + X(v)) / 2, 62, '+15', `class="sm" ${C}`); });
+  }
+  return o;
+ })
+};
+
 /* ---------- engine ---------- */
 const fmt = s => s.replace(/\^\(([^()]*)\)/g, '<sup>$1</sup>').replace(/\$([a-z])/g, '<i class="v">$1</i>');
 const T = {
@@ -226,7 +510,8 @@ function mount(box){
  let curFig = null, timer = 0, playing = false, autoplayed = false;
  const memo = {};
  const longest = id => id === 'END' ? 0 : memo[id] ?? (memo[id] = 1 + Math.max(...A.nodes[id].ch.filter(c => c.go).map(c => longest(c.go))));
- const figKeys = () => path.map(s => A.figs[s.node]).filter(Boolean);
+ const figOf = s => A.nodes[s.node].ch[s.i].fig || A.figs[s.node];
+ const figKeys = () => path.map(figOf).filter(Boolean);
  function showFig(key, k, n){
   if(!fig) return;
   fig.hidden = !key; if(!key){ curFig = null; return; }
@@ -244,7 +529,7 @@ function mount(box){
  }
  function stop(){ clearTimeout(timer); playing = false; if(mvBtn) mvBtn.textContent = autoplayed ? T.replay : T.play; }
  function play(){
-  const keys = figKeys(); const steps = path.filter(s => A.figs[s.node]);
+  const keys = figKeys(); const steps = path.filter(figOf);
   playing = true; mvBtn.textContent = T.pause; autoplayed = true;
   let i = 0;
   const next = () => {
@@ -272,7 +557,7 @@ function mount(box){
    built.add(route);
    const left = Object.keys(A.routes).filter(r => !built.has(r));
    h = `<h4 tabindex="-1" class="adv-q">${T.done(A.routes[route])}</h4>
-    <div class="adv-nav">${left.length ? `<button class="n" data-act="restart">${T.other}</button>` : ''}<button data-act="back">${T.back}</button><button data-act="hide">${T.hide}</button></div>`;
+    <div class="adv-nav"><button class="n" data-act="restart">${left.length ? T.other : T.restart}</button><button data-act="back">${T.back}</button><button data-act="hide">${T.hide}</button></div>`;
   }else if(deadAt !== null){
    const c = A.nodes[id].ch[deadAt];
    h = `
