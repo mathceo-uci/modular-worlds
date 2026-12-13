@@ -103,7 +103,7 @@
 
 <section class="band" id="recipes"><div class="wrap">
 <h2>Recipes</h2>
-<p>Every theorem in Chapters 0–10 has a recipe. <b>Bench</b> recipes are produced with flasks and moves; proving one adds it to your lab rules, so later bench recipes can use it. <b>Notebook</b> recipes are produced line by line: pick the next line of the proof, then the reason that makes it true. Your progress stays in this browser only. <span id="tally"></span></p>
+<p>Every theorem in Chapters 0–10 has a recipe, and so do the proofs in the Semester side quests (marked <i>Side quest</i>). <b>Bench</b> recipes are produced with flasks and moves; proving one adds it to your lab rules, so later bench recipes can use it. <b>Notebook</b> recipes are produced line by line: pick the next line of the proof, then the reason that makes it true. Your progress stays in this browser only. <span id="tally"></span></p>
 <div class="chf" id="chf" role="group" aria-label="Show recipes from"></div>
 <div class="claims" id="claims"></div>
 </div></section>
@@ -177,7 +177,7 @@
 
 <script src="book.js?v=d82a0d4aa5"></script>
 <script src="hands.js?v=a399e3dae4"></script>
-<script src="lab-notebook.js?v=36301cd662"></script>
+<script src="lab-notebook.js?v=d266458735"></script>
 <script>
 {
 const {$,esc}=MW;
@@ -629,7 +629,7 @@ function nbDistil(){const fake=`We checked a few examples and it worked every ti
 $('#nbUndo').onclick=()=>{if(!NBS||NBS.ordering)return;if(NBS.ordered&&NBS.phase==='r'){if(NBS.i>0){NBS.i--;NBS.rows.pop()}else{nbSay('Nothing to undo yet.');return}}else if(NBS.phase==='r'){NBS.phase='s'}else if(NBS.i>0){NBS.i--;NBS.rows.pop()}else{nbSay('Nothing to undo yet.');return}$('#rep').innerHTML='';nbSay('Step undone.');nbDraw()};
 $('#nbReset').onclick=()=>{if(C&&C.kind==='nb')loadNB(C.id)};
 $('#nb-shuf').onchange=()=>{if(C&&C.kind==='nb')loadNB(C.id)};
-{const h=location.hash,mc=h.match(/^#ch(\d)$/),mr=h.match(/^#r=(\w+)$/);
+{const h=location.hash,mc=h.match(/^#ch(\d+)$/),mr=h.match(/^#r=(\w+)$/);
   const pick=(mr&&ALL.find(c=>c.id===mr[1]))||(mc&&ALL.find(c=>String(c.chn)===mc[1]))||null;
   if(pick)chf=mr?String(pick.chn):mc[1];drawChf();openRecipe(pick?pick.id:'c4');
   if(pick)setTimeout(()=>$(mr?'#bench':'#recipes').scrollIntoView({block:'start'}),50)}

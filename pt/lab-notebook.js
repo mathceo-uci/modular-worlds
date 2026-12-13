@@ -1,5 +1,5 @@
 /* Modular Worlds · Proof Lab notebook recipes.
-   One recipe per theorem of Chapters 0–10 that the flask bench does not already produce.
+   One recipe per theorem of Chapters 0–10 that the flask bench does not already produce, plus the proofs told in Semester side quests (ref "Side quest").
    Each step: [statement, reason, [[wrong statement, Kevin's feedback], ...]].
    English only (i18n:no-es-pairs): editions translate it through i18n catalogs.
    kevin: [question, right answer, [[wrong answer, feedback], ...]]: one inspection question after the last step.
@@ -259,6 +259,17 @@ window.MW_NB=[
  kevin:["Por que duas listas de expoentes diferentes nunca dão o mesmo divisor?","Unicidade da fatoração (Teorema 5.5).",[["Porque os primos são ímpares.","2 é primo. A razão é a unicidade."]]],
  dist:"Um divisor e seu parceiro multiplicados dão n, então, pela unicidade, o divisor é construído com os próprios primos de n, nunca usando mais de cada um do que n tem. Cada expoente pode ser escolhido de forma independente, então as quantidades de escolhas se multiplicam."},
 
+{id:"n5h",chn:5,ref:"Missão extra",title:"A volta das Cem Portas",method:"Conte os divisores com o Corolário 5.6",
+ stmt:"τ(n) é ímpar exatamente quando n é um quadrado perfeito. Então, no Salão das Cem Portas, a porta n termina aberta exatamente quando n é um quadrado.",given:"n = p₁^e₁ ⋯ pₖ^eₖ (Teorema 5.5); a porta n começa fechada e é virada uma vez para cada divisor de n",
+ steps:[
+  ["τ(n) = (e₁ + 1)(e₂ + 1)⋯(eₖ + 1).","Divisores a partir dos primos (Corolário 5.6)",[["τ(n) = e₁ + e₂ + ⋯ + eₖ.","Isso conta os fatores primos com repetição: 12 = 2² · 3 dá 3, mas 12 tem 6 divisores."],["τ(n) = e₁e₂⋯eₖ.","Cada expoente de um divisor também pode ser 0, então são e + 1 escolhas, não e."]]],
+  ["τ(n) é ímpar ⇔ todo fator eᵢ + 1 é ímpar.","Um produto é ímpar exatamente quando todos os fatores são ímpares (Teorema 0.1)",[["τ(n) é ímpar ⇔ algum fator eᵢ + 1 é ímpar.","Um único fator par deixa o produto inteiro par."],["τ(n) é ímpar ⇔ o número de primos k é ímpar.","O número de primos não importa: 4 = 2² tem 3 divisores."]]],
+  ["⇔ todo expoente eᵢ é par.","e + 1 é ímpar exatamente quando e é par (vizinhos, Capítulo 0)",[["⇔ todo expoente eᵢ é ímpar.","Aí todo eᵢ + 1 seria par."],["⇔ todo expoente eᵢ é 2.","Outros expoentes pares também servem: 16 = 2⁴ tem 5 divisores."]]],
+  ["⇔ n = (p₁^(e₁/2) ⋯ pₖ^(eₖ/2))² é um quadrado perfeito.","Elevar ao quadrado dobra cada expoente, e a fatoração é única (Teorema 5.5)",[["⇔ n é primo.","Um primo tem exatamente 2 divisores, um número par."],["⇔ n é par.","9 é ímpar e é um quadrado: τ(9) = 3."]]],
+  ["A porta n é virada τ(n) vezes, então termina aberta ⇔ τ(n) é ímpar ⇔ n é um quadrado.","Um número ímpar de viradas muda a porta; um número par a deixa como estava",[["A porta n é virada n vezes.","O visitante d mexe na porta n só quando d divide n."],["A porta n termina aberta ⇔ τ(n) é par.","Um número par de viradas a deixa fechada de novo."]]]],
+ kevin:["Quais das cem portas terminam abertas?","Os dez quadrados 1, 4, 9, …, 100.",[["Os primos.","Uma porta prima é virada duas vezes, por 1 e por ela mesma, e termina fechada."],["As portas ímpares.","A porta 3 é virada duas vezes e termina fechada, enquanto a porta 4 termina aberta."]]],
+ dist:"Cada primo dá e + 1 escolhas de expoente; a contagem é ímpar só quando todos os expoentes são pares, que é exatamente a cara de um quadrado, então só as portas quadradas são viradas um número ímpar de vezes."},
+
 {id:"n5k",chn:5,ref:"Teorema 5.7",title:"Os números perfeitos de Euclides",method:"Cálculo direto",
  stmt:"Se q = 2ᵏ⁺¹ − 1 é primo, então n = 2ᵏq é perfeito.",given:"k ≥ 1 e q = 2ᵏ⁺¹ − 1 é primo (então q é ímpar)",
  steps:[
@@ -366,6 +377,17 @@ window.MW_NB=[
  dist:"Um erro de digitação multiplica a mudança por 1 ou 3, que não têm nada em comum com 10, então a mudança nunca some. Uma troca de vizinhos multiplica a mudança por 2, que tem um fator em comum com 10, então algarismos que diferem por 5 passam batido."},
 
 /* ---------- Chapter 7 ---------- */
+{id:"n6l",chn:6,ref:"Missão extra",title:"Luhn pega todo erro de digitação",method:"Confira uma lista finita",
+ stmt:"No teste de Luhn, mudar um dígito sempre muda o total módulo 10, então todo erro num só dígito é pego.",given:"Um número cujo total de Luhn é ≡ 0 (mod 10), e um dígito d digitado como d′ ≠ d. Lugares não dobrados somam d; lugares dobrados somam D(d) = 2d, menos 9 quando 2d ≥ 10",
+ steps:[
+  ["Só o lugar do erro muda o total: total novo − total velho = f(d′) − f(d), onde f(d) é d ou D(d), conforme o lugar.","Todos os outros dígitos e seus lugares continuam iguais",[["Todos os lugares mudam, porque o padrão de dobrar se desloca.","Quais lugares são dobrados depende da posição a partir da direita, e um erro de digitação não move nenhuma posição."],["O total muda em d′ − d em qualquer lugar.","Num lugar dobrado ele muda em D(d′) − D(d), não em d′ − d."]]],
+  ["Num lugar não dobrado, a mudança é d′ − d: entre −9 e 9, e não é 0.","Dois dígitos diferentes de 0 a 9 diferem de 1 a 9",[["A mudança pode ser 10.","Os dígitos vão de 0 a 9, então diferem no máximo 9."],["A mudança é sempre par.","3 e 4 diferem em 1."]]],
+  ["D leva 0, 1, …, 9 em 0, 2, 4, 6, 8, 1, 3, 5, 7, 9: dez dígitos diferentes.","Confira os dez casos: 2d para d ≤ 4 e 2d − 9 para d ≥ 5",[["D leva 5 em 10.","Um dígito dobrado que dá 10 ou mais soma seus dois algarismos: 10 → 1."],["D leva dois dígitos no mesmo valor, como dobrar no relógio de 10.","Só dobrar leva 0 e 5 os dois em 0 (2 não é unidade módulo 10), mas a regra de tirar 9 conserta isso: D(5) = 1."]]],
+  ["Então, num lugar dobrado, D(d′) ≠ D(d), e a mudança D(d′) − D(d) fica entre −9 e 9, e não é 0.","D dá a cada dígito um dígito diferente (a linha anterior)",[["Num lugar dobrado, alguns erros escapam.","D acerta cada dígito exatamente uma vez, então um dígito diferente sempre dá um valor diferente."],["Num lugar dobrado a mudança é 2(d′ − d), múltiplo de 10 quando d′ − d = 5.","Isso é só dobrar; com a regra de tirar 9, D(5) − D(0) = 1."]]],
+  ["Nos dois casos o total anda de 1 a 9 para cima ou para baixo, então deixa de ser ≡ 0 (mod 10): o erro é pego.","Nenhum número de 1 a 9 é múltiplo de 10",[["O total pode andar 10 e cair de novo em 0.","A mudança tem tamanho no máximo 9."],["Só os erros em lugares não dobrados são pegos.","As duas linhas anteriores cobrem os dois tipos de lugar."]]]],
+ kevin:["O teste de Luhn pega toda troca de dois dígitos vizinhos?","Não: 09 ↔ 90 escapa, porque 0 + D(9) = 9 = 9 + D(0). Todas as outras trocas de vizinhos são pegas.",[["Sim, todas.","Trocar 0 e 9 mantém o total: 0 + D(9) = 9 + D(0) = 9."],["Nenhuma troca é pega.","1 + D(2) = 5 vira 2 + D(1) = 4 depois da troca."]]],
+ dist:"Um erro muda um só termo; um dígito não dobrado o move de 1 a 9, e dobrar-e-somar dá dez valores diferentes, então um dígito dobrado também o move de 1 a 9: nunca um múltiplo de 10."},
+
 {id:"n7c",chn:7,ref:"Teorema 7.2",title:"Teorema Chinês do Resto",method:"Construa com Bézout",
  stmt:"Se mdc(m, n) = 1, então para quaisquer a e b o sistema x ≡ a (mod m), x ≡ b (mod n) tem solução, e duas soluções quaisquer são congruentes mod mn.",given:"mdc(m, n) = 1",
  steps:[
@@ -406,6 +428,17 @@ window.MW_NB=[
   ["Pelo Teorema 7.3, existe solução exatamente quando 5 | t − h, ou seja, t ≡ h (mod 5).","Lendo dois relógios",[["Pelo Teorema Chinês do Resto, sempre há solução.","Esse teorema precisa de mdc 1; aqui o mdc é 5."],["…exatamente quando 5 | t + h.","O teste é sobre a diferença."]]]],
  kevin:["Quantos dos 260 × 365 pares acontecem algum dia?","Um em cinco: 260 · 365 / 5 = 18.980 pares, a Roda Calendárica.",[["Todos os 94.900 pares.","Só os pares com t ≡ h (mod 5)."]]],
  dist:"Um dia mostra uma posição em cada mostrador, então um par de posições acontece exatamente quando duas condições de relógio podem valer ao mesmo tempo. Os dois mostradores compartilham o fator 5, então as posições têm que concordar no relógio de 5."},
+
+{id:"n7k",chn:7,ref:"Missão extra",title:"Partindo um relógio",method:"Um a um, depois conte",
+ stmt:"Se mdc(m, n) = 1, então x ↦ (x mod m, x mod n) associa um a um as marcas do relógio de mn aos pares de marcas, e somar ou multiplicar marcas é somar ou multiplicar os pares, um mostrador de cada vez.",given:"mdc(m, n) = 1; parte(x) = (x mod m, x mod n) para cada marca x = 0, 1, …, mn − 1",
+ steps:[
+  ["Há mn marcas e mn pares.","m escolhas no primeiro mostrador vezes n no segundo",[["Há mn marcas e m + n pares.","Os pares se multiplicam: cada uma das m primeiras marcas vai com cada uma das n segundas."],["Há mais marcas que pares.","As duas contagens dão mn."]]],
+  ["Se parte(x) = parte(y), então m | x − y e n | x − y.","Mesma marca, mesma classe (Teorema 6.1), em cada mostrador",[["Se parte(x) = parte(y), então x = y direto.","Por enquanto só sabemos dos dois mostradores pequenos."],["Se parte(x) = parte(y), então m | x + y.","Mesma marca quer dizer que a diferença é múltiplo, não a soma."]]],
+  ["Então mn | x − y, e como x e y são marcas de 0 a mn − 1, x = y.","Dois relógios concordam (Lema 7.1), e |x − y| < mn",[["Então mn | x − y só se m e n forem primos.","O Lema 7.1 só precisa de mdc(m, n) = 1."],["Então x − y = mn.","|x − y| < mn, então o único múltiplo de mn que ele pode ser é 0."]]],
+  ["Marcas diferentes dão pares diferentes, e há tantos pares quanto marcas, então cada par é atingido exatamente uma vez.","Casa dos pombos: uma função um a um entre dois conjuntos finitos do mesmo tamanho não deixa nada de fora",[["Alguns pares são atingidos duas vezes.","A linha anterior mostra que duas marcas nunca dividem um par."],["Alguns pares nunca são atingidos.","mn marcas diferentes dão mn pares diferentes, e só existem mn pares."]]],
+  ["parte(x + y) = parte(x) + parte(y) e parte(xy) = parte(x) · parte(y), um mostrador de cada vez.","Regras do relógio (Teorema 6.2), no relógio de m e no relógio de n",[["parte(xy) = parte(x) + parte(y).","Produtos vão em produtos: em cada mostrador, xy ≡ (x mod m)(y mod m)."],["Isso só funciona para a soma.","O Teorema 6.2 cobre os produtos também."]]]],
+ kevin:["O que dá errado se você partir o relógio de 24 num relógio de 4 e num de 6?","mdc(4, 6) = 2: 0 e 12 dão os dois o par (0, 0), e um par como (0, 1) nunca é atingido.",[["Nada: 4 · 6 = 24.","As contagens batem, mas 0 e 12 dividem o par (0, 0), porque 12 é múltiplo de 4 e de 6."]]],
+ dist:"Se duas marcas parecem iguais nos dois mostradores pequenos, ser coprimos obriga as duas a serem a mesma marca; assim as mn marcas preenchem os mn pares exatamente uma vez, e as regras do relógio funcionam em cada mostrador separadamente."},
 
 {id:"n7s",chn:7,ref:"Proposição 7.6",title:"As soluções se multiplicam",method:"Divida o relógio",
  stmt:"Sejam mdc(m, n) = 1 e f(x) um polinômio com coeficientes inteiros. Se f(x) ≡ 0 tem s soluções no relógio de m e t no relógio de n, então tem exatamente st soluções no relógio de mn.",given:"mdc(m, n) = 1",
@@ -531,6 +564,28 @@ window.MW_NB=[
  kevin:["Para 561 e a = 2, a lista é 263, 166, 67, 1. O que ela mostra?","67² ≡ 1, mas 67 ≢ ±1, então 561 não é primo; e mdc(67 − 1, 561) = 33 é um fator.",[["561 é primo, porque a lista termina em 1.","Para um primo, um −1 tem que vir logo antes do primeiro 1 (ou a lista começa em 1)."]]],
  dist:"A lista termina em 1 por Fermat. Se ela não começa em 1, o item logo antes do primeiro 1 é uma raiz quadrada de 1 que não é 1, e num relógio primo isso só pode ser menos um."},
 
+{id:"n8n",chn:8,ref:"Missão extra",title:"Fermat por colares",method:"Conte as fileiras em grupos de p",
+ stmt:"Se p é primo e a ≥ 1, então p divide aᵖ − a.",given:"p é primo; fileiras de p contas, cada conta de uma de a cores; girar uma fileira move cada conta um lugar",
+ steps:[
+  ["Há aᵖ fileiras, e exatamente a delas usam uma cor só.","Cada uma das p contas tem a escolhas, e as escolhas se multiplicam; uma fileira de uma cor só fica definida pela sua cor",[["Há pᵃ fileiras.","Cada uma das p contas escolhe uma de a cores: a · a ⋯ a = aᵖ."],["Há a · p fileiras.","As escolhas se multiplicam: a escolhas para cada uma das p contas dá aᵖ."]]],
+  ["Suponha que dois giros diferentes de uma fileira não constante sejam iguais. Então girá-la k lugares, com 0 < k < p, dá a mesma fileira.","Se os giros de i e de j coincidem, girar j − i lugares traz a fileira de volta",[["Suponha que a fileira seja de uma cor só.","As a fileiras de uma cor só já foram contadas; olhamos para as outras."],["Suponha que girar p lugares dê a mesma fileira.","Toda fileira volta depois de p lugares; isso não é contradição nenhuma."]]],
+  ["Então a conta j tem a cor das contas j + k, j + 2k, … (lugares no relógio de p), e esses saltos visitam todas as contas.","mdc(k, p) = 1 porque p é primo, então os múltiplos de k caem em todas as marcas do relógio de p (Teorema 6.5)",[["Esses saltos visitam só as contas k, 2k, … abaixo de p.","Os lugares dão a volta no relógio de p, e como mdc(k, p) = 1 eles chegam a todas as contas."],["Esses saltos visitam todas as contas, qualquer que seja o número de contas.","Não com 6 contas e k = 2: os saltos ficam nos lugares pares."]]],
+  ["Então todas as contas têm a mesma cor, contra a escolha da fileira. Logo os p giros de uma fileira não constante são p fileiras diferentes.","Contradição: a fileira foi escolhida não constante",[["Então a fileira tem no máximo p − 1 giros diferentes.","A contradição mostra o contrário: os p giros são todos diferentes."],["Então toda fileira tem p giros diferentes.","As fileiras de uma cor só, não: elas têm um giro só."]]],
+  ["As aᵖ − a fileiras não constantes se dividem em colares de exatamente p fileiras cada, então p | aᵖ − a.","Cada fileira está em exatamente um colar (seus próprios giros), e cada colar tem p fileiras",[["Então p | aᵖ.","As a fileiras de uma cor só não vêm em grupos de p: 2³ = 8 não é múltiplo de 3."],["Então aᵖ − a = p.","Pode haver muitos colares: 2⁵ − 2 = 30 = 6 · 5."]]]],
+ kevin:["Com 6 contas e 2 cores, por que 6 não divide 2⁶ − 2 = 62?","6 não é primo: uma fileira como vermelho-azul-vermelho-azul-vermelho-azul volta depois de 2 giros, então alguns colares têm menos de 6 fileiras.",[["Divide sim: 62 é múltiplo de 6.","62 = 6 · 10 + 2 deixa resto 2."],["Porque a contagem de fileiras de uma cor só muda.","Continuam sendo exatamente 2 fileiras de uma cor só. O problema são os colares com menos de 6 fileiras."]]],
+ dist:"Girar uma fileira de p contas dá p fileiras diferentes, a não ser que a fileira seja de uma cor só, então as outras aᵖ − a fileiras vêm em grupos de p."},
+
+{id:"n8b",chn:8,ref:"Missão extra",title:"Fermat pelo binômio de Newton",method:"Indução em a",
+ stmt:"Se p é primo, então aᵖ ≡ a (mod p) para todo inteiro a ≥ 0.",given:"p é primo; a é um inteiro, a ≥ 0",
+ steps:[
+  ["Para 0 < k < p, p divide C(p, k) = p!/(k!(p − k)!).","C(p, k) · k!(p − k)! = p!, e p divide p! mas não k!(p − k)!, cujos fatores estão todos abaixo de p (Lema 5.4)",[["p divide C(p, k) para todo k de 0 a p.","C(p, 0) = C(p, p) = 1."],["n divide C(n, k) para todo n, primo ou não.","C(4, 2) = 6 não é múltiplo de 4."]]],
+  ["(a + 1)ᵖ = aᵖ + C(p, 1)aᵖ⁻¹ + ⋯ + C(p, p − 1)a + 1.","Binômio de Newton",[["(a + 1)ᵖ = aᵖ + 1.","Isso só vale no relógio de p; nos inteiros, os termos do meio estão lá."],["(a + 1)ᵖ = aᵖ + pa + 1.","São p − 1 termos do meio, não um."]]],
+  ["Então (a + 1)ᵖ ≡ aᵖ + 1 (mod p).","Cada termo do meio é múltiplo de p (linha 1), e as regras do relógio (Teorema 6.2)",[["Então (a + 1)ᵖ ≡ a + 1 (mod p).","Isso precisa de aᵖ ≡ a, que ainda não sabemos para este a."],["Então (a + 1)ᵖ ≡ 1 (mod p).","O primeiro termo aᵖ sobrevive."]]],
+  ["Base: 0ᵖ = 0. Passo: se aᵖ ≡ a, então (a + 1)ᵖ ≡ aᵖ + 1 ≡ a + 1.","A linha anterior, com a hipótese aᵖ ≡ a",[["Base: 1ᵖ = p.","1ᵖ = 1."],["Passo: se aᵖ ≡ a, então (a + 1)ᵖ ≡ a.","O + 1 fica: aᵖ + 1 ≡ a + 1."]]],
+  ["Então aᵖ ≡ a (mod p) para todo a ≥ 0.","Indução: vale em 0 e passa de cada a para a + 1",[["Então aᵖ ≡ 1 (mod p) para todo a ≥ 0.","Essa forma precisa de p ∤ a: 0ᵖ = 0."],["Então só vale para os valores de a que testamos.","O passo leva de cada a para a + 1, então chega a todo a ≥ 0."]]]],
+ kevin:["Onde a demonstração usa que p é primo?","Na linha 1: para 4, C(4, 2) = 6 não é múltiplo de 4, e de fato 2⁴ = 16 ≢ 2 (mod 4).",[["No binômio de Newton.","O binômio de Newton vale para qualquer expoente."],["Na indução.","A indução funciona com qualquer expoente; o passo só quebra porque os termos do meio sobrevivem."]]],
+ dist:"Num relógio primo os termos do meio de (a + 1)ᵖ somem, então (a + 1)ᵖ ≡ aᵖ + 1, e somando 1 de cada vez aᵖ ≡ a vai de 0 até todo a."},
+
 /* ---------- Chapter 9 ---------- */
 {id:"n9t",chn:9,ref:"Lema 9.1",title:"Uma maré com um só primo",method:"Fermat, deixando os múltiplos de p à parte",
  stmt:"Seja p primo e ed ≡ 1 (mod p − 1), com e, d ≥ 1. Então m^(ed) ≡ m (mod p) para todo inteiro m.",given:"p é primo; ed ≡ 1 (mod p − 1)",
@@ -650,5 +705,41 @@ window.MW_NB=[
   ["0 < u² + v² < 2p.","Não ambos 0; cada quadrado é menor que p",[["0 ≤ u² + v² ≤ p.","Cada quadrado é menor que p, então a soma é menor que 2p."],["u² + v² < p.","Aí nenhum múltiplo de p caberia."]]],
   ["Então u² + v² = p.","O único múltiplo de p estritamente entre 0 e 2p",[["Então u² + v² = 2p.","2p não é estritamente menor que 2p."],["Então u² + v² = p².","p² está muito acima de 2p."]]]],
  kevin:["Onde a demonstração usa p ≡ 1 (mod 4)?","Só na primeira linha: para p ≡ 3 (mod 4) não existe raiz quadrada de −1 (Proposição 8.5).",[["Na caixa.","A caixa funciona para todo primo."]]],
- dist:"Uma raiz quadrada de −1 transforma u ≡ xv em p | u² + v², e a caixa mantém u e v tão pequenos que o múltiplo só pode ser o próprio p."}
+ dist:"Uma raiz quadrada de −1 transforma u ≡ xv em p | u² + v², e a caixa mantém u e v tão pequenos que o múltiplo só pode ser o próprio p."},
+
+{id:"n10u",chn:10,ref:"Proposição 10.6",title:"Uma divisão só",method:"Multiplique as duas divisões, depois o lema de Euclides",
+ stmt:"Um primo p é soma de dois quadrados de inteiros positivos de no máximo um jeito, sem contar a ordem dos dois quadrados.",given:"p é primo e p = a² + b² = c² + d² com a, b, c, d ≥ 1",
+ steps:[
+  ["(ac + bd)(ad + bc) = cd(a² + b²) + ab(c² + d²) = p(ab + cd).","Expanda e reagrupe, depois use a² + b² = c² + d² = p",[["(ac + bd)(ad + bc) = p².","Expandindo dá a²cd + abc² + abd² + b²cd = p(ab + cd), que em geral não é p²."],["(ac + bd)(ad + bc) = (ac − bd)² + (ad + bc)².","Essa soma de quadrados é p² (Lema 10.1); o produto dos dois fatores é p(ab + cd)."]]],
+  ["Então p divide ac + bd ou p divide ad + bc.","Lema de Euclides para primos (Lema 5.4)",[["Então p divide os dois fatores.","Um primo que divide um produto divide pelo menos um fator, nem sempre os dois."],["Então ac + bd = p.","Cedo demais: por enquanto só sabemos que p divide um dos dois fatores."]]],
+  ["p² = (ac + bd)² + (ad − bc)² = (ad + bc)² + (ac − bd)², então ac + bd ≤ p e ad + bc ≤ p.","Duas portas fazem uma porta (Lema 10.1), com p² = (a² + b²)(c² + d²)",[["ac + bd ≤ p porque a, b, c, d < √p.","Isso só dá ac + bd < 2p; o Lema 10.1 dá a cota mais fina."],["ac + bd < p e ad + bc < p.","Um fator pode ser igual a p: é exatamente o que acontece a seguir."]]],
+  ["Digamos p | ac + bd (o outro caso é igual trocando c e d). Então ac + bd = p, logo (ad − bc)² = 0 e ad = bc.","O único múltiplo positivo de p que é no máximo p é o próprio p, e então (ad − bc)² = p² − p²",[["Então ac + bd = 2p.","A linha anterior diz ac + bd ≤ p."],["Então ac + bd = 0.","a, b, c, d ≥ 1, então ac + bd é positivo."]]],
+  ["mdc(a, b) = 1, então ad = bc dá a | c. Do mesmo jeito, mdc(c, d) = 1 dá c | a.","Um fator comum de a e b dividiria a² + b² = p sendo menor que p; depois o lema de Euclides (Lema 4.1)",[["mdc(a, b) = p.","a e b estão abaixo de √p, então p não divide nenhum dos dois."],["ad = bc dá a = b.","Só as razões coincidem: a/b = c/d."]]],
+  ["Então a = c, depois b² = p − a² = d² e b = d: as duas divisões são a mesma.","Inteiros positivos que se dividem um ao outro são iguais",[["Então a = d e b = c.","Aqui a | c e c | a dão a = c. A ordem trocada vem do outro caso, p | ad + bc."],["Então a = c, mas b e d podem ser diferentes.","b² = p − a² = p − c² = d²."]]]],
+ kevin:["Onde a demonstração usa que p é primo?","No lema de Euclides e em mdc(a, b) = 1. Para 65 = 1² + 8² = 4² + 7², os fatores são 60 e 39, e 65 não divide nenhum dos dois.",[["Em lugar nenhum: toda soma de dois quadrados se divide de um jeito só.","65 = 1² + 8² = 4² + 7² se divide de dois jeitos."],["Só em mdc(a, b) = 1.","A linha 2 também precisa: o lema de Euclides para primos."]]],
+ dist:"Multiplique duas divisões de p e p divide uma das duas somas cruzadas; o Lema 10.1 mantém essa soma no máximo p, então ela é o próprio p, e isso obriga as duas divisões a serem a mesma."},
+
+{id:"n10q",chn:10,ref:"Teorema 10.7",title:"Quais números são portas",method:"Se: cole portas. Só se: um primo ≡ 3 (mod 4) sai em pares",
+ stmt:"Um inteiro positivo n é soma de dois quadrados se e só se todo primo q ≡ 3 (mod 4) aparece na fatoração de n com expoente par.",given:"n é um inteiro positivo, fatorado em primos (Teorema 5.5)",
+ steps:[
+  ["Se: escreva n = s²r, onde r é um produto de 2 e de primos ≡ 1 (mod 4).","Todo primo ≡ 3 (mod 4) tem expoente par, então cabe inteiro em s²",[["Se: escreva n = s² + r.","Precisamos de um produto, para o Lema 10.1 poder colar as peças."],["Se: o próprio n é um produto de primos ≡ 1 (mod 4).","n também pode conter 2 e quadrados de primos ≡ 3 (mod 4), como 9."]]],
+  ["Cada fator primo de r é soma de dois quadrados: 2 = 1² + 1², e cada primo ≡ 1 (mod 4).","A porta se abre (Teorema 10.5)",[["Cada fator primo de r é um quadrado perfeito.","Um primo nunca é quadrado perfeito; 5 = 1² + 2² é soma de dois."],["Só os primos ≡ 1 (mod 4) se dividem; o 2 não.","2 = 1² + 1²."]]],
+  ["Então r = a² + b² para certos inteiros a, b.","Duas portas fazem uma porta (Lema 10.1), uma vez para cada fator primo (e 1 = 1² + 0²)",[["Então r = a² + b² só se r for primo.","O Lema 10.1 cola quantas portas você quiser: 5 · 13 = 65 = 1² + 8²."],["Então r é um quadrado perfeito.","5 não é quadrado, mas é soma de dois."]]],
+  ["Então n = s²(a² + b²) = (sa)² + (sb)².","Propriedade distributiva",[["Então n = (s + a)² + b².","s² multiplica os dois quadrados."],["Então n = s² + a² + b².","n = s²r é um produto, não uma soma."]]],
+  ["Só se: seja n = a² + b² e q ≡ 3 (mod 4) um primo com q | n. Se q ∤ b, então, com b′ o inverso de b, (ab′)² ≡ −1 (mod q).","Quem pode ser desfeito (Teorema 6.5), depois multiplique a² ≡ −b² por b′²",[["Só se: q divide a ou b, porque q é primo.","O lema de Euclides fala de produtos, e a² + b² é uma soma."],["Se q ∤ b, então (ab′)² ≡ 1 (mod q).","a² ≡ −b², então o quadrado é −1."]]],
+  ["Isso é impossível, então q | b, depois q | a, e q² | a² + b².","A raiz quadrada de −1 só existe em relógios primos ≡ 1 (mod 4) (Corolário 10.3), depois o Lema 5.4",[["Então q | b, e não sai mais nada.","q | b e q | a² + b² dão q | a², então q | a (Lema 5.4), e q² divide a soma."],["Isso é impossível, então q ∤ a² + b².","A contradição descarta q ∤ b, não a hipótese q | n."]]],
+  ["(a/q)² + (b/q)² = n/q². Repita até q sumir: q sai de n em pares, então seu expoente é par.","Divida os dois lados por q²; cada rodada baixa em 2 o expoente de q",[["Então q aparece em n exatamente duas vezes.","Pode aparecer 4, 6, … vezes: 81 = 0² + 9²."],["Então q nunca divide n.","9 = 0² + 3² é soma de dois quadrados e 3 | 9."]]]],
+ kevin:["90 = 2 · 3² · 5 é soma de dois quadrados?","Sim: o único primo ≡ 3 (mod 4) é 3, com expoente 2, e 90 = 3² + 9².",[["Não: 3 divide 90 e 3 não é soma de dois quadrados.","3 divide 90 com expoente 2, um expoente par: 90 = 3² + 9²."],["Não: 90 é par.","2 = 1² + 1², e 90 = 3² + 9²."]]],
+ dist:"Portas se multiplicam, então o 2, os primos do Livro e os quadrados constroem todo n permitido; e um primo ≡ 3 (mod 4) só divide uma soma de dois quadrados dividindo os dois, então sai em pares."},
+
+{id:"n10z",chn:10,ref:"Missão extra",title:"O moinho de vento",method:"Uma função que desfaz a si mesma, com um único trio fixo",
+ stmt:"Todo primo p = 4k + 1 é soma de dois quadrados (a demonstração de uma frase de Zagier).",given:"p = 4k + 1 é primo; S é o conjunto dos trios de inteiros positivos (x, y, z) com x² + 4yz = p; a função moinho leva S em S, desfaz a si mesma e só fixa (1, 1, k)",
+ steps:[
+  ["S é finito e não vazio.","x² < p e 4yz < p limitam x, y e z; e 1 + 4 · 1 · k = p coloca (1, 1, k) em S",[["S é infinito.","x, y, z são positivos e x² + 4yz = p limita cada um deles."],["S é vazio.","(1, 1, k) está em S: 1 + 4k = p."]]],
+  ["O moinho forma par de cada trio diferente de (1, 1, k) com um trio diferente.","Uma função que desfaz a si mesma leva t em t′ e t′ de volta em t, e t′ ≠ t quando t não é fixo",[["O moinho forma par de cada trio consigo mesmo.","Só um trio fixo é o próprio par, e só existe um."],["O moinho forma par de (1, 1, k) com (1, k, 1).","(1, 1, k) é fixo: não tem par."]]],
+  ["Então S tem um número ímpar de elementos.","Pares mais um trio fixo: 2m + 1",[["Então S tem um número par de elementos.","O trio fixo sobra."],["Então S tem exatamente um elemento.","Só um trio é fixo; os outros vêm em pares."]]],
+  ["A troca (x, y, z) ↦ (x, z, y) também leva S em S e desfaz a si mesma, então fixa um número ímpar de trios: pelo menos um.","Um conjunto ímpar não pode ser todo dividido em pares",[["A troca não fixa nenhum trio.","Aí S se dividiria em pares, e S é ímpar."],["A troca fixa exatamente o trio (1, 1, k).","Só quando k = 1. A troca fixa os trios com y = z."]]],
+  ["Um trio fixado pela troca tem y = z, então p = x² + 4y² = x² + (2y)².","Fixed by the swap means (x, z, y) = (x, y, z)",[["Um trio fixo tem x = y, então p = x² + 4xz.","A troca mantém x e troca y com z."],["Então p = x² + 2y².","4y² = (2y)²."]]]],
+ kevin:["Onde a demonstração usa que p = 4k + 1 é primo?","Nos fatos dados sobre o moinho: (1, 1, k) está em S porque p = 4k + 1, e é o único trio fixo porque um trio fixo tem p = x(x + 4z), o que obriga x = 1 quando p é primo.",[["Em lugar nenhum: o argumento funciona para qualquer número.","Para 21 = 4 · 5 + 1 o moinho fixa dois trios, (1, 1, 5) e (3, 3, 1), e 21 não é soma de dois quadrados."]]],
+ dist:"Uma função que desfaz a si mesma com um único trio fixo mostra que o conjunto é ímpar; então a simples troca também tem que ter um trio fixo, e esse trio é a divisão."}
 ];
