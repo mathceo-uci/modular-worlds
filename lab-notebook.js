@@ -377,6 +377,17 @@ window.MW_NB=[
  dist:"A typo multiplies the change by 1 or 3, which share nothing with 10, so the change never vanishes. A neighbour swap multiplies the change by 2, which shares a factor with 10, so digits that differ by 5 slip through."},
 
 /* ---------- Chapter 7 ---------- */
+{id:"n6l",chn:6,ref:"Side quest",title:"Luhn catches every typo",method:"Check a finite list",
+ stmt:"In Luhn’s check, changing one digit always changes the total mod 10, so every single typo is caught.",given:"A number whose Luhn total is ≡ 0 (mod 10), and one digit d mistyped as d′ ≠ d. Undoubled places add d; doubled places add D(d) = 2d, minus 9 when 2d ≥ 10",
+ steps:[
+  ["Only the mistyped place changes the total: new total − old total = f(d′) − f(d), where f(d) is d or D(d) for that place.","Every other digit and its place stay the same",[["Every place changes, because the doubling pattern shifts.","Which places are doubled depends on their position from the right, and one typo moves no positions."],["The total changes by d′ − d at every place.","At a doubled place it changes by D(d′) − D(d), not d′ − d."]]],
+  ["At an undoubled place, the change is d′ − d: between −9 and 9, and not 0.","Two different digits from 0 to 9 differ by 1 to 9",[["The change can be 10.","Digits run from 0 to 9, so they differ by at most 9."],["The change is always even.","3 and 4 differ by 1."]]],
+  ["D sends 0, 1, …, 9 to 0, 2, 4, 6, 8, 1, 3, 5, 7, 9: ten different digits.","Check the ten cases: 2d for d ≤ 4 and 2d − 9 for d ≥ 5",[["D sends 5 to 10.","A doubled digit of 10 or more adds its two digits: 10 → 1."],["D sends two digits to the same value, like doubling on the 10-clock.","Plain doubling sends 0 and 5 both to 0 (2 is not a unit mod 10), but the subtract-9 rule fixes it: D(5) = 1."]]],
+  ["So at a doubled place, D(d′) ≠ D(d), and the change D(d′) − D(d) is between −9 and 9, and not 0.","D gives each digit a different digit (the line before)",[["At a doubled place, some typos slip through.","D hits each digit exactly once, so a different digit always gives a different value."],["At a doubled place the change is 2(d′ − d), a multiple of 10 when d′ − d = 5.","That is plain doubling; with the subtract-9 rule, D(5) − D(0) = 1."]]],
+  ["In both cases the total moves by 1 to 9 up or down, so it is no longer ≡ 0 (mod 10): the typo is caught.","No number from 1 to 9 is a multiple of 10",[["The total can move by 10 and land on 0 again.","The change is at most 9 in size."],["Only typos at undoubled places are caught.","The two lines before cover both kinds of place."]]]],
+ kevin:["Does Luhn’s check catch every swap of two neighbouring digits?","No: 09 ↔ 90 slips through, since 0 + D(9) = 9 = 9 + D(0). Every other neighbour swap is caught.",[["Yes, every swap.","Swapping 0 and 9 keeps the total: 0 + D(9) = 9 + D(0) = 9."],["No swap is ever caught.","1 + D(2) = 5 becomes 2 + D(1) = 4 after the swap."]]],
+ dist:"A typo changes only one term; an undoubled digit moves it by 1 to 9, and doubling-and-adding gives ten different values, so a doubled digit moves it by 1 to 9 too: never a multiple of 10."},
+
 {id:"n7c",chn:7,ref:"Theorem 7.2",title:"Chinese Remainder Theorem",method:"Build it with Bézout",
  stmt:"If gcd(m, n) = 1, then for every a and b the system x ≡ a (mod m), x ≡ b (mod n) has a solution, and any two solutions are congruent mod mn.",given:"gcd(m, n) = 1",
  steps:[
@@ -417,6 +428,17 @@ window.MW_NB=[
   ["By Theorem 7.3, a solution exists exactly when 5 | t − h, that is, t ≡ h (mod 5).","Reading two clocks",[["By the Chinese Remainder Theorem there is always a solution.","That theorem needs gcd 1; here the gcd is 5."],["…exactly when 5 | t + h.","The test is about the difference."]]]],
  kevin:["How many of the 260 × 365 pairs ever happen?","One in five: 260 · 365 / 5 = 18,980 pairs, the Calendar Round.",[["All 94,900 pairs.","Only the pairs with t ≡ h (mod 5)."]]],
  dist:"A day shows one position on each dial, so a pair of positions happens exactly when two clock conditions can hold at once. The two dials share the factor 5, so the positions must agree on the 5-clock."},
+
+{id:"n7k",chn:7,ref:"Side quest",title:"Splitting a clock",method:"One-to-one, then count",
+ stmt:"If gcd(m, n) = 1, then x ↦ (x mod m, x mod n) matches the marks of the mn-clock one-to-one with the pairs of marks, and adding or multiplying marks is adding or multiplying the pairs one dial at a time.",given:"gcd(m, n) = 1; split(x) = (x mod m, x mod n) for each mark x = 0, 1, …, mn − 1",
+ steps:[
+  ["There are mn marks and mn pairs.","m choices on the first dial times n on the second",[["There are mn marks and m + n pairs.","Pairs multiply: each of the m first marks goes with each of the n second marks."],["There are more marks than pairs.","Both counts are mn."]]],
+  ["If split(x) = split(y), then m | x − y and n | x − y.","Same mark, same class (Theorem 6.1), on each dial",[["If split(x) = split(y), then x = y right away.","So far we only know about the two small dials."],["If split(x) = split(y), then m | x + y.","Same mark means the difference is a multiple, not the sum."]]],
+  ["So mn | x − y, and since x and y are marks from 0 to mn − 1, x = y.","Two clocks agree (Lemma 7.1), and |x − y| < mn",[["So mn | x − y only if m and n are prime.","Lemma 7.1 needs only gcd(m, n) = 1."],["So x − y = mn.","|x − y| < mn, so the only multiple of mn it can be is 0."]]],
+  ["Different marks give different pairs, and there are as many pairs as marks, so every pair is hit exactly once.","Pigeonhole: a one-to-one map between two finite sets of the same size misses nothing",[["Some pairs are hit twice.","The line before shows two marks never share a pair."],["Some pairs are never hit.","mn different marks give mn different pairs, and there are only mn pairs."]]],
+  ["split(x + y) = split(x) + split(y) and split(xy) = split(x) · split(y), one dial at a time.","Clock rules (Theorem 6.2), on the m-clock and on the n-clock",[["split(xy) = split(x) + split(y).","Products go to products: on each dial, xy ≡ (x mod m)(y mod m)."],["This works only for addition.","Theorem 6.2 covers products too."]]]],
+ kevin:["What goes wrong if you split the 24-clock into a 4-clock and a 6-clock?","gcd(4, 6) = 2: 0 and 12 both give the pair (0, 0), and a pair like (0, 1) is never hit.",[["Nothing: 4 · 6 = 24.","The counts match, but 0 and 12 share the pair (0, 0), because 12 is a multiple of both 4 and 6."]]],
+ dist:"If two marks look the same on both small dials, coprimality forces them to be the same mark; so the mn marks fill the mn pairs exactly once, and the clock rules work on each dial separately."},
 
 {id:"n7s",chn:7,ref:"Proposition 7.6",title:"Solutions multiply",method:"Split the clock",
  stmt:"Let gcd(m, n) = 1 and f(x) a polynomial with integer coefficients. If f(x) ≡ 0 has s solutions on the m-clock and t on the n-clock, it has exactly st solutions on the mn-clock.",given:"gcd(m, n) = 1",
