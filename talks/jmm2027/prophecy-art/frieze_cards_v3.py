@@ -75,6 +75,8 @@ def build(n, out):
         items.append((50, lambda x: f.sym(x, '…', 60)))
     if n == 13:  # Dec 12: 'Somewhere in both Books there is a multiple of 35'
         items = [(170, lambda x: magnifier(f, x+6, label='35')), gap(20), Pr, gap(10), q]
+    if n == 15:  # Dec 14: water card 2 'no two water numbers are multiples of each other'
+        items = [Wm, times, (120, lambda x: f.question(x)), eq, Wm]
     if n == 11: items = [(120, lambda x: flask(f, x)), gap(10), Wm, times, Am, eq, q]
     L, R = layout(items); f.frame_ends(L, R); f.save(out)
 
